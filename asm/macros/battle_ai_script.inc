@@ -1,217 +1,217 @@
-	.macro if_random_less_than threshold:req, address:req
+	.macro if_random_less_than param0:req, param1:req
 	.byte 0x0
-	.byte \threshold
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_random_greater_than threshold:req, address:req
+	.macro if_random_greater_than param0:req, param1:req
 	.byte 0x1
-	.byte \threshold
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_random_equal threshold:req, address:req
+	.macro if_random_equal param0:req, param1:req
 	.byte 0x2
-	.byte \threshold
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_random_not_equal threshold:req, address:req
+	.macro if_random_not_equal param0:req, param1:req
 	.byte 0x3
-	.byte \threshold
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro score score:req
+	.macro score param0:req
 	.byte 0x4
-	.byte \score
+	.byte \param0
 	.endm
 
-	.macro if_hp_less_than battler:req, percent:req, address:req
+	.macro if_hp_less_than battler:req, param1:req, param2:req
 	.byte 0x5
 	.byte \battler
-	.byte \percent
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_hp_more_than battler:req, percent:req, address:req
+	.macro if_hp_more_than battler:req, param1:req, param2:req
 	.byte 0x6
 	.byte \battler
-	.byte \percent
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_hp_equal battler:req, percent:req, address:req
+	.macro if_hp_equal battler:req, param1:req, param2:req
 	.byte 0x7
 	.byte \battler
-	.byte \percent
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_hp_not_equal battler:req, percent:req, address:req
+	.macro if_hp_not_equal battler:req, param1:req, param2:req
 	.byte 0x8
 	.byte \battler
-	.byte \percent
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_status battler:req, status1:req, address:req
+	.macro if_status battler:req, status1:req, param2:req
 	.byte 0x9
 	.byte \battler
 	.4byte \status1
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_not_status battler:req, status1:req, address:req
+	.macro if_not_status battler:req, status1:req, param2:req
 	.byte 0xa
 	.byte \battler
 	.4byte \status1
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_status2 battler:req, status2:req, address:req
+	.macro if_status2 battler:req, status2:req, param2:req
 	.byte 0xb
 	.byte \battler
 	.4byte \status2
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_not_status2 battler:req, status2:req, address:req
+	.macro if_not_status2 battler:req, status2:req, param2:req
 	.byte 0xc
 	.byte \battler
 	.4byte \status2
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_status3 battler:req, status3:req, address:req
+	.macro if_status3 battler:req, status3:req, param2:req
 	.byte 0xd
 	.byte \battler
 	.4byte \status3
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_not_status3 battler:req, status3:req, address:req
+	.macro if_not_status3 battler:req, status3:req, param2:req
 	.byte 0xe
 	.byte \battler
 	.4byte \status3
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_side_affecting battler:req, sidestatus:req, address:req
+	.macro if_side_affecting battler:req, sidestatus:req, param2:req
 	.byte 0xf
 	.byte \battler
 	.4byte \sidestatus
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_not_side_affecting battler:req, sidestatus:req, address:req
+	.macro if_not_side_affecting battler:req, sidestatus:req, param2:req
 	.byte 0x10
 	.byte \battler
 	.4byte \sidestatus
-	.4byte \address
+	.4byte \param2
 	.endm
 
-	.macro if_less_than value:req, address:req
+	.macro if_less_than param0:req, param1:req
 	.byte 0x11
-	.byte \value
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_more_than value:req, address:req
+	.macro if_more_than param0:req, param1:req
 	.byte 0x12
-	.byte \value
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_equal value:req, address:req
+	.macro if_equal param0:req, param1:req
 	.byte 0x13
-	.byte \value
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_equal value:req, address:req
+	.macro if_not_equal param0:req, param1:req
 	.byte 0x14
-	.byte \value
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_less_than_ptr value:req, address:req
+	.macro if_less_than_ptr param0:req, param1:req
 	.byte 0x15
-	.4byte \value
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_more_than_ptr value:req, address:req
+	.macro if_more_than_ptr param0:req, param1:req
 	.byte 0x16
-	.4byte \value
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_equal_ptr value:req, address:req
+	.macro if_equal_ptr param0:req, param1:req
 	.byte 0x17
-	.4byte \value
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_equal_ptr value:req, address:req
+	.macro if_not_equal_ptr param0:req, param1:req
 	.byte 0x18
-	.4byte \value
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_move move:req, address:req
+	.macro if_move param0:req, param1:req
 	.byte 0x19
-	.2byte \move
-	.4byte \address
+	.2byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_move move:req, address:req
+	.macro if_not_move param0:req, param1:req
 	.byte 0x1a
-	.2byte \move
-	.4byte \address
+	.2byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_in_bytes list:req, address:req
+	.macro if_in_bytes param0:req, param1:req
 	.byte 0x1b
-	.4byte \list
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_in_bytes list:req, address:req
+	.macro if_not_in_bytes param0:req, param1:req
 	.byte 0x1c
-	.4byte \list
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_in_hwords list:req, address:req
+	.macro if_in_hwords param0:req, param1:req
 	.byte 0x1d
-	.4byte \list
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_in_hwords list:req, address:req
+	.macro if_not_in_hwords param0:req, param1:req
 	.byte 0x1e
-	.4byte \list
-	.4byte \address
+	.4byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_user_has_attacking_move address:req
+	.macro if_user_has_attacking_move param0:req
 	.byte 0x1f
-	.4byte \address
+	.4byte \param0
 	.endm
 
-	.macro if_user_has_no_attacking_moves address:req
+	.macro if_user_has_no_attacking_moves param0:req
 	.byte 0x20
-	.4byte \address
+	.4byte \param0
 	.endm
 
 	.macro get_turn_count
 	.byte 0x21
 	.endm
 
-	.macro get_type typeId:req
+	.macro get_type param0:req
 	.byte 0x22
-	.byte \typeId
+	.byte \param0
 	.endm
 
 	.macro get_considered_move_power
@@ -227,28 +227,28 @@
 	.byte \battler
 	.endm
 
-	.macro if_equal_ type:req, address:req
+	.macro if_equal_ param0:req, param1:req
 	.byte 0x26
-	.byte \type
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_equal_ type:req, address:req
+	.macro if_not_equal_ param0:req, param1:req
 	.byte 0x27
-	.byte \type
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_user_goes target:req, address:req
+	.macro if_user_goes param0:req, param1:req
 	.byte 0x28
-	.byte \target
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_user_doesnt_go target:req, address:req
+	.macro if_user_doesnt_go param0:req, param1:req
 	.byte 0x29
-	.byte \target
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
 	.macro nop_2A
@@ -281,10 +281,10 @@
 	.byte 0x30
 	.endm
 
-	.macro if_type_effectiveness value:req, address:req
+	.macro if_type_effectiveness param0:req, param1:req
 	.byte 0x31
-	.byte \value
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
 	.macro nop_32
@@ -295,127 +295,127 @@
 	.byte 0x33
 	.endm
 
-	.macro if_status_in_party battler:req, status1:req, address:req
+	.macro if_status_in_party battler:req, status1:req, param2:req
 	.byte 0x34
 	.byte \battler
 	.4byte \status1
-	.4byte \address
+	.4byte \param2
 	.endm
 
 	@ BUG: Each matching party member advances the script pointer before the jump is read.
-	.macro if_status_not_in_party battler:req, status1:req, address:req
+	.macro if_status_not_in_party battler:req, status1:req, param2:req
 	.byte 0x35
 	.byte \battler
 	.4byte \status1
-	.4byte \address
+	.4byte \param2
 	.endm
 
 	.macro get_weather
 	.byte 0x36
 	.endm
 
-	.macro if_effect effect:req, address:req
+	.macro if_effect param0:req, param1:req
 	.byte 0x37
-	.byte \effect
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_not_effect effect:req, address:req
+	.macro if_not_effect param0:req, param1:req
 	.byte 0x38
-	.byte \effect
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_stat_level_less_than battler:req, stat:req, level:req, address:req
+	.macro if_stat_level_less_than battler:req, stat:req, param2:req, param3:req
 	.byte 0x39
 	.byte \battler
 	.byte \stat
-	.byte \level
-	.4byte \address
+	.byte \param2
+	.4byte \param3
 	.endm
 
-	.macro if_stat_level_more_than battler:req, stat:req, level:req, address:req
+	.macro if_stat_level_more_than battler:req, stat:req, param2:req, param3:req
 	.byte 0x3a
 	.byte \battler
 	.byte \stat
-	.byte \level
-	.4byte \address
+	.byte \param2
+	.4byte \param3
 	.endm
 
-	.macro if_stat_level_equal battler:req, stat:req, level:req, address:req
+	.macro if_stat_level_equal battler:req, stat:req, param2:req, param3:req
 	.byte 0x3b
 	.byte \battler
 	.byte \stat
-	.byte \level
-	.4byte \address
+	.byte \param2
+	.4byte \param3
 	.endm
 
-	.macro if_stat_level_not_equal battler:req, stat:req, level:req, address:req
+	.macro if_stat_level_not_equal battler:req, stat:req, param2:req, param3:req
 	.byte 0x3c
 	.byte \battler
 	.byte \stat
-	.byte \level
-	.4byte \address
+	.byte \param2
+	.4byte \param3
 	.endm
 
-	.macro if_can_faint address:req
+	.macro if_can_faint param0:req
 	.byte 0x3d
-	.4byte \address
+	.4byte \param0
 	.endm
 
-	.macro if_cant_faint address:req
+	.macro if_cant_faint param0:req
 	.byte 0x3e
-	.4byte \address
+	.4byte \param0
 	.endm
 
-	.macro if_has_move battler:req, move:req, address:req
+	.macro if_has_move battler:req, param1:req, param2:req
 	.byte 0x3f
 	.byte \battler
-	.2byte \move
-	.4byte \address
+	.2byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_doesnt_have_move battler:req, move:req, address:req
+	.macro if_doesnt_have_move battler:req, param1:req, param2:req
 	.byte 0x40
 	.byte \battler
-	.2byte \move
-	.4byte \address
+	.2byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_has_move_with_effect battler:req, effect:req, address:req
+	.macro if_has_move_with_effect battler:req, param1:req, param2:req
 	.byte 0x41
 	.byte \battler
-	.byte \effect
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_doesnt_have_move_with_effect battler:req, effect:req, address:req
+	.macro if_doesnt_have_move_with_effect battler:req, param1:req, param2:req
 	.byte 0x42
 	.byte \battler
-	.byte \effect
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_any_move_disabled_or_encored battler:req, condition:req, address:req
+	.macro if_any_move_disabled_or_encored battler:req, param1:req, param2:req
 	.byte 0x43
 	.byte \battler
-	.byte \condition
-	.4byte \address
+	.byte \param1
+	.4byte \param2
 	.endm
 
-	.macro if_curr_move_disabled_or_encored condition:req, address:req
+	.macro if_curr_move_disabled_or_encored param0:req, param1:req
 	.byte 0x44
-	.byte \condition
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
 	.macro flee
 	.byte 0x45
 	.endm
 
-	.macro if_random_safari_flee address:req
+	.macro if_random_safari_flee param0:req
 	.byte 0x46
-	.4byte \address
+	.4byte \param0
 	.endm
 
 	.macro watch
@@ -492,46 +492,34 @@
 	.byte 0x57
 	.endm
 
-	.macro call address:req
+	.macro call param0:req
 	.byte 0x58
-	.4byte \address
+	.4byte \param0
 	.endm
 
-	.macro goto address:req
+	.macro goto param0:req
 	.byte 0x59
-	.4byte \address
+	.4byte \param0
 	.endm
 
 	.macro end
 	.byte 0x5a
 	.endm
 
-	.macro if_level_cond cond:req, address:req
+	.macro if_level_cond param0:req, param1:req
 	.byte 0x5b
-	.byte \cond
-	.4byte \address
+	.byte \param0
+	.4byte \param1
 	.endm
 
-	.macro if_user_higher_level address:req
-	if_level_cond 0, \address
-	.endm
-
-	.macro if_target_higher_level address:req
-	if_level_cond 1, \address
-	.endm
-
-	.macro if_equal_levels address:req
-	if_level_cond 2, \address
-	.endm
-
-	.macro if_target_taunted address:req
+	.macro if_target_taunted param0:req
 	.byte 0x5c
-	.4byte \address
+	.4byte \param0
 	.endm
 
-	.macro if_target_not_taunted address:req
+	.macro if_target_not_taunted param0:req
 	.byte 0x5d
-	.4byte \address
+	.4byte \param0
 	.endm
 
 @ useful script macros

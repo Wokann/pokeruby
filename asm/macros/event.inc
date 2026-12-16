@@ -127,7 +127,7 @@
 	.4byte \source
 	.endm
 
-	@ Sets the value at pointer 'destination' to the low byte of the script data at 'srcIndex'.
+	@ Sets the value at pointer 'destination' to the contents of the script data at 'srcIndex'.
 	.macro setptrbyte srcIndex:req, destination:req
 	.byte SCR_OP_SETPTRBYTE
 	.byte \srcIndex
@@ -189,7 +189,7 @@
 	.2byte \source
 	.endm
 
-	@ Compares the low bytes of the script data at indexes 'local1' and 'local2'.
+	@ Compares the values of the script data at indexes 'local1' and 'local2'.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_local_to_local local1:req, local2:req
 	.byte SCR_OP_COMPARE_LOCAL_TO_LOCAL
@@ -197,7 +197,7 @@
 	.byte \local2
 	.endm
 
-	@ Compares the low byte of the script data at index 'local' to a fixed value.
+	@ Compares the value of the script data at index 'local' to a fixed value.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_local_to_value local:req, value:req
 	.byte SCR_OP_COMPARE_LOCAL_TO_VALUE
@@ -205,7 +205,7 @@
 	.byte \value
 	.endm
 
-	@ Compares the low byte of the script data at index 'local' to the value at 'ptr'
+	@ Compares the value of the script data at index 'local' to the value at 'ptr'
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_local_to_ptr local:req, ptr:req
 	.byte SCR_OP_COMPARE_LOCAL_TO_PTR
@@ -213,7 +213,7 @@
 	.4byte \ptr
 	.endm
 
-	@ Compares the value at 'ptr' to the low byte of the script data at index 'local'.
+	@ Compares the value at 'ptr' to the value of the script data at index 'local'.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_ptr_to_local ptr:req, local:req
 	.byte SCR_OP_COMPARE_PTR_TO_LOCAL
@@ -1438,12 +1438,12 @@
 
 	@ Adds a floor label and destination to the elevator menu. Unused in Ruby/Sapphire.
 	@ FireRed and Emerald ignore the entry.
-	.macro addelevmenuitem floorTextId:req, mapGroup:req, mapNum:req, unused:req
+	.macro addelevmenuitem a:req, b:req, c:req, d:req
 	.byte SCR_OP_ADDELEVMENUITEM
-	.byte \floorTextId
-	.2byte \mapGroup
-	.2byte \mapNum
-	.2byte \unused
+	.byte \a
+	.2byte \b
+	.2byte \c
+	.2byte \d
 	.endm
 
 	@ Shows the elevator menu and waits for a selection. Unused in Ruby/Sapphire.

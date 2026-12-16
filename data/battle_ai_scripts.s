@@ -352,7 +352,7 @@ AI_CBM_OneHitKO: @ 81DA5BD
 	if_type_effectiveness AI_EFFECTIVENESS_x0, Score_Minus10
 	get_ability AI_TARGET
 	if_equal ABILITY_STURDY, Score_Minus10
-	if_target_higher_level Score_Minus10
+	if_level_cond 1, Score_Minus10
 	end
 
 AI_CBM_Magnitude: @ 81DA5D2
