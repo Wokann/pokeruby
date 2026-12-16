@@ -110,8 +110,8 @@ void ResetContestAndMuseumWinners(void)
     s32 i;
 
     ClearContestWinnerPicsInContestHall();
-    for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock1.museumPortraits); i++)
-        gSaveBlock1.museumPortraits[i] = sEmptyMuseumPortrait;
+    for (i = 0; i < NUM_CONTEST_WINNERS - MUSEUM_CONTEST_WINNERS_START; i++)
+        gSaveBlock1.contestWinners[MUSEUM_CONTEST_WINNERS_START + i] = sEmptyMuseumPortrait;
 }
 
 void ZeroBattleTowerData(void)

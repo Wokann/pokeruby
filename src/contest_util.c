@@ -2258,8 +2258,8 @@ u8 CountPlayerMuseumPaintings(void)
     u8 count = 0;
     int i;
 
-    for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock1.museumPortraits); i++)
-        if (gSaveBlock1.museumPortraits[i].species != SPECIES_NONE)
+    for (i = 0; i < NUM_CONTEST_WINNERS - MUSEUM_CONTEST_WINNERS_START; i++)
+        if (gSaveBlock1.contestWinners[MUSEUM_CONTEST_WINNERS_START + i].species != SPECIES_NONE)
             count++;
 
     return count;

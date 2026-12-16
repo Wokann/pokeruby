@@ -545,8 +545,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x2D90*/ u8 filler_2D90[0x4];
     /*0x2D94*/ union OldMan oldMan;
     /*0x2DD4*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT]; //Dewford trend [0] and some other stuff
-    /*0x2DFC*/ struct ContestWinner contestWinners[8];
-    /*0x2EFC*/ struct ContestWinner museumPortraits[5];
+    /*0x2DFC*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
     /*0x2F9C*/ struct DayCare daycare;
     /*0x30B8*/ struct LinkBattleRecord linkBattleRecords[LINK_B_RECORDS_COUNT];
     /*0x3108*/ u8 filler_3108[8];
