@@ -3039,6 +3039,8 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
     return effect;
 }
 
+#include "data/battle_moves.h"
+
 struct CombinedMove
 {
     u16 move1;

@@ -393,7 +393,6 @@ SECTIONS {
         src/battle_controller_opponent.o(.rodata);
         src/battle_ai_switch_items.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
-        src/data/battle_moves.o(.rodata);
         src/battle_main.o(.rodata);
         src/battle_util.o(.rodata);
         src/pokemon.o(.rodata);
