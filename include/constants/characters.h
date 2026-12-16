@@ -11,6 +11,7 @@
 #define CHAR_E_CIRCUMFLEX      0x07
 #define CHAR_E_DIAERESIS       0x08
 #define CHAR_I_GRAVE           0x09
+//#define CHAR_I_ACUTE         0x0A // Is 0x5A instead
 #define CHAR_I_CIRCUMFLEX      0x0B
 #define CHAR_I_DIAERESIS       0x0C
 #define CHAR_O_GRAVE           0x0D
@@ -24,12 +25,14 @@
 #define CHAR_ESZETT            0x15
 #define CHAR_a_GRAVE           0x16
 #define CHAR_a_ACUTE           0x17
+//#define CHAR_a_CIRCUMFLEX    0x18 // Is 0x68 instead
 #define CHAR_c_CEDILLA         0x19
 #define CHAR_e_GRAVE           0x1A
 #define CHAR_e_ACUTE           0x1B
 #define CHAR_e_CIRCUMFLEX      0x1C
 #define CHAR_e_DIAERESIS       0x1D
 #define CHAR_i_GRAVE           0x1E
+//#define CHAR_i_ACUTE         0x1F // Is 0x6F instead
 #define CHAR_i_CIRCUMFLEX      0x20
 #define CHAR_i_DIAERESIS       0x21
 #define CHAR_o_GRAVE           0x22
@@ -45,6 +48,7 @@
 #define CHAR_SUPER_ER          0x2C
 #define CHAR_AMPERSAND         0x2D
 #define CHAR_PLUS              0x2E
+//
 #define CHAR_LV                0x34
 #define CHAR_EQUALS            0x35
 #define CHAR_SEMICOLON         0x36
@@ -62,15 +66,20 @@
 #define CHAR_PERCENT           0x5B
 #define CHAR_LEFT_PAREN        0x5C
 #define CHAR_RIGHT_PAREN       0x5D
+//
 #define CHAR_a_CIRCUMFLEX      0x68
+//
 #define CHAR_i_ACUTE           0x6F
+//
 #define CHAR_UP_ARROW          0x79
 #define CHAR_DOWN_ARROW        0x7A
 #define CHAR_LEFT_ARROW        0x7B
 #define CHAR_RIGHT_ARROW       0x7C
+//
 #define CHAR_SUPER_E           0x84
 #define CHAR_LESS_THAN         0x85
 #define CHAR_GREATER_THAN      0x86
+//
 #define CHAR_SUPER_RE          0xA0
 #define CHAR_0                 0xA1
 #define CHAR_1                 0xA2
@@ -207,6 +216,10 @@
 
 #define TEXT_DYNAMIC_COLOR_1    0xA
 #define TEXT_DYNAMIC_COLOR_2    0xB
+#define TEXT_DYNAMIC_COLOR_3    0xC
+#define TEXT_DYNAMIC_COLOR_4    0xD
+#define TEXT_DYNAMIC_COLOR_5    0xE
+#define TEXT_DYNAMIC_COLOR_6    0xF
 
 #define PLACEHOLDER_ID_UNKNOWN       0x0
 #define PLACEHOLDER_ID_PLAYER        0x1
@@ -222,6 +235,12 @@
 #define PLACEHOLDER_ID_GOOD_LEADER   0xB
 #define PLACEHOLDER_ID_EVIL_LEGENDARY 0xC
 #define PLACEHOLDER_ID_GOOD_LEGENDARY 0xD
+
+// battle placeholders are located in battle_message.h
+
+// Hiragana from 0x1-0x50, Katakana from 0x51-0xA0.
+// This excludes Japanese punctuation, which end at 0xB0
+#define JAPANESE_CHAR_END 0xA0
 
 // Note that while all dot combinations are represented in
 // the Braille font, they are not all meaningful characters.

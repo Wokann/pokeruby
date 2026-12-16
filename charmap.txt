@@ -435,14 +435,17 @@ CYAN = 06
 MAGENTA = 07
 LIGHT_GRAY = 08
 BLACK = 09
-BLACK2 = 0A @ duplicate of black?
+BLACK2 = 0A @ Same as BLACK in the default font palette
 SILVER = 0B
 WHITE = 0C
 SKY_BLUE = 0D
 LIGHT_BLUE = 0E
-WHITE2 = 0F @ duplicate of white?
+WHITE2 = 0F @ Same as WHITE in the default font palette
 
 @ runtime text palette slots
+DYNAMIC_COLOR1 = 0A
+DYNAMIC_COLOR2 = 0B
+DYNAMIC_COLOR3 = 0C
 DYNAMIC_COLOR4 = 0D
 DYNAMIC_COLOR5 = 0E
 DYNAMIC_COLOR6 = 0F
