@@ -4,6 +4,7 @@
 #include "main.h"
 #include "sprite.h"
 
+#define LINK_KEY_CODE_NULL 0x00
 #define LINK_KEY_CODE_EMPTY 0x11
 #define LINK_KEY_CODE_DPAD_DOWN 0x12
 #define LINK_KEY_CODE_DPAD_UP 0x13
@@ -76,7 +77,6 @@ void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y);
 void SetContinueGameWarpToHealLocation(u8 healLocationId);
-void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
 void SetContinueGameWarpToDynamicWarp(int unused);
 const struct MapConnection *GetMapConnection(u8 dir);
 bool8 SetDiveWarpEmerge(u16 x, u16 y);
@@ -95,7 +95,6 @@ void Overworld_ResetMapMusic(void);
 void Overworld_PlaySpecialMapMusic(void);
 void Overworld_SetSavedMusic(u16 songNum);
 void Overworld_ClearSavedMusic(void);
-void TransitionMapMusic(void);
 void Overworld_ChangeMusicToDefault(void);
 void Overworld_ChangeMusicTo(u16 newMusic);
 u8 GetMapMusicFadeoutSpeed(void);
@@ -126,15 +125,6 @@ void CB2_ReturnToFieldContinueScript(void);
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
 void CB2_ReturnToFieldFadeFromBlack(void);
 void CB2_ContinueSavedGame(void);
-bool32 LoadMapInStepsLocal(u8 *state, bool32 returningToContestHall);
-bool32 ReturnToFieldLocal(u8 *);
-bool32 ReturnToFieldLink(u8 *state);
-void DoMapLoadLoop(u8 *state);
-void ResetScreenForMapLoad(void);
-void InitViewGraphics(void);
-void ResumeMap(bool32 skipFieldTasks);
-void InitObjectEventsLocal(void);
-void InitObjectEventsReturnToField(void);
 s32 GetCableClubPartnersReady(void);
 u16 SetInCableClubSeat(void);
 u16 SetLinkWaitingForScript(void);

@@ -67,6 +67,17 @@ static u16 KeyInterCB_Ready(u32 linkPlayerId);
 static u16 KeyInterCB_WaitForPlayersToExit(u32 unused);
 
 
+void DoMapLoadLoop(u8 *state);
+bool32 LoadMapInStepsLocal(u8 *state, bool32 returningToContestHall);
+bool32 ReturnToFieldLocal(u8 *state);
+bool32 ReturnToFieldLink(u8 *state);
+void InitObjectEventsLocal(void);
+void ResetScreenForMapLoad(void);
+void ResumeMap(bool32 skipFieldTasks);
+void InitObjectEventsReturnToField(void);
+void InitViewGraphics(void);
+void TransitionMapMusic(void);
+
 static u16 GetCenterScreenMetatileBehavior(void);
 static void CB2_LoadMap2(void);
 static void CB2_ReturnToFieldLocal(void);
@@ -116,7 +127,7 @@ static void RunTerminateLinkScript(void);
 extern const struct MapLayout *const gMapLayouts[];
 extern const struct MapHeader *const *const gMapGroups[];
 
-COMMON_DATA u16 gHeldKeyCodeToSend = 0;
+COMMON_DATA u16 gHeldKeyCodeToSend = LINK_KEY_CODE_NULL;
 COMMON_DATA void (*gFieldCallback)(void) = NULL;
 COMMON_DATA u8 gLocalLinkPlayerId = 0;
 COMMON_DATA u8 gFieldLinkPlayerCount = 0;

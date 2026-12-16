@@ -646,7 +646,7 @@ static void BuildSendCmd(u16 command)
         gSendCmd[0] = LINKCMD_READY_CLOSE_LINK;
         break;
     case LINKCMD_SEND_HELD_KEYS:
-        if (!gHeldKeyCodeToSend || gLinkTransferringData)
+        if (gHeldKeyCodeToSend == LINK_KEY_CODE_NULL || gLinkTransferringData)
             break;
         gSendCmd[0] = LINKCMD_SEND_HELD_KEYS;
         gSendCmd[1] = gHeldKeyCodeToSend;
