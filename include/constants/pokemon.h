@@ -89,7 +89,7 @@ enum
 #define LEVEL_UP_MOVE_LV   0xFE00
 #define LEVEL_UP_END       0xFFFF
 
-#define MAX_LEVEL_UP_MOVES 20
+#define MAX_LEVEL_UP_MOVES       20
 
 #define MON_ALREADY_KNOWS_MOVE  0xFFFE
 #define MON_HAS_MAX_MOVES       0xFFFF
@@ -140,26 +140,26 @@ enum
 #define MON_FEMALE     0xFE
 #define MON_GENDERLESS 0xFF
 
-#define TYPE_NONE     255
-#define TYPE_NORMAL   0x00
-#define TYPE_FIGHTING 0x01
-#define TYPE_FLYING   0x02
-#define TYPE_POISON   0x03
-#define TYPE_GROUND   0x04
-#define TYPE_ROCK     0x05
-#define TYPE_BUG      0x06
-#define TYPE_GHOST    0x07
-#define TYPE_STEEL    0x08
-#define TYPE_MYSTERY  0x09
-#define TYPE_FIRE     0x0a
-#define TYPE_WATER    0x0b
-#define TYPE_GRASS    0x0c
-#define TYPE_ELECTRIC 0x0d
-#define TYPE_PSYCHIC  0x0e
-#define TYPE_ICE      0x0f
-#define TYPE_DRAGON   0x10
-#define TYPE_DARK     0x11
-#define NUMBER_OF_MON_TYPES     0x12
+#define TYPE_NONE             255
+#define TYPE_NORMAL           0x00
+#define TYPE_FIGHTING         0x01
+#define TYPE_FLYING           0x02
+#define TYPE_POISON           0x03
+#define TYPE_GROUND           0x04
+#define TYPE_ROCK             0x05
+#define TYPE_BUG              0x06
+#define TYPE_GHOST            0x07
+#define TYPE_STEEL            0x08
+#define TYPE_MYSTERY          0x09
+#define TYPE_FIRE             0x0a
+#define TYPE_WATER            0x0b
+#define TYPE_GRASS            0x0c
+#define TYPE_ELECTRIC         0x0d
+#define TYPE_PSYCHIC          0x0e
+#define TYPE_ICE              0x0f
+#define TYPE_DRAGON           0x10
+#define TYPE_DARK             0x11
+#define NUMBER_OF_MON_TYPES   0x12
 
 enum {
     GROWTH_MEDIUM_FAST,
@@ -197,20 +197,20 @@ enum {
 
 #define MAX_FRIENDSHIP  255
 
-#define FRIENDSHIP_EVENT_GROW_LEVEL           0x0
-#define FRIENDSHIP_EVENT_VITAMIN              0x1 // unused
-#define FRIENDSHIP_EVENT_BATTLE_ITEM          0x2 // unused
-#define FRIENDSHIP_EVENT_LEAGUE_BATTLE        0x3
-#define FRIENDSHIP_EVENT_LEARN_TMHM           0x4
-#define FRIENDSHIP_EVENT_WALKING              0x5
-#define FRIENDSHIP_EVENT_FAINT_SMALL          0x6
-#define FRIENDSHIP_EVENT_FAINT_FIELD_PSN      0x7
-#define FRIENDSHIP_EVENT_FAINT_LARGE          0x8
+#define FRIENDSHIP_EVENT_GROW_LEVEL       0x0
+#define FRIENDSHIP_EVENT_VITAMIN          0x1 // unused
+#define FRIENDSHIP_EVENT_BATTLE_ITEM      0x2 // unused
+#define FRIENDSHIP_EVENT_LEAGUE_BATTLE    0x3
+#define FRIENDSHIP_EVENT_LEARN_TMHM       0x4
+#define FRIENDSHIP_EVENT_WALKING          0x5
+#define FRIENDSHIP_EVENT_FAINT_SMALL      0x6
+#define FRIENDSHIP_EVENT_FAINT_FIELD_PSN  0x7
+#define FRIENDSHIP_EVENT_FAINT_LARGE      0x8
 
 #define MAX_PER_STAT_EVS 255
 #define MAX_TOTAL_EVS 510
 #define EV_ITEM_RAISE_LIMIT 100
-#define NUM_STATS 6
+#define NUM_STATS    6
 
 // Battle move flags
 #define FLAG_MAKES_CONTACT          (1 << 0)

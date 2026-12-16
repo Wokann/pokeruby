@@ -1,7 +1,7 @@
 #ifndef GUARD_TRAINER_CARD_H
 #define GUARD_TRAINER_CARD_H
 
-#define TRAINER_CARD_PROFILE_LENGTH 4
+#define TRAINER_CARD_PROFILE_LENGTH  4
 
 struct TrainerCard {
     /*0x00*/ u8 gender;
@@ -30,13 +30,12 @@ struct TrainerCard {
     /*0x30*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
 };
 
-void ShowPlayerTrainerCard(void (*callback)(void));
-void ShowTrainerCardInLink(u8 playerIndex, void (*callback)(void));
-void TrainerCard_GenerateCardForPlayer(struct TrainerCard *);
+extern struct TrainerCard gTrainerCards[4];
 u8 GetTrainerCardStars(u8 cardId);
 void Debug_ShowPlayerTrainerCard(void (*)(void));
 void Debug_ShowTestLinkTrainerCard(void (*)(void));
-
-extern struct TrainerCard gTrainerCards[4];
+void ShowPlayerTrainerCard(void (*callback)(void));
+void ShowTrainerCardInLink(u8 playerIndex, void (*callback)(void));
+void TrainerCard_GenerateCardForPlayer(struct TrainerCard *);
 
 #endif // GUARD_TRAINER_CARD_H

@@ -158,32 +158,12 @@
 #define CHAR_a_DIAERESIS       0xF4
 #define CHAR_o_DIAERESIS       0xF5
 #define CHAR_u_DIAERESIS       0xF6
-#define CHAR_PROMPT_SCROLL  0xFA // waits for button press and scrolls dialog
-#define CHAR_PROMPT_CLEAR   0xFB // waits for button press and clears dialog
-#define EXT_CTRL_CODE_BEGIN 0xFC // extended control code
-#define PLACEHOLDER_BEGIN   0xFD // string placeholder
-#define CHAR_NEWLINE        0xFE
-#define EOS                 0xFF // end of string
-
-#define TEXT_COLOR_TRANSPARENT 0x00
-#define TEXT_COLOR_DARK_GRAY   0x01
-#define TEXT_COLOR_RED         0x02
-#define TEXT_COLOR_GREEN       0x03
-#define TEXT_COLOR_BLUE        0x04
-#define TEXT_COLOR_YELLOW      0x05
-#define TEXT_COLOR_CYAN        0x06
-#define TEXT_COLOR_MAGENTA     0x07
-#define TEXT_COLOR_LIGHT_GRAY  0x08
-#define TEXT_COLOR_BLACK       0x09
-#define TEXT_COLOR_BLACK2      0x0A
-#define TEXT_COLOR_SILVER      0x0B
-#define TEXT_COLOR_WHITE       0x0C
-#define TEXT_COLOR_SKY_BLUE    0x0D
-#define TEXT_COLOR_LIGHT_BLUE  0x0E
-#define TEXT_COLOR_WHITE2      0x0F
-
-#define TEXT_DYNAMIC_COLOR_1    0x0A
-#define TEXT_DYNAMIC_COLOR_2    0x0B
+#define CHAR_PROMPT_SCROLL     0xFA // waits for button press and scrolls dialog
+#define CHAR_PROMPT_CLEAR      0xFB // waits for button press and clears dialog
+#define EXT_CTRL_CODE_BEGIN    0xFC // extended control code
+#define PLACEHOLDER_BEGIN      0xFD // string placeholder
+#define CHAR_NEWLINE           0xFE
+#define EOS                    0xFF // end of string
 
 #define EXT_CTRL_CODE_COLOR                  0x01
 #define EXT_CTRL_CODE_HIGHLIGHT              0x02
@@ -208,18 +188,38 @@
 #define EXT_CTRL_CODE_JPN                    0x15
 #define EXT_CTRL_CODE_ENG                    0x16
 
-#define PLACEHOLDER_ID_UNKNOWN        0x0
-#define PLACEHOLDER_ID_PLAYER         0x1
-#define PLACEHOLDER_ID_STRING_VAR_1   0x2
-#define PLACEHOLDER_ID_STRING_VAR_2   0x3
-#define PLACEHOLDER_ID_STRING_VAR_3   0x4
-#define PLACEHOLDER_ID_KUN            0x5
-#define PLACEHOLDER_ID_RIVAL          0x6
-#define PLACEHOLDER_ID_VERSION        0x7
-#define PLACEHOLDER_ID_EVIL_TEAM      0x8
-#define PLACEHOLDER_ID_GOOD_TEAM      0x9
-#define PLACEHOLDER_ID_EVIL_LEADER    0xA
-#define PLACEHOLDER_ID_GOOD_LEADER    0xB
+#define TEXT_COLOR_TRANSPARENT  0x0
+#define TEXT_COLOR_DARK_GRAY    0x1
+#define TEXT_COLOR_RED          0x2
+#define TEXT_COLOR_GREEN        0x3
+#define TEXT_COLOR_BLUE         0x4
+#define TEXT_COLOR_YELLOW       0x5
+#define TEXT_COLOR_CYAN         0x6
+#define TEXT_COLOR_MAGENTA      0x7
+#define TEXT_COLOR_LIGHT_GRAY   0x8
+#define TEXT_COLOR_BLACK        0x9
+#define TEXT_COLOR_BLACK2       0xA
+#define TEXT_COLOR_SILVER       0xB
+#define TEXT_COLOR_WHITE        0xC
+#define TEXT_COLOR_SKY_BLUE     0xD
+#define TEXT_COLOR_LIGHT_BLUE   0xE
+#define TEXT_COLOR_WHITE2       0xF
+
+#define TEXT_DYNAMIC_COLOR_1    0xA
+#define TEXT_DYNAMIC_COLOR_2    0xB
+
+#define PLACEHOLDER_ID_UNKNOWN       0x0
+#define PLACEHOLDER_ID_PLAYER        0x1
+#define PLACEHOLDER_ID_STRING_VAR_1  0x2
+#define PLACEHOLDER_ID_STRING_VAR_2  0x3
+#define PLACEHOLDER_ID_STRING_VAR_3  0x4
+#define PLACEHOLDER_ID_KUN           0x5
+#define PLACEHOLDER_ID_RIVAL         0x6
+#define PLACEHOLDER_ID_VERSION       0x7
+#define PLACEHOLDER_ID_EVIL_TEAM     0x8
+#define PLACEHOLDER_ID_GOOD_TEAM     0x9
+#define PLACEHOLDER_ID_EVIL_LEADER   0xA
+#define PLACEHOLDER_ID_GOOD_LEADER   0xB
 #define PLACEHOLDER_ID_EVIL_LEGENDARY 0xC
 #define PLACEHOLDER_ID_GOOD_LEGENDARY 0xD
 

@@ -1,7 +1,5 @@
 #ifndef GUARD_FIELDMAP_H
 #define GUARD_FIELDMAP_H
-#include "event_object_movement.h"
-#include "main.h"
 
 #define NUM_TILES_IN_PRIMARY 512 // NOTE: CopyTilesetToVram assumes the number of primary and secondary tiles is the same
 #define NUM_TILES_TOTAL 1024
@@ -21,13 +19,16 @@
 #define MAP_OFFSET_W (MAP_OFFSET * 2 + 1)
 #define MAP_OFFSET_H (MAP_OFFSET * 2)
 
+#include "main.h"
+#include "event_object_movement.h"
+
 extern struct BackupMapLayout gBackupMapLayout;
 
 u32 MapGridGetMetatileIdAt(s32 x, s32 y);
 u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
 void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile);
 void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile);
-void GetCameraCoords(u16 * x, u16 * y);
+void GetCameraCoords(u16 *x, u16 *y);
 u8 MapGridGetCollisionAt(s32 x, s32 y);
 s32 GetMapBorderIdAt(s32 x, s32 y);
 bool32 CanCameraMoveInDirection(s32 direction);

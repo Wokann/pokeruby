@@ -7,7 +7,6 @@ enum {
     // Balls
     // Note: If moving ball IDs around, updating FIRST_BALL/LAST_BALL is not sufficient
     //       Several places expect the ball IDs to be first and contiguous (e.g. gBattlescriptsForBallThrow and MON_DATA_POKEBALL)
-    //       If adding new balls, it's easiest to insert them after the last ball and increment the below IDs (and removing ITEM_034 for example)
     ITEM_MASTER_BALL,
     ITEM_ULTRA_BALL,
     ITEM_GREAT_BALL,
@@ -384,27 +383,13 @@ enum {
 #define FIRST_BALL ITEM_MASTER_BALL
 #define LAST_BALL  ITEM_PREMIER_BALL
 
-#define ITEM_FIELD_ARROW ITEMS_COUNT
-
 #define FIRST_MAIL_INDEX ITEM_ORANGE_MAIL
 
-#define MAIL_NONE 0xFF
+#define FIRST_BERRY_INDEX ITEM_CHERI_BERRY
+#define LAST_BERRY_INDEX  ITEM_ENIGMA_BERRY
+#define MAX_BERRY_INDEX   ITEM_UNUSED_BERRY_3
 
-#define NUM_TECHNICAL_MACHINES 50
-#define NUM_HIDDEN_MACHINES     8
-
-#define MAX_BAG_ITEM_CAPACITY  99
-#define MAX_PC_ITEM_CAPACITY   999
-#define MAX_BERRY_CAPACITY     999
-
-#define BAG_ITEM_CAPACITY_DIGITS 2
-#define BERRY_CAPACITY_DIGITS 3
-#define MAX_ITEM_DIGITS BERRY_CAPACITY_DIGITS
-
-#define FIRST_BERRY_INDEX             ITEM_CHERI_BERRY
-#define LAST_BERRY_INDEX              ITEM_ENIGMA_BERRY
-#define MAX_BERRY_INDEX               ITEM_UNUSED_BERRY_3
-
+// Range of berries given out by various NPCS
 #define FIRST_BERRY_MASTER_BERRY      ITEM_POMEG_BERRY
 #define LAST_BERRY_MASTER_BERRY       ITEM_NOMEL_BERRY
 #define FIRST_BERRY_MASTER_WIFE_BERRY ITEM_CHERI_BERRY
@@ -424,6 +409,18 @@ enum {
 
 #define ITEM_TO_BERRY(itemId) (((itemId) - FIRST_BERRY_INDEX) + 1)
 #define ITEM_TO_MAIL(itemId) ((itemId) - FIRST_MAIL_INDEX)
+#define MAIL_NONE 0xFF
+
+#define NUM_TECHNICAL_MACHINES 50
+#define NUM_HIDDEN_MACHINES     8
+
+#define MAX_BAG_ITEM_CAPACITY  99
+#define MAX_PC_ITEM_CAPACITY   999
+#define MAX_BERRY_CAPACITY     999
+
+#define BAG_ITEM_CAPACITY_DIGITS 2
+#define BERRY_CAPACITY_DIGITS 3
+#define MAX_ITEM_DIGITS BERRY_CAPACITY_DIGITS
 
 // Secondary IDs for rods
 enum {
@@ -454,7 +451,7 @@ enum {
     ITEM_B_USE_OTHER,
 };
 
-// Check if the item is one that can be used on a Pokemon.
+// Check if the item is one that can be used on a Pokémon.
 #define ITEM_HAS_EFFECT(item) ((item) >= ITEM_POTION && (item) <= MAX_BERRY_INDEX)
 
 #endif  // GUARD_CONSTANTS_ITEMS_H
