@@ -21,6 +21,8 @@
 #define GET_MON_COORDS_HEIGHT(size) ((size & 0xF) * 8)
 
 #ifndef __ASSEMBLER__
+#include "constants/moves.h"
+#include "constants/species.h"
 #include "sprite.h"
 #include "battle.h"
 
@@ -128,11 +130,11 @@ extern const union AnimCmd *const *const gTrainerBackAnimsPtrTable[];
 extern const struct MonCoords gTrainerBackPicCoords[];
 extern const struct CompressedSpriteSheet gTrainerBackPicTable[];
 extern const struct CompressedSpritePalette gTrainerBackPicPaletteTable[];
-extern const u8 gEnemyMonElevation[];
+extern const u8 gEnemyMonElevation[NUM_SPECIES];
 extern const u8 gTrainerClassNames[][13];
 extern const struct Trainer gTrainers[];
 extern const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1];
-extern const u8 gMoveNames[][MOVE_NAME_LENGTH + 1];
+extern const u8 gMoveNames[MOVES_COUNT][MOVE_NAME_LENGTH + 1];
 extern u8 *const gMonSpriteGfxPtrs[MAX_BATTLERS_COUNT];
 
 #endif // !__ASSEMBLER__
