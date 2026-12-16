@@ -452,7 +452,7 @@ DebugScript_AddMaxCoins:: @ 81C23E2
 DebugScript_OpenSootopolisGym:: @ 81C23E6
 	setflag FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN
 	setflag FLAG_LEGENDARY_BATTLE_COMPLETED
-	warp MAP_SOOTOPOLIS_CITY, WARP_ID_NONE, 31, 33
+	warp MAP_SOOTOPOLIS_CITY, 31, 33
 	waitstate
 	end
 
