@@ -23,7 +23,10 @@
 #define SS_TIDAL_LAND_SLATEPORT      8
 #define SS_TIDAL_EXIT_CURRENTS_RIGHT 9
 #define SS_TIDAL_EXIT_CURRENTS_LEFT  10
+
 #define SS_TIDAL_MAX_STEPS 205
+
+#define MAX_SCROLL_MULTI_ON_SCREEN 5
 
 // Dept Store Floor Numbers
 #define DEPT_STORE_FLOORNUM_1F        0
@@ -32,21 +35,20 @@
 #define DEPT_STORE_FLOORNUM_4F        3
 #define DEPT_STORE_FLOORNUM_5F        4
 #define DEPT_STORE_FLOORNUM_6F        5
-#define DEPT_STORE_FLOORNUM_7F       6
-#define DEPT_STORE_FLOORNUM_8F       7
-#define DEPT_STORE_FLOORNUM_9F       8
-#define DEPT_STORE_FLOORNUM_10F      9
+#define DEPT_STORE_FLOORNUM_7F        6
+#define DEPT_STORE_FLOORNUM_8F        7
+#define DEPT_STORE_FLOORNUM_9F        8
+#define DEPT_STORE_FLOORNUM_10F       9
 #define DEPT_STORE_FLOORNUM_11F      10
-#define DEPT_STORE_FLOORNUM_B1F       11
-#define DEPT_STORE_FLOORNUM_B2F       12
-#define DEPT_STORE_FLOORNUM_B3F       13
-#define DEPT_STORE_FLOORNUM_B4F       14
+#define DEPT_STORE_FLOORNUM_B1F      11
+#define DEPT_STORE_FLOORNUM_B2F      12
+#define DEPT_STORE_FLOORNUM_B3F      13
+#define DEPT_STORE_FLOORNUM_B4F      14
 #define DEPT_STORE_FLOORNUM_ROOFTOP  15
 
-#define MAX_SCROLL_MULTI_ON_SCREEN 5
-
-// Lilycove Pokemon Trainer Fan Club
+// Lilycove Pokémon Trainer Fan Club
 #define NUM_TRAINER_FAN_CLUB_MEMBERS  8
+
 #define FANCLUB_GOT_FIRST_FANS 7
 #define FANCLUB_MEMBER1        8
 #define FANCLUB_MEMBER2        9

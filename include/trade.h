@@ -1,4 +1,3 @@
-
 #ifndef GUARD_TRADE_H
 #define GUARD_TRADE_H
 
@@ -50,6 +49,7 @@ struct TradeAnimState {
 extern struct TradeAnimState *gTradeAnim;
 extern struct Mail gTradeMail[PARTY_SIZE];
 extern u8 gSelectedTradeMonPositions[2];
+
 extern const u16 gTradePlatform_Tilemap[];
 
 void CB2_StartCreateTradeMenu(void);

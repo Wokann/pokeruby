@@ -1094,7 +1094,6 @@
 
 #define EC_GROUP(word) ((word) >> EC_MASK_BITS)
 #define EC_INDEX(word) ((word) & EC_MASK_INDEX)
-
 #define EC_WORD(group, index) ((((group) & EC_MASK_GROUP) << EC_MASK_BITS) | ((index) & EC_MASK_INDEX))
 
 #define EC_EMPTY_WORD 0xFFFF

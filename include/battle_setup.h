@@ -13,6 +13,7 @@ struct RematchTrainer
 };
 
 extern const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES];
+
 extern u16 gTrainerBattleOpponent_A;
 
 void BattleSetup_StartWildBattle(void);
@@ -50,7 +51,5 @@ bool32 DoesSomeoneWantRematchIn(u16 mapGroup, u16 mapNum);
 bool32 IsRematchTrainerIn(u16 mapGroup, u16 mapNum);
 bool8 ShouldTryRematchBattle(void);
 bool8 IsTrainerReadyForRematch(void);
-
-void do_choose_name_or_words_screen(void);
 
 #endif // GUARD_BATTLE_SETUP_H
