@@ -259,7 +259,7 @@ static const struct CompressedSpritePalette sSpritePalette_Confetti =
 
 const u8 gText_ContestPlayerNameColor[] = _("{COLOR RED}");
 const u8 gText_ContestNameSeparator[] = _("/");
-const u8 gText_ContestResultsTextWindowStyle[] = _("{SIZE 3}{COLOR_HIGHLIGHT_SHADOW WHITE2 DARK_GRAY LIGHT_BLUE}");
+const u8 gText_ContestResultsTextWindowStyle[] = _("{FONT 3}{COLOR_HIGHLIGHT_SHADOW WHITE2 DARK_GRAY LIGHT_BLUE}");
 
 static void InitContestResultsDisplay(void)
 {
