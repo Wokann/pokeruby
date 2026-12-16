@@ -33,19 +33,19 @@ SlateportCity_OceanicMuseum_1F_EventScript_PayEntranceFee:: @ 8155B06
 	msgbox SlateportCity_OceanicMuseum_1F_Text_WouldYouLikeToEnter, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, SlateportCity_OceanicMuseum_1F_EventScript_CheckMoneyForFee
 	closemessage
-	hidemoneybox 0, 0
+	hidemoneybox
 	applywaitmovement LOCALID_PLAYER, SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter
 	releaseall
 	end
 
 SlateportCity_OceanicMuseum_1F_EventScript_CheckMoneyForFee:: @ 8155B2D
-	checkmoney 50, FALSE
+	checkmoney 50
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney
-	removemoney 50, FALSE
-	updatemoneybox 0, 0
+	removemoney 50
+	updatemoneybox
 	msgbox SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself, MSGBOX_DEFAULT
 	setvar VAR_SLATEPORT_MUSEUM_1F_STATE, 1
-	hidemoneybox 0, 0
+	hidemoneybox
 	releaseall
 	end
 
@@ -53,7 +53,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney:: @ 8155B5A
 	goto_if_unset FLAG_DELIVERED_DEVON_GOODS, SlateportCity_OceanicMuseum_1F_EventScript_AllowEntranceAnyway
 	msgbox SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney, MSGBOX_DEFAULT
 	closemessage
-	hidemoneybox 0, 0
+	hidemoneybox
 	applywaitmovement LOCALID_PLAYER, SlateportCity_OceanicMuseum_1F_Movement_PushPlayerBackFromCounter
 	releaseall
 	end
@@ -61,7 +61,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_NotEnoughMoney:: @ 8155B5A
 SlateportCity_OceanicMuseum_1F_EventScript_AllowEntranceAnyway:: @ 8155B7B
 	msgbox SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup, MSGBOX_DEFAULT
 	setvar VAR_SLATEPORT_MUSEUM_1F_STATE, 1
-	hidemoneybox 0, 0
+	hidemoneybox
 	releaseall
 	end
 

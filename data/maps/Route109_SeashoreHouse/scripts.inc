@@ -40,32 +40,32 @@ Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop:: @ 8160E36
 	msgbox Route109_SeashoreHouse_Text_WantToBuySodaPop, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route109_SeashoreHouse_EventScript_BuySodaPop
 	msgbox Route109_SeashoreHouse_Text_ThatsTooBad, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
 Route109_SeashoreHouse_EventScript_BuySodaPop:: @ 8160E5A
-	checkmoney 300, FALSE
+	checkmoney 300
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_NotEnoughMoney
 	checkitemspace ITEM_SODA_POP
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_NotEnoughSpace
 	msgbox Route109_SeashoreHouse_Text_HereYouGo, MSGBOX_DEFAULT
-	removemoney 300, FALSE
-	updatemoneybox 0, 0
+	removemoney 300
+	updatemoneybox
 	giveitem ITEM_SODA_POP
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
 Route109_SeashoreHouse_EventScript_NotEnoughMoney:: @ 8160E9E
 	msgbox Route109_SeashoreHouse_Text_NotEnoughMoney, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
 Route109_SeashoreHouse_EventScript_NotEnoughSpace:: @ 8160EAB
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 

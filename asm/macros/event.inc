@@ -1133,7 +1133,7 @@
 	.endm
 
 	@ Hides the secondary box spawned by showmoney.
-	.macro hidemoneybox x:req, y:req
+	.macro hidemoneybox x=0, y=0
 	.byte SCR_OP_HIDEMONEYBOX
 	.byte \x
 	.byte \y
@@ -1141,7 +1141,7 @@
 
 	@ Updates the window created by showmoneybox using x and y.
 	@ If 'disable' is set to anything but 0 then this command does nothing.
-	.macro updatemoneybox x:req, y:req, disable=0
+	.macro updatemoneybox x=0, y=0, disable=0
 	.byte SCR_OP_UPDATEMONEYBOX
 	.byte \x
 	.byte \y

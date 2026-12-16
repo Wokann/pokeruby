@@ -45,15 +45,15 @@ MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault500::
 MauvilleCity_GameCorner_EventScript_Buy50Coins:: @ 8156AAE
 	checkcoins VAR_TEMP_1
 	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1 - 50), MauvilleCity_GameCorner_EventScript_NoRoomForCoins
-	checkmoney COINS_PRICE_50, FALSE
+	checkmoney COINS_PRICE_50
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NotEnoughMoney
 	addcoins 50
-	removemoney COINS_PRICE_50, FALSE
-	updatemoneybox 0, 0
+	removemoney COINS_PRICE_50
+	updatemoneybox
 	updatecoinsbox 0, 5
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	hidecoinsbox 0, 5
 	release
 	end
@@ -61,15 +61,15 @@ MauvilleCity_GameCorner_EventScript_Buy50Coins:: @ 8156AAE
 MauvilleCity_GameCorner_EventScript_Buy500Coins:: @ 8156AF0
 	checkcoins VAR_TEMP_1
 	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1 - 500), MauvilleCity_GameCorner_EventScript_NoRoomForCoins
-	checkmoney COINS_PRICE_500, FALSE
+	checkmoney COINS_PRICE_500
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NotEnoughMoney
 	addcoins 500
-	removemoney COINS_PRICE_500, FALSE
-	updatemoneybox 0, 0
+	removemoney COINS_PRICE_500
+	updatemoneybox
 	updatecoinsbox 0, 5
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	hidecoinsbox 0, 5
 	release
 	end
@@ -81,21 +81,21 @@ MauvilleCity_GameCorner_EventScript_NeedCoinCase:: @ 8156B32
 
 MauvilleCity_GameCorner_EventScript_NotEnoughMoney:: @ 8156B3C
 	msgbox MauvilleCity_GameCorner_Text_DontHaveEnoughMoney, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	hidecoinsbox 0, 5
 	release
 	end
 
 MauvilleCity_GameCorner_EventScript_CancelBuyCoins:: @ 8156B4C
 	msgbox MauvilleCity_GameCorner_Text_DontNeedCoinsThen, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	hidecoinsbox 0, 5
 	release
 	end
 
 MauvilleCity_GameCorner_EventScript_NoRoomForCoins:: @ 8156B5C
 	msgbox MauvilleCity_GameCorner_Text_CoinCaseIsFull, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	hidecoinsbox 0, 5
 	release
 	end

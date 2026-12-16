@@ -18,37 +18,37 @@ MtChimney_EventScript_LavaCookieLady:: @ 815CF95
 	showmoneybox 0, 0
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_DeclineLavaCookie
-	checkmoney 200, FALSE
+	checkmoney 200
 	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_NotEnoughMoney
 	msgbox MtChimney_Text_ThankYouDear, MSGBOX_DEFAULT
 	checkitemspace ITEM_LAVA_COOKIE
 	call_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RemoveMoney
 	giveitem ITEM_LAVA_COOKIE
 	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_BagIsFull
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
 MtChimney_EventScript_BagIsFull:: @ 815CFF3
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
 MtChimney_EventScript_RemoveMoney:: @ 815D000
-	removemoney 200, FALSE
-	updatemoneybox 0, 0
+	removemoney 200
+	updatemoneybox
 	return
 
 MtChimney_EventScript_DeclineLavaCookie:: @ 815D00B
 	msgbox MtChimney_Text_OhFineThen, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
 MtChimney_EventScript_NotEnoughMoney:: @ 815D018
 	msgbox MtChimney_Text_YouveNotGotTheMoney, MSGBOX_DEFAULT
-	hidemoneybox 0, 0
+	hidemoneybox
 	release
 	end
 
