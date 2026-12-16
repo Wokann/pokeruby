@@ -402,7 +402,7 @@ static void CursorCb_Switch(u8 taskId)
 {
     Menu_DestroyCursor();
     ePartyMenu.twoMonActionCallback = SwitchSelectedMons;
-    ePartyMenu.array[53553] = 1;
+    ePartyMenu2.pmTwoMonActionPromptTextId = PARTY_MSG_MOVE_TO_WHERE;
     DoPokemonMenu_Switch(taskId);
 }
 

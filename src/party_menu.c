@@ -76,6 +76,27 @@ static void Task_SlideSelectedSlotsOnscreenMainAndWide(u8 taskId);
 static void Task_SlideSelectedSlotsOnscreenWide(u8 taskId);
 static void Task_SwitchPartyMon(u8 taskId);
 static void Task_PrintAndWaitForText(u8 taskId);
+static void Task_SwitchItemsYesNo(u8 taskId);
+static void Task_SendMailToPCYesNo(u8 taskId);
+static void TryUsePPItem(u8 taskId);
+static void Task_LearnedMove(u8 taskId);
+static void Task_ReplaceMoveYesNo(u8 taskId);
+static void Task_DoLearnedMoveFanfareAfterText(u8 taskId);
+static void Task_TryLearningNextMove(u8 taskId);
+static void Task_HandleReplaceMoveYesNoInput(u8 taskId);
+static void Task_ShowSummaryScreenToForgetMove(u8 taskId);
+static void StopLearningMovePrompt(u8 taskId);
+static void Task_PartyMenuReplaceMove(u8 taskId);
+static void Task_StopLearningMoveYesNo(u8 taskId);
+static void Task_HandleStopLearningMoveYesNoInput(u8 taskId);
+static void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon);
+static void Task_DisplayLevelUpStatsPg1(u8 taskId);
+static void DisplayLevelUpStatsPg1(u8 taskId);
+static void Task_DisplayLevelUpStatsPg2(u8 taskId);
+static void DisplayLevelUpStatsPg2(u8 taskId);
+static void Task_TryLearnNewMoves(u8 taskId);
+static void UseSacredAsh(u8 taskId);
+static void Task_SacredAshLoop(u8 taskId);
 static void Task_FinishPartyMenuMoveLearning(u8 taskId);
 static void ClearPartyMenuMonText(u8 monIndex);
 static void Task_SlideSelectedSlotsOffscreenMainAndWide(u8 taskId);
@@ -2664,7 +2685,7 @@ void Task_HandleSwitchItemsYesNoInput(u8 taskId)
     gTasks[taskId].func = Task_UpdateHeldItemSpriteAndResumeParent;
 }
 
-void Task_SwitchItemsYesNo(u8 taskId)
+static void Task_SwitchItemsYesNo(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -2823,7 +2844,7 @@ void Task_HandleSendMailToPCYesNoInput(u8 taskId)
     }
 }
 
-void Task_SendMailToPCYesNo(u8 taskId)
+static void Task_SendMailToPCYesNo(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -2898,7 +2919,7 @@ void Task_TryLearnTMMove(u8 taskId)
     }
 }
 
-void Task_LearnedMove(u8 taskId)
+static void Task_LearnedMove(u8 taskId)
 {
     StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
     StringExpandPlaceholders(gStringVar4, gText_PkmnLearnedMove3);
@@ -2909,7 +2930,7 @@ void Task_LearnedMove(u8 taskId)
     gTasks[taskId].func = Task_DoLearnedMoveFanfareAfterText;
 }
 
-void Task_DoLearnedMoveFanfareAfterText(u8 taskId)
+static void Task_DoLearnedMoveFanfareAfterText(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -2955,7 +2976,7 @@ void Task_TryLearningNextMoveAfterText(u8 taskId)
     }
 }
 
-void Task_ReplaceMoveYesNo(u8 taskId)
+static void Task_ReplaceMoveYesNo(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -2964,7 +2985,7 @@ void Task_ReplaceMoveYesNo(u8 taskId)
     }
 }
 
-void Task_HandleReplaceMoveYesNoInput(u8 taskId)
+static void Task_HandleReplaceMoveYesNoInput(u8 taskId)
 {
     s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -2993,7 +3014,7 @@ void Task_WaitFadeAndShowSummaryScreenToForgetMove(u8 taskId)
     }
 }
 
-void Task_ShowSummaryScreenToForgetMove(u8 taskId)
+static void Task_ShowSummaryScreenToForgetMove(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -3021,7 +3042,7 @@ void Task_DisplayPartyMenuForgotMoveMessage(u8 taskId)
     }
 }
 
-void Task_PartyMenuReplaceMove(u8 taskId)
+static void Task_PartyMenuReplaceMove(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -3044,7 +3065,7 @@ void Task_ReturnToPartyMenuAndStopLearningMove(u8 taskId)
     }
 }
 
-void StopLearningMovePrompt(u8 taskId)
+static void StopLearningMovePrompt(u8 taskId)
 {
     Menu_EraseWindowRect(23, 8, DISPLAY_TILE_WIDTH - 1, 13);
     StringCopy(gStringVar2, gMoveNames[gPartyMenu.moveToLearn]);
@@ -3053,7 +3074,7 @@ void StopLearningMovePrompt(u8 taskId)
     gTasks[taskId].func = Task_StopLearningMoveYesNo;
 }
 
-void Task_StopLearningMoveYesNo(u8 taskId)
+static void Task_StopLearningMoveYesNo(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -3062,7 +3083,7 @@ void Task_StopLearningMoveYesNo(u8 taskId)
     }
 }
 
-void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
+static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
 {
     s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -3410,7 +3431,7 @@ void ItemUseCB_SacredAsh(u8 taskId, u16 itemId, TaskFunc task)
     UseSacredAsh(taskId);
 }
 
-void UseSacredAsh(u8 taskId)
+static void UseSacredAsh(u8 taskId)
 {
     u8 taskId2;
 
@@ -3452,7 +3473,7 @@ void UseSacredAsh(u8 taskId)
     }
 }
 
-void Task_SacredAshLoop(u8 taskId)
+static void Task_SacredAshLoop(u8 taskId)
 {
     if (ePartyMenu2.pmSacredAshRestoreInProgress == 1)
     {
@@ -3580,7 +3601,7 @@ void ReturnToUseOnWhichMon(u8 taskId)
     DestroyTask(taskId);
 }
 
-void TryUsePPItem(u8 taskId)
+static void TryUsePPItem(u8 taskId)
 {
     u16 move = MOVE_NONE;
 
@@ -3685,7 +3706,7 @@ void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task)
     }
 }
 
-void Task_DisplayLevelUpStatsPg1(u8 taskId)
+static void Task_DisplayLevelUpStatsPg1(u8 taskId)
 {
     if (WaitFanfare(0) && gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -3698,7 +3719,7 @@ void Task_DisplayLevelUpStatsPg1(u8 taskId)
     }
 }
 
-void Task_DisplayLevelUpStatsPg2(u8 taskId)
+static void Task_DisplayLevelUpStatsPg2(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
@@ -3708,7 +3729,7 @@ void Task_DisplayLevelUpStatsPg2(u8 taskId)
     }
 }
 
-void DisplayLevelUpStatsPg1(u8 taskId)
+static void DisplayLevelUpStatsPg1(u8 taskId)
 {
     u8 i;
 
@@ -3757,7 +3778,7 @@ void DisplayLevelUpStatsPg1(u8 taskId)
     }
 }
 
-void DisplayLevelUpStatsPg2(u8 taskId)
+static void DisplayLevelUpStatsPg2(u8 taskId)
 {
     u8 i;
 
@@ -3784,7 +3805,7 @@ void DisplayLevelUpStatsPg2(u8 taskId)
     }
 }
 
-void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon)
+static void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon)
 {
     u8 statusAndPkrs = GetMonAilment(pokemon);
     u8 icon;
@@ -3802,7 +3823,7 @@ void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon)
     ePartyMenu2.backgroundRedrawState = 2;
 }
 
-void Task_TryLearnNewMoves(u8 taskId)
+static void Task_TryLearnNewMoves(u8 taskId)
 {
     if (WaitFanfare(0))
     {
@@ -3862,7 +3883,7 @@ void Task_TryLearnNewMoves(u8 taskId)
     }
 }
 
-void Task_TryLearningNextMove(u8 taskId)
+static void Task_TryLearningNextMove(u8 taskId)
 {
     u16 learnedMove;
     u16 evolutionSpecies;
