@@ -352,7 +352,7 @@ static const struct SubspriteTable sStatusSummaryBar_SubspriteTable_Exit[] =
 };
 
 // unused dakuten/handakuten tiles
-const u8 gUnusedDakuten[] = INCBIN_U8("graphics/unused/dakuten.4bpp");
+static const u8 UNUSED sUnusedStatusSummary[] = INCGFX_U8("graphics/battle_interface/unused_status_summary.png", ".4bpp");
 
 static const struct CompressedSpriteSheet sStatusSummaryBarSpriteSheets[2] =
 {
