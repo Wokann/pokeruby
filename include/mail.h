@@ -5,10 +5,10 @@
 
 #define IS_ITEM_MAIL(itemId) ((itemId) >= ITEM_ORANGE_MAIL && (itemId) <= ITEM_RETRO_MAIL)
 
-// mail.h
+// mail.c
 void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText);
 
-// mail_data.h
+// mail_data.c
 void ClearAllMail(void);
 void ClearMail(struct Mail *mail);
 bool8 MonHasMail(struct Pokemon *mon);

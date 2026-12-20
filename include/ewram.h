@@ -94,7 +94,7 @@ extern u8 gSharedMem[];
 #define sReelTimeGfxPtr                 (&gSharedMem[0x13200])
 #define sEvoInfo                        ((*(struct EvoInfo*)(gSharedMem + 0x14800)))
 
-// roulette_gfx.c
+// roulette.c
 #define ewram17000                      (&gSharedMem[0x17000])
 #define ewram17E00                      ((u16 *)(gSharedMem + 0x17E00))
 #define ewram18000                      ((u16 *)(gSharedMem + 0x18000)) // also: shop.c, battle_anim.c

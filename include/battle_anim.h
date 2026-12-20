@@ -284,29 +284,32 @@ void AnimWeatherBallDown(struct Sprite *sprite);
 void HandleIntroSlide(u8 environment);
 void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock);
 
+// battle_anim_status_effects.c
 void LaunchStatusAnimation(u8 battler, u8 statusAnimId);
+
+// battle_anim_utility_funcs.c
 void InitStatsChangeAnimation(u8 taskId);
+
+// battle_anim_normal.c
 u32 UnpackSelectedBattlePalettes(s16 selector);
 
-// battle/anim/thought.c
+// battle_anim_effects_1.c
 void SetSpriteNextToMonHead(u8 battler, struct Sprite *sprite);
 
-// battle/anim/energy_wave.c
+// battle_anim_water.c
 extern const union AnimCmd *const gAnims_WaterMudOrb[];
 
-// battle/anim/fire_2.c
+// battle_anim_fire.c
 extern const union AnimCmd *const gAnims_BasicFire[];
 
-// battle/anim/leaf.c
+// battle_anim_effects_1.c
 void AnimMoveTwisterParticle(struct Sprite *sprite);
 
-// battle/anim/sonic.c
+// battle_anim_effects_2.c
 extern const union AffineAnimCmd *const gGrowingRingAffineAnimTable[];
-
-// battle/anim/kiss_fountain.c
 void AnimParticleBurst(struct Sprite *sprite);
 
-// battle/anim/water.c
+// battle_anim_water.c
 extern const union AnimCmd *const gAnims_WaterBubble[];
 void AnimWaterPulseRing(struct Sprite *sprite);
 
@@ -318,12 +321,14 @@ extern const union AnimCmd *const gAnims_SmallBubblePair[];
 
 // battle_anim_normal.c
 extern const struct SpriteTemplate gWaterHitSplatSpriteTemplate;
+
+// battle_anim_utility_funcs.c
 void StartMonScrollingBgMask(u8 taskId, int UNUSED unused, u16 scrollSpeed, u8 battler, bool8 includePartner, u8 numFadeSteps, u8 fadeStepDelay, u8 duration, const u32 *gfx, const u32 *tilemap, const u32 *palette);
 
-// battle/anim/ground.c
+// battle_anim_ground.c
 void AnimTask_HorizontalShake(u8 taskId);
 
-// battle/anim/dark.c
+// battle_anim_dark.c
 extern const union AffineAnimCmd *const gAffineAnims_Bite[];
 
 // battle_anim_flying.c
