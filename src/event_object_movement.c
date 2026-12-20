@@ -1704,10 +1704,12 @@ void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
 #undef i
 
     objectEvent = &gObjectEvents[objectEventId];
-    asm("":::"r5");
     subspriteTables = NULL;
-    graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
-    spriteFrameImage.size = graphicsInfo->size;
+    do
+    {
+        graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
+        spriteFrameImage.size = graphicsInfo->size;
+    } while (0);
     CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(objectEvent->graphicsId, objectEvent->movementType, &spriteTemplate, &subspriteTables);
     spriteTemplate.images = &spriteFrameImage;
     *(u16 *)&spriteTemplate.paletteTag = TAG_NONE;

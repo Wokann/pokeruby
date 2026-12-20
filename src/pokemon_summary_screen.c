@@ -2568,13 +2568,14 @@ static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *mon, u8 lef
         return;
     }
 
-    if (!DoesMonOTMatchOwner(mon))
+    do
     {
-        Menu_PrintText(gText_PeculiarEggTrade, left, top);
-        return;
-    }
-
-    asm(""); // needed to match for some reason
+        if (!DoesMonOTMatchOwner(mon))
+        {
+            Menu_PrintText(gText_PeculiarEggTrade, left, top);
+            return;
+        }
+    } while (0);
 
     if (locationMet == METLOC_SPECIAL_EGG)
     {

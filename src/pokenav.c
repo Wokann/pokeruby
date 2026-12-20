@@ -1385,39 +1385,39 @@ bool8 PrintTrainerEyesDescriptionStep(void)
     gPokenavState->loadState = 0;
     BasicInitMenuWindow(&gPokenavListWindowTemplate);
     tilemapRow = (gPokenavState->listTilemapRow + 2 + gPokenavState->trainerEyesRowStep * 2) & 0x1F;
-#ifndef NONMATCHING
-    asm("":::"r2"); // fakematch
-#endif //NONMATCHING
-    switch (gPokenavState->trainerEyesRowStep)
+    do
     {
-    default:
-        return FALSE;
-    case CHECK_PAGE_ROW_STRATEGY_TITLE:
-        Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_Strategy, 0x61, tilemapRow * 8, 0);
-        break;
-    case CHECK_PAGE_ROW_STRATEGY:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_STRATEGY], 0x88, 0);
-        Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
-        break;
-    case CHECK_PAGE_ROW_POKEMON_TITLE:
-        Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_TrainerPokemon, 0x61, tilemapRow * 8, 0);
-        break;
-    case CHECK_PAGE_ROW_POKEMON:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_POKEMON], 0x88, 0);
-        Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
-        break;
-    case CHECK_PAGE_ROW_INTRO_TITLE:
-        Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_SelfIntroduction, 0x61, tilemapRow * 8, 0);
-        break;
-    case CHECK_PAGE_ROW_INTRO_1:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_INTRO_1], 0x88, 0);
-        Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
-        break;
-    case CHECK_PAGE_ROW_INTRO_2:
-        AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_INTRO_2], 0x88, 0);
-        Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
-        return FALSE;
-    }
+        switch (gPokenavState->trainerEyesRowStep)
+        {
+        default:
+            return FALSE;
+        case CHECK_PAGE_ROW_STRATEGY_TITLE:
+            Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_Strategy, 0x61, tilemapRow * 8, 0);
+            break;
+        case CHECK_PAGE_ROW_STRATEGY:
+            AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_STRATEGY], 0x88, 0);
+            Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
+            break;
+        case CHECK_PAGE_ROW_POKEMON_TITLE:
+            Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_TrainerPokemon, 0x61, tilemapRow * 8, 0);
+            break;
+        case CHECK_PAGE_ROW_POKEMON:
+            AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_POKEMON], 0x88, 0);
+            Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
+            break;
+        case CHECK_PAGE_ROW_INTRO_TITLE:
+            Menu_PrintTextPixelCoords(gText_PokenavTrainersEyes_SelfIntroduction, 0x61, tilemapRow * 8, 0);
+            break;
+        case CHECK_PAGE_ROW_INTRO_1:
+            AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_INTRO_1], 0x88, 0);
+            Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
+            break;
+        case CHECK_PAGE_ROW_INTRO_2:
+            AlignStringInMenuWindow(gPokenavState->pokenavTextBuffer, gPokenavState->trainerEyeDescriptionLines[CHECK_PAGE_INTRO_2], 0x88, 0);
+            Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 0x61, tilemapRow * 8, 0);
+            return FALSE;
+        }
+    } while (0);
     gPokenavState->trainerEyesRowStep++;
     return TRUE;
 }
@@ -1801,8 +1801,7 @@ void TruncateTrainerEyesLocationAtControlCode(u8 *text)
 
 void PrintLandmarkNames(void)
 {
-    // FIXME r4/r5 swapped
-    register u8 *printState asm("r5") = sRegionMapLinkLandmarkPrintState;
+    u8 *printState = sRegionMapLinkLandmarkPrintState;
     if (printState[0] == 1)
     {
         const u8 *landmarkName = GetLandmarkName(
@@ -1812,7 +1811,10 @@ void PrintLandmarkNames(void)
 
         if (landmarkName)
         {
-            Menu_PrintTextWithLineClearing(landmarkName, 0x70, 4 * (printState[1] * 4 + 12), 0x78, 1);
+            do
+            {
+                Menu_PrintTextWithLineClearing(landmarkName, 0x70, 4 * (printState[1] * 4 + 12), 0x78, 1);
+            } while (0);
             if (++printState[1] != 4)
                 return;
         }

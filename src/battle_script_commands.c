@@ -6984,28 +6984,29 @@ void Cmd_metronome(void)
         if (*debugNextMove == MOVE_NONE)
             *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
         gCurrentMove = *debugNextMove;
-        if (gBattleMons[gBattlerAttacker].moves[2] < gBattleMons[gBattlerAttacker].moves[3])
+        do
         {
-            if (*debugNextMove == gBattleMons[gBattlerAttacker].moves[3])
-                *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
+            if (gBattleMons[gBattlerAttacker].moves[2] < gBattleMons[gBattlerAttacker].moves[3])
+            {
+                if (*debugNextMove == gBattleMons[gBattlerAttacker].moves[3])
+                    *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
+                else
+                    (*debugNextMove)++;
+            }
             else
-                (*debugNextMove)++;
-        }
-        else
-        {
-            asm("":::"r4"); // Force correct register use
-            if (*debugNextMove == MOVES_COUNT - 1)
-                *debugNextMove = 1;
-            else if (*debugNextMove == gBattleMons[gBattlerAttacker].moves[3])
-                *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
-            else
-                (*debugNextMove)++;
-        }
-        gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
-        asm("":::"r5"); // Force correct register use
-        gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
-        gHitMarker |= HITMARKER_NO_PPDEDUCT;
-        gBattlerTarget = GetMoveTarget(gCurrentMove, NO_TARGET_OVERRIDE);
+            {
+                if (*debugNextMove == MOVES_COUNT - 1)
+                    *debugNextMove = 1;
+                else if (*debugNextMove == gBattleMons[gBattlerAttacker].moves[3])
+                    *debugNextMove = gBattleMons[gBattlerAttacker].moves[2];
+                else
+                    (*debugNextMove)++;
+            }
+            gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
+            gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
+            gHitMarker |= HITMARKER_NO_PPDEDUCT;
+            gBattlerTarget = GetMoveTarget(gCurrentMove, NO_TARGET_OVERRIDE);
+        } while (0);
         return;
     }
 #endif //DEBUG
