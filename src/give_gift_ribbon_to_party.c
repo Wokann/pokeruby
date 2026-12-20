@@ -23,6 +23,7 @@ void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
 
     memcpy(array, sGiftRibbonsMonDataIds, sizeof(sGiftRibbonsMonDataIds));
 
+    // BUG: Indices 7-10 are valid save slots but read past the seven entries in array.
     if (index < GIFT_RIBBONS_COUNT && ribbonId < MAX_GIFT_RIBBON + 1)
     {
         gSaveBlock1.giftRibbons[index] = ribbonId;

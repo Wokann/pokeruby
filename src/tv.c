@@ -1054,6 +1054,7 @@ static void InterviewAfter_PkmnFanClubOpinions(void)
     fanclubOpinions->friendshipHighNybble = GetMonData(&gPlayerParty[monIndex], MON_DATA_FRIENDSHIP, NULL) / 16;
     fanclubOpinions->questionAsked = gSpecialVar_0x8007;
     StringCopy(fanclubOpinions->playerName, gSaveBlock2.playerName);
+    // BUG: This buffer is sized for a player name. A long nickname can spill into words18.
     GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_NICKNAME, fanclubOpinions->nickname);
     fanclubOpinions->species = GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SPECIES, NULL);
     StorePlayerIdInNormalShow((TVShow *)fanclubOpinions);
