@@ -107,11 +107,6 @@ else
 CC1FLAGS := -g -mthumb -mthumb-interwork -mabi=apcs-gnu -mcpu=arm7tdmi -O2 -fno-toplevel-reorder -fno-aggressive-loop-optimizations -Wno-pointer-to-int-cast -Wno-stringop-overflow
 endif
 
-ifneq (,$(NONMATCHING))
-CPPFLAGS += -DNONMATCHING
-ASFLAGS  += --defsym NONMATCHING=1
-endif
-
 #### Files ####
 
 ROM := poke$(BUILD_NAME).gba

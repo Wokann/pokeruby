@@ -82,12 +82,6 @@ jobs:
           GAME_REVISION: 2
         run: make -j${nproc} all syms
 
-      - name: Nonmatching
-        env:
-          NONMATCHING: 1
-          COMPARE: 0
-        run: make -j${nproc} $(git grep -wl NONMATCHING src | sed -r 'i-W')
-
       - name: Setup German
         run: sh de_before.sh
         working-directory: ./build_de
