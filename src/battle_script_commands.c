@@ -7405,8 +7405,8 @@ static void Cmd_tryspiteppreduce(void)
 
 static void Cmd_healpartystatus(void)
 {
-    register u32 zero2 asm("r4") = 0;
-    u32 zero = zero2;
+    u8 monData = STATUS1_NONE;
+    u32 status = monData;
     u8 toHeal = 0;
     if (gCurrentMove == MOVE_HEAL_BELL)
     {
@@ -7446,7 +7446,7 @@ static void Cmd_healpartystatus(void)
         for (i = 0; i < PARTY_SIZE; i++)
         {
             u16 species = GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG);
-            u8 abilityNum = GetMonData(&party[i], MON_DATA_ABILITY_NUM);
+            monData = GetMonData(&party[i], MON_DATA_ABILITY_NUM);
             if (species != 0 && species != SPECIES_EGG)
             {
                 u8 ability;
@@ -7455,7 +7455,10 @@ static void Cmd_healpartystatus(void)
                 else if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE && gBattlerPartyIndexes[gActiveBattler] == i && !(gAbsentBattlerFlags & gBitTable[gActiveBattler]))
                     ability = gBattleMons[gActiveBattler].ability;
                 else
+                {
+                    u8 abilityNum = monData;
                     ability = GetAbilityBySpecies(species, abilityNum);
+                }
                 if (ability != ABILITY_SOUNDPROOF)
                     toHeal |= (1 << i);
             }
@@ -7465,7 +7468,7 @@ static void Cmd_healpartystatus(void)
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SOOTHING_AROMA;
         toHeal = ((1 << PARTY_SIZE) - 1);
-        gBattleMons[gBattlerAttacker].status1 = zero2;
+        gBattleMons[gBattlerAttacker].status1 = status;
 
         gActiveBattler = GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) ^ BIT_FLANK);
         if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE && !(gAbsentBattlerFlags & gBitTable[gActiveBattler]))
@@ -7474,7 +7477,7 @@ static void Cmd_healpartystatus(void)
     }
     //missing check?
     gActiveBattler = gBattlerAttacker;
-    BtlController_EmitSetMonData(B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, toHeal, sizeof(zero), &zero);
+    BtlController_EmitSetMonData(B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, toHeal, sizeof(status), &status);
     MarkBattlerForControllerExec(gActiveBattler);
 
     gBattlescriptCurrInstr++;
