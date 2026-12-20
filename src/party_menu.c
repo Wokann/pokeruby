@@ -2196,7 +2196,6 @@ u16 GetMonHeldItemIconSpriteId(u8 taskId, u8 monIndex)
     return retVal;
 }
 
-// #ifdef NONMATCHING (for grep)
 void SetHeldItemIconVisibility(u8 taskId, u8 monIndex)
 {
     u8 spriteId;
@@ -2209,25 +2208,19 @@ void SetHeldItemIconVisibility(u8 taskId, u8 monIndex)
     }
     else
     {
-        register struct Sprite *sprite asm("r4");
-// sprite2 is required to mimic a failed optimization where r0 would have been loaded at the end of the if statement
-        struct Sprite *sprite2;
-        u8 animNum;
         heldItem = GetMonData(&gPlayerParty[monIndex], MON_DATA_HELD_ITEM);
         if (ItemIsMail(heldItem))
         {
-            sprite = &gSprites[spriteId];
-            sprite2 = sprite; // hack
-            animNum = 1;
+            struct Sprite *sprite = &gSprites[spriteId];
+            StartSpriteAnim(sprite, 1);
+            sprite->invisible = FALSE;
         }
         else
         {
-            sprite = &gSprites[spriteId];
-            sprite2 = sprite; // hack
-            animNum = 0;
+            struct Sprite *sprite = &gSprites[spriteId];
+            StartSpriteAnim(sprite, 0);
+            sprite->invisible = FALSE;
         }
-        StartSpriteAnim(sprite2, animNum);
-        sprite->invisible = FALSE;
     }
 }
 
