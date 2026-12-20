@@ -292,10 +292,13 @@ void Task_DebugSelectEReaderPayload(u8 taskId)
     }
     if (JOY_NEW(A_BUTTON))
     {
-        // TODO: fix this
-        s32 payloadIndex = gTasks[taskId].tPayloadIndex;
-        asm(""::"r"(payloadIndex * 8));
-        gMysteryEventDebugDataSources[payloadIndex].func(gSharedMem + 0x4000);
+        // Direct indexing makes AGBCC load the table before scaling the index.
+        size_t payloadOffset = gTasks[taskId].tPayloadIndex * sizeof(*gMysteryEventDebugDataSources);
+        const struct MysteryEventDebugDataSource *payloads = gMysteryEventDebugDataSources;
+        uintptr_t firstFunc = (uintptr_t)&payloads[0].func;
+        typeof(&payloads[0].func) func = (const void *)(firstFunc + payloadOffset);
+
+        (*func)(gSharedMem + 0x4000);
 
         gMain.state++;
         DestroyTask(taskId);
