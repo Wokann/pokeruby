@@ -1420,14 +1420,14 @@
 	.byte \y
 	.endm
 
-	@ Hides the secondary box spawned by showcoins. It consumes its arguments but doesn't use them.
+	@ Hides the window created by showcoins at the specified coordinates.
 	.macro hidecoinsbox x:req, y:req
 	.byte SCR_OP_HIDECOINSBOX
 	.byte \x
 	.byte \y
 	.endm
 
-	@ Updates the secondary box spawned by showcoins. It consumes its arguments but doesn't use them.
+	@ Updates the window created by showcoins at the specified coordinates.
 	.macro updatecoinsbox x:req, y:req
 	.byte SCR_OP_UPDATECOINSBOX
 	.byte \x
