@@ -2988,7 +2988,6 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            asm("");
             SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         return;
@@ -3007,16 +3006,18 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
             gTasks[taskId].data[3] = 1;
             ShowDebugFlyingMonYesNoCursor(1);
         }
-        else if (JOY_NEW(A_BUTTON))
+        else
         {
-            PlaySE(SE_SELECT);
-            if (gTasks[taskId].data[3] == 0)
-                ReadDebugDataFromFlash(31, gDebugFlyingMonSpriteOffsets, (NUM_SPECIES - 1));
-            SetDebugFlyingMonEditorMenuState(taskId, 1);
-        }
-        else if (JOY_NEW(B_BUTTON))
-        {
-            PlaySE(SE_SELECT);
+            if (JOY_NEW(A_BUTTON))
+            {
+                PlaySE(SE_SELECT);
+                if (gTasks[taskId].data[3] == 0)
+                    ReadDebugDataFromFlash(31, gDebugFlyingMonSpriteOffsets, (NUM_SPECIES - 1));
+            }
+            else if (JOY_NEW(B_BUTTON))
+                PlaySE(SE_SELECT);
+            else
+                break;
             SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
         break;
