@@ -341,7 +341,7 @@
 #define STAT_CHANGE_CANT_PREVENT     (1 << 3)
 
 // stat flags for Cmd_playstatchangeanimation
-#define BIT_HP                      (1 << 0)
+// Bit 0 (STAT_HP) has no stat change animation.
 #define BIT_ATK                     (1 << 1)
 #define BIT_DEF                     (1 << 2)
 #define BIT_SPEED                   (1 << 3)
