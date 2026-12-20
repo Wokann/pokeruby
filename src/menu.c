@@ -436,7 +436,7 @@ static u8 DrawMenuActionGridWindow(u8 left, u8 top, u8 itemCount, const struct M
 {
     u8 i;
     u8 maxWidth;
-    s32 height;
+    u32 shiftedBottom;
 
     for (i = 0; i < 7; i++)
         sMenu.columnXCoords[i] = 0;
@@ -458,28 +458,26 @@ static u8 DrawMenuActionGridWindow(u8 left, u8 top, u8 itemCount, const struct M
 
     sMenu.columnXCoords[columns]--;
 
+    // Keep height local to each branch and truncate after the branches join to match agbcc.
     if (!((itemCount / 2) < columns || (itemCount % 2 != 0))
      || columns == 1
      || columns == itemCount)
     {
-        height = 2 * (itemCount / columns) + 1;
+        s32 height = 2 * (itemCount / columns) + 1;
+        shiftedBottom = (u32)((s8)top + height) << 24;
     }
     else
     {
-        height = 2 * ((itemCount / columns) + 1) + 1;
+        s32 height = 2 * ((itemCount / columns) + 1) + 1;
+        shiftedBottom = (u32)((s8)top + height) << 24;
     }
 
     {
-        // TODO: Make this code less hideous but still match the original asm.
         u8 right;
         u8 bottom;
         u32 totalWidth;
-        register s32 bottomCoord asm("r1");
 
-        bottomCoord = (s8)top + height;
-        bottomCoord = bottomCoord << 24;
-        asm("" ::: "r3");
-        bottom = bottomCoord >> 24;
+        bottom = shiftedBottom >> 24;
 
         totalWidth = (sMenu.columnXCoords[columns] + 1);
         right = left + totalWidth;
