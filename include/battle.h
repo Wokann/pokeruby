@@ -227,18 +227,17 @@ struct BattleResults
     u8 playerMonWasDamaged:1; // 0x5
     u8 usedMasterBall:1;      // 0x5
     u16 playerMon1Species;         // 0x6
-    u8 playerMon1Name[POKEMON_NAME_LENGTH];       // 0x8
-    u8 unk12; // unused
+    u8 playerMon1Name[POKEMON_NAME_LENGTH + 1];   // 0x8
     u8 battleTurnCounter;     // 0x13
-    u8 playerMon2Name[POKEMON_NAME_LENGTH];       // 0x14
-    u8 filler1E[2];
+    u8 playerMon2Name[POKEMON_NAME_LENGTH + 1];   // 0x14
+    u8 filler1F;
     u16 lastOpponentSpecies;  // 0x20
     u16 lastUsedMovePlayer;         // 0x22
     u16 lastUsedMoveOpponent;         // 0x24
     u16 playerMon2Species;      // 0x26
     u16 caughtMonSpecies;           // 0x28
-    u8 caughtMonNick[POKEMON_NAME_LENGTH];        // 0x2A
-    u8 filler34[2];
+    u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];    // 0x2A
+    u8 filler35;
     u8 catchAttempts[POKEBALL_COUNT - 1]; // Master Ball has its own flag.
 };
 

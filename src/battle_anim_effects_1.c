@@ -661,8 +661,7 @@ BSS_DATA struct {
     s16 targetX;
     s16 targetY;
 } gFrenzyPlantRootData;
-BSS_DATA u16 gUnusedOverheatData[6];
-BSS_DATA u32 filler_0300073c;
+BSS_DATA u16 gUnusedOverheatData[7];
 
 // roots
 // Used by Ingrain and Frenzy Plant.
