@@ -5454,36 +5454,30 @@ static void Task_AnimateAudience(u8 taskId)
 {
     if (gTasks[taskId].tDelay++ > 6)
     {
-#ifndef NONMATCHING
-        register struct Task *task asm("r0");
-        u32 taskIdTimes4 = taskId * 4;
-#endif
+        struct Task *task;
+        // Keep the offset copy separate from the addition for AGBCC.
+        u32 scaledId = taskId * 4;
+        u32 offset;
 
         gTasks[taskId].tDelay = 0;
         if (gTasks[taskId].tFrame == 0)
         {
             DmaCopy32Defvars(3, eContestAudienceFrame2_Gfx, BG_SCREEN_ADDR(4), 0x1000);
+            offset = (u16)scaledId;
         }
         else
         {
             DmaCopy32Defvars(3, eUnzippedContestAudience_Gfx, BG_SCREEN_ADDR(4), 0x1000);
-            gTasks[taskId].tCycles++;
+            do
+            {
+                gTasks[taskId].tCycles++;
+                offset = scaledId;
+            } while (0);
         }
 
-#ifdef NONMATCHING
-        gTasks[taskId].tFrame ^= 1;
-        if (gTasks[taskId].tCycles == 9)
-#else
-        // Why won't this match the normal way?
-        asm("add %0, %1, #0\n\t"
-            "add %0, %3\n\t"
-            "lsl %0, #3\n\t"
-            "add %0, %2\n\t"
-        : "=r"(task):"r"(taskIdTimes4),"r"(gTasks),"r"(taskId));
-
+        task = (struct Task *)((u8 *)&gTasks + ((offset + taskId) << 3));
         task->tFrame ^= 1;
         if (task->tCycles == 9)
-#endif
         {
             eContest.animatingAudience = FALSE;
             DestroyTask(taskId);
