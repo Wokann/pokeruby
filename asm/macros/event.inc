@@ -361,7 +361,8 @@
 	.byte SCR_OP_WAITFANFARE
 	.endm
 
-	@ Plays the specified (song_number) song. The byte is apparently supposed to be 0x00.
+	@ Plays the specified song. If save_song is TRUE, the
+	@ specified song will be saved as if savebgm was called with it.
 	.macro playbgm song:req, save_song:req
 	.byte SCR_OP_PLAYBGM
 	.2byte \song
@@ -590,8 +591,9 @@
 		.endif
 	.endm
 
-	@ Attempts to hide the specified (index) Object event on the specified map, by setting its visibility flag if it has a valid one. If the Object does not have a valid visibility flag, this command does nothing.
-	@ If no map is specified, then the current map is used
+	@ Attempts to despawn the specified (localId) object on the specified map.
+	@ It also sets the object's visibility flag if it has one.
+	@ If no map is specified, then the current map is used.
 	.macro removeobject localId:req, map
 		.ifb \map
 			.byte SCR_OP_REMOVEOBJECT
@@ -603,7 +605,8 @@
 		.endif
 	.endm
 
-	@ Unsets the specified (index) Object's visibility flag on the specified (map_group, map_num) map if it has a valid one. If the Object does not have a valid visibility flag, this command does nothing.
+	@ Attempts to spawn the specified (localId) object the specified map.
+	@ Note that unlike removeobject this does not modify the object's flag.
 	@ If no map is specified, then the current map is used.
 	.macro addobject localId:req, map
 		.ifb \map
@@ -661,7 +664,7 @@
 	.byte \direction
 	.endm
 
-	@ If the Trainer flag for Trainer index is not set, this command does absolutely nothing.
+	@ Configures the arguments for a trainer battle, then jumps to the appropriate script in scripts/trainer_battle.inc
 	.macro trainerbattle type:req, trainer:req, local_id:req, pointer1:req, pointer2, pointer3, pointer4
 	.byte SCR_OP_TRAINERBATTLE
 	.byte \type
@@ -1000,7 +1003,8 @@
 	.2byte \slot
 	.endm
 
-	@ Writes the name of the item at index item to the specified buffer. If the specified index is larger than the number of items in the game (0x176), the name of item 0 ("????????") is buffered instead.
+	@ Writes the name of the specified item to the specified buffer. If itemId is >= ITEMS_COUNT,
+	@ then the name of ITEM_NONE ("????????") is buffered instead.
 	.macro bufferitemname stringVarId:req, item:req
 	.byte SCR_OP_BUFFERITEMNAME
 	stringvar \stringVarId
