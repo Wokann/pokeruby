@@ -190,7 +190,7 @@ extern u16 gPartyMenuItemId;
 union BattleMessageOrPartyOrder
 {
     struct BattleMsgData *battleMsgData;
-    u8 selectedOrder[FRONTIER_PARTY_SIZE];
+    u8 selectedOrder[BATTLE_TOWER_PARTY_SIZE];
 };
 
 extern union BattleMessageOrPartyOrder gBattleMessageOrPartyOrder;

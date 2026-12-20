@@ -376,8 +376,8 @@ void ShowBattleTowerRecords(void)
     {
         Menu_PrintChar(CHAR_HYPHEN, i, 10);
     }
-    TowerPrintPrevOrCurrentStreak(FRONTIER_LVL_50, 10, 6);
-    TowerPrintRecordStreak(FRONTIER_LVL_50, 10, 8);
-    TowerPrintPrevOrCurrentStreak(FRONTIER_LVL_100, 10, 12);
-    TowerPrintRecordStreak(FRONTIER_LVL_100, 10, 14);
+    TowerPrintPrevOrCurrentStreak(BATTLE_TOWER_LVL_50, 10, 6);
+    TowerPrintRecordStreak(BATTLE_TOWER_LVL_50, 10, 8);
+    TowerPrintPrevOrCurrentStreak(BATTLE_TOWER_LVL_100, 10, 12);
+    TowerPrintRecordStreak(BATTLE_TOWER_LVL_100, 10, 14);
 }

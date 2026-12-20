@@ -3,7 +3,7 @@
 #include "international_string_util.h"
 #include "shop.h"
 #include "battle_tower.h"
-#include "constants/battle_frontier.h"
+#include "constants/battle_tower.h"
 #include "contest.h"
 #include "contest_painting.h"
 #include "data.h"
@@ -932,8 +932,8 @@ static void InterviewAfter_BravoTrainerBattleTowerProfile(void)
     bravoTrainerTower->defeatedSpecies = gSaveBlock2.battleTower.defeatedBySpecies;
     bravoTrainerTower->numFights = GetCurrentBattleTowerWinStreak(gSaveBlock2.battleTower.lastStreakLevelType);
     bravoTrainerTower->wonTheChallenge = gSaveBlock2.battleTower.battleOutcome;
-    if (gSaveBlock2.battleTower.lastStreakLevelType == FRONTIER_LVL_50)
-        bravoTrainerTower->btLevel = FRONTIER_MAX_LEVEL_50;
+    if (gSaveBlock2.battleTower.lastStreakLevelType == BATTLE_TOWER_LVL_50)
+        bravoTrainerTower->btLevel = BATTLE_TOWER_MAX_LEVEL_50;
     else
         bravoTrainerTower->btLevel = MAX_LEVEL;
     bravoTrainerTower->interviewResponse = gSpecialVar_0x8004;
@@ -2677,7 +2677,7 @@ static void DoTVShowBravoTrainerBattleTower(void)
     case BRAVOTOWER_STATE_INTRO:
         TVShowConvertInternationalString(gStringVar1, bravoTrainerTower->playerName, bravoTrainerTower->playerLanguage);
         StringCopy(gStringVar2, gSpeciesNames[bravoTrainerTower->species]);
-        if (bravoTrainerTower->numFights >= FRONTIER_STAGES_PER_CHALLENGE)
+        if (bravoTrainerTower->numFights >= BATTLE_TOWER_STAGES_PER_CHALLENGE)
             sTVShowState = BRAVOTOWER_STATE_NEW_RECORD;
         else
             sTVShowState = BRAVOTOWER_STATE_LOST;

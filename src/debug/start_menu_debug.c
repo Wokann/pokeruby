@@ -1,7 +1,7 @@
 #if DEBUG
 
 #include "global.h"
-#include "constants/battle_frontier.h"
+#include "constants/battle_tower.h"
 #include "constants/songs.h"
 #include "constants/moves.h"
 #include "constants/items.h"
@@ -2435,8 +2435,8 @@ void DebugMenu_PrintBattleTowerStagePrompt(void)
 
 void DebugMenu_PrintBattleTowerLevelMode(u16 levelMode)
 {
-    if (levelMode == FRONTIER_LVL_50)
-        ConvertIntToDecimalStringN(gStringVar1, FRONTIER_MAX_LEVEL_50, STR_CONV_MODE_LEADING_ZEROS, 3);
+    if (levelMode == BATTLE_TOWER_LVL_50)
+        ConvertIntToDecimalStringN(gStringVar1, BATTLE_TOWER_MAX_LEVEL_50, STR_CONV_MODE_LEADING_ZEROS, 3);
     else
         ConvertIntToDecimalStringN(gStringVar1, MAX_LEVEL, STR_CONV_MODE_LEADING_ZEROS, 3);
     Menu_PrintText(gStringVar1, 4, 17);
@@ -2451,8 +2451,8 @@ void DebugMenu_PrintBattleTowerStage(u16 stage)
 void Task_DebugMenuInitBattleTowerStageEditor(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
-    data[0] = FRONTIER_LVL_50;
-    data[1] = gSaveBlock2.battleTower.curStreakChallengesNum[FRONTIER_LVL_50];
+    data[0] = BATTLE_TOWER_LVL_50;
+    data[1] = gSaveBlock2.battleTower.curStreakChallengesNum[BATTLE_TOWER_LVL_50];
     DebugMenu_PrintBattleTowerStagePrompt();
     DebugMenu_PrintBattleTowerLevelMode(data[0]);
     gTasks[taskId].func = Task_DebugMenuSelectBattleTowerLevel;
@@ -2463,7 +2463,7 @@ void Task_DebugMenuSelectBattleTowerLevel(u8 taskId)
     s16 * data = gTasks[taskId].data;
     if (JOY_NEW(DPAD_UP | DPAD_DOWN))
     {
-        data[0] = data[0] == FRONTIER_LVL_50 ? FRONTIER_LVL_100 : FRONTIER_LVL_50;
+        data[0] = data[0] == BATTLE_TOWER_LVL_50 ? BATTLE_TOWER_LVL_100 : BATTLE_TOWER_LVL_50;
         DebugMenu_PrintBattleTowerLevelMode(data[0]);
     }
     else if (JOY_NEW(A_BUTTON))

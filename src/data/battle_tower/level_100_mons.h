@@ -1,6 +1,6 @@
-const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
+const struct FacilityMon gBattleTowerLevel100Mons[NUM_BATTLE_TOWER_MONS] =
 {
-    [FRONTIER_MON_LVL_100_LINOONE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_LINOONE_1] = {
         .species = SPECIES_LINOONE,
         .itemTableId = BATTLE_TOWER_ITEM_RAWST_BERRY,
         .teamFlags = 0x42,
@@ -8,7 +8,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_SERIOUS
     },
-    [FRONTIER_MON_LVL_100_MIGHTYENA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MIGHTYENA_1] = {
         .species = SPECIES_MIGHTYENA,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x41,
@@ -16,7 +16,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_BEAUTIFLY_1] = {
+    [BATTLE_TOWER_MON_LVL_100_BEAUTIFLY_1] = {
         .species = SPECIES_BEAUTIFLY,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x41,
@@ -24,7 +24,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_DUSTOX_1] = {
+    [BATTLE_TOWER_MON_LVL_100_DUSTOX_1] = {
         .species = SPECIES_DUSTOX,
         .itemTableId = BATTLE_TOWER_ITEM_PECHA_BERRY,
         .teamFlags = 0x41,
@@ -32,7 +32,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_LOMBRE] = {
+    [BATTLE_TOWER_MON_LVL_100_LOMBRE] = {
         .species = SPECIES_LOMBRE,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x03,
@@ -40,7 +40,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_LONELY
     },
-    [FRONTIER_MON_LVL_100_NUZLEAF] = {
+    [BATTLE_TOWER_MON_LVL_100_NUZLEAF] = {
         .species = SPECIES_NUZLEAF,
         .itemTableId = BATTLE_TOWER_ITEM_WHITE_HERB,
         .teamFlags = 0x01,
@@ -48,7 +48,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SWELLOW_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SWELLOW_1] = {
         .species = SPECIES_SWELLOW,
         .itemTableId = BATTLE_TOWER_ITEM_SHARP_BEAK,
         .teamFlags = 0x42,
@@ -56,7 +56,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_PELIPPER_1] = {
+    [BATTLE_TOWER_MON_LVL_100_PELIPPER_1] = {
         .species = SPECIES_PELIPPER,
         .itemTableId = BATTLE_TOWER_ITEM_MYSTIC_WATER,
         .teamFlags = 0x02,
@@ -64,7 +64,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_MILD
     },
-    [FRONTIER_MON_LVL_100_BRELOOM_1] = {
+    [BATTLE_TOWER_MON_LVL_100_BRELOOM_1] = {
         .species = SPECIES_BRELOOM,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x42,
@@ -72,7 +72,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_NINJASK_1] = {
+    [BATTLE_TOWER_MON_LVL_100_NINJASK_1] = {
         .species = SPECIES_NINJASK,
         .itemTableId = BATTLE_TOWER_ITEM_RAWST_BERRY,
         .teamFlags = 0x41,
@@ -80,7 +80,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_SERIOUS
     },
-    [FRONTIER_MON_LVL_100_CROBAT_1] = {
+    [BATTLE_TOWER_MON_LVL_100_CROBAT_1] = {
         .species = SPECIES_CROBAT,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x01,
@@ -88,7 +88,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_IMPISH
     },
-    [FRONTIER_MON_LVL_100_MAWILE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MAWILE_1] = {
         .species = SPECIES_MAWILE,
         .itemTableId = BATTLE_TOWER_ITEM_METAL_COAT,
         .teamFlags = 0x03,
@@ -96,7 +96,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_NOSEPASS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_NOSEPASS_1] = {
         .species = SPECIES_NOSEPASS,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x01,
@@ -104,7 +104,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_IMPISH
     },
-    [FRONTIER_MON_LVL_100_DELCATTY_1] = {
+    [BATTLE_TOWER_MON_LVL_100_DELCATTY_1] = {
         .species = SPECIES_DELCATTY,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x42,
@@ -112,7 +112,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_BOLD
     },
-    [FRONTIER_MON_LVL_100_CAMERUPT_1] = {
+    [BATTLE_TOWER_MON_LVL_100_CAMERUPT_1] = {
         .species = SPECIES_CAMERUPT,
         .itemTableId = BATTLE_TOWER_ITEM_CHARCOAL,
         .teamFlags = 0x01,
@@ -120,7 +120,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE,
         .nature = NATURE_RASH
     },
-    [FRONTIER_MON_LVL_100_MUK_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MUK_1] = {
         .species = SPECIES_MUK,
         .itemTableId = BATTLE_TOWER_ITEM_ORAN_BERRY,
         .teamFlags = 0x01,
@@ -128,7 +128,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_HP,
         .nature = NATURE_CALM
     },
-    [FRONTIER_MON_LVL_100_SANDSLASH] = {
+    [BATTLE_TOWER_MON_LVL_100_SANDSLASH] = {
         .species = SPECIES_SANDSLASH,
         .itemTableId = BATTLE_TOWER_ITEM_SOFT_SAND,
         .teamFlags = 0x03,
@@ -136,7 +136,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SPINDA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SPINDA_1] = {
         .species = SPECIES_SPINDA,
         .itemTableId = BATTLE_TOWER_ITEM_SILK_SCARF,
         .teamFlags = 0x42,
@@ -144,7 +144,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_WHISCASH_1] = {
+    [BATTLE_TOWER_MON_LVL_100_WHISCASH_1] = {
         .species = SPECIES_WHISCASH,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x01,
@@ -152,7 +152,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_CACTURNE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_CACTURNE_1] = {
         .species = SPECIES_CACTURNE,
         .itemTableId = BATTLE_TOWER_ITEM_POISON_BARB,
         .teamFlags = 0x01,
@@ -160,7 +160,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_JIGGLYPUFF] = {
+    [BATTLE_TOWER_MON_LVL_100_JIGGLYPUFF] = {
         .species = SPECIES_JIGGLYPUFF,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x42,
@@ -168,7 +168,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MARILL] = {
+    [BATTLE_TOWER_MON_LVL_100_MARILL] = {
         .species = SPECIES_MARILL,
         .itemTableId = BATTLE_TOWER_ITEM_MYSTIC_WATER,
         .teamFlags = 0x42,
@@ -176,7 +176,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_MAGNETON] = {
+    [BATTLE_TOWER_MON_LVL_100_MAGNETON] = {
         .species = SPECIES_MAGNETON,
         .itemTableId = BATTLE_TOWER_ITEM_RAWST_BERRY,
         .teamFlags = 0x01,
@@ -184,7 +184,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_CARVANHA] = {
+    [BATTLE_TOWER_MON_LVL_100_CARVANHA] = {
         .species = SPECIES_CARVANHA,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x01,
@@ -192,7 +192,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_QUIRKY
     },
-    [FRONTIER_MON_LVL_100_KECLEON_1] = {
+    [BATTLE_TOWER_MON_LVL_100_KECLEON_1] = {
         .species = SPECIES_KECLEON,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x03,
@@ -200,7 +200,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_NINETALES_1] = {
+    [BATTLE_TOWER_MON_LVL_100_NINETALES_1] = {
         .species = SPECIES_NINETALES,
         .itemTableId = BATTLE_TOWER_ITEM_CHARCOAL,
         .teamFlags = 0x02,
@@ -208,7 +208,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_LONELY
     },
-    [FRONTIER_MON_LVL_100_RAICHU_1] = {
+    [BATTLE_TOWER_MON_LVL_100_RAICHU_1] = {
         .species = SPECIES_RAICHU,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x42,
@@ -216,7 +216,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_SEALEO] = {
+    [BATTLE_TOWER_MON_LVL_100_SEALEO] = {
         .species = SPECIES_SEALEO,
         .itemTableId = BATTLE_TOWER_ITEM_NEVER_MELT_ICE,
         .teamFlags = 0x01,
@@ -224,7 +224,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_GRAVELER] = {
+    [BATTLE_TOWER_MON_LVL_100_GRAVELER] = {
         .species = SPECIES_GRAVELER,
         .itemTableId = BATTLE_TOWER_ITEM_HARD_STONE,
         .teamFlags = 0x01,
@@ -232,7 +232,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_SHUPPET_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SHUPPET_1] = {
         .species = SPECIES_SHUPPET,
         .itemTableId = BATTLE_TOWER_ITEM_SPELL_TAG,
         .teamFlags = 0x03,
@@ -240,7 +240,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_LUVDISC] = {
+    [BATTLE_TOWER_MON_LVL_100_LUVDISC] = {
         .species = SPECIES_LUVDISC,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x0A,
@@ -248,7 +248,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_ADAMANT
     },
-    [FRONTIER_MON_LVL_100_LANTURN_1] = {
+    [BATTLE_TOWER_MON_LVL_100_LANTURN_1] = {
         .species = SPECIES_LANTURN,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0x0A,
@@ -256,7 +256,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_BOLD
     },
-    [FRONTIER_MON_LVL_100_CORSOLA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_CORSOLA_1] = {
         .species = SPECIES_CORSOLA,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x0A,
@@ -264,7 +264,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_WAILMER] = {
+    [BATTLE_TOWER_MON_LVL_100_WAILMER] = {
         .species = SPECIES_WAILMER,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x05,
@@ -272,7 +272,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_RHYDON_1] = {
+    [BATTLE_TOWER_MON_LVL_100_RHYDON_1] = {
         .species = SPECIES_RHYDON,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x05,
@@ -280,7 +280,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_DODRIO_1] = {
+    [BATTLE_TOWER_MON_LVL_100_DODRIO_1] = {
         .species = SPECIES_DODRIO,
         .itemTableId = BATTLE_TOWER_ITEM_SHARP_BEAK,
         .teamFlags = 0x05,
@@ -288,7 +288,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_GOLDUCK_1] = {
+    [BATTLE_TOWER_MON_LVL_100_GOLDUCK_1] = {
         .species = SPECIES_GOLDUCK,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x05,
@@ -296,7 +296,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_BELLOSSOM] = {
+    [BATTLE_TOWER_MON_LVL_100_BELLOSSOM] = {
         .species = SPECIES_BELLOSSOM,
         .itemTableId = BATTLE_TOWER_ITEM_MIRACLE_SEED,
         .teamFlags = 0x0A,
@@ -304,7 +304,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_BOLD
     },
-    [FRONTIER_MON_LVL_100_TROPIUS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_TROPIUS_1] = {
         .species = SPECIES_TROPIUS,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x05,
@@ -312,7 +312,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SABLEYE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SABLEYE_1] = {
         .species = SPECIES_SABLEYE,
         .itemTableId = BATTLE_TOWER_ITEM_SPELL_TAG,
         .teamFlags = 0x0A,
@@ -320,7 +320,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ELECTRODE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ELECTRODE_1] = {
         .species = SPECIES_ELECTRODE,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x03,
@@ -328,7 +328,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_QUIRKY
     },
-    [FRONTIER_MON_LVL_100_TENTACRUEL_1] = {
+    [BATTLE_TOWER_MON_LVL_100_TENTACRUEL_1] = {
         .species = SPECIES_TENTACRUEL,
         .itemTableId = BATTLE_TOWER_ITEM_POISON_BARB,
         .teamFlags = 0x01,
@@ -336,7 +336,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_CLAYDOL_1] = {
+    [BATTLE_TOWER_MON_LVL_100_CLAYDOL_1] = {
         .species = SPECIES_CLAYDOL,
         .itemTableId = BATTLE_TOWER_ITEM_SOFT_SAND,
         .teamFlags = 0x05,
@@ -344,7 +344,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_GRUMPIG_1] = {
+    [BATTLE_TOWER_MON_LVL_100_GRUMPIG_1] = {
         .species = SPECIES_GRUMPIG,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x0A,
@@ -352,7 +352,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_CRAWDAUNT_1] = {
+    [BATTLE_TOWER_MON_LVL_100_CRAWDAUNT_1] = {
         .species = SPECIES_CRAWDAUNT,
         .itemTableId = BATTLE_TOWER_ITEM_MENTAL_HERB,
         .teamFlags = 0x05,
@@ -360,7 +360,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_CALM
     },
-    [FRONTIER_MON_LVL_100_SEVIPER_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SEVIPER_1] = {
         .species = SPECIES_SEVIPER,
         .itemTableId = BATTLE_TOWER_ITEM_POISON_BARB,
         .teamFlags = 0x01,
@@ -368,7 +368,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_ZANGOOSE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ZANGOOSE_1] = {
         .species = SPECIES_ZANGOOSE,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x05,
@@ -376,7 +376,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ALTARIA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ALTARIA_1] = {
         .species = SPECIES_ALTARIA,
         .itemTableId = BATTLE_TOWER_ITEM_DRAGON_FANG,
         .teamFlags = 0x03,
@@ -384,7 +384,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ROSELIA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ROSELIA_1] = {
         .species = SPECIES_ROSELIA,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x0A,
@@ -392,7 +392,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_VOLBEAT_1] = {
+    [BATTLE_TOWER_MON_LVL_100_VOLBEAT_1] = {
         .species = SPECIES_VOLBEAT,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x09,
@@ -400,7 +400,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ILLUMISE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ILLUMISE_1] = {
         .species = SPECIES_ILLUMISE,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x09,
@@ -408,7 +408,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_MANECTRIC_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MANECTRIC_1] = {
         .species = SPECIES_MANECTRIC,
         .itemTableId = BATTLE_TOWER_ITEM_MAGNET,
         .teamFlags = 0x03,
@@ -416,7 +416,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_SERIOUS
     },
-    [FRONTIER_MON_LVL_100_MAWILE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MAWILE_2] = {
         .species = SPECIES_MAWILE,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x0A,
@@ -424,7 +424,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_RASH
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_1] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x05,
@@ -432,7 +432,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_SKARMORY_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SKARMORY_1] = {
         .species = SPECIES_SKARMORY,
         .itemTableId = BATTLE_TOWER_ITEM_METAL_COAT,
         .teamFlags = 0x01,
@@ -440,7 +440,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_TORKOAL] = {
+    [BATTLE_TOWER_MON_LVL_100_TORKOAL] = {
         .species = SPECIES_TORKOAL,
         .itemTableId = BATTLE_TOWER_ITEM_PECHA_BERRY,
         .teamFlags = 0x03,
@@ -448,7 +448,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_MILD
     },
-    [FRONTIER_MON_LVL_100_GYARADOS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_GYARADOS_1] = {
         .species = SPECIES_GYARADOS,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x05,
@@ -456,7 +456,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_QUIRKY
     },
-    [FRONTIER_MON_LVL_100_MIGHTYENA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MIGHTYENA_2] = {
         .species = SPECIES_MIGHTYENA,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x05,
@@ -464,7 +464,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_QUIRKY
     },
-    [FRONTIER_MON_LVL_100_LINOONE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_LINOONE_2] = {
         .species = SPECIES_LINOONE,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0x06,
@@ -472,7 +472,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MASQUERAIN_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MASQUERAIN_1] = {
         .species = SPECIES_MASQUERAIN,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x0A,
@@ -480,7 +480,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_SCEPTILE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SCEPTILE_1] = {
         .species = SPECIES_SCEPTILE,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x06,
@@ -488,7 +488,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_BLAZIKEN_1] = {
+    [BATTLE_TOWER_MON_LVL_100_BLAZIKEN_1] = {
         .species = SPECIES_BLAZIKEN,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x06,
@@ -496,7 +496,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_SWAMPERT_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SWAMPERT_1] = {
         .species = SPECIES_SWAMPERT,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x49,
@@ -504,7 +504,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SALAMENCE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SALAMENCE_1] = {
         .species = SPECIES_SALAMENCE,
         .itemTableId = BATTLE_TOWER_ITEM_DRAGON_FANG,
         .teamFlags = 0x49,
@@ -512,7 +512,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CALM
     },
-    [FRONTIER_MON_LVL_100_KINGDRA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_KINGDRA_1] = {
         .species = SPECIES_KINGDRA,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x49,
@@ -520,7 +520,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_SERIOUS
     },
-    [FRONTIER_MON_LVL_100_CORSOLA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_CORSOLA_2] = {
         .species = SPECIES_CORSOLA,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x03,
@@ -528,7 +528,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_BOLD
     },
-    [FRONTIER_MON_LVL_100_RHYDON_2] = {
+    [BATTLE_TOWER_MON_LVL_100_RHYDON_2] = {
         .species = SPECIES_RHYDON,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x41,
@@ -536,7 +536,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_HERACROSS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_HERACROSS_1] = {
         .species = SPECIES_HERACROSS,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x06,
@@ -544,7 +544,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_GIRAFARIG] = {
+    [BATTLE_TOWER_MON_LVL_100_GIRAFARIG] = {
         .species = SPECIES_GIRAFARIG,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x09,
@@ -552,7 +552,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_ADAMANT
     },
-    [FRONTIER_MON_LVL_100_XATU] = {
+    [BATTLE_TOWER_MON_LVL_100_XATU] = {
         .species = SPECIES_XATU,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x09,
@@ -560,7 +560,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_DODRIO_2] = {
+    [BATTLE_TOWER_MON_LVL_100_DODRIO_2] = {
         .species = SPECIES_DODRIO,
         .itemTableId = BATTLE_TOWER_ITEM_SHARP_BEAK,
         .teamFlags = 0x03,
@@ -568,7 +568,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_SERIOUS
     },
-    [FRONTIER_MON_LVL_100_VILEPLUME_1] = {
+    [BATTLE_TOWER_MON_LVL_100_VILEPLUME_1] = {
         .species = SPECIES_VILEPLUME,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x89,
@@ -576,7 +576,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_MODEST
     },
-    [FRONTIER_MON_LVL_100_MEDICHAM] = {
+    [BATTLE_TOWER_MON_LVL_100_MEDICHAM] = {
         .species = SPECIES_MEDICHAM,
         .itemTableId = BATTLE_TOWER_ITEM_TWISTED_SPOON,
         .teamFlags = 0x06,
@@ -584,7 +584,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_ABSOL_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ABSOL_1] = {
         .species = SPECIES_ABSOL,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x06,
@@ -592,7 +592,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_DUSCLOPS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_DUSCLOPS_1] = {
         .species = SPECIES_DUSCLOPS,
         .itemTableId = BATTLE_TOWER_ITEM_SPELL_TAG,
         .teamFlags = 0x4B,
@@ -600,7 +600,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_SHUPPET_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SHUPPET_2] = {
         .species = SPECIES_SHUPPET,
         .itemTableId = BATTLE_TOWER_ITEM_SPELL_TAG,
         .teamFlags = 0x43,
@@ -608,7 +608,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_IMPISH
     },
-    [FRONTIER_MON_LVL_100_CASTFORM] = {
+    [BATTLE_TOWER_MON_LVL_100_CASTFORM] = {
         .species = SPECIES_CASTFORM,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x82,
@@ -616,7 +616,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED,
         .nature = NATURE_MODEST
     },
-    [FRONTIER_MON_LVL_100_MILOTIC_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MILOTIC_1] = {
         .species = SPECIES_MILOTIC,
         .itemTableId = BATTLE_TOWER_ITEM_DRAGON_FANG,
         .teamFlags = 0x02,
@@ -624,7 +624,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_ADAMANT
     },
-    [FRONTIER_MON_LVL_100_SHARPEDO_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SHARPEDO_1] = {
         .species = SPECIES_SHARPEDO,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x01,
@@ -632,7 +632,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_FLYGON_1] = {
+    [BATTLE_TOWER_MON_LVL_100_FLYGON_1] = {
         .species = SPECIES_FLYGON,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0x06,
@@ -640,7 +640,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_TRAPINCH] = {
+    [BATTLE_TOWER_MON_LVL_100_TRAPINCH] = {
         .species = SPECIES_TRAPINCH,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x09,
@@ -648,7 +648,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_LUNATONE] = {
+    [BATTLE_TOWER_MON_LVL_100_LUNATONE] = {
         .species = SPECIES_LUNATONE,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x43,
@@ -656,7 +656,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SOLROCK] = {
+    [BATTLE_TOWER_MON_LVL_100_SOLROCK] = {
         .species = SPECIES_SOLROCK,
         .itemTableId = BATTLE_TOWER_ITEM_PECHA_BERRY,
         .teamFlags = 0x43,
@@ -664,7 +664,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_BALTOY] = {
+    [BATTLE_TOWER_MON_LVL_100_BALTOY] = {
         .species = SPECIES_BALTOY,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x43,
@@ -672,7 +672,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_CRAWDAUNT_2] = {
+    [BATTLE_TOWER_MON_LVL_100_CRAWDAUNT_2] = {
         .species = SPECIES_CRAWDAUNT,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x06,
@@ -680,7 +680,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_RASH
     },
-    [FRONTIER_MON_LVL_100_WHISCASH_2] = {
+    [BATTLE_TOWER_MON_LVL_100_WHISCASH_2] = {
         .species = SPECIES_WHISCASH,
         .itemTableId = BATTLE_TOWER_ITEM_ASPEAR_BERRY,
         .teamFlags = 0x06,
@@ -688,7 +688,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SEVIPER_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SEVIPER_2] = {
         .species = SPECIES_SEVIPER,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x09,
@@ -696,7 +696,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_MAGCARGO_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MAGCARGO_1] = {
         .species = SPECIES_MAGCARGO,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x89,
@@ -704,7 +704,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_MACHAMP_1] = {
+    [BATTLE_TOWER_MON_LVL_100_MACHAMP_1] = {
         .species = SPECIES_MACHAMP,
         .itemTableId = BATTLE_TOWER_ITEM_BLACK_BELT,
         .teamFlags = 0x09,
@@ -712,7 +712,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_SWALOT_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SWALOT_1] = {
         .species = SPECIES_SWALOT,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x86,
@@ -720,7 +720,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_SCEPTILE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SCEPTILE_2] = {
         .species = SPECIES_SCEPTILE,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x0C,
@@ -728,7 +728,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_BLAZIKEN_2] = {
+    [BATTLE_TOWER_MON_LVL_100_BLAZIKEN_2] = {
         .species = SPECIES_BLAZIKEN,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x0C,
@@ -736,7 +736,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SWAMPERT_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SWAMPERT_2] = {
         .species = SPECIES_SWAMPERT,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x4C,
@@ -744,7 +744,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MIGHTYENA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MIGHTYENA_3] = {
         .species = SPECIES_MIGHTYENA,
         .itemTableId = BATTLE_TOWER_ITEM_BLACK_GLASSES,
         .teamFlags = 0x04,
@@ -752,7 +752,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CALM
     },
-    [FRONTIER_MON_LVL_100_LINOONE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_LINOONE_3] = {
         .species = SPECIES_LINOONE,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x04,
@@ -760,7 +760,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_MILD
     },
-    [FRONTIER_MON_LVL_100_BEAUTIFLY_2] = {
+    [BATTLE_TOWER_MON_LVL_100_BEAUTIFLY_2] = {
         .species = SPECIES_BEAUTIFLY,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x08,
@@ -768,7 +768,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_DUSTOX_2] = {
+    [BATTLE_TOWER_MON_LVL_100_DUSTOX_2] = {
         .species = SPECIES_DUSTOX,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x08,
@@ -776,7 +776,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_LUDICOLO_1] = {
+    [BATTLE_TOWER_MON_LVL_100_LUDICOLO_1] = {
         .species = SPECIES_LUDICOLO,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x0C,
@@ -784,7 +784,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_SHIFTRY_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SHIFTRY_1] = {
         .species = SPECIES_SHIFTRY,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x0C,
@@ -792,7 +792,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_SWELLOW_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SWELLOW_2] = {
         .species = SPECIES_SWELLOW,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x88,
@@ -800,7 +800,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_GARDEVOIR_1] = {
+    [BATTLE_TOWER_MON_LVL_100_GARDEVOIR_1] = {
         .species = SPECIES_GARDEVOIR,
         .itemTableId = BATTLE_TOWER_ITEM_BLACK_GLASSES,
         .teamFlags = 0x4A,
@@ -808,7 +808,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_BRELOOM_2] = {
+    [BATTLE_TOWER_MON_LVL_100_BRELOOM_2] = {
         .species = SPECIES_BRELOOM,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x0C,
@@ -816,7 +816,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_ADAMANT
     },
-    [FRONTIER_MON_LVL_100_VIGOROTH] = {
+    [BATTLE_TOWER_MON_LVL_100_VIGOROTH] = {
         .species = SPECIES_VIGOROTH,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x04,
@@ -824,7 +824,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CALM
     },
-    [FRONTIER_MON_LVL_100_NINJASK_2] = {
+    [BATTLE_TOWER_MON_LVL_100_NINJASK_2] = {
         .species = SPECIES_NINJASK,
         .itemTableId = BATTLE_TOWER_ITEM_SILVER_POWDER,
         .teamFlags = 0x04,
@@ -832,7 +832,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_SHEDINJA_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SHEDINJA_1] = {
         .species = SPECIES_SHEDINJA,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0xCA,
@@ -840,7 +840,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_LOUDRED] = {
+    [BATTLE_TOWER_MON_LVL_100_LOUDRED] = {
         .species = SPECIES_LOUDRED,
         .itemTableId = BATTLE_TOWER_ITEM_PECHA_BERRY,
         .teamFlags = 0x04,
@@ -848,7 +848,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_2] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x04,
@@ -856,7 +856,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_ALAKAZAM_1] = {
+    [BATTLE_TOWER_MON_LVL_100_ALAKAZAM_1] = {
         .species = SPECIES_ALAKAZAM,
         .itemTableId = BATTLE_TOWER_ITEM_TWISTED_SPOON,
         .teamFlags = 0x88,
@@ -864,7 +864,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_CROBAT_2] = {
+    [BATTLE_TOWER_MON_LVL_100_CROBAT_2] = {
         .species = SPECIES_CROBAT,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0x88,
@@ -872,7 +872,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MAWILE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MAWILE_3] = {
         .species = SPECIES_MAWILE,
         .itemTableId = BATTLE_TOWER_ITEM_METAL_COAT,
         .teamFlags = 0x04,
@@ -880,7 +880,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_AGGRON_1] = {
+    [BATTLE_TOWER_MON_LVL_100_AGGRON_1] = {
         .species = SPECIES_AGGRON,
         .itemTableId = BATTLE_TOWER_ITEM_METAL_COAT,
         .teamFlags = 0x45,
@@ -888,7 +888,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_GOLEM_1] = {
+    [BATTLE_TOWER_MON_LVL_100_GOLEM_1] = {
         .species = SPECIES_GOLEM,
         .itemTableId = BATTLE_TOWER_ITEM_SOFT_SAND,
         .teamFlags = 0xC5,
@@ -896,7 +896,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MANECTRIC_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MANECTRIC_2] = {
         .species = SPECIES_MANECTRIC,
         .itemTableId = BATTLE_TOWER_ITEM_MAGNET,
         .teamFlags = 0x04,
@@ -904,7 +904,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_VOLBEAT_2] = {
+    [BATTLE_TOWER_MON_LVL_100_VOLBEAT_2] = {
         .species = SPECIES_VOLBEAT,
         .itemTableId = BATTLE_TOWER_ITEM_SILVER_POWDER,
         .teamFlags = 0x08,
@@ -912,7 +912,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_ILLUMISE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ILLUMISE_2] = {
         .species = SPECIES_ILLUMISE,
         .itemTableId = BATTLE_TOWER_ITEM_SILVER_POWDER,
         .teamFlags = 0x08,
@@ -920,7 +920,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_MASQUERAIN_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MASQUERAIN_2] = {
         .species = SPECIES_MASQUERAIN,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x88,
@@ -928,7 +928,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_ROSELIA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ROSELIA_2] = {
         .species = SPECIES_ROSELIA,
         .itemTableId = BATTLE_TOWER_ITEM_MIRACLE_SEED,
         .teamFlags = 0x08,
@@ -936,7 +936,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_IMPISH
     },
-    [FRONTIER_MON_LVL_100_DELCATTY_2] = {
+    [BATTLE_TOWER_MON_LVL_100_DELCATTY_2] = {
         .species = SPECIES_DELCATTY,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x08,
@@ -944,7 +944,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_SEAKING_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SEAKING_1] = {
         .species = SPECIES_SEAKING,
         .itemTableId = BATTLE_TOWER_ITEM_MYSTIC_WATER,
         .teamFlags = 0x88,
@@ -952,7 +952,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_GYARADOS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_GYARADOS_2] = {
         .species = SPECIES_GYARADOS,
         .itemTableId = BATTLE_TOWER_ITEM_DRAGON_FANG,
         .teamFlags = 0x8C,
@@ -960,7 +960,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CALM
     },
-    [FRONTIER_MON_LVL_100_SWALOT_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SWALOT_2] = {
         .species = SPECIES_SWALOT,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x42,
@@ -968,7 +968,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_MAGCARGO_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MAGCARGO_2] = {
         .species = SPECIES_MAGCARGO,
         .itemTableId = BATTLE_TOWER_ITEM_ASPEAR_BERRY,
         .teamFlags = 0x41,
@@ -976,7 +976,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_LONELY
     },
-    [FRONTIER_MON_LVL_100_MUK_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MUK_2] = {
         .species = SPECIES_MUK,
         .itemTableId = BATTLE_TOWER_ITEM_POISON_BARB,
         .teamFlags = 0xC3,
@@ -984,7 +984,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_SPINDA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SPINDA_2] = {
         .species = SPECIES_SPINDA,
         .itemTableId = BATTLE_TOWER_ITEM_SILK_SCARF,
         .teamFlags = 0x42,
@@ -992,7 +992,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_MODEST
     },
-    [FRONTIER_MON_LVL_100_ALTARIA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ALTARIA_2] = {
         .species = SPECIES_ALTARIA,
         .itemTableId = BATTLE_TOWER_ITEM_DRAGON_FANG,
         .teamFlags = 0x03,
@@ -1000,7 +1000,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_RASH
     },
-    [FRONTIER_MON_LVL_100_ZANGOOSE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ZANGOOSE_2] = {
         .species = SPECIES_ZANGOOSE,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x03,
@@ -1008,7 +1008,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_QUIRKY
     },
-    [FRONTIER_MON_LVL_100_SEVIPER_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SEVIPER_3] = {
         .species = SPECIES_SEVIPER,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x41,
@@ -1016,7 +1016,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_GRUMPIG_2] = {
+    [BATTLE_TOWER_MON_LVL_100_GRUMPIG_2] = {
         .species = SPECIES_GRUMPIG,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x42,
@@ -1024,7 +1024,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_CACTURNE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_CACTURNE_2] = {
         .species = SPECIES_CACTURNE,
         .itemTableId = BATTLE_TOWER_ITEM_MIRACLE_SEED,
         .teamFlags = 0x41,
@@ -1032,7 +1032,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_CLAYDOL_2] = {
+    [BATTLE_TOWER_MON_LVL_100_CLAYDOL_2] = {
         .species = SPECIES_CLAYDOL,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x03,
@@ -1040,7 +1040,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_TENTACRUEL_2] = {
+    [BATTLE_TOWER_MON_LVL_100_TENTACRUEL_2] = {
         .species = SPECIES_TENTACRUEL,
         .itemTableId = BATTLE_TOWER_ITEM_MENTAL_HERB,
         .teamFlags = 0xC1,
@@ -1048,7 +1048,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WIGGLYTUFF] = {
+    [BATTLE_TOWER_MON_LVL_100_WIGGLYTUFF] = {
         .species = SPECIES_WIGGLYTUFF,
         .itemTableId = BATTLE_TOWER_ITEM_RAWST_BERRY,
         .teamFlags = 0xC3,
@@ -1056,7 +1056,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_ADAMANT
     },
-    [FRONTIER_MON_LVL_100_AZUMARILL] = {
+    [BATTLE_TOWER_MON_LVL_100_AZUMARILL] = {
         .species = SPECIES_AZUMARILL,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0xC2,
@@ -1064,7 +1064,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_RASH
     },
-    [FRONTIER_MON_LVL_100_ELECTRODE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ELECTRODE_2] = {
         .species = SPECIES_ELECTRODE,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0xC3,
@@ -1072,7 +1072,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MILOTIC_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MILOTIC_2] = {
         .species = SPECIES_MILOTIC,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x42,
@@ -1080,7 +1080,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_KECLEON_2] = {
+    [BATTLE_TOWER_MON_LVL_100_KECLEON_2] = {
         .species = SPECIES_KECLEON,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x43,
@@ -1088,7 +1088,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_DUSCLOPS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_DUSCLOPS_2] = {
         .species = SPECIES_DUSCLOPS,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x43,
@@ -1096,7 +1096,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_ABSOL_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ABSOL_2] = {
         .species = SPECIES_ABSOL,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x41,
@@ -1104,7 +1104,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_NINETALES_2] = {
+    [BATTLE_TOWER_MON_LVL_100_NINETALES_2] = {
         .species = SPECIES_NINETALES,
         .itemTableId = BATTLE_TOWER_ITEM_APICOT_BERRY,
         .teamFlags = 0xC2,
@@ -1112,7 +1112,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_PIKACHU] = {
+    [BATTLE_TOWER_MON_LVL_100_PIKACHU] = {
         .species = SPECIES_PIKACHU,
         .itemTableId = BATTLE_TOWER_ITEM_LIGHT_BALL,
         .teamFlags = 0xC2,
@@ -1120,7 +1120,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_VILEPLUME_2] = {
+    [BATTLE_TOWER_MON_LVL_100_VILEPLUME_2] = {
         .species = SPECIES_VILEPLUME,
         .itemTableId = BATTLE_TOWER_ITEM_ASPEAR_BERRY,
         .teamFlags = 0xC3,
@@ -1128,7 +1128,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_DONPHAN] = {
+    [BATTLE_TOWER_MON_LVL_100_DONPHAN] = {
         .species = SPECIES_DONPHAN,
         .itemTableId = BATTLE_TOWER_ITEM_PERSIM_BERRY,
         .teamFlags = 0x41,
@@ -1136,7 +1136,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_QUIRKY
     },
-    [FRONTIER_MON_LVL_100_STARMIE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_STARMIE_1] = {
         .species = SPECIES_STARMIE,
         .itemTableId = BATTLE_TOWER_ITEM_CHERI_BERRY,
         .teamFlags = 0xC3,
@@ -1144,7 +1144,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_WALREIN_1] = {
+    [BATTLE_TOWER_MON_LVL_100_WALREIN_1] = {
         .species = SPECIES_WALREIN,
         .itemTableId = BATTLE_TOWER_ITEM_NEVER_MELT_ICE,
         .teamFlags = 0x43,
@@ -1152,7 +1152,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_RELICANTH] = {
+    [BATTLE_TOWER_MON_LVL_100_RELICANTH] = {
         .species = SPECIES_RELICANTH,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x41,
@@ -1160,7 +1160,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_LONELY
     },
-    [FRONTIER_MON_LVL_100_KINGDRA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_KINGDRA_2] = {
         .species = SPECIES_KINGDRA,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x43,
@@ -1168,7 +1168,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_CRADILY] = {
+    [BATTLE_TOWER_MON_LVL_100_CRADILY] = {
         .species = SPECIES_CRADILY,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x43,
@@ -1176,7 +1176,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_MILD
     },
-    [FRONTIER_MON_LVL_100_ARMALDO] = {
+    [BATTLE_TOWER_MON_LVL_100_ARMALDO] = {
         .species = SPECIES_ARMALDO,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x43,
@@ -1184,7 +1184,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_METAGROSS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_METAGROSS_1] = {
         .species = SPECIES_METAGROSS,
         .itemTableId = BATTLE_TOWER_ITEM_METAL_COAT,
         .teamFlags = 0x41,
@@ -1192,7 +1192,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_SALAMENCE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SALAMENCE_2] = {
         .species = SPECIES_SALAMENCE,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x42,
@@ -1200,7 +1200,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_MIGHTYENA_4] = {
+    [BATTLE_TOWER_MON_LVL_100_MIGHTYENA_4] = {
         .species = SPECIES_MIGHTYENA,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x01,
@@ -1208,7 +1208,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_LINOONE_4] = {
+    [BATTLE_TOWER_MON_LVL_100_LINOONE_4] = {
         .species = SPECIES_LINOONE,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x02,
@@ -1216,7 +1216,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_LUDICOLO_2] = {
+    [BATTLE_TOWER_MON_LVL_100_LUDICOLO_2] = {
         .species = SPECIES_LUDICOLO,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x03,
@@ -1224,7 +1224,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_EXPLOUD_1] = {
+    [BATTLE_TOWER_MON_LVL_100_EXPLOUD_1] = {
         .species = SPECIES_EXPLOUD,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x01,
@@ -1232,7 +1232,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SWELLOW_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SWELLOW_3] = {
         .species = SPECIES_SWELLOW,
         .itemTableId = BATTLE_TOWER_ITEM_LANSAT_BERRY,
         .teamFlags = 0x02,
@@ -1240,7 +1240,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_PELIPPER_2] = {
+    [BATTLE_TOWER_MON_LVL_100_PELIPPER_2] = {
         .species = SPECIES_PELIPPER,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x82,
@@ -1248,7 +1248,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_BRELOOM_3] = {
+    [BATTLE_TOWER_MON_LVL_100_BRELOOM_3] = {
         .species = SPECIES_BRELOOM,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x01,
@@ -1256,7 +1256,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SHEDINJA_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SHEDINJA_2] = {
         .species = SPECIES_SHEDINJA,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x01,
@@ -1264,7 +1264,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_EXPLOUD_2] = {
+    [BATTLE_TOWER_MON_LVL_100_EXPLOUD_2] = {
         .species = SPECIES_EXPLOUD,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x01,
@@ -1272,7 +1272,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_3] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x01,
@@ -1280,7 +1280,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_ALAKAZAM_2] = {
+    [BATTLE_TOWER_MON_LVL_100_ALAKAZAM_2] = {
         .species = SPECIES_ALAKAZAM,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x83,
@@ -1288,7 +1288,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_CROBAT_3] = {
+    [BATTLE_TOWER_MON_LVL_100_CROBAT_3] = {
         .species = SPECIES_CROBAT,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x81,
@@ -1296,7 +1296,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SABLEYE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SABLEYE_2] = {
         .species = SPECIES_SABLEYE,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x83,
@@ -1304,7 +1304,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_MAWILE_4] = {
+    [BATTLE_TOWER_MON_LVL_100_MAWILE_4] = {
         .species = SPECIES_MAWILE,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x02,
@@ -1312,7 +1312,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_AGGRON_2] = {
+    [BATTLE_TOWER_MON_LVL_100_AGGRON_2] = {
         .species = SPECIES_AGGRON,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x01,
@@ -1320,7 +1320,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_GOLEM_2] = {
+    [BATTLE_TOWER_MON_LVL_100_GOLEM_2] = {
         .species = SPECIES_GOLEM,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x01,
@@ -1328,7 +1328,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_NOSEPASS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_NOSEPASS_2] = {
         .species = SPECIES_NOSEPASS,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x81,
@@ -1336,7 +1336,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_MANECTRIC_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MANECTRIC_3] = {
         .species = SPECIES_MANECTRIC,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x02,
@@ -1344,7 +1344,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_ROSELIA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_ROSELIA_3] = {
         .species = SPECIES_ROSELIA,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x82,
@@ -1352,7 +1352,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_DELCATTY_3] = {
+    [BATTLE_TOWER_MON_LVL_100_DELCATTY_3] = {
         .species = SPECIES_DELCATTY,
         .itemTableId = BATTLE_TOWER_ITEM_STARF_BERRY,
         .teamFlags = 0x02,
@@ -1360,7 +1360,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_TROPIUS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_TROPIUS_2] = {
         .species = SPECIES_TROPIUS,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0xC2,
@@ -1368,7 +1368,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_SWALOT_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SWALOT_3] = {
         .species = SPECIES_SWALOT,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x03,
@@ -1376,7 +1376,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_MACHAMP_2] = {
+    [BATTLE_TOWER_MON_LVL_100_MACHAMP_2] = {
         .species = SPECIES_MACHAMP,
         .itemTableId = BATTLE_TOWER_ITEM_BLACK_BELT,
         .teamFlags = 0x01,
@@ -1384,7 +1384,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_CAMERUPT_2] = {
+    [BATTLE_TOWER_MON_LVL_100_CAMERUPT_2] = {
         .species = SPECIES_CAMERUPT,
         .itemTableId = BATTLE_TOWER_ITEM_SITRUS_BERRY,
         .teamFlags = 0x40,
@@ -1392,7 +1392,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_MAGCARGO_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MAGCARGO_3] = {
         .species = SPECIES_MAGCARGO,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x03,
@@ -1400,7 +1400,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WEEZING_1] = {
+    [BATTLE_TOWER_MON_LVL_100_WEEZING_1] = {
         .species = SPECIES_WEEZING,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x81,
@@ -1408,7 +1408,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_SPINDA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SPINDA_3] = {
         .species = SPECIES_SPINDA,
         .itemTableId = BATTLE_TOWER_ITEM_CHOICE_BAND,
         .teamFlags = 0x82,
@@ -1416,7 +1416,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_SKARMORY_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SKARMORY_2] = {
         .species = SPECIES_SKARMORY,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x01,
@@ -1424,7 +1424,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ALTARIA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_ALTARIA_3] = {
         .species = SPECIES_ALTARIA,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x02,
@@ -1432,7 +1432,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_GRUMPIG_3] = {
+    [BATTLE_TOWER_MON_LVL_100_GRUMPIG_3] = {
         .species = SPECIES_GRUMPIG,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x82,
@@ -1440,7 +1440,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_SHIFTRY_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SHIFTRY_2] = {
         .species = SPECIES_SHIFTRY,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x20,
@@ -1448,7 +1448,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_CLAYDOL_3] = {
+    [BATTLE_TOWER_MON_LVL_100_CLAYDOL_3] = {
         .species = SPECIES_CLAYDOL,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x20,
@@ -1456,7 +1456,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_4] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_4] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x33,
@@ -1464,7 +1464,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_NOSEPASS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_NOSEPASS_3] = {
         .species = SPECIES_NOSEPASS,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x20,
@@ -1472,7 +1472,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_LAX
     },
-    [FRONTIER_MON_LVL_100_DUSCLOPS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_DUSCLOPS_3] = {
         .species = SPECIES_DUSCLOPS,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x33,
@@ -1480,7 +1480,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_SEAKING_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SEAKING_2] = {
         .species = SPECIES_SEAKING,
         .itemTableId = BATTLE_TOWER_ITEM_LEPPA_BERRY,
         .teamFlags = 0x20,
@@ -1488,7 +1488,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_CAMERUPT_3] = {
+    [BATTLE_TOWER_MON_LVL_100_CAMERUPT_3] = {
         .species = SPECIES_CAMERUPT,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x73,
@@ -1496,7 +1496,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_LANTURN_2] = {
+    [BATTLE_TOWER_MON_LVL_100_LANTURN_2] = {
         .species = SPECIES_LANTURN,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x13,
@@ -1504,7 +1504,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_WEEZING_2] = {
+    [BATTLE_TOWER_MON_LVL_100_WEEZING_2] = {
         .species = SPECIES_WEEZING,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x33,
@@ -1512,7 +1512,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WHISCASH_3] = {
+    [BATTLE_TOWER_MON_LVL_100_WHISCASH_3] = {
         .species = SPECIES_WHISCASH,
         .itemTableId = BATTLE_TOWER_ITEM_LEPPA_BERRY,
         .teamFlags = 0x20,
@@ -1520,7 +1520,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_AGGRON_3] = {
+    [BATTLE_TOWER_MON_LVL_100_AGGRON_3] = {
         .species = SPECIES_AGGRON,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x51,
@@ -1528,7 +1528,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_KECLEON_3] = {
+    [BATTLE_TOWER_MON_LVL_100_KECLEON_3] = {
         .species = SPECIES_KECLEON,
         .itemTableId = BATTLE_TOWER_ITEM_CHOICE_BAND,
         .teamFlags = 0x12,
@@ -1536,7 +1536,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_MILD
     },
-    [FRONTIER_MON_LVL_100_SHARPEDO_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SHARPEDO_2] = {
         .species = SPECIES_SHARPEDO,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x11,
@@ -1544,7 +1544,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ABSOL_3] = {
+    [BATTLE_TOWER_MON_LVL_100_ABSOL_3] = {
         .species = SPECIES_ABSOL,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x12,
@@ -1552,7 +1552,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WAILORD] = {
+    [BATTLE_TOWER_MON_LVL_100_WAILORD] = {
         .species = SPECIES_WAILORD,
         .itemTableId = BATTLE_TOWER_ITEM_LEPPA_BERRY,
         .teamFlags = 0x72,
@@ -1560,7 +1560,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_TENTACRUEL_3] = {
+    [BATTLE_TOWER_MON_LVL_100_TENTACRUEL_3] = {
         .species = SPECIES_TENTACRUEL,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x20,
@@ -1568,7 +1568,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_SABLEYE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SABLEYE_3] = {
         .species = SPECIES_SABLEYE,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x32,
@@ -1576,7 +1576,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WOBBUFFET] = {
+    [BATTLE_TOWER_MON_LVL_100_WOBBUFFET] = {
         .species = SPECIES_WOBBUFFET,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x20,
@@ -1584,7 +1584,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_MILD
     },
-    [FRONTIER_MON_LVL_100_RHYDON_3] = {
+    [BATTLE_TOWER_MON_LVL_100_RHYDON_3] = {
         .species = SPECIES_RHYDON,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x71,
@@ -1592,7 +1592,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_GLALIE] = {
+    [BATTLE_TOWER_MON_LVL_100_GLALIE] = {
         .species = SPECIES_GLALIE,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x31,
@@ -1600,7 +1600,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_SCEPTILE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SCEPTILE_3] = {
         .species = SPECIES_SCEPTILE,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x8C,
@@ -1608,7 +1608,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_BLAZIKEN_3] = {
+    [BATTLE_TOWER_MON_LVL_100_BLAZIKEN_3] = {
         .species = SPECIES_BLAZIKEN,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x8C,
@@ -1616,7 +1616,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SWAMPERT_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SWAMPERT_3] = {
         .species = SPECIES_SWAMPERT,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x8C,
@@ -1624,7 +1624,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_GARDEVOIR_2] = {
+    [BATTLE_TOWER_MON_LVL_100_GARDEVOIR_2] = {
         .species = SPECIES_GARDEVOIR,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x1A,
@@ -1632,7 +1632,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_BRELOOM_4] = {
+    [BATTLE_TOWER_MON_LVL_100_BRELOOM_4] = {
         .species = SPECIES_BRELOOM,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x15,
@@ -1640,7 +1640,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ALAKAZAM_3] = {
+    [BATTLE_TOWER_MON_LVL_100_ALAKAZAM_3] = {
         .species = SPECIES_ALAKAZAM,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x58,
@@ -1648,7 +1648,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_5] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_5] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x15,
@@ -1656,7 +1656,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_GYARADOS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_GYARADOS_3] = {
         .species = SPECIES_GYARADOS,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x55,
@@ -1664,7 +1664,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_BOLD
     },
-    [FRONTIER_MON_LVL_100_CROBAT_4] = {
+    [BATTLE_TOWER_MON_LVL_100_CROBAT_4] = {
         .species = SPECIES_CROBAT,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x58,
@@ -1672,7 +1672,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MACHAMP_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MACHAMP_3] = {
         .species = SPECIES_MACHAMP,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x5D,
@@ -1680,7 +1680,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MANECTRIC_4] = {
+    [BATTLE_TOWER_MON_LVL_100_MANECTRIC_4] = {
         .species = SPECIES_MANECTRIC,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x1A,
@@ -1688,7 +1688,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_ELECTRODE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_ELECTRODE_3] = {
         .species = SPECIES_ELECTRODE,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x60,
@@ -1696,7 +1696,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_MUK_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MUK_3] = {
         .species = SPECIES_MUK,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x64,
@@ -1704,7 +1704,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_FLYGON_2] = {
+    [BATTLE_TOWER_MON_LVL_100_FLYGON_2] = {
         .species = SPECIES_FLYGON,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x1C,
@@ -1712,7 +1712,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_STARMIE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_STARMIE_2] = {
         .species = SPECIES_STARMIE,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x5C,
@@ -1720,7 +1720,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_NINETALES_3] = {
+    [BATTLE_TOWER_MON_LVL_100_NINETALES_3] = {
         .species = SPECIES_NINETALES,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x4A,
@@ -1728,7 +1728,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_RAICHU_2] = {
+    [BATTLE_TOWER_MON_LVL_100_RAICHU_2] = {
         .species = SPECIES_RAICHU,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x5A,
@@ -1736,7 +1736,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_GOLDUCK_2] = {
+    [BATTLE_TOWER_MON_LVL_100_GOLDUCK_2] = {
         .species = SPECIES_GOLDUCK,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x55,
@@ -1744,7 +1744,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_HERACROSS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_HERACROSS_2] = {
         .species = SPECIES_HERACROSS,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x5D,
@@ -1752,7 +1752,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WALREIN_2] = {
+    [BATTLE_TOWER_MON_LVL_100_WALREIN_2] = {
         .species = SPECIES_WALREIN,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x26,
@@ -1760,7 +1760,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_KINGDRA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_KINGDRA_3] = {
         .species = SPECIES_KINGDRA,
         .itemTableId = BATTLE_TOWER_ITEM_CHESTO_BERRY,
         .teamFlags = 0x5B,
@@ -1768,7 +1768,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_SALAMENCE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SALAMENCE_3] = {
         .species = SPECIES_SALAMENCE,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x0D,
@@ -1776,7 +1776,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_METAGROSS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_METAGROSS_2] = {
         .species = SPECIES_METAGROSS,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x3D,
@@ -1784,7 +1784,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_REGIROCK_1] = {
+    [BATTLE_TOWER_MON_LVL_100_REGIROCK_1] = {
         .species = SPECIES_REGIROCK,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x3C,
@@ -1792,7 +1792,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_REGICE_1] = {
+    [BATTLE_TOWER_MON_LVL_100_REGICE_1] = {
         .species = SPECIES_REGICE,
         .itemTableId = BATTLE_TOWER_ITEM_LAX_INCENSE,
         .teamFlags = 0x3C,
@@ -1800,7 +1800,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_REGISTEEL_1] = {
+    [BATTLE_TOWER_MON_LVL_100_REGISTEEL_1] = {
         .species = SPECIES_REGISTEEL,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x3C,
@@ -1808,7 +1808,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_LATIAS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIAS_1] = {
         .species = SPECIES_LATIAS,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x0E,
@@ -1816,7 +1816,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_LATIOS_1] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIOS_1] = {
         .species = SPECIES_LATIOS,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x0D,
@@ -1824,7 +1824,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_MILOTIC_3] = {
+    [BATTLE_TOWER_MON_LVL_100_MILOTIC_3] = {
         .species = SPECIES_MILOTIC,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x1A,
@@ -1832,7 +1832,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_SLAKING_1] = {
+    [BATTLE_TOWER_MON_LVL_100_SLAKING_1] = {
         .species = SPECIES_SLAKING,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x15,
@@ -1840,7 +1840,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SCEPTILE_4] = {
+    [BATTLE_TOWER_MON_LVL_100_SCEPTILE_4] = {
         .species = SPECIES_SCEPTILE,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x8C,
@@ -1848,7 +1848,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_BLAZIKEN_4] = {
+    [BATTLE_TOWER_MON_LVL_100_BLAZIKEN_4] = {
         .species = SPECIES_BLAZIKEN,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x8C,
@@ -1856,7 +1856,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SWAMPERT_4] = {
+    [BATTLE_TOWER_MON_LVL_100_SWAMPERT_4] = {
         .species = SPECIES_SWAMPERT,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x8C,
@@ -1864,7 +1864,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_GARDEVOIR_3] = {
+    [BATTLE_TOWER_MON_LVL_100_GARDEVOIR_3] = {
         .species = SPECIES_GARDEVOIR,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x0A,
@@ -1872,7 +1872,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_BRELOOM_5] = {
+    [BATTLE_TOWER_MON_LVL_100_BRELOOM_5] = {
         .species = SPECIES_BRELOOM,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x05,
@@ -1880,7 +1880,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_ALAKAZAM_4] = {
+    [BATTLE_TOWER_MON_LVL_100_ALAKAZAM_4] = {
         .species = SPECIES_ALAKAZAM,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x58,
@@ -1888,7 +1888,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_6] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_6] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x04,
@@ -1896,7 +1896,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_GYARADOS_4] = {
+    [BATTLE_TOWER_MON_LVL_100_GYARADOS_4] = {
         .species = SPECIES_GYARADOS,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x44,
@@ -1904,7 +1904,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_BOLD
     },
-    [FRONTIER_MON_LVL_100_CROBAT_5] = {
+    [BATTLE_TOWER_MON_LVL_100_CROBAT_5] = {
         .species = SPECIES_CROBAT,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x48,
@@ -1912,7 +1912,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MACHAMP_4] = {
+    [BATTLE_TOWER_MON_LVL_100_MACHAMP_4] = {
         .species = SPECIES_MACHAMP,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x5D,
@@ -1920,7 +1920,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MANECTRIC_5] = {
+    [BATTLE_TOWER_MON_LVL_100_MANECTRIC_5] = {
         .species = SPECIES_MANECTRIC,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x0A,
@@ -1928,7 +1928,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_ELECTRODE_4] = {
+    [BATTLE_TOWER_MON_LVL_100_ELECTRODE_4] = {
         .species = SPECIES_ELECTRODE,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x60,
@@ -1936,7 +1936,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_MUK_4] = {
+    [BATTLE_TOWER_MON_LVL_100_MUK_4] = {
         .species = SPECIES_MUK,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x64,
@@ -1944,7 +1944,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_FLYGON_3] = {
+    [BATTLE_TOWER_MON_LVL_100_FLYGON_3] = {
         .species = SPECIES_FLYGON,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x1C,
@@ -1952,7 +1952,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_STARMIE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_STARMIE_3] = {
         .species = SPECIES_STARMIE,
         .itemTableId = BATTLE_TOWER_ITEM_APICOT_BERRY,
         .teamFlags = 0x5C,
@@ -1960,7 +1960,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_DODRIO_3] = {
+    [BATTLE_TOWER_MON_LVL_100_DODRIO_3] = {
         .species = SPECIES_DODRIO,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x5A,
@@ -1968,7 +1968,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_RAICHU_3] = {
+    [BATTLE_TOWER_MON_LVL_100_RAICHU_3] = {
         .species = SPECIES_RAICHU,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x4A,
@@ -1976,7 +1976,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_GOLDUCK_3] = {
+    [BATTLE_TOWER_MON_LVL_100_GOLDUCK_3] = {
         .species = SPECIES_GOLDUCK,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x45,
@@ -1984,7 +1984,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_HERACROSS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_HERACROSS_3] = {
         .species = SPECIES_HERACROSS,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x5D,
@@ -1992,7 +1992,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WALREIN_3] = {
+    [BATTLE_TOWER_MON_LVL_100_WALREIN_3] = {
         .species = SPECIES_WALREIN,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x26,
@@ -2000,7 +2000,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_KINGDRA_4] = {
+    [BATTLE_TOWER_MON_LVL_100_KINGDRA_4] = {
         .species = SPECIES_KINGDRA,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x5C,
@@ -2008,7 +2008,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_SALAMENCE_4] = {
+    [BATTLE_TOWER_MON_LVL_100_SALAMENCE_4] = {
         .species = SPECIES_SALAMENCE,
         .itemTableId = BATTLE_TOWER_ITEM_KINGS_ROCK,
         .teamFlags = 0x1D,
@@ -2016,7 +2016,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_METAGROSS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_METAGROSS_3] = {
         .species = SPECIES_METAGROSS,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x3D,
@@ -2024,7 +2024,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_REGIROCK_2] = {
+    [BATTLE_TOWER_MON_LVL_100_REGIROCK_2] = {
         .species = SPECIES_REGIROCK,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x3C,
@@ -2032,7 +2032,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_REGICE_2] = {
+    [BATTLE_TOWER_MON_LVL_100_REGICE_2] = {
         .species = SPECIES_REGICE,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x3C,
@@ -2040,7 +2040,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_REGISTEEL_2] = {
+    [BATTLE_TOWER_MON_LVL_100_REGISTEEL_2] = {
         .species = SPECIES_REGISTEEL,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x3C,
@@ -2048,7 +2048,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_LATIAS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIAS_2] = {
         .species = SPECIES_LATIAS,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x1E,
@@ -2056,7 +2056,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_LATIOS_2] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIOS_2] = {
         .species = SPECIES_LATIOS,
         .itemTableId = BATTLE_TOWER_ITEM_LAX_INCENSE,
         .teamFlags = 0x1D,
@@ -2064,7 +2064,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_MILOTIC_4] = {
+    [BATTLE_TOWER_MON_LVL_100_MILOTIC_4] = {
         .species = SPECIES_MILOTIC,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x1A,
@@ -2072,7 +2072,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_SLAKING_2] = {
+    [BATTLE_TOWER_MON_LVL_100_SLAKING_2] = {
         .species = SPECIES_SLAKING,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x15,
@@ -2080,7 +2080,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SCEPTILE_5] = {
+    [BATTLE_TOWER_MON_LVL_100_SCEPTILE_5] = {
         .species = SPECIES_SCEPTILE,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x8C,
@@ -2088,7 +2088,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_BLAZIKEN_5] = {
+    [BATTLE_TOWER_MON_LVL_100_BLAZIKEN_5] = {
         .species = SPECIES_BLAZIKEN,
         .itemTableId = BATTLE_TOWER_ITEM_GANLON_BERRY,
         .teamFlags = 0x8C,
@@ -2096,7 +2096,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SWAMPERT_5] = {
+    [BATTLE_TOWER_MON_LVL_100_SWAMPERT_5] = {
         .species = SPECIES_SWAMPERT,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x8C,
@@ -2104,7 +2104,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_GARDEVOIR_4] = {
+    [BATTLE_TOWER_MON_LVL_100_GARDEVOIR_4] = {
         .species = SPECIES_GARDEVOIR,
         .itemTableId = BATTLE_TOWER_ITEM_LAX_INCENSE,
         .teamFlags = 0x0A,
@@ -2112,7 +2112,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_BRELOOM_6] = {
+    [BATTLE_TOWER_MON_LVL_100_BRELOOM_6] = {
         .species = SPECIES_BRELOOM,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x05,
@@ -2120,7 +2120,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_ALAKAZAM_5] = {
+    [BATTLE_TOWER_MON_LVL_100_ALAKAZAM_5] = {
         .species = SPECIES_ALAKAZAM,
         .itemTableId = BATTLE_TOWER_ITEM_CHOICE_BAND,
         .teamFlags = 0x58,
@@ -2128,7 +2128,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_HARIYAMA_7] = {
+    [BATTLE_TOWER_MON_LVL_100_HARIYAMA_7] = {
         .species = SPECIES_HARIYAMA,
         .itemTableId = BATTLE_TOWER_ITEM_FOCUS_BAND,
         .teamFlags = 0x05,
@@ -2136,7 +2136,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_LUDICOLO_3] = {
+    [BATTLE_TOWER_MON_LVL_100_LUDICOLO_3] = {
         .species = SPECIES_LUDICOLO,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x0A,
@@ -2144,7 +2144,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_CROBAT_6] = {
+    [BATTLE_TOWER_MON_LVL_100_CROBAT_6] = {
         .species = SPECIES_CROBAT,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x48,
@@ -2152,7 +2152,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MACHAMP_5] = {
+    [BATTLE_TOWER_MON_LVL_100_MACHAMP_5] = {
         .species = SPECIES_MACHAMP,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x5D,
@@ -2160,7 +2160,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_MANECTRIC_6] = {
+    [BATTLE_TOWER_MON_LVL_100_MANECTRIC_6] = {
         .species = SPECIES_MANECTRIC,
         .itemTableId = BATTLE_TOWER_ITEM_LUM_BERRY,
         .teamFlags = 0x08,
@@ -2168,7 +2168,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_ELECTRODE_5] = {
+    [BATTLE_TOWER_MON_LVL_100_ELECTRODE_5] = {
         .species = SPECIES_ELECTRODE,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x60,
@@ -2176,7 +2176,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_BASHFUL
     },
-    [FRONTIER_MON_LVL_100_MUK_5] = {
+    [BATTLE_TOWER_MON_LVL_100_MUK_5] = {
         .species = SPECIES_MUK,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x64,
@@ -2184,7 +2184,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_FLYGON_4] = {
+    [BATTLE_TOWER_MON_LVL_100_FLYGON_4] = {
         .species = SPECIES_FLYGON,
         .itemTableId = BATTLE_TOWER_ITEM_LAX_INCENSE,
         .teamFlags = 0x0C,
@@ -2192,7 +2192,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_TIMID
     },
-    [FRONTIER_MON_LVL_100_STARMIE_4] = {
+    [BATTLE_TOWER_MON_LVL_100_STARMIE_4] = {
         .species = SPECIES_STARMIE,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x4C,
@@ -2200,7 +2200,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_LUDICOLO_4] = {
+    [BATTLE_TOWER_MON_LVL_100_LUDICOLO_4] = {
         .species = SPECIES_LUDICOLO,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x4A,
@@ -2208,7 +2208,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_SKARMORY_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SKARMORY_3] = {
         .species = SPECIES_SKARMORY,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x4B,
@@ -2216,7 +2216,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SPEED,
         .nature = NATURE_SASSY
     },
-    [FRONTIER_MON_LVL_100_GOLDUCK_4] = {
+    [BATTLE_TOWER_MON_LVL_100_GOLDUCK_4] = {
         .species = SPECIES_GOLDUCK,
         .itemTableId = BATTLE_TOWER_ITEM_SCOPE_LENS,
         .teamFlags = 0x49,
@@ -2224,7 +2224,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_JOLLY
     },
-    [FRONTIER_MON_LVL_100_HERACROSS_4] = {
+    [BATTLE_TOWER_MON_LVL_100_HERACROSS_4] = {
         .species = SPECIES_HERACROSS,
         .itemTableId = BATTLE_TOWER_ITEM_QUICK_CLAW,
         .teamFlags = 0x5D,
@@ -2232,7 +2232,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_WALREIN_4] = {
+    [BATTLE_TOWER_MON_LVL_100_WALREIN_4] = {
         .species = SPECIES_WALREIN,
         .itemTableId = BATTLE_TOWER_ITEM_LEPPA_BERRY,
         .teamFlags = 0x26,
@@ -2240,7 +2240,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_KINGDRA_5] = {
+    [BATTLE_TOWER_MON_LVL_100_KINGDRA_5] = {
         .species = SPECIES_KINGDRA,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x5C,
@@ -2248,7 +2248,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_SALAMENCE_5] = {
+    [BATTLE_TOWER_MON_LVL_100_SALAMENCE_5] = {
         .species = SPECIES_SALAMENCE,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x1D,
@@ -2256,7 +2256,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_NAUGHTY
     },
-    [FRONTIER_MON_LVL_100_METAGROSS_4] = {
+    [BATTLE_TOWER_MON_LVL_100_METAGROSS_4] = {
         .species = SPECIES_METAGROSS,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x3D,
@@ -2264,7 +2264,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_REGIROCK_3] = {
+    [BATTLE_TOWER_MON_LVL_100_REGIROCK_3] = {
         .species = SPECIES_REGIROCK,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x3C,
@@ -2272,7 +2272,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_REGICE_3] = {
+    [BATTLE_TOWER_MON_LVL_100_REGICE_3] = {
         .species = SPECIES_REGICE,
         .itemTableId = BATTLE_TOWER_ITEM_LAX_INCENSE,
         .teamFlags = 0x3C,
@@ -2280,7 +2280,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_ATTACK,
         .nature = NATURE_CAREFUL
     },
-    [FRONTIER_MON_LVL_100_REGISTEEL_3] = {
+    [BATTLE_TOWER_MON_LVL_100_REGISTEEL_3] = {
         .species = SPECIES_REGISTEEL,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x3C,
@@ -2288,7 +2288,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_GENTLE
     },
-    [FRONTIER_MON_LVL_100_LATIAS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIAS_3] = {
         .species = SPECIES_LATIAS,
         .itemTableId = BATTLE_TOWER_ITEM_APICOT_BERRY,
         .teamFlags = 0x1E,
@@ -2296,7 +2296,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_LATIOS_3] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIOS_3] = {
         .species = SPECIES_LATIOS,
         .itemTableId = BATTLE_TOWER_ITEM_GANLON_BERRY,
         .teamFlags = 0x1D,
@@ -2304,7 +2304,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_MILOTIC_5] = {
+    [BATTLE_TOWER_MON_LVL_100_MILOTIC_5] = {
         .species = SPECIES_MILOTIC,
         .itemTableId = BATTLE_TOWER_ITEM_APICOT_BERRY,
         .teamFlags = 0x1A,
@@ -2312,7 +2312,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_BRAVE
     },
-    [FRONTIER_MON_LVL_100_ALTARIA_4] = {
+    [BATTLE_TOWER_MON_LVL_100_ALTARIA_4] = {
         .species = SPECIES_ALTARIA,
         .itemTableId = BATTLE_TOWER_ITEM_GANLON_BERRY,
         .teamFlags = 0x0A,
@@ -2320,7 +2320,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_SCEPTILE_6] = {
+    [BATTLE_TOWER_MON_LVL_100_SCEPTILE_6] = {
         .species = SPECIES_SCEPTILE,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x9C,
@@ -2328,7 +2328,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_BLAZIKEN_6] = {
+    [BATTLE_TOWER_MON_LVL_100_BLAZIKEN_6] = {
         .species = SPECIES_BLAZIKEN,
         .itemTableId = BATTLE_TOWER_ITEM_SALAC_BERRY,
         .teamFlags = 0x9C,
@@ -2336,7 +2336,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_ATTACK,
         .nature = NATURE_DOCILE
     },
-    [FRONTIER_MON_LVL_100_SWAMPERT_6] = {
+    [BATTLE_TOWER_MON_LVL_100_SWAMPERT_6] = {
         .species = SPECIES_SWAMPERT,
         .itemTableId = BATTLE_TOWER_ITEM_PETAYA_BERRY,
         .teamFlags = 0x9C,
@@ -2344,7 +2344,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_HP,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SHEDINJA_3] = {
+    [BATTLE_TOWER_MON_LVL_100_SHEDINJA_3] = {
         .species = SPECIES_SHEDINJA,
         .itemTableId = BATTLE_TOWER_ITEM_BRIGHT_POWDER,
         .teamFlags = 0x20,
@@ -2352,7 +2352,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SPEED | F_EV_SPREAD_ATTACK,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_METAGROSS_5] = {
+    [BATTLE_TOWER_MON_LVL_100_METAGROSS_5] = {
         .species = SPECIES_METAGROSS,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x1D,
@@ -2360,7 +2360,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_DEFENSE | F_EV_SPREAD_HP,
         .nature = NATURE_NAIVE
     },
-    [FRONTIER_MON_LVL_100_ALAKAZAM_6] = {
+    [BATTLE_TOWER_MON_LVL_100_ALAKAZAM_6] = {
         .species = SPECIES_ALAKAZAM,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x58,
@@ -2368,7 +2368,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_HASTY
     },
-    [FRONTIER_MON_LVL_100_LATIAS_4] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIAS_4] = {
         .species = SPECIES_LATIAS,
         .itemTableId = BATTLE_TOWER_ITEM_LEFTOVERS,
         .teamFlags = 0x1E,
@@ -2376,7 +2376,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_QUIET
     },
-    [FRONTIER_MON_LVL_100_LATIOS_4] = {
+    [BATTLE_TOWER_MON_LVL_100_LATIOS_4] = {
         .species = SPECIES_LATIOS,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x1D,
@@ -2384,7 +2384,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_HARDY
     },
-    [FRONTIER_MON_LVL_100_SALAMENCE_6] = {
+    [BATTLE_TOWER_MON_LVL_100_SALAMENCE_6] = {
         .species = SPECIES_SALAMENCE,
         .itemTableId = BATTLE_TOWER_ITEM_SHELL_BELL,
         .teamFlags = 0x1D,
@@ -2392,7 +2392,7 @@ const struct FacilityMon gBattleTowerLevel100Mons[NUM_FRONTIER_MONS] =
         .evSpread = F_EV_SPREAD_SP_DEFENSE | F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_DEFENSE,
         .nature = NATURE_RELAXED
     },
-    [FRONTIER_MON_LVL_100_MACHAMP_6] = {
+    [BATTLE_TOWER_MON_LVL_100_MACHAMP_6] = {
         .species = SPECIES_MACHAMP,
         .itemTableId = BATTLE_TOWER_ITEM_LIECHI_BERRY,
         .teamFlags = 0x5D,

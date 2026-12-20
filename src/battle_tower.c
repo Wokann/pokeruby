@@ -5,9 +5,8 @@
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
-#include "constants/battle_frontier.h"
-#include "constants/battle_frontier_mons.h"
-#include "constants/battle_frontier_trainers.h"
+#include "constants/battle_tower_mons.h"
+#include "constants/battle_tower_trainers.h"
 #include "constants/battle_tower.h"
 #include "constants/characters.h"
 #include "constants/easy_chat.h"
@@ -282,7 +281,7 @@ void SetBattleTowerLobbyState(void)
     u8 numPendingChallenges = 0;
     s32 levelType;
 
-    for (levelType = FRONTIER_LVL_50; levelType < FRONTIER_LVL_MODE_COUNT; levelType++)
+    for (levelType = BATTLE_TOWER_LVL_50; levelType < BATTLE_TOWER_LVL_MODE_COUNT; levelType++)
     {
         switch (gSaveBlock2.battleTower.challengeStatus[levelType])
         {
@@ -315,10 +314,10 @@ void SetBattleTowerLobbyState(void)
         }
     }
 
-    if ((gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_50] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
-      || gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_50] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL)
-     && (gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_100] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
-      || gSaveBlock2.battleTower.challengeStatus[FRONTIER_LVL_100] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL))
+    if ((gSaveBlock2.battleTower.challengeStatus[BATTLE_TOWER_LVL_50] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
+      || gSaveBlock2.battleTower.challengeStatus[BATTLE_TOWER_LVL_50] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL)
+     && (gSaveBlock2.battleTower.challengeStatus[BATTLE_TOWER_LVL_100] == BATTLE_TOWER_CHALLENGE_STATUS_BETWEEN_CHALLENGES
+      || gSaveBlock2.battleTower.challengeStatus[BATTLE_TOWER_LVL_100] == BATTLE_TOWER_CHALLENGE_STATUS_PRIZE_BAG_FULL))
         VarSet(VAR_TEMP_CHALLENGE_STATUS, 5);
 
     ValidateBattleTowerRecordChecksums();
@@ -348,12 +347,12 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
     if (gSpecialVar_Result != 0 || gSaveBlock2.battleTower.ereaderTrainer.winStreak != winStreak)
         return FALSE;
 
-    if (levelType != FRONTIER_LVL_50)
+    if (levelType != BATTLE_TOWER_LVL_50)
         trainerTeamLevel = MAX_LEVEL;
     else
-        trainerTeamLevel = FRONTIER_MAX_LEVEL_50;
+        trainerTeamLevel = BATTLE_TOWER_MAX_LEVEL_50;
 
-    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+    for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
     {
         monLevel = gSaveBlock2.battleTower.ereaderTrainer.party[i].level;
         if (gSaveBlock2.battleTower.ereaderTrainer.party[i].level != trainerTeamLevel)
@@ -370,7 +369,7 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
             &numValid);
     }
 
-    return (numValid == FRONTIER_PARTY_SIZE);
+    return (numValid == BATTLE_TOWER_PARTY_SIZE);
 }
 
 // Tries to choose an E-Reader or record-mixing trainer for the next Battle
@@ -451,7 +450,7 @@ void ChooseNextBattleTowerTrainer(void)
 
     if (gSaveBlock2.battleTower.curStreakChallengesNum[levelType] <= 7)
     {
-        if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] == FRONTIER_STAGES_PER_CHALLENGE)
+        if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] == BATTLE_TOWER_STAGES_PER_CHALLENGE)
         {
             while (1)
             {
@@ -502,7 +501,7 @@ void ChooseNextBattleTowerTrainer(void)
 
     SetBattleTowerTrainerGfxId(gSaveBlock2.battleTower.battleTowerTrainerId);
     // Don't bother saving this trainer, since it's the last one in the challenge.
-    if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] < FRONTIER_STAGES_PER_CHALLENGE)
+    if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] < BATTLE_TOWER_STAGES_PER_CHALLENGE)
         gSaveBlock2.battleTower.battledTrainerIds[gSaveBlock2.battleTower.curChallengeBattleNum[levelType] - 1] = gSaveBlock2.battleTower.battleTowerTrainerId;
 }
 
@@ -690,7 +689,7 @@ void GetBattleTowerTrainerName(u8* dest)
 void FillBattleTowerTrainerParty(void)
 {
     s32 partyIndex, j;
-    u16 chosenMonIndices[FRONTIER_PARTY_SIZE];
+    u16 chosenMonIndices[BATTLE_TOWER_PARTY_SIZE];
     u8 friendship;
     u8 level;
     u8 fixedIV;
@@ -751,14 +750,14 @@ void FillBattleTowerTrainerParty(void)
     else if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
     {
         // Load E-Reader trainer's party.
-        for (partyIndex = 0; partyIndex < FRONTIER_PARTY_SIZE; partyIndex++)
+        for (partyIndex = 0; partyIndex < BATTLE_TOWER_PARTY_SIZE; partyIndex++)
             CreateBattleTowerMon(&gEnemyParty[partyIndex], &gSaveBlock2.battleTower.ereaderTrainer.party[partyIndex]);
         return;
     }
     else
     {
         // Load a battle tower record's party. (From record mixing)
-        for (partyIndex = 0; partyIndex < FRONTIER_PARTY_SIZE; partyIndex++)
+        for (partyIndex = 0; partyIndex < BATTLE_TOWER_PARTY_SIZE; partyIndex++)
         {
             CreateBattleTowerMon(
                 &gEnemyParty[partyIndex],
@@ -769,7 +768,7 @@ void FillBattleTowerTrainerParty(void)
 
     // Use the appropriate list of pokemon and level depending on the
     // current challenge type. (level 50 or level 100 challenge)
-    if (gSaveBlock2.battleTower.battleTowerLevelType != FRONTIER_LVL_50)
+    if (gSaveBlock2.battleTower.battleTowerLevelType != BATTLE_TOWER_LVL_50)
     {
         battleTowerMons = gBattleTowerLevel100Mons;
         level = MAX_LEVEL;
@@ -777,7 +776,7 @@ void FillBattleTowerTrainerParty(void)
     else
     {
         battleTowerMons = gBattleTowerLevel50Mons;
-        level = FRONTIER_MAX_LEVEL_50;
+        level = BATTLE_TOWER_MAX_LEVEL_50;
     }
 
     teamFlags = gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].teamFlags;
@@ -788,7 +787,7 @@ void FillBattleTowerTrainerParty(void)
     // set, as well.  If any of those conditions are not met, then the loop starts over
     // and another pokemon is chosen at random.
     partyIndex = 0;
-    while (partyIndex != FRONTIER_PARTY_SIZE)
+    while (partyIndex != BATTLE_TOWER_PARTY_SIZE)
     {
         // Pick a random pokemon index based on the number of pokemon available to choose from
         // and the starting offset in the battle tower pokemon array.
@@ -938,7 +937,7 @@ void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u
     if (gBattleTowerBannedSpecies[counter] != 0xFFFF)
         return;
 
-    if (battleTowerLevelType == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50)
+    if (battleTowerLevelType == BATTLE_TOWER_LVL_50 && monLevel > BATTLE_TOWER_MAX_LEVEL_50)
         return;
 
     for (i = 0; i < *numValid && validPartySpecies[i] != species ; i++);
@@ -981,7 +980,7 @@ void CheckBattleTowerPartyIneligibility(void)
         AppendIfValid(species, heldItem, hp, gSpecialVar_Result, level, validPartySpecies, validPartyHeldItems, &counter);
     }
 
-    if (counter < FRONTIER_PARTY_SIZE)
+    if (counter < BATTLE_TOWER_PARTY_SIZE)
     {
         gStringVar1[0] = EOS;
         gSpecialVar_0x8004 = 1;
@@ -1094,7 +1093,7 @@ void DoSpecialTrainerBattle(void)
     case SPECIAL_BATTLE_EREADER: // e-reader trainer battle
         ZeroEnemyPartyMons();
 
-        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+        for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
             CreateBattleTowerMon(&gEnemyParty[i], &gSaveBlock2.battleTower.ereaderTrainer.party[i]);
 
         gBattleTypeFlags = (BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER);
@@ -1132,7 +1131,7 @@ void SetBattleTowerProperty(void)
         gSaveBlock2.battleTower.battleTowerTrainerId = gSpecialVar_0x8005;
         break;
     case BATTLE_TOWER_FUNC_SAVE_PARTY:
-        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+        for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
             gSaveBlock2.battleTower.selectedPartyMons[i] = gSelectedOrderFromParty[i];
         break;
     case BATTLE_TOWER_FUNC_RECORD_WIN:
@@ -1229,7 +1228,7 @@ void SetBattleTowerParty(void)
 {
     s32 i;
 
-    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+    for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
         gSelectedOrderFromParty[i] = gSaveBlock2.battleTower.selectedPartyMons[i];
 
     ReducePlayerPartyToSelectedMons();
@@ -1243,9 +1242,9 @@ static void SaveCurrentWinStreak(void)
     if (gSaveBlock2.battleTower.recordWinStreaks[levelType] < winStreak)
         gSaveBlock2.battleTower.recordWinStreaks[levelType] = winStreak;
 
-    if (gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_50] > gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_100])
+    if (gSaveBlock2.battleTower.recordWinStreaks[BATTLE_TOWER_LVL_50] > gSaveBlock2.battleTower.recordWinStreaks[BATTLE_TOWER_LVL_100])
     {
-        winStreak = gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_50];
+        winStreak = gSaveBlock2.battleTower.recordWinStreaks[BATTLE_TOWER_LVL_50];
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, winStreak);
 
         if (winStreak > MAX_STREAK)
@@ -1255,7 +1254,7 @@ static void SaveCurrentWinStreak(void)
     }
     else
     {
-        winStreak = gSaveBlock2.battleTower.recordWinStreaks[FRONTIER_LVL_100];
+        winStreak = gSaveBlock2.battleTower.recordWinStreaks[BATTLE_TOWER_LVL_100];
         SetGameStat(GAME_STAT_BATTLE_TOWER_BEST_STREAK, winStreak);
 
         if (winStreak > MAX_STREAK)
@@ -1294,7 +1293,7 @@ static void SaveBattleTowerRecord(void)
     for (i = 0; i < EASY_CHAT_BATTLE_WORDS_COUNT; i++)
         playerRecord->greeting[i] = gSaveBlock1.easyChatBattleStart[i];
 
-    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+    for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
         ConvertPokemonToBattleTowerPokemon(&gPlayerParty[gSaveBlock2.battleTower.selectedPartyMons[i] - 1], &playerRecord->party[i]);
 
     CalcRubyBattleTowerChecksum(&gSaveBlock2.battleTower.playerRecord);
@@ -1386,7 +1385,7 @@ void SetTowerInterviewData(void)
 
 u16 GetCurrentBattleTowerWinStreak(u8 lvlMode)
 {
-    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[lvlMode] - 1) * FRONTIER_STAGES_PER_CHALLENGE - 1)
+    u16 winStreak = ((gSaveBlock2.battleTower.curStreakChallengesNum[lvlMode] - 1) * BATTLE_TOWER_STAGES_PER_CHALLENGE - 1)
                     + gSaveBlock2.battleTower.curChallengeBattleNum[lvlMode];
 
     if (winStreak > MAX_STREAK)
@@ -1429,7 +1428,7 @@ void AwardBattleTowerRibbons(void)
     u8 ribbonType;
     u8 battleTowerLevelType = gSaveBlock2.battleTower.battleTowerLevelType;
 
-    if (battleTowerLevelType != FRONTIER_LVL_50)
+    if (battleTowerLevelType != BATTLE_TOWER_LVL_50)
         ribbonType = MON_DATA_VICTORY_RIBBON;
     else
         ribbonType = MON_DATA_WINNING_RIBBON;
@@ -1438,7 +1437,7 @@ void AwardBattleTowerRibbons(void)
 
     if (GetCurrentBattleTowerWinStreak(battleTowerLevelType) > 55)
     {
-        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+        for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
         {
             partyIndex = gSaveBlock2.battleTower.selectedPartyMons[i] - 1;
             pokemon = &gPlayerParty[partyIndex];

@@ -35,7 +35,7 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
 	tower_set BATTLE_TOWER_FUNC_RECORD_WIN
 	switch VAR_RESULT
-	case FRONTIER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_WarpToLobbyWon
+	case BATTLE_TOWER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_WarpToLobbyWon
 	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentExit
 	removeobject LOCALID_TOWER_BATTLE_OPPONENT
 	applywaitmovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantApproachPlayer
