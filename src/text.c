@@ -2447,7 +2447,6 @@ static u8 UpdateWindowText(struct Window *win)
         {
             Text_ClearWindow(win);
             win->state = WIN_STATE_NORMAL;
-            asm("");
         }
         return FALSE;
     case WIN_STATE_WAIT_SCROLL:
@@ -2456,7 +2455,6 @@ static u8 UpdateWindowText(struct Window *win)
         {
             ScrollWindowTextLines(win);
             win->state = WIN_STATE_NORMAL;
-            asm("");
         }
         return FALSE;
     case WIN_STATE_PLACEHOLDER:
@@ -2466,7 +2464,6 @@ static u8 UpdateWindowText(struct Window *win)
     case WIN_STATE_NEWLINE:
         ScrollWindowTextLines(win);
         win->state = WIN_STATE_NORMAL;
-        asm("");
         return FALSE;
     case WIN_STATE_BEGIN:
         Text_ClearWindow(win);
@@ -2497,11 +2494,11 @@ static u8 UpdateWindowText(struct Window *win)
         if (PlayerCanInterruptDelay(win))
             return FALSE;
         win->delayCounter = 60;
-        break;
+        return FALSE;
     case WIN_STATE_PAUSE:
     case WIN_STATE_NEWLINE:
     case WIN_STATE_WAIT_SOUND:
-        break;
+        return FALSE;
     default:
         win->state = WIN_STATE_CHAR_DELAY;
         win->delayCounter = GetTextDelay(win);
