@@ -3894,7 +3894,8 @@ void InitConditionSearchResults(void)
 bool8 BuildConditionSearchResultsStep(void)
 {
     u16 i;
-    register int mask asm("r3"); // FIXME
+    int mask;
+    int firstSlot;
     int nextValue;
     struct PokenavMonListItem item;
 
@@ -3916,14 +3917,23 @@ bool8 BuildConditionSearchResultsStep(void)
                 InsertMonListItem(&item);
             }
 
-            gPokenavState->monId++;
-            mask = 0xFF;
+            nextValue = gPokenavState->monId + 1;
+            firstSlot = 0;
+            do
+            {
+                gPokenavState->monId = nextValue;
+                mask = 0xFF;
+            } while (0);
             if (gPokenavState->monId == IN_BOX_COUNT)
             {
-                gPokenavState->monId = 0;
-                nextValue = gPokenavState->boxId + 1;
-                gPokenavState->boxId = nextValue;
-                if ((nextValue & mask) == TOTAL_BOXES_COUNT)
+                gPokenavState->monId = firstSlot;
+                do
+                {
+                    nextValue = gPokenavState->boxId + 1;
+                    gPokenavState->boxId = nextValue;
+                    nextValue &= mask;
+                } while (0);
+                if (nextValue == TOTAL_BOXES_COUNT)
                     break;
             }
         }
