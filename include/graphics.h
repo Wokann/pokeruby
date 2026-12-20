@@ -9,7 +9,7 @@ extern const u32 gBattleVSFrame_Tilemap[];
 extern const u32 gBattleVSFrame_Pal[];
 
 
-// data/graphics.s
+// pokeballs
 extern const u32 gBallGfx_Poke[];
 extern const u32 gBallPal_Poke[];
 extern const u32 gBallGfx_Great[];
@@ -36,6 +36,7 @@ extern const u32 gBallGfx_Premier[];
 extern const u32 gBallPal_Premier[];
 extern const u32 gOpenPokeballGfx[];
 
+// Contest
 extern const u32 gContestInterfaceAudiencePalette[];
 extern const u32 gContestAudienceTilemap[];
 extern const u32 gContestInterfaceTilemap[];
@@ -56,8 +57,10 @@ extern const u32 gContestResults_Pal[];
 extern const u32 gContestJudgeGfx[];
 extern const u32 gContest2Pal[];
 
+// Pokémon gfx
 extern const u8 gMonFootprint_QuestionMark[];
 
+// Contest
 extern const u32 gContestNextTurnGfx[];
 extern const u8 gContestNextTurnNumbersGfx[];
 extern const u8 gContestNextTurnRandomGfx[];
@@ -66,7 +69,7 @@ extern const u32 gContestApplauseGfx[];
 extern const u8 gContestApplauseMeterGfx[];
 extern const u16 gContestPal[];
 
-// data/graphics/pokemon/graphics.inc
+// Pokémon gfx
 extern const u32 gMonStillFrontPic_Bulbasaur[];
 extern const u32 gMonPalette_Bulbasaur[];
 extern const u32 gMonBackPic_Bulbasaur[];
@@ -2642,31 +2645,40 @@ extern const u8 gTrainerBackPic_RubySapphireBrendan[];
 extern const u8 gTrainerBackPic_RubySapphireMay[];
 extern const u8 gTrainerBackPic_Wally[];
 
-// data/graphics.s
+// item menu icons graphics
 extern const u32 gBagMaleTiles[];
 extern const u32 gBagFemaleTiles[];
 extern const u32 gBagPalette[];
+
+// item menu graphics
 extern const u32 gBagScreen_Gfx[];
 extern const u32 gBagScreenMale_Pal[];
 extern const u32 gBagScreenFemale_Pal[];
 extern const u8 gBagScreen_GfxTileMap[];
+
+// shop menu graphics
 extern const u32 gShopMenu_Gfx[];
 extern const u32 gShopMenu_Pal[];
 extern const u32 gShopMenu_Tilemap[];
 extern const u32 gShopMenuMoney_Gfx[];
+
+// pokeblock
 extern const u32 gMenuPokeblock_Gfx[];
 extern const u32 gMenuPokeblock_Pal[];
 extern const u32 gMenuPokeblockDevice_Gfx[];
 extern const u32 gMenuPokeblockDevice_Pal[];
 extern const u32 gMenuPokeblock_Tilemap[];
 
+// berry tag screen
 extern const u32 gBerryCheck_Gfx[];
 extern const u32 gBerryCheck_Pal[];
 extern const u32 gBerryTag_Gfx[];
 extern const u32 gBerryTag_Tilemap[];
+
+// item menu icons graphics
 extern const u32 gBerryCheckCircle_Gfx[];
 
-// data/graphics/berries/graphics.inc
+// berry pics
 extern const u32 gBerryPic_Cheri[];
 extern const u32 gBerryPic_Oran[];
 extern const u32 gBerryPic_Pecha[];
@@ -2754,7 +2766,7 @@ extern const u32 gBerryPalette_Lansat[];
 extern const u32 gBerryPalette_Starf[];
 extern const u32 gBerryPalette_Enigma[];
 
-// data/graphics.s
+// Mail
 extern const u16 gMailPalette_Orange[];
 extern const u16 gMailPalette_Harbor[];
 extern const u16 gMailPalette_Glitter[];
@@ -2792,8 +2804,10 @@ extern const u32 gMailTilemap_Dream[];
 extern const u32 gMailTilemap_Fab[];
 extern const u32 gMailTilemap_Retro[];
 
+// item menu graphics
 extern const u8 gBagScreenLabels_Tilemap[];
 
+// Trainer Card.
 extern const u8 gHoennTrainerCard_Gfx[];
 extern const u16 gHoennTrainerCardGreen_Pal[];
 extern const u16 gHoennTrainerCardBronze_Pal[];
