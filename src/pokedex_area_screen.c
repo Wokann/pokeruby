@@ -442,8 +442,11 @@ static void BuildAreaGlowTilemap(void)
         }
     }
 
-    for (gPokedexAreaGlowIndex = 0; gPokedexAreaGlowIndex < ARRAY_COUNT(sPokedexAreaScreen->areaGlowTilemap); gPokedexAreaGlowIndex++)
+    gPokedexAreaGlowIndex = 0;
+    while (gPokedexAreaGlowIndex < ARRAY_COUNT(sPokedexAreaScreen->areaGlowTilemap))
     {
+        u16 *tileIndex;
+
         if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] == GLOW_FULL)
             sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] = 0x10;
         else if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] != 0)
@@ -457,10 +460,11 @@ static void BuildAreaGlowTilemap(void)
             if (sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & GLOW_EDGE_B)
                 sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (u16)~(GLOW_CORNER_BR | GLOW_CORNER_BL);
             gPokedexAreaGlowEdgeFlags = sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
-            gPokedexAreaGlowCornerFlags = sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] & (GLOW_CORNER_TL | GLOW_CORNER_BL | GLOW_CORNER_TR | GLOW_CORNER_BR);
+            tileIndex = &gPokedexAreaGlowIndex;
+            gPokedexAreaGlowCornerFlags = sPokedexAreaScreen->areaGlowTilemap[*tileIndex] & (GLOW_CORNER_TL | GLOW_CORNER_BL | GLOW_CORNER_TR | GLOW_CORNER_BR);
             if (gPokedexAreaGlowCornerFlags)
             {
-                sPokedexAreaScreen->areaGlowTilemap[gPokedexAreaGlowIndex] &= (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
+                sPokedexAreaScreen->areaGlowTilemap[*tileIndex] &= (GLOW_EDGE_R | GLOW_EDGE_L | GLOW_EDGE_B | GLOW_EDGE_T);
                 switch (gPokedexAreaGlowEdgeFlags)
                 {
                     case 0:
@@ -508,10 +512,12 @@ static void BuildAreaGlowTilemap(void)
                 }
             }
         }
-#ifndef NONMATCHING
-        // Keep the index address in r3 for the loop increment.
-        asm("" : : "l"(&gPokedexAreaGlowIndex) : "r0", "r1", "r2");
-#endif
+
+        do
+        {
+            tileIndex = &gPokedexAreaGlowIndex;
+            (*tileIndex)++;
+        } while (0);
     }
 }
 
