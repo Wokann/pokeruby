@@ -4431,7 +4431,7 @@ static void Cmd_jumpifcantswitch(void)
 {
     s32 i;
     int to_cmp;
-    register struct Pokemon *party;
+    struct Pokemon *party;
     u8 battlerIn1;
     //0x80 byte is used as a way of telling the function whether to not check status2/status3
     gActiveBattler = GetBattlerForBattleScript(T2_READ_8(gBattlescriptCurrInstr + 1) & (u8)~SWITCH_IGNORE_ESCAPE_PREVENTION);
