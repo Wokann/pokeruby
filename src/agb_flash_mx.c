@@ -26,7 +26,7 @@ const struct FlashSetupInfo MX29L010 =
                0  // appears to be unused
         },
         { WAITCNT_SRAM_8, WAITCNT_SRAM_3 }, // wait state setup data
-#if (GERMAN && SAPPHIRE && (REVISION == 0) && !DEBUG) // OK, why !DEBUG?
+#if (GERMAN && SAPPHIRE && (REVISION == 0) && !DEBUG && !GAME_BOX) // Only the German Sapphire Rev0 cartridge uses this ID.
         { { 0xBF, 0xD4 } } // ID
 #else
         { { 0xC2, 0x09 } } // ID
