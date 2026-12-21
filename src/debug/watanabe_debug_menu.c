@@ -33,6 +33,7 @@
 #include "pokemon_storage_system.h"
 #include "battle.h"
 #include "battle_bg.h"
+#include "battle_setup.h"
 #include "item.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_icon.h"

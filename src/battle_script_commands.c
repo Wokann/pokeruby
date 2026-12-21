@@ -26,6 +26,7 @@
 #include "mail.h"
 #include "constants/items.h"
 #include "data.h"
+#include "graphics.h"
 #include "constants/hold_effects.h"
 #include "random.h"
 #include "battle_controllers.h"
@@ -8845,10 +8846,6 @@ static void Cmd_trysetcaughtmondexflags(void)
         gBattlescriptCurrInstr += 5;
     }
 }
-
-extern const u32 gBattleEnvironmentTiles_Building[];
-extern const u32 gBattleEnvironmentTilemap_Building[];
-extern const u8 gBattleEnvironmentPalette_BattleTower[];
 
 static void Cmd_displaydexinfo(void)
 {

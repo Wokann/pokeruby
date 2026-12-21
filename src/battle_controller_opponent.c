@@ -9,6 +9,7 @@
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
+#include "battle_setup.h"
 #include "data.h"
 #include "battle_tower.h"
 #include "link.h"

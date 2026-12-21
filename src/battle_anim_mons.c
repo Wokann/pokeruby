@@ -28,18 +28,9 @@ static void AnimWeatherBallUp_Step(struct Sprite *sprite);
 
 #define IS_DOUBLE_BATTLE() ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) ? TRUE : FALSE)
 
-struct Struct_2017810
-{
-    u8 filler_0[6];
-    u8 field_6;
-    u8 filler_7[5];
-};
-
 #define BG1CNT (*(vBgCnt *)REG_ADDR_BG1CNT)
 #define BG2CNT (*(vBgCnt *)REG_ADDR_BG2CNT)
 #define BG3CNT (*(vBgCnt *)REG_ADDR_BG3CNT)
-
-extern struct Struct_2017810 unk_2017810[];
 
 EWRAM_DATA static union AffineAnimCmd *sAnimTaskAffineAnim = NULL;
 EWRAM_DATA u32 filler_0202F7D8[3] = {0};
@@ -422,7 +413,7 @@ u8 GetAnimBattlerSpriteId(u8 animBattler)
     }
 }
 
-void StoreSpriteCallbackInData6(struct Sprite *sprite, void (*callback)(struct Sprite*))
+void StoreSpriteCallbackInData6(struct Sprite *sprite, void (*callback)(struct Sprite *))
 {
     sprite->data[6] = (u32)(callback) & 0xffff;
     sprite->data[7] = (u32)(callback) >> 16;

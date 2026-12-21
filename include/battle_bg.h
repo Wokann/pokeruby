@@ -12,4 +12,4 @@ void InitLinkBattleVsScreen(u8 taskId);
 void DrawBattleEntryBackground(void);
 bool8 LoadChosenBattleElement(u8 caseId);
 
-#endif //GUARD_BATTLE_BG_H
+#endif // GUARD_BATTLE_BG_H

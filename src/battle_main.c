@@ -1970,8 +1970,6 @@ void CB2_DebugBattleMoveEditor(void)
 extern const u8 gDebugBattlePlayerNames[][6];
 extern const u8 gText_DebugBattleOtName[];
 
-extern void CB2_InitDebugBattleTransition(void);
-
 void StartDebugBattleFromPartyEditor(void)
 {
 	u8 unownLetter = 0;

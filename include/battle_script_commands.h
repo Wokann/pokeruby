@@ -5,6 +5,7 @@
 
 #define WINDOW_CLEAR TRUE
 
+// Arguments for 'xStart, yStart, xEnd, yEnd' in HandleBattleWindow
 #define YESNOBOX_X_Y 24, 8, 29, 13
 
 void AI_CalcDmg(u8 attacker, u8 defender);

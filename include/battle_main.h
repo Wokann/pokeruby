@@ -23,6 +23,7 @@ struct StatusFlagString
     const u8 *ptr;
 };
 
+// For displaying a multi battle partner's Pokémon in the party menu
 struct MultiPartnerMenuPokemon
 {
     /*0x00*/ u16 species;
@@ -62,10 +63,23 @@ struct Sprite;
 #ifndef __ASSEMBLER__
 void CB2_InitBattle(void);
 void BattleMainCB2(void);
+void VBlankCB_Battle(void);
+void HBlankCB_Battle(void);
+void SpriteCB_VsLetterDummy(struct Sprite *sprite);
+void SpriteCB_VsLetterInit(struct Sprite *sprite);
 void CB2_InitEndLinkBattle(void);
+void SpriteCB_WildMon(struct Sprite *sprite);
+void SpriteCallbackDummy_2(struct Sprite *sprite);
 void SpriteCB_FaintOpponentMon(struct Sprite *sprite);
+void SpriteCB_ShowAsMoveTarget(struct Sprite *sprite);
+void SpriteCB_HideAsMoveTarget(struct Sprite *sprite);
+void SpriteCB_BattleSpriteStartSlideLeft(struct Sprite *sprite);
+void SpriteCB_FaintSlideAnim(struct Sprite *sprite);
+void SetIdleSpriteCallback(struct Sprite *sprite);
 void DoBounceEffect(u8 battler, u8 which, s8 delta, s8 amplitude);
 void EndBounceEffect(u8 battler, u8 which);
+void BeginBattleIntroDummy(void);
+void BeginBattleIntro(void);
 void SwitchInClearSetData(void);
 void FaintClearSetData(void);
 void BattleTurnPassed(void);
@@ -84,44 +98,30 @@ void RunBattleScriptCommands(void);
 bool8 TryRunFromBattle(u8 battler);
 void SpecialStatusesClear(void);
 
-void SpriteCB_VsLetterDummy(struct Sprite *sprite);
-void SpriteCB_VsLetterInit(struct Sprite *sprite);
-void SpriteCB_WildMon(struct Sprite *sprite);
-void SpriteCallbackDummy_2(struct Sprite *sprite);
-void SpriteCB_ShowAsMoveTarget(struct Sprite *sprite);
-void SpriteCB_HideAsMoveTarget(struct Sprite *sprite);
-void SpriteCB_FaintSlideAnim(struct Sprite *sprite);
-void SpriteCB_BattleSpriteStartSlideLeft(struct Sprite *sprite);
-void SetIdleSpriteCallback(struct Sprite *sprite);
-void BeginBattleIntroDummy(void);
-void BeginBattleIntro(void);
-
-void HBlankCB_Battle(void);
-void VBlankCB_Battle(void);
-
 extern struct MultiPartnerMenuPokemon gMultiPartnerParty[MULTI_PARTY_SIZE];
 
 extern const struct LinkResultWindow gLinkResultWindows[];
 extern const struct SpriteTemplate gDebugBattleTransitionSprite;
-extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const struct OamData gOamData_BattleSpriteOpponentSide;
+extern const struct OamData gOamData_BattleSpritePlayerSide;
 extern const u8 gTypeEffectiveness[336];
-extern const u8 gTypeNames[][TYPE_NAME_LENGTH + 1];
+extern const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1];
 extern const struct TrainerMoney gTrainerMoneyTable[];
 extern const u8 gAbilityNames[][ABILITY_NAME_LENGTH + 1];
 extern const u8 *const gAbilityDescriptionPointers[];
 
 extern void (* const gTurnActionsFuncsTable[])(void);
 extern void (* const gEndTurnFuncsTable[])(void);
-extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
 
-extern const u8 gStatusConditionString_PoisonJpn[];
-extern const u8 gStatusConditionString_SleepJpn[];
-extern const u8 gStatusConditionString_ParalysisJpn[];
-extern const u8 gStatusConditionString_BurnJpn[];
-extern const u8 gStatusConditionString_IceJpn[];
-extern const u8 gStatusConditionString_ConfusionJpn[];
-extern const u8 gStatusConditionString_LoveJpn[];
+extern const u8 gStatusConditionString_PoisonJpn[8];
+extern const u8 gStatusConditionString_SleepJpn[8];
+extern const u8 gStatusConditionString_ParalysisJpn[8];
+extern const u8 gStatusConditionString_BurnJpn[8];
+extern const u8 gStatusConditionString_IceJpn[8];
+extern const u8 gStatusConditionString_ConfusionJpn[8];
+extern const u8 gStatusConditionString_LoveJpn[8];
+
+extern const struct StatusFlagString gStatusConditionStringsTable[7]; // status flag/text
 
 #endif // !__ASSEMBLER__
 

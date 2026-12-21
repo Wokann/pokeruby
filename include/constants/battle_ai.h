@@ -8,15 +8,6 @@ enum
     AI_USER
 };
 
-// ai weather
-enum
-{
-    AI_WEATHER_SUN,
-    AI_WEATHER_RAIN,
-    AI_WEATHER_SANDSTORM,
-    AI_WEATHER_HAIL,
-};
-
 // get_type command
 #define AI_TYPE1_TARGET 0
 #define AI_TYPE1_USER 1
@@ -32,6 +23,15 @@ enum
 #define AI_EFFECTIVENESS_x0_25  10
 #define AI_EFFECTIVENESS_x0     0
 
+// ai weather
+enum
+{
+    AI_WEATHER_SUN,
+    AI_WEATHER_RAIN,
+    AI_WEATHER_SANDSTORM,
+    AI_WEATHER_HAIL,
+};
+
 // get_how_powerful_move_is
 #define MOVE_POWER_OTHER        0
 #define MOVE_NOT_MOST_POWERFUL  1
@@ -39,10 +39,10 @@ enum
 
 // script's table id to bit
 // Ruby/Sapphire list CheckViability before TryToFaint in gBattleAI_ScriptsTable.
-#define AI_SCRIPT_CHECK_BAD_MOVE      (1 << 0)
-#define AI_SCRIPT_CHECK_VIABILITY     (1 << 1)
-#define AI_SCRIPT_TRY_TO_FAINT        (1 << 2)
-#define AI_SCRIPT_SETUP_FIRST_TURN    (1 << 3)
+#define AI_SCRIPT_CHECK_BAD_MOVE        (1 << 0)
+#define AI_SCRIPT_CHECK_VIABILITY       (1 << 1)
+#define AI_SCRIPT_TRY_TO_FAINT          (1 << 2)
+#define AI_SCRIPT_SETUP_FIRST_TURN      (1 << 3)
 #define AI_SCRIPT_RISKY                 (1 << 4)
 #define AI_SCRIPT_PREFER_POWER_EXTREMES (1 << 5)
 #define AI_SCRIPT_PREFER_BATON_PASS     (1 << 6)

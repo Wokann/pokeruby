@@ -1,6 +1,5 @@
 #define __ASSEMBLER__ 1
 #include "battle_main.h"
-#include "pokeblock.h"
 #undef __ASSEMBLER__
 
 #include "constants/battle.h"

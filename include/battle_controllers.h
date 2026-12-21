@@ -97,7 +97,7 @@ enum {
     | (gBitTable[battler] << 12) \
    ))
 
-#define PARTY_SUMM_SKIP_DRAW_DELAY (1 << 7)
+// Special arguments for Battle Controller functions.
 
 enum {
    // For commands sent from the core battle engine to a controller.
@@ -136,6 +136,8 @@ enum {
 };
 
 #define INSTANT_HP_BAR_DROP     0x7FFF
+
+#define PARTY_SUMM_SKIP_DRAW_DELAY (1 << 7)
 
 // Special return values in gBattleBufferB from Battle Controller functions.
 #define RET_VALUE_LEVELED_UP   11
@@ -236,12 +238,14 @@ struct Sprite;
 
 extern struct UnusedControllerStruct gUnusedControllerStruct;
 
-// emitters
+// general functions
 void HandleLinkBattleSetup(void);
 void SetUpBattleVarsAndBirchPoochyena(void);
 void InitBattleControllers(void);
-void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data);
 void TryReceiveLinkBattleData(void);
+void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data);
+
+// emitters
 void BtlController_EmitGetMonData(u8 bufferId, u8 requestId, u8 monToCheck);
 void BtlController_EmitSetMonData(u8 bufferId, u8 requestId, u8 monToCheck, u8 bytes, void *data);
 void BtlController_EmitLoadMonSprite(u8 bufferId);
@@ -276,7 +280,7 @@ void BtlController_EmitPlayFanfare(u8 bufferId, u16 songId);
 void BtlController_EmitFaintingCry(u8 bufferId);
 void BtlController_EmitIntroSlide(u8 bufferId, u8 environmentId);
 void BtlController_EmitIntroTrainerBallThrow(u8 bufferId);
-void BtlController_EmitDrawPartyStatusSummary(u8 bufferId, struct HpAndStatus *hpAndStatus, u8 flags); //0x30
+void BtlController_EmitDrawPartyStatusSummary(u8 bufferId, struct HpAndStatus *hpAndStatus, u8 flags);
 void BtlController_EmitHidePartyStatusSummary(u8 bufferId);
 void BtlController_EmitEndBounceEffect(u8 bufferId);
 void BtlController_EmitSpriteInvisibility(u8 bufferId, bool8 isInvisible);
@@ -299,16 +303,18 @@ void InitMoveSelectionsVarsAndStrings(void);
 
 // opponent controller
 void SetControllerToOpponent(void);
-void SetControllerToLinkOpponent(void);
-
-// link partner controller
-void SetControllerToLinkPartner(void);
 
 // safari controller
 void SetControllerToSafari(void);
 
 // wally controller
 void SetControllerToWally(void);
+
+// link opponent
+void SetControllerToLinkOpponent(void);
+
+// link partner
+void SetControllerToLinkPartner(void);
 
 extern u8 gBattleBuffersTransferData[0x170];
 

@@ -1,8 +1,6 @@
 #ifndef GUARD_POKEBALL_H
 #define GUARD_POKEBALL_H
 
-#include "sprite.h"
-
 enum
 {
     BALL_POKE,
