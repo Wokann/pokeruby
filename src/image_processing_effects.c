@@ -56,7 +56,7 @@ static u16 QuantizePixel_PrimaryColors(u16 *);
 
 #include "data/pointillism_points.h"
 
-void ApplyImageProcessingEffects(struct ImageProcessingContext* context)
+void ApplyImageProcessingEffects(struct ImageProcessingContext *context)
 {
     gCanvasPixels = context->canvasPixels;
     gCanvasMonPersonality = context->personality;

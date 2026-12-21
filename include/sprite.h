@@ -8,7 +8,7 @@
 
 struct SpriteSheet
 {
-    const u8 *data;  // Raw uncompressed pixel data
+    const void *data;  // Raw uncompressed pixel data
     u16 size;
     u16 tag;
 };
@@ -22,7 +22,7 @@ struct CompressedSpriteSheet
 
 struct SpriteFrameImage
 {
-    const u8 *data;
+    const void *data;
     u16 size;
 };
 
@@ -42,6 +42,9 @@ struct CompressedSpritePalette
     u16 tag;
 };
 
+// All three commands share one 4-byte layout: a halfword followed by a byte
+// of bitfields. Loop and jump commands reuse the duration bits for their
+// count/target and leave the flip bits unused.
 struct AnimFrameCmd
 {
     // If the sprite has an array of images, this is the array index.
@@ -66,7 +69,8 @@ struct AnimJumpCmd
 };
 
 // The first halfword of this union specifies the type of command.
-// If it -2, then it is a jump command. If it is -1, then it is the end of the script.
+// If it is -3, then it is a loop command. If it is -2, then it is a jump command.
+// If it is -1, then it is the end of the script.
 // Otherwise, it is the imageValue for a frame command.
 union AnimCmd
 {
@@ -184,6 +188,8 @@ struct SpriteTemplate
     SpriteCallback callback;
 };
 
+// A sprite can outlive a local template passed to CreateSprite.
+// Dereferencing the template after its lifetime ends is undefined behavior.
 struct Sprite
 {
     /*0x00*/ struct OamData oam;
@@ -211,20 +217,20 @@ struct Sprite
 
     /*0x3E*/ bool16 inUse:1;               //1
              bool16 coordOffsetEnabled:1;  //2
-             bool16 invisible:1;        //4
+             bool16 invisible:1;           //4
              bool16 flags_3:1;             //8
              bool16 flags_4:1;             //0x10
              bool16 flags_5:1;             //0x20
              bool16 flags_6:1;             //0x40
              bool16 flags_7:1;             //0x80
-    /*0x3F*/ bool16 hFlip:1;
-             bool16 vFlip:1;
-             bool16 animBeginning:1;
-             bool16 affineAnimBeginning:1;
-             bool16 animEnded:1;
-             bool16 affineAnimEnded:1;
-             bool16 usingSheet:1;
-             u16 flags_f:1;
+    /*0x3F*/ bool16 hFlip:1;               //1
+             bool16 vFlip:1;               //2
+             bool16 animBeginning:1;       //4
+             bool16 affineAnimBeginning:1; //8
+             bool16 animEnded:1;           //0x10
+             bool16 affineAnimEnded:1;     //0x20
+             bool16 usingSheet:1;          //0x40
+             u16 flags_f:1;                //0x80
 
     /*0x40*/ u16 sheetTileStart;
 
@@ -245,15 +251,14 @@ struct OamMatrix
 extern const struct OamData gDummyOamData;
 extern const union AnimCmd *const gDummySpriteAnimTable[];
 extern const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];
+extern const struct SpriteTemplate gDummySpriteTemplate;
 
+extern u8 gReservedSpritePaletteCount;
+extern struct Sprite gSprites[MAX_SPRITES + 1];
+extern u8 gOamLimit;
+extern u16 gReservedSpriteTileCount;
 extern s16 gSpriteCoordOffsetX;
 extern s16 gSpriteCoordOffsetY;
-extern u8 gReservedSpritePaletteCount;
-extern u16 gReservedSpriteTileCount;
-
-extern u8 gOamLimit;
-
-extern struct Sprite gSprites[MAX_SPRITES + 1];
 extern struct OamMatrix gOamMatrices[OAM_MATRIX_COUNT];
 extern bool8 gAffineAnimsDisabled;
 
@@ -316,8 +321,4 @@ void CopyToSprites(u8 *src);
 void CopyFromSprites(u8 *dest);
 u8 SpriteTileAllocBitmapOp(u16 bit, u8 op);
 
-extern const union AffineAnimCmd *const gDummySpriteAffineAnimTable[];
-
-extern const struct SpriteTemplate gDummySpriteTemplate;
-
-#endif // GUARD_SPRITE_H
+#endif //GUARD_SPRITE_H

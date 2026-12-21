@@ -809,10 +809,10 @@ const u32 gStatusGfx_Icons[] = INCGFX_U32("graphics/interface/status_icons.png",
 const u32 gStatusPal_Icons[] = INCGFX_U32("graphics/interface/status_icons.png", ".gbapal.lz");
 const u32 gSummaryScreen_Gfx[] = INCGFX_U32("graphics/summary_screen/tiles.png", ".4bpp.lz", "-num_tiles 217");
 const u32 gSummaryScreen_Pal[] = INCGFX_U32("graphics/summary_screen/tiles.pal", ".gbapal.lz");
-const u8 gSummaryPage_Info_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_info.bin");
+const u8 ALIGNED(2) gSummaryPage_Info_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_info.bin");
 const u32 gSummaryPage_Skills_Tilemap[] = INCGFX_U32("graphics/summary_screen/page_skills.bin", ".lz");
-const u8 gSummaryPage_BattleMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_battle_moves.bin");
-const u8 gSummaryPage_ContestMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_contest_moves.bin");
+const u8 ALIGNED(2) gSummaryPage_BattleMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_battle_moves.bin");
+const u8 ALIGNED(2) gSummaryPage_ContestMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_contest_moves.bin");
 const u32 gSummaryPage_InfoEgg_Tilemap[] = INCGFX_U32("graphics/summary_screen/page_info_egg.bin", ".lz");
 const u32 gBagMaleTiles[] = INCGFX_U32("graphics/bag/bag_male.png", ".4bpp.lz");
 const u32 gBagFemaleTiles[] = INCGFX_U32("graphics/bag/bag_female.png", ".4bpp.lz");
@@ -820,7 +820,7 @@ const u32 gBagPalette[] = INCGFX_U32("graphics/bag/bag.pal", ".gbapal.lz");
 const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/menu.png", ".4bpp.lz");
 const u32 gBagScreenMale_Pal[] = INCGFX_U32("graphics/bag/menu_male.pal", ".gbapal.lz");
 const u32 gBagScreenFemale_Pal[] = INCGFX_U32("graphics/bag/menu_female.pal", ".gbapal.lz");
-const u8 gBagScreen_GfxTileMap[] = INCBIN_U8("graphics/bag/menu.bin");
+const u8 ALIGNED(2) gBagScreen_GfxTileMap[] = INCBIN_U8("graphics/bag/menu.bin");
 const u32 gShopMenu_Gfx[] = INCGFX_U32("graphics/shop/menu.png", ".4bpp.lz");
 const u32 gShopMenu_Pal[] = INCGFX_U32("graphics/shop/menu.png", ".gbapal.lz");
 const u32 gShopMenu_Tilemap[] = INCGFX_U32("graphics/shop/menu.bin", ".lz");
@@ -952,9 +952,9 @@ const u16 gHoennTrainerCardSilver_Pal[] = INCGFX_U16("graphics/trainer_card/silv
 const u16 gHoennTrainerCardGold_Pal[] = INCGFX_U16("graphics/trainer_card/gold.pal", ".gbapal");
 
 const u8 gHoennTrainerCardFront_Tilemap[] = INCBIN_U8("graphics/trainer_card/front.bin");
-const u8 gHoennTrainerCardBack_Tilemap[] = INCBIN_U8("graphics/trainer_card/back.bin");
+const u8 ALIGNED(4) gHoennTrainerCardBack_Tilemap[] = INCBIN_U8("graphics/trainer_card/back.bin");
 const u8 gHoennTrainerCardFrontLink_Tilemap[] = INCBIN_U8("graphics/trainer_card/front_link.bin");
-const u8 gHoennTrainerCardBg_Tilemap[] = INCBIN_U8("graphics/trainer_card/bg.bin");
+const u8 ALIGNED(4) gHoennTrainerCardBg_Tilemap[] = INCBIN_U8("graphics/trainer_card/bg.bin");
 
 const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/header.png", ".4bpp.lz", "-num_tiles 47");
 const u16 gPSSMenu1_Pal[] = INCGFX_U16("graphics/pokemon_storage/menu1.pal", ".gbapal");
@@ -1021,7 +1021,7 @@ const u16 gTilesetPalettes_General[][PLTT_SIZE_4BPP / sizeof(u16)] =
 };
 
 const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[] = INCBIN_U16("graphics/summary_screen/effect_cancel.bin");
-const u8 gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/wordgroup_layout.bin");
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/wordgroup_layout.bin");
 const u8 gEasyChatFrame_Tilemap[] = INCBIN_U8("graphics/easy_chat/frame.bin");
 const u8 gEasyChatInputSelect_Tilemap[] = INCGFX_U8("graphics/easy_chat/input_select.bin", ".lz");
 const u32 gWallClockStart_Tilemap[] = INCGFX_U32("graphics/wallclock/clock_start.bin", ".lz");
@@ -1113,7 +1113,7 @@ const u32 gPokedexListUnderlay_Tilemap[] = INCGFX_U32("graphics/pokedex/list_und
 
 const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/copyright.4bpp", ".lz");
 const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/copyright.png", ".gbapal");
-const u8 gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/copyright.bin");
+const u8 ALIGNED(2) gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/copyright.bin");
 
 const u8 gEasyChatRectangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/rectangle_cursor.png", ".4bpp");
 const u32 gTitleScreenPressStartGfx[] = INCGFX_U32("graphics/title_screen/press_start.png", ".4bpp.lz", "-num_tiles 41");
@@ -1146,7 +1146,7 @@ const u8 gPokenavTrainerEyesListTop_Tilemap[] = INCBIN_U8("graphics/pokenav/trai
 const u8 gGraphData_Tilemap[] = INCGFX_U8("graphics/pokeblock/use_screen/graph_data.bin", ".lz");
 const u8 gPokenavMonInfoHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/mon_info/header.bin", ".lz");
 const u8 gPokenavRibbonPokeView_Gfx[] = INCGFX_U8("graphics/pokenav/ribbon_pokeview.png", ".4bpp");
-const u8 gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
+const u8 ALIGNED(4) gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
 
 const u16 gTradeMenu_Pal[] = INCGFX_U16("graphics/trade/menu.pal", ".gbapal");
 

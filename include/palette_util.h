@@ -9,9 +9,9 @@ struct RouletteFlashSettings
     u16 paletteOffset;
     u8 numColors;
     u8 delay;
-    u8 unk6;
+    s8 unk6;      // Set but never used
     s8 numFadeCycles:5;
-    s8 unk7_5:2;
+    s8 unk7_5:2;  // Set but never used
     s8 colorDeltaDir:1;
 }; // size: 8
 
