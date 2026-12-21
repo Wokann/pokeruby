@@ -507,7 +507,6 @@ make sapphire_es_rev1_debug
 | German | 1.1 | `ruby_de_rev1` | `sapphire_de_rev1` |
 | German | Debug Rev0 | `ruby_de_debug` | `sapphire_de_debug` |
 | German | Debug Rev1 | `ruby_de_rev1_debug` | `sapphire_de_rev1_debug` |
-| German | Box Rev0 | - | `sapphire_de_box` |
 | Italian | 1.0 | `ruby_it` | `sapphire_it` |
 | Italian | 1.1 | `ruby_it_rev1` | `sapphire_it_rev1` |
 | Italian | Debug Rev0 | `ruby_it_debug` | `sapphire_it_debug` |
@@ -523,21 +522,9 @@ make sapphire_es_rev1_debug
 
 ## Pokémon Box
 
-Use the retail target for the same game, language and revision unless
-the table lists a separate build.
-
-| Language | Retail revisions | Box revisions | How to build the Box image |
-| --- | --- | --- | --- |
-| English | Rev0, Rev1, Rev2 | Rev1, Rev2 | Use retail Rev1 or Rev2. There is no Rev0 Box release. |
-| German | Rev0, Rev1 | Rev0, Rev1 | Use `sapphire_de_box` for Sapphire Rev0. Use retail for Ruby and for Sapphire Rev1. |
-| Italian, French, Spanish | Rev0, Rev1 | Rev0, Rev1 | Use the corresponding retail build. |
-| Japanese | Rev0, Rev1 | Rev0 only | Both Box images differ from retail Rev0. Japanese releases are listed for reference and are not built by this project. |
-
-To build the German Sapphire Rev0 Box version, run:
-
-```bash
-make sapphire_de_box
-```
+The US and European ROMs in Adventure mode are identical to the corresponding
+retail releases. Use English Rev1 or Rev2, or German, Italian, French or
+Spanish Rev0 or Rev1.
 
 # Building guidance
 
@@ -580,7 +567,7 @@ For example, to check Spanish Sapphire Debug Rev1, run:
 make compare_sapphire_es_rev1_debug
 ```
 
-To build and verify all 45 ROMs, run:
+To build and verify all 44 ROMs, run:
 
 ```bash
 make compare_all

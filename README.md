@@ -17,7 +17,7 @@ German:
 
 * [**pokeruby_de.gba**](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1089) `sha1: 1c2a53332382e14dab8815e3a6dd81ad89534050`
 * [**pokeruby_de_rev1.gba**](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1959) `sha1: 424740be1fc67a5ddb954794443646e6aeee2c1b`
-* **pokesapphire_de.gba** `sha1: fa0bd1abe04fea17016f585454d0f1392f342a21`
+* [**pokesapphire_de.gba**](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1075) `sha1: 5a087835009d552d4c5c1f96be3be3206e378153`
 * [**pokesapphire_de_rev1.gba**](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1960) `sha1: 7e6e034f9cdca6d2c4a270fdb50a94def5883d17`
 
 Italian:

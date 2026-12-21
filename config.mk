@@ -8,7 +8,6 @@ ifdef GAME_LANGUAGE
   LANGUAGE := $(GAME_LANGUAGE)
 endif
 LANGUAGE      ?= ENGLISH
-GAME_BOX      ?= 0
 DEBUG         ?= 0
 DEBUG_FIX     ?= 0
 
@@ -58,16 +57,6 @@ else ifeq ($(GAME_REVISION), 2)
   BUILD_NAME := $(BUILD_NAME)_rev2
 else ifneq ($(GAME_REVISION), 0)
   $(error unknown revision $(GAME_REVISION))
-endif
-
-# Only German Sapphire Rev0 has a distinct international Box image.
-ifeq ($(GAME_BOX),1)
-  ifneq ($(BUILD_NAME),sapphire_de)
-    $(error use the matching retail target for this release)
-  endif
-  BUILD_NAME := $(BUILD_NAME)_box
-else ifneq ($(GAME_BOX),0)
-  $(error unknown GAME_BOX setting $(GAME_BOX))
 endif
 
 # Debug fixes (always nonmatching)

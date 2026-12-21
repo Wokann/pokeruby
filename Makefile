@@ -118,7 +118,7 @@ INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
 
 O_LEVEL ?= 2
 CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=$(MODERN)
-CPPFLAGS += -Werror -D$(GAME_VERSION) -DREVISION=$(GAME_REVISION) -D$(LANGUAGE) -DGAME_BOX=$(GAME_BOX) -DDEBUG_FIX=$(DEBUG_FIX) -DDEBUG=$(DEBUG)
+CPPFLAGS += -Werror -D$(GAME_VERSION) -DREVISION=$(GAME_REVISION) -D$(LANGUAGE) -DDEBUG_FIX=$(DEBUG_FIX) -DDEBUG=$(DEBUG)
 ifeq ($(MODERN),0)
   CPPFLAGS += -I tools/agbcc/include -I tools/agbcc -nostdinc -undef -std=gnu89
   CC1 := tools/agbcc/bin/agbcc$(EXE)
@@ -178,7 +178,6 @@ ALL_BUILDS += ruby_de ruby_de_rev1
 ALL_BUILDS += sapphire_de sapphire_de_rev1
 ALL_BUILDS += ruby_de_debug ruby_de_rev1_debug
 ALL_BUILDS += sapphire_de_debug sapphire_de_rev1_debug
-ALL_BUILDS += sapphire_de_box
 
 # Italian
 ALL_BUILDS += ruby_it ruby_it_rev1
@@ -468,6 +467,5 @@ $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS):
 	@$(MAKE) GAME_VERSION=$(game_$(firstword $(parts))) \
 	  LANGUAGE=$(language_$(or $(filter fr it es de,$(parts)),en)) \
 	  GAME_REVISION=$(or $(patsubst rev%,%,$(filter rev%,$(parts))),0) \
-	  GAME_BOX=$(if $(filter box,$(parts)),1,0) \
 	  DEBUG=$(if $(filter debug,$(parts)),1,0) \
 	  $(if $(filter compare_%,$@),COMPARE=1) $(if $(filter %_modern,$@),MODERN=1)
