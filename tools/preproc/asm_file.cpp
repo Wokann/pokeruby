@@ -43,6 +43,7 @@ AsmFile::AsmFile(std::string filename, bool isStdin, bool doEnum) : m_filename(f
 
 AsmFile::AsmFile(AsmFile&& other) : m_filename(std::move(other.m_filename))
 {
+    m_brailleLanguage = std::move(other.m_brailleLanguage);
     m_buffer = other.m_buffer;
     m_doEnum = other.m_doEnum;
     m_pos = other.m_pos;
@@ -152,6 +153,8 @@ Directive AsmFile::GetDirective()
         return Directive::Include;
     else if (CheckForDirective(".string"))
         return Directive::String;
+    else if (CheckForDirective(".braille_language"))
+        return Directive::BrailleLanguage;
     else if (CheckForDirective(".braille"))
         return Directive::Braille;
     else if (CheckForDirective("enum"))
@@ -283,9 +286,21 @@ void AsmFile::VerifyStringLength(int length)
         RaiseError("mapped string longer than %d bytes", kMaxStringLength);
 }
 
+// All language includes are preprocessed before the assembler selects one.
+void AsmFile::ReadBrailleLanguage()
+{
+    SkipWhitespace();
+    m_brailleLanguage = ReadIdentifier();
+    if (m_brailleLanguage != "ENGLISH" && m_brailleLanguage != "GERMAN"
+        && m_brailleLanguage != "ITALIAN" && m_brailleLanguage != "FRENCH"
+        && m_brailleLanguage != "SPANISH")
+        RaiseError("unknown braille language '%s'", m_brailleLanguage.c_str());
+    ExpectEmptyRestOfLine();
+}
+
 int AsmFile::ReadBraille(unsigned char* s)
 {
-    static std::map<char, unsigned char> encoding =
+    static const std::map<int, unsigned char> encoding =
     {
         { 'A', BRAILLE_CHAR_A },
         { 'B', BRAILLE_CHAR_B },
@@ -339,6 +354,12 @@ int AsmFile::ReadBraille(unsigned char* s)
         { 'x', BRAILLE_CHAR_X },
         { 'y', BRAILLE_CHAR_Y },
         { 'z', BRAILLE_CHAR_Z },
+        { U'\u00E4', BRAILLE_CHAR_A_UMLAUT },
+        { U'\u00F6', BRAILLE_CHAR_O_UMLAUT },
+        { U'\u00FC', BRAILLE_CHAR_U_UMLAUT },
+        { U'\u00C4', BRAILLE_CHAR_A_UMLAUT },
+        { U'\u00D6', BRAILLE_CHAR_O_UMLAUT },
+        { U'\u00DC', BRAILLE_CHAR_U_UMLAUT },
         { '0', BRAILLE_CHAR_0 },
         { '1', BRAILLE_CHAR_1 },
         { '2', BRAILLE_CHAR_2 },
@@ -385,14 +406,27 @@ int AsmFile::ReadBraille(unsigned char* s)
         }
         else
         {
-            char c = m_buffer[m_pos];
+            UnicodeChar ch = DecodeUtf8(&m_buffer[m_pos]);
+            int c = ch.code;
+            auto it = encoding.find(c);
+            if (c < 0)
+                RaiseError("invalid UTF-8 in braille string");
+            if (it == encoding.end() || (c > 127 && m_brailleLanguage != "GERMAN"))
+                RaiseError("character U+%04X not valid in %s braille string", (unsigned)c, m_brailleLanguage.c_str());
 
-            if (encoding.count(c) == 0)
+            unsigned char value = it->second;
+            if (c == '.' || c == ',')
             {
-                if (IsAsciiPrintable(c))
-                    RaiseError("character '%c' not valid in braille string", m_buffer[m_pos]);
-                else
-                    RaiseError("character '\\x%02X' not valid in braille string", m_buffer[m_pos]);
+                bool prefix = m_brailleLanguage == "GERMAN" || m_brailleLanguage == "SPANISH";
+                if (prefix)
+                {
+                    VerifyStringLength(length);
+                    s[length++] = BRAILLE_CHAR_PUNCTUATION;
+                }
+                if (c == '.' && (prefix || m_brailleLanguage == "FRENCH"))
+                    value = BRAILLE_CHAR_PERIOD_ALT;
+                if (c == ',' && m_brailleLanguage == "ITALIAN")
+                    value = BRAILLE_CHAR_COMMA_IT;
             }
 
             if (!inNumber && c >= '0' && c <= '9' )
@@ -402,7 +436,7 @@ int AsmFile::ReadBraille(unsigned char* s)
                 VerifyStringLength(length);
                 s[length++] = BRAILLE_CHAR_NUMBER;
             }
-            else if (inNumber && encoding[c] == BRAILLE_CHAR_SPACE)
+            else if (inNumber && value == BRAILLE_CHAR_SPACE)
             {
                 // Number ends at a space.
                 // Non-number characters encountered before a space will simply be output as is.
@@ -410,8 +444,8 @@ int AsmFile::ReadBraille(unsigned char* s)
             }
 
             VerifyStringLength(length);
-            s[length++] = encoding[c];
-            m_pos++;
+            s[length++] = value;
+            m_pos += ch.encodingLength;
         }
     }
 

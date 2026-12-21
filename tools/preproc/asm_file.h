@@ -30,6 +30,7 @@ enum class Directive
 {
     Include,
     String,
+    BrailleLanguage,
     Braille,
     Enum,
     Macro,
@@ -47,6 +48,7 @@ public:
     std::string GetGlobalLabel();
     std::string ReadPath();
     int ReadString(unsigned char* s);
+    void ReadBrailleLanguage();
     int ReadBraille(unsigned char* s);
     bool IsAtEnd();
     void OutputLine();
@@ -61,6 +63,7 @@ private:
     long m_lineNum;
     long m_lineStart;
     std::string m_filename;
+    std::string m_brailleLanguage = "ENGLISH";
 
     bool ConsumeComma();
     int ReadPadLength();

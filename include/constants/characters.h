@@ -253,7 +253,7 @@
 #define BRAILLE_CHAR_B               0x05
 #define BRAILLE_CHAR_I               0x06
 #define BRAILLE_CHAR_F               0x07
-//
+#define BRAILLE_CHAR_COMMA_IT        0x08
 #define BRAILLE_CHAR_E               0x09
 //
 #define BRAILLE_CHAR_D               0x0B
@@ -262,6 +262,7 @@
 #define BRAILLE_CHAR_J               0x0E
 #define BRAILLE_CHAR_G               0x0F
 #define BRAILLE_CHAR_APOSTROPHE      0x10
+#define BRAILLE_CHAR_PERIOD_ALT      0x10 // French, German and Spanish
 #define BRAILLE_CHAR_K               0x11
 #define BRAILLE_CHAR_SLASH           0x12
 #define BRAILLE_CHAR_M               0x13
@@ -271,15 +272,15 @@
 #define BRAILLE_CHAR_P               0x17
 //
 #define BRAILLE_CHAR_O               0x19
-//
+#define BRAILLE_CHAR_A_UMLAUT        0x1A
 #define BRAILLE_CHAR_N               0x1B
 #define BRAILLE_CHAR_EXCL_MARK       0x1C
 #define BRAILLE_CHAR_R               0x1D
 #define BRAILLE_CHAR_T               0x1E
 #define BRAILLE_CHAR_Q               0x1F
-//
+#define BRAILLE_CHAR_O_UMLAUT        0x26
 #define BRAILLE_CHAR_PERIOD          0x2C
-//
+#define BRAILLE_CHAR_U_UMLAUT        0x2D
 #define BRAILLE_CHAR_W               0x2E
 //
 #define BRAILLE_CHAR_HYPHEN          0x30
@@ -294,7 +295,7 @@
 #define BRAILLE_CHAR_NUMBER          0x3A
 #define BRAILLE_CHAR_Y               0x3B
 #define BRAILLE_CHAR_PAREN           0x3C
-//
+#define BRAILLE_CHAR_PUNCTUATION     0x3F
 #define NUM_BRAILLE_CHARS            0x40
 
 // Digits must be preceded by BRAILLE_CHAR_NUMBER

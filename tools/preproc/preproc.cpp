@@ -85,6 +85,9 @@ void PreprocAsmFile(std::string filename, bool isStdin, bool doEnum)
             PrintAsmBytes(s, length);
             break;
         }
+        case Directive::BrailleLanguage:
+            stack.top().ReadBrailleLanguage();
+            break;
         case Directive::Braille:
         {
             unsigned char s[kMaxStringLength];
