@@ -489,10 +489,10 @@ If it has built successfully you will have the output file **pokeruby.gba** in y
 
 The names in the Ruby and Sapphire columns are Make targets. Run `make`
 followed by the name of the version you want. For example, to build
-English Sapphire Rev2 (`pokesapphire_rev2.gba`), run:
+Spanish Sapphire Debug Rev1 (`pokesapphire_es_rev1_debug.gba`), run:
 
 ```bash
-make sapphire_rev2
+make sapphire_es_rev1_debug
 ```
 
 | Language | Release | Ruby | Sapphire |
@@ -519,6 +519,7 @@ make sapphire_rev2
 | Spanish | 1.0 | `ruby_es` | `sapphire_es` |
 | Spanish | 1.1 | `ruby_es_rev1` | `sapphire_es_rev1` |
 | Spanish | Debug Rev0 | `ruby_es_debug` | `sapphire_es_debug` |
+| Spanish | Debug Rev1 | `ruby_es_rev1_debug` | `sapphire_es_rev1_debug` |
 
 ## Pokémon Box
 
@@ -573,13 +574,13 @@ shasum: WARNING: 1 computed checksum did NOT match
 ```
 
 To build and verify a single ROM, add `compare_` to its target name.
-For example, to check English Sapphire Rev2, run:
+For example, to check Spanish Sapphire Debug Rev1, run:
 
 ```bash
-make compare_sapphire_rev2
+make compare_sapphire_es_rev1_debug
 ```
 
-To build and verify all 43 ROMs, run:
+To build and verify all 45 ROMs, run:
 
 ```bash
 make compare_all
