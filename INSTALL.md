@@ -595,6 +595,19 @@ Prefix any target in the table with `compare_` to build and verify that ROM
 in one step. For example, run `make -j16 compare_sapphire_rev2`. For German
 versions, follow the setup and restore steps above.
 
+## Keeping intermediate files
+
+The default C build pipes each stage into the next. To keep the preprocessed
+C and assembly files for inspection, run:
+
+```bash
+make clean
+make -j16 KEEP_TEMPS=1 compare_ruby
+```
+
+For example, the intermediate files for `src/main.c` are
+`build/ruby/src/main.i` and `build/ruby/src/main.s`.
+
 ## Building without dependency scanning
 
 Use `make NODEP=1` only when changes are confined to existing C or assembly
@@ -606,7 +619,7 @@ This project supports the `arm-none-eabi-gcc` compiler included with devkitARM. 
 ```bash
 make modern
 ```
-This produces **pokeruby_modern.gba** with debug information in **pokeruby_modern.elf**. This build is not intended to match the original ROM.
+This produces **pokeruby_modern.gba**. This build is not intended to match the original ROM.
 
 If devkitARM is not installed, follow the instructions below.
 ### Installing devkitARM on WSL1
@@ -708,8 +721,10 @@ make TOOLCHAIN="/usr/local/arm-none-eabi"
 ```
 To compile the `modern` target with this toolchain, the subdirectories `lib`, `include`, and `arm-none-eabi` must also be present.
 
-### Debug information
+### Building with debug info under a modern toolchain
 
-The default agbcc build includes debug information in **pokeruby.elf**.
-The `_debug` targets select the debug versions of the games, each with
-its own ROM checksum.
+To build **pokeruby_modern.elf** with debug symbols under a modern toolchain:
+```bash
+make modern DINFO=1
+```
+Note that this is not necessary for a non-modern build since those are built with debug symbols by default.
