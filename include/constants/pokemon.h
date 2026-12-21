@@ -1,6 +1,29 @@
 #ifndef GUARD_CONSTANTS_POKEMON_H
 #define GUARD_CONSTANTS_POKEMON_H
 
+// Pokémon types
+#define TYPE_NONE             255
+#define TYPE_NORMAL           0
+#define TYPE_FIGHTING         1
+#define TYPE_FLYING           2
+#define TYPE_POISON           3
+#define TYPE_GROUND           4
+#define TYPE_ROCK             5
+#define TYPE_BUG              6
+#define TYPE_GHOST            7
+#define TYPE_STEEL            8
+#define TYPE_MYSTERY          9
+#define TYPE_FIRE             10
+#define TYPE_WATER            11
+#define TYPE_GRASS            12
+#define TYPE_ELECTRIC         13
+#define TYPE_PSYCHIC          14
+#define TYPE_ICE              15
+#define TYPE_DRAGON           16
+#define TYPE_DARK             17
+#define NUMBER_OF_MON_TYPES   18
+
+// Pokémon egg groups
 enum {
     EGG_GROUP_NONE,
     EGG_GROUP_MONSTER,
@@ -22,6 +45,7 @@ enum {
 
 #define EGG_GROUPS_PER_MON            2
 
+// Pokémon natures
 enum {
     NATURE_HARDY,
     NATURE_LONELY,
@@ -51,6 +75,7 @@ enum {
     NUM_NATURES,
 };
 
+// Pokémon Stats
 enum
 {
     STAT_HP,       // 0
@@ -59,40 +84,18 @@ enum
     STAT_SPEED,    // 3
     STAT_SPATK,    // 4
     STAT_SPDEF,    // 5
-    STAT_ACC,      // 6
-    STAT_EVASION,  // 7
+    STAT_ACC,      // 6, only in battles.
+    STAT_EVASION,  // 7, only in battles.
 };
 
+#define NUM_STATS    6
+
 #define NUM_NATURE_STATS (NUM_STATS - 1) // excludes HP
-#define NUM_BATTLE_STATS 8
+#define NUM_BATTLE_STATS (NUM_STATS + 2) // includes Accuracy and Evasion
 
-#define MAX_GIFT_RIBBON 64
-
-#define MIN_LEVEL 1
-#define MAX_LEVEL 100
-
-#define MAX_SHEEN       255
-#define MAX_CONDITION   255
-
-#define MAX_PER_STAT_IVS 31
-#define MAX_IV_MASK 31
-#define USE_RANDOM_IVS (MAX_PER_STAT_IVS + 1)
-#define OT_ID_PLAYER_ID       0
-#define OT_ID_PRESET          1
-#define OT_ID_RANDOM_NO_SHINY 2
-
-#define MON_GIVEN_TO_PARTY      0
-#define MON_GIVEN_TO_PC         1
-#define MON_CANT_GIVE           2
-
-#define LEVEL_UP_MOVE_ID   0x01FF
-#define LEVEL_UP_MOVE_LV   0xFE00
-#define LEVEL_UP_END       0xFFFF
-
-#define MAX_LEVEL_UP_MOVES 20
-
-#define MON_ALREADY_KNOWS_MOVE  0xFFFE
-#define MON_HAS_MAX_MOVES       0xFFFF
+#define MIN_STAT_STAGE     0
+#define DEFAULT_STAT_STAGE 6
+#define MAX_STAT_STAGE    12
 
 // Shiny odds
 #define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
@@ -135,32 +138,91 @@ enum
 #define WORLD_RIBBON         31
 
 #define FIRST_GIFT_RIBBON MARINE_RIBBON
+#define LAST_GIFT_RIBBON  WORLD_RIBBON
+#define NUM_GIFT_RIBBONS  (1 + LAST_GIFT_RIBBON - FIRST_GIFT_RIBBON)
+
+// The above gift ribbons (Marine - World) are
+// special distribution ribbons that correspond to
+// 1 bit each in the Pokémon struct. Gen 4 hard-codes
+// each of these to the given name. In Gen 3 they're
+// used to get an index into giftRibbons in the save block,
+// which can have a value 0-64 (0 is 'no ribbon') that
+// corresponds to one of the special ribbons listed
+// in gGiftRibbonDescriptionPointers. Most of these were
+// never distributed
+#define MAX_GIFT_RIBBON 64
+
+#define MIN_LEVEL 1
+#define MAX_LEVEL 100
+
+#define OT_ID_PLAYER_ID       0
+#define OT_ID_PRESET          1
+#define OT_ID_RANDOM_NO_SHINY 2
+
+#define MON_GIVEN_TO_PARTY      0
+#define MON_GIVEN_TO_PC         1
+#define MON_CANT_GIVE           2
+
+#define PLAYER_HAS_TWO_USABLE_MONS     0
+#define PLAYER_HAS_ONE_MON             1
+#define PLAYER_HAS_ONE_USABLE_MON      2
+
+#define MON_ALREADY_KNOWS_MOVE  0xFFFE
+#define MON_HAS_MAX_MOVES       0xFFFF
+
+#define LEVEL_UP_MOVE_ID   0x01FF
+#define LEVEL_UP_MOVE_LV   0xFE00
+#define LEVEL_UP_END       0xFFFF
+
+#define MAX_LEVEL_UP_MOVES       20
 
 #define MON_MALE       0x00
 #define MON_FEMALE     0xFE
 #define MON_GENDERLESS 0xFF
 
-#define TYPE_NONE     255
-#define TYPE_NORMAL   0x00
-#define TYPE_FIGHTING 0x01
-#define TYPE_FLYING   0x02
-#define TYPE_POISON   0x03
-#define TYPE_GROUND   0x04
-#define TYPE_ROCK     0x05
-#define TYPE_BUG      0x06
-#define TYPE_GHOST    0x07
-#define TYPE_STEEL    0x08
-#define TYPE_MYSTERY  0x09
-#define TYPE_FIRE     0x0a
-#define TYPE_WATER    0x0b
-#define TYPE_GRASS    0x0c
-#define TYPE_ELECTRIC 0x0d
-#define TYPE_PSYCHIC  0x0e
-#define TYPE_ICE      0x0f
-#define TYPE_DRAGON   0x10
-#define TYPE_DARK     0x11
-#define NUMBER_OF_MON_TYPES     0x12
+// Constants for AdjustFriendship
+#define FRIENDSHIP_EVENT_GROW_LEVEL       0
+#define FRIENDSHIP_EVENT_VITAMIN          1 // unused, handled by PokemonUseItemEffects
+#define FRIENDSHIP_EVENT_BATTLE_ITEM      2 // unused, handled by PokemonUseItemEffects
+#define FRIENDSHIP_EVENT_LEAGUE_BATTLE    3
+#define FRIENDSHIP_EVENT_LEARN_TMHM       4
+#define FRIENDSHIP_EVENT_WALKING          5
+#define FRIENDSHIP_EVENT_FAINT_SMALL      6
+#define FRIENDSHIP_EVENT_FAINT_FIELD_PSN  7
+#define FRIENDSHIP_EVENT_FAINT_LARGE      8 // If opponent was >= 30 levels higher.
 
+// Constants for GetLeadMonFriendshipScore
+#define FRIENDSHIP_NONE        0
+#define FRIENDSHIP_1_TO_49     1
+#define FRIENDSHIP_50_TO_99    2
+#define FRIENDSHIP_100_TO_149  3
+#define FRIENDSHIP_150_TO_199  4
+#define FRIENDSHIP_200_TO_254  5
+#define FRIENDSHIP_MAX         6
+
+// Friendship value that the majority of species use. This was changed in Generation 8 to 50.
+#define STANDARD_FRIENDSHIP 70
+
+#define MAX_FRIENDSHIP  255
+#define MAX_SHEEN       255
+#define MAX_CONDITION   255
+
+#define MAX_PER_STAT_IVS 31
+#define MAX_IV_MASK 31
+#define USE_RANDOM_IVS (MAX_PER_STAT_IVS + 1)
+#define MAX_PER_STAT_EVS 255
+#define MAX_TOTAL_EVS 510
+#define EV_ITEM_RAISE_LIMIT 100
+
+// Battle move flags
+#define FLAG_MAKES_CONTACT          (1 << 0)
+#define FLAG_PROTECT_AFFECTED       (1 << 1)
+#define FLAG_MAGIC_COAT_AFFECTED    (1 << 2)
+#define FLAG_SNATCH_AFFECTED        (1 << 3)
+#define FLAG_MIRROR_MOVE_AFFECTED   (1 << 4)
+#define FLAG_KINGS_ROCK_AFFECTED    (1 << 5)
+
+// Growth rates
 enum {
     GROWTH_MEDIUM_FAST,
     GROWTH_ERRATIC,
@@ -170,6 +232,7 @@ enum {
     GROWTH_SLOW
 };
 
+// Body colors for Pokédex search
 enum {
     BODY_COLOR_RED,
     BODY_COLOR_BLUE,
@@ -183,67 +246,22 @@ enum {
     BODY_COLOR_PINK
 };
 
-// Constants for GetLeadMonFriendshipScore
-#define FRIENDSHIP_NONE        0
-#define FRIENDSHIP_1_TO_49     1
-#define FRIENDSHIP_50_TO_99    2
-#define FRIENDSHIP_100_TO_149  3
-#define FRIENDSHIP_150_TO_199  4
-#define FRIENDSHIP_200_TO_254  5
-#define FRIENDSHIP_MAX         6
-
-// Friendship value that the majority of species use.
-#define STANDARD_FRIENDSHIP 70
-
-#define MAX_FRIENDSHIP  255
-
-#define FRIENDSHIP_EVENT_GROW_LEVEL           0x0
-#define FRIENDSHIP_EVENT_VITAMIN              0x1 // unused
-#define FRIENDSHIP_EVENT_BATTLE_ITEM          0x2 // unused
-#define FRIENDSHIP_EVENT_LEAGUE_BATTLE        0x3
-#define FRIENDSHIP_EVENT_LEARN_TMHM           0x4
-#define FRIENDSHIP_EVENT_WALKING              0x5
-#define FRIENDSHIP_EVENT_FAINT_SMALL          0x6
-#define FRIENDSHIP_EVENT_FAINT_FIELD_PSN      0x7
-#define FRIENDSHIP_EVENT_FAINT_LARGE          0x8
-
-#define MAX_PER_STAT_EVS 255
-#define MAX_TOTAL_EVS 510
-#define EV_ITEM_RAISE_LIMIT 100
-#define NUM_STATS 6
-
-// Battle move flags
-#define FLAG_MAKES_CONTACT          (1 << 0)
-#define FLAG_PROTECT_AFFECTED       (1 << 1)
-#define FLAG_MAGIC_COAT_AFFECTED    (1 << 2)
-#define FLAG_SNATCH_AFFECTED        (1 << 3)
-#define FLAG_MIRROR_MOVE_AFFECTED   (1 << 4)
-#define FLAG_KINGS_ROCK_AFFECTED    (1 << 5)
-
-#define MIN_STAT_STAGE     0
-#define DEFAULT_STAT_STAGE 6
-#define MAX_STAT_STAGE    12
-
-#define PLAYER_HAS_TWO_USABLE_MONS     0
-#define PLAYER_HAS_ONE_MON             1
-#define PLAYER_HAS_ONE_USABLE_MON      2
-
 // Evolution types
-#define EVO_FRIENDSHIP       0x0001 // Pokémon levels up with friendship ≥ 220
-#define EVO_FRIENDSHIP_DAY   0x0002 // Pokémon levels up during the day with friendship ≥ 220
-#define EVO_FRIENDSHIP_NIGHT 0x0003 // Pokémon levels up at night with friendship ≥ 220
-#define EVO_LEVEL            0x0004 // Pokémon reaches the specified level
-#define EVO_TRADE            0x0005 // Pokémon is traded
-#define EVO_TRADE_ITEM       0x0006 // Pokémon is traded while it's holding the specified item
-#define EVO_ITEM             0x0007 // specified item is used on Pokémon
-#define EVO_LEVEL_ATK_GT_DEF 0x0008 // Pokémon reaches the specified level with attack > defense
-#define EVO_LEVEL_ATK_EQ_DEF 0x0009 // Pokémon reaches the specified level with attack = defense
-#define EVO_LEVEL_ATK_LT_DEF 0x000a // Pokémon reaches the specified level with attack < defense
-#define EVO_LEVEL_SILCOON    0x000b // Pokémon reaches the specified level with a Silcoon personality value
-#define EVO_LEVEL_CASCOON    0x000c // Pokémon reaches the specified level with a Cascoon personality value
-#define EVO_LEVEL_NINJASK    0x000d // Pokémon reaches the specified level (special value for Ninjask)
-#define EVO_LEVEL_SHEDINJA   0x000e // Pokémon reaches the specified level (special value for Shedinja)
-#define EVO_BEAUTY           0x000f // Pokémon levels up with beauty ≥ specified value
+#define EVO_FRIENDSHIP       1  // Pokémon levels up with friendship ≥ 220
+#define EVO_FRIENDSHIP_DAY   2  // Pokémon levels up during the day with friendship ≥ 220
+#define EVO_FRIENDSHIP_NIGHT 3  // Pokémon levels up at night with friendship ≥ 220
+#define EVO_LEVEL            4  // Pokémon reaches the specified level
+#define EVO_TRADE            5  // Pokémon is traded
+#define EVO_TRADE_ITEM       6  // Pokémon is traded while it's holding the specified item
+#define EVO_ITEM             7  // specified item is used on Pokémon
+#define EVO_LEVEL_ATK_GT_DEF 8  // Pokémon reaches the specified level with attack > defense
+#define EVO_LEVEL_ATK_EQ_DEF 9  // Pokémon reaches the specified level with attack = defense
+#define EVO_LEVEL_ATK_LT_DEF 10 // Pokémon reaches the specified level with attack < defense
+#define EVO_LEVEL_SILCOON    11 // Pokémon reaches the specified level with a Silcoon personality value
+#define EVO_LEVEL_CASCOON    12 // Pokémon reaches the specified level with a Cascoon personality value
+#define EVO_LEVEL_NINJASK    13 // Pokémon reaches the specified level (special value for Ninjask)
+#define EVO_LEVEL_SHEDINJA   14 // Pokémon reaches the specified level (special value for Shedinja)
+#define EVO_BEAUTY           15 // Pokémon levels up with beauty ≥ specified value
 
 #define EVOS_PER_MON 5
 

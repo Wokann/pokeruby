@@ -5,13 +5,9 @@
 
 static const u8 sGiftRibbonsMonDataIds[GIFT_RIBBONS_COUNT - 4] =
 {
-    MON_DATA_MARINE_RIBBON,
-    MON_DATA_LAND_RIBBON,
-    MON_DATA_SKY_RIBBON,
-    MON_DATA_COUNTRY_RIBBON,
-    MON_DATA_NATIONAL_RIBBON,
-    MON_DATA_EARTH_RIBBON,
-    MON_DATA_WORLD_RIBBON,
+    MON_DATA_MARINE_RIBBON, MON_DATA_LAND_RIBBON, MON_DATA_SKY_RIBBON,
+    MON_DATA_COUNTRY_RIBBON, MON_DATA_NATIONAL_RIBBON, MON_DATA_EARTH_RIBBON,
+    MON_DATA_WORLD_RIBBON
 };
 
 void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
@@ -20,11 +16,10 @@ void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
     bool32 gotRibbon = FALSE;
     u8 data = TRUE;
     u8 array[ARRAY_COUNT(sGiftRibbonsMonDataIds)];
-
     memcpy(array, sGiftRibbonsMonDataIds, sizeof(sGiftRibbonsMonDataIds));
 
     // BUG: Indices 7-10 are valid save slots but read past the seven entries in array.
-    if (index < GIFT_RIBBONS_COUNT && ribbonId < MAX_GIFT_RIBBON + 1)
+    if (index < GIFT_RIBBONS_COUNT && ribbonId <= MAX_GIFT_RIBBON)
     {
         gSaveBlock1.giftRibbons[index] = ribbonId;
         for (i = 0; i < PARTY_SIZE; i++)

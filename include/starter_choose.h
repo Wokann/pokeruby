@@ -1,8 +1,6 @@
 #ifndef GUARD_STARTER_CHOOSE_H
 #define GUARD_STARTER_CHOOSE_H
 
-#include "sprite.h"
-
 extern const u16 gBirchBagGrass_Pal[32];
 extern const u32 gBirchBagTilemap[];
 extern const u32 gBirchGrassTilemap[];
