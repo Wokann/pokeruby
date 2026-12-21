@@ -1,3 +1,5 @@
+	.braille_language ITALIAN
+
 Underwater_SealedChamber_Braille_GoUpHere:
 	brailleformat 0, 6, 28, 13, 2, 9
 	.braille "RISALI DA QUI$"
@@ -40,8 +42,7 @@ SealedChamber_OuterRoom_Braille_WXYZ:
 
 SealedChamber_OuterRoom_Braille_Comma:
 	brailleformat 10, 6, 18, 13, 14, 9
-	.byte 0x08
-	.braille "$"
+	.braille ",$"
 
 SealedChamber_OuterRoom_Braille_DigHere:
 	brailleformat 5, 6, 23, 17, 7, 9
@@ -51,9 +52,7 @@ SealedChamber_OuterRoom_Braille_DigHere:
 SealedChamber_InnerRoom_Braille_FirstRelicanthLastWailord::
 	brailleformat 4, 0, 26, 19, 6, 3
 	.braille "PRIMO\n"
-	.braille "RELICANTH"
-	.byte 0x08
-	.braille "\n"
+	.braille "RELICANTH,\n"
 	.braille "ULTIMO\n"
 	.braille "WAILORD$"
 
@@ -96,9 +95,7 @@ SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits:
 
 DesertRuins_Braille_UseStrength::
 	brailleformat 0, 0, 29, 19, 1, 3
-	.braille "DESTRA DESTRA"
-	.byte 0x08
-	.braille "\n"
+	.braille "DESTRA DESTRA,\n"
 	.braille "POI DUE VOLTE\n"
 	.braille "VERSO IL BASSO\n"
 	.braille "E INFINE FORZA$"
@@ -112,11 +109,7 @@ IslandCave_Braille_WaitTwoMinutes::
 
 AncientTomb_Braille_AimToTheSkyInTheMiddle::
 	brailleformat 0, 0, 29, 19, 1, 3
-	.braille "ORA"
-	.byte 0x08
-	.braille " IN PACE\n"
-	.braille "COL TEMPO"
-	.byte 0x08
-	.braille "\n"
+	.braille "ORA, IN PACE\n"
+	.braille "COL TEMPO,\n"
 	.braille "ALZATI IN VOLO\n"
 	.braille "AL CENTRO$"
