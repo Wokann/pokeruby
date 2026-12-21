@@ -2052,7 +2052,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                     if (gBattleMons[battler].statStages[STAT_SPEED] < MAX_STAT_STAGE && gDisableStructs[battler].isFirstTurn != 2)
                     {
                         gBattleMons[battler].statStages[STAT_SPEED]++;
-                        gBattleStruct->animArg1 = STAT_ANIM_PLUS1 + STAT_SPEED - STAT_ATK;
+                        gBattleStruct->animArg1 = STAT_ANIM_PLUS1 + STAT_SPEED;
                         gBattleStruct->animArg2 = 0;
                         BattleScriptPushCursorAndCallback(BattleScript_SpeedBoostActivates);
                         gBattleStruct->battler = battler;
@@ -2754,7 +2754,7 @@ enum
         PREPARE_STAT_BUFFER(gBattleTextBuff1, stat);                                        \
         gEffectBattler = battler;                                                         \
         SET_STATCHANGER(stat, 1, FALSE);                                                    \
-        gBattleStruct->animArg1 = STAT_ANIM_PLUS1 + (stat) - STAT_ATK;                               \
+        gBattleStruct->animArg1 = STAT_ANIM_PLUS1 + (stat);                               \
         gBattleStruct->animArg2 = 0;                                                      \
         BattleScriptExecute(BattleScript_BerryStatRaiseEnd2);                               \
         effect = ITEM_STATS_CHANGE;                                                         \
@@ -2940,7 +2940,7 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
 
                     gEffectBattler = battler;
                     SET_STATCHANGER(STAT_ATK, 1, FALSE);
-                    gBattleStruct->animArg1 = STAT_ANIM_PLUS1;
+                    gBattleStruct->animArg1 = STAT_ANIM_PLUS1 + STAT_ATK;
                     gBattleStruct->animArg2 = 0;
                     BattleScriptExecute(BattleScript_BerryStatRaiseEnd2);
                     effect = ITEM_STATS_CHANGE;
@@ -2994,7 +2994,7 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
 
                         gEffectBattler = battler;
                         SET_STATCHANGER(i + STAT_ATK, 2, FALSE);
-                        gBattleStruct->animArg1 = STAT_ANIM_PLUS2 + i;
+                        gBattleStruct->animArg1 = STAT_ANIM_PLUS2 + (i + 1);
                         gBattleStruct->animArg2 = 0;
                         BattleScriptExecute(BattleScript_BerryStatRaiseEnd2);
                         effect = ITEM_STATS_CHANGE;
