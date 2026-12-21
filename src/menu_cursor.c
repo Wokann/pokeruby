@@ -16,11 +16,7 @@ EWRAM_DATA static u8 sBlendedOutlineCursorSpriteId = 0;
 EWRAM_DATA static u8 sWasObjWindowEnabled = 0;
 EWRAM_DATA static u8 sSavedWinOutHigh = 0;
 
-#if ENGLISH
-#include "data/menu_cursor_en.h"
-#elif GERMAN
-#include "data/menu_cursor_de.h"
-#endif // ENGLISH/GERMAN
+#include "data/menu_cursor.h"
 
 void ResetOutlineCursorState(void)
 {
@@ -343,11 +339,7 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16
     }
 
     LoadSpriteSheetDeferred(&gBlendedOutlineCursorSpriteSheets[colorIndex & 0xF]);
-#if ENGLISH
-    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, DISPLAY_HEIGHT, subpriority);
-#elif GERMAN
-    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, DISPLAY_HEIGHT + 1, subpriority);
-#endif
+    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, LANG_VAL(DISPLAY_HEIGHT, DISPLAY_HEIGHT + 1), subpriority);
 
     if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {

@@ -238,7 +238,11 @@ static void SpriteCB_Start(struct Sprite* sprite);
 // const data
 static const u16 sBlenderCenter_Pal[] = INCGFX_U16("graphics/berry_blender/center.png", ".gbapal");
 static const u8 sBlenderCenter_Tilemap[] = INCBIN_U8("graphics/berry_blender/center_map.bin");
+#if GERMAN
+static const u16 sBlenderOuter_Pal[] = INCGFX_U16("graphics/berry_blender/german/outer.png", ".gbapal");
+#else
 static const u16 sBlenderOuter_Pal[] = INCGFX_U16("graphics/berry_blender/outer.png", ".gbapal");
+#endif
 
 // unreferenced pals?
 static const u16 sUnused_Pal[] = INCGFX_U16("graphics/berry_blender/unused.pal", ".gbapal");

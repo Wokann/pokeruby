@@ -19,11 +19,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@master
 
-      - name: Checkout DE
-        uses: actions/checkout@master
-        with:
-          path: build_de
-
       - name: Checkout syms
         if: ${{ github.event_name == 'push' }}
         uses: actions/checkout@master
@@ -49,7 +44,6 @@ jobs:
         run: |
           ./build.sh
           ./install.sh ../
-          ./install.sh ../build_de
         working-directory: agbcc
 
       - name: Compare
@@ -82,36 +76,28 @@ jobs:
           GAME_REVISION: 2
         run: make -j${nproc} all syms
 
-      - name: Setup German
-        run: sh de_before.sh
-        working-directory: build_de
-
       - name: German Ruby
         env:
           GAME_LANGUAGE: GERMAN
         run: make -j${nproc} all syms
-        working-directory: build_de
 
       - name: German Ruby Debug
         env:
           GAME_LANGUAGE: GERMAN
           DEBUG: 1
         run: make -j${nproc} all syms
-        working-directory: build_de
 
       - name: German Ruby rev1
         env:
           GAME_LANGUAGE: GERMAN
           GAME_REVISION: 1
         run: make -j${nproc} all syms
-        working-directory: build_de
 
       - name: German Sapphire
         env:
           GAME_LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
         run: make -j${nproc} all syms
-        working-directory: build_de
 
       - name: German Sapphire rev1
         env:
@@ -119,7 +105,24 @@ jobs:
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 1
         run: make -j${nproc} all syms
-        working-directory: build_de
+
+      - name: Ruby Debug
+        env:
+          DEBUG: 1
+        run: make -j${nproc} all syms
+
+      - name: Sapphire Debug
+        env:
+          GAME_VERSION: SAPPHIRE
+          DEBUG: 1
+        run: make -j${nproc} all syms
+
+      - name: German Sapphire Debug
+        env:
+          GAME_LANGUAGE: GERMAN
+          GAME_VERSION: SAPPHIRE
+          DEBUG: 1
+        run: make -j${nproc} all syms
 
       - name: Modern
         env:
@@ -139,7 +142,6 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         run: |
           cp -v *.sym symbols/
-          cp -v build_de/*.sym symbols/
           echo "SYMBOLS_COMMIT_MSG=$( git log --format=%s -n1 ${GITHUB_SHA} )" >> $GITHUB_ENV
 
       - name: Update symfiles

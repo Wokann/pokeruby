@@ -1,6 +1,14 @@
-const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/check_berry.4bpp", ".lz");
+#if GERMAN
+const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/german/check_berry.png", ".4bpp.lz", "-num_tiles 97");
+#else
+const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/check_berry.png", ".4bpp.lz");
+#endif
 const u32 gBerryCheck_Pal[] = INCGFX_U32("graphics/bag/check_berry.pal", ".gbapal.lz");
+#if GERMAN
+const u32 gBerryTag_Gfx[] = INCGFX_U32("graphics/bag/german/berry_tag.bin", ".lz");
+#else
 const u32 gBerryTag_Gfx[] = INCGFX_U32("graphics/bag/berry_tag.bin", ".lz");
+#endif
 const u32 gBerryTag_Tilemap[] = INCGFX_U32("graphics/bag/berry_tag_title.bin", ".lz");
 const u32 gBerryCheckCircle_Gfx[] = INCGFX_U32("graphics/bag/check_berry_circle.png", ".4bpp.lz");
 

@@ -487,8 +487,6 @@ If it has built successfully you will have the output file **pokeruby.gba** in y
 
 ## Ruby and Sapphire versions
 
-For German builds, follow the setup and restore steps below.
-
 The names in the Ruby and Sapphire columns are Make targets. Run `make`
 followed by the name of the version you want. For example, to build
 English Sapphire Rev2 (`pokesapphire_rev2.gba`), run:
@@ -506,36 +504,6 @@ make sapphire_rev2
 | German | 1.0 | `ruby_de` | `sapphire_de` |
 | German | 1.1 | `ruby_de_rev1` | `sapphire_de_rev1` |
 | German | Debug Rev0 | `ruby_de_debug` | `sapphire_de_debug` |
-
-## Notes about the German language ROMs
-This repository also supports the German versions of Ruby and Sapphire. However, due to major differences in scripts, text, and graphics, a special configuration needs to be set up before compilation and torn down after.
-
-Install `rsync` and save any work in `data/` and `graphics/` before switching languages. The setup script overwrites files in these directories, and the restore script discards unstaged changes there.
-
-To set up the repository:
-
-    make clean
-    sh de_before.sh
-
-To compile the "first edition" German ROMs:
-
-    make ruby_de
-    make sapphire_de
-
-To compile the German 1.1 revisions:
-
-    make ruby_de_rev1
-    make sapphire_de_rev1
-
-To compile the German debug versions (1.0 only):
-
-    make ruby_de_debug
-    make sapphire_de_debug
-
-To restore the repository (**MUST BE DONE BEFORE ATTEMPTING TO BUILD ANY ENGLISH LANGUAGE ROM**):
-
-    make clean
-    sh de_after.sh
 
 # Building guidance
 
