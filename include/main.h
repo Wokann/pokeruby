@@ -43,18 +43,19 @@ struct Main
     /*0x43D*/ u8 inBattle:1;
 };
 
+extern const u8 gGameVersion;
+extern const u8 gGameLanguage;
+extern const u8 BuildDateTime[];
+
+extern u16 gKeyRepeatStartDelay;
 extern bool8 gLinkTransferringData;
 extern struct Main gMain;
 extern u16 gKeyRepeatContinueDelay;
 extern bool8 gSoftResetDisabled;
 extern IntrFunc gIntrTable[];
-
 extern bool8 gLinkVSyncDisabled;
 extern u32 IntrMain_Buffer[];
-extern const u8 gGameVersion;
-extern const u8 gGameLanguage;
-
-extern u16 gKeyRepeatStartDelay;
+extern s8 gPcmDmaCounter;
 
 void AgbMain(void);
 void SetMainCallback2(MainCallback callback);
@@ -66,8 +67,5 @@ void SetSerialCallback(IntrCallback callback);
 void InitFlashTimer(void);
 void DoSoftReset(void);
 void ClearPokemonCrySongs(void);
-
-extern const u8 BuildDateTime[];
-extern s8 gPcmDmaCounter;
 
 #endif // GUARD_MAIN_H
