@@ -144,8 +144,6 @@ extern const u8 gPartyMenuMisc_Tilemap[];
 extern const u8 gPartyMenuMisc_Pal[];
 extern const u8 gPartyMenuHpBar_Gfx[];
 extern const u8 gPartyMenuOrderText_Gfx[];
-extern const u32 gStatusGfx_Icons[];
-extern const u32 gStatusPal_Icons[];
 
 void CB2_UpdatePartyMenu(void)
 {
@@ -2534,14 +2532,14 @@ TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *me
 
 #define tKeepOpen data[0]
 
-u8 DisplayPartyMenuMessage(const u8 *message, bool8 keepOpen)
+u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen)
 {
     u8 taskId;
 
     gPartyMenuMessage_IsPrinting = TRUE;
 
     Menu_DrawStdWindowFrame(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
-    MenuPrintMessage(message, PARTY_MSG_WINDOW_LEFT + 1, 15);
+    MenuPrintMessage(str, PARTY_MSG_WINDOW_LEFT + 1, 15);
 
     taskId = CreateTask(Task_PrintAndWaitForText, 1);
     gTasks[taskId].tKeepOpen = keepOpen;

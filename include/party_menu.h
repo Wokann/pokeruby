@@ -2,9 +2,9 @@
 #define GUARD_PARTY_MENU_H
 
 #include "main.h"
+#include "task.h"
 #include "menu.h"
 #include "constants/party_menu.h"
-#include "task.h"
 
 #if ENGLISH
 #define PARTY_MSG_WINDOW_LEFT  3
@@ -18,9 +18,9 @@ struct MultiPartnerMenuPokemon;
 
 struct PartyPopupMenu
 {
-    /*0x0*/u8 numChoices; // number of menu choices
-    /*0x1*/u8 width; // menu width (number of characters it can fit horizontally)
-    /*0x4*/const u8 *items;  // menu item ids (ids for a MenuAction array)
+    /*0x0*/ u8 numChoices; // number of menu choices
+    /*0x1*/ u8 width; // menu width (number of characters it can fit horizontally)
+    /*0x4*/ const u8 *items;  // menu item ids (ids for a MenuAction array)
 };
 
 #define pmStatGrowths                  data
@@ -37,7 +37,7 @@ struct PartyPopupMenu
 
 struct PartyMenuWorkState
 {
-    struct Pokemon partyBuffer[6];
+    struct Pokemon partyBuffer[PARTY_SIZE];
     u8 menuType;
     u8 promptTextId;
     TaskFunc menuHandler;
@@ -61,7 +61,6 @@ struct PartyMenuTwoMonActionState
     s16 lowerMonBackgroundX;
     s16 higherMonBackgroundX;
     TaskFunc twoMonActionCallback;
-    u16 array[53561];
 };
 
 struct PartyMenu
@@ -79,10 +78,69 @@ struct PartyMenu
 
 #define gPartyMenu                      (*(struct PartyMenu *)(gSharedMem + 0x1C000))
 
-void CB2_PartyMenuFromStartMenu(void);
-void CB2_ReturnToPartyMenuFromFlyMap(void);
-void CB2_ShowPartyMenuForItemUse(void);
+extern u8 gSelectedMonPartyId;
+extern MainCallback gPostMenuFieldCallback;
+extern void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task);
+extern u8 gPartyMenuActionResult;
+extern u8 gMonMenuSelection;
+extern u8 gPartyMenuMessage_IsPrinting;
+extern u16 gPartyMenuItemId;
+
+// Ruby and Sapphire reuse the same EWRAM word for battle messages and party selection.
+union BattleMessageOrPartyOrder
+{
+    struct BattleMsgData *battleMsgData;
+    u8 selectedOrder[BATTLE_TOWER_PARTY_SIZE];
+};
+
+extern union BattleMessageOrPartyOrder gBattleMessageOrPartyOrder;
+#define gSelectedOrderFromParty (gBattleMessageOrPartyOrder.selectedOrder)
+extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
+
+#if DEBUG
+extern const u8 gDebugEnigmaBerryItemEffect[];
+extern const u8 gDebugText_ExecutionCountAndTime[];
+#endif
+
+u8 GetCursorSelectionMonId(u8 taskId);
+u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
+u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen);
+u8 GetAilmentFromStatus(u32 status);
+u8 GetMonAilment(struct Pokemon *mon);
 void FieldCallback_PrepareFadeInFromMenu(void);
+void CB2_ReturnToPartyMenuFromFlyMap(void);
+void LoadHeldItemIcons(void);
+void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichParty);
+void CB2_ShowPartyMenuForItemUse(void);
+void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task);
+void ItemUseCB_PPRecovery(u8 taskId, u16 itemId, TaskFunc task);
+void ItemUseCB_PPUp(u8 taskId, u16 itemId, TaskFunc task);
+u16 ItemIdToBattleMoveId(u16 item);
+bool8 IsMoveHm(u16 move);
+bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
+void ItemUseCB_TMHM(u8 taskId, u16 itemId, TaskFunc task);
+void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task);
+void ItemUseCB_SacredAsh(u8 taskId, u16 itemId, TaskFunc task);
+void ItemUseCB_EvolutionStone(u8 taskId, u16 evolutionStoneItem, TaskFunc task);
+u8 GetItemEffectType(u16 item);
+void CB2_PartyMenuFromStartMenu(void);
+void InitChooseHalfPartyForBattle(void);
+void OpenPartyMenuInBattle(u8 partyAction);
+void ChooseMonForInBattleItem(void);
+void BufferBattlePartyCurrentOrder(void);
+void BufferBattlePartyCurrentOrderBySide(u8 battler, u8 flankId);
+void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2);
+void SwitchPartyMonSlots(u8 slot, u8 slot2);
+u8 GetPartyIdFromBattlePartyId(u8 battlePartyId);
+void ChooseContestMon(void);
+void ChoosePartyMon(void);
+void ChooseMonForMoveRelearner(void);
+void IsSelectedMonEgg(void);
+void MoveDeleterForgetMove(void);
+void BufferMoveDeleterNicknameAndMove(void);
+void GetNumMovesSelectedMonHas(void);
+void MoveDeleterChooseMoveToForget(void);
+
 void CB2_UpdatePartyMenu(void);
 void ChangeBattleTowerPartyMenuSelection(u8 taskId, s8 directionPressed);
 void SetPartyMenuSettings(u8 menuType, u8 battleTypeFlags, TaskFunc menuHandlerFunc, u8 textId);
@@ -100,7 +158,6 @@ void DrawPartyMenuMonBackgroundAt(const u8 *coords, u8 paletteNum);
 void ChangePartyMenuSelection(u8 taskId, s8 directionPressed);
 void SelectBattleTowerOKButton(u8 taskId);
 void SetPartyMenuCursorSelection(u8 taskId, u8 selection);
-u8 GetCursorSelectionMonId(u8 taskID);
 void HandlePartyMenuSwitchPokemonInput(u8 taskId);
 void RestoreTwoMonActionPalettes(void);
 void CancelTwoMonAction(u8 taskId);
@@ -111,20 +168,15 @@ void PrintPartyMenuPromptText(u8 textId, u8 frameWidthId);
 void PartyMenuEraseMsgBoxAndFrame(void);
 void CreatePartyMenuMonIcon(u8 taskId, u8 monIndex, u8 c, struct Pokemon *pokemon);
 void TryCreatePartyMenuMonIcon(u8 a, u8 monIndex, struct Pokemon *pokemon);
-void LoadHeldItemIcons(void);
 void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc returnTask);
 void SetMonIconSpriteId(u8 taskId, u8 monIndex, u8 spriteId);
 void CreatePartyMonHeldItemSprite(u8 taskId, u8 monIndex, u16 item);
 void CreatePartyMenuHeldItemSprites(u8 taskId);
-void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichParty);
 void SetHeldItemIconVisibility(u8 a, u8 monIndex);
 void PartyMenuDoPrintMonNickname(u8 monIndex, int unusedMenuLayout, const u8 *nameBuffer);
 void PrintPartyMenuMonNickname(u8 monIndex, u8 menuLayout, struct Pokemon *pokemon);
 void PrintPartyMenuMonNicknames(void);
 void CreateMonIcon_LinkMultiBattle(u8 taskId, u8 monIndex, u8 menuType, struct MultiPartnerMenuPokemon *pokemon);
-u8 *GetMonNickname(struct Pokemon *mon, u8 *dest);
-u8 GetAilmentFromStatus(u32 status);
-u8 GetMonAilment(struct Pokemon *mon);
 void PartyMenuPutStatusTilemap(u8 monIndex, u8 b, u8 status);
 void PartyMenuDoPrintLevel(u8 monIndex, u8 b, u8 level);
 void PartyMenuPrintHP(u8 monIndex, u8 menuLayout, struct Pokemon *pokemon);
@@ -145,14 +197,10 @@ void SetPartyPopupMenuOffsets(u8 menuIndex, u8 *left, u8 *top, const struct Part
 void ShowPartyPopupMenu(u8 menuIndex, const struct PartyPopupMenu *menu, const struct MenuAction *menuActions, u8 cursorPos);
 void ClosePartyPopupMenu(u8 index, const struct PartyPopupMenu *menu);
 TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *menus, const struct MenuAction *menuActions, u8 itemIndex);
-u8 DisplayPartyMenuMessage(const u8 *message, bool8 keepOpen);
 void SetPartyMenuItemUseContext(u8 taskId, u16 itemId, TaskFunc callback);
 void Task_UpdateHeldItemSpriteAndResumeParent(u8 taskId);
 void DisplayGiveHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen);
 void DisplayTakeHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen);
-u16 ItemIdToBattleMoveId(u16);
-bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
-void ItemUseCB_TMHM(u8 taskId, u16 itemId, TaskFunc task);
 void Task_TryLearnTMMove(u8 taskId);
 void Task_LearnNextMoveOrResumeParent(u8 taskId);
 void Task_AnimatePartyMenuHpRestore(u8 taskId);
@@ -161,14 +209,7 @@ void Task_WaitForPartyMenuMessage(u8 taskId);
 void Task_WaitForPartyMenuMessageThenFollowup(u8 taskId);
 void PartyMenuUpdateLevelOrStatus(struct Pokemon *pkmn, u8 monIndex);
 bool8 ExecuteTableBasedItemEffect_(u8 partyMonIndex, u16 item, u8 monMoveIndex);
-void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task);
 bool8 IsBlueYellowRedFlute(u16 item);
-void ItemUseCB_SacredAsh(u8 taskId, u16 itemId, TaskFunc task);
-void ItemUseCB_PPRecovery(u8 taskId, u16 itemId, TaskFunc task);
-void ItemUseCB_PPUp(u8 taskId, u16 itemId, TaskFunc task);
-void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task);
-void ItemUseCB_EvolutionStone(u8 taskId, u16 evolutionStoneItem, TaskFunc task);
-u8 GetItemEffectType(u16 item);
 void SetupDefaultPartyMenuSwitchPokemon(u8 taskId);
 void SwitchSelectedMons(u8 taskId);
 void DoTakeMail(u8 taskId, TaskFunc func);
@@ -177,50 +218,10 @@ void PartyMenuTryGiveMonMail(u8 taskId, TaskFunc func);
 void ClearPartyMonDescriptorStatus(u8 monIndex);
 void Task_DisplayPartyMenuForgotMoveMessage(u8 taskId);
 void Task_ReturnToPartyMenuAndStopLearningMove(u8 taskId);
-bool8 IsMoveHm(u16 move);
-
-extern MainCallback gPostMenuFieldCallback;
-extern void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task);
-extern u8 gPartyMenuActionResult;
-extern u8 gMonMenuSelection;
-extern u8 gSelectedMonPartyId;
-extern u8 gPartyMenuMessage_IsPrinting;
-extern u16 gPartyMenuItemId;
-// Ruby and Sapphire reuse the same EWRAM word for battle messages and party selection.
-union BattleMessageOrPartyOrder
-{
-    struct BattleMsgData *battleMsgData;
-    u8 selectedOrder[BATTLE_TOWER_PARTY_SIZE];
-};
-
-extern union BattleMessageOrPartyOrder gBattleMessageOrPartyOrder;
-#define gSelectedOrderFromParty (gBattleMessageOrPartyOrder.selectedOrder)
-extern u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2];
-
-#if DEBUG
-extern const u8 gDebugEnigmaBerryItemEffect[];
-extern const u8 gDebugText_ExecutionCountAndTime[];
-#endif
 
 void HandleBattlePartyMenu(u8 taskId);
 bool8 SetUpBattlePartyMenu(void);
 u8 GetPartyIdFromBattleSlot(u8 slot);
-void OpenPartyMenuInBattle(u8 partyAction);
-void ChooseMonForInBattleItem(void);
-void BufferBattlePartyCurrentOrder(void);
-void BufferBattlePartyCurrentOrderBySide(u8 battler, u8 flankId);
-void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2);
-void SwitchPartyMonSlots(u8 slot, u8 slot2);
-u8 GetPartyIdFromBattlePartyId(u8 battlePartyId);
-
-void ChooseContestMon(void);
-void ChoosePartyMon(void);
-void ChooseMonForMoveRelearner(void);
-void IsSelectedMonEgg(void);
-void MoveDeleterChooseMoveToForget(void);
-void GetNumMovesSelectedMonHas(void);
-void BufferMoveDeleterNicknameAndMove(void);
-void MoveDeleterForgetMove(void);
 
 void HandleDefaultPartyMenu(u8 taskId);
 void SetTaskToWaitForLinkRecvQueueSpace(u32 taskId);
@@ -234,7 +235,6 @@ void CB2_GiveHoldItem(void);
 void Debug_TryUseWaterfall(void);
 #endif
 
-void InitChooseHalfPartyForBattle(void);
 void InitChooseBattleTowerParty(void);
 bool8 SetupBattleTowerPartyMenu(void);
 void HandleBattleTowerPartyMenu(u8 taskId);

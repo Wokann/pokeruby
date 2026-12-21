@@ -3,14 +3,14 @@
 
 #define PARTY_NOTHING_CHOSEN 0xFF
 
-#define AILMENT_NONE 0x0
-#define AILMENT_PSN  0x1
-#define AILMENT_PRZ  0x2
-#define AILMENT_SLP  0x3
-#define AILMENT_FRZ  0x4
-#define AILMENT_BRN  0x5
-#define AILMENT_PKRS 0x6
-#define AILMENT_FNT  0x7
+#define AILMENT_NONE  0
+#define AILMENT_PSN   1
+#define AILMENT_PRZ   2
+#define AILMENT_SLP   3
+#define AILMENT_FRZ   4
+#define AILMENT_BRN   5
+#define AILMENT_PKRS  6
+#define AILMENT_FNT   7
 
 // The party menu screen is presented differently depending on which menu layout is set.
 enum
@@ -56,41 +56,41 @@ enum
 
 // Each party box description occupies two rows of seven tiles.
 #define PARTYBOX_DESC_SIZE (7 * 2)
-#define PARTYBOX_DESC_NO_USE     (0 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_FIRST      (2 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_SECOND     (3 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_THIRD      (4 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_GENDERLESS (5 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_MALE       (6 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_FEMALE     (7 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_ABLE       (8 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_NOT_ABLE   (9 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_ABLE_2     (10 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_NOT_ABLE_2 (11 * PARTYBOX_DESC_SIZE)
-#define PARTYBOX_DESC_LEARNED    (12 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NO_USE      (0 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_FIRST       (2 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_SECOND      (3 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_THIRD       (4 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_GENDERLESS  (5 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_MALE        (6 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_FEMALE      (7 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_ABLE        (8 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NOT_ABLE    (9 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_ABLE_2      (10 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_NOT_ABLE_2  (11 * PARTYBOX_DESC_SIZE)
+#define PARTYBOX_DESC_LEARNED     (12 * PARTYBOX_DESC_SIZE)
 
 // Ruby/Sapphire party message IDs differ from Emerald's table positions.
-#define PARTY_MSG_CHOOSE_MON              0
-#define PARTY_MSG_MOVE_TO_WHERE           1
-#define PARTY_MSG_TEACH_WHICH_MON_2       2
-#define PARTY_MSG_USE_ON_WHICH_MON        3
-#define PARTY_MSG_GIVE_TO_WHICH_MON       4
-#define PARTY_MSG_DO_WHAT_WITH_MON        5
-#define PARTY_MSG_NOTHING_TO_CUT          6
-#define PARTY_MSG_CANT_SURF_HERE          7
-#define PARTY_MSG_ALREADY_SURFING         8
-#define PARTY_MSG_CANT_USE_HERE           9
-#define PARTY_MSG_RESTORE_WHICH_MOVE      10
-#define PARTY_MSG_BOOST_PP_WHICH_MOVE     11
-#define PARTY_MSG_EMPTY                   12
-#define PARTY_MSG_DO_WHAT_WITH_ITEM       13
-#define PARTY_MSG_NO_MON_FOR_BATTLE       14
-#define PARTY_MSG_CHOOSE_MON_2            15
-#define PARTY_MSG_NOT_ENOUGH_HP           16
-#define PARTY_MSG_THREE_MONS_ARE_NEEDED   17
-#define PARTY_MSG_MONS_CANT_BE_SAME       18
-#define PARTY_MSG_NO_SAME_HOLD_ITEMS      19
-#define PARTY_MSG_TEACH_WHICH_MON         20
-#define PARTY_MSG_NONE                    0xFF
+#define PARTY_MSG_CHOOSE_MON                0
+#define PARTY_MSG_MOVE_TO_WHERE             1
+#define PARTY_MSG_TEACH_WHICH_MON_2         2
+#define PARTY_MSG_USE_ON_WHICH_MON          3
+#define PARTY_MSG_GIVE_TO_WHICH_MON         4
+#define PARTY_MSG_DO_WHAT_WITH_MON          5
+#define PARTY_MSG_NOTHING_TO_CUT            6
+#define PARTY_MSG_CANT_SURF_HERE            7
+#define PARTY_MSG_ALREADY_SURFING           8
+#define PARTY_MSG_CANT_USE_HERE             9
+#define PARTY_MSG_RESTORE_WHICH_MOVE        10
+#define PARTY_MSG_BOOST_PP_WHICH_MOVE       11
+#define PARTY_MSG_EMPTY                     12
+#define PARTY_MSG_DO_WHAT_WITH_ITEM         13
+#define PARTY_MSG_NO_MON_FOR_BATTLE         14
+#define PARTY_MSG_CHOOSE_MON_2              15
+#define PARTY_MSG_NOT_ENOUGH_HP             16
+#define PARTY_MSG_THREE_MONS_ARE_NEEDED     17
+#define PARTY_MSG_MONS_CANT_BE_SAME         18
+#define PARTY_MSG_NO_SAME_HOLD_ITEMS        19
+#define PARTY_MSG_TEACH_WHICH_MON           20
+#define PARTY_MSG_NONE                      0xFF
 
 #endif // GUARD_CONSTANTS_PARTY_MENU_H
