@@ -529,7 +529,12 @@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory::
 	.string "Sai quante volte questo ALLENATORE\n"
 	.string "ha lasciato i POKéMON nella PENSIONE?\l"
 	.string "{STR_VAR_1}!\p"
+@ BUG: The Italian text repeats the Day Care count instead of the Trainer's name.
+.ifdef BUGFIX
+	.string "{STR_VAR_3} è un ALLENATORE intraprendente\n"
+.else
 	.string "{STR_VAR_1} è un ALLENATORE intraprendente\n"
+.endif
 	.string "che allena i POKéMON con destrezza.$"
 
 MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle::
