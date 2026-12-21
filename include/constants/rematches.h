@@ -59,7 +59,7 @@ enum {
     REMATCH_TRENT,
     REMATCH_LOIS_AND_HAL,
     REMATCH_WALLY_VR,
-    REMATCH_TABLE_ENTRIES
+    REMATCH_TABLE_ENTRIES // The total number of rematch entries. Must be last in enum
 };
 
 #endif // GUARD_REMATCHES_H

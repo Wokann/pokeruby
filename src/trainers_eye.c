@@ -15,7 +15,7 @@
 struct TrainerEyesLeagueTrainer
 {
     u16 opponentId;
-    u16 regionMapSectionId;
+    mapsec_u16_t regionMapSectionId;
 };
 
 static const struct TrainerEyesLeagueTrainer sTrainerEyesLeagueTrainers[TRAINER_EYES_LEAGUE_COUNT] = {

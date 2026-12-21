@@ -1,5 +1,4 @@
 #include "global.h"
-#include "trainer_see.h"
 #include "battle_setup.h"
 #include "field_effect.h"
 #include "event_object_movement.h"
@@ -7,6 +6,7 @@
 #include "script.h"
 #include "sprite.h"
 #include "task.h"
+#include "trainer_see.h"
 #include "util.h"
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
