@@ -2560,7 +2560,7 @@ static bool8 DoesMonOTMatchOwner(struct Pokemon *mon)
 
 static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *mon, u8 left, u8 top)
 {
-    u8 locationMet;
+    metloc_u8_t metLocation;
     u8 gameMet = GetMonData(mon, MON_DATA_MET_GAME);
 
     if (!(gameMet == VERSION_RUBY || gameMet == VERSION_SAPPHIRE || gameMet == VERSION_EMERALD))
@@ -2569,9 +2569,9 @@ static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *mon, u8 lef
         return;
     }
 
-    locationMet = GetMonData(mon, MON_DATA_MET_LOCATION);
+    metLocation = GetMonData(mon, MON_DATA_MET_LOCATION);
 
-    if (locationMet == METLOC_FATEFUL_ENCOUNTER)
+    if (metLocation == METLOC_FATEFUL_ENCOUNTER)
     {
         // Eggs received from Pokemon Box.
         Menu_PrintText(gText_PeculiarEggNicePlace, left, top);
@@ -2587,7 +2587,7 @@ static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *mon, u8 lef
         }
     } while (0);
 
-    if (locationMet == METLOC_SPECIAL_EGG)
+    if (metLocation == METLOC_SPECIAL_EGG)
     {
         Menu_PrintText(gText_EggFromHotSprings, left, top);
         return;
@@ -2598,7 +2598,7 @@ static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *mon, u8 lef
 
 static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, u8 top)
 {
-    u8 locationMet;
+    metloc_u8_t metLocation;
     u8 gameMet;
     u8 *ptr = gStringVar4;
     u8 nature = GetNature(mon);
@@ -2616,7 +2616,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
 
     if (DoesMonOTMatchOwner(mon) == TRUE)
     {
-        locationMet = GetMonData(mon, MON_DATA_MET_LOCATION);
+        metLocation = GetMonData(mon, MON_DATA_MET_LOCATION);
 
         if (GetMonData(mon, MON_DATA_MET_LEVEL) == 0)
         {
@@ -2624,11 +2624,11 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             *ptr = CHAR_NEWLINE;
             ptr++;
 
-            GetMapNameHandleEvilTeamHideout(gStringVar1, locationMet);
+            GetMapNameHandleEvilTeamHideout(gStringVar1, metLocation);
             ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
             StringCopy(ptr, gText_TrainerMemo_Hatched);
         }
-        else if (locationMet >= 88)
+        else if (metLocation >= MAPSEC_NONE)
         {
             *ptr = CHAR_NEWLINE;
             ptr++;
@@ -2643,7 +2643,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
             *ptr = CHAR_NEWLINE;
             ptr++;
 
-            GetMapNameHandleEvilTeamHideout(gStringVar1, locationMet);
+            GetMapNameHandleEvilTeamHideout(gStringVar1, metLocation);
             ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
             StringCopy(ptr, gText_TrainerMemo_MetMatchingOT);
         }
@@ -2661,8 +2661,8 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
         }
         else
         {
-            locationMet = GetMonData(mon, MON_DATA_MET_LOCATION);
-            if (locationMet == METLOC_FATEFUL_ENCOUNTER)
+            metLocation = GetMonData(mon, MON_DATA_MET_LOCATION);
+            if (metLocation == METLOC_FATEFUL_ENCOUNTER)
             {
                 u8 levelMet = GetMonData(mon, MON_DATA_MET_LEVEL);
 
@@ -2672,7 +2672,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
 
                 StringCopy(ptr, gText_TrainerMemo_FatefulEncounter);
             }
-            else if (locationMet >= MAPSEC_NONE)
+            else if (metLocation >= MAPSEC_NONE)
             {
                 *ptr = CHAR_NEWLINE;
                 ptr++;
@@ -2687,7 +2687,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
                 *ptr = CHAR_NEWLINE;
                 ptr++;
 
-                GetMapNameHandleEvilTeamHideout(gStringVar1, locationMet);
+                GetMapNameHandleEvilTeamHideout(gStringVar1, metLocation);
                 ptr = SummaryScreen_CopyColoredString(ptr, gStringVar1, PSS_TEXT_COLOR_RED);
                 StringCopy(ptr, gText_TrainerMemo_MetDifferentOT);
             }

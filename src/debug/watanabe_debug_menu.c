@@ -5,6 +5,7 @@
 #include "constants/characters.h"
 #include "constants/pokedex.h"
 #include "constants/pokemon.h"
+#include "constants/region_map_sections.h"
 #include "decompress.h"
 #include "ewram.h"
 #include "random.h"
@@ -2063,7 +2064,7 @@ void WatanabeDebug_CreatePokemon(void)
     }
 
     SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_OT_NAME, otName);
-    metLocation = 0xff;
+    metLocation = METLOC_FATEFUL_ENCOUNTER;
     SetMonData(&gWatanabePokemonCreatorState->pokemon, MON_DATA_MET_LOCATION, &metLocation);
     CalculateMonStats(&gWatanabePokemonCreatorState->pokemon);
 }
