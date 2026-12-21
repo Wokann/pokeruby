@@ -1,0 +1,21 @@
+const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] =
+{
+    [TYPE_NORMAL] = _("NORM"),
+    [TYPE_FIGHTING] = _("LOTTA"),
+    [TYPE_FLYING] = _("VOLAN"),
+    [TYPE_POISON] = _("VELENO"),
+    [TYPE_GROUND] = _("TERRA"),
+    [TYPE_ROCK] = _("ROCCIA"),
+    [TYPE_BUG] = _("COLEOT"),
+    [TYPE_GHOST] = _("SP.TRO"),
+    [TYPE_STEEL] = _("ACC.IO"),
+    [TYPE_MYSTERY] = _("???"),
+    [TYPE_FIRE] = _("FUOCO"),
+    [TYPE_WATER] = _("ACQUA"),
+    [TYPE_GRASS] = _("ERBA"),
+    [TYPE_ELECTRIC] = _("ELETT"),
+    [TYPE_PSYCHIC] = _("PSICO"),
+    [TYPE_ICE] = _("GHIACC"),
+    [TYPE_DRAGON] = _("DRAGO"),
+    [TYPE_DARK] = _("BUIO"),
+};
