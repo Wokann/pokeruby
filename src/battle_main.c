@@ -7,6 +7,7 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/species.h"
+#include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"

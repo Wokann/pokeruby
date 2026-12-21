@@ -8,7 +8,7 @@
 #include "decompress.h"
 #include "ewram.h"
 #include "random.h"
-#include "gba/flash_internal.h"
+#include "agb_flash.h"
 #include "constants/items.h"
 #include "constants/species.h"
 #include "constants/moves.h"

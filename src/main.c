@@ -1,6 +1,7 @@
 #include "global.h"
 #include "crt0.h"
 #include "gba/flash_internal.h"
+#include "agb_flash.h"
 #include "main.h"
 #include "battle_controllers.h"
 #include "intro.h"

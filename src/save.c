@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gba/gba.h"
+#include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "save.h"
 #include "start_menu.h"
