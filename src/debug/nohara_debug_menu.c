@@ -600,6 +600,20 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
         }
     }
 #else
+#if ITALIAN
+#define TV_FIXTURE_BALL ITEM_PREMIER_BALL
+#define TV_FIXTURE_SPECIES SPECIES_CHARMANDER
+#define TV_FIXTURE_LOCATION MAPSEC_UNDERWATER_126
+#define TV_FIXTURE_ITEM ITEM_METAL_POWDER
+#define TV_FIXTURE_CAUGHT_LOCATION TV_FIXTURE_LOCATION
+#else
+#define TV_FIXTURE_BALL ITEM_PREMIER_BALL
+#define TV_FIXTURE_SPECIES SPECIES_WIGGLYTUFF
+#define TV_FIXTURE_LOCATION MAPSEC_ROUTE_125
+#define TV_FIXTURE_ITEM ITEM_ENERGY_POWDER
+#define TV_FIXTURE_CAUGHT_LOCATION MAPSEC_LAVARIDGE_TOWN
+#endif
+
 // Murakawa must have really hated working with GF code. He devised his own, less complicated
 // access method after US rev0. Also, this iteration of the code has his self inserts: TERUKUN,
 // TERU, and TERUDA. Who all love Wigglytuff.
@@ -680,8 +694,8 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
             TV_FIXTURE_MEMBER(pokemonToday).nBallsUsed = 255;
             StringCopy(TV_FIXTURE_MEMBER(pokemonToday).playerName, fixturePlayerName);
             StringCopy(TV_FIXTURE_MEMBER(pokemonToday).nickname, fixtureMonNickname);
-            TV_FIXTURE_MEMBER(pokemonToday).ball = ITEM_PREMIER_BALL;
-            TV_FIXTURE_MEMBER(pokemonToday).species = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(pokemonToday).ball = TV_FIXTURE_BALL;
+            TV_FIXTURE_MEMBER(pokemonToday).species = TV_FIXTURE_SPECIES;
             TV_FIXTURE_MEMBER(pokemonToday).language = GAME_LANGUAGE;
             TV_FIXTURE_MEMBER(pokemonToday).language2 = GAME_LANGUAGE;
             break;
@@ -695,9 +709,9 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
             for (itemIndex = 0; itemIndex < SMARTSHOPPER_NUM_ITEMS; itemIndex++)
                 TV_FIXTURE_MEMBER(smartshopperShow).itemAmounts[itemIndex] = 254;
             TV_FIXTURE_MEMBER(smartshopperShow).priceReduced = TRUE;
-            TV_FIXTURE_MEMBER(smartshopperShow).shopLocation = MAPSEC_ROUTE_125;
+            TV_FIXTURE_MEMBER(smartshopperShow).shopLocation = TV_FIXTURE_LOCATION;
             for (itemIndex = 0; itemIndex < SMARTSHOPPER_NUM_ITEMS; itemIndex++)
-                TV_FIXTURE_MEMBER(smartshopperShow).itemIds[itemIndex] = ITEM_ENERGY_POWDER;
+                TV_FIXTURE_MEMBER(smartshopperShow).itemIds[itemIndex] = TV_FIXTURE_ITEM;
             StringCopy(TV_FIXTURE_MEMBER(smartshopperShow).playerName, fixturePlayerName);
             TV_FIXTURE_MEMBER(smartshopperShow).language = GAME_LANGUAGE;
             break;
@@ -707,9 +721,9 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
             DECLARE_TV_FIXTURE_POINTER;
             u8 fixturePlayerName[] = _("TERUKUN");
 
-            TV_FIXTURE_MEMBER(pokemonTodayFailed).species = SPECIES_WIGGLYTUFF;
-            TV_FIXTURE_MEMBER(pokemonTodayFailed).species2 = SPECIES_WIGGLYTUFF;
-            TV_FIXTURE_MEMBER(pokemonTodayFailed).location = MAPSEC_LAVARIDGE_TOWN;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).species = TV_FIXTURE_SPECIES;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).species2 = TV_FIXTURE_SPECIES;
+            TV_FIXTURE_MEMBER(pokemonTodayFailed).location = TV_FIXTURE_CAUGHT_LOCATION;
             TV_FIXTURE_MEMBER(pokemonTodayFailed).nBallsUsed = 0xff;
             TV_FIXTURE_MEMBER(pokemonTodayFailed).outcome = 1;
             StringCopy(TV_FIXTURE_MEMBER(pokemonTodayFailed).playerName, fixturePlayerName);
@@ -723,7 +737,7 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
 
             TV_FIXTURE_MEMBER(pokemonAngler).nBites = 0xff;
             TV_FIXTURE_MEMBER(pokemonAngler).nFails = 0;
-            TV_FIXTURE_MEMBER(pokemonAngler).species = SPECIES_WIGGLYTUFF;
+            TV_FIXTURE_MEMBER(pokemonAngler).species = TV_FIXTURE_SPECIES;
             StringCopy(TV_FIXTURE_MEMBER(pokemonAngler).playerName, fixturePlayerName);
             TV_FIXTURE_MEMBER(pokemonAngler).language = GAME_LANGUAGE;
             break;
@@ -735,9 +749,9 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
 
             TV_FIXTURE_MEMBER(worldOfMasters).numPokeCaught = 0xffff;
             TV_FIXTURE_MEMBER(worldOfMasters).steps = 0xffff;
-            TV_FIXTURE_MEMBER(worldOfMasters).caughtPoke = SPECIES_WIGGLYTUFF;
-            TV_FIXTURE_MEMBER(worldOfMasters).species = SPECIES_WIGGLYTUFF;
-            TV_FIXTURE_MEMBER(worldOfMasters).location = MAPSEC_LAVARIDGE_TOWN;
+            TV_FIXTURE_MEMBER(worldOfMasters).caughtPoke = TV_FIXTURE_SPECIES;
+            TV_FIXTURE_MEMBER(worldOfMasters).species = TV_FIXTURE_SPECIES;
+            TV_FIXTURE_MEMBER(worldOfMasters).location = TV_FIXTURE_CAUGHT_LOCATION;
             StringCopy(TV_FIXTURE_MEMBER(worldOfMasters).playerName, fixturePlayerName);
             TV_FIXTURE_MEMBER(worldOfMasters).language = GAME_LANGUAGE;
             break;

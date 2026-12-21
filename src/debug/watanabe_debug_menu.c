@@ -2003,6 +2003,8 @@ void WatanabeDebug_CreatePokemon(void)
     u8 eggName[] = DTR("たまご", "EGG");
 #if ENGLISH
     u8 otName[] = _("デバッグポケ1");
+#elif ITALIAN
+    u8 otName[] = _("DebugーI");
 #else
     u8 otName[] = _("DebugーG");
 #endif

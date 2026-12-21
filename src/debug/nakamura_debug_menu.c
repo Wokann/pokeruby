@@ -57,7 +57,11 @@ static const u8 sText_Trap[] = DTR("トラップ", "Trap");
 static const u8 sText_MoveYourBase[] = _("Move your base");
 static const u8 sText_MovingPokemon[] = _("Moving {PKMN}");
 static const u8 sText_FishingPoints[] = _("Fishing points");
+#if ITALIAN
+static const u8 sText_SetPokeblock[] = _("Set {POKE}{MELLA}");
+#else
 static const u8 sText_SetPokeblock[] = _("Set {POKEBLOCK}");
+#endif
 static const u8 sText_MakeBasesToMax[] = _("Make bases(to max)");
 static const u8 sText_BaseLocation[] = _("Base location");
 

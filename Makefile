@@ -183,6 +183,8 @@ ALL_BUILDS += sapphire_de_box
 # Italian
 ALL_BUILDS += ruby_it ruby_it_rev1
 ALL_BUILDS += sapphire_it sapphire_it_rev1
+ALL_BUILDS += ruby_it_debug
+ALL_BUILDS += sapphire_it_debug
 
 # French
 ALL_BUILDS += ruby_fr ruby_fr_rev1

@@ -203,7 +203,11 @@ const u8 gDebugText_MysteryEvent[] = _("Mystery event");
 const u8 gDebugText_LegendsRecords[] = _("Legends records");
 const u8 gDebugText_WeatherEvents[] = _("Weather events");
 const u8 gDebugText_OpenCellInfo[] = _("Cell info.");
+#if ITALIAN
+const u8 gDebugText_CheckPokeblock[] = _("Check {POKE}{MELLA}");
+#else
 const u8 gDebugText_CheckPokeblock[] = _("Check {POKEBLOCK}");
+#endif
 const u8 gDebugText_EffortValues[] = _("Effort values");
 const u8 gDebugText_BerryInfo[] = _("Berrie Info");
 const u8 gDebugText_BattleTowerStages[] = _("Battle Tower stages");
@@ -433,7 +437,11 @@ const u8 gTestMenu_LinkTest2Text[] = _("LINK Test2");
 const u8 gTestMenu_FieldStartText[] = DTR("フィールド　はじめる", "New game"); // "Field start"
 const u8 gTestMenu_FieldContinueText[] = DTR("フィールド　つづき", "Continue game"); // "Field continue"
 const u8 gTestMenu_SoundTestText[] = _("Sound test");
+#if ITALIAN
+const u8 gTestMenu_PokeblockTestText[] = _("{POKE}{MELLA} test");
+#else
 const u8 gTestMenu_PokeblockTestText[] = _("{POKEBLOCK} test");
+#endif
 const u8 gTestMenu_CrashBackupDataText[] = _("Crash backup data");
 const u8 gTestMenu_eCardTestText[] = _("e-Card test");
 const u8 gTestMenu_TradeDemoText[] = DTR("こうかんデモ　　　", "Trade demo");
@@ -2905,7 +2913,7 @@ u8 DebugMenu_OpenMurakawa(void)
 
 #if !(ENGLISH && REVISION == 0)
 const u8 gDebugText_KiwaFontTest[] = _(
-#if GERMAN
+#if !ENGLISH
     "abcde;　abcde:　ABCDE;　ABCDE:\p"
 #endif
     "Tableaux　des　verbes　du　2{SUPER_E}　groupe.\p"
@@ -2913,7 +2921,11 @@ const u8 gDebugText_KiwaFontTest[] = _(
     "Tableaux　des　verbes　du　1{SUPER_ER}　groupe.\p"
     "“あいうえおかきくけコさしすせそたちつてとな”\n"
     "<にぬネのはひふへほマみむめもやゆよらりるれろわャッ>\p"
+#if ITALIAN
+    "をんゃゅょアイウエ{POKE}{MELLA}サシスルレロワ,");
+#else
     "をんゃゅょアイウエオカキクケサシスルレロワ,");
+#endif
 
 void Task_DebugMenuShowKiwaFontTest(u8 taskId)
 {
