@@ -1261,7 +1261,7 @@ static void PrintLinkBattleResultsOnCard(void)
     if (sData->hasLinkResults)
     {
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleWins);
-        MenuPrint_RightAligned(buffer, LANG_VAL(22, 20, 22), 7);
+        MenuPrint_RightAligned(buffer, LANG_VAL(22, 20, 20, 22), 7);
 
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleLosses);
         MenuPrint_RightAligned(buffer, 28, 7);
@@ -1284,7 +1284,7 @@ static void PrintBattleFacilityStringOnCard(void)
         Menu_PrintTextPixelCoords(buffer, 112, 120, 0);
 
         AlignInt2InMenuWindow(buffer, sData->trainerCard.battleTowerStraightWins, 24, 1);
-        Menu_PrintTextPixelCoords(buffer, 149, 120, 0);
+        Menu_PrintTextPixelCoords(buffer, LANG_VAL(149, 157, 149, 149), 120, 0);
     }
 }
 

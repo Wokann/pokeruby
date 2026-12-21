@@ -45,10 +45,14 @@ EventScript_CancelCut:: @ 81B0E3C
 .ifdef ITALIAN
 	.include "data/text/italian/cut.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/cut.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/cut.inc"
 .else
 	.include "data/text/cut.inc"
+.endif
 .endif
 .endif
 
@@ -108,10 +112,14 @@ EventScript_CancelSmash:: @ 81B0F48
 .ifdef ITALIAN
 	.include "data/text/italian/rock_smash.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/rock_smash.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/rock_smash.inc"
 .else
 	.include "data/text/rock_smash.inc"
+.endif
 .endif
 .endif
 
@@ -161,10 +169,14 @@ EventScript_CancelStrength:: @ 81B103A
 .ifdef ITALIAN
 	.include "data/text/italian/strength.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/strength.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/strength.inc"
 .else
 	.include "data/text/strength.inc"
+.endif
 .endif
 .endif
 
@@ -191,10 +203,14 @@ EventScript_EndWaterfall::  @ 81B119D
 .ifdef ITALIAN
 	.include "data/text/italian/waterfall.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/waterfall.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/waterfall.inc"
 .else
 	.include "data/text/waterfall.inc"
+.endif
 .endif
 .endif
 
@@ -249,10 +265,14 @@ EventScript_EndSurface:: @ 81B12BE
 .ifdef ITALIAN
 	.include "data/text/italian/dive.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/dive.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/dive.inc"
 .else
 	.include "data/text/dive.inc"
+.endif
 .endif
 .endif
 
@@ -263,9 +283,13 @@ EventScript_FailSweetScent:: @ 81B140C
 .ifdef ITALIAN
 	.include "data/text/italian/sweet_scent.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/sweet_scent.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/sweet_scent.inc"
 .else
 	.include "data/text/sweet_scent.inc"
+.endif
 .endif
 .endif

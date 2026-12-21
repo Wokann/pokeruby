@@ -260,10 +260,14 @@ EventScript_EggHatch:: @ 81B25BC
 .ifdef ITALIAN
 	.include "data/text/italian/day_care.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/day_care.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/day_care.inc"
 .else
 	.include "data/text/day_care.inc"
+.endif
 .endif
 .endif
 

@@ -2488,7 +2488,7 @@ void ShowLeftHeaderGfx(u8 menuGfxId)
         initialX = 272;
         y = 49 - gPokenavState->menuHeaderYOffset;
         deltaX = -8;
-        endX = 152;
+        endX = LANG_VAL(152, 144, 152, 152);
         width = 64;
         spriteTemplate = &gLeftHeaderSpriteTemplate;
         sprites = gPokenavState->leftHeaderSprites;

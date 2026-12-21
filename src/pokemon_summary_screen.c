@@ -2128,8 +2128,8 @@ static void HidePageSpecificSprites(void)
 static void SummaryScreen_PrintPokemonInfoLabels(void)
 {
     Menu_PrintText(gText_TypeSlash, 11, 6);
-    SummaryScreen_PlaceTextTile_White(LANG_VAL(0, 2, 0), 22, 4);
-    SummaryScreen_PlaceTextTile_White(LANG_VAL(2, 0, 2), 23, 4);
+    SummaryScreen_PlaceTextTile_White(LANG_VAL(0, 2, 2, 0), 22, 4);
+    SummaryScreen_PlaceTextTile_White(LANG_VAL(2, 0, 0, 2), 23, 4);
 }
 
 static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)

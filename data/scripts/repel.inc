@@ -5,9 +5,13 @@ EventScript_RepelWoreOff:: @ 81C33E6
 .ifdef ITALIAN
 	.include "data/text/italian/repel.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/repel.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/repel.inc"
 .else
 	.include "data/text/repel.inc"
+.endif
 .endif
 .endif

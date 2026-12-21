@@ -60,7 +60,7 @@ static const s16 *const sPitchTables[NUM_BARD_PITCH_TABLES_PER_SIZE * 7] = {
     sPitch6_0, sPitch6_1, sPitch6_2, sPitch6_3, sPitch6_4,
     sPitch7_0, sPitch7_1, sPitch7_2, sPitch7_3, sPitch7_4
 };
-#define PHONEME_LENGTH_OFFSET LANG_VAL(0, 9, 0)
+#define PHONEME_LENGTH_OFFSET LANG_VAL(0, 0, 9, 0)
 
 static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
     [PHONEME_ID(PH_TRAP_BLEND)] = 9 + PHONEME_LENGTH_OFFSET,
@@ -166,6 +166,28 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 #include "data/bard_music/italian/moves.h"
 #include "data/bard_music/italian/trendysaying.h"
 #include "data/bard_music/italian/pokemon_2.h"
+#elif FRENCH
+#include "data/bard_music/french/pokemon.h"
+#include "data/bard_music/french/trainer.h"
+#include "data/bard_music/french/status.h"
+#include "data/bard_music/french/battle.h"
+#include "data/bard_music/french/greetings.h"
+#include "data/bard_music/french/people.h"
+#include "data/bard_music/french/voices.h"
+#include "data/bard_music/french/speech.h"
+#include "data/bard_music/french/endings.h"
+#include "data/bard_music/french/feelings.h"
+#include "data/bard_music/french/conditions.h"
+#include "data/bard_music/french/actions.h"
+#include "data/bard_music/french/lifestyle.h"
+#include "data/bard_music/french/hobbies.h"
+#include "data/bard_music/french/time.h"
+#include "data/bard_music/french/misc.h"
+#include "data/bard_music/french/adjectives.h"
+#include "data/bard_music/french/events.h"
+#include "data/bard_music/french/moves.h"
+#include "data/bard_music/french/trendysaying.h"
+#include "data/bard_music/french/pokemon_2.h"
 #else
 #include "data/bard_music/pokemon.h"
 #include "data/bard_music/trainer.h"

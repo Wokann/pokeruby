@@ -39,7 +39,7 @@ enum
 };
 
 #define KBROW_COUNT 4
-#if GERMAN
+#if GERMAN || FRENCH
 #define KBCOL_COUNT 9
 #else
 #define KBCOL_COUNT 8
@@ -580,7 +580,7 @@ static bool8 MainState_WaitPageSwap(struct Task *task)
         DrawKeyboardPageOnDeckKeys();
         SetInputState(INPUT_STATE_ENABLED);
         GetCursorPos(&cursorX, &cursorY);
-#if !GERMAN
+#if !GERMAN && !FRENCH
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7))
             cursorX = 5;
 #else
@@ -864,7 +864,7 @@ static void HandleDpadMovement(struct Task *task)
     if (sDpadDeltaX[dpadDir] != 0)
     {
         //The "others" page only has 5 columns
-#if !GERMAN
+#if !GERMAN && !FRENCH
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7))
 #else
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7 || cursorX == 8))
@@ -1138,7 +1138,7 @@ static void CreateCursorSprite(void)
 }
 
 static const u8 sKeyboardSymbolPositions[KBPAGE_COUNT][KBCOL_COUNT + 1] = {
-#if !GERMAN
+#if !GERMAN && !FRENCH
     [KBPAGE_LETTERS_UPPER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Upper page
     [KBPAGE_LETTERS_LOWER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Lower page
     [KBPAGE_SYMBOLS] = {1,  4,  7, 10, 13, 16, 16, 16, 19},  //Others page
@@ -2116,13 +2116,35 @@ static const u8 sKeyboardCharacters[KBPAGE_COUNT][KBROW_COUNT][20] =
         _("  qrst   uvwx      "),
         _("  yz     äöü       "),
     },
+#elif FRENCH
+    [KBPAGE_LETTERS_UPPER] = {
+        _("  ABCD   EFGH   .  "),
+        _("  IJKL   MNOP   ,  "),
+        _("  QRST   UVWX      "),
+        _("  YZ     -         "),
+    },
+    [KBPAGE_LETTERS_LOWER] = {
+        _("  abcd   efgh   .  "),
+        _("  ijkl   mnop   ,  "),
+        _("  qrst   uvwx      "),
+        _("  yz     -         "),
+    },
 #endif
+#if FRENCH
+    [KBPAGE_SYMBOLS] = {
+        _(" 0  1  2  3  4     "),
+        _(" 5  6  7  8  9     "),
+        _(" !  ?  ♂  ♀  /     "),
+        _(" …  “  ”  ‘  '     "),
+    },
+#else
     [KBPAGE_SYMBOLS] = {
         _(" 0  1  2  3  4     "),
         _(" 5  6  7  8  9     "),
         _(" !  ?  ♂  ♀  /  -  "),
         _(" …  “  ”  ‘  '     "),
     },
+#endif
 };
 
 static const struct OamData sOam_8x8 =

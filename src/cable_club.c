@@ -63,6 +63,11 @@ const u8 gText_BronzeCard[] = _("BRONZO");
 const u8 gText_CopperCard[] = _("RAME");
 const u8 gText_SilverCard[] = _("ARGENTO");
 const u8 gText_GoldCard[] = _("ORO");
+#elif FRENCH
+const u8 gText_BronzeCard[] = _("BRONZE");
+const u8 gText_CopperCard[] = _("CUIVRE");
+const u8 gText_SilverCard[] = _("ARGENT");
+const u8 gText_GoldCard[] = _("OR");
 #else
 const u8 gText_BronzeCard[] = _("BRONZE");
 const u8 gText_CopperCard[] = _("COPPER");

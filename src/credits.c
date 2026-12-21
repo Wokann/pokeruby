@@ -22,11 +22,11 @@
 #include "trig.h"
 #include "ewram.h"
 
-#define NUM_MON_SLIDES LANG_VAL(68, 65, 65)
-#define LAST_PAGE LANG_VAL(PAGE_TEXT_EDITOR, PAGE_NOE_TESTING, PAGE_NOE_TESTING)
-#define FOREST_RIVAL_ARRIVAL_SINE_INDEX LANG_VAL(0x45, 8, 8)
-#define CREDITS_PAGE_HOLD_FRAMES LANG_VAL(0x82, 0x8D, 0x8D)
-#define FOREST_RIVAL_PULL_AHEAD_DELAY LANG_VAL(499, 554, 554)
+#define NUM_MON_SLIDES LANG_VAL(68, 65, 65, 65)
+#define LAST_PAGE LANG_VAL(PAGE_TEXT_EDITOR, PAGE_NOE_TESTING, PAGE_NOE_TESTING, PAGE_NOE_TESTING)
+#define FOREST_RIVAL_ARRIVAL_SINE_INDEX LANG_VAL(0x45, 8, 8, 8)
+#define CREDITS_PAGE_HOLD_FRAMES LANG_VAL(0x82, 0x8D, 0x8D, 0x8D)
+#define FOREST_RIVAL_PULL_AHEAD_DELAY LANG_VAL(499, 554, 554, 554)
 
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
 #define COLOR_LIGHT_GREEN RGB(13, 20, 12)
@@ -1256,6 +1256,19 @@ static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOff
     for (i = 0; i < 32 * 32; i++)
         ((u16 *) (VRAM + tileOffsetWrite))[i] = baseTile + 1;
 
+#if FRENCH
+    for (i = 0; i < 25; i++)
+        ((u16 *) (VRAM + tileOffsetWrite))[7 * 32 + 2 + i] = i + 2 + baseTile;
+
+    for (i = 0; i < 27; i++)
+        ((u16 *) (VRAM + tileOffsetWrite))[9 * 32 + 2 + i] = i + 27 + baseTile;
+
+    for (i = 0; i < 24; i++)
+        ((u16 *) (VRAM + tileOffsetWrite))[11 * 32 + 2 + i] = i + 54 + baseTile;
+
+    for (i = 0; i < 11; i++)
+        ((u16 *) (VRAM + tileOffsetWrite))[13 * 32 + 2 + i] = i + 92 + baseTile;
+#else
     for (i = 0; i < 21; i++)
         ((u16 *) (VRAM + tileOffsetWrite))[7 * 32 + 4 + i] = i + 2 + baseTile;
 
@@ -1267,6 +1280,7 @@ static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOff
 
     for (i = 0; i < 12; i++)
         ((u16 *) (VRAM + tileOffsetWrite))[13 * 32 + 4 + i] = i + 66 + baseTile;
+#endif
 }
 
 static u16 GetLetterMapTile(u8 baseTiles)

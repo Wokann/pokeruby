@@ -35,6 +35,9 @@ endif
 ifeq ($(LANGUAGE), ENGLISH)
   GAME_CODE := $(GAME_CODE)E
   BUILD_SUFFIX :=
+else ifeq ($(LANGUAGE), FRENCH)
+  GAME_CODE := $(GAME_CODE)F
+  BUILD_SUFFIX := _fr
 else ifeq ($(LANGUAGE), ITALIAN)
   GAME_CODE := $(GAME_CODE)I
   BUILD_SUFFIX := _it

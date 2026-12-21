@@ -141,6 +141,8 @@ const u8 gGiftRibbonDescriptionPart2_LoveForPokemon[] = _(
     "Freunde.");
 #elif ITALIAN
 #include "italian/gift_ribbon_descriptions.h"
+#elif FRENCH
+#include "french/gift_ribbon_descriptions.h"
 #else // ENGLISH
 const u8 gGiftRibbonDescriptionPart1_2003RegionalTourney[] = _(
     "2003 REGIONAL TOURNEY");

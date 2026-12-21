@@ -2,6 +2,8 @@
 #include "german/trainer_eye_descriptions.h"
 #elif ITALIAN
 #include "italian/trainer_eye_descriptions.h"
+#elif FRENCH
+#include "french/trainer_eye_descriptions.h"
 #else // ENGLISH
 static const u8 TrainerEyeDescription_AromaLady_Rose[] = _(
     "Becalm fighting emotions.$"

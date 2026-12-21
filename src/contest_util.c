@@ -1269,6 +1269,9 @@ s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 11, 2, 10, 2);
         result = 10;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 10, 2, 5, 2);
+        result = 5;
 #endif
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_NORMAL)
@@ -1279,6 +1282,9 @@ s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 0, 11, 2);
         result = 11;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 0, 10, 2);
+        result = 10;
 #endif
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_SUPER)
@@ -1289,6 +1295,9 @@ s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 11, 0, 10, 2);
         result = 10;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 10, 0, 9, 2);
+        result = 9;
 #endif
     }
     else if (gSpecialVar_ContestRank == CONTEST_RANK_HYPER)
@@ -1298,6 +1307,9 @@ s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
         result = 10;
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 21, 0, 9, 2);
+        result = 9;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 19, 0, 9, 2);
         result = 9;
 #endif
     }
@@ -1309,6 +1321,9 @@ s16 LoadContestResultsRankOrLinkTitleTilemap(s32 destLeft)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 2, 11, 2);
         result = 11;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 2, 10, 2);
+        result = 10;
 #endif
     }
     return result;
@@ -1326,6 +1341,9 @@ s16 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 21, 2, 9, 2);
         result = 9;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 15, 2, 10, 2);
+        result = 10;
 #endif
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_BEAUTY)
@@ -1337,6 +1355,9 @@ s16 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 4, 9, 2);
         result = 9;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 4, 11, 2);
+        result = 11;
 #endif
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_CUTE)
@@ -1348,6 +1369,9 @@ s16 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 9, 4, 9, 2);
         result = 9;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 11, 4, 10, 2);
+        result = 10;
 #endif
     }
     else if (gSpecialVar_ContestCategory == CONTEST_CATEGORY_SMART)
@@ -1359,6 +1383,9 @@ s16 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 18, 4, 8, 2);
         result = 8;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 21, 4, 10, 2);
+        result = 10;
 #endif
     }
     else
@@ -1370,6 +1397,9 @@ s16 LoadContestResultsCategoryTitleTilemap(s32 destLeft, s32 * paletteNum)
 #elif ITALIAN
         CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 6, 9, 2);
         result = 9;
+#elif FRENCH
+        CopyTilemapRectFixedWidth((void *)(VRAM + 0xE000), destLeft, 1, gContestResultsTitleWords_Tilemap, 0, 6, 11, 2);
+        result = 11;
 #endif
     }
     return result;
@@ -1379,7 +1409,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
 {
     s32 palette;
     s32 i;
-#if ITALIAN
+#if ITALIAN || FRENCH
     LoadContestResultsRankOrLinkTitleTilemap(LoadContestResultsCategoryTitleTilemap(5, &palette) + 5);
 #else
     LoadContestResultsCategoryTitleTilemap(LoadContestResultsRankOrLinkTitleTilemap(6) + 6, &palette);

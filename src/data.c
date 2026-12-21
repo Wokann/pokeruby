@@ -255,6 +255,11 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
 #include "data/trainers.h"
 #include "data/text/species_names.h"
 #include "data/text/italian/move_names.h"
+#elif FRENCH
+#include "data/text/french/trainer_class_names.h"
+#include "data/trainers.h"
+#include "data/text/french/species_names.h"
+#include "data/text/french/move_names.h"
 #else //ENGLISH
 #include "data/text/trainer_class_names.h"
 #include "data/trainers.h"

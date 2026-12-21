@@ -30,7 +30,11 @@ void PrintCoinsString(s32 coinAmount, u8 digitCount, u8 x, u8 y)
     u8 pixelOffset;
 
     ConvertIntToDecimalStringSimple(string, coinAmount);
+#if FRENCH
+    alignmentOffset = (digitCount * 6 + 0x27 - 8 * (digitCount + 2));
+#else
     alignmentOffset = (digitCount * 6 + 0x21 - 8 * (digitCount + 2));
+#endif
     x = x - alignmentOffset / 8;
     pixelOffset = alignmentOffset % 8;
     ptr = gStringVar1;

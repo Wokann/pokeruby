@@ -25,6 +25,8 @@ static const u16 sMysteryEventPhrase[] =
     EC_WORD_MYSTERY, EC_WORD_EVENT, EC_WORD_IS, EC_WORD_EXCITING
 #elif ITALIAN
     EC_WORD_EVENT, EC_WORD_MYSTERY, EC_WORD_IS, EC_WORD_EXCITING
+#elif FRENCH
+    EC_WORD_EVENT, EC_WORD_MYSTERY, EC_WORD_IS, EC_WORD_EXCITING
 #endif
 };
 
@@ -48,6 +50,12 @@ static const u16 sBerryMasterWifePhrases[][2] =
     {EC_POKEMON(LATIAS), EC_WORD_KIND},
     {EC_POKEMON(LATIOS), EC_WORD_COOL},
     {EC_WORD_HUSTLE, EC_WORD_YAY},
+#elif FRENCH
+    {EC_WORD_GREAT, EC_WORD_FIGHTING},
+    {EC_WORD_CONTEST, EC_WORD_CHALLENGE},
+    {EC_WORD_OVERWHELMING, EC_POKEMON(LATIAS)},
+    {EC_WORD_COOL, EC_POKEMON(LATIOS)},
+    {EC_WORD_SUPER, EC_WORD_HUSTLE},
 #endif
 };
 
@@ -109,7 +117,7 @@ static const struct EasyChatPrompt sEasyChatPrompts[] =
     {gText_WhatYouSayIfYouLose, gText_IsAsShownOkay, TRUE},
     {gText_TheMailMessage, gText_IsAsShownOkay, TRUE},
     {gText_TheMailSalutation, gText_IsAsShownOkay, TRUE},
-#if ITALIAN
+#if ITALIAN || FRENCH
     {gText_TheBardsSong2, gText_IsAsShownOkay, TRUE},
 #else
     {gText_TheBardsSong2, gText_IsAsShownOkay, FALSE},
@@ -542,6 +550,11 @@ static const u16 sDefaultProfileWords[] =
     EC_WORD_LAY,
     EC_WORD_ALL,
     EC_WORD_POKEMON,
+#elif FRENCH
+    EC_WORD_ADORE,
+    EC_WORD_CASE,
+    EC_WORD_POKEMON,
+    EC_EMPTY_WORD,
 #endif
 };
 
@@ -561,6 +574,13 @@ static const u16 sDefaultBattleStartWords[] =
     EC_WORD_QUES,
     EC_WORD_HERE_I_COME,
     EC_WORD_EXCL,
+#elif FRENCH
+    EC_WORD_APOLOGIZE,
+    EC_WORD_EXCL,
+    EC_WORD_HERE_I_COME,
+    EC_WORD_EXCL,
+    EC_EMPTY_WORD,
+    EC_EMPTY_WORD,
 #endif
 };
 

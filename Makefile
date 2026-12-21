@@ -175,6 +175,10 @@ ALL_BUILDS += sapphire_de_debug
 ALL_BUILDS += ruby_it ruby_it_rev1
 ALL_BUILDS += sapphire_it sapphire_it_rev1
 
+# French
+ALL_BUILDS += ruby_fr
+ALL_BUILDS += sapphire_fr
+
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
 CLEAN_BUILDS := $(ALL_BUILDS) $(FIXED_BUILDS)
@@ -432,6 +436,7 @@ $(SYM): $(ELF)
 
 # Named builds select the same configuration as a direct make invocation.
 language_en := ENGLISH
+language_fr := FRENCH
 language_it := ITALIAN
 language_de := GERMAN
 game_ruby := RUBY
@@ -440,7 +445,7 @@ game_sapphire := SAPPHIRE
 $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS): parts = $(subst _, ,$(patsubst compare_%,%,$@))
 $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS):
 	@$(MAKE) GAME_VERSION=$(game_$(firstword $(parts))) \
-	  LANGUAGE=$(language_$(or $(filter it de,$(parts)),en)) \
+	  LANGUAGE=$(language_$(or $(filter fr it de,$(parts)),en)) \
 	  GAME_REVISION=$(or $(patsubst rev%,%,$(filter rev%,$(parts))),0) \
 	  DEBUG=$(if $(filter debug,$(parts)),1,0) \
 	  $(if $(filter compare_%,$@),COMPARE=1) $(if $(filter %_modern,$@),MODERN=1)

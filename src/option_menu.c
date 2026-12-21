@@ -374,7 +374,7 @@ static void BattleScene_DrawChoices(u8 selection)
     styles[selection] = 0x8;
 
     DrawOptionMenuChoice(gText_BattleSceneOn,  OPTION_CHOICE_LEFT, YPOS_BATTLESCENE, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOff, LANG_VAL(190, 196, 190), YPOS_BATTLESCENE, styles[1]);
+    DrawOptionMenuChoice(gText_BattleSceneOff, LANG_VAL(190, 190, 196, 190), YPOS_BATTLESCENE, styles[1]);
 }
 
 static u8 BattleStyle_ProcessInput(u8 selection)
@@ -387,6 +387,9 @@ static u8 BattleStyle_ProcessInput(u8 selection)
 #if ENGLISH
 #define BATTLESTYLE_SHIFT (120)
 #define BATTLESTYLE_SET (190)
+#elif FRENCH
+#define BATTLESTYLE_SHIFT OPTION_CHOICE_LEFT
+#define BATTLESTYLE_SET (172)
 #else
 #define BATTLESTYLE_SHIFT (120)
 #define BATTLESTYLE_SET (178)
@@ -528,6 +531,6 @@ static void ButtonMode_DrawChoices(u8 selection)
     styles[selection] = 0x8;
 
     DrawOptionMenuChoice(gText_ButtonTypeNormal, OPTION_CHOICE_LEFT, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_NORMAL]);
-    DrawOptionMenuChoice(gText_ButtonTypeLR,     LANG_VAL(166, 168, 166), YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_LR]);
+    DrawOptionMenuChoice(gText_ButtonTypeLR,     LANG_VAL(166, 166, 168, 166), YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_LR]);
     DrawOptionMenuChoice(gText_ButtonTypeLEqualsA,     188, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_L_EQUALS_A]);
 }

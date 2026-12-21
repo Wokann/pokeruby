@@ -45,6 +45,8 @@ const u16 gMetatileAttributes_InsideBuilding[] = INCBIN_U16("data/tilesets/prima
 
 #if GERMAN || ITALIAN
 const u16 gMetatiles_Shop[] = INCBIN_U16("data/tilesets/secondary/shop/german/metatiles.bin");
+#elif FRENCH
+const u16 gMetatiles_Shop[] = INCBIN_U16("data/tilesets/secondary/shop/french/metatiles.bin");
 #else
 const u16 gMetatiles_Shop[] = INCBIN_U16("data/tilesets/secondary/shop/metatiles.bin");
 #endif

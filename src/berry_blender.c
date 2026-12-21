@@ -293,6 +293,10 @@ static const u8 sText_Lassie[] = _("LASSIE");
 static const u8 sText_Mister[] = _("MELLO");
 static const u8 sText_Laddie[] = _("MILLA");
 static const u8 sText_Lassie[] = _("MILLO");
+#elif FRENCH
+static const u8 sText_Mister[] = _("PAPY");
+static const u8 sText_Laddie[] = _("GAMIN");
+static const u8 sText_Lassie[] = _("GAMINE");
 #else // GERMAN
 static const u8 sText_Mister[] = _("OPI");
 static const u8 sText_Laddie[] = _("KUMPEL");

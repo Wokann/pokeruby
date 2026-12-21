@@ -1097,7 +1097,11 @@ static void Mailbox_DrawMailboxMenu(u8 taskId)
     ResetScrollIndicatorState();
     LoadScrollIndicatorPalette();
     Menu_EraseWindowRect(0, 0, 0x1D, 0x13);
+#if FRENCH
+    Menu_DrawStdWindowFrame(0, 0, 0xA, 0x3);
+#else
     Menu_DrawStdWindowFrame(0, 0, 0x8, 0x3);
+#endif
     Menu_PrintText(gText_Mailbox, 1, 1);
     Menu_DrawStdWindowFrame(0x14, 0, 0x1D, 0x13);
     Mailbox_DrawMailList(taskId);

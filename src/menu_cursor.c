@@ -339,7 +339,7 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16
     }
 
     LoadSpriteSheetDeferred(&gBlendedOutlineCursorSpriteSheets[colorIndex & 0xF]);
-    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, LANG_VAL(DISPLAY_HEIGHT, DISPLAY_HEIGHT + 1, DISPLAY_HEIGHT + 1), subpriority);
+    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, LANG_VAL(DISPLAY_HEIGHT, DISPLAY_HEIGHT + 1, DISPLAY_HEIGHT + 1, DISPLAY_HEIGHT + 1), subpriority);
 
     if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {

@@ -1,10 +1,14 @@
 .ifdef ITALIAN
 	.include "data/text/italian/secret_power_tm.inc"
 .else
+.ifdef FRENCH
+	.include "data/text/french/secret_power_tm.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/secret_power_tm.inc"
 .else
 	.include "data/text/secret_power_tm.inc"
+.endif
 .endif
 .endif
 

@@ -199,6 +199,12 @@ const u8 gText_Colon3[] = _(" : ");
 #define RTC_MINUTES_X 125
 #define RTC_SECONDS_X 146
 #define RTC_CONFIRM_X 171
+#elif FRENCH
+#define RTC_DAYS_X 56
+#define RTC_HOURS_X 92
+#define RTC_MINUTES_X 113
+#define RTC_SECONDS_X 134
+#define RTC_CONFIRM_X 155
 #else
 #define RTC_DAYS_X 53
 #define RTC_HOURS_X 86

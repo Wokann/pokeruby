@@ -46,6 +46,26 @@ static const u8 sMapName_{{ cleanString(map_section.name) }}_Clone[] = _("{{ map
 {% endif %}
 {% endif %}
 ## endfor
+#elif FRENCH
+## for map_section in map_sections
+{% if existsIn(map_section, "name") %}
+{% if existsIn(map_section, "name_fr") %}
+{% if getVar(map_section.name) == map_section.id %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}[] = _("{{ map_section.name_fr }}");
+{% endif %}
+{% if existsIn(map_section, "name_clone") %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}_Clone[] = _("{{ map_section.name_fr }}");
+{% endif %}
+{% else %}
+{% if getVar(map_section.name) == map_section.id %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}[] = _("{{ map_section.name }}");
+{% endif %}
+{% if existsIn(map_section, "name_clone") %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}_Clone[] = _("{{ map_section.name }}");
+{% endif %}
+{% endif %}
+{% endif %}
+## endfor
 #else
 ## for map_section in map_sections
 {% if existsIn(map_section, "name") %}

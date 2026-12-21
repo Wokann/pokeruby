@@ -37,7 +37,7 @@ enum {
 #define VERSION_BANNER_Y_GOAL 66
 #define START_BANNER_X DISPLAY_WIDTH / 2
 #else
-#if GERMAN
+#if GERMAN || FRENCH
 #define NUM_PRESS_START_FRAMES 5
 #else
 #define NUM_PRESS_START_FRAMES 3
@@ -47,6 +47,12 @@ enum {
 #define VERSION_BANNER_BYTES 0x2000
 #if ITALIAN
 #define VERSION_BANNER_LEFT_X 98
+#elif FRENCH
+#ifdef SAPPHIRE
+#define VERSION_BANNER_LEFT_X 102
+#else
+#define VERSION_BANNER_LEFT_X 97
+#endif
 #else
 #define VERSION_BANNER_LEFT_X 108
 #endif
@@ -59,6 +65,8 @@ enum {
 #define VERSION_BANNER_Y (VERSION_BANNER_Y_GOAL - 40)
 #if GERMAN
 #define START_BANNER_X (DISPLAY_WIDTH / 2 - 2)
+#elif FRENCH
+#define START_BANNER_X 97
 #else
 #define START_BANNER_X (DISPLAY_WIDTH / 2)
 #endif
@@ -261,7 +269,7 @@ static const union AnimCmd sAnim_Copyright_4[] =
     ANIMCMD_FRAME(28, 4),
     ANIMCMD_END,
 };
-#if GERMAN
+#if GERMAN || FRENCH
 static const union AnimCmd sAnim_PressStart_3[] =
 {
     ANIMCMD_FRAME(32, 4),
@@ -286,7 +294,7 @@ static const union AnimCmd *const sStartCopyrightBannerAnimTable[NUM_PRESS_START
     sAnim_Copyright_2,
     sAnim_Copyright_3,
     sAnim_Copyright_4,
-#if GERMAN
+#if GERMAN || FRENCH
     sAnim_PressStart_3,
     sAnim_PressStart_4,
 #endif
@@ -372,9 +380,9 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 #endif
 
 #ifdef SAPPHIRE
-#define PLTT_BUFFER_INDEX LANG_VAL(26, 8, 9)
+#define PLTT_BUFFER_INDEX LANG_VAL(26, 9, 8, 9)
 #else
-#define PLTT_BUFFER_INDEX LANG_VAL(21, 22, 21)
+#define PLTT_BUFFER_INDEX LANG_VAL(21, 29, 22, 21)
 #endif
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
@@ -477,11 +485,16 @@ static void CreatePressStartBanner(s16 x, s16 y)
         StartSpriteAnim(&gSprites[spriteId], i);
         gSprites[spriteId].sAnimate = TRUE;
     }
-#if GERMAN
+#if GERMAN || FRENCH
     spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x, y, 0);
     StartSpriteAnim(&gSprites[spriteId], 8);
     gSprites[spriteId].sAnimate = TRUE;
+#if FRENCH
+    x += 32;
+    spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x, y, 0);
+#else
     spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x - 0x60, y - 0x8, 0);
+#endif
     StartSpriteAnim(&gSprites[spriteId], 9);
     gSprites[spriteId].sAnimate = TRUE;
 #endif

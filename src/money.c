@@ -124,10 +124,16 @@ void GetMoneyAmountText(u8 *buffer, u32 amount, u8 fieldWidth)
     else
         amountWidth = 1;
 
+#if FRENCH
+    *buffer++ = EXT_CTRL_CODE_BEGIN;
+    *buffer++ = EXT_CTRL_CODE_MIN_LETTER_SPACING;
+    *buffer++ = 6;
+#else
     buffer[0] = EXT_CTRL_CODE_BEGIN;
     buffer[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     buffer[2] = 0x06;
     buffer += 3;
+#endif
 
     for (i = 0; i < fieldWidth - amountWidth; i++)
     {
@@ -135,6 +141,11 @@ void GetMoneyAmountText(u8 *buffer, u32 amount, u8 fieldWidth)
         buffer += 1;
     }
 
+#if FRENCH
+    buffer = ConvertIntToDecimalStringSimple(buffer, amount);
+    buffer[0] = CHAR_CURRENCY;
+    buffer[1] = EOS;
+#else
     buffer[0] = CHAR_CURRENCY;
     buffer += 1;
 
@@ -144,6 +155,7 @@ void GetMoneyAmountText(u8 *buffer, u32 amount, u8 fieldWidth)
     buffer[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
     buffer[2] = 0x00;
     buffer[3] = EOS;
+#endif
 }
 
 void PrintMoneyAmount(u32 amount, u8 fieldWidth, u8 x, u8 y)
@@ -172,10 +184,16 @@ void PrintMoneyAmountRightAligned(u32 amount, u8 right, u8 top)
 
     ptr = &buffer[0];
 
+#if FRENCH
+    ptr = ConvertIntToDecimalStringSimple(ptr, amount);
+    ptr[0] = CHAR_CURRENCY;
+    ptr[1] = EOS;
+#else
     ptr[0] = CHAR_CURRENCY;
     ptr++;
 
     ptr = ConvertIntToDecimalStringSimple(ptr, amount);
+#endif
 
     MenuPrint_RightAligned(buffer, right, top);
 
@@ -222,7 +240,7 @@ void DrawMoneyBox(u32 amount, u8 x, u8 y)
     LoadCompressedSpriteSheet(&sSpriteSheet_MoneyLabel);
     LoadCompressedSpritePalette(&sSpritePalette_MoneyLabel);
 
-    sMoneyLabelSpriteId = CreateSprite(&sSpriteTemplate_MoneyLabel, x * TILE_WIDTH + 19, y * TILE_HEIGHT + 11, 0);
+    sMoneyLabelSpriteId = CreateSprite(&sSpriteTemplate_MoneyLabel, x * TILE_WIDTH + LANG_VAL(19, 20, 19, 19), y * TILE_HEIGHT + 11, 0);
 }
 
 void HideMoneyBox(u8 x, u8 y)

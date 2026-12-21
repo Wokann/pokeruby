@@ -121,9 +121,67 @@ const u8 *GetLocalizedTrainerClassName(s32 trainerSource, u32 trainerId)
     return name;
 }
 
+#if FRENCH
+static void SwapTrainerClassAndName(void)
+{
+    u32 i = 0;
+    u32 state = 0;
+
+    for (; gStringVar3[i] != EOS; i++)
+    {
+        if (gStringVar3[i] == PLACEHOLDER_BEGIN)
+        {
+            switch (state)
+            {
+            case 0:
+                if ((gStringVar3 + 1)[i] == B_TXT_TRAINER1_CLASS)
+                {
+                    (gStringVar3 + 1)[i] = B_TXT_TRAINER1_NAME;
+                    state++;
+                    i++;
+                }
+                break;
+            case 1:
+                if ((gStringVar3 + 1)[i] == B_TXT_TRAINER1_NAME)
+                {
+                    (gStringVar3 + 1)[i] = B_TXT_TRAINER1_CLASS;
+                    return;
+                }
+                break;
+            }
+        }
+    }
+}
+#endif
 
 const u8 *GetLocalizedBattleString(u16 stringId, const u8 *battleString)
 {
+#if FRENCH
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) || (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+    {
+        if (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_TEAM_AQUA
+         || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_TEAM_MAGMA)
+        {
+            switch (stringId)
+            {
+            case STRINGID_TRAINER1USEDITEM:
+                StringCopy(gStringVar3, battleString);
+                SwapTrainerClassAndName();
+                battleString = gStringVar3;
+                // fall through
+            case STRINGID_ENEMYABOUTTOSWITCHPKMN:
+            case STRINGID_PLAYERDEFEATEDTRAINER1:
+            case 0xFFFF:
+                StringCopy(gStringVar3, battleString);
+                SwapTrainerClassAndName();
+                battleString = gStringVar3;
+                return battleString;
+            default:
+                return battleString;
+            }
+        }
+    }
+#endif
     return battleString;
 }
 

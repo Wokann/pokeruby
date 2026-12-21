@@ -47,6 +47,13 @@ static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS] =
     EC_WORD_MAGAZINE,
     EC_WORD_ALL,
     EC_WORD_SWEETS,
+#elif FRENCH
+    EC_WORD_DAUGHTER,
+    EC_WORD_SISTER,
+    EC_WORD_EATS,
+    EC_WORD_MOOD,
+    EC_WORD_SWEETS,
+    EC_WORD_VORACIOUS,
 #endif
 };
 

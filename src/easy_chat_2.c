@@ -265,7 +265,7 @@ static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] =
 {
-    ANIMCMD_FRAME(LANG_VAL(8, 0, 0), 5),
+    ANIMCMD_FRAME(LANG_VAL(8, 0, 0, 0), 5),
     ANIMCMD_END,
 };
 
@@ -313,7 +313,7 @@ static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] =
 {
-    ANIMCMD_FRAME(LANG_VAL(40, 16, 16), 5),
+    ANIMCMD_FRAME(LANG_VAL(40, 16, 16, 16), 5),
     ANIMCMD_END,
 };
 
@@ -456,7 +456,7 @@ void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
             sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_BUTTON:
-            sprite->x = LANG_VAL(216, 214, 214);
+            sprite->x = LANG_VAL(216, 214, 214, 214);
             sprite->y = gEasyChatScreen->keyboardRow * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_OTHERS:
@@ -491,7 +491,7 @@ void SpriteCB_RectangleCursorEnd(struct Sprite *sprite)
             sprite->x = gEasyChatScreen->rectangleCursorPrimarySprite->x + 64;
             sprite->y = gEasyChatScreen->rectangleCursorPrimarySprite->y;
             break;
-#if GERMAN || ITALIAN
+#if GERMAN || ITALIAN || FRENCH
         case RECTCURSOR_ANIM_ON_BUTTON:
             sprite->x = gEasyChatScreen->rectangleCursorPrimarySprite->x + 28;
             sprite->y = gEasyChatScreen->rectangleCursorPrimarySprite->y;
@@ -1427,6 +1427,8 @@ static const u8 sEasyChatKeyboardAlphabet[NUM_ALPHABET_ROWS][32] =
 static const u8 sEasyChatAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}mehr");
 #elif ITALIAN
 static const u8 sEasyChatAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}altro");
+#elif FRENCH
+static const u8 sEasyChatAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}autres");
 #endif
 static const u8 sEasyChatAlphabetRow1[] = _("{MIN_LETTER_SPACING 8} G H I  J K L      ");
 static const u8 sEasyChatAlphabetRow2[] = _("{MIN_LETTER_SPACING 8} M N O  P Q R S    ");

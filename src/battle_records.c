@@ -298,6 +298,8 @@ void ShowLinkBattleRecords(void)
     Menu_PrintText(gText_WinLoseDraw, 12, 6);
 #elif ITALIAN
     Menu_PrintTextPixelCoords(gText_WinLoseDraw, 82, 48, 1);
+#elif FRENCH
+    Menu_PrintTextPixelCoords(gText_WinLoseDraw, 85, 48, 1);
 #else
     Menu_PrintTextPixelCoords(gText_WinLoseDraw, 88, 48, 1);
 #endif
@@ -339,7 +341,7 @@ static void TowerPrintStreak(const u8 *str, u16 streak, u8 left, u8 top)
     if (streak > MAX_STREAK)
         streak = MAX_STREAK;
     AlignInt1InMenuWindow(gStringVar1, streak, 24, 1);
-    Menu_PrintText(gText_WinStreak, left + 7, top);
+    Menu_PrintText(gText_WinStreak, left + LANG_VAL(7, 6, 7, 7), top);
 }
 
 static void TowerPrintRecordStreak(u8 lvlMode, u8 left, u8 top)
