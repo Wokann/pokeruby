@@ -55,10 +55,6 @@ enum BattlerId
 #define BIT_SIDE        1
 #define BIT_FLANK       2
 
-#define SPECIAL_BATTLE_TOWER 0
-#define SPECIAL_BATTLE_SECRET_BASE 1
-#define SPECIAL_BATTLE_EREADER 2
-
 // Battle Type Flags
 #define BATTLE_TYPE_DOUBLE             (1 << 0)
 #define BATTLE_TYPE_LINK               (1 << 1)

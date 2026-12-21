@@ -104,6 +104,6 @@
 
 #define BATTLE_TOWER_TRAINERS_COUNT         100
 
-// Special trainer IDs begin at 100. See battle_tower.h.
+// special trainer IDs begin at 100, see constants/trainers.h
 
 #endif  // GUARD_CONSTANTS_BATTLE_TOWER_TRAINERS_H

@@ -389,7 +389,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
     winStreak = GetCurrentBattleTowerWinStreak(battleTowerLevelType);
     if (ShouldBattleEReaderTrainer(battleTowerLevelType, winStreak))
     {
-        gSaveBlock2.battleTower.battleTowerTrainerId = BATTLE_TOWER_EREADER_TRAINER_ID;
+        gSaveBlock2.battleTower.battleTowerTrainerId = TRAINER_EREADER;
         retVal = TRUE;
     }
     else
@@ -423,7 +423,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
         }
         else
         {
-            gSaveBlock2.battleTower.battleTowerTrainerId = trainerIds[Random() % numCandidates] + BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID;
+            gSaveBlock2.battleTower.battleTowerTrainerId = trainerIds[Random() % numCandidates] + TRAINER_RECORD_MIXING_FRIEND;
             retVal = TRUE;
         }
     }
@@ -511,10 +511,10 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
     u8 facilityClass;
     u8 trainerObjectGfxId;
 
-    if (trainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    if (trainerId < TRAINER_RECORD_MIXING_FRIEND)
         facilityClass = gBattleTowerTrainers[trainerId].facilityClass;
-    else if (trainerId < BATTLE_TOWER_EREADER_TRAINER_ID)
-        facilityClass = gSaveBlock2.battleTower.records[trainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass;
+    else if (trainerId < TRAINER_EREADER)
+        facilityClass = gSaveBlock2.battleTower.records[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
     else
         facilityClass = gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
 
@@ -547,7 +547,7 @@ void SetBattleTowerTrainerGfxId(u8 trainerId)
 
 void SetEReaderTrainerGfxId(void)
 {
-    SetBattleTowerTrainerGfxId(BATTLE_TOWER_EREADER_TRAINER_ID);
+    SetBattleTowerTrainerGfxId(TRAINER_EREADER);
 }
 
 void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
@@ -645,20 +645,20 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
 
 u8 GetBattleTowerTrainerFrontSpriteId(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         return gFacilityClassToPicIndex[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
         return gFacilityClassToPicIndex[gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass];
     else
-        return gFacilityClassToPicIndex[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass];
+        return gFacilityClassToPicIndex[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass];
 }
 
 u8 GetBattleTowerOpponentClass(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.ereaderTrainer.facilityClass];
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
-        return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass];
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= TRAINER_RECORD_MIXING_FRIEND)
+        return gFacilityClassToTrainerClass[gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass];
     else
         return gFacilityClassToTrainerClass[gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass];
 }
@@ -667,12 +667,12 @@ void GetBattleTowerTrainerName(u8* dest)
 {
     s32 i;
 
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
     {
         for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gSaveBlock2.battleTower.ereaderTrainer.name[i];
     }
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
     {
         for (i = 0; i < PLAYER_NAME_LENGTH; i++)
             dest[i] = gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].trainerName[i];
@@ -680,7 +680,7 @@ void GetBattleTowerTrainerName(u8* dest)
     else
     {
         for (i = 0; i < PLAYER_NAME_LENGTH; i++)
-            dest[i] = gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].name[i];
+            dest[i] = gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].name[i];
     }
 
     dest[i] = EOS;
@@ -741,13 +741,13 @@ void FillBattleTowerTrainerParty(void)
         fixedIV = MAX_PER_STAT_IVS;
         battleMonsOffset = 180;
     }
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
     {
         fixedIV = MAX_PER_STAT_IVS;
         battleMonsOffset = 200;
         monPoolSize = 100;
     }
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
     {
         // Load E-Reader trainer's party.
         for (partyIndex = 0; partyIndex < BATTLE_TOWER_PARTY_SIZE; partyIndex++)
@@ -761,7 +761,7 @@ void FillBattleTowerTrainerParty(void)
         {
             CreateBattleTowerMon(
                 &gEnemyParty[partyIndex],
-                &gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].party[partyIndex]);
+                &gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].party[partyIndex]);
         }
         return;
     }
@@ -1012,19 +1012,19 @@ void CheckBattleTowerPartyIneligibility(void)
     }
 }
 
-void BattleTowerSpeechToString(u16 *words)
+void BattleTowerSpeechToString(const u16 *words)
 {
     ConvertEasyChatWordsToStringWithScroll(gStringVar4, words, 2, 3);
 }
 
 void GetBattleTowerOpponentIntroSpeech(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.greeting);
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId < BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
-        BattleTowerSpeechToString((u16 *)gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].speechBefore);
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId < TRAINER_RECORD_MIXING_FRIEND)
+        BattleTowerSpeechToString(gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].speechBefore);
     else
-        BattleTowerSpeechToString(gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].greeting);
+        BattleTowerSpeechToString(gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].greeting);
 }
 
 static void HandleSpecialTrainerBattleEnd(void)
@@ -1135,7 +1135,7 @@ void SetBattleTowerProperty(void)
             gSaveBlock2.battleTower.selectedPartyMons[i] = gSelectedOrderFromParty[i];
         break;
     case BATTLE_TOWER_FUNC_RECORD_WIN:
-        if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+        if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
             ClearEReaderTrainer(&gSaveBlock2.battleTower.ereaderTrainer);
         if (gSaveBlock2.battleTower.totalBattleTowerWins < 9999)
             gSaveBlock2.battleTower.totalBattleTowerWins++;
@@ -1589,10 +1589,10 @@ void TryHideBattleTowerReporter(void)
 #if GERMAN
 u8 GetBattleTowerTrainerFacilityClass(void)
 {
-    if (gSaveBlock2.battleTower.battleTowerTrainerId == BATTLE_TOWER_EREADER_TRAINER_ID)
+    if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
         return gSaveBlock2.battleTower.ereaderTrainer.facilityClass;
-    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID)
-        return gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID].facilityClass;
+    else if (gSaveBlock2.battleTower.battleTowerTrainerId >= TRAINER_RECORD_MIXING_FRIEND)
+        return gSaveBlock2.battleTower.records[gSaveBlock2.battleTower.battleTowerTrainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
     else
         return gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass;
 }
