@@ -23,7 +23,9 @@ German:
 Italian:
 
 * **pokeruby_it.gba** `sha1: 2b3134224392f58da00f802faa1bf4b5cf6270be`
+* **pokeruby_it_rev1.gba** `sha1: 015a5d380afe316a2a6fcc561798ebff9dfb3009`
 * **pokesapphire_it.gba** `sha1: f729dd571fb2c09e72c5c1d68fe0a21e72713d34`
+* **pokesapphire_it_rev1.gba** `sha1: 73edf67b9b82ff12795622dca412733755d2c0fe`
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 

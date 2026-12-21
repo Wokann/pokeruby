@@ -172,8 +172,8 @@ ALL_BUILDS += ruby_de_debug
 ALL_BUILDS += sapphire_de_debug
 
 # Italian
-ALL_BUILDS += ruby_it
-ALL_BUILDS += sapphire_it
+ALL_BUILDS += ruby_it ruby_it_rev1
+ALL_BUILDS += sapphire_it sapphire_it_rev1
 
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
