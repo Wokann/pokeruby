@@ -27,6 +27,8 @@ static const u16 sMysteryEventPhrase[] =
     EC_WORD_EVENT, EC_WORD_MYSTERY, EC_WORD_IS, EC_WORD_EXCITING
 #elif FRENCH
     EC_WORD_EVENT, EC_WORD_MYSTERY, EC_WORD_IS, EC_WORD_EXCITING
+#elif SPANISH
+    EC_WORD_EVENT, EC_WORD_MYSTERY, EC_WORD_IS, EC_WORD_EXCITING
 #endif
 };
 
@@ -56,6 +58,12 @@ static const u16 sBerryMasterWifePhrases[][2] =
     {EC_WORD_OVERWHELMING, EC_POKEMON(LATIAS)},
     {EC_WORD_COOL, EC_POKEMON(LATIOS)},
     {EC_WORD_SUPER, EC_WORD_HUSTLE},
+#elif SPANISH
+    {EC_WORD_LOLLING, EC_WORD_BATTLE},
+    {EC_WORD_CHALLENGE, EC_WORD_CONTEST},
+    {EC_WORD_INCREDIBLE, EC_POKEMON(LATIAS)},
+    {EC_WORD_COOLNESS, EC_POKEMON(LATIOS)},
+    {EC_WORD_SHINE, EC_WORD_CAN_WIN},
 #endif
 };
 
@@ -555,6 +563,11 @@ static const u16 sDefaultProfileWords[] =
     EC_WORD_CASE,
     EC_WORD_POKEMON,
     EC_EMPTY_WORD,
+#elif SPANISH
+    EC_WORD_ISN_T_IT_QUES,
+    EC_WORD_BEING,
+    EC_WORD_ALT_COLOR,
+    EC_WORD_POKEMON,
 #endif
 };
 
@@ -581,6 +594,13 @@ static const u16 sDefaultBattleStartWords[] =
     EC_WORD_EXCL,
     EC_EMPTY_WORD,
     EC_EMPTY_WORD,
+#elif SPANISH
+    EC_WORD_QUES_EXCL,
+    EC_WORD_HAVE,
+    EC_WORD_THOSE_ARE,
+    EC_WORD_LIE,
+    EC_WORD_FIGHTS,
+    EC_WORD_QUES,
 #endif
 };
 

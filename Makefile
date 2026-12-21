@@ -179,6 +179,10 @@ ALL_BUILDS += sapphire_it sapphire_it_rev1
 ALL_BUILDS += ruby_fr ruby_fr_rev1
 ALL_BUILDS += sapphire_fr sapphire_fr_rev1
 
+# Spanish
+ALL_BUILDS += ruby_es
+ALL_BUILDS += sapphire_es
+
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
 CLEAN_BUILDS := $(ALL_BUILDS) $(FIXED_BUILDS)
@@ -438,6 +442,7 @@ $(SYM): $(ELF)
 language_en := ENGLISH
 language_fr := FRENCH
 language_it := ITALIAN
+language_es := SPANISH
 language_de := GERMAN
 game_ruby := RUBY
 game_sapphire := SAPPHIRE
@@ -445,7 +450,7 @@ game_sapphire := SAPPHIRE
 $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS): parts = $(subst _, ,$(patsubst compare_%,%,$@))
 $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS):
 	@$(MAKE) GAME_VERSION=$(game_$(firstword $(parts))) \
-	  LANGUAGE=$(language_$(or $(filter fr it de,$(parts)),en)) \
+	  LANGUAGE=$(language_$(or $(filter fr it es de,$(parts)),en)) \
 	  GAME_REVISION=$(or $(patsubst rev%,%,$(filter rev%,$(parts))),0) \
 	  DEBUG=$(if $(filter debug,$(parts)),1,0) \
 	  $(if $(filter compare_%,$@),COMPARE=1) $(if $(filter %_modern,$@),MODERN=1)

@@ -40,6 +40,8 @@
 #define GAME_LANGUAGE (LANGUAGE_ITALIAN)
 #elif FRENCH
 #define GAME_LANGUAGE (LANGUAGE_FRENCH)
+#elif SPANISH
+#define GAME_LANGUAGE (LANGUAGE_SPANISH)
 #endif
 
 // party sizes

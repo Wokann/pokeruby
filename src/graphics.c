@@ -314,6 +314,20 @@ const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/batt
                                                                   "graphics/battle_interface/french/status4.4bpp",
                                                                   "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
                                                                   "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
+#elif SPANISH
+const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/spanish/hpbar.4bpp",
+                                                                  "graphics/battle_interface/expbar.4bpp",
+                                                                  "graphics/battle_interface/spanish/status.4bpp",
+                                                                  "graphics/battle_interface/misc.4bpp",
+                                                                  "graphics/battle_interface/hpbar_anim.4bpp",
+                                                                  "graphics/battle_interface/misc_frameend.4bpp",
+                                                                  "graphics/battle_interface/ball_display.4bpp",
+                                                                  "graphics/battle_interface/ball_caught_indicator.4bpp",
+                                                                  "graphics/battle_interface/spanish/status2.4bpp",
+                                                                  "graphics/battle_interface/spanish/status3.4bpp",
+                                                                  "graphics/battle_interface/spanish/status4.4bpp",
+                                                                  "graphics/battle_interface/healthbox_doubles_frameend.4bpp",
+                                                                  "graphics/battle_interface/healthbox_doubles_frameend_bar.4bpp");
 #else
 const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP] = INCBIN_U8("graphics/battle_interface/hpbar.4bpp",
                                                                   "graphics/battle_interface/expbar.4bpp",
@@ -392,6 +406,8 @@ const u32 gContestInterfaceGfx[] = INCGFX_U32("graphics/contest/german/interface
 const u32 gContestInterfaceGfx[] = INCGFX_U32("graphics/contest/italian/interface.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gContestInterfaceGfx[] = INCGFX_U32("graphics/contest/french/interface.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gContestInterfaceGfx[] = INCGFX_U32("graphics/contest/spanish/interface.png", ".4bpp.lz");
 #else
 const u32 gContestInterfaceGfx[] = INCGFX_U32("graphics/contest/interface.png", ".4bpp.lz");
 #endif
@@ -411,6 +427,8 @@ const u32 gContestResults_Gfx[] = INCGFX_U32("graphics/contest/results_screen/ge
 const u32 gContestResults_Gfx[] = INCGFX_U32("graphics/contest/results_screen/italian/tiles.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gContestResults_Gfx[] = INCGFX_U32("graphics/contest/results_screen/french/tiles.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gContestResults_Gfx[] = INCGFX_U32("graphics/contest/results_screen/spanish/tiles.png", ".4bpp.lz");
 #else
 const u32 gContestResults_Gfx[] = INCGFX_U32("graphics/contest/results_screen/tiles.png", ".4bpp.lz");
 #endif
@@ -423,6 +441,8 @@ const u32 gContestResults_Interface_Tilemap[] = INCGFX_U32("graphics/contest/res
 const u32 gContestResults_Interface_Tilemap[] = INCGFX_U32("graphics/contest/results_screen/italian/interface.bin", ".lz");
 #elif FRENCH
 const u32 gContestResults_Interface_Tilemap[] = INCGFX_U32("graphics/contest/results_screen/french/interface.bin", ".lz");
+#elif SPANISH
+const u32 gContestResults_Interface_Tilemap[] = INCGFX_U32("graphics/contest/results_screen/spanish/interface.bin", ".lz");
 #else
 const u32 gContestResults_Interface_Tilemap[] = INCGFX_U32("graphics/contest/results_screen/interface.bin", ".lz");
 #endif
@@ -556,6 +576,8 @@ const u32 gHealthboxSinglesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/g
 const u32 gHealthboxSinglesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/italian/healthbox_singles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 8");
 #elif FRENCH
 const u32 gHealthboxSinglesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/french/healthbox_singles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 8");
+#elif SPANISH
+const u32 gHealthboxSinglesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/spanish/healthbox_singles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 8");
 #else
 const u32 gHealthboxSinglesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_singles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 8");
 #endif
@@ -563,6 +585,8 @@ const u32 gHealthboxSinglesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/h
 const u32 gHealthboxSinglesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/italian/healthbox_singles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #elif FRENCH
 const u32 gHealthboxSinglesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/french/healthbox_singles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
+#elif SPANISH
+const u32 gHealthboxSinglesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/spanish/healthbox_singles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #else
 const u32 gHealthboxSinglesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_singles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #endif
@@ -570,6 +594,8 @@ const u32 gHealthboxSinglesOpponentGfx[] = INCGFX_U32("graphics/battle_interface
 const u32 gHealthboxDoublesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/italian/healthbox_doubles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #elif FRENCH
 const u32 gHealthboxDoublesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/french/healthbox_doubles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
+#elif SPANISH
+const u32 gHealthboxDoublesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/spanish/healthbox_doubles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #else
 const u32 gHealthboxDoublesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_doubles_player.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #endif
@@ -577,6 +603,8 @@ const u32 gHealthboxDoublesPlayerGfx[] = INCGFX_U32("graphics/battle_interface/h
 const u32 gHealthboxDoublesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/italian/healthbox_doubles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #elif FRENCH
 const u32 gHealthboxDoublesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/french/healthbox_doubles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
+#elif SPANISH
+const u32 gHealthboxDoublesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/spanish/healthbox_doubles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #else
 const u32 gHealthboxDoublesOpponentGfx[] = INCGFX_U32("graphics/battle_interface/healthbox_doubles_opponent.png", ".4bpp.lz", "-mwidth 8 -mheight 4");
 #endif
@@ -825,6 +853,10 @@ const u8 gContestNextTurnRandomGfx[] = INCGFX_U8("graphics/contest/italian/nextt
 const u32 gContestNextTurnGfx[] = INCGFX_U32("graphics/contest/french/nextturn.png", ".4bpp.lz", "-num_tiles 8");
 const u8 gContestNextTurnNumbersGfx[] = INCGFX_U8("graphics/contest/french/nextturn_numbers.png", ".4bpp");
 const u8 gContestNextTurnRandomGfx[] = INCGFX_U8("graphics/contest/french/nextturn_random.png", ".4bpp");
+#elif SPANISH
+const u32 gContestNextTurnGfx[] = INCGFX_U32("graphics/contest/spanish/nextturn.png", ".4bpp.lz", "-num_tiles 8");
+const u8 gContestNextTurnNumbersGfx[] = INCGFX_U8("graphics/contest/spanish/nextturn_numbers.png", ".4bpp");
+const u8 gContestNextTurnRandomGfx[] = INCGFX_U8("graphics/contest/spanish/nextturn_random.png", ".4bpp");
 #else
 const u32 gContestNextTurnGfx[] = INCGFX_U32("graphics/contest/nextturn.png", ".4bpp.lz", "-num_tiles 8");
 const u8 gContestNextTurnNumbersGfx[] = INCGFX_U8("graphics/contest/nextturn_numbers.png", ".4bpp");
@@ -841,6 +873,8 @@ const u32 gContestApplauseGfx[] = INCGFX_U32("graphics/contest/german/applause.p
 const u32 gContestApplauseGfx[] = INCGFX_U32("graphics/contest/italian/applause.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gContestApplauseGfx[] = INCGFX_U32("graphics/contest/french/applause.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gContestApplauseGfx[] = INCGFX_U32("graphics/contest/spanish/applause.png", ".4bpp.lz");
 #else
 const u32 gContestApplauseGfx[] = INCGFX_U32("graphics/contest/applause.png", ".4bpp.lz");
 #endif
@@ -881,6 +915,8 @@ const u32 gBerryBlenderOuter_Gfx[] = INCGFX_U32("graphics/berry_blender/german/o
 const u32 gBerryBlenderOuter_Gfx[] = INCGFX_U32("graphics/berry_blender/italian/outer.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gBerryBlenderOuter_Gfx[] = INCGFX_U32("graphics/berry_blender/french/outer.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gBerryBlenderOuter_Gfx[] = INCGFX_U32("graphics/berry_blender/spanish/outer.png", ".4bpp.lz");
 #else
 const u32 gBerryBlenderOuter_Gfx[] = INCGFX_U32("graphics/berry_blender/outer.png", ".4bpp.lz");
 #endif
@@ -929,6 +965,8 @@ const u8 gPartyMenuMisc_Gfx[] = INCGFX_U8("graphics/interface/german/party_menu_
 const u8 gPartyMenuMisc_Gfx[] = INCGFX_U8("graphics/interface/italian/party_menu_misc.png", ".4bpp.lz", "-num_tiles 116");
 #elif FRENCH
 const u8 gPartyMenuMisc_Gfx[] = INCGFX_U8("graphics/interface/french/party_menu_misc.png", ".4bpp.lz", "-num_tiles 116");
+#elif SPANISH
+const u8 gPartyMenuMisc_Gfx[] = INCGFX_U8("graphics/interface/spanish/party_menu_misc.png", ".4bpp.lz", "-num_tiles 116");
 #else
 const u8 gPartyMenuMisc_Gfx[] = INCGFX_U8("graphics/interface/party_menu_misc.png", ".4bpp.lz", "-num_tiles 116");
 #endif
@@ -946,6 +984,10 @@ const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/italian/move_types.4bpp"
 const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/interface/french/party_menu_hpbar.png", ".4bpp.lz");
 const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/interface/french/party_menu_ordertext.png", ".4bpp.lz");
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/french/move_types.4bpp", ".lz");
+#elif SPANISH
+const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/interface/spanish/party_menu_hpbar.png", ".4bpp.lz");
+const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/interface/spanish/party_menu_ordertext.png", ".4bpp.lz");
+const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/spanish/move_types.4bpp", ".lz");
 #else
 const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/interface/party_menu_hpbar.png", ".4bpp.lz");
 const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/interface/party_menu_ordertext.png", ".4bpp.lz");
@@ -967,6 +1009,10 @@ const u32 gSummaryScreen_Gfx[] = INCGFX_U32("graphics/summary_screen/italian/til
 const u32 gStatusGfx_Icons[] = INCGFX_U32("graphics/interface/french/status_icons.png", ".4bpp.lz");
 const u32 gStatusPal_Icons[] = INCGFX_U32("graphics/interface/german/status_icons.png", ".gbapal.lz");
 const u32 gSummaryScreen_Gfx[] = INCGFX_U32("graphics/summary_screen/french/tiles.png", ".4bpp.lz", "-num_tiles 217");
+#elif SPANISH
+const u32 gStatusGfx_Icons[] = INCGFX_U32("graphics/interface/spanish/status_icons.png", ".4bpp.lz");
+const u32 gStatusPal_Icons[] = INCGFX_U32("graphics/interface/german/status_icons.png", ".gbapal.lz");
+const u32 gSummaryScreen_Gfx[] = INCGFX_U32("graphics/summary_screen/spanish/tiles.png", ".4bpp.lz", "-num_tiles 217");
 #else
 const u32 gStatusGfx_Icons[] = INCGFX_U32("graphics/interface/status_icons.png", ".4bpp.lz");
 const u32 gStatusPal_Icons[] = INCGFX_U32("graphics/interface/status_icons.png", ".gbapal.lz");
@@ -991,6 +1037,12 @@ const u32 gSummaryPage_Skills_Tilemap[] = INCGFX_U32("graphics/summary_screen/fr
 const u8 ALIGNED(2) gSummaryPage_BattleMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/french/page_battle_moves.bin");
 const u8 ALIGNED(2) gSummaryPage_ContestMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/french/page_contest_moves.bin");
 const u32 gSummaryPage_InfoEgg_Tilemap[] = INCGFX_U32("graphics/summary_screen/french/page_info_egg.bin", ".lz");
+#elif SPANISH
+const u8 ALIGNED(2) gSummaryPage_Info_Tilemap[] = INCBIN_U8("graphics/summary_screen/spanish/page_info.bin");
+const u32 gSummaryPage_Skills_Tilemap[] = INCGFX_U32("graphics/summary_screen/spanish/page_skills.bin", ".lz");
+const u8 ALIGNED(2) gSummaryPage_BattleMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/spanish/page_battle_moves.bin");
+const u8 ALIGNED(2) gSummaryPage_ContestMoves_Tilemap[] = INCBIN_U8("graphics/summary_screen/spanish/page_contest_moves.bin");
+const u32 gSummaryPage_InfoEgg_Tilemap[] = INCGFX_U32("graphics/summary_screen/spanish/page_info_egg.bin", ".lz");
 #else
 const u8 ALIGNED(2) gSummaryPage_Info_Tilemap[] = INCBIN_U8("graphics/summary_screen/page_info.bin");
 const u32 gSummaryPage_Skills_Tilemap[] = INCGFX_U32("graphics/summary_screen/page_skills.bin", ".lz");
@@ -1007,6 +1059,8 @@ const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/german/menu.png", ".4bpp.l
 const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/italian/menu.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/french/menu.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/spanish/menu.png", ".4bpp.lz");
 #else
 const u32 gBagScreen_Gfx[] = INCGFX_U32("graphics/bag/menu.png", ".4bpp.lz");
 #endif
@@ -1025,6 +1079,9 @@ const u32 gMenuPokeblock_Gfx[] = INCGFX_U32("graphics/pokeblock/italian/menu.png
 #elif FRENCH
 const u32 gShopMenuMoney_Gfx[] = INCGFX_U32("graphics/shop/french/money.png", ".4bpp.lz");
 const u32 gMenuPokeblock_Gfx[] = INCGFX_U32("graphics/pokeblock/french/menu.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gShopMenuMoney_Gfx[] = INCGFX_U32("graphics/shop/spanish/money.png", ".4bpp.lz");
+const u32 gMenuPokeblock_Gfx[] = INCGFX_U32("graphics/pokeblock/spanish/menu.png", ".4bpp.lz");
 #else
 const u32 gShopMenuMoney_Gfx[] = INCGFX_U32("graphics/shop/money.png", ".4bpp.lz");
 const u32 gMenuPokeblock_Gfx[] = INCGFX_U32("graphics/pokeblock/menu.png", ".4bpp.lz");
@@ -1076,6 +1133,8 @@ const u32 gRouletteCredit_Gfx[] = INCGFX_U32("graphics/roulette/german/credit.pn
 const u32 gRouletteCredit_Gfx[] = INCGFX_U32("graphics/roulette/italian/credit.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gRouletteCredit_Gfx[] = INCGFX_U32("graphics/roulette/french/credit.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gRouletteCredit_Gfx[] = INCGFX_U32("graphics/roulette/spanish/credit.png", ".4bpp.lz");
 #else
 const u32 gRouletteCredit_Gfx[] = INCGFX_U32("graphics/roulette/credit.png", ".4bpp.lz");
 #endif
@@ -1090,6 +1149,8 @@ const u8 gNamingScreenBackButton_Gfx[] = INCGFX_U8("graphics/naming_screen/germa
 const u8 gNamingScreenBackButton_Gfx[] = INCGFX_U8("graphics/naming_screen/italian/back_button.png", ".4bpp");
 #elif FRENCH
 const u8 gNamingScreenBackButton_Gfx[] = INCGFX_U8("graphics/naming_screen/french/back_button.png", ".4bpp");
+#elif SPANISH
+const u8 gNamingScreenBackButton_Gfx[] = INCGFX_U8("graphics/naming_screen/spanish/back_button.png", ".4bpp");
 #else
 const u8 gNamingScreenBackButton_Gfx[] = INCGFX_U8("graphics/naming_screen/back_button.png", ".4bpp");
 #endif
@@ -1100,6 +1161,8 @@ const u8 gNamingScreenOKButton_Gfx[] = INCGFX_U8("graphics/naming_screen/german/
 const u8 gNamingScreenOKButton_Gfx[] = INCGFX_U8("graphics/naming_screen/italian/ok_button.png", ".4bpp");
 #elif FRENCH
 const u8 gNamingScreenOKButton_Gfx[] = INCGFX_U8("graphics/naming_screen/french/ok_button.png", ".4bpp");
+#elif SPANISH
+const u8 gNamingScreenOKButton_Gfx[] = INCGFX_U8("graphics/naming_screen/spanish/ok_button.png", ".4bpp");
 #else
 const u8 gNamingScreenOKButton_Gfx[] = INCGFX_U8("graphics/naming_screen/ok_button.png", ".4bpp");
 #endif
@@ -1115,6 +1178,8 @@ const u8 gNamingScreenPageSwapOthers_Gfx[] = INCGFX_U8("graphics/naming_screen/g
 const u8 gNamingScreenPageSwapOthers_Gfx[] = INCGFX_U8("graphics/naming_screen/italian/page_swap_others.png", ".4bpp");
 #elif FRENCH
 const u8 gNamingScreenPageSwapOthers_Gfx[] = INCGFX_U8("graphics/naming_screen/french/page_swap_others.png", ".4bpp");
+#elif SPANISH
+const u8 gNamingScreenPageSwapOthers_Gfx[] = INCGFX_U8("graphics/naming_screen/spanish/page_swap_others.png", ".4bpp");
 #else
 const u8 gNamingScreenPageSwapOthers_Gfx[] = INCGFX_U8("graphics/naming_screen/page_swap_others.png", ".4bpp");
 #endif
@@ -1130,6 +1195,9 @@ const u8 gNamingScreenPageSwapUpper_Gfx[] = INCGFX_U8("graphics/naming_screen/it
 #elif FRENCH
 const u8 gNamingScreenPageSwapLower_Gfx[] = INCGFX_U8("graphics/naming_screen/french/page_swap_lower.png", ".4bpp");
 const u8 gNamingScreenPageSwapUpper_Gfx[] = INCGFX_U8("graphics/naming_screen/french/page_swap_upper.png", ".4bpp");
+#elif SPANISH
+const u8 gNamingScreenPageSwapLower_Gfx[] = INCGFX_U8("graphics/naming_screen/spanish/page_swap_lower.png", ".4bpp");
+const u8 gNamingScreenPageSwapUpper_Gfx[] = INCGFX_U8("graphics/naming_screen/spanish/page_swap_upper.png", ".4bpp");
 #else
 const u8 gNamingScreenPageSwapLower_Gfx[] = INCGFX_U8("graphics/naming_screen/page_swap_lower.png", ".4bpp");
 const u8 gNamingScreenPageSwapUpper_Gfx[] = INCGFX_U8("graphics/naming_screen/page_swap_upper.png", ".4bpp");
@@ -1143,6 +1211,8 @@ const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/german/menu
 const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/italian/menu.png", ".4bpp");
 #elif FRENCH
 const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/french/menu.png", ".4bpp");
+#elif SPANISH
+const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/spanish/menu.png", ".4bpp");
 #else
 const u8 gNamingScreenMenu_Gfx[] = INCGFX_U8("graphics/naming_screen/menu.png", ".4bpp");
 #endif
@@ -1161,6 +1231,8 @@ const u16 gNamingScreenMenu_Pal[][PLTT_SIZE_4BPP / sizeof(u16)] =
 const u8 gNamingScreenBackground_Tilemap[] = INCBIN_U8("graphics/naming_screen/italian/background.bin");
 #elif FRENCH
 const u8 gNamingScreenBackground_Tilemap[] = INCBIN_U8("graphics/naming_screen/french/background.bin");
+#elif SPANISH
+const u8 gNamingScreenBackground_Tilemap[] = INCBIN_U8("graphics/naming_screen/spanish/background.bin");
 #else
 const u8 gNamingScreenBackground_Tilemap[] = INCBIN_U8("graphics/naming_screen/background.bin");
 #endif
@@ -1173,6 +1245,9 @@ const u32 gPokedexInterface_Gfx[] = INCGFX_U32("graphics/pokedex/italian/interfa
 #elif FRENCH
 const u32 gPokedexMenu_Gfx[] = INCGFX_U32("graphics/pokedex/french/menu.png", ".4bpp.lz");
 const u32 gPokedexInterface_Gfx[] = INCGFX_U32("graphics/pokedex/french/interface.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gPokedexMenu_Gfx[] = INCGFX_U32("graphics/pokedex/spanish/menu.png", ".4bpp.lz");
+const u32 gPokedexInterface_Gfx[] = INCGFX_U32("graphics/pokedex/spanish/interface.png", ".4bpp.lz");
 #else
 const u32 gPokedexMenu_Gfx[] = INCGFX_U32("graphics/pokedex/menu.png", ".4bpp.lz");
 const u32 gPokedexInterface_Gfx[] = INCGFX_U32("graphics/pokedex/interface.png", ".4bpp.lz");
@@ -1189,6 +1264,9 @@ const u16 gPokedexAreaScreenAreaUnknown_Pal[] = INCGFX_U16("graphics/pokedex/ger
 #elif FRENCH
 const u32 gPokedexAreaScreenAreaUnknown_Gfx[] = INCGFX_U32("graphics/pokedex/french/area_unknown.png", ".4bpp.lz");
 const u16 gPokedexAreaScreenAreaUnknown_Pal[] = INCGFX_U16("graphics/pokedex/german/area_unknown.png", ".gbapal");
+#elif SPANISH
+const u32 gPokedexAreaScreenAreaUnknown_Gfx[] = INCGFX_U32("graphics/pokedex/spanish/area_unknown.png", ".4bpp.lz");
+const u16 gPokedexAreaScreenAreaUnknown_Pal[] = INCGFX_U16("graphics/pokedex/german/area_unknown.png", ".gbapal");
 #else
 const u32 gPokedexAreaScreenAreaUnknown_Gfx[] = INCGFX_U32("graphics/pokedex/area_unknown.png", ".4bpp.lz");
 const u16 gPokedexAreaScreenAreaUnknown_Pal[] = INCGFX_U16("graphics/pokedex/area_unknown.png", ".gbapal");
@@ -1203,6 +1281,9 @@ const u16 gPokedexSearchMenu_Pal[] = INCGFX_U16("graphics/pokedex/italian/search
 #elif FRENCH
 const u32 gPokedexSearchMenu_Gfx[] = INCGFX_U32("graphics/pokedex/french/search_menu.png", ".4bpp.lz");
 const u16 gPokedexSearchMenu_Pal[] = INCGFX_U16("graphics/pokedex/french/search_menu.pal", ".gbapal");
+#elif SPANISH
+const u32 gPokedexSearchMenu_Gfx[] = INCGFX_U32("graphics/pokedex/spanish/search_menu.png", ".4bpp.lz");
+const u16 gPokedexSearchMenu_Pal[] = INCGFX_U16("graphics/pokedex/spanish/search_menu.pal", ".gbapal");
 #else
 const u32 gPokedexSearchMenu_Gfx[] = INCGFX_U32("graphics/pokedex/search_menu.png", ".4bpp.lz");
 const u16 gPokedexSearchMenu_Pal[] = INCGFX_U16("graphics/pokedex/search_menu.pal", ".gbapal");
@@ -1217,6 +1298,9 @@ const u8 gPokenavOptions_Gfx[] = INCGFX_U8("graphics/pokenav/options/italian/opt
 #elif FRENCH
 const u32 gPokenavLeftHeaderMainMenu_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/french/main_menu.png", ".4bpp.lz");
 const u8 gPokenavOptions_Gfx[] = INCGFX_U8("graphics/pokenav/options/french/options.4bpp", ".lz");
+#elif SPANISH
+const u32 gPokenavLeftHeaderMainMenu_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/spanish/main_menu.png", ".4bpp.lz");
+const u8 gPokenavOptions_Gfx[] = INCGFX_U8("graphics/pokenav/options/spanish/options.4bpp", ".lz");
 #else
 const u32 gPokenavLeftHeaderMainMenu_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/main_menu.png", ".4bpp.lz");
 const u8 gPokenavOptions_Gfx[] = INCGFX_U8("graphics/pokenav/options/options.4bpp", ".lz");
@@ -1236,6 +1320,10 @@ const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/french/hoenn_map.png", ".4bpp.lz");
 const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/french/map_misc2.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/french/zoom_tiles.png", ".4bpp.lz", "-num_tiles 73");
+#elif SPANISH
+const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/spanish/hoenn_map.png", ".4bpp.lz");
+const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/spanish/map_misc2.png", ".4bpp.lz");
+const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/spanish/zoom_tiles.png", ".4bpp.lz", "-num_tiles 74");
 #else
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/hoenn_map.png", ".4bpp.lz");
 const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/map_misc2.png", ".4bpp.lz");
@@ -1251,6 +1339,9 @@ const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/italian/condi
 #elif FRENCH
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
 const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/french/condition_menu.png", ".4bpp.lz");
+#elif SPANISH
+const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
+const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/spanish/condition_menu.png", ".4bpp.lz");
 #else
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/zoom_tiles.png", ".gbapal");
 const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/condition_menu.png", ".4bpp.lz");
@@ -1265,6 +1356,9 @@ const u32 gPokenavCondition_Gfx[] = INCGFX_U32("graphics/pokenav/condition/itali
 #elif FRENCH
 const u32 gPokenavLeftHeaderCondition_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/french/condition.png", ".4bpp.lz");
 const u32 gPokenavCondition_Gfx[] = INCGFX_U32("graphics/pokenav/condition/french/graph.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gPokenavLeftHeaderCondition_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/spanish/condition.png", ".4bpp.lz");
+const u32 gPokenavCondition_Gfx[] = INCGFX_U32("graphics/pokenav/condition/spanish/graph.png", ".4bpp.lz");
 #else
 const u32 gPokenavLeftHeaderCondition_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/condition.png", ".4bpp.lz");
 const u32 gPokenavCondition_Gfx[] = INCGFX_U32("graphics/pokenav/condition/graph.png", ".4bpp.lz");
@@ -1279,6 +1373,9 @@ const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/i
 #elif FRENCH
 const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/search_to_cute.png", ".4bpp.lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/french/cancel.png", ".4bpp");
+#elif SPANISH
+const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/search_to_cute.png", ".4bpp.lz");
+const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/spanish/cancel.png", ".4bpp");
 #else
 const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/search_to_cute.png", ".4bpp.lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/cancel.png", ".4bpp");
@@ -1294,6 +1391,9 @@ const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/italian/mon_mark
 #elif FRENCH
 const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/smart_to_cool.png", ".4bpp.lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/french/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
+#elif SPANISH
+const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/smart_to_cool.png", ".4bpp.lz");
+const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/spanish/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
 #else
 const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/smart_to_cool.png", ".4bpp.lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
@@ -1305,6 +1405,8 @@ const u8 gPokenavConditionSearch_Gfx[] = INCGFX_U8("graphics/pokenav/options/ger
 const u8 gPokenavConditionSearch_Gfx[] = INCGFX_U8("graphics/pokenav/options/italian/condition_search.4bpp", ".lz");
 #elif FRENCH
 const u8 gPokenavConditionSearch_Gfx[] = INCGFX_U8("graphics/pokenav/options/french/condition_search.4bpp", ".lz");
+#elif SPANISH
+const u8 gPokenavConditionSearch_Gfx[] = INCGFX_U8("graphics/pokenav/options/spanish/condition_search.4bpp", ".lz");
 #else
 const u8 gPokenavConditionSearch_Gfx[] = INCGFX_U8("graphics/pokenav/options/condition_search.4bpp", ".lz");
 #endif
@@ -1320,6 +1422,9 @@ const u32 gPokenavLeftHeaderRibbons_Gfx[] = INCGFX_U32("graphics/pokenav/left_he
 #elif FRENCH
 const u8 gPokenavLeftHeaderTrainersEyes_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/trainers_eyes.png", ".4bpp.lz");
 const u32 gPokenavLeftHeaderRibbons_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/french/ribbons.png", ".4bpp.lz");
+#elif SPANISH
+const u8 gPokenavLeftHeaderTrainersEyes_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/trainers_eyes.png", ".4bpp.lz");
+const u32 gPokenavLeftHeaderRibbons_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/spanish/ribbons.png", ".4bpp.lz");
 #else
 const u8 gPokenavLeftHeaderTrainersEyes_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/trainers_eyes.png", ".4bpp.lz");
 const u32 gPokenavLeftHeaderRibbons_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/ribbons.png", ".4bpp.lz");
@@ -1331,6 +1436,8 @@ const u8 gHoennTrainerCard_Gfx[] = INCGFX_U8("graphics/trainer_card/german/tiles
 const u8 gHoennTrainerCard_Gfx[] = INCGFX_U8("graphics/trainer_card/italian/tiles.png", ".4bpp");
 #elif FRENCH
 const u8 gHoennTrainerCard_Gfx[] = INCGFX_U8("graphics/trainer_card/french/tiles.png", ".4bpp");
+#elif SPANISH
+const u8 gHoennTrainerCard_Gfx[] = INCGFX_U8("graphics/trainer_card/spanish/tiles.png", ".4bpp");
 #else
 const u8 gHoennTrainerCard_Gfx[] = INCGFX_U8("graphics/trainer_card/tiles.png", ".4bpp");
 #endif
@@ -1344,6 +1451,8 @@ const u16 gHoennTrainerCardGold_Pal[] = INCGFX_U16("graphics/trainer_card/gold.p
 const u8 gHoennTrainerCardFront_Tilemap[] = INCBIN_U8("graphics/trainer_card/italian/front.bin");
 #elif FRENCH
 const u8 gHoennTrainerCardFront_Tilemap[] = INCBIN_U8("graphics/trainer_card/french/front.bin");
+#elif SPANISH
+const u8 gHoennTrainerCardFront_Tilemap[] = INCBIN_U8("graphics/trainer_card/spanish/front.bin");
 #else
 const u8 gHoennTrainerCardFront_Tilemap[] = INCBIN_U8("graphics/trainer_card/front.bin");
 #endif
@@ -1352,6 +1461,8 @@ const u8 ALIGNED(4) gHoennTrainerCardBack_Tilemap[] = INCBIN_U8("graphics/traine
 const u8 gHoennTrainerCardFrontLink_Tilemap[] = INCBIN_U8("graphics/trainer_card/italian/front_link.bin");
 #elif FRENCH
 const u8 gHoennTrainerCardFrontLink_Tilemap[] = INCBIN_U8("graphics/trainer_card/french/front_link.bin");
+#elif SPANISH
+const u8 gHoennTrainerCardFrontLink_Tilemap[] = INCBIN_U8("graphics/trainer_card/spanish/front_link.bin");
 #else
 const u8 gHoennTrainerCardFrontLink_Tilemap[] = INCBIN_U8("graphics/trainer_card/front_link.bin");
 #endif
@@ -1363,6 +1474,8 @@ const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/german/heade
 const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/italian/header.png", ".4bpp.lz", "-num_tiles 47");
 #elif FRENCH
 const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/french/header.png", ".4bpp.lz", "-num_tiles 47");
+#elif SPANISH
+const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/spanish/header.png", ".4bpp.lz", "-num_tiles 47");
 #else
 const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/header.png", ".4bpp.lz", "-num_tiles 47");
 #endif
@@ -1375,6 +1488,8 @@ const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/german/misc1.p
 const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/italian/misc1.png", ".4bpp.lz", "-num_tiles 91");
 #elif FRENCH
 const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/french/misc1.png", ".4bpp.lz", "-num_tiles 91");
+#elif SPANISH
+const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/spanish/misc1.png", ".4bpp.lz", "-num_tiles 91");
 #else
 const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/misc1.png", ".4bpp.lz", "-num_tiles 91");
 #endif
@@ -1391,6 +1506,9 @@ const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/german/hof.png", ".gbapa
 #elif FRENCH
 const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/french/hof.png", ".4bpp.lz", "-num_tiles 37");
 const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/german/hof.png", ".gbapal");
+#elif SPANISH
+const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/spanish/hof.png", ".4bpp.lz", "-num_tiles 37");
+const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/german/hof.png", ".gbapal");
 #else
 const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/hof.png", ".4bpp.lz", "-num_tiles 37");
 const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/hof.png", ".gbapal");
@@ -1405,6 +1523,9 @@ const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/italian/wordg
 #elif FRENCH
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/french/mode.png", ".4bpp.lz");
 const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/french/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 74");
+#elif SPANISH
+const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/spanish/mode.png", ".4bpp.lz");
+const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/spanish/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 63");
 #else
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/mode.png", ".4bpp.lz");
 const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 65");
@@ -1424,6 +1545,8 @@ const u32 gWallClock_Gfx[] = INCGFX_U32("graphics/wallclock/german/clock.png", "
 const u32 gWallClock_Gfx[] = INCGFX_U32("graphics/wallclock/italian/clock.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gWallClock_Gfx[] = INCGFX_U32("graphics/wallclock/french/clock.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gWallClock_Gfx[] = INCGFX_U32("graphics/wallclock/spanish/clock.png", ".4bpp.lz");
 #else
 const u32 gWallClock_Gfx[] = INCGFX_U32("graphics/wallclock/clock.png", ".4bpp.lz");
 #endif
@@ -1436,6 +1559,8 @@ const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/german/menu
 const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/italian/menu.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/french/menu.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/spanish/menu.png", ".4bpp.lz");
 #else
 const u32 gSlotMachineMenu_Gfx[] = INCGFX_U32("graphics/slot_machine/menu.png", ".4bpp.lz");
 #endif
@@ -1451,6 +1576,8 @@ const u8 gBerryBlenderCountdownNumbers_Gfx[] = INCGFX_U8("graphics/berry_blender
 const u8 gBerryBlenderStart_Gfx[] = INCGFX_U8("graphics/berry_blender/italian/start.png", ".4bpp");
 #elif FRENCH
 const u8 gBerryBlenderStart_Gfx[] = INCGFX_U8("graphics/berry_blender/french/start.png", ".4bpp");
+#elif SPANISH
+const u8 gBerryBlenderStart_Gfx[] = INCGFX_U8("graphics/berry_blender/spanish/start.png", ".4bpp");
 #else
 const u8 gBerryBlenderStart_Gfx[] = INCGFX_U8("graphics/berry_blender/start.png", ".4bpp");
 #endif
@@ -1470,6 +1597,8 @@ const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/ge
 const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/italian/tiles.png", ".4bpp.lz");
 #elif FRENCH
 const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/french/tiles.png", ".4bpp.lz");
+#elif SPANISH
+const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/spanish/tiles.png", ".4bpp.lz");
 #else
 const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/tiles.png", ".4bpp.lz");
 #endif
@@ -1500,6 +1629,8 @@ const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface
 const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/italian/wordgroup_layout.bin");
 #elif FRENCH
 const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/french/wordgroup_layout.bin");
+#elif SPANISH
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/spanish/wordgroup_layout.bin");
 #else
 const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/wordgroup_layout.bin");
 #endif
@@ -1516,6 +1647,10 @@ const u32 gWallClockView_Tilemap[] = INCGFX_U32("graphics/wallclock/italian/cloc
 const u8 gEasyChatInputSelect_Tilemap[] = INCGFX_U8("graphics/easy_chat/french/input_select.bin", ".lz");
 const u32 gWallClockStart_Tilemap[] = INCGFX_U32("graphics/wallclock/french/clock_start.bin", ".lz");
 const u32 gWallClockView_Tilemap[] = INCGFX_U32("graphics/wallclock/french/clock_view.bin", ".lz");
+#elif SPANISH
+const u8 gEasyChatInputSelect_Tilemap[] = INCGFX_U8("graphics/easy_chat/spanish/input_select.bin", ".lz");
+const u32 gWallClockStart_Tilemap[] = INCGFX_U32("graphics/wallclock/spanish/clock_start.bin", ".lz");
+const u32 gWallClockView_Tilemap[] = INCGFX_U32("graphics/wallclock/spanish/clock_view.bin", ".lz");
 #else
 const u8 gEasyChatInputSelect_Tilemap[] = INCGFX_U8("graphics/easy_chat/input_select.bin", ".lz");
 const u32 gWallClockStart_Tilemap[] = INCGFX_U32("graphics/wallclock/clock_start.bin", ".lz");
@@ -1532,6 +1667,8 @@ const u16 gSlotMachineMenu_Pal[] = INCGFX_U16("graphics/slot_machine/menu_ruby.p
 const u16 gSlotMachineMenu_Tilemap[] = INCBIN_U16("graphics/slot_machine/italian/menu.bin");
 #elif FRENCH
 const u16 gSlotMachineMenu_Tilemap[] = INCBIN_U16("graphics/slot_machine/french/menu.bin");
+#elif SPANISH
+const u16 gSlotMachineMenu_Tilemap[] = INCBIN_U16("graphics/slot_machine/spanish/menu.bin");
 #else
 const u16 gSlotMachineMenu_Tilemap[] = INCBIN_U16("graphics/slot_machine/menu.bin");
 #endif
@@ -1544,6 +1681,9 @@ const u8 gContestResultsTitleWords_Tilemap[] = INCBIN_U8("graphics/contest/resul
 #elif FRENCH
 const u16 gSlotMachineInfoBox_Tilemap[] = INCBIN_U16("graphics/slot_machine/french/info_box.bin");
 const u8 gContestResultsTitleWords_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/french/title_words.bin");
+#elif SPANISH
+const u16 gSlotMachineInfoBox_Tilemap[] = INCBIN_U16("graphics/slot_machine/spanish/info_box.bin");
+const u8 gContestResultsTitleWords_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/spanish/title_words.bin");
 #else
 const u16 gSlotMachineInfoBox_Tilemap[] = INCBIN_U16("graphics/slot_machine/info_box.bin");
 const u8 gContestResultsTitleWords_Tilemap[] = INCBIN_U8("graphics/contest/results_screen/title_words.bin");
@@ -1576,6 +1716,12 @@ const u32 gPokedexStartMenuSearchResults_Tilemap[] = INCGFX_U32("graphics/pokede
 const u32 gPokedexScreenSelectBarMain_Tilemap[] = INCGFX_U32("graphics/pokedex/french/screen_select_bar_main.bin", ".lz");
 const u32 gPokedexScreenSelectBarSubmenu_Tilemap[] = INCGFX_U32("graphics/pokedex/french/screen_select_bar_submenu.bin", ".lz");
 const u32 gPokedexInfoScreen_Tilemap[] = INCGFX_U32("graphics/pokedex/french/info_screen.bin", ".lz");
+#elif SPANISH
+const u32 gPokedexStartMenuMain_Tilemap[] = INCGFX_U32("graphics/pokedex/spanish/start_menu_main.bin", ".lz");
+const u32 gPokedexStartMenuSearchResults_Tilemap[] = INCGFX_U32("graphics/pokedex/spanish/start_menu_search_results.bin", ".lz");
+const u32 gPokedexScreenSelectBarMain_Tilemap[] = INCGFX_U32("graphics/pokedex/spanish/screen_select_bar_main.bin", ".lz");
+const u32 gPokedexScreenSelectBarSubmenu_Tilemap[] = INCGFX_U32("graphics/pokedex/spanish/screen_select_bar_submenu.bin", ".lz");
+const u32 gPokedexInfoScreen_Tilemap[] = INCGFX_U32("graphics/pokedex/spanish/info_screen.bin", ".lz");
 #else
 const u32 gPokedexStartMenuMain_Tilemap[] = INCGFX_U32("graphics/pokedex/start_menu_main.bin", ".lz");
 const u32 gPokedexStartMenuSearchResults_Tilemap[] = INCGFX_U32("graphics/pokedex/start_menu_search_results.bin", ".lz");
@@ -1593,6 +1739,8 @@ const u8 gBagScreenLabels_Tilemap[] = INCBIN_U8("graphics/interface/bag_screen_l
 const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/italian/background.bin", ".lz");
 #elif FRENCH
 const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/french/background.bin", ".lz");
+#elif SPANISH
+const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/spanish/background.bin", ".lz");
 #else
 const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/background.bin", ".lz");
 #endif
@@ -1602,6 +1750,8 @@ const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/german/bo
 const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/italian/bottom_toolbar.bin");
 #elif FRENCH
 const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/french/bottom_toolbar.bin");
+#elif SPANISH
+const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/spanish/bottom_toolbar.bin");
 #else
 const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/bottom_toolbar.bin");
 #endif
@@ -1615,6 +1765,8 @@ const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/poken
 const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/italian/city_banner_frames.bin");
 #elif FRENCH
 const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/french/city_banner_frames.bin");
+#elif SPANISH
+const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/spanish/city_banner_frames.bin");
 #else
 const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/city_banner_frames.bin");
 #endif
@@ -1625,6 +1777,8 @@ const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/g
 const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/italian/graph.bin", ".lz");
 #elif FRENCH
 const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/french/graph.bin", ".lz");
+#elif SPANISH
+const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/spanish/graph.bin", ".lz");
 #else
 const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/graph.bin", ".lz");
 #endif
@@ -1685,6 +1839,10 @@ const u8 ALIGNED(2) gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/italia
 const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/french/copyright.png", ".4bpp.lz", "-num_tiles 47");
 const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/german/copyright.png", ".gbapal");
 const u8 ALIGNED(2) gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/french/copyright.bin");
+#elif SPANISH
+const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/spanish/copyright.png", ".4bpp.lz", "-num_tiles 47");
+const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/german/copyright.png", ".gbapal");
+const u8 ALIGNED(2) gIntroCopyright_Tilemap[] = INCBIN_U8("graphics/intro/spanish/copyright.bin");
 #else
 const u32 gIntroCopyright_Gfx[] = INCGFX_U32("graphics/intro/copyright.png", ".4bpp.lz", "-num_tiles 43");
 const u16 gIntroCopyright_Pal[] = INCGFX_U16("graphics/intro/copyright.png", ".gbapal");
@@ -1702,6 +1860,10 @@ const u16 gTitleScreenPressStartPal[] = INCGFX_U16("graphics/title_screen/german
 #elif FRENCH
 const u8 gEasyChatRectangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/french/rectangle_cursor.png", ".4bpp");
 const u32 gTitleScreenPressStartGfx[] = INCGFX_U32("graphics/title_screen/french/press_start.png", ".4bpp.lz", "-num_tiles 41");
+const u16 gTitleScreenPressStartPal[] = INCGFX_U16("graphics/title_screen/german/press_start.png", ".gbapal");
+#elif SPANISH
+const u8 gEasyChatRectangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/spanish/rectangle_cursor.png", ".4bpp");
+const u32 gTitleScreenPressStartGfx[] = INCGFX_U32("graphics/title_screen/spanish/press_start.png", ".4bpp.lz", "-num_tiles 41");
 const u16 gTitleScreenPressStartPal[] = INCGFX_U16("graphics/title_screen/german/press_start.png", ".gbapal");
 #else
 const u8 gEasyChatRectangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/rectangle_cursor.png", ".4bpp");
@@ -1722,6 +1884,10 @@ const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/italian/l
 const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/french/pokemon_logo_sapphire.png", ".8bpp.lz");
 const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/french/sapphire_version.png", ".8bpp.lz");
 const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/french/logo_sapphire.pal", ".gbapal");
+#elif SPANISH
+const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/spanish/pokemon_logo_sapphire.png", ".8bpp.lz");
+const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/spanish/sapphire_version.png", ".8bpp.lz");
+const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/spanish/logo_sapphire.pal", ".gbapal");
 #else
 const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/pokemon_logo_sapphire.png", ".8bpp.lz");
 const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/sapphire_version.png", ".8bpp.lz");
@@ -1741,6 +1907,10 @@ const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/italian/l
 const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/french/pokemon_logo_ruby.png", ".8bpp.lz");
 const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/french/ruby_version.png", ".8bpp.lz");
 const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/french/logo_ruby.pal", ".gbapal");
+#elif SPANISH
+const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/spanish/pokemon_logo_ruby.png", ".8bpp.lz");
+const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/spanish/ruby_version.png", ".8bpp.lz");
+const u16 gTitleScreenBgPalettes[] = INCGFX_U16("graphics/title_screen/spanish/logo_ruby.pal", ".gbapal");
 #else
 const u32 gTitleScreenPokemonLogoGfx[] = INCGFX_U32("graphics/title_screen/pokemon_logo_ruby.png", ".8bpp.lz");
 const u8 gTitleScreenVersionGfx[] = INCGFX_U8("graphics/title_screen/ruby_version.png", ".8bpp.lz");
@@ -1775,6 +1945,8 @@ const u8 gTradeMenu_Gfx[] = INCGFX_U8("graphics/trade/german/menu.png", ".4bpp",
 const u8 gTradeMenu_Gfx[] = INCGFX_U8("graphics/trade/italian/menu.png", ".4bpp", "-num_tiles 148");
 #elif FRENCH
 const u8 gTradeMenu_Gfx[] = INCGFX_U8("graphics/trade/french/menu.png", ".4bpp", "-num_tiles 148");
+#elif SPANISH
+const u8 gTradeMenu_Gfx[] = INCGFX_U8("graphics/trade/spanish/menu.png", ".4bpp", "-num_tiles 148");
 #else
 const u8 gTradeMenu_Gfx[] = INCGFX_U8("graphics/trade/menu.png", ".4bpp", "-num_tiles 148");
 #endif
@@ -1789,6 +1961,8 @@ const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/german/the_e
 const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/italian/the_end_copyright.png", ".4bpp.lz", "-num_tiles 92");
 #elif FRENCH
 const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/french/the_end_copyright.png", ".4bpp.lz", "-num_tiles 103");
+#elif SPANISH
+const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/spanish/the_end_copyright.png", ".4bpp.lz", "-num_tiles 92");
 #else
 const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/the_end_copyright.png", ".4bpp.lz", "-num_tiles 90");
 #endif
@@ -1796,6 +1970,8 @@ const u32 gCreditsCopyrightEnd_Gfx[] = INCGFX_U32("graphics/credits/the_end_copy
 const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/italian/decoration_10000.png", ".4bpp");
 #elif FRENCH
 const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/french/decoration_10000.png", ".4bpp");
+#elif SPANISH
+const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/spanish/decoration_10000.png", ".4bpp");
 #else
 const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/decoration_10000.png", ".4bpp");
 #endif
@@ -1811,6 +1987,8 @@ const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/decoration_10000.png"
     const u8 gFont3LatinGlyphs[] = INCBIN_U8("graphics/fonts/italian/font3_lat.4bpp");
 #elif FRENCH
     const u8 gFont3LatinGlyphs[] = INCBIN_U8("graphics/fonts/french/font3_lat.4bpp");
+#elif SPANISH
+    const u8 gFont3LatinGlyphs[] = INCBIN_U8("graphics/fonts/spanish/font3_lat.4bpp");
 #else
     const u8 gFont3LatinGlyphs[] = INCBIN_U8("graphics/fonts/german/font3_lat.4bpp");
 #endif
@@ -1827,6 +2005,8 @@ const u8 gDecoration10000_Gfx[] = INCGFX_U8("graphics/misc/decoration_10000.png"
     const u8 gFont4LatinGlyphs[] = INCGFX_U8("graphics/fonts/italian/font4_lat.png", ".4bpp", "-num_tiles 220");
 #elif FRENCH
     const u8 gFont4LatinGlyphs[] = INCGFX_U8("graphics/fonts/french/font4_lat.png", ".4bpp", "-num_tiles 220");
+#elif SPANISH
+    const u8 gFont4LatinGlyphs[] = INCGFX_U8("graphics/fonts/spanish/font4_lat.png", ".4bpp", "-num_tiles 220");
 #else
     const u8 gFont4LatinGlyphs[] = INCGFX_U8("graphics/fonts/german/font4_lat.png", ".4bpp", "-num_tiles 220");
 #endif
@@ -1840,6 +2020,8 @@ const u8 gFont4JapaneseGlyphs[] = INCBIN_U8("graphics/fonts/font4_jpn.4bpp");
 const u8 gSummaryScreenTextTiles[] = INCGFX_U8("graphics/summary_screen/italian/text.png", ".4bpp");
 #elif FRENCH
 const u8 gSummaryScreenTextTiles[] = INCGFX_U8("graphics/summary_screen/french/text.png", ".4bpp");
+#elif SPANISH
+const u8 gSummaryScreenTextTiles[] = INCGFX_U8("graphics/summary_screen/spanish/text.png", ".4bpp");
 #else
 const u8 gSummaryScreenTextTiles[] = INCGFX_U8("graphics/summary_screen/german/text.png", ".4bpp");
 #endif
@@ -1847,6 +2029,8 @@ const u8 gSummaryScreenTextTiles[] = INCGFX_U8("graphics/summary_screen/german/t
 const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/italian/caught_ball.png", ".4bpp.lz");
 #elif FRENCH
 const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/french/caught_ball.png", ".4bpp.lz");
+#elif SPANISH
+const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/spanish/caught_ball.png", ".4bpp.lz");
 #else
 const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/german/caught_ball.png", ".4bpp.lz");
 #endif
@@ -1854,6 +2038,8 @@ const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/german/caught_ball.png"
 const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/italian/drops_logo.4bpp", ".lz");
 #elif FRENCH
 const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/french/drops_logo.4bpp", ".lz");
+#elif SPANISH
+const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/spanish/drops_logo.4bpp", ".lz");
 #else
 const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.4bpp", ".lz");
 #endif
@@ -1862,6 +2048,8 @@ const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.
 const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/italian/updown.png", ".4bpp");
 #elif FRENCH
 const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/french/updown.png", ".4bpp");
+#elif SPANISH
+const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/spanish/updown.png", ".4bpp");
 #else
 const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/german/updown.png", ".4bpp");
 #endif
@@ -1908,6 +2096,8 @@ const u16 gTilesetPalettes_Shop[][PLTT_SIZE_4BPP / sizeof(u16)] =
 const u32 gTilesetTiles_Shop[] = INCGFX_U32("data/tilesets/secondary/shop/italian/tiles.png", ".4bpp.lz", "-num_tiles 503");
 #elif FRENCH
 const u32 gTilesetTiles_Shop[] = INCGFX_U32("data/tilesets/secondary/shop/french/tiles.png", ".4bpp.lz", "-num_tiles 504");
+#elif SPANISH
+const u32 gTilesetTiles_Shop[] = INCGFX_U32("data/tilesets/secondary/shop/spanish/tiles.png", ".4bpp.lz", "-num_tiles 502");
 #else
 const u32 gTilesetTiles_Shop[] = INCGFX_U32("data/tilesets/secondary/shop/german/tiles.png", ".4bpp.lz", "-num_tiles 503");
 #endif
@@ -1916,6 +2106,8 @@ const u16 gCryMeter_Pal[] = INCGFX_U16("graphics/pokedex/german/cry_meter.png", 
 const u8 gCryMeter_Gfx[] = INCGFX_U8("graphics/pokedex/italian/cry_meter.png", ".4bpp.lz");
 #elif FRENCH
 const u8 gCryMeter_Gfx[] = INCGFX_U8("graphics/pokedex/french/cry_meter.png", ".4bpp.lz");
+#elif SPANISH
+const u8 gCryMeter_Gfx[] = INCGFX_U8("graphics/pokedex/spanish/cry_meter.png", ".4bpp.lz");
 #else
 const u8 gCryMeter_Gfx[] = INCGFX_U8("graphics/pokedex/german/cry_meter.png", ".4bpp.lz");
 #endif

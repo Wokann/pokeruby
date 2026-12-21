@@ -229,7 +229,7 @@ static void PrintContestPaintingCaption(u8 contestType, bool8 isForArtist)
     category = gContestPaintingWinner->contestCategory;
     if (contestType < MUSEUM_CONTEST_WINNERS_START)
     {
-#if ITALIAN || FRENCH
+#if ITALIAN || FRENCH || SPANISH
         ptr = StringCopy(ptr, gContestPaintingWinnerTitle);
         ptr = StringCopy(ptr, sContestCategoryNames[category]);
 #else

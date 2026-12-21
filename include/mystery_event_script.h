@@ -13,6 +13,7 @@ enum {
 #define MEVENT_LANGUAGE_GERMAN   (1 << 2)
 #define MEVENT_LANGUAGE_FRENCH   (1 << 3)
 #define MEVENT_LANGUAGE_ITALIAN  (1 << 4)
+#define MEVENT_LANGUAGE_SPANISH  (1 << 5)
 #define MEVENT_VERSION_RUBY      (1 << 7)
 #define MEVENT_VERSION_SAPPHIRE  (1 << 8)
 

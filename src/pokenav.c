@@ -1779,10 +1779,19 @@ void PrintPokeblockMonNature(void)
 
 void TruncateTrainerEyesLocationAtControlCode(u8 *text)
 {
+#if SPANISH
+    u8 *start = text;
+#endif
     while (text[0] != EOS)
     {
         if (text[0] == EXT_CTRL_CODE_BEGIN && text[1] == CHAR_SPACE)
         {
+#if SPANISH
+            u8 *src = text + 2;
+            text = start;
+            while (*src != EOS)
+                *text++ = *src++;
+#endif
             text[0] = EOS;
             break;
         }
@@ -2488,7 +2497,7 @@ void ShowLeftHeaderGfx(u8 menuGfxId)
         initialX = 272;
         y = 49 - gPokenavState->menuHeaderYOffset;
         deltaX = -8;
-        endX = LANG_VAL(152, 144, 152, 152);
+        endX = LANG_VAL(152, 144, 152, 152, 152);
         width = 64;
         spriteTemplate = &gLeftHeaderSpriteTemplate;
         sprites = gPokenavState->leftHeaderSprites;
@@ -4838,6 +4847,12 @@ static u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
         dest[3] = 1;
         dest[4] = CHAR_LV;
         dest += 5;
+#if SPANISH
+        dest[0] = EXT_CTRL_CODE_BEGIN;
+        dest[1] = EXT_CTRL_CODE_CLEAR;
+        dest[2] = 1;
+        dest += 3;
+#endif
 
         dest = ConvertIntToDecimalStringSimple(dest, level);
         if (sp4 == 1)

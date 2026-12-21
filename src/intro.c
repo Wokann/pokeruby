@@ -395,7 +395,7 @@ static const s16 sPresentsLetterData[][2] =
     {PRESENTS_E, 4},
     {PRESENTS_N, 12},
     {PRESENTS_T, 20},
-#if ITALIAN
+#if ITALIAN || SPANISH
     {PRESENTS_A, 28},
 #elif FRENCH
     {PRESENTS_E, 28},

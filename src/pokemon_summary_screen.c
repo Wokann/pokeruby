@@ -2056,14 +2056,18 @@ static bool8 SetMonPicBackgroundPalette(struct Pokemon *mon)
     }
 }
 
-#if ITALIAN
+#if ITALIAN || SPANISH
 #define MON_LEVEL_LEFT 2
 #define MON_LEVEL_RIGHT 10
 #else
 #define MON_LEVEL_LEFT 3
 #define MON_LEVEL_RIGHT 9
 #endif
+#if SPANISH
+#define DEX_NUMBER_X 19
+#else
 #define DEX_NUMBER_X 17
+#endif
 
 static void PrintMonInfo(struct Pokemon *mon)
 {
@@ -2128,8 +2132,8 @@ static void HidePageSpecificSprites(void)
 static void SummaryScreen_PrintPokemonInfoLabels(void)
 {
     Menu_PrintText(gText_TypeSlash, 11, 6);
-    SummaryScreen_PlaceTextTile_White(LANG_VAL(0, 2, 2, 0), 22, 4);
-    SummaryScreen_PlaceTextTile_White(LANG_VAL(2, 0, 0, 2), 23, 4);
+    SummaryScreen_PlaceTextTile_White(LANG_VAL(0, 2, 2, 2, 0), 22, 4);
+    SummaryScreen_PlaceTextTile_White(LANG_VAL(2, 0, 0, 0, 2), 23, 4);
 }
 
 static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
@@ -2731,6 +2735,12 @@ static void PrintMonSpeciesLevelAndGender(struct Pokemon *mon)
     buffer = SummaryScreen_SetTextColor(gStringVar1, PSS_TEXT_COLOR_WHITE);
     buffer[0] = CHAR_LV;
     buffer += 1;
+#if SPANISH
+    buffer[0] = EXT_CTRL_CODE_BEGIN;
+    buffer[1] = EXT_CTRL_CODE_CLEAR;
+    buffer[2] = 1;
+    buffer += 3;
+#endif
     buffer = ConvertIntToDecimalStringSimple(buffer, level);
 
     buffer[0] = EXT_CTRL_CODE_BEGIN;
@@ -3722,6 +3732,12 @@ u8 *PokemonSummaryScreen_CopyPokemonLevel(u8 *dest, u8 level)
     u8 buffer[12];
 
     *dest++ = CHAR_LV;
+#if SPANISH
+    dest[0] = EXT_CTRL_CODE_BEGIN;
+    dest[1] = EXT_CTRL_CODE_CLEAR;
+    dest[2] = 1;
+    dest += 3;
+#endif
 
     if (level == 0)
         level = EGG_HATCH_LEVEL;

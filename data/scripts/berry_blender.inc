@@ -6,10 +6,14 @@
 .ifdef FRENCH
 	.include "data/text/french/berry_blender.inc"
 .else
+.ifdef SPANISH
+	.include "data/text/spanish/berry_blender.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/berry_blender.inc"
 .else
 	.include "data/text/berry_blender.inc"
+.endif
 .endif
 .endif
 .endif

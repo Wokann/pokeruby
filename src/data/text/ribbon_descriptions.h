@@ -41,6 +41,8 @@ const u8 gRibbonDescriptionPart2_Effort[] = _(
 #include "italian/ribbon_descriptions.h"
 #elif FRENCH
 #include "french/ribbon_descriptions.h"
+#elif SPANISH
+#include "spanish/ribbon_descriptions.h"
 #else // ENGLISH
 const u8 gRibbonDescriptionPart1_Champion[] = _(
     "CHAMPION-beating, HALL");

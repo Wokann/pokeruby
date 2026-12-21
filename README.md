@@ -34,6 +34,11 @@ French:
 * **pokesapphire_fr.gba** `sha1: c269b5692b2d0e5800ba1ddf117fda95ac648634`
 * **pokesapphire_fr_rev1.gba** `sha1: 860e93f5ea44f4278132f6c1ee5650d07b852fd8`
 
+Spanish:
+
+* **pokeruby_es.gba** `sha1: 1f49f7289253dcbfecbc4c5ba3e67aa0652ec83c`
+* **pokesapphire_es.gba** `sha1: 3a6489189e581c4b29914071b79207883b8c16d8`
+
 To set up the repository, see [INSTALL.md](INSTALL.md).
 
 For contacts and other pret projects, see [pret.github.io](https://pret.github.io/).

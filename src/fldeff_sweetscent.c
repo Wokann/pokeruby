@@ -38,7 +38,7 @@ bool8 FldEff_SweetScent(void)
 {
     u8 taskId;
 
-#if ITALIAN
+#if ITALIAN || SPANISH
     SetWeatherScreenFadeOut();
 #endif
     taskId = CreateFieldMoveTask();
@@ -53,7 +53,7 @@ static void StartSweetScentFieldEffect(void)
     u8 taskId;
 
     PlaySE(SE_M_SWEET_SCENT);
-#if ITALIAN
+#if ITALIAN || SPANISH
     CpuFastCopy(gPlttBufferUnfaded, gPaletteDecompressionBuffer, PLTT_SIZE);
     CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
 #endif
@@ -91,7 +91,7 @@ static void FailSweetScentEncounter(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-#if ITALIAN
+#if ITALIAN || SPANISH
         CpuFastCopy(gPaletteDecompressionBuffer, gPlttBufferUnfaded, PLTT_SIZE);
         SetWeatherPalStateIdle();
 #endif

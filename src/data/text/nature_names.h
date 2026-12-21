@@ -28,6 +28,8 @@ static const u8 sQuirkyNatureName[]  = _("KAUZIG");
 #include "italian/nature_names.h"
 #elif FRENCH
 #include "french/nature_names.h"
+#elif SPANISH
+#include "spanish/nature_names.h"
 #else // ENGLISH
 static const u8 sHardyNatureName[]   = _("HARDY");
 static const u8 sLonelyNatureName[]  = _("LONELY");

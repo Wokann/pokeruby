@@ -30,7 +30,7 @@ void PrintCoinsString(s32 coinAmount, u8 digitCount, u8 x, u8 y)
     u8 pixelOffset;
 
     ConvertIntToDecimalStringSimple(string, coinAmount);
-#if FRENCH
+#if FRENCH || SPANISH
     alignmentOffset = (digitCount * 6 + 0x27 - 8 * (digitCount + 2));
 #else
     alignmentOffset = (digitCount * 6 + 0x21 - 8 * (digitCount + 2));

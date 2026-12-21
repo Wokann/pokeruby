@@ -25,10 +25,17 @@ enum
 };
 
 // Ruby draws choices in screen coordinates, starting at pixel 40.
+#if SPANISH
+#define OPTION_WINDOW_LEFT 1
+#define OPTION_WINDOW_RIGHT 28
+#define OPTION_LABEL_LEFT 3
+#define OPTION_CHOICE_LEFT 112
+#else
 #define OPTION_WINDOW_LEFT 2
 #define OPTION_WINDOW_RIGHT 27
 #define OPTION_LABEL_LEFT 4
 #define OPTION_CHOICE_LEFT 120
+#endif
 
 #define YPOS_TEXTSPEED     (MENUITEM_TEXTSPEED * 16 + 40)
 #define YPOS_BATTLESCENE   (MENUITEM_BATTLESCENE * 16 + 40)
@@ -191,7 +198,7 @@ void CB2_InitOptionMenu(void)
         ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
         FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
 
-        REG_WIN0H = WIN_RANGE(17, 223);
+        REG_WIN0H = WIN_RANGE(LANG_VAL(17, 17, 17, 8, 17), LANG_VAL(223, 223, 223, 232, 223));
         REG_WIN0V = WIN_RANGE(1, 31);
 
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
@@ -298,7 +305,7 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 
 static void HighlightOptionMenuItem(u8 index)
 {
-    REG_WIN1H = WIN_RANGE(24, 215);
+    REG_WIN1H = WIN_RANGE(LANG_VAL(24, 24, 24, 15, 24), LANG_VAL(215, 215, 215, 225, 215));
     REG_WIN1V = WIN_RANGE_ADD(index * 16 + 40, index * 16 + 56);
 }
 
@@ -338,6 +345,10 @@ static u8 TextSpeed_ProcessInput(u8 selection)
 #define TEXTSPEED_SLOW_LEFT (120)
 #define TEXTSPEED_MID_LEFT (155)
 #define TEXTSPEED_FAST_LEFT (184)
+#elif SPANISH
+#define TEXTSPEED_SLOW_LEFT (112)
+#define TEXTSPEED_MID_LEFT (149)
+#define TEXTSPEED_FAST_LEFT (184)
 #else
 #define TEXTSPEED_SLOW_LEFT (120)
 #define TEXTSPEED_MID_LEFT (161)
@@ -374,7 +385,7 @@ static void BattleScene_DrawChoices(u8 selection)
     styles[selection] = 0x8;
 
     DrawOptionMenuChoice(gText_BattleSceneOn,  OPTION_CHOICE_LEFT, YPOS_BATTLESCENE, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOff, LANG_VAL(190, 190, 196, 190), YPOS_BATTLESCENE, styles[1]);
+    DrawOptionMenuChoice(gText_BattleSceneOff, LANG_VAL(190, 190, 196, 172, 190), YPOS_BATTLESCENE, styles[1]);
 }
 
 static u8 BattleStyle_ProcessInput(u8 selection)
@@ -387,7 +398,7 @@ static u8 BattleStyle_ProcessInput(u8 selection)
 #if ENGLISH
 #define BATTLESTYLE_SHIFT (120)
 #define BATTLESTYLE_SET (190)
-#elif FRENCH
+#elif FRENCH || SPANISH
 #define BATTLESTYLE_SHIFT OPTION_CHOICE_LEFT
 #define BATTLESTYLE_SET (172)
 #else
@@ -498,7 +509,11 @@ static void FrameType_DrawChoices(u8 selection)
         *writePtr++ = CHAR_SPACE;
     }
     *writePtr = EOS;
+#if SPANISH
+    Menu_PrintTextPixelCoords(text, OPTION_CHOICE_LEFT, YPOS_FRAMETYPE, 1);
+#else
     Menu_PrintText(text, 15, YPOS_FRAMETYPE / TILE_HEIGHT);
+#endif
 #endif
 }
 
@@ -531,6 +546,6 @@ static void ButtonMode_DrawChoices(u8 selection)
     styles[selection] = 0x8;
 
     DrawOptionMenuChoice(gText_ButtonTypeNormal, OPTION_CHOICE_LEFT, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_NORMAL]);
-    DrawOptionMenuChoice(gText_ButtonTypeLR,     LANG_VAL(166, 166, 168, 166), YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_LR]);
-    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA,     188, YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_L_EQUALS_A]);
+    DrawOptionMenuChoice(gText_ButtonTypeLR,     LANG_VAL(166, 166, 168, 167, 166), YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_LR]);
+    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA,     LANG_VAL(188, 188, 188, 200, 188), YPOS_BUTTONMODE, styles[OPTIONS_BUTTON_MODE_L_EQUALS_A]);
 }

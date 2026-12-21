@@ -1927,7 +1927,7 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
     u8 *addr;
 
     barFontGfx = &eBattleInterfaceGfxBuffer[0x520 + GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler) * 0x180];
-    numTiles = 7;
+    numTiles = LANG_VAL(7, 7, 7, 8, 7);
     RenderTextHandleBold(barFontGfx, gText_SafariBalls);
     for (i = 0; i < numTiles; i++)
         CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_43), barFontGfx + i * 64, TILE_SIZE_4BPP);
@@ -1956,10 +1956,10 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
     StringAppend(textOrGfxPtr, BattleText_HighlightRed);
     status = GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler);
     textOrGfxPtr = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180];
-    numTiles = LANG_VAL(5, 4, 6, 5);
+    numTiles = LANG_VAL(5, 4, 6, 6, 5);
     RenderTextHandleBold(textOrGfxPtr, gDisplayedStringBattle);
     textOrGfxPtr = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180 + 32];
-    for (i = LANG_VAL(6, 3, 5, 6); i < LANG_VAL(6, 3, 5, 6) + numTiles; i++)
+    for (i = LANG_VAL(6, 3, 5, 6, 6); i < LANG_VAL(6, 3, 5, 6, 6) + numTiles; i++)
     {
         CpuCopy32(textOrGfxPtr, OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + 0x18 + (i % 8) + (i / 8 * 64)) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
         textOrGfxPtr += 64;

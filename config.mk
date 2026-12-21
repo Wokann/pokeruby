@@ -41,6 +41,9 @@ else ifeq ($(LANGUAGE), FRENCH)
 else ifeq ($(LANGUAGE), ITALIAN)
   GAME_CODE := $(GAME_CODE)I
   BUILD_SUFFIX := _it
+else ifeq ($(LANGUAGE), SPANISH)
+  GAME_CODE := $(GAME_CODE)S
+  BUILD_SUFFIX := _es
 else ifeq ($(LANGUAGE), GERMAN)
   GAME_CODE := $(GAME_CODE)D
   BUILD_SUFFIX := _de

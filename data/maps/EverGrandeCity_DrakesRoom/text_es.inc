@@ -1,0 +1,30 @@
+EverGrandeCity_DrakesRoom_Text_IntroSpeech::
+	.string "Soy el último miembro del ALTO MANDO\n"
+	.string "de la LIGA POKéMON. Soy DRACÓN, el gran\l"
+	.string "experto en los POKéMON DRAGÓN.\p"
+	.string "En su estado natural, los POKéMON son\n"
+	.string "seres salvajes que viven en libertad.\p"
+	.string "A veces pueden ser un estorbo, pero\n"
+	.string "muchas otras veces nos ayudan.\p"
+	.string "¿Sabes lo que se necesita para luchar\n"
+	.string "con la ayuda de los POKéMON?\p"
+	.string "¿Lo sabes?\p"
+	.string "Pues si no lo sabes..., ¡nunca podrás\n"
+	.string "derrotarme!$"
+
+EverGrandeCity_DrakesRoom_Text_Defeat::
+	.string "Ha sido grandioso, debo reconocerlo.$"
+
+EverGrandeCity_DrakesRoom_Text_PostBattleSpeech::
+	.string "Mereces todo mi reconocimiento por\n"
+	.string "haber llegado tan lejos entrenando\l"
+	.string "POKéMON.\p"
+	.string "Tienes lo que hay que tener.\p"
+	.string "Sí, un ENTRENADOR debe tener un\n"
+	.string "corazón virtuoso.\p"
+	.string "Los POKéMON sienten la bondad de los\n"
+	.string "ENTRENADORES y aprenden a\l"
+	.string "diferenciar entre el bien y el mal.\p"
+	.string "Sienten esa bondad y se hacen fuertes.\p"
+	.string "¡Adelante!\n"
+	.string "¡El CAMPEÓN te espera!$"

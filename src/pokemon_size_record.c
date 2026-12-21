@@ -91,7 +91,7 @@ static u32 GetMonSize(u16 species, u16 sizeHash)
 
 static void FormatMonSizeRecord(u8 *string, u32 size)
 {
-    u8 decimalPoint[] = LANGUAGE_STRING(".", ",", ",", ",");
+    u8 decimalPoint[] = LANGUAGE_STRING(".", ",", ",", ",", ",");
 
 #ifdef UNITS_IMPERIAL
     //Convert size from centimeters to inches

@@ -452,7 +452,7 @@ const struct SubspriteTable gDynamicOutlineCursorSubspriteTables[] = {
     {13, sMenuCursorSubsprites},
     {14, sMenuCursorSubsprites},
     {15, sMenuCursorSubsprites},
-    {LANG_VAL(1, 16, 16, 16), sMenuCursorSubsprites},
+    {LANG_VAL(1, 16, 16, 16, 16), sMenuCursorSubsprites},
     {17, sMenuCursorSubsprites},
     {18, sMenuCursorSubsprites},
     {19, sMenuCursorSubsprites},

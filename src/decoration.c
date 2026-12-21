@@ -217,6 +217,8 @@ EWRAM_DATA static u8 sCurDecorSelectedInRearrangement = 0;
 #include "data/text/italian/decoration_descriptions.h"
 #elif FRENCH
 #include "data/text/french/decoration_descriptions.h"
+#elif SPANISH
+#include "data/text/spanish/decoration_descriptions.h"
 #endif
 
 #include "data/decoration/tiles.h"

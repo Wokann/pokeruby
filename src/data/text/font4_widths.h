@@ -15,7 +15,7 @@ static const u8 sFont4Widths[] = {
     7, 7, 7, 6, 7, 6, 7, 6, 7, 6, 6, 7, 6, 6, 3, 3,
     5, 5, 5, 5, 3, 3, 5, 5, 5, 5, 5, 5,
 };
-#elif FRENCH
+#elif FRENCH || SPANISH
 static const u8 sFont4Widths[] = {
     5, 3, 8, 8, 8, 8, 8, 8, 4, 4, 5, 4, 4, 8, 8, 8,
     8, 8, 8, 8, 8, 8, 8, 5, 8, 8, 8, 8, 8, 4, 8, 8,

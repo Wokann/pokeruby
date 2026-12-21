@@ -43,6 +43,8 @@
 #include "data/battle_tower/trainers_it.h"
 #elif FRENCH
 #include "data/battle_tower/trainers_fr.h"
+#elif SPANISH
+#include "data/battle_tower/trainers_es.h"
 #endif
 
 static const u16 sBattleTowerHeldItems[] =

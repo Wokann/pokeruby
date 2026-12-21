@@ -157,6 +157,59 @@ const u8 gText_AppealExcitesAudienceInAnyContest[] = _("Une démo qui enthousias
 const u8 gText_BadlyStartlesMonsGoodAppeals[] = _("Effraie beaucoup tous les\nPOKéMON qui ont plu.");
 const u8 gText_AppealBestMoreCrowdExcited[] = _("La démo est plus réussie si\nle public est enthousiaste.");
 const u8 gText_TemporarilyStopCrowdExcited[] = _("Empêche provisoirement le\npublic d'être enthousiaste.");
+#elif SPANISH
+const u8 gText_HighlyAppealingMove[] = _("Resulta muy llamativo.");
+const u8 gText_UserMoreEasilyStartled[] = _("Tras usarlo, será fácil\nque te asusten.");
+const u8 gText_GreatAppealButNoMoreToEnd[] = _("Gusta mucho, pero impide\nseguir participando.");
+const u8 gText_UsedRepeatedlyWithoutBoringJudge[] = _("Por más que se use, el JUEZ\nno se aburrirá nunca.");
+const u8 gText_AvoidStartledByOthersOnce[] = _("Puede evitar que\nte asusten una vez.");
+const u8 gText_AvoidStartledByOthers[] = _("Puede evitar\nque te asusten.");
+const u8 gText_AvoidStartledByOthersLittle[] = _("Reduce la probabilidad\nde que te asusten.");
+const u8 gText_UserLessLikelyStartled[] = _("Tras usarlo, será difícil\nque te asusten.");
+const u8 gText_SlightlyStartleFrontMon[] = _("Asusta un poco al POKéMON\nque tengas enfrente.");
+const u8 gText_SlightlyStartleAppealed[] = _("Asusta un poco a los que\nya se han exhibido.");
+const u8 gText_StartleAppealedBeforeUser[] = _("Asusta al POKéMON que se\nha exhibido antes que tú.");
+const u8 gText_StartleAllAppealed[] = _("Asusta a los POKéMON que\nya se han exhibido.");
+const u8 gText_BadlyStartleFrontMon[] = _("Aterra al último POKéMON\nque se exhibió.");
+const u8 gText_BadlyStartleAppealed[] = _("Aterra a los que\nya se han exhibido.");
+const u8 gText_StartleAppealedBeforeUser2[] = _("Asusta al POKéMON que se\nha exhibido antes que tú.");
+const u8 gText_StartleAllAppealed2[] = _("Asusta a los POKéMON que se\nhan exhibido antes que tú.");
+const u8 gText_ShiftJudgesAttentionFromOthers[] = _("Hace que el JUEZ deje de\nprestar atención al resto.");
+const u8 gText_StartleMonHasJudgesAttention[] = _("Asusta más al POKéMON que\ncapta la atención del JUEZ.");
+const u8 gText_JamOthersMissesTurn[] = _("Inhibe a los otros,\npero pierdes un turno.");
+const u8 gText_StartleMonsMadeSameTypeAppeal[] = _("Asusta más a los que usaron\nrecursos del mismo tipo.");
+const u8 gText_BadlyStartleCoolAppeals[] = _("Aterra a los que han hecho\nalarde de CARISMA.");
+const u8 gText_BadlyStartleBeautyAppeals[] = _("Aterra a los que han hecho\nalarde de BELLEZA.");
+const u8 gText_BadlyStartleCuteAppeals[] = _("Aterra a los que han hecho\nalarde de DULZURA.");
+const u8 gText_BadlyStartleSmartAppeals[] = _("Aterra a los que han hecho\nalarde de INGENIO.");
+const u8 gText_BadlyStartleToughAppeals[] = _("Aterra a los que han hecho\nalarde de DUREZA.");
+
+const u8 gText_MakeMonAfterUserNervous[] = _("Pone nervioso al POKéMON\nque va detrás de ti.");
+
+const u8 gText_MakeAllMonsAfterUserNervous[] = _("Inquieta a los POKéMON\nque van detrás de ti.");
+
+const u8 gText_WorsenConditionOfThoseMadeAppeals[] = _("Baja la forma de los que\nse han exhibido.");
+
+const u8 gText_BadlyStartleMonsGoodCondition[] = _("Aterra a los POKéMON que\nestán en buena forma.");
+const u8 gText_AppealGreatIfPerformedFirst[] = _("La exhibición es un éxito\nsi se es el primero.");
+const u8 gText_AppealGreatIfPerformedLast[] = _("La exhibición es un éxito\nsi se es el último.");
+const u8 gText_AppealAsGoodAsThoseBeforeIt[] = _("La exhibición es tan buena\ncomo las anteriores.");
+const u8 gText_AppealAsGoodAsOneBeforeIt[] = _("La exhibición es tan buena\ncomo la anterior.");
+const u8 gText_AppealBetterLaterItsPerformed[] = _("Causa mayor impacto cuanto\nmás tarde se usa.");
+const u8 gText_AppealVariesDependingOnTiming[] = _("El impacto que tenga varía\nsegún cuándo se use.");
+const u8 gText_WorksWellIfSameTypeAsBefore[] = _("Funciona bien si es del\nmismo tipo que el anterior.");
+const u8 gText_WorksWellIfDifferentTypeAsBefore[] = _("Funciona bien si es de tipo\ndistinto que el anterior.");
+const u8 gText_AffectedByAppealInFront[] = _("El éxito dependerá de la\nactuación precedente.");
+const u8 gText_UpsConditionHelpsPreventNervousness[] = _("Mejora tu forma y te ayuda\na mantener la calma.");
+const u8 gText_AppealWorksWellIfConditionGood[] = _("Resulta muy lucido\nsi estás en buena forma.");
+const u8 gText_NextAppealMadeEarlier[] = _("En la siguiente ronda, deja\nque te exhibas antes.");
+const u8 gText_NextAppealMadeLater[] = _("En la siguiente ronda, deja\nque te exhibas más tarde.");
+const u8 gText_TurnOrderMoreEasilyScrambled[] = _("Puede alterar los turnos\nen la siguiente ronda.");
+const u8 gText_ScrambleOrderOfNextAppeals[] = _("Altera los turnos en la\nsiguiente ronda.");
+const u8 gText_AppealExcitesAudienceInAnyContest[] = _("Entusiasma al público\nen cualquier CONCURSO.");
+const u8 gText_BadlyStartlesMonsGoodAppeals[] = _("Aterra a todos los POKéMON\nque se han exhibido bien.");
+const u8 gText_AppealBestMoreCrowdExcited[] = _("El lucimiento es mayor si\nel público está entregado.");
+const u8 gText_TemporarilyStopCrowdExcited[] = _("Templa momentáneamente\nel fervor del público.");
 #else // ENGLISH
 const u8 gText_HighlyAppealingMove[] = _("A highly appealing move.");
 const u8 gText_UserMoreEasilyStartled[] = _("After this move, the user is\nmore easily startled.");
@@ -301,6 +354,20 @@ const u8 gText_Rest2[] = _("REPOS");
 const u8 gText_Vicegrip[] = _("FORCE POIGNE");
 const u8 gText_DefenseCurl[] = _("BOUL'ARMURE");
 const u8 gText_LockOn[] = _("VERROUILLAGE");
+#elif SPANISH
+const u8 gText_RainDance[] = _("DANZA LLUVIA");
+const u8 gText_Rage[] = _("FURIA");
+const u8 gText_FocusEnergy[] = _("FOCO ENERGÍA");
+const u8 gText_Hypnosis[] = _("HIPNOSIS");
+const u8 gText_Softboiled[] = _("AMORTIGUADOR");
+const u8 gText_HornAttack[] = _("CORNADA");
+const u8 gText_SwordsDance[] = _("DANZA ESPADA");
+const u8 gText_Conversion[] = _("CONVERSIÓN");
+const u8 gText_SunnyDay[] = _("DÍA SOLEADO");
+const u8 gText_Rest2[] = _("DESCANSO");
+const u8 gText_Vicegrip[] = _("AGARRE");
+const u8 gText_DefenseCurl[] = _("RIZO DEFENSA");
+const u8 gText_LockOn[] = _("FIJAR BLANCO");
 #else // ENGLISH
 const u8 gText_RainDance[] = _("RAIN DANCE");
 const u8 gText_Rage[] = _("RAGE");
@@ -352,6 +419,12 @@ const u8 gContestMoveTypeBeautyText[] = _("BEAUTE");
 const u8 gContestMoveTypeCuteText[] = _("GRACE");
 const u8 gContestMoveTypeSmartText[] = _("INTEL.");
 const u8 gContestMoveTypeToughText[] = _("ROBUS.");
+#elif SPANISH
+const u8 gContestMoveTypeCoolText[] = _("CARIS.");
+const u8 gContestMoveTypeBeautyText[] = _("BELL.");
+const u8 gContestMoveTypeCuteText[] = _("DULZ.");
+const u8 gContestMoveTypeSmartText[] = _("INGEN.");
+const u8 gContestMoveTypeToughText[] = _("DUREZA");
 #else // ENGLISH
 const u8 gContestMoveTypeCoolText[] = _("COOL");
 const u8 gContestMoveTypeBeautyText[] = _("BEAUTY");
@@ -452,6 +525,34 @@ const u8 gText_WorkedHardAsStandoutMon[] = _("C'était aussi bien que le\nPOKéM
 const u8 gText_JudgedLookedOnExpectantly[] = _("Le JUGE lance un regard\nintéressé.");
 const u8 gText_WorkedRatherWell[] = _("Il a plutôt bien réussi.");
 const u8 gText_WorkedLittleBetterThanUsual[] = _("C'était un peu mieux\nque d'habitude.");
+#elif SPANISH
+const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("¡Exhibición n.º {NAME_END}!\n¿Qué ataque vas a usar?");
+
+const u8 gText_AppealNumButItCantParticipate[] = _("¡Exhibición n.º {NAME_END}!\n¡Pero no puede participar!");
+
+const u8 gText_MonAppealedWithMove[] = _("¡{STR_VAR_1} se exhibe\ncon {STR_VAR_2}!");
+
+const u8 gText_OtherPokemonMadeMoves[] = _("Los otros POKéMON\nexhibieron sus ataques.{PAUSE 60}");
+
+const u8 gText_MonWasWatchingOthers[] = _("{STR_VAR_1} estaba\nmirando a los otros.{PAUSE 60}");
+
+const u8 gText_AllOutOfAppealTime[] = _("¡Se ha acabado el tiempo\nde exhibición!{PAUSE 60}");
+const u8 gText_Strvar1sStrvar3Move[] = _("¡Usa {STR_VAR_2} y\npotencia su {STR_VAR_3}!{PAUSE 60}");
+const u8 gText_TRICK[] = _("TRUCO");
+const u8 gText_SPECIAL[] = _("ESPECIAL");
+
+const u8 gText_ButAppealWasJammed[] = _("Pero han inhibido\nla exhibición.");
+const u8 gText_FollowedAnotherMonsLead[] = _("Sigue el ejemplo\nde otro POKéMON.");
+const u8 gText_ButItMessedUp[] = _("Pero se hizo un lío.");
+const u8 gText_WentBetterThanUsual[] = _("Ha funcionado mejor\nque otras veces.");
+const u8 gText_JudgeLookedAwayForSomeReason[] = _("El JUEZ se ha distraído\ncon algo.");
+const u8 gText_WorkedHardToBuildOnPastMistakes[] = _("Se ha esforzado mucho\npara no repetir errores.");
+const u8 gText_CantMakeAnyMoreMoves[] = _("No puede hacer\nmás movimientos.");
+const u8 gText_WorkedFrighteninglyWell[] = _("Funcionó de maravilla.");
+const u8 gText_WorkedHardAsStandoutMon[] = _("Lo hizo tan bien como\nel POKéMON en cabeza.");
+const u8 gText_JudgedLookedOnExpectantly[] = _("El JUEZ observa\nmuy interesado.");
+const u8 gText_WorkedRatherWell[] = _("Funcionó bastante bien.");
+const u8 gText_WorkedLittleBetterThanUsual[] = _("Funcionó un poco mejor\nque de costumbre.");
 #else // ENGLISH
 const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Appeal no. {NAME_END}!\nWhich move will be played?");
 
@@ -518,6 +619,13 @@ const u8 gText_MonCaughtALittleAttention[] = _("{STR_VAR_1} a un peu\nattiré l'
 const u8 gText_MonAttractedALotOfAttention[] = _("{STR_VAR_1} a beaucoup\nattiré l'attention.{PAUSE_UNTIL_PRESS}");
 const u8 gText_MonCommandedTotalAttention[] = _("{STR_VAR_1} a attiré\ntoute l'attention.{PAUSE_UNTIL_PRESS}");
 const u8 gText_MonHasntMadeItsAppeal[] = _("{STR_VAR_1} n'a pas fait\nsa démonstration.{PAUSE_UNTIL_PRESS}");
+#elif SPANISH
+const u8 gText_MonFailedToStandOutAtAll[] = _("{STR_VAR_1} no ha\ndestacado en absoluto...{PAUSE_UNTIL_PRESS}");
+const u8 gText_MonDidntStandOutVeryMuch[] = _("{STR_VAR_1} no ha\ndestacado mucho...{PAUSE_UNTIL_PRESS}");
+const u8 gText_MonCaughtALittleAttention[] = _("{STR_VAR_1} ha llamado\nalgo la atención.{PAUSE_UNTIL_PRESS}");
+const u8 gText_MonAttractedALotOfAttention[] = _("{STR_VAR_1} logró atraer\nmucho la atención.{PAUSE_UNTIL_PRESS}");
+const u8 gText_MonCommandedTotalAttention[] = _("{STR_VAR_1} ha logrado\natraer toda la atención.{PAUSE_UNTIL_PRESS}");
+const u8 gText_MonHasntMadeItsAppeal[] = _("{STR_VAR_1} no se ha\nexhibido.{PAUSE_UNTIL_PRESS}");
 #else // ENGLISH
 const u8 gText_MonFailedToStandOutAtAll[] = _("{STR_VAR_1} failed to\nstand out at all...{PAUSE_UNTIL_PRESS}");
 const u8 gText_MonDidntStandOutVeryMuch[] = _("{STR_VAR_1} didn't stand\nout very much...{PAUSE_UNTIL_PRESS}");
@@ -617,6 +725,33 @@ const u8 gText_StoodOutAsMuchAsMon[] = _("C'est aussi bien que\n{STR_VAR_1}.");
 const u8 gText_JammedAppealsMadeEvenLessNoticeable[] = _("Les démos bloquées\npassent inaperçues.");
 const u8 gText_EveryonesAppealsMadeSame[] = _("Toutes les démonstra-\ntions se ressemblent.");
 const u8 gText_Contest_AppealFullWorse[] = _("{STR_VAR_1} est plein.\nCela altère sa démo.");
+#elif SPANISH
+const u8 gText_AnticipationSwelledForMonsAppealNext2[] = _("El público espera ansioso\nel ataque de {STR_VAR_1}.");
+const u8 gText_Contest_JudgeSatisfied[] = _("El JUEZ ha quedado\nmuy satisfecho.");
+const u8 gText_EmptyContestString[] = _("");
+const u8 gText_JudgesViewsOnMonHeldFirm[] = _("La opinión del JUEZ sobre\n{STR_VAR_1} es firme.");
+const u8 gText_MonsXChangedPerceptions[] = _("La {STR_VAR_3} de {STR_VAR_1}\ncambió las percepciones.");
+const u8 gText_MonsAppealEffectWoreOff[] = _("El efecto de la exhibición\nde {STR_VAR_1} ha pasado.");
+const u8 gText_SpecialAppealsEffectWoreOff[] = _("El efecto de la exhibición\nespecial ha pasado.");
+const u8 gText_EveryonesAppealsMadeToLookSame[] = _("Las exhibiciones de todos\nparecieron la misma.");
+const u8 gText_CheapenedMonsAppeal[] = _("El movimiento de\n{STR_VAR_2} lució menos.");
+const u8 gText_CheapenedAppealOfThoseAhead[] = _("Deslució las exhibiciones\nde los otros.");
+const u8 gText_StoleAttentionAwayFromMon[] = _("Acaparó la atención\nde {STR_VAR_2}.");
+const u8 gText_CheapenedMonsAppeal2[] = _("Deslució el movimiento\nde {STR_VAR_2}.");
+const u8 gText_SeverelyCheapenedOtherAppeals[] = _("Deslució mucho las\notras exhibiciones.");
+const u8 gText_AnticipationSwelledForMonsAppealNext[] = _("El público espera ansioso\nel ataque de {STR_VAR_1}.");
+const u8 gText_CheapenedAppealOfThoseAhead2[] = _("Deslució las exhibiciones\nde los más aventajados.");
+const u8 gText_CheapenedJudgesFavoriteAppeal[] = _("Deslució el movimiento\nfavorito del JUEZ.");
+const u8 gText_AppealsOfOthersCheapenedByHalf[] = _("Los movimientos de los\notros lucen la mitad.");
+const u8 gText_StoodOutToMakeUpForBeingJammed[] = _("Se lució para compensar\nla inhibición anterior.");
+const u8 gText_CantParticipateInAppealsAnyMore[] = _("No puede seguir\nexhibiéndose.");
+const u8 gText_TouchedJudgeForFantasticAppeal[] = _("Su fantástica exhibición\nconmovió al JUEZ.");
+const u8 gText_AnticipationRoseForUpcomingAppeals[] = _("El público espera ansioso\nlas próximas exhibiciones.");
+const u8 gText_StoodOutAsMuchAsSpecialAppeals[] = _("Ha gustado tanto como\nuna exhibición especial.");
+const u8 gText_StoodOutAsMuchAsMon[] = _("Ha gustado tanto como\n{STR_VAR_1}.");
+const u8 gText_JammedAppealsMadeEvenLessNoticeable[] = _("Deslució aún más las\nexhibiciones inhibidas.");
+const u8 gText_EveryonesAppealsMadeSame[] = _("Los movimientos de todos\nresultaron iguales.");
+const u8 gText_Contest_AppealFullWorse[] = _("{STR_VAR_1} está lleno.\nEmpeoró su exhibición.");
 #else // ENGLISH
 const u8 gText_AnticipationSwelledForMonsAppealNext2[] = _("Anticipation swelled for\n{STR_VAR_1}'s appeal next.");
 const u8 gText_Contest_JudgeSatisfied[] = _("The JUDGE was very\nsatisfied.");
@@ -924,6 +1059,89 @@ const u8 gText_AttractedCrowdsAttention[] = _("Il a captivé la foule.{PAUSE 60}
 const u8 gText_CrowdContinuesToWatchMon[] = _("La foule continue de\nregarder {STR_VAR_3}.{PAUSE 60}");
 
 const u8 gText_MonsMoveIsIgnored[] = _("{STR_VAR_2} du\n{STR_VAR_1} est ignoré.{PAUSE 60}");
+#elif SPANISH
+const u8 gText_BecameMoreConsciousOfOtherMons[] = _("Está más atento a los\notros POKéMON.{PAUSE 60}");
+const u8 gText_MonCantMakeAnAppealAfterThis[] = _("{STR_VAR_1} no puede\nvolver a exhibirse.{PAUSE 60}");
+const u8 gText_SettledDownJustLittleBit[] = _("Se ha relajado\nun poco.{PAUSE 60}");
+const u8 gText_BecameObliviousToOtherMons[] = _("Los otros POKéMON\nignoran su presencia.{PAUSE 60}");
+const u8 gText_BecameLessAwareOfOtherMons[] = _("Se fija menos en los\notros POKéMON.{PAUSE 60}");
+const u8 gText_StoppedCaringAboutOtherMons[] = _("Ha dejado de preocuparse\npor los otros POKéMON.{PAUSE 60}");
+const u8 gText_TriedToStartleOtherMons[] = _("Intentó asustar a los\notros POKéMON.{PAUSE 60}");
+const u8 gText_TriedToDazzleOthers[] = _("Intentó deslumbrar a los\notros POKéMON.{PAUSE 60}");
+const u8 gText_JudgeLookedAwayFromMon[] = _("El JUEZ desvió la mirada\nde {STR_VAR_1}.{PAUSE 60}");
+const u8 gText_TriedToUnnerveNextMon[] = _("Intentó poner nervioso al\nsiguiente POKéMON.{PAUSE 60}");
+const u8 gText_MonBecameNervous[] = _("{STR_VAR_1} se ha puesto\nnervioso.{PAUSE 60}");
+const u8 gText_AppealTriedToUnnerveWaitingMons[] = _("Intentó intranquilizar a\nlos POKéMON siguientes.{PAUSE 60}");
+const u8 gText_TauntedMonsDoingWell[] = _("Se burló de los que\nestán haciéndolo bien.{PAUSE 60}");
+const u8 gText_MonRegainedItsForm[] = _("{STR_VAR_1} recuperó su\nforma.{PAUSE 60}");
+const u8 gText_TriedToJamMonDoingWell[] = _("Intentó inhibir a los que\nestán haciéndolo bien.{PAUSE 60}");
+const u8 gText_StandoutMonHustledEvenMore[] = _("{STR_VAR_1}, ya en cabeza,\ndestacó aún más.{PAUSE 60}");
+const u8 gText_LargelyUnnoticedMonWorkedHard[] = _("El ignorado {STR_VAR_1}\nse ha esforzado mucho.{PAUSE 60}");
+const u8 gText_WorkedAsMuchAsMonBefore[] = _("Se esforzó igual que los\nPOKéMON anteriores.{PAUSE 60}");
+const u8 gText_MonsAppealDidNotGoWell[] = _("El ataque de {STR_VAR_1}\nno funcionó bien.{PAUSE 60}");
+const u8 gText_WorkedAsMuchAsPrecedingMon[] = _("Se esforzó tanto como los\nPOKéMON anteriores.{PAUSE 60}");
+const u8 gText_MonsAppealDidNotGoWell2[] = _("El ataque de {STR_VAR_1}\nno funcionó bien.{PAUSE 60}");
+const u8 gText_MonsAppealDidNotGoWell3[] = _("El ataque de {STR_VAR_1}\nno se vio muy bien.{PAUSE 60}");
+const u8 gText_MonsAppealWentSlightlyWell[] = _("El ataque de {STR_VAR_1}\nfuncionó algo.{PAUSE 60}");
+const u8 gText_MonsAppealWentPrettyWell[] = _("El ataque de {STR_VAR_1}\nfuncionó bastante bien.{PAUSE 60}");
+const u8 gText_MonsAppealWentExcellently[] = _("El ataque de {STR_VAR_1}\nfuncionó de maravilla.{PAUSE 60}");
+const u8 gText_MonsAppealWasDud[] = _("El ataque de {STR_VAR_1}\nfue un fracaso.{PAUSE 60}");
+const u8 gText_MonsAppealDidNotWorkVeryWell[] = _("El ataque de {STR_VAR_1}\nno funcionó muy bien.{PAUSE 60}");
+const u8 gText_MonsAppealWentSlightlyWell2[] = _("El ataque de {STR_VAR_1}\nfuncionó algo.{PAUSE 60}");
+const u8 gText_MonsAppealWentPrettyWell2[] = _("El ataque de {STR_VAR_1}\nfuncionó bastante bien.{PAUSE 60}");
+const u8 gText_MonsAppealWentVeryWell[] = _("El ataque de {STR_VAR_1}\nfuncionó muy bien.{PAUSE 60}");
+const u8 gText_MonsAppealWentExcellently2[] = _("El ataque de {STR_VAR_1}\nfuncionó de maravilla.{PAUSE 60}");
+const u8 gText_SameTypeAsOneBeforeGood[] = _("El tipo es igual que el del\nPOKéMON anterior. ¡Bien!{PAUSE 60}");
+const u8 gText_NotSameTypeAsOneBeforeGood[] = _("Es de distinto tipo al del\nPOKéMON anterior. ¡Bien!{PAUSE 60}");
+const u8 gText_StoodOutMuchMoreThanMonBefore[] = _("Ha gustado mucho más que\nel del POKéMON anterior.{PAUSE 60}");
+const u8 gText_DidntDoAsWellAsMonBefore[] = _("No ha gustado tanto como\nel del POKéMON anterior.{PAUSE 60}");
+const u8 gText_MonsConditionRoseAboveUsual[] = _("La forma de {STR_VAR_1}\naumenta de forma inusual.{PAUSE 60}");
+const u8 gText_MonsHotStatusMadeGreatAppeal[] = _("¡Gran exhibición gracias\nal estado de {STR_VAR_1}!{PAUSE 60}");
+const u8 gText_MovedUpInLineForNextAppeal[] = _("Se exhibirá antes en\nel turno siguiente.{PAUSE 60}");
+const u8 gText_MovedBackInLineForNextAppeal[] = _("Se exhibirá más tarde\nen el turno siguiente.{PAUSE 60}");
+const u8 gText_ScrambledUpOrderForNextTurn[] = _("Ha alterado el orden del\nturno siguiente.{PAUSE 60}");
+
+const u8 gText_JudgeLookedAtMonExpectantly[] = _("El JUEZ miró a {STR_VAR_1}\ninteresado.{PAUSE 60}");
+
+const u8 gText_AppealComboWentOverWell[] = _("El combo de exhibición\nfuncionó bien.{PAUSE 60}");
+
+const u8 gText_AppealComboWentOverVeryWell[] = _("El combo de exhibición\nfuncionó muy bien.{PAUSE 60}");
+
+const u8 gText_AppealComboWentOverExcellently[] = _("El combo de exhibición\nfuncionó de maravilla.{PAUSE 60}");
+const u8 gText_MonManagedToAvertGaze[] = _("{STR_VAR_1} consiguió\ndesviar la mirada.{PAUSE 60}");
+const u8 gText_MonManagedToAvoidSeeingIt[] = _("{STR_VAR_1} consiguió\nevitar verlo.{PAUSE 60}");
+const u8 gText_MonIsntFazedByThatSortOfThing[] = _("Esto no ha afectado\na {STR_VAR_1}.{PAUSE 60}");
+const u8 gText_MonBecameALittleDistracted[] = _("{STR_VAR_1} se distrajo\nun poco.{PAUSE 60}");
+const u8 gText_TriedToStartleOtherPokemon[] = _("Intentó asustar a los\notros POKéMON.{PAUSE 60}");
+const u8 gText_MonLookedDownOutOfDistraction[] = _("{STR_VAR_1} miró hacia\nabajo distraído.{PAUSE 60}");
+const u8 gText_MonTurnedBackOutOfDistraction[] = _("{STR_VAR_1} se giró\ndistraído.{PAUSE 60}");
+const u8 gText_MonCouldntHelpUtteringCry[] = _("{STR_VAR_1} no pudo\nevitar dar un grito.{PAUSE 60}");
+const u8 gText_MonCouldntHelpLeapingUp[] = _("{STR_VAR_1} no pudo\nevitar dar un salto.{PAUSE 60}");
+const u8 gText_MonTrippedOutOfDistraction[] = _("{STR_VAR_1}, distraído,\ntropezó y se cayó.{PAUSE 60}");
+
+const u8 gText_MonWasTooNervousToMove[] = _("{STR_VAR_1} no se pudo\nmover de puro nervio.{PAUSE 60}");
+const u8 gText_ButItMessedUp2[] = _("Pero se hizo un lío.{PAUSE 60}");
+const u8 gText_ButItFailedToMakeTargetNervous[] = _("Pero no consiguió poner\nnervioso a su adversario.{PAUSE 60}");
+const u8 gText_ButItFailedToMakeAnyoneNervous[] = _("Pero no consiguió poner\na nadie nervioso.{PAUSE 60}");
+const u8 gText_ButItWasIgnored[] = _("Pero fue ignorado.{PAUSE 60}");
+const u8 gText_CouldntImproveItsCondition[] = _("Pero no pudo mejorar\nsu forma.{PAUSE 60}");
+const u8 gText_BadConditionResultedInWeakAppeal[] = _("Su exhibición fue mala\ndebido a su baja forma.{PAUSE 60}");
+const u8 gText_MonWasUnaffected[] = _("{STR_VAR_1} no se vio\nafectado.{PAUSE 60}");
+
+const u8 gText_RepeatedAppeal[] = _("{STR_VAR_1} decepcionó al\nrepetir su exhibición.{PAUSE 60}");
+
+const u8 gText_MonsXWentOverGreat[] = _("{STR_VAR_3} de\n{STR_VAR_1} fue increíble.{PAUSE 60}");
+
+const u8 gText_MonsXDidntGoOverWell[] = _("{STR_VAR_3} de\n{STR_VAR_1} no funcionó.{PAUSE 60}");
+
+const u8 gText_MonsXGotTheCrowdGoing[] = _("¡{STR_VAR_3} de\n{STR_VAR_1} hizo furor!{PAUSE 60}");
+
+const u8 gText_MonCantAppealNextTurn[] = _("{STR_VAR_1} no puede usar\nel próximo turno.{PAUSE 60}");
+const u8 gText_AttractedCrowdsAttention[] = _("Atrajo la atención\ndel público.{PAUSE 60}");
+
+const u8 gText_CrowdContinuesToWatchMon[] = _("El público sigue\nobservando a {STR_VAR_3}.{PAUSE 60}");
+
+const u8 gText_MonsMoveIsIgnored[] = _("{STR_VAR_2} de\n{STR_VAR_1} fue ignorado.{PAUSE 60}");
 #else // ENGLISH
 const u8 gText_BecameMoreConsciousOfOtherMons[] = _("It became more conscious\nof the other POKéMON.{PAUSE 60}");
 const u8 gText_MonCantMakeAnAppealAfterThis[] = _("{STR_VAR_1} can't make an\nappeal after this.{PAUSE 60}");
@@ -1110,6 +1328,22 @@ const u8 gText_Contest_Beauty[] = _("BEAUTE");
 const u8 gText_Contest_Cuteness[] = _("GRACE");
 const u8 gText_Contest_Smartness[] = _("INTEL.");
 const u8 gText_Contest_Toughness[] = _("ROBUSTESSE");
+#elif SPANISH
+const u8 gText_Contest_Shyness[] = _("timidez");
+
+const u8 gText_Contest_Anxiety[] = _("ansiedad");
+
+const u8 gText_Contest_Laziness[] = _("pereza");
+
+const u8 gText_Contest_Hesitancy[] = _("indecisión");
+
+const u8 gText_Contest_Fear[] = _("miedo");
+
+const u8 gText_Contest_Coolness[] = _("El carisma");
+const u8 gText_Contest_Beauty[] = _("La belleza");
+const u8 gText_Contest_Cuteness[] = _("La dulzura");
+const u8 gText_Contest_Smartness[] = _("El ingenio");
+const u8 gText_Contest_Toughness[] = _("La dureza");
 #else // ENGLISH
 const u8 gText_Contest_Shyness[] = _("shyness");
 
@@ -1178,6 +1412,20 @@ const u8 gText_SmartMove[] = _("Cap. INTEL.");
 const u8 gText_ToughMove[] = _("Cap. ROBUS.");
 
 const u8 gText_3QuestionMarks[] = _("???");
+#elif SPANISH
+const u8 gText_Tension[] = _("TENSIÓN:");
+
+const u8 gText_CoolMove[] = _("Mov. CARISMA");
+
+const u8 gText_BeautyMove[] = _("Mov. BELLEZA");
+
+const u8 gText_CuteMove[] = _("Mov. DULZURA");
+
+const u8 gText_SmartMove[] = _("Mov. INGENIO");
+
+const u8 gText_ToughMove[] = _("Mov. DUREZA");
+
+const u8 gText_3QuestionMarks[] = _("(?)");
 #else // ENGLISH
 const u8 gText_Tension[] = _("TENSION:");
 
@@ -1236,6 +1484,17 @@ const u8 gTest_MissedTurn[] = _("Tour manqué");
 const u8 gText_LinkStandby4[] = _("Connexion...");
 const u8 gText_ContestColorWhite2[] = _("{COLOR WHITE2}");
 const u8 gText_WinnerIsPlayersMonCongrats[] = _("Le vainqueur est\n{STR_VAR_2} de {STR_VAR_1}! Bravo!");
+#elif SPANISH
+// unused?
+const u8 gText_Contest_Rank[] = _("NIVEL");
+
+const u8 gText_Contest_HighlightTransparent_ColorMagenta[] = _("{HIGHLIGHT TRANSPARENT}{COLOR MAGENTA} ");
+
+const u8 gTest_MissedTurn[] = _("Turno perdido");
+
+const u8 gText_LinkStandby4[] = _("Conectando...");
+const u8 gText_ContestColorWhite2[] = _("{COLOR WHITE2}");
+const u8 gText_WinnerIsPlayersMonCongrats[] = _("¡Ha ganado {STR_VAR_2}, de {STR_VAR_1}!\n¡Enhorabuena!");
 #else // ENGLISH
 // unused?
 const u8 gText_Contest_Rank[] = _("RANK");

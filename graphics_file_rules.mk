@@ -128,6 +128,9 @@ $(TYPESGFXDIR)/italian/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/italian/%.4bpp)
 $(TYPESGFXDIR)/french/move_types.4bpp: $(foreach type,$(types),$(TYPESGFXDIR)/$(if $(filter normal poison mystery electric dragon,$(type)),,french/)$(type).4bpp) $(contest_types:%=$(TYPESGFXDIR)/french/contest_%.4bpp)
 	@cat $^ >$@
 
+$(TYPESGFXDIR)/spanish/move_types.4bpp: $(foreach type,$(types),$(TYPESGFXDIR)/$(if $(filter normal,$(type)),,spanish/)$(type).4bpp) $(contest_types:%=$(TYPESGFXDIR)/spanish/contest_%.4bpp)
+	@cat $^ >$@
+
 $(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal \
                                   $(TYPESGFXDIR)/move_types_2.gbapal \
                                   $(TYPESGFXDIR)/move_types_3.gbapal

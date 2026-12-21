@@ -243,6 +243,25 @@ const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] =
     [TYPE_ICE] = _("GLACE"),
     [TYPE_DRAGON] = _("DRAGON"),
     [TYPE_DARK] = _("TENEBR"),
+#elif SPANISH
+    [TYPE_NORMAL] = _("NORMAL"),
+    [TYPE_FIGHTING] = _("LUCHA"),
+    [TYPE_FLYING] = _("VOLAD."),
+    [TYPE_POISON] = _("VENENO"),
+    [TYPE_GROUND] = _("TIERRA"),
+    [TYPE_ROCK] = _("ROCA"),
+    [TYPE_BUG] = _("BICHO"),
+    [TYPE_GHOST] = _("FANT."),
+    [TYPE_STEEL] = _("ACERO"),
+    [TYPE_MYSTERY] = _("(?)"),
+    [TYPE_FIRE] = _("FUEGO"),
+    [TYPE_WATER] = _("AGUA"),
+    [TYPE_GRASS] = _("PLANTA"),
+    [TYPE_ELECTRIC] = _("ELÉCT."),
+    [TYPE_PSYCHIC] = _("PSÍQ."),
+    [TYPE_ICE] = _("HIELO"),
+    [TYPE_DRAGON] = _("DRAGÓN"),
+    [TYPE_DARK] = _("SINIE."),
 #else
     [TYPE_NORMAL] = _("NORMAL"),
     [TYPE_FIGHTING] = _("FIGHT"),
@@ -331,6 +350,8 @@ const struct TrainerMoney gTrainerMoneyTable[] =
 #include "data/text/italian/abilities.h"
 #elif FRENCH
 #include "data/text/french/abilities.h"
+#elif SPANISH
+#include "data/text/spanish/abilities.h"
 #else
 #include "data/text/abilities.h"
 #endif

@@ -634,6 +634,8 @@ ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 #include "data/pokemon/italian/pokedex_text.h"
 #elif FRENCH
 #include "data/pokemon/french/pokedex_text.h"
+#elif SPANISH
+#include "data/pokemon/spanish/pokedex_text.h"
 #else // ENGLISH
 #include "data/pokemon/pokedex_text.h"
 #endif
@@ -2538,7 +2540,7 @@ static void CreateInterfaceSprites(u8 page)
     StartSpriteAnim(&gSprites[spriteId], 2);
     gSprites[spriteId].data[2] = 0x80;
 
-    spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, LANG_VAL(48, 64, 48, 48), 158, 0);
+    spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, LANG_VAL(48, 64, 48, 48, 48), 158, 0);
     StartSpriteAnim(&gSprites[spriteId], 1);
 
     spriteId = CreateSprite(&sRotatingPokeBallSpriteTemplate, 0, DISPLAY_HEIGHT / 2, 2);
@@ -2827,7 +2829,7 @@ static u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId)
 #define MEASUREMENT_LEFT 16
 #endif
 
-#if ENGLISH || ITALIAN
+#if ENGLISH || ITALIAN || SPANISH
 #define CATEGORY_LEFT (11)
 #else
 #define CATEGORY_LEFT (16)
@@ -4008,7 +4010,7 @@ static void PrintMonCategoryText(const u8 *categoryName, u8 left, u8 top)
 {
     u8 str[32];
     u8 i;
-#if ITALIAN
+#if ITALIAN || SPANISH
     u8 pos;
     i = 0;
     pos = 0;

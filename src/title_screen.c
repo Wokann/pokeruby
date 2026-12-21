@@ -53,6 +53,12 @@ enum {
 #else
 #define VERSION_BANNER_LEFT_X 97
 #endif
+#elif SPANISH
+#ifdef SAPPHIRE
+#define VERSION_BANNER_LEFT_X 104
+#else
+#define VERSION_BANNER_LEFT_X 105
+#endif
 #else
 #define VERSION_BANNER_LEFT_X 108
 #endif
@@ -380,9 +386,9 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 #endif
 
 #ifdef SAPPHIRE
-#define PLTT_BUFFER_INDEX LANG_VAL(26, 9, 8, 9)
+#define PLTT_BUFFER_INDEX LANG_VAL(26, 9, 8, 24, 9)
 #else
-#define PLTT_BUFFER_INDEX LANG_VAL(21, 29, 22, 21)
+#define PLTT_BUFFER_INDEX LANG_VAL(21, 29, 22, 24, 21)
 #endif
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)

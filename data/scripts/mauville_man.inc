@@ -109,10 +109,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_TeachWord::
 .ifdef FRENCH
 	.include "data/text/french/mauville_man_trader.inc"
 .else
+.ifdef SPANISH
+	.include "data/text/spanish/mauville_man_trader.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man_trader.inc"
 .else
 	.include "data/text/mauville_man_trader.inc"
+.endif
 .endif
 .endif
 .endif
@@ -205,10 +209,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor::
 .ifdef FRENCH
 	.include "data/text/french/mauville_man_storyteller.inc"
 .else
+.ifdef SPANISH
+	.include "data/text/spanish/mauville_man_storyteller.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man_storyteller.inc"
 .else
 	.include "data/text/mauville_man_storyteller.inc"
+.endif
 .endif
 .endif
 .endif
@@ -290,10 +298,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory:
 .ifdef FRENCH
 	.include "data/text/french/mauville_man_giddy.inc"
 .else
+.ifdef SPANISH
+	.include "data/text/spanish/mauville_man_giddy.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man_giddy.inc"
 .else
 	.include "data/text/mauville_man_giddy.inc"
+.endif
 .endif
 .endif
 .endif
@@ -348,10 +360,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales::
 .ifdef FRENCH
 	.include "data/text/french/mauville_man.inc"
 .else
+.ifdef SPANISH
+	.include "data/text/spanish/mauville_man.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man.inc"
 .else
 	.include "data/text/mauville_man.inc"
+.endif
 .endif
 .endif
 .endif

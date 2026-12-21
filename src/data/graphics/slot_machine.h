@@ -27,6 +27,8 @@ const u8 gSlotMachineReelSymbol6Tiles[] = INCGFX_U8("graphics/slot_machine/reel_
 const u8 gSlotMachineReelSymbol7Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/italian/7.png", ".4bpp");
 #elif FRENCH
 const u8 gSlotMachineReelSymbol7Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/french/7.png", ".4bpp");
+#elif SPANISH
+const u8 gSlotMachineReelSymbol7Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/spanish/7.png", ".4bpp");
 #else
 const u8 gSlotMachineReelSymbol7Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/7.png", ".4bpp");
 #endif

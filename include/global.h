@@ -39,17 +39,20 @@
 #endif // IDE support
 
 #if FRENCH
-#define LANG_VAL(_english, _french, _italian, _german) (_french)
-#define LANGUAGE_STRING(_english, _french, _italian, _german) _(_french)
+#define LANG_VAL(_english, _french, _italian, _spanish, _german) (_french)
+#define LANGUAGE_STRING(_english, _french, _italian, _spanish, _german) _(_french)
 #elif ITALIAN
-#define LANG_VAL(_english, _french, _italian, _german) (_italian)
-#define LANGUAGE_STRING(_english, _french, _italian, _german) _(_italian)
+#define LANG_VAL(_english, _french, _italian, _spanish, _german) (_italian)
+#define LANGUAGE_STRING(_english, _french, _italian, _spanish, _german) _(_italian)
+#elif SPANISH
+#define LANG_VAL(_english, _french, _italian, _spanish, _german) (_spanish)
+#define LANGUAGE_STRING(_english, _french, _italian, _spanish, _german) _(_spanish)
 #elif GERMAN
-#define LANG_VAL(_english, _french, _italian, _german) (_german)
-#define LANGUAGE_STRING(_english, _french, _italian, _german) _(_german)
+#define LANG_VAL(_english, _french, _italian, _spanish, _german) (_german)
+#define LANGUAGE_STRING(_english, _french, _italian, _spanish, _german) _(_german)
 #else //ENGLISH
-#define LANG_VAL(_english, _french, _italian, _german) (_english)
-#define LANGUAGE_STRING(_english, _french, _italian, _german) _(_english)
+#define LANG_VAL(_english, _french, _italian, _spanish, _german) (_english)
+#define LANGUAGE_STRING(_english, _french, _italian, _spanish, _german) _(_english)
 #endif
 
 // For debug menu translations.

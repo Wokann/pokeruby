@@ -505,7 +505,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     u8 labelText[72];
     const u8 *category;
     u8 srcIndex;
-#if ITALIAN || FRENCH
+#if ITALIAN || FRENCH || SPANISH
     u8 *dst;
     const u8 categoryRow = 2;
 #else
@@ -534,7 +534,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     species = GetStarterPokemon(selection);
     category = GetPokedexCategoryName(SpeciesToNationalPokedexNum(species));
     AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
-#if ITALIAN || FRENCH
+#if ITALIAN || FRENCH || SPANISH
     labelText[5] = EXT_CTRL_CODE_BEGIN;
     labelText[6] = EXT_CTRL_CODE_CLEAR;
     labelText[7] = 0;
@@ -581,7 +581,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
 
     //Copy Pokemon name to label
-    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], LANG_VAL(0x6B, 0x70, 0x70, 0x70), LANG_VAL(1, 2, 2, 2));
+    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], LANG_VAL(0x6B, 0x70, 0x70, 0x70, 0x70), LANG_VAL(1, 2, 2, 2, 2));
     Menu_PrintText(
         labelText,
         sStarterLabelCoords[selection][0],

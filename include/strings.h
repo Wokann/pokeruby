@@ -139,8 +139,10 @@ extern const u8 gText_EmptyString2[];
 extern const u8 gText_IsThisTheCorrectTime[];
 #if ITALIAN
 extern const u8 gText_TrainerClassSchoolKidFemale[];
+#elif SPANISH
+extern const u8 gText_TrainerClassRivalFemale[];
 #endif
-#if ITALIAN
+#if ITALIAN || SPANISH
 extern const u8 gText_TrainerClassLeaderPair[];
 #endif
 extern const u8 gText_PkmnFainted_FldPsn[];

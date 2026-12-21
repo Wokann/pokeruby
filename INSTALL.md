@@ -508,6 +508,7 @@ make sapphire_rev2
 | Italian | 1.1 | `ruby_it_rev1` | `sapphire_it_rev1` |
 | French | 1.0 | `ruby_fr` | `sapphire_fr` |
 | French | 1.1 | `ruby_fr_rev1` | `sapphire_fr_rev1` |
+| Spanish | 1.0 | `ruby_es` | `sapphire_es` |
 
 # Building guidance
 
@@ -550,7 +551,7 @@ For example, to check English Sapphire Rev2, run:
 make compare_sapphire_rev2
 ```
 
-To build and verify all 22 ROMs, run:
+To build and verify all 24 ROMs, run:
 
 ```bash
 make compare_all

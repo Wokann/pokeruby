@@ -269,6 +269,10 @@ static const u8 sJPText_Yoshinori[10] = _("ヨシノリ"); // Yoshinori (Matsuda
 static const u8 sText_2Pok[] = _("Pok2");
 static const u8 sText_3Pok[] = _("Pok3");
 static const u8 sText_4Pok[] = _("Pok4");
+#elif SPANISH
+static const u8 sText_2Pok[] = _("2 Pok");
+static const u8 sText_3Pok[] = _("3 Pok");
+static const u8 sText_4Pok[] = _("4 Pok");
 #else
 static const u8 sText_2Pok[] = _("2Pok");
 static const u8 sText_3Pok[] = _("3Pok");
@@ -297,6 +301,10 @@ static const u8 sText_Lassie[] = _("MILLO");
 static const u8 sText_Mister[] = _("PAPY");
 static const u8 sText_Laddie[] = _("GAMIN");
 static const u8 sText_Lassie[] = _("GAMINE");
+#elif SPANISH
+static const u8 sText_Mister[] = _("SEÑOR");
+static const u8 sText_Laddie[] = _("CHICO");
+static const u8 sText_Lassie[] = _("CHICA");
 #else // GERMAN
 static const u8 sText_Mister[] = _("OPI");
 static const u8 sText_Laddie[] = _("KUMPEL");

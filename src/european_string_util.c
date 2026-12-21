@@ -38,15 +38,27 @@ const u8 *GetLocalizedSchoolKidTrainerClassName(u8 gender)
 
 const u8 *GetLocalizedRivalTrainerClassName(u8 gender)
 {
+#if SPANISH
+    const u8 *name;
+    if (gender == MALE)
+    {
+        gender = TRAINER_CLASS_RIVAL;
+        name = gTrainerClassNames[gender];
+    }
+    else
+        name = gText_TrainerClassRivalFemale;
+    return name;
+#else
     if (gender)
         gender++;
     gender = TRAINER_CLASS_RIVAL;
     return gTrainerClassNames[gender];
+#endif
 }
 
 const u8 *GetLocalizedLeaderTrainerClassName(u8 gender)
 {
-#if ITALIAN
+#if ITALIAN || SPANISH
     const u8 *name;
     if (gender == MALE)
     {
@@ -121,7 +133,7 @@ const u8 *GetLocalizedTrainerClassName(s32 trainerSource, u32 trainerId)
     return name;
 }
 
-#if FRENCH
+#if FRENCH || SPANISH
 static void SwapTrainerClassAndName(void)
 {
     u32 i = 0;
@@ -156,7 +168,7 @@ static void SwapTrainerClassAndName(void)
 
 const u8 *GetLocalizedBattleString(u16 stringId, const u8 *battleString)
 {
-#if FRENCH
+#if FRENCH || SPANISH
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) || (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
     {
         if (gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_TEAM_AQUA

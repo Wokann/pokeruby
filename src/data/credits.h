@@ -64,10 +64,10 @@ enum
 };
 
 #if !ENGLISH
-static const u8 sCreditsText_PkmnRubyVersion[] = LANGUAGE_STRING("", "POKéMON VERSION RUBIS", "POKéMON VERSIONE RUBINO", "POKéMON RUBIN-EDITION");
-static const u8 sCreditsText_PkmnSapphireVersion[] = LANGUAGE_STRING("", "POKéMON VERSION SAPHIR", "POKéMON VERSIONE ZAFFIRO", "POKéMON SAPHIR-EDITION");
+static const u8 sCreditsText_PkmnRubyVersion[] = LANGUAGE_STRING("", "POKéMON VERSION RUBIS", "POKéMON VERSIONE RUBINO", "POKéMON EDICIÓN RUBÍ", "POKéMON RUBIN-EDITION");
+static const u8 sCreditsText_PkmnSapphireVersion[] = LANGUAGE_STRING("", "POKéMON VERSION SAPHIR", "POKéMON VERSIONE ZAFFIRO", "POKéMON EDICIÓN ZAFIRO", "POKéMON SAPHIR-EDITION");
 #endif
-static const u8 sCreditsText_Credits[] = LANGUAGE_STRING("{PALETTE 9}Credits", "{PALETTE 9}Crédits", "{PALETTE 9}Riconoscimenti", "{PALETTE 9}Credits");
+static const u8 sCreditsText_Credits[] = LANGUAGE_STRING("{PALETTE 9}Credits", "{PALETTE 9}Crédits", "{PALETTE 9}Riconoscimenti", "{PALETTE 9}Créditos", "{PALETTE 9}Credits");
 static const u8 sCreditsText_ExecutiveDirector[] = _("{PALETTE 9}Executive Director");
 static const u8 sCreditsText_Director[] = _("{PALETTE 9}Director");
 static const u8 sCreditsText_ArtDirector[] = _("{PALETTE 9}Art Director");
@@ -99,7 +99,7 @@ static const u8 sCreditsText_InfoSupervisors[] = _("{PALETTE 9}Information Super
 static const u8 sCreditsText_TaskManagers[] = _("{PALETTE 9}Task Managers");
 static const u8 sCreditsText_BrailleCodeCheck[] = _("{PALETTE 9}Braille Code Check");
 #if !ENGLISH
-static const u8 sCreditsText_VersionCoordinators[] = LANGUAGE_STRING("", "{PALETTE 9}French Version Coordinators", "{PALETTE 9}Italian Version Coordinators", "{PALETTE 9}German Version Coordinators");
+static const u8 sCreditsText_VersionCoordinators[] = LANGUAGE_STRING("", "{PALETTE 9}French Version Coordinators", "{PALETTE 9}Italian Version Coordinators", "{PALETTE 9}Spanish Version Coordinators", "{PALETTE 9}German Version Coordinators");
 static const u8 sCreditsText_Translators[] = _("{PALETTE 9}Translators");
 #else
 static const u8 sCreditsText_EnglishVersion[] = _("{PALETTE 9}English Version Coordinators");
@@ -224,9 +224,9 @@ static const u8 sCreditsText_EuropeanBlindUnion[] = _("European Blind Union");
 #if !ENGLISH
 static const u8 sCreditsText_NaokoSaeki[] = _("Naoko Saeki");
 static const u8 sCreditsText_KayoSadahisa[] = _("Kayo Sadahisa");
-static const u8 sCreditsText_VersionCoordinator1[] = LANGUAGE_STRING("", "Pierre Sanchez", "Andrea Salvi", "Daniel Schäfers");
-static const u8 sCreditsText_VersionCoordinator2[] = LANGUAGE_STRING("", "Angélique Blanchemaison", "Elena Nardo", "Martina Deimel");
-static const u8 sCreditsText_VersionCoordinator3[] = LANGUAGE_STRING("", "Sabrina Bretant", "Giovanna Prati", "Andrea Jähn");
+static const u8 sCreditsText_VersionCoordinator1[] = LANGUAGE_STRING("", "Pierre Sanchez", "Andrea Salvi", "Sofía Marín Aguilar-Galindo", "Daniel Schäfers");
+static const u8 sCreditsText_VersionCoordinator2[] = LANGUAGE_STRING("", "Angélique Blanchemaison", "Elena Nardo", "Palma Sánchez de Moya Rodríguez", "Martina Deimel");
+static const u8 sCreditsText_VersionCoordinator3[] = LANGUAGE_STRING("", "Sabrina Bretant", "Giovanna Prati", "Miguel López Genicio", "Andrea Jähn");
 static const u8 sCreditsText_AngelVictoria[] = _("Ángel Victoria");
 static const u8 sCreditsText_MatthewMawer[] = _("Matthew Mawer");
 static const u8 sCreditsText_AlessioDanieli[] = _("Alessio Danieli");

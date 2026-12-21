@@ -350,6 +350,8 @@ struct DigitalDisplaySprite
 
 #if GERMAN
 #define SLOTMACHINE_GFX_TILES 236
+#elif SPANISH
+#define SLOTMACHINE_GFX_TILES 232
 #else
 #define SLOTMACHINE_GFX_TILES 233
 #endif

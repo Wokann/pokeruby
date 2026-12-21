@@ -1110,7 +1110,7 @@ static void PrintAllOnCardFront(void)
     buffer = gStringVar1;
     StringCopy(buffer, sData->trainerCard.playerName);
     ConvertInternationalString(buffer, sData->language);
-    Menu_PrintText(buffer, 7, 5);
+    Menu_PrintText(buffer, LANG_VAL(7, 7, 7, 9, 7), 5);
 
     PrintIdOnCard();
     PrintMoneyOnCard();
@@ -1261,7 +1261,7 @@ static void PrintLinkBattleResultsOnCard(void)
     if (sData->hasLinkResults)
     {
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleWins);
-        MenuPrint_RightAligned(buffer, LANG_VAL(22, 20, 20, 22), 7);
+        MenuPrint_RightAligned(buffer, LANG_VAL(22, 20, 20, 22, 22), 7);
 
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleLosses);
         MenuPrint_RightAligned(buffer, 28, 7);
@@ -1281,10 +1281,10 @@ static void PrintBattleFacilityStringOnCard(void)
     if (sData->hasBattleTowerWins)
     {
         AlignInt2InMenuWindow(buffer, sData->trainerCard.battleTowerWins, 24, 1);
-        Menu_PrintTextPixelCoords(buffer, 112, 120, 0);
+        Menu_PrintTextPixelCoords(buffer, LANG_VAL(112, 112, 112, 104, 112), 120, 0);
 
         AlignInt2InMenuWindow(buffer, sData->trainerCard.battleTowerStraightWins, 24, 1);
-        Menu_PrintTextPixelCoords(buffer, LANG_VAL(149, 157, 149, 149), 120, 0);
+        Menu_PrintTextPixelCoords(buffer, LANG_VAL(149, 157, 149, 144, 149), 120, 0);
     }
 }
 

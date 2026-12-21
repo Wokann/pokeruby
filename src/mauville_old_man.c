@@ -54,6 +54,13 @@ static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS] =
     EC_WORD_MOOD,
     EC_WORD_SWEETS,
     EC_WORD_VORACIOUS,
+#elif SPANISH
+    EC_WORD_JUST,
+    EC_WORD_SISTER,
+    EC_WORD_IS_IT_QUES,
+    EC_WORD_SWEETS,
+    EC_WORD_LALALA,
+    EC_WORD_HIYAH,
 #endif
 };
 

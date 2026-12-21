@@ -2090,7 +2090,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 
 static const u8 sKeyboardCharacters[KBPAGE_COUNT][KBROW_COUNT][20] =
 {
-#if ENGLISH || ITALIAN
+#if ENGLISH || ITALIAN || SPANISH
     [KBPAGE_LETTERS_UPPER] = {
         _(" A B C  D E F    . "),
         _(" G H I  J K L    , "),
