@@ -64,7 +64,7 @@ static void TryPutFishingAdviceOnAir(void);
 static void ResolveWorldOfMastersShow(u16 days);
 static void TryPutWorldOfMastersOnAir(void);
 static void TryPutRandomPokeNewsOnAir(void);
-static s8 GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews);
+static s8 GetFirstEmptyPokeNewsSlot(PokeNews *pokeNews);
 static void ClearPokeNews(void);
 static void ClearPokeNewsBySlot(u8 i);
 static u8 FindAnyPokeNewsOnTheAir(void);
@@ -103,10 +103,10 @@ static void DeactivateShow(u8 showIdx);
 static void DeactivateShowIfNotSeenSpecies(u16 species, u8 showIdx);
 static void DeactivateGameCompleteShowsIfNotUnlocked(void);
 static void DeleteExcessMixedShows(void);
-static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct PokeNews player2[POKE_NEWS_COUNT], struct PokeNews player3[POKE_NEWS_COUNT], struct PokeNews player4[POKE_NEWS_COUNT]);
-static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struct PokeNews *src[POKE_NEWS_COUNT]);
-static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 slot);
-static s8 GetPokeNewsSlotIfActive(struct PokeNews *pokeNews, u8 idx);
+static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2[POKE_NEWS_COUNT], PokeNews player3[POKE_NEWS_COUNT], PokeNews player4[POKE_NEWS_COUNT]);
+static void InitTryMixPokeNewsShow(PokeNews *dest[POKE_NEWS_COUNT], PokeNews *src[POKE_NEWS_COUNT]);
+static bool8 TryMixPokeNewsShow(PokeNews *dest, PokeNews *src, s8 slot);
+static s8 GetPokeNewsSlotIfActive(PokeNews *pokeNews, u8 idx);
 static void ClearInvalidPokeNews(void);
 static void ClearPokeNewsIfGameNotComplete(void);
 static void DoTVShowBravoTrainerPokemonProfile(void);
@@ -385,27 +385,6 @@ void ClearTVShowData(void)
     ClearPokeNews();
 }
 
-static bool8 IsRecordMixShowAlreadySpawned(u8);
-static void SortPurchasesByQuantity(void);
-
-static void InterviewBefore_FanClubLetter(void);
-static void InterviewBefore_RecentHappenings(void);
-static void InterviewBefore_PkmnFanClubOpinions(void);
-static void InterviewBefore_Dummy(void);
-static void InterviewBefore_NameRater(void);
-static void InterviewBefore_BravoTrainerPkmnProfile(void);
-static void InterviewBefore_BravoTrainerBTProfile(void);
-
-
-
-
-static void InterviewAfter_FanClubLetter(void);
-static void InterviewAfter_RecentHappenings(void);
-static void InterviewAfter_PkmnFanClubOpinions(void);
-static void InterviewAfter_Dummy(void);
-static void InterviewAfter_BravoTrainerPokemonProfile(void);
-static void InterviewAfter_BravoTrainerBattleTowerProfile(void);
-
 u8 GetRandomActiveShowIdx(void)
 {
     u8 i;
@@ -454,8 +433,6 @@ u8 GetRandomActiveShowIdx(void)
     return 0xFF;
 }
 
-static u8 FindFirstActiveTVShowThatIsNotAMassOutbreak(void);
-
 u8 FindAnyTVShowOnTheAir(void)
 {
     u8 slot = GetRandomActiveShowIdx();
@@ -466,9 +443,6 @@ u8 FindAnyTVShowOnTheAir(void)
         return FindFirstActiveTVShowThatIsNotAMassOutbreak();
     return slot;
 }
-
-static void SetTVMetatilesOnMap(int, int, u16);
-static bool8 FindAnyPokeNewsOnTheAir(void);
 
 void UpdateTVScreensOnMap(int width, int height)
 {
@@ -562,8 +536,6 @@ void ResetGabbyAndTy(void)
     gSaveBlock1.gabbyAndTyData.mapnum = 0;
     gSaveBlock1.gabbyAndTyData.battleNum = 0;
 }
-
-static void TakeGabbyAndTyOffTheAir(void);
 
 void GabbyAndTyBeforeInterview(void)
 {
@@ -1216,8 +1188,6 @@ void SetPokemonAnglerSpecies(u16 species)
     sPokemonAnglerSpecies = species;
 }
 
-static void TryPutWorldOfMastersOnAir(void);
-
 static void ResolveWorldOfMastersShow(u16 days)
 {
     struct TVShowWorldOfMasters *worldOfMasters = &gSaveBlock1.tvShows[LAST_TVSHOW_IDX].worldOfMasters;
@@ -1275,7 +1245,7 @@ static void TryPutRandomPokeNewsOnAir(void)
     }
 }
 
-static s8 GetFirstEmptyPokeNewsSlot(struct PokeNews *pokeNews)
+static s8 GetFirstEmptyPokeNewsSlot(PokeNews *pokeNews)
 {
     s8 i;
 
@@ -1492,7 +1462,7 @@ void SetContestCategoryStringVarForInterview(void)
     CopyContestCategoryToStringVar(1, bravoTrainer->contestCategory);
 }
 
-void ConvertIntToDecimalString(u8 varIdx, s32 value)
+void ConvertIntToDecimalString(u8 varIdx, int value)
 {
     size_t nDigits = CountDigits(value);
 
@@ -2125,19 +2095,13 @@ void HideBattleTowerReporter(void)
     RemoveObjectEventByLocalIdAndMap(LOCALID_TOWER_LOBBY_REPORTER, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup);
 }
 
-static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SHOWS_COUNT], TVShow player3[TV_SHOWS_COUNT], TVShow player4[TV_SHOWS_COUNT]);
-
-static void DeleteExcessMixedShows(void);
-static void DeactivateShowsWithUnseenSpecies(void);
-static void DeactivateGameCompleteShowsIfNotUnlocked(void);
-
-void ReceiveTvShowsData(u8 * src, u32 size, u8 playersLinkId)
+void ReceiveTvShowsData(void *src, u32 size, u8 playersLinkId)
 {
     u8 i;
-    union TVShow (*tvShows)[TV_SHOWS_COUNT];
+    TVShow (*tvShows)[TV_SHOWS_COUNT];
 
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
-        memcpy(eRecordMixTvShows[i], &src[i * size], TV_SHOWS_COUNT * sizeof(TVShow));
+        memcpy(eRecordMixTvShows[i], src + i * size, sizeof(eRecordMixTvShows[i]));
     tvShows = eRecordMixTvShows;
     switch (playersLinkId)
     {
@@ -2160,12 +2124,6 @@ void ReceiveTvShowsData(u8 * src, u32 size, u8 playersLinkId)
     DeactivateShowsWithUnseenSpecies();
     DeactivateGameCompleteShowsIfNotUnlocked();
 }
-
-static s8 FindInactiveShowInArray(TVShow tvShows[]);
-static bool8 TryMixTVShow(TVShow * dest[TV_SHOWS_COUNT], TVShow * src[TV_SHOWS_COUNT], u8 idx);
-static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx);
-static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx);
-static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx);
 
 static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SHOWS_COUNT], TVShow player3[TV_SHOWS_COUNT], TVShow player4[TV_SHOWS_COUNT])
 {
@@ -2417,15 +2375,9 @@ static void DeleteExcessMixedShows(void)
         DeleteTVShowInArrayByIdx(gSaveBlock1.tvShows, showIdx+NUM_NORMAL_TVSHOW_SLOTS);
 }
 
-static void SetMixedPokeNews(struct PokeNews[POKE_NEWS_COUNT], struct PokeNews[POKE_NEWS_COUNT], struct PokeNews[POKE_NEWS_COUNT], struct PokeNews[POKE_NEWS_COUNT]);
-static void ClearInvalidPokeNews(void);
-static void ClearPokeNewsIfGameNotComplete(void);
-static s8 GetPokeNewsSlotIfActive(struct PokeNews[POKE_NEWS_COUNT], u8);
-static void InitTryMixPokeNewsShow(struct PokeNews *[POKE_NEWS_COUNT], struct PokeNews *[POKE_NEWS_COUNT]);
-
-void ReceivePokeNewsData(void * src, u32 size, u8 playersLinkId)
+void ReceivePokeNewsData(void *src, u32 size, u8 playersLinkId)
 {
-    struct PokeNews (* pokeNews)[POKE_NEWS_COUNT];
+    PokeNews (* pokeNews)[POKE_NEWS_COUNT];
     u8 i;
 
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
@@ -2451,12 +2403,12 @@ void ReceivePokeNewsData(void * src, u32 size, u8 playersLinkId)
     ClearPokeNewsIfGameNotComplete();
 }
 
-static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct PokeNews player2[POKE_NEWS_COUNT], struct PokeNews player3[POKE_NEWS_COUNT], struct PokeNews player4[POKE_NEWS_COUNT])
+static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2[POKE_NEWS_COUNT], PokeNews player3[POKE_NEWS_COUNT], PokeNews player4[POKE_NEWS_COUNT])
 {
     u8 i;
     u8 j;
     u8 k;
-    struct PokeNews ** pokeNews[MAX_LINK_PLAYERS];
+    PokeNews ** pokeNews[MAX_LINK_PLAYERS];
 
     pokeNews[0] = &player1;
     pokeNews[1] = &player2;
@@ -2481,10 +2433,10 @@ static void SetMixedPokeNews(struct PokeNews player1[POKE_NEWS_COUNT], struct Po
     }
 }
 
-static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struct PokeNews *src[POKE_NEWS_COUNT])
+static void InitTryMixPokeNewsShow(PokeNews *dest[POKE_NEWS_COUNT], PokeNews *src[POKE_NEWS_COUNT])
 {
-    struct PokeNews *destNews;
-    struct PokeNews *srcNews;
+    PokeNews *destNews;
+    PokeNews *srcNews;
 
     destNews = dest[0];
     srcNews = src[0];
@@ -2492,7 +2444,7 @@ static void InitTryMixPokeNewsShow(struct PokeNews *dest[POKE_NEWS_COUNT], struc
     TryMixPokeNewsShow(destNews, srcNews, sCurTVShowSlot);
 }
 
-static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 slot)
+static bool8 TryMixPokeNewsShow(PokeNews *dest, PokeNews *src, s8 slot)
 {
     u8 i;
 
@@ -2509,7 +2461,7 @@ static bool8 TryMixPokeNewsShow(struct PokeNews *dest, struct PokeNews *src, s8 
     return TRUE;
 }
 
-static s8 GetPokeNewsSlotIfActive(struct PokeNews *pokeNews, u8 idx)
+static s8 GetPokeNewsSlotIfActive(PokeNews *pokeNews, u8 idx)
 {
     if (pokeNews[idx].kind == POKENEWS_NONE)
         return -1;

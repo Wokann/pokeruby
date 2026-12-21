@@ -18,6 +18,7 @@
 #include "strings.h"
 #include "task.h"
 #include "trader.h"
+#include "constants/mauville_old_man.h"
 
 COMMON_DATA struct BardSong gBardSong = {0};
 

@@ -36,7 +36,7 @@ static u8 sBattleTowerPlayerIndices[MAX_LINK_PLAYERS];
 
 static struct SecretBase *sSecretBasesSave = gSaveBlock1.secretBases;
 static TVShow *sTvShowsSave = gSaveBlock1.tvShows;
-static struct PokeNews *sPokeNewsSave = gSaveBlock1.pokeNews;
+static PokeNews *sPokeNewsSave = gSaveBlock1.pokeNews;
 static void *sOldManSave = &gSaveBlock1.oldMan;
 static struct DewfordTrend *sDewfordTrendsSave = gSaveBlock1.dewfordTrends;
 static struct RecordMixingDaycareMail *sRecordMixMailSave = &sRecordMixMail;
@@ -79,8 +79,8 @@ struct PlayerRecordRS
 {
     struct SecretBase secretBases[SECRET_BASES_COUNT];
     TVShow tvShows[TV_SHOWS_COUNT];
-    struct PokeNews pokeNews[POKE_NEWS_COUNT];
-    union OldMan oldMan;
+    PokeNews pokeNews[POKE_NEWS_COUNT];
+    OldMan oldMan;
     struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
     struct RecordMixingDaycareMail daycareMail;
     struct RSBattleTowerRecord battleTowerRecord;
@@ -114,7 +114,7 @@ static void PrepareExchangePacket(void)
 static void ReceiveExchangePacket(u32 multiplayerId)
 {
     ReceiveSecretBasesData(eReceivedRecords.secretBases, sizeof(struct PlayerRecordRS), multiplayerId);
-    ReceiveTvShowsData((u8 *)eReceivedRecords.tvShows, sizeof(struct PlayerRecordRS), multiplayerId);
+    ReceiveTvShowsData(eReceivedRecords.tvShows, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceivePokeNewsData(eReceivedRecords.pokeNews, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceiveOldManData((u8 *)&eReceivedRecords.oldMan, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceiveDewfordTrendData(eReceivedRecords.dewfordTrends, sizeof(struct PlayerRecordRS), multiplayerId);
@@ -489,8 +489,8 @@ static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
 
     ShufflePlayerIndices(mixIndices);
     //Probably not how it was originally written, but this matches.
-    memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(union OldMan));
-    memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(union OldMan));
+    memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(OldMan));
+    memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(OldMan));
     ResetMauvilleOldManFlag();
 }
 

@@ -15,6 +15,15 @@ struct RSBattleTowerRecord // record mixing
     /*0xA0*/ u32 checksum;
 };
 
+struct BattleTowerTrainer
+{
+    /*0x00*/ u8 facilityClass;
+    /*0x01*/ u8 trainerName[PLAYER_NAME_LENGTH + 1];
+    /*0x09*/ u8 teamFlags;
+             u8 filler0A[2];
+    /*0x0C*/ u16 speechBefore[EASY_CHAT_BATTLE_WORDS_COUNT];
+};
+
 #define MAX_STREAK 9999
 
 #define BATTLE_TOWER_EREADER_TRAINER_ID 200

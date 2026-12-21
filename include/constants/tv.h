@@ -11,18 +11,28 @@
 #define POKENEWS_STATE_UPCOMING 1
 #define POKENEWS_STATE_ACTIVE   2
 
+// Number of days to count down until the news event occurs.
+// Nothing is aired on TV the first day
 #define POKENEWS_COUNTDOWN 4
 
-#define NUM_NORMAL_TVSHOW_SLOTS 5
-#define TV_SHOWS_COUNT (NUM_NORMAL_TVSHOW_SLOTS + 20)
+// TV shows are categorized as being in one of 3 groups
+// - TVGROUP_NORMAL, TV shows that can appear without Record Mixing
+// - TVGROUP_RECORD_MIX, TV shows that can only appear via Record Mixing
+// - TVGROUP_OUTBREAK, just contains TVSHOW_MASS_OUTBREAK
+// Each group was allotted 20 spaces arbitrarily, though none use all 20
 
-#define TVGROUP_NORMAL_START      1
-#define TVGROUP_RECORD_MIX_START 21
-#define TVGROUP_OUTBREAK_START   41
+#define TVGROUP_NORMAL_START                        1
+#define TVGROUP_NORMAL_END                          20
+#define TVGROUP_RECORD_MIX_START                    21
+#define TVGROUP_RECORD_MIX_END                      40
+#define TVGROUP_OUTBREAK_START                      41
+#define TVGROUP_OUTBREAK_END                        60
 
 enum
 {
     TVSHOW_OFF_AIR = 0,
+
+    // TVGROUP_NORMAL
     TVSHOW_FAN_CLUB_LETTER = TVGROUP_NORMAL_START,
     TVSHOW_RECENT_HAPPENINGS,
     TVSHOW_PKMN_FAN_CLUB_OPINIONS,
@@ -30,19 +40,23 @@ enum
     TVSHOW_NAME_RATER_SHOW,
     TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE,
     TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE,
+
+    // TVGROUP_RECORD_MIX
     TVSHOW_POKEMON_TODAY_CAUGHT = TVGROUP_RECORD_MIX_START,
     TVSHOW_SMART_SHOPPER,
     TVSHOW_POKEMON_TODAY_FAILED,
     TVSHOW_FISHING_ADVICE,
     TVSHOW_WORLD_OF_MASTERS,
+
+    // TVGROUP_OUTBREAK
     TVSHOW_MASS_OUTBREAK = TVGROUP_OUTBREAK_START,
 };
 
-#define SMARTSHOPPER_NUM_ITEMS 3
+// The first 5 elements of gSaveBlock1.tvShows hold normal shows and outbreaks.
+// Record mixing uses the next 19 slots. The last slot holds shows in progress.
+#define NUM_NORMAL_TVSHOW_SLOTS 5
+#define TV_SHOWS_COUNT (NUM_NORMAL_TVSHOW_SLOTS + 20)
 
-#define TVGROUP_NORMAL_END                          20
-#define TVGROUP_RECORD_MIX_END                      40
-#define TVGROUP_OUTBREAK_END                        60
 #define PLAYERS_HOUSE_TV_NONE  0
 #define PLAYERS_HOUSE_TV_LATI  1
 #define PLAYERS_HOUSE_TV_MOVIE 2
@@ -62,6 +76,8 @@ enum
 #define SMARTSHOPPER_STATE_CLERK_MAX      11
 #define SMARTSHOPPER_STATE_OUTRO_MAX      12
 
+#define SMARTSHOPPER_NUM_ITEMS 3
+
 // TV Show states for Bravo Trainer's Battle Tower interview
 #define BRAVOTOWER_STATE_INTRO                 0
 #define BRAVOTOWER_STATE_NEW_RECORD            1
@@ -79,4 +95,4 @@ enum
 #define BRAVOTOWER_STATE_RESPONSE_UNSATISFIED 13
 #define BRAVOTOWER_STATE_OUTRO                14
 
-#endif // GUARD_CONSTANTS_TV_H
+#endif //GUARD_CONSTANTS_TV_H

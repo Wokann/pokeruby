@@ -342,7 +342,7 @@ bool8 TayaDebugMenu_HandleOldManInput(void)
 
         for (i = 0; i < (int)ARRAY_COUNT(gTayaDebugBardTestWords); i++)
         {
-            union OldMan *mauvilleMan = &gSaveBlock1.oldMan;
+            OldMan *mauvilleMan = &gSaveBlock1.oldMan;
             mauvilleMan->bard.songLyrics[i] = gTayaDebugBardTestWords[i];
             mauvilleMan->bard.newSongLyrics[i] = gTayaDebugBardTestWords[i];
             gSaveBlock1.easyChatBattleStart[i] = gTayaDebugBardTestWords[i];
