@@ -3,6 +3,7 @@
         {
             "id": "MAPSEC_LITTLEROOT_TOWN",
             "name": "LITTLEROOT{NAME_END} TOWN",
+            "name_de": "WURZELHEIM",
             "x": 4,
             "y": 11,
             "width": 1,
@@ -11,6 +12,7 @@
         {
             "id": "MAPSEC_OLDALE_TOWN",
             "name": "OLDALE{NAME_END} TOWN",
+            "name_de": "ROSALTSTADT",
             "x": 4,
             "y": 9,
             "width": 1,
@@ -19,6 +21,7 @@
         {
             "id": "MAPSEC_DEWFORD_TOWN",
             "name": "DEWFORD{NAME_END} TOWN",
+            "name_de": "FAUSTAUHAVEN",
             "x": 2,
             "y": 14,
             "width": 1,
@@ -27,6 +30,7 @@
         {
             "id": "MAPSEC_LAVARIDGE_TOWN",
             "name": "LAVARIDGE{NAME_END} TOWN",
+            "name_de": "BAD LAVASTADT",
             "x": 5,
             "y": 3,
             "width": 1,
@@ -35,6 +39,7 @@
         {
             "id": "MAPSEC_FALLARBOR_TOWN",
             "name": "FALLARBOR{NAME_END} TOWN",
+            "name_de": "LAUBWECHSEL{NAME_END}FELD",
             "x": 3,
             "y": 0,
             "width": 1,
@@ -43,6 +48,7 @@
         {
             "id": "MAPSEC_VERDANTURF_TOWN",
             "name": "VERDANTURF{NAME_END} TOWN",
+            "name_de": "WIESENFLUR",
             "x": 4,
             "y": 6,
             "width": 1,
@@ -51,6 +57,7 @@
         {
             "id": "MAPSEC_PACIFIDLOG_TOWN",
             "name": "PACIFIDLOG{NAME_END} TOWN",
+            "name_de": "FLOSSBRUNN",
             "x": 17,
             "y": 10,
             "width": 1,
@@ -59,6 +66,7 @@
         {
             "id": "MAPSEC_PETALBURG_CITY",
             "name": "PETALBURG{NAME_END} CITY",
+            "name_de": "BLÜTENBURG{NAME_END} CITY",
             "x": 1,
             "y": 9,
             "width": 1,
@@ -67,6 +75,7 @@
         {
             "id": "MAPSEC_SLATEPORT_CITY",
             "name": "SLATEPORT{NAME_END} CITY",
+            "name_de": "GRAPHITPORT{NAME_END} CITY",
             "x": 8,
             "y": 10,
             "width": 1,
@@ -75,6 +84,7 @@
         {
             "id": "MAPSEC_MAUVILLE_CITY",
             "name": "MAUVILLE{NAME_END} CITY",
+            "name_de": "MALVENFROH{NAME_END} CITY",
             "x": 8,
             "y": 6,
             "width": 2,
@@ -83,6 +93,7 @@
         {
             "id": "MAPSEC_RUSTBORO_CITY",
             "name": "RUSTBORO{NAME_END} CITY",
+            "name_de": "METAROST{NAME_END} CITY",
             "x": 0,
             "y": 5,
             "width": 1,
@@ -91,6 +102,7 @@
         {
             "id": "MAPSEC_FORTREE_CITY",
             "name": "FORTREE{NAME_END} CITY",
+            "name_de": "BAUMHAUSEN{NAME_END} CITY",
             "x": 12,
             "y": 0,
             "width": 1,
@@ -99,6 +111,7 @@
         {
             "id": "MAPSEC_LILYCOVE_CITY",
             "name": "LILYCOVE{NAME_END} CITY",
+            "name_de": "SEEGRASULB{NAME_END} CITY",
             "x": 18,
             "y": 3,
             "width": 2,
@@ -107,6 +120,7 @@
         {
             "id": "MAPSEC_MOSSDEEP_CITY",
             "name": "MOSSDEEP{NAME_END} CITY",
+            "name_de": "MOOSBACH{NAME_END} CITY",
             "x": 24,
             "y": 5,
             "width": 2,
@@ -115,6 +129,7 @@
         {
             "id": "MAPSEC_SOOTOPOLIS_CITY",
             "name": "SOOTOPOLIS{NAME_END} CITY",
+            "name_de": "XENEROVILLE",
             "x": 21,
             "y": 7,
             "width": 1,
@@ -123,6 +138,7 @@
         {
             "id": "MAPSEC_EVER_GRANDE_CITY",
             "name": "EVER GRANDE{NAME_END} CITY",
+            "name_de": "PRACHTPOLIS{NAME_END} CITY",
             "x": 27,
             "y": 8,
             "width": 1,
@@ -403,6 +419,7 @@
         {
             "id": "MAPSEC_UNDERWATER_124",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 20,
             "y": 3,
             "width": 4,
@@ -411,6 +428,7 @@
         {
             "id": "MAPSEC_UNDERWATER_126",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 20,
             "y": 6,
             "width": 3,
@@ -419,6 +437,7 @@
         {
             "id": "MAPSEC_UNDERWATER_127",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 23,
             "y": 6,
             "width": 3,
@@ -427,6 +446,7 @@
         {
             "id": "MAPSEC_UNDERWATER_128",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 23,
             "y": 9,
             "width": 4,
@@ -435,6 +455,7 @@
         {
             "id": "MAPSEC_UNDERWATER_SOOTOPOLIS",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 21,
             "y": 7,
             "width": 1,
@@ -443,6 +464,7 @@
         {
             "id": "MAPSEC_GRANITE_CAVE",
             "name": "GRANITE CAVE",
+            "name_de": "GRANITHÖHLE",
             "x": 1,
             "y": 13,
             "width": 1,
@@ -451,6 +473,7 @@
         {
             "id": "MAPSEC_MT_CHIMNEY",
             "name": "MT. CHIMNEY",
+            "name_de": "SCHLOTBERG",
             "x": 6,
             "y": 2,
             "width": 1,
@@ -459,6 +482,7 @@
         {
             "id": "MAPSEC_SAFARI_ZONE",
             "name": "SAFARI ZONE",
+            "name_de": "SAFARI-ZONE",
             "x": 16,
             "y": 2,
             "width": 1,
@@ -467,6 +491,7 @@
         {
             "id": "MAPSEC_BATTLE_TOWER",
             "name": "BATTLE TOWER",
+            "name_de": "DUELLTURM",
             "x": 22,
             "y": 12,
             "width": 1,
@@ -475,6 +500,7 @@
         {
             "id": "MAPSEC_PETALBURG_WOODS",
             "name": "PETALBURG WOODS",
+            "name_de": "BLÜTENBURGWALD",
             "x": 0,
             "y": 8,
             "width": 1,
@@ -483,6 +509,7 @@
         {
             "id": "MAPSEC_RUSTURF_TUNNEL",
             "name": "RUSTURF TUNNEL",
+            "name_de": "METAFLURTUNNEL",
             "x": 2,
             "y": 5,
             "width": 1,
@@ -491,6 +518,7 @@
         {
             "id": "MAPSEC_ABANDONED_SHIP",
             "name": "ABANDONED SHIP",
+            "name_de": "SCHIFFSWRACK",
             "x": 6,
             "y": 14,
             "width": 1,
@@ -499,6 +527,7 @@
         {
             "id": "MAPSEC_NEW_MAUVILLE",
             "name": "NEW MAUVILLE",
+            "name_de": "NEU MALVENFROH",
             "x": 8,
             "y": 7,
             "width": 1,
@@ -507,6 +536,7 @@
         {
             "id": "MAPSEC_METEOR_FALLS",
             "name": "METEOR FALLS",
+            "name_de": "METEORFÄLLE",
             "x": 0,
             "y": 3,
             "width": 1,
@@ -515,6 +545,7 @@
         {
             "id": "MAPSEC_METEOR_FALLS_2",
             "name": "METEOR FALLS",
+            "name_de": "METEORFÄLLE",
             "x": 1,
             "y": 2,
             "width": 1,
@@ -523,6 +554,7 @@
         {
             "id": "MAPSEC_MT_PYRE",
             "name": "MT. PYRE",
+            "name_de": "PYROBERG",
             "x": 16,
             "y": 4,
             "width": 1,
@@ -531,6 +563,7 @@
         {
             "id": "MAPSEC_EVIL_TEAM_HIDEOUT",
             "name": "{EVIL_TEAM} HIDEOUT",
+            "name_de": "{EVIL_TEAM}s VERSTECK",
             "x": 19,
             "y": 3,
             "width": 1,
@@ -539,6 +572,7 @@
         {
             "id": "MAPSEC_SHOAL_CAVE",
             "name": "SHOAL CAVE",
+            "name_de": "KÜSTENHÖHLE",
             "x": 24,
             "y": 4,
             "width": 1,
@@ -547,6 +581,7 @@
         {
             "id": "MAPSEC_SEAFLOOR_CAVERN",
             "name": "SEAFLOOR CAVERN",
+            "name_de": "TIEFSEEHÖHLE",
             "x": 24,
             "y": 9,
             "width": 1,
@@ -555,6 +590,7 @@
         {
             "id": "MAPSEC_UNDERWATER_SEAFLOOR_CAVERN",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 24,
             "y": 9,
             "width": 1,
@@ -563,6 +599,7 @@
         {
             "id": "MAPSEC_VICTORY_ROAD",
             "name": "VICTORY ROAD",
+            "name_de": "SIEGESSTRASSE",
             "x": 27,
             "y": 9,
             "width": 1,
@@ -571,6 +608,7 @@
         {
             "id": "MAPSEC_MIRAGE_ISLAND",
             "name": "MIRAGE ISLAND",
+            "name_de": "WUNDEREILAND",
             "x": 17,
             "y": 10,
             "width": 1,
@@ -579,6 +617,7 @@
         {
             "id": "MAPSEC_CAVE_OF_ORIGIN",
             "name": "CAVE OF ORIGIN",
+            "name_de": "URZEITHÖHLE",
             "x": 21,
             "y": 7,
             "width": 1,
@@ -587,6 +626,7 @@
         {
             "id": "MAPSEC_SOUTHERN_ISLAND",
             "name": "SOUTHERN ISLAND",
+            "name_de": "INSEL IM SÜDEN",
             "x": 12,
             "y": 14,
             "width": 1,
@@ -595,6 +635,7 @@
         {
             "id": "MAPSEC_FIERY_PATH",
             "name": "FIERY PATH",
+            "name_de": "FEURIGER PFAD",
             "x": 6,
             "y": 3,
             "width": 1,
@@ -603,6 +644,7 @@
         {
             "id": "MAPSEC_FIERY_PATH_2",
             "name": "FIERY PATH",
+            "name_de": "FEURIGER PFAD",
             "x": 7,
             "y": 3,
             "width": 1,
@@ -611,6 +653,7 @@
         {
             "id": "MAPSEC_JAGGED_PASS",
             "name": "JAGGED PASS",
+            "name_de": "STEILPASS",
             "x": 6,
             "y": 3,
             "width": 1,
@@ -619,6 +662,7 @@
         {
             "id": "MAPSEC_JAGGED_PASS_2",
             "name": "JAGGED PASS",
+            "name_de": "STEILPASS",
             "x": 7,
             "y": 2,
             "width": 1,
@@ -627,6 +671,7 @@
         {
             "id": "MAPSEC_SEALED_CHAMBER",
             "name": "SEALED CHAMBER",
+            "name_de": "SIEGELKAMMER",
             "x": 11,
             "y": 10,
             "width": 1,
@@ -635,6 +680,7 @@
         {
             "id": "MAPSEC_UNDERWATER_SEALED_CHAMBER",
             "name": "UNDERWATER",
+            "name_de": "UNTERWASSER",
             "x": 11,
             "y": 10,
             "width": 1,
@@ -643,6 +689,7 @@
         {
             "id": "MAPSEC_SCORCHED_SLAB",
             "name": "SCORCHED SLAB",
+            "name_de": "SONNENGROTTE",
             "x": 13,
             "y": 0,
             "width": 1,
@@ -651,6 +698,7 @@
         {
             "id": "MAPSEC_ISLAND_CAVE",
             "name": "ISLAND CAVE",
+            "name_de": "INSELHÖHLE",
             "x": 0,
             "y": 10,
             "width": 1,
@@ -659,6 +707,7 @@
         {
             "id": "MAPSEC_DESERT_RUINS",
             "name": "DESERT RUINS",
+            "name_de": "WÜSTENRUINE",
             "x": 8,
             "y": 3,
             "width": 1,
@@ -667,6 +716,7 @@
         {
             "id": "MAPSEC_ANCIENT_TOMB",
             "name": "ANCIENT TOMB",
+            "name_de": "GRABMAL",
             "x": 13,
             "y": 2,
             "width": 1,
@@ -675,6 +725,7 @@
         {
             "id": "MAPSEC_INSIDE_OF_TRUCK",
             "name": "INSIDE OF TRUCK",
+            "name_de": "IM MÖBELWAGEN",
             "x": 0,
             "y": 0,
             "width": 1,
@@ -683,6 +734,7 @@
         {
             "id": "MAPSEC_SKY_PILLAR",
             "name": "SKY PILLAR",
+            "name_de": "HIMMELTURM",
             "x": 19,
             "y": 10,
             "width": 1,
@@ -691,6 +743,7 @@
         {
             "id": "MAPSEC_SECRET_BASE",
             "name": "SECRET BASE",
+            "name_de": "GEHEIMBASIS",
             "x": 0,
             "y": 0,
             "width": 1,

@@ -6,6 +6,27 @@
 {% if existsIn(map_section, "name") and isEmptyString(getVar(map_section.name)) and not existsIn(map_section, "name_clone") %}{{ setVar(map_section.name, map_section.id) }}{% endif %}
 ## endfor
 
+#if GERMAN
+## for map_section in map_sections
+{% if existsIn(map_section, "name") %}
+{% if existsIn(map_section, "name_de") %}
+{% if getVar(map_section.name) == map_section.id %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}[] = _("{{ map_section.name_de }}");
+{% endif %}
+{% if existsIn(map_section, "name_clone") %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}_Clone[] = _("{{ map_section.name_de }}");
+{% endif %}
+{% else %}
+{% if getVar(map_section.name) == map_section.id %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}[] = _("{{ map_section.name }}");
+{% endif %}
+{% if existsIn(map_section, "name_clone") %}
+static const u8 sMapName_{{ cleanString(map_section.name) }}_Clone[] = _("{{ map_section.name }}");
+{% endif %}
+{% endif %}
+{% endif %}
+## endfor
+#else
 ## for map_section in map_sections
 {% if existsIn(map_section, "name") %}
 {% if getVar(map_section.name) == map_section.id %}
@@ -16,6 +37,7 @@ static const u8 sMapName_{{ cleanString(map_section.name) }}_Clone[] = _("{{ map
 {% endif %}
 {% endif %}
 ## endfor
+#endif
 
 const struct RegionMapLocation gRegionMapEntries[] = {
 ## for map_section in map_sections

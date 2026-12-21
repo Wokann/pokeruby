@@ -55,11 +55,7 @@ static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_
 
 #include "data/region_map/region_map_layout.h"
 
-#if ENGLISH
 #include "data/region_map/region_map_entries.h"
-#elif GERMAN
-#include "data/region_map/region_map_entries_de.h"
-#endif
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
