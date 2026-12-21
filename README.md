@@ -30,7 +30,9 @@ Italian:
 French:
 
 * **pokeruby_fr.gba** `sha1: a6ee94202bec0641c55d242757e84dc89336d4cb`
+* **pokeruby_fr_rev1.gba** `sha1: ba888dfba231a231cbd60fe228e894b54fb1ed79`
 * **pokesapphire_fr.gba** `sha1: c269b5692b2d0e5800ba1ddf117fda95ac648634`
+* **pokesapphire_fr_rev1.gba** `sha1: 860e93f5ea44f4278132f6c1ee5650d07b852fd8`
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 
