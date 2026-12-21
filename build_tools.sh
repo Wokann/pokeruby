@@ -1,10 +1,8 @@
 #!/bin/sh
-make -C tools/gbagfx
-make -C tools/scaninc
-make -C tools/preproc
-make -C tools/bin2c
-make -C tools/rsfont
-make -C tools/wav2agb
-make -C tools/ramscrgen
-make -C tools/gbafix
-make -C tools/jsonproc
+
+echo "This script is deprecated. Next time, run \"make tools\" instead."
+for dname in tools/*; do
+  if [ -f ${dname}/Makefile ]; then
+    make -C ${dname} CXX=${1:-g++} --no-print-directory
+  fi
+done

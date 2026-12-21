@@ -1,25 +1,14 @@
-#
-# misc.mk
-#
-MENUGFXDIR := graphics/interface
-INTROGFXDIR := graphics/intro
-MISCGFXDIR := graphics/misc
+$(INTERFACEGFXDIR)/wordgroup_frame.4bpp: $(INTERFACEGFXDIR)/wordgroup_frame.png
+	$(GFX) $< $@ -num_tiles 76
 
-$(MENUGFXDIR)/wordgroup_frame.4bpp: $(MENUGFXDIR)/wordgroup_frame.png
-	$(GBAGFX) $< $@ -num_tiles 76
 graphics/bag/check_berry.4bpp: graphics/bag/check_berry.png
-	$(GBAGFX) $< $@ -num_tiles 97
+	$(GFX) $< $@ -num_tiles 97
 
 $(INTROGFXDIR)/copyright.4bpp: $(INTROGFXDIR)/copyright.png
-	$(GBAGFX) $< $@ -num_tiles 47
+	$(GFX) $< $@ -num_tiles 47
 
 graphics/credits/the_end_copyright.4bpp: graphics/credits/the_end_copyright.png
-	$(GBAGFX) $< $@ -num_tiles 92
-
-#
-# tilesets.mk
-#
-TILESETDIR := data/tilesets
+	$(GFX) $< $@ -num_tiles 92
 
 $(TILESETDIR)/secondary/shop/tiles.4bpp: $(TILESETDIR)/secondary/shop/tiles.png
-	$(GBAGFX) $< $@ -num_tiles 503
+	$(GFX) $< $@ -num_tiles 503

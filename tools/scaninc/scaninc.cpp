@@ -20,10 +20,10 @@
 
 #include <algorithm>
 #include <cctype>
-#include <map>
 #include <cstdio>
 #include <cstdlib>
 #include <list>
+#include <map>
 #include <queue>
 #include <set>
 #include <string>
@@ -105,6 +105,8 @@ int main(int argc, char **argv)
         FATAL_ERROR(USAGE);
     }
 
+    size_t ext_pos = make_outfile.find_last_of(".");
+    auto object_file = make_outfile.substr(0, ext_pos + 1) + "o";
     if (gfx_root.empty()) gfx_root = "./";
     if (gfx_root[gfx_root.length() - 1] != '/') gfx_root.push_back('/');
 
@@ -141,7 +143,7 @@ int main(int argc, char **argv)
             auto mk_target_basedir = target_slash_pos == std::string::npos
                 ? ""
                 : "\t@mkdir -p '" + target.substr(0, target_slash_pos) + "'\n";
-            auto rule = mk_target_basedir + "\t$(GBAGFX) $< $@ " + incgfx.arguments + "\n";
+            auto rule = mk_target_basedir + "\t$(GFX) $< $@ " + incgfx.arguments + "\n";
 
             dependencies.insert(target);
 
@@ -183,7 +185,7 @@ int main(int argc, char **argv)
         includeDirs.pop_back();
     }
 
-    if(!makeformat)
+    if (!makeformat)
     {
         for (const std::string &path : dependencies)
         {
@@ -197,20 +199,19 @@ int main(int argc, char **argv)
         std::ofstream output(make_outfile);
 
         // Print a make rule for the object file
-        size_t ext_pos = make_outfile.find_last_of(".");
-        auto object_file = make_outfile.substr(0, ext_pos + 1) + "o";
-        output << object_file.c_str() << ": ";
+        output << object_file.c_str() << ":";
         for (const std::string &path : dependencies)
         {
-            output << path << " ";
+            output << " " << path;
         }
+        output << '\n';
 
         // Dependency list rule.
         // Although these rules are identical, they need to be separate, else make will trigger the rule again after the file is created for the first time.
-        output << "\n" << make_outfile.c_str() << ": ";
+        output << make_outfile.c_str() << ":";
         for (const std::string &path : dependencies_includes)
         {
-            output << path << " ";
+            output << " " << path;
         }
         output << '\n';
 
@@ -234,12 +235,12 @@ int main(int argc, char **argv)
             std::string gfx_var_name = gfx_rule.first;
             gfx_var_name.erase(
                 std::remove_if(
-                    gfx_var_name.begin(),
-                    gfx_var_name.end(),
+                    gfx_var_name.begin(), 
+                    gfx_var_name.end(), 
                     [] (char c) { return c == '#' || c == ':' || c == '='; } // invalid chars in GNU Make variables
                 ), gfx_var_name.end()
             );
-
+            
             output
                 << "ifndef " << gfx_var_name << "\n"
                 << gfx_var_name << " := defined\n"

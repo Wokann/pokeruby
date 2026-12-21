@@ -1,22 +1,22 @@
 #ifndef GUARD_DATA_MENU_CURSOR_H
 #define GUARD_DATA_MENU_CURSOR_H
 
-const u8 OutlineCursorTiles_00[] = INCBIN_U8("graphics/interface/outline_cursor_00.4bpp");
-const u8 OutlineCursorTiles_01[] = INCBIN_U8("graphics/interface/outline_cursor_01.4bpp");
-const u8 OutlineCursorTiles_02[] = INCBIN_U8("graphics/interface/outline_cursor_02.4bpp");
-const u8 OutlineCursorTiles_03[] = INCBIN_U8("graphics/interface/outline_cursor_03.4bpp");
-const u8 OutlineCursorTiles_04[] = INCBIN_U8("graphics/interface/outline_cursor_04.4bpp");
-const u8 OutlineCursorTiles_05[] = INCBIN_U8("graphics/interface/outline_cursor_05.4bpp");
-const u8 OutlineCursorTiles_06[] = INCBIN_U8("graphics/interface/outline_cursor_06.4bpp");
-const u8 OutlineCursorTiles_07[] = INCBIN_U8("graphics/interface/outline_cursor_07.4bpp");
-const u8 OutlineCursorTiles_08[] = INCBIN_U8("graphics/interface/outline_cursor_08.4bpp");
-const u8 OutlineCursorTiles_09[] = INCBIN_U8("graphics/interface/outline_cursor_09.4bpp");
-const u8 OutlineCursorTiles_10[] = INCBIN_U8("graphics/interface/outline_cursor_10.4bpp");
-const u8 OutlineCursorTiles_11[] = INCBIN_U8("graphics/interface/outline_cursor_11.4bpp");
-const u8 OutlineCursorTiles_12[] = INCBIN_U8("graphics/interface/outline_cursor_12.4bpp");
-const u8 OutlineCursorTiles_13[] = INCBIN_U8("graphics/interface/outline_cursor_13.4bpp");
-const u8 OutlineCursorTiles_14[] = INCBIN_U8("graphics/interface/outline_cursor_14.4bpp");
-const u8 OutlineCursorTiles_15[] = INCBIN_U8("graphics/interface/outline_cursor_15.4bpp");
+const u8 OutlineCursorTiles_00[] = INCGFX_U8("graphics/interface/outline_cursor_00.png", ".4bpp");
+const u8 OutlineCursorTiles_01[] = INCGFX_U8("graphics/interface/outline_cursor_01.png", ".4bpp");
+const u8 OutlineCursorTiles_02[] = INCGFX_U8("graphics/interface/outline_cursor_02.png", ".4bpp");
+const u8 OutlineCursorTiles_03[] = INCGFX_U8("graphics/interface/outline_cursor_03.png", ".4bpp");
+const u8 OutlineCursorTiles_04[] = INCGFX_U8("graphics/interface/outline_cursor_04.png", ".4bpp");
+const u8 OutlineCursorTiles_05[] = INCGFX_U8("graphics/interface/outline_cursor_05.png", ".4bpp");
+const u8 OutlineCursorTiles_06[] = INCGFX_U8("graphics/interface/outline_cursor_06.png", ".4bpp");
+const u8 OutlineCursorTiles_07[] = INCGFX_U8("graphics/interface/outline_cursor_07.png", ".4bpp");
+const u8 OutlineCursorTiles_08[] = INCGFX_U8("graphics/interface/outline_cursor_08.png", ".4bpp");
+const u8 OutlineCursorTiles_09[] = INCGFX_U8("graphics/interface/outline_cursor_09.png", ".4bpp");
+const u8 OutlineCursorTiles_10[] = INCGFX_U8("graphics/interface/outline_cursor_10.png", ".4bpp");
+const u8 OutlineCursorTiles_11[] = INCGFX_U8("graphics/interface/outline_cursor_11.png", ".4bpp");
+const u8 OutlineCursorTiles_12[] = INCGFX_U8("graphics/interface/outline_cursor_12.png", ".4bpp");
+const u8 OutlineCursorTiles_13[] = INCGFX_U8("graphics/interface/outline_cursor_13.png", ".4bpp");
+const u8 OutlineCursorTiles_14[] = INCGFX_U8("graphics/interface/outline_cursor_14.png", ".4bpp");
+const u8 OutlineCursorTiles_15[] = INCGFX_U8("graphics/interface/outline_cursor_15.png", ".4bpp");
 
 const struct OamData gOamData_OutlineCursor = {
     .objMode = ST_OAM_OBJ_NORMAL,

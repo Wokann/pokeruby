@@ -21,9 +21,10 @@
 #ifndef C_FILE_H
 #define C_FILE_H
 
-#include <string>
-#include <set>
 #include <memory>
+#include <set>
+#include <string>
+#include <utility>
 #include "scaninc.h"
 
 class CFile

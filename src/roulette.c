@@ -2550,7 +2550,7 @@ ALIGNED(4) const u16 gShadow_Pal[] = INCGFX_U16("graphics/roulette/shadow.png", 
 const u16 gBall_Pal[] = INCGFX_U16("graphics/roulette/ball.png", ".gbapal");
 const u16 gBallCounter_Pal[] = INCGFX_U16("graphics/roulette/ball_counter.png", ".gbapal");
 const u16 gCursor_Pal[] = INCGFX_U16("graphics/roulette/cursor.png", ".gbapal");
-const u16 gCredit_Pal[] = INCBIN_U16("graphics/roulette/credit.gbapal");
+const u16 gCredit_Pal[] = INCGFX_U16("graphics/roulette/credit.png", ".gbapal");
 const u16 gShroomish_Pal[] = INCGFX_U16("graphics/roulette/shroomish.png", ".gbapal");
 const u16 gTaillow_Pal[] = INCGFX_U16("graphics/roulette/tailow.png", ".gbapal");
 const u16 gGridIcons_Pal[] = INCGFX_U16("graphics/roulette/grid_icons.png", ".gbapal");
@@ -2583,9 +2583,9 @@ extern const u16 gRouletteExtra4_Pal[];
 
 static const u32 sBall_Gfx[] = INCGFX_U32("graphics/roulette/ball.png", ".4bpp.lz");
 static const u32 sBallCounter_Gfx[] = INCGFX_U32("graphics/roulette/ball_counter.png", ".4bpp.lz");
-static const u32 sShroomishTaillow_Gfx[] = INCBIN_U32("graphics/roulette/roulette_tilt.4bpp.lz");
+static const u32 sShroomishTaillow_Gfx[] = INCGFX_U32("graphics/roulette/roulette_tilt.4bpp", ".lz");
 static const u32 sGridIcons_Gfx[] = INCGFX_U32("graphics/roulette/grid_icons.png", ".4bpp.lz");
-static const u32 sWheelIcons_Gfx[] = INCBIN_U32("graphics/roulette/wheel_icons.4bpp.lz");
+static const u32 sWheelIcons_Gfx[] = INCGFX_U32("graphics/roulette/wheel_icons.4bpp", ".lz");
 static const u32 sShadow_Gfx[] = INCGFX_U32("graphics/roulette/shadow.png", ".4bpp.lz");
 static const u32 sCursor_Gfx[] = INCGFX_U32("graphics/roulette/cursor.png", ".4bpp.lz");
 

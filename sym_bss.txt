@@ -1,53 +1,53 @@
-. = ALIGN(4); src/main.o(.bss);
-. = ALIGN(4); src/sprite.o(.bss);
-. = ALIGN(4); src/text.o(.bss);
-. = ALIGN(4); src/link.o(.bss);
-. = ALIGN(4); src/rtc.o(.bss);
-. = ALIGN(4); src/daycare.o(.bss);
-. = ALIGN(4); src/trade.o(.bss);
-. = ALIGN(4); src/berry_blender.o(.bss);
-. = ALIGN(4); src/play_time.o(.bss);
-. = ALIGN(4); src/overworld.o(.bss);
-. = ALIGN(4); src/field_camera.o(.bss);
-. = ALIGN(4); src/event_object_movement.o(.bss);
-. = ALIGN(4); src/field_message_box.o(.bss);
-. = ALIGN(4); src/text_window.o(.bss);
-. = ALIGN(4); src/script.o(.bss);
-. = ALIGN(4); src/start_menu.o(.bss);
-. = ALIGN(4); src/debug/start_menu_debug.o(.bss);
-. = ALIGN(4); src/menu.o(.bss);
-. = ALIGN(4); src/tileset_anims.o(.bss);
-. = ALIGN(4); src/sound.o(.bss);
-. = ALIGN(4); src/field_weather.o(.bss);
-. = ALIGN(4); src/debug/tomomichi_debug_menu.o(.bss);
-. = ALIGN(4); src/debug/nohara_debug_menu.o(.bss);
-. = ALIGN(4); src/field_effect.o(.bss);
-. = ALIGN(4); src/trainer_card.o(.bss);
-. = ALIGN(4); src/item_menu.o(.bss);
+	.include "src/main.o"
+	.include "src/sprite.o"
+	.include "src/text.o"
+	.include "src/link.o"
+	.include "src/rtc.o"
+	.include "src/daycare.o"
+	.include "src/trade.o"
+	.include "src/berry_blender.o"
+	.include "src/play_time.o"
+	.include "src/overworld.o"
+	.include "src/field_camera.o"
+	.include "src/event_object_movement.o"
+	.include "src/field_message_box.o"
+	.include "src/text_window.o"
+	.include "src/script.o"
+	.include "src/start_menu.o"
+	.include "src/debug/start_menu_debug.o"
+	.include "src/menu.o"
+	.include "src/tileset_anims.o"
+	.include "src/sound.o"
+	.include "src/field_weather.o"
+	.include "src/debug/tomomichi_debug_menu.o"
+	.include "src/debug/nohara_debug_menu.o"
+	.include "src/field_effect.o"
+	.include "src/trainer_card.o"
+	.include "src/item_menu.o"
 #if DEBUG
-unk_debug_bss_3 = .;
-    . += 0x4;
+unk_debug_bss_3:
+	.space 0x4
 #endif
-. = ALIGN(4); src/shop.o(.bss);
-. = ALIGN(4); src/record_mixing.o(.bss);
-. = ALIGN(4); src/tv.o(.bss);
-. = ALIGN(4); src/battle_anim_effects_1.o(.bss);
-. = ALIGN(4); src/easy_chat_2.o(.bss);
-. = ALIGN(4); src/pokenav_before.o(.bss);
-. = ALIGN(4); src/mauville_old_man.o(.bss);
-. = ALIGN(4); src/mail.o(.bss);
-. = ALIGN(4); src/menu_helpers.o(.bss);
-. = ALIGN(4); src/slot_machine.o(.bss);
-. = ALIGN(4); src/contest_painting.o(.bss);
-. = ALIGN(4); src/pokeblock.o(.bss);
-. = ALIGN(4); src/field_specials.o(.bss);
-. = ALIGN(4); src/move_relearner.o(.bss);
-. = ALIGN(4); src/player_pc.o(.bss);
-. = ALIGN(4); src/debug/nakamura_debug_menu.o(.bss);
-. = ALIGN(4); src/m4a_1.o(.bss);
-. = ALIGN(4); data/sound_data.o(.bss);
-. = ALIGN(4); src/agb_flash.o(.bss);
-. = ALIGN(4); src/siirtc.o(.bss);
-. = ALIGN(4); *libgcc.a:dp-bit.o(.bss);
-. = ALIGN(4); *libgcc.a:fp-bit.o(.bss);
-. = ALIGN(4); *libc.a:syscalls.o(.bss);
+	.include "src/shop.o"
+	.include "src/record_mixing.o"
+	.include "src/tv.o"
+	.include "src/battle_anim_effects_1.o"
+	.include "src/easy_chat_2.o"
+	.include "src/pokenav_before.o"
+	.include "src/mauville_old_man.o"
+	.include "src/mail.o"
+	.include "src/menu_helpers.o"
+	.include "src/slot_machine.o"
+	.include "src/contest_painting.o"
+	.include "src/pokeblock.o"
+	.include "src/field_specials.o"
+	.include "src/move_relearner.o"
+	.include "src/player_pc.o"
+	.include "src/debug/nakamura_debug_menu.o"
+	.include "src/m4a_1.o"
+	.include "data/sound_data.o"
+	.include "src/agb_flash.o"
+	.include "src/siirtc.o"
+	.include "*libgcc.a:dp-bit.o"
+	.include "*libgcc.a:fp-bit.o"
+	.include "*libc.a:syscalls.o"

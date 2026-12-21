@@ -534,7 +534,7 @@ static const struct SpriteTemplate sSpriteTemplate_StatusCondition =
 static const u16 sMarkings_Pal[] = INCGFX_U16("graphics/summary_screen/markings.pal", ".gbapal");
 
 #if ENGLISH
-static const u16 gSummaryScreenTextTiles[] = INCBIN_U16("graphics/summary_screen/text.4bpp");
+static const u16 gSummaryScreenTextTiles[] = INCGFX_U16("graphics/summary_screen/text.png", ".4bpp");
 #endif
 
 static const u8 sButtons_Gfx[][4 * TILE_SIZE_4BPP] = {

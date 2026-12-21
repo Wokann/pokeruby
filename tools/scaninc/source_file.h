@@ -46,7 +46,6 @@ public:
     SourceFile(SourceFile&&) = delete;
     SourceFile& operator =(SourceFile const&) = delete;
     SourceFile& operator =(SourceFile&&) = delete;
-    bool HasIncbins();
     const std::set<std::string>& GetIncbins();
     const std::set<Incgfx>& GetIncgfxs();
     const std::set<std::string>& GetIncludes();
