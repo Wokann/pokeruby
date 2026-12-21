@@ -1,20 +1,19 @@
 #include "global.h"
 #include "crt0.h"
-#include "gba/flash_internal.h"
-#include "agb_flash.h"
-#include "main.h"
-#include "battle_controllers.h"
-#include "intro.h"
 #include "link.h"
-#include "load_save.h"
 #include "m4a.h"
+#include "rtc.h"
+#include "scanline_effect.h"
+#include "overworld.h"
 #include "play_time.h"
 #include "random.h"
-#include "overworld.h"
-#include "rtc.h"
-#include "siirtc.h"
+#include "gba/flash_internal.h"
+#include "load_save.h"
+#include "agb_flash.h"
 #include "sound.h"
-#include "scanline_effect.h"
+#include "battle_controllers.h"
+#include "intro.h"
+#include "main.h"
 
 static void VBlankIntr(void);
 static void HBlankIntr(void);
@@ -23,6 +22,7 @@ static void SerialIntr(void);
 static void IntrDummy(void);
 
 const u8 gGameVersion = GAME_VERSION;
+
 const u8 gGameLanguage = GAME_LANGUAGE;
 
 // International versions of the debug menu use a different format.
@@ -70,7 +70,7 @@ static void InitMainCallbacks(void);
 static void CallCallbacks(void);
 static void SeedRngWithRtc(void);
 static void ReadKeys(void);
-static void InitIntrHandlers(void);
+void InitIntrHandlers(void);
 static void WaitForVBlank(void);
 
 #define B_START_SELECT (B_BUTTON | START_BUTTON | SELECT_BUTTON)
@@ -81,9 +81,9 @@ static void WaitForVBlank(void);
 
 void AgbMain(void)
 {
-#if MODERN
     // Modern compilers are liberal with the stack on entry to this function,
     // so RegisterRamReset may crash if it resets IWRAM.
+#if MODERN
     RegisterRamReset(RESET_ALL & ~RESET_IWRAM);
     asm("mov\tr1, #0xC0\n"
         "\tlsl\tr1, r1, #0x12\n"
@@ -259,7 +259,7 @@ static void ReadKeys(void)
         gMain.watchedKeysPressed = TRUE;
 }
 
-static void InitIntrHandlers(void)
+void InitIntrHandlers(void)
 {
     int i;
 
@@ -304,7 +304,7 @@ static void VBlankIntr(void)
 {
     u16 savedIme;
 
-    if (!gLinkVSyncDisabled)
+    if (gLinkVSyncDisabled == FALSE)
         LinkVSync();
 
     savedIme = REG_IME;
