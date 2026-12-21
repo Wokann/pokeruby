@@ -16,6 +16,7 @@
 #include "script_pokemon_util.h"
 #include "data.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "event_scripts.h"
 #include "field_control_avatar.h"
 #include "field_screen_effect.h"
