@@ -11,13 +11,12 @@
 
 extern struct BagPocket gBagPockets[POCKETS_COUNT];
 
-#if ENGLISH
+#if GERMAN
+#include "data/text/german/item_descriptions.h"
+#else // ENGLISH
 #include "data/text/item_descriptions.h"
-#include "data/items.h"
-#elif GERMAN
-#include "data/text/item_descriptions_de.h"
-#include "data/items_de.h"
 #endif
+#include "data/items.h"
 
 static void CompactPCItems(void);
 

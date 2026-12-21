@@ -288,7 +288,7 @@ const struct TrainerMoney gTrainerMoneyTable[] =
 };
 
 #if GERMAN
-#include "data/text/abilities_de.h"
+#include "data/text/german/abilities.h"
 #else
 #include "data/text/abilities.h"
 #endif

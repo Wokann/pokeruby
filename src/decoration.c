@@ -217,11 +217,7 @@ EWRAM_DATA static u8 sCurDecorSelectedInRearrangement = 0;
 
 #include "data/decoration/tiles.h"
 
-#if ENGLISH
 #include "data/decoration/header.h"
-#elif GERMAN
-#include "data/decoration/header_de.h"
-#endif
 
 static const u8 *const sDecorationCategoryNames[] = {
     gText_Desk,

@@ -2,7 +2,9 @@ const struct Item gItems[] =
 {
     [ITEM_NONE] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -19,7 +21,9 @@ const struct Item gItems[] =
     },
     [ITEM_MASTER_BALL] =
     {
-        .name = _("MASTER BALL"),
+        .name = LANGUAGE_STRING(
+            "MASTER BALL",
+            "MEISTERBALL"),
         .itemId = ITEM_MASTER_BALL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -36,7 +40,9 @@ const struct Item gItems[] =
     },
     [ITEM_ULTRA_BALL] =
     {
-        .name = _("ULTRA BALL"),
+        .name = LANGUAGE_STRING(
+            "ULTRA BALL",
+            "HYPERBALL"),
         .itemId = ITEM_ULTRA_BALL,
         .price = 1200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -53,7 +59,9 @@ const struct Item gItems[] =
     },
     [ITEM_GREAT_BALL] =
     {
-        .name = _("GREAT BALL"),
+        .name = LANGUAGE_STRING(
+            "GREAT BALL",
+            "SUPERBALL"),
         .itemId = ITEM_GREAT_BALL,
         .price = 600,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -70,7 +78,9 @@ const struct Item gItems[] =
     },
     [ITEM_POKE_BALL] =
     {
-        .name = _("POKé BALL"),
+        .name = LANGUAGE_STRING(
+            "POKé BALL",
+            "POKéBALL"),
         .itemId = ITEM_POKE_BALL,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -87,7 +97,9 @@ const struct Item gItems[] =
     },
     [ITEM_SAFARI_BALL] =
     {
-        .name = _("SAFARI BALL"),
+        .name = LANGUAGE_STRING(
+            "SAFARI BALL",
+            "SAFARIBALL"),
         .itemId = ITEM_SAFARI_BALL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -104,7 +116,9 @@ const struct Item gItems[] =
     },
     [ITEM_NET_BALL] =
     {
-        .name = _("NET BALL"),
+        .name = LANGUAGE_STRING(
+            "NET BALL",
+            "NETZBALL"),
         .itemId = ITEM_NET_BALL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -121,7 +135,9 @@ const struct Item gItems[] =
     },
     [ITEM_DIVE_BALL] =
     {
-        .name = _("DIVE BALL"),
+        .name = LANGUAGE_STRING(
+            "DIVE BALL",
+            "TAUCHBALL"),
         .itemId = ITEM_DIVE_BALL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -138,7 +154,9 @@ const struct Item gItems[] =
     },
     [ITEM_NEST_BALL] =
     {
-        .name = _("NEST BALL"),
+        .name = LANGUAGE_STRING(
+            "NEST BALL",
+            "NESTBALL"),
         .itemId = ITEM_NEST_BALL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -155,7 +173,9 @@ const struct Item gItems[] =
     },
     [ITEM_REPEAT_BALL] =
     {
-        .name = _("REPEAT BALL"),
+        .name = LANGUAGE_STRING(
+            "REPEAT BALL",
+            "WIEDERBALL"),
         .itemId = ITEM_REPEAT_BALL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -172,7 +192,9 @@ const struct Item gItems[] =
     },
     [ITEM_TIMER_BALL] =
     {
-        .name = _("TIMER BALL"),
+        .name = LANGUAGE_STRING(
+            "TIMER BALL",
+            "TIMERBALL"),
         .itemId = ITEM_TIMER_BALL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -189,7 +211,9 @@ const struct Item gItems[] =
     },
     [ITEM_LUXURY_BALL] =
     {
-        .name = _("LUXURY BALL"),
+        .name = LANGUAGE_STRING(
+            "LUXURY BALL",
+            "LUXUSBALL"),
         .itemId = ITEM_LUXURY_BALL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -206,7 +230,9 @@ const struct Item gItems[] =
     },
     [ITEM_PREMIER_BALL] =
     {
-        .name = _("PREMIER BALL"),
+        .name = LANGUAGE_STRING(
+            "PREMIER BALL",
+            "PREMIERBALL"),
         .itemId = ITEM_PREMIER_BALL,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -223,7 +249,9 @@ const struct Item gItems[] =
     },
     [ITEM_POTION] =
     {
-        .name = _("POTION"),
+        .name = LANGUAGE_STRING(
+            "POTION",
+            "TRANK"),
         .itemId = ITEM_POTION,
         .price = 300,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -240,7 +268,9 @@ const struct Item gItems[] =
     },
     [ITEM_ANTIDOTE] =
     {
-        .name = _("ANTIDOTE"),
+        .name = LANGUAGE_STRING(
+            "ANTIDOTE",
+            "GEGENGIFT"),
         .itemId = ITEM_ANTIDOTE,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -257,7 +287,9 @@ const struct Item gItems[] =
     },
     [ITEM_BURN_HEAL] =
     {
-        .name = _("BURN HEAL"),
+        .name = LANGUAGE_STRING(
+            "BURN HEAL",
+            "FEUERHEILER"),
         .itemId = ITEM_BURN_HEAL,
         .price = 250,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -274,7 +306,9 @@ const struct Item gItems[] =
     },
     [ITEM_ICE_HEAL] =
     {
-        .name = _("ICE HEAL"),
+        .name = LANGUAGE_STRING(
+            "ICE HEAL",
+            "EISHEILER"),
         .itemId = ITEM_ICE_HEAL,
         .price = 250,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -291,7 +325,9 @@ const struct Item gItems[] =
     },
     [ITEM_AWAKENING] =
     {
-        .name = _("AWAKENING"),
+        .name = LANGUAGE_STRING(
+            "AWAKENING",
+            "AUFWECKER"),
         .itemId = ITEM_AWAKENING,
         .price = 250,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -308,7 +344,9 @@ const struct Item gItems[] =
     },
     [ITEM_PARALYZE_HEAL] =
     {
-        .name = _("PARLYZ HEAL"),
+        .name = LANGUAGE_STRING(
+            "PARLYZ HEAL",
+            "PARA-HEILER"),
         .itemId = ITEM_PARALYZE_HEAL,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -325,7 +363,9 @@ const struct Item gItems[] =
     },
     [ITEM_FULL_RESTORE] =
     {
-        .name = _("FULL RESTORE"),
+        .name = LANGUAGE_STRING(
+            "FULL RESTORE",
+            "TOP-GENESUNG"),
         .itemId = ITEM_FULL_RESTORE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -342,7 +382,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAX_POTION] =
     {
-        .name = _("MAX POTION"),
+        .name = LANGUAGE_STRING(
+            "MAX POTION",
+            "TOP-TRANK"),
         .itemId = ITEM_MAX_POTION,
         .price = 2500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -359,7 +401,9 @@ const struct Item gItems[] =
     },
     [ITEM_HYPER_POTION] =
     {
-        .name = _("HYPER POTION"),
+        .name = LANGUAGE_STRING(
+            "HYPER POTION",
+            "HYPERTRANK"),
         .itemId = ITEM_HYPER_POTION,
         .price = 1200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -376,7 +420,9 @@ const struct Item gItems[] =
     },
     [ITEM_SUPER_POTION] =
     {
-        .name = _("SUPER POTION"),
+        .name = LANGUAGE_STRING(
+            "SUPER POTION",
+            "SUPERTRANK"),
         .itemId = ITEM_SUPER_POTION,
         .price = 700,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -393,7 +439,9 @@ const struct Item gItems[] =
     },
     [ITEM_FULL_HEAL] =
     {
-        .name = _("FULL HEAL"),
+        .name = LANGUAGE_STRING(
+            "FULL HEAL",
+            "HYPERHEILER"),
         .itemId = ITEM_FULL_HEAL,
         .price = 600,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -410,7 +458,9 @@ const struct Item gItems[] =
     },
     [ITEM_REVIVE] =
     {
-        .name = _("REVIVE"),
+        .name = LANGUAGE_STRING(
+            "REVIVE",
+            "BELEBER"),
         .itemId = ITEM_REVIVE,
         .price = 1500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -427,7 +477,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAX_REVIVE] =
     {
-        .name = _("MAX REVIVE"),
+        .name = LANGUAGE_STRING(
+            "MAX REVIVE",
+            "TOP-BELEBER"),
         .itemId = ITEM_MAX_REVIVE,
         .price = 4000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -444,7 +496,9 @@ const struct Item gItems[] =
     },
     [ITEM_FRESH_WATER] =
     {
-        .name = _("FRESH WATER"),
+        .name = LANGUAGE_STRING(
+            "FRESH WATER",
+            "TAFELWASSER"),
         .itemId = ITEM_FRESH_WATER,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -461,7 +515,9 @@ const struct Item gItems[] =
     },
     [ITEM_SODA_POP] =
     {
-        .name = _("SODA POP"),
+        .name = LANGUAGE_STRING(
+            "SODA POP",
+            "SPRUDEL"),
         .itemId = ITEM_SODA_POP,
         .price = 300,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -478,7 +534,9 @@ const struct Item gItems[] =
     },
     [ITEM_LEMONADE] =
     {
-        .name = _("LEMONADE"),
+        .name = LANGUAGE_STRING(
+            "LEMONADE",
+            "LIMONADE"),
         .itemId = ITEM_LEMONADE,
         .price = 350,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -495,7 +553,9 @@ const struct Item gItems[] =
     },
     [ITEM_MOOMOO_MILK] =
     {
-        .name = _("MOOMOO MILK"),
+        .name = LANGUAGE_STRING(
+            "MOOMOO MILK",
+            "KUHMUH-MILCH"),
         .itemId = ITEM_MOOMOO_MILK,
         .price = 500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -512,7 +572,9 @@ const struct Item gItems[] =
     },
     [ITEM_ENERGY_POWDER] =
     {
-        .name = _("ENERGYPOWDER"),
+        .name = LANGUAGE_STRING(
+            "ENERGYPOWDER",
+            "ENERGIESTAUB"),
         .itemId = ITEM_ENERGY_POWDER,
         .price = 500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -529,7 +591,9 @@ const struct Item gItems[] =
     },
     [ITEM_ENERGY_ROOT] =
     {
-        .name = _("ENERGY ROOT"),
+        .name = LANGUAGE_STRING(
+            "ENERGY ROOT",
+            "KRAFTWURZEL"),
         .itemId = ITEM_ENERGY_ROOT,
         .price = 800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -546,7 +610,9 @@ const struct Item gItems[] =
     },
     [ITEM_HEAL_POWDER] =
     {
-        .name = _("HEAL POWDER"),
+        .name = LANGUAGE_STRING(
+            "HEAL POWDER",
+            "HEILPUDER"),
         .itemId = ITEM_HEAL_POWDER,
         .price = 450,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -563,7 +629,9 @@ const struct Item gItems[] =
     },
     [ITEM_REVIVAL_HERB] =
     {
-        .name = _("REVIVAL HERB"),
+        .name = LANGUAGE_STRING(
+            "REVIVAL HERB",
+            "VITALKRAUT"),
         .itemId = ITEM_REVIVAL_HERB,
         .price = 2800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -580,7 +648,9 @@ const struct Item gItems[] =
     },
     [ITEM_ETHER] =
     {
-        .name = _("ETHER"),
+        .name = LANGUAGE_STRING(
+            "ETHER",
+            "ÄTHER"),
         .itemId = ITEM_ETHER,
         .price = 1200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -597,7 +667,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAX_ETHER] =
     {
-        .name = _("MAX ETHER"),
+        .name = LANGUAGE_STRING(
+            "MAX ETHER",
+            "TOP-ÄTHER"),
         .itemId = ITEM_MAX_ETHER,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -614,7 +686,9 @@ const struct Item gItems[] =
     },
     [ITEM_ELIXIR] =
     {
-        .name = _("ELIXIR"),
+        .name = LANGUAGE_STRING(
+            "ELIXIR",
+            "ELIXIER"),
         .itemId = ITEM_ELIXIR,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -631,7 +705,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAX_ELIXIR] =
     {
-        .name = _("MAX ELIXIR"),
+        .name = LANGUAGE_STRING(
+            "MAX ELIXIR",
+            "TOP-ELIXIER"),
         .itemId = ITEM_MAX_ELIXIR,
         .price = 4500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -648,7 +724,9 @@ const struct Item gItems[] =
     },
     [ITEM_LAVA_COOKIE] =
     {
-        .name = _("LAVA COOKIE"),
+        .name = LANGUAGE_STRING(
+            "LAVA COOKIE",
+            "LAVAKEKS"),
         .itemId = ITEM_LAVA_COOKIE,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -665,7 +743,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLUE_FLUTE] =
     {
-        .name = _("BLUE FLUTE"),
+        .name = LANGUAGE_STRING(
+            "BLUE FLUTE",
+            "BLAUE FLÖTE"),
         .itemId = ITEM_BLUE_FLUTE,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -682,7 +762,9 @@ const struct Item gItems[] =
     },
     [ITEM_YELLOW_FLUTE] =
     {
-        .name = _("YELLOW FLUTE"),
+        .name = LANGUAGE_STRING(
+            "YELLOW FLUTE",
+            "GELBE FLÖTE"),
         .itemId = ITEM_YELLOW_FLUTE,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -699,7 +781,9 @@ const struct Item gItems[] =
     },
     [ITEM_RED_FLUTE] =
     {
-        .name = _("RED FLUTE"),
+        .name = LANGUAGE_STRING(
+            "RED FLUTE",
+            "ROTE FLÖTE"),
         .itemId = ITEM_RED_FLUTE,
         .price = 300,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -716,7 +800,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLACK_FLUTE] =
     {
-        .name = _("BLACK FLUTE"),
+        .name = LANGUAGE_STRING(
+            "BLACK FLUTE",
+            "SCHW. FLÖTE"),
         .itemId = ITEM_BLACK_FLUTE,
         .price = 400,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -733,7 +819,9 @@ const struct Item gItems[] =
     },
     [ITEM_WHITE_FLUTE] =
     {
-        .name = _("WHITE FLUTE"),
+        .name = LANGUAGE_STRING(
+            "WHITE FLUTE",
+            "WEISSE FLÖTE"),
         .itemId = ITEM_WHITE_FLUTE,
         .price = 500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -750,7 +838,9 @@ const struct Item gItems[] =
     },
     [ITEM_BERRY_JUICE] =
     {
-        .name = _("BERRY JUICE"),
+        .name = LANGUAGE_STRING(
+            "BERRY JUICE",
+            "BEERENSAFT"),
         .itemId = ITEM_BERRY_JUICE,
         .price = 100,
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
@@ -767,7 +857,9 @@ const struct Item gItems[] =
     },
     [ITEM_SACRED_ASH] =
     {
-        .name = _("SACRED ASH"),
+        .name = LANGUAGE_STRING(
+            "SACRED ASH",
+            "ZAUBERASCHE"),
         .itemId = ITEM_SACRED_ASH,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -784,7 +876,9 @@ const struct Item gItems[] =
     },
     [ITEM_SHOAL_SALT] =
     {
-        .name = _("SHOAL SALT"),
+        .name = LANGUAGE_STRING(
+            "SHOAL SALT",
+            "KÜSTENSALZ"),
         .itemId = ITEM_SHOAL_SALT,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -801,7 +895,9 @@ const struct Item gItems[] =
     },
     [ITEM_SHOAL_SHELL] =
     {
-        .name = _("SHOAL SHELL"),
+        .name = LANGUAGE_STRING(
+            "SHOAL SHELL",
+            "KÜSTENSCHALE"),
         .itemId = ITEM_SHOAL_SHELL,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -818,7 +914,9 @@ const struct Item gItems[] =
     },
     [ITEM_RED_SHARD] =
     {
-        .name = _("RED SHARD"),
+        .name = LANGUAGE_STRING(
+            "RED SHARD",
+            "PURPURSTÜCK"),
         .itemId = ITEM_RED_SHARD,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -835,7 +933,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLUE_SHARD] =
     {
-        .name = _("BLUE SHARD"),
+        .name = LANGUAGE_STRING(
+            "BLUE SHARD",
+            "INDIGOSTÜCK"),
         .itemId = ITEM_BLUE_SHARD,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -852,7 +952,9 @@ const struct Item gItems[] =
     },
     [ITEM_YELLOW_SHARD] =
     {
-        .name = _("YELLOW SHARD"),
+        .name = LANGUAGE_STRING(
+            "YELLOW SHARD",
+            "GELBSTÜCK"),
         .itemId = ITEM_YELLOW_SHARD,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -869,7 +971,9 @@ const struct Item gItems[] =
     },
     [ITEM_GREEN_SHARD] =
     {
-        .name = _("GREEN SHARD"),
+        .name = LANGUAGE_STRING(
+            "GREEN SHARD",
+            "GRÜNSTÜCK"),
         .itemId = ITEM_GREEN_SHARD,
         .price = 200,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -886,7 +990,9 @@ const struct Item gItems[] =
     },
     [ITEM_034] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -903,7 +1009,9 @@ const struct Item gItems[] =
     },
     [ITEM_035] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -920,7 +1028,9 @@ const struct Item gItems[] =
     },
     [ITEM_036] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -937,7 +1047,9 @@ const struct Item gItems[] =
     },
     [ITEM_037] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -954,7 +1066,9 @@ const struct Item gItems[] =
     },
     [ITEM_038] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -971,7 +1085,9 @@ const struct Item gItems[] =
     },
     [ITEM_039] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -988,7 +1104,9 @@ const struct Item gItems[] =
     },
     [ITEM_03A] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1005,7 +1123,9 @@ const struct Item gItems[] =
     },
     [ITEM_03B] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1022,7 +1142,9 @@ const struct Item gItems[] =
     },
     [ITEM_03C] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1039,7 +1161,9 @@ const struct Item gItems[] =
     },
     [ITEM_03D] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1056,7 +1180,9 @@ const struct Item gItems[] =
     },
     [ITEM_03E] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1073,7 +1199,9 @@ const struct Item gItems[] =
     },
     [ITEM_HP_UP] =
     {
-        .name = _("HP UP"),
+        .name = LANGUAGE_STRING(
+            "HP UP",
+            "KP-PLUS"),
         .itemId = ITEM_HP_UP,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1090,7 +1218,9 @@ const struct Item gItems[] =
     },
     [ITEM_PROTEIN] =
     {
-        .name = _("PROTEIN"),
+        .name = LANGUAGE_STRING(
+            "PROTEIN",
+            "PROTEIN"),
         .itemId = ITEM_PROTEIN,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1107,7 +1237,9 @@ const struct Item gItems[] =
     },
     [ITEM_IRON] =
     {
-        .name = _("IRON"),
+        .name = LANGUAGE_STRING(
+            "IRON",
+            "EISEN"),
         .itemId = ITEM_IRON,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1124,7 +1256,9 @@ const struct Item gItems[] =
     },
     [ITEM_CARBOS] =
     {
-        .name = _("CARBOS"),
+        .name = LANGUAGE_STRING(
+            "CARBOS",
+            "CARBON"),
         .itemId = ITEM_CARBOS,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1141,7 +1275,9 @@ const struct Item gItems[] =
     },
     [ITEM_CALCIUM] =
     {
-        .name = _("CALCIUM"),
+        .name = LANGUAGE_STRING(
+            "CALCIUM",
+            "KALZIUM"),
         .itemId = ITEM_CALCIUM,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1158,7 +1294,9 @@ const struct Item gItems[] =
     },
     [ITEM_RARE_CANDY] =
     {
-        .name = _("RARE CANDY"),
+        .name = LANGUAGE_STRING(
+            "RARE CANDY",
+            "SONDERBONBON"),
         .itemId = ITEM_RARE_CANDY,
         .price = 4800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1175,7 +1313,9 @@ const struct Item gItems[] =
     },
     [ITEM_PP_UP] =
     {
-        .name = _("PP UP"),
+        .name = LANGUAGE_STRING(
+            "PP UP",
+            "AP-PLUS"),
         .itemId = ITEM_PP_UP,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1192,7 +1332,9 @@ const struct Item gItems[] =
     },
     [ITEM_ZINC] =
     {
-        .name = _("ZINC"),
+        .name = LANGUAGE_STRING(
+            "ZINC",
+            "ZINK"),
         .itemId = ITEM_ZINC,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1209,7 +1351,9 @@ const struct Item gItems[] =
     },
     [ITEM_PP_MAX] =
     {
-        .name = _("PP MAX"),
+        .name = LANGUAGE_STRING(
+            "PP MAX",
+            "AP-TOP"),
         .itemId = ITEM_PP_MAX,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1226,7 +1370,9 @@ const struct Item gItems[] =
     },
     [ITEM_048] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1243,7 +1389,9 @@ const struct Item gItems[] =
     },
     [ITEM_GUARD_SPEC] =
     {
-        .name = _("GUARD SPEC."),
+        .name = LANGUAGE_STRING(
+            "GUARD SPEC.",
+            "MEGABLOCK"),
         .itemId = ITEM_GUARD_SPEC,
         .price = 700,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1260,7 +1408,9 @@ const struct Item gItems[] =
     },
     [ITEM_DIRE_HIT] =
     {
-        .name = _("DIRE HIT"),
+        .name = LANGUAGE_STRING(
+            "DIRE HIT",
+            "ANGRIFFPLUS"),
         .itemId = ITEM_DIRE_HIT,
         .price = 650,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1277,7 +1427,9 @@ const struct Item gItems[] =
     },
     [ITEM_X_ATTACK] =
     {
-        .name = _("X ATTACK"),
+        .name = LANGUAGE_STRING(
+            "X ATTACK",
+            "X-ANGRIFF"),
         .itemId = ITEM_X_ATTACK,
         .price = 500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1294,7 +1446,9 @@ const struct Item gItems[] =
     },
     [ITEM_X_DEFEND] =
     {
-        .name = _("X DEFEND"),
+        .name = LANGUAGE_STRING(
+            "X DEFEND",
+            "X-ABWEHR"),
         .itemId = ITEM_X_DEFEND,
         .price = 550,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1311,7 +1465,9 @@ const struct Item gItems[] =
     },
     [ITEM_X_SPEED] =
     {
-        .name = _("X SPEED"),
+        .name = LANGUAGE_STRING(
+            "X SPEED",
+            "X-TEMPO"),
         .itemId = ITEM_X_SPEED,
         .price = 350,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1328,7 +1484,9 @@ const struct Item gItems[] =
     },
     [ITEM_X_ACCURACY] =
     {
-        .name = _("X ACCURACY"),
+        .name = LANGUAGE_STRING(
+            "X ACCURACY",
+            "X-TREFFER"),
         .itemId = ITEM_X_ACCURACY,
         .price = 950,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1345,7 +1503,9 @@ const struct Item gItems[] =
     },
     [ITEM_X_SPECIAL] =
     {
-        .name = _("X SPECIAL"),
+        .name = LANGUAGE_STRING(
+            "X SPECIAL",
+            "X-SPEZIAL"),
         .itemId = ITEM_X_SPECIAL,
         .price = 350,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1362,7 +1522,9 @@ const struct Item gItems[] =
     },
     [ITEM_POKE_DOLL] =
     {
-        .name = _("POKé DOLL"),
+        .name = LANGUAGE_STRING(
+            "POKé DOLL",
+            "POKéPUPPE"),
         .itemId = ITEM_POKE_DOLL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1379,7 +1541,9 @@ const struct Item gItems[] =
     },
     [ITEM_FLUFFY_TAIL] =
     {
-        .name = _("FLUFFY TAIL"),
+        .name = LANGUAGE_STRING(
+            "FLUFFY TAIL",
+            "ENECO-RUTE"),
         .itemId = ITEM_FLUFFY_TAIL,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1396,7 +1560,9 @@ const struct Item gItems[] =
     },
     [ITEM_052] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1413,7 +1579,9 @@ const struct Item gItems[] =
     },
     [ITEM_SUPER_REPEL] =
     {
-        .name = _("SUPER REPEL"),
+        .name = LANGUAGE_STRING(
+            "SUPER REPEL",
+            "SUPERSCHUTZ"),
         .itemId = ITEM_SUPER_REPEL,
         .price = 500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1430,7 +1598,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAX_REPEL] =
     {
-        .name = _("MAX REPEL"),
+        .name = LANGUAGE_STRING(
+            "MAX REPEL",
+            "TOP-SCHUTZ"),
         .itemId = ITEM_MAX_REPEL,
         .price = 700,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1447,7 +1617,9 @@ const struct Item gItems[] =
     },
     [ITEM_ESCAPE_ROPE] =
     {
-        .name = _("ESCAPE ROPE"),
+        .name = LANGUAGE_STRING(
+            "ESCAPE ROPE",
+            "FLUCHTSEIL"),
         .itemId = ITEM_ESCAPE_ROPE,
         .price = 550,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1464,7 +1636,9 @@ const struct Item gItems[] =
     },
     [ITEM_REPEL] =
     {
-        .name = _("REPEL"),
+        .name = LANGUAGE_STRING(
+            "REPEL",
+            "SCHUTZ"),
         .itemId = ITEM_REPEL,
         .price = 350,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1481,7 +1655,9 @@ const struct Item gItems[] =
     },
     [ITEM_057] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1498,7 +1674,9 @@ const struct Item gItems[] =
     },
     [ITEM_058] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1515,7 +1693,9 @@ const struct Item gItems[] =
     },
     [ITEM_059] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1532,7 +1712,9 @@ const struct Item gItems[] =
     },
     [ITEM_05A] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1549,7 +1731,9 @@ const struct Item gItems[] =
     },
     [ITEM_05B] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1566,7 +1750,9 @@ const struct Item gItems[] =
     },
     [ITEM_05C] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1583,7 +1769,9 @@ const struct Item gItems[] =
     },
     [ITEM_SUN_STONE] =
     {
-        .name = _("SUN STONE"),
+        .name = LANGUAGE_STRING(
+            "SUN STONE",
+            "SONNENSTEIN"),
         .itemId = ITEM_SUN_STONE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1600,7 +1788,9 @@ const struct Item gItems[] =
     },
     [ITEM_MOON_STONE] =
     {
-        .name = _("MOON STONE"),
+        .name = LANGUAGE_STRING(
+            "MOON STONE",
+            "MONDSTEIN"),
         .itemId = ITEM_MOON_STONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1617,7 +1807,9 @@ const struct Item gItems[] =
     },
     [ITEM_FIRE_STONE] =
     {
-        .name = _("FIRE STONE"),
+        .name = LANGUAGE_STRING(
+            "FIRE STONE",
+            "FEUERSTEIN"),
         .itemId = ITEM_FIRE_STONE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1634,7 +1826,9 @@ const struct Item gItems[] =
     },
     [ITEM_THUNDER_STONE] =
     {
-        .name = _("THUNDERSTONE"),
+        .name = LANGUAGE_STRING(
+            "THUNDERSTONE",
+            "DONNERSTEIN"),
         .itemId = ITEM_THUNDER_STONE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1651,7 +1845,9 @@ const struct Item gItems[] =
     },
     [ITEM_WATER_STONE] =
     {
-        .name = _("WATER STONE"),
+        .name = LANGUAGE_STRING(
+            "WATER STONE",
+            "WASSERSTEIN"),
         .itemId = ITEM_WATER_STONE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1668,7 +1864,9 @@ const struct Item gItems[] =
     },
     [ITEM_LEAF_STONE] =
     {
-        .name = _("LEAF STONE"),
+        .name = LANGUAGE_STRING(
+            "LEAF STONE",
+            "BLATTSTEIN"),
         .itemId = ITEM_LEAF_STONE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1685,7 +1883,9 @@ const struct Item gItems[] =
     },
     [ITEM_063] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1702,7 +1902,9 @@ const struct Item gItems[] =
     },
     [ITEM_064] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1719,7 +1921,9 @@ const struct Item gItems[] =
     },
     [ITEM_065] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1736,7 +1940,9 @@ const struct Item gItems[] =
     },
     [ITEM_066] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1753,7 +1959,9 @@ const struct Item gItems[] =
     },
     [ITEM_TINY_MUSHROOM] =
     {
-        .name = _("TINYMUSHROOM"),
+        .name = LANGUAGE_STRING(
+            "TINYMUSHROOM",
+            "MINIPILZ"),
         .itemId = ITEM_TINY_MUSHROOM,
         .price = 500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1770,7 +1978,9 @@ const struct Item gItems[] =
     },
     [ITEM_BIG_MUSHROOM] =
     {
-        .name = _("BIG MUSHROOM"),
+        .name = LANGUAGE_STRING(
+            "BIG MUSHROOM",
+            "RIESENPILZ"),
         .itemId = ITEM_BIG_MUSHROOM,
         .price = 5000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1787,7 +1997,9 @@ const struct Item gItems[] =
     },
     [ITEM_069] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1804,7 +2016,9 @@ const struct Item gItems[] =
     },
     [ITEM_PEARL] =
     {
-        .name = _("PEARL"),
+        .name = LANGUAGE_STRING(
+            "PEARL",
+            "PERLE"),
         .itemId = ITEM_PEARL,
         .price = 1400,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1821,7 +2035,9 @@ const struct Item gItems[] =
     },
     [ITEM_BIG_PEARL] =
     {
-        .name = _("BIG PEARL"),
+        .name = LANGUAGE_STRING(
+            "BIG PEARL",
+            "RIESENPERLE"),
         .itemId = ITEM_BIG_PEARL,
         .price = 7500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1838,7 +2054,9 @@ const struct Item gItems[] =
     },
     [ITEM_STARDUST] =
     {
-        .name = _("STARDUST"),
+        .name = LANGUAGE_STRING(
+            "STARDUST",
+            "STERNENSTAUB"),
         .itemId = ITEM_STARDUST,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1855,7 +2073,9 @@ const struct Item gItems[] =
     },
     [ITEM_STAR_PIECE] =
     {
-        .name = _("STAR PIECE"),
+        .name = LANGUAGE_STRING(
+            "STAR PIECE",
+            "STERNENSTÜCK"),
         .itemId = ITEM_STAR_PIECE,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1872,7 +2092,9 @@ const struct Item gItems[] =
     },
     [ITEM_NUGGET] =
     {
-        .name = _("NUGGET"),
+        .name = LANGUAGE_STRING(
+            "NUGGET",
+            "NUGGET"),
         .itemId = ITEM_NUGGET,
         .price = 10000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1889,7 +2111,9 @@ const struct Item gItems[] =
     },
     [ITEM_HEART_SCALE] =
     {
-        .name = _("HEART SCALE"),
+        .name = LANGUAGE_STRING(
+            "HEART SCALE",
+            "HERZSCHUPPE"),
         .itemId = ITEM_HEART_SCALE,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1906,7 +2130,9 @@ const struct Item gItems[] =
     },
     [ITEM_070] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1923,7 +2149,9 @@ const struct Item gItems[] =
     },
     [ITEM_071] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1940,7 +2168,9 @@ const struct Item gItems[] =
     },
     [ITEM_072] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1957,7 +2187,9 @@ const struct Item gItems[] =
     },
     [ITEM_073] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1974,7 +2206,9 @@ const struct Item gItems[] =
     },
     [ITEM_074] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -1991,7 +2225,9 @@ const struct Item gItems[] =
     },
     [ITEM_075] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2008,7 +2244,9 @@ const struct Item gItems[] =
     },
     [ITEM_076] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2025,7 +2263,9 @@ const struct Item gItems[] =
     },
     [ITEM_077] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2042,7 +2282,9 @@ const struct Item gItems[] =
     },
     [ITEM_078] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2059,7 +2301,9 @@ const struct Item gItems[] =
     },
     [ITEM_ORANGE_MAIL] =
     {
-        .name = _("ORANGE MAIL"),
+        .name = LANGUAGE_STRING(
+            "ORANGE MAIL",
+            "ZIGZAGBRIEF"),
         .itemId = ITEM_ORANGE_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2076,7 +2320,9 @@ const struct Item gItems[] =
     },
     [ITEM_HARBOR_MAIL] =
     {
-        .name = _("HARBOR MAIL"),
+        .name = LANGUAGE_STRING(
+            "HARBOR MAIL",
+            "HAFENBRIEF"),
         .itemId = ITEM_HARBOR_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2093,7 +2339,9 @@ const struct Item gItems[] =
     },
     [ITEM_GLITTER_MAIL] =
     {
-        .name = _("GLITTER MAIL"),
+        .name = LANGUAGE_STRING(
+            "GLITTER MAIL",
+            "GLITZERBRIEF"),
         .itemId = ITEM_GLITTER_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2110,7 +2358,9 @@ const struct Item gItems[] =
     },
     [ITEM_MECH_MAIL] =
     {
-        .name = _("MECH MAIL"),
+        .name = LANGUAGE_STRING(
+            "MECH MAIL",
+            "EILBRIEF"),
         .itemId = ITEM_MECH_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2127,7 +2377,9 @@ const struct Item gItems[] =
     },
     [ITEM_WOOD_MAIL] =
     {
-        .name = _("WOOD MAIL"),
+        .name = LANGUAGE_STRING(
+            "WOOD MAIL",
+            "WALDBRIEF"),
         .itemId = ITEM_WOOD_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2144,7 +2396,9 @@ const struct Item gItems[] =
     },
     [ITEM_WAVE_MAIL] =
     {
-        .name = _("WAVE MAIL"),
+        .name = LANGUAGE_STRING(
+            "WAVE MAIL",
+            "WELLENBRIEF"),
         .itemId = ITEM_WAVE_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2161,7 +2415,9 @@ const struct Item gItems[] =
     },
     [ITEM_BEAD_MAIL] =
     {
-        .name = _("BEAD MAIL"),
+        .name = LANGUAGE_STRING(
+            "BEAD MAIL",
+            "PERLENBRIEF"),
         .itemId = ITEM_BEAD_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2178,7 +2434,9 @@ const struct Item gItems[] =
     },
     [ITEM_SHADOW_MAIL] =
     {
-        .name = _("SHADOW MAIL"),
+        .name = LANGUAGE_STRING(
+            "SHADOW MAIL",
+            "DUNKELBRIEF"),
         .itemId = ITEM_SHADOW_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2195,7 +2453,9 @@ const struct Item gItems[] =
     },
     [ITEM_TROPIC_MAIL] =
     {
-        .name = _("TROPIC MAIL"),
+        .name = LANGUAGE_STRING(
+            "TROPIC MAIL",
+            "TROPENBRIEF"),
         .itemId = ITEM_TROPIC_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2212,7 +2472,9 @@ const struct Item gItems[] =
     },
     [ITEM_DREAM_MAIL] =
     {
-        .name = _("DREAM MAIL"),
+        .name = LANGUAGE_STRING(
+            "DREAM MAIL",
+            "TRAUMBRIEF"),
         .itemId = ITEM_DREAM_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2229,7 +2491,9 @@ const struct Item gItems[] =
     },
     [ITEM_FAB_MAIL] =
     {
-        .name = _("FAB MAIL"),
+        .name = LANGUAGE_STRING(
+            "FAB MAIL",
+            "EDELBRIEF"),
         .itemId = ITEM_FAB_MAIL,
         .price = 50,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2246,7 +2510,9 @@ const struct Item gItems[] =
     },
     [ITEM_RETRO_MAIL] =
     {
-        .name = _("RETRO MAIL"),
+        .name = LANGUAGE_STRING(
+            "RETRO MAIL",
+            "RETROBRIEF"),
         .itemId = ITEM_RETRO_MAIL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2263,7 +2529,9 @@ const struct Item gItems[] =
     },
     [ITEM_CHERI_BERRY] =
     {
-        .name = _("CHERI BERRY"),
+        .name = LANGUAGE_STRING(
+            "CHERI BERRY",
+            "AMRENABEERE"),
         .itemId = ITEM_CHERI_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_PAR,
@@ -2280,7 +2548,9 @@ const struct Item gItems[] =
     },
     [ITEM_CHESTO_BERRY] =
     {
-        .name = _("CHESTO BERRY"),
+        .name = LANGUAGE_STRING(
+            "CHESTO BERRY",
+            "MARONBEERE"),
         .itemId = ITEM_CHESTO_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_SLP,
@@ -2297,7 +2567,9 @@ const struct Item gItems[] =
     },
     [ITEM_PECHA_BERRY] =
     {
-        .name = _("PECHA BERRY"),
+        .name = LANGUAGE_STRING(
+            "PECHA BERRY",
+            "PIRSIFBEERE"),
         .itemId = ITEM_PECHA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_PSN,
@@ -2314,7 +2586,9 @@ const struct Item gItems[] =
     },
     [ITEM_RAWST_BERRY] =
     {
-        .name = _("RAWST BERRY"),
+        .name = LANGUAGE_STRING(
+            "RAWST BERRY",
+            "FRAGIABEERE"),
         .itemId = ITEM_RAWST_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_BRN,
@@ -2331,7 +2605,9 @@ const struct Item gItems[] =
     },
     [ITEM_ASPEAR_BERRY] =
     {
-        .name = _("ASPEAR BERRY"),
+        .name = LANGUAGE_STRING(
+            "ASPEAR BERRY",
+            "WILBIRBEERE"),
         .itemId = ITEM_ASPEAR_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_FRZ,
@@ -2348,7 +2624,9 @@ const struct Item gItems[] =
     },
     [ITEM_LEPPA_BERRY] =
     {
-        .name = _("LEPPA BERRY"),
+        .name = LANGUAGE_STRING(
+            "LEPPA BERRY",
+            "JONAGOBEERE"),
         .itemId = ITEM_LEPPA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_RESTORE_PP,
@@ -2365,7 +2643,9 @@ const struct Item gItems[] =
     },
     [ITEM_ORAN_BERRY] =
     {
-        .name = _("ORAN BERRY"),
+        .name = LANGUAGE_STRING(
+            "ORAN BERRY",
+            "SINELBEERE"),
         .itemId = ITEM_ORAN_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
@@ -2382,7 +2662,9 @@ const struct Item gItems[] =
     },
     [ITEM_PERSIM_BERRY] =
     {
-        .name = _("PERSIM BERRY"),
+        .name = LANGUAGE_STRING(
+            "PERSIM BERRY",
+            "PERSIMBEERE"),
         .itemId = ITEM_PERSIM_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_CONFUSION,
@@ -2399,7 +2681,9 @@ const struct Item gItems[] =
     },
     [ITEM_LUM_BERRY] =
     {
-        .name = _("LUM BERRY"),
+        .name = LANGUAGE_STRING(
+            "LUM BERRY",
+            "PRUNUSBEERE"),
         .itemId = ITEM_LUM_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CURE_STATUS,
@@ -2416,7 +2700,9 @@ const struct Item gItems[] =
     },
     [ITEM_SITRUS_BERRY] =
     {
-        .name = _("SITRUS BERRY"),
+        .name = LANGUAGE_STRING(
+            "SITRUS BERRY",
+            "TSITRUBEERE"),
         .itemId = ITEM_SITRUS_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_RESTORE_HP,
@@ -2433,7 +2719,9 @@ const struct Item gItems[] =
     },
     [ITEM_FIGY_BERRY] =
     {
-        .name = _("FIGY BERRY"),
+        .name = LANGUAGE_STRING(
+            "FIGY BERRY",
+            "GIEFEBEERE"),
         .itemId = ITEM_FIGY_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_SPICY,
@@ -2450,7 +2738,9 @@ const struct Item gItems[] =
     },
     [ITEM_WIKI_BERRY] =
     {
-        .name = _("WIKI BERRY"),
+        .name = LANGUAGE_STRING(
+            "WIKI BERRY",
+            "WIKIBEERE"),
         .itemId = ITEM_WIKI_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_DRY,
@@ -2467,7 +2757,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAGO_BERRY] =
     {
-        .name = _("MAGO BERRY"),
+        .name = LANGUAGE_STRING(
+            "MAGO BERRY",
+            "MAGOBEERE"),
         .itemId = ITEM_MAGO_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_SWEET,
@@ -2484,7 +2776,9 @@ const struct Item gItems[] =
     },
     [ITEM_AGUAV_BERRY] =
     {
-        .name = _("AGUAV BERRY"),
+        .name = LANGUAGE_STRING(
+            "AGUAV BERRY",
+            "GAUVEBEERE"),
         .itemId = ITEM_AGUAV_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_BITTER,
@@ -2501,7 +2795,9 @@ const struct Item gItems[] =
     },
     [ITEM_IAPAPA_BERRY] =
     {
-        .name = _("IAPAPA BERRY"),
+        .name = LANGUAGE_STRING(
+            "IAPAPA BERRY",
+            "YAPABEERE"),
         .itemId = ITEM_IAPAPA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_SOUR,
@@ -2518,7 +2814,9 @@ const struct Item gItems[] =
     },
     [ITEM_RAZZ_BERRY] =
     {
-        .name = _("RAZZ BERRY"),
+        .name = LANGUAGE_STRING(
+            "RAZZ BERRY",
+            "HIMMIHBEERE"),
         .itemId = ITEM_RAZZ_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2535,7 +2833,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLUK_BERRY] =
     {
-        .name = _("BLUK BERRY"),
+        .name = LANGUAGE_STRING(
+            "BLUK BERRY",
+            "MORBBEERE"),
         .itemId = ITEM_BLUK_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2552,7 +2852,9 @@ const struct Item gItems[] =
     },
     [ITEM_NANAB_BERRY] =
     {
-        .name = _("NANAB BERRY"),
+        .name = LANGUAGE_STRING(
+            "NANAB BERRY",
+            "NANABBEERE"),
         .itemId = ITEM_NANAB_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2569,7 +2871,9 @@ const struct Item gItems[] =
     },
     [ITEM_WEPEAR_BERRY] =
     {
-        .name = _("WEPEAR BERRY"),
+        .name = LANGUAGE_STRING(
+            "WEPEAR BERRY",
+            "NIRBEBEERE"),
         .itemId = ITEM_WEPEAR_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2586,7 +2890,9 @@ const struct Item gItems[] =
     },
     [ITEM_PINAP_BERRY] =
     {
-        .name = _("PINAP BERRY"),
+        .name = LANGUAGE_STRING(
+            "PINAP BERRY",
+            "SANANABEERE"),
         .itemId = ITEM_PINAP_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2603,7 +2909,9 @@ const struct Item gItems[] =
     },
     [ITEM_POMEG_BERRY] =
     {
-        .name = _("POMEG BERRY"),
+        .name = LANGUAGE_STRING(
+            "POMEG BERRY",
+            "GRANABEERE"),
         .itemId = ITEM_POMEG_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2620,7 +2928,9 @@ const struct Item gItems[] =
     },
     [ITEM_KELPSY_BERRY] =
     {
-        .name = _("KELPSY BERRY"),
+        .name = LANGUAGE_STRING(
+            "KELPSY BERRY",
+            "SETANGBEERE"),
         .itemId = ITEM_KELPSY_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2637,7 +2947,9 @@ const struct Item gItems[] =
     },
     [ITEM_QUALOT_BERRY] =
     {
-        .name = _("QUALOT BERRY"),
+        .name = LANGUAGE_STRING(
+            "QUALOT BERRY",
+            "QUALOTBEERE"),
         .itemId = ITEM_QUALOT_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2654,7 +2966,9 @@ const struct Item gItems[] =
     },
     [ITEM_HONDEW_BERRY] =
     {
-        .name = _("HONDEW BERRY"),
+        .name = LANGUAGE_STRING(
+            "HONDEW BERRY",
+            "HONMELBEERE"),
         .itemId = ITEM_HONDEW_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2671,7 +2985,9 @@ const struct Item gItems[] =
     },
     [ITEM_GREPA_BERRY] =
     {
-        .name = _("GREPA BERRY"),
+        .name = LANGUAGE_STRING(
+            "GREPA BERRY",
+            "LABRUSBEERE"),
         .itemId = ITEM_GREPA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2688,7 +3004,9 @@ const struct Item gItems[] =
     },
     [ITEM_TAMATO_BERRY] =
     {
-        .name = _("TAMATO BERRY"),
+        .name = LANGUAGE_STRING(
+            "TAMATO BERRY",
+            "TAMOTBEERE"),
         .itemId = ITEM_TAMATO_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2705,7 +3023,9 @@ const struct Item gItems[] =
     },
     [ITEM_CORNN_BERRY] =
     {
-        .name = _("CORNN BERRY"),
+        .name = LANGUAGE_STRING(
+            "CORNN BERRY",
+            "SAIMBEERE"),
         .itemId = ITEM_CORNN_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2722,7 +3042,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAGOST_BERRY] =
     {
-        .name = _("MAGOST BERRY"),
+        .name = LANGUAGE_STRING(
+            "MAGOST BERRY",
+            "MAGOSTBEERE"),
         .itemId = ITEM_MAGOST_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2739,7 +3061,9 @@ const struct Item gItems[] =
     },
     [ITEM_RABUTA_BERRY] =
     {
-        .name = _("RABUTA BERRY"),
+        .name = LANGUAGE_STRING(
+            "RABUTA BERRY",
+            "RABUTABEERE"),
         .itemId = ITEM_RABUTA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2756,7 +3080,9 @@ const struct Item gItems[] =
     },
     [ITEM_NOMEL_BERRY] =
     {
-        .name = _("NOMEL BERRY"),
+        .name = LANGUAGE_STRING(
+            "NOMEL BERRY",
+            "TRONZIBEERE"),
         .itemId = ITEM_NOMEL_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2773,7 +3099,9 @@ const struct Item gItems[] =
     },
     [ITEM_SPELON_BERRY] =
     {
-        .name = _("SPELON BERRY"),
+        .name = LANGUAGE_STRING(
+            "SPELON BERRY",
+            "KIWANBEERE"),
         .itemId = ITEM_SPELON_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2790,7 +3118,9 @@ const struct Item gItems[] =
     },
     [ITEM_PAMTRE_BERRY] =
     {
-        .name = _("PAMTRE BERRY"),
+        .name = LANGUAGE_STRING(
+            "PAMTRE BERRY",
+            "PALLMBEERE"),
         .itemId = ITEM_PAMTRE_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2807,7 +3137,9 @@ const struct Item gItems[] =
     },
     [ITEM_WATMEL_BERRY] =
     {
-        .name = _("WATMEL BERRY"),
+        .name = LANGUAGE_STRING(
+            "WATMEL BERRY",
+            "WASMELBEERE"),
         .itemId = ITEM_WATMEL_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2824,7 +3156,9 @@ const struct Item gItems[] =
     },
     [ITEM_DURIN_BERRY] =
     {
-        .name = _("DURIN BERRY"),
+        .name = LANGUAGE_STRING(
+            "DURIN BERRY",
+            "DURINBEERE"),
         .itemId = ITEM_DURIN_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2841,7 +3175,9 @@ const struct Item gItems[] =
     },
     [ITEM_BELUE_BERRY] =
     {
-        .name = _("BELUE BERRY"),
+        .name = LANGUAGE_STRING(
+            "BELUE BERRY",
+            "MYRTILBEERE"),
         .itemId = ITEM_BELUE_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2858,7 +3194,9 @@ const struct Item gItems[] =
     },
     [ITEM_LIECHI_BERRY] =
     {
-        .name = _("LIECHI BERRY"),
+        .name = LANGUAGE_STRING(
+            "LIECHI BERRY",
+            "LYDZIBEERE"),
         .itemId = ITEM_LIECHI_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_ATTACK_UP,
@@ -2875,7 +3213,9 @@ const struct Item gItems[] =
     },
     [ITEM_GANLON_BERRY] =
     {
-        .name = _("GANLON BERRY"),
+        .name = LANGUAGE_STRING(
+            "GANLON BERRY",
+            "LINGANBEERE"),
         .itemId = ITEM_GANLON_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_DEFENSE_UP,
@@ -2892,7 +3232,9 @@ const struct Item gItems[] =
     },
     [ITEM_SALAC_BERRY] =
     {
-        .name = _("SALAC BERRY"),
+        .name = LANGUAGE_STRING(
+            "SALAC BERRY",
+            "SALKABEERE"),
         .itemId = ITEM_SALAC_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_SPEED_UP,
@@ -2909,7 +3251,9 @@ const struct Item gItems[] =
     },
     [ITEM_PETAYA_BERRY] =
     {
-        .name = _("PETAYA BERRY"),
+        .name = LANGUAGE_STRING(
+            "PETAYA BERRY",
+            "TAHAYBEERE"),
         .itemId = ITEM_PETAYA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_SP_ATTACK_UP,
@@ -2926,7 +3270,9 @@ const struct Item gItems[] =
     },
     [ITEM_APICOT_BERRY] =
     {
-        .name = _("APICOT BERRY"),
+        .name = LANGUAGE_STRING(
+            "APICOT BERRY",
+            "APIKOBEERE"),
         .itemId = ITEM_APICOT_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_SP_DEFENSE_UP,
@@ -2943,7 +3289,9 @@ const struct Item gItems[] =
     },
     [ITEM_LANSAT_BERRY] =
     {
-        .name = _("LANSAT BERRY"),
+        .name = LANGUAGE_STRING(
+            "LANSAT BERRY",
+            "LANSATBEERE"),
         .itemId = ITEM_LANSAT_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_CRITICAL_UP,
@@ -2960,7 +3308,9 @@ const struct Item gItems[] =
     },
     [ITEM_STARF_BERRY] =
     {
-        .name = _("STARF BERRY"),
+        .name = LANGUAGE_STRING(
+            "STARF BERRY",
+            "KRAMBOBEERE"),
         .itemId = ITEM_STARF_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_RANDOM_STAT_UP,
@@ -2977,7 +3327,9 @@ const struct Item gItems[] =
     },
     [ITEM_ENIGMA_BERRY] =
     {
-        .name = _("ENIGMA BERRY"),
+        .name = LANGUAGE_STRING(
+            "ENIGMA BERRY",
+            "ENIGMABEERE"),
         .itemId = ITEM_ENIGMA_BERRY,
         .price = 20,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -2994,7 +3346,9 @@ const struct Item gItems[] =
     },
     [ITEM_UNUSED_BERRY_1] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3011,7 +3365,9 @@ const struct Item gItems[] =
     },
     [ITEM_UNUSED_BERRY_2] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3028,7 +3384,9 @@ const struct Item gItems[] =
     },
     [ITEM_UNUSED_BERRY_3] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3045,7 +3403,9 @@ const struct Item gItems[] =
     },
     [ITEM_BRIGHT_POWDER] =
     {
-        .name = _("BRIGHTPOWDER"),
+        .name = LANGUAGE_STRING(
+            "BRIGHTPOWDER",
+            "BLENDPUDER"),
         .itemId = ITEM_BRIGHT_POWDER,
         .price = 10,
         .holdEffect = HOLD_EFFECT_EVASION_UP,
@@ -3062,7 +3422,9 @@ const struct Item gItems[] =
     },
     [ITEM_WHITE_HERB] =
     {
-        .name = _("WHITE HERB"),
+        .name = LANGUAGE_STRING(
+            "WHITE HERB",
+            "SCHLOHKRAUT"),
         .itemId = ITEM_WHITE_HERB,
         .price = 100,
         .holdEffect = HOLD_EFFECT_RESTORE_STATS,
@@ -3079,7 +3441,9 @@ const struct Item gItems[] =
     },
     [ITEM_MACHO_BRACE] =
     {
-        .name = _("MACHO BRACE"),
+        .name = LANGUAGE_STRING(
+            "MACHO BRACE",
+            "MACHOBAND"),
         .itemId = ITEM_MACHO_BRACE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_MACHO_BRACE,
@@ -3096,7 +3460,9 @@ const struct Item gItems[] =
     },
     [ITEM_EXP_SHARE] =
     {
-        .name = _("EXP. SHARE"),
+        .name = LANGUAGE_STRING(
+            "EXP. SHARE",
+            "EP-TEILER"),
         .itemId = ITEM_EXP_SHARE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_EXP_SHARE,
@@ -3113,7 +3479,9 @@ const struct Item gItems[] =
     },
     [ITEM_QUICK_CLAW] =
     {
-        .name = _("QUICK CLAW"),
+        .name = LANGUAGE_STRING(
+            "QUICK CLAW",
+            "FLINKKLAUE"),
         .itemId = ITEM_QUICK_CLAW,
         .price = 100,
         .holdEffect = HOLD_EFFECT_QUICK_CLAW,
@@ -3130,7 +3498,9 @@ const struct Item gItems[] =
     },
     [ITEM_SOOTHE_BELL] =
     {
-        .name = _("SOOTHE BELL"),
+        .name = LANGUAGE_STRING(
+            "SOOTHE BELL",
+            "SANFTGLOCKE"),
         .itemId = ITEM_SOOTHE_BELL,
         .price = 100,
         .holdEffect = HOLD_EFFECT_FRIENDSHIP_UP,
@@ -3147,7 +3517,9 @@ const struct Item gItems[] =
     },
     [ITEM_MENTAL_HERB] =
     {
-        .name = _("MENTAL HERB"),
+        .name = LANGUAGE_STRING(
+            "MENTAL HERB",
+            "MENTALKRAUT"),
         .itemId = ITEM_MENTAL_HERB,
         .price = 100,
         .holdEffect = HOLD_EFFECT_CURE_ATTRACT,
@@ -3164,7 +3536,9 @@ const struct Item gItems[] =
     },
     [ITEM_CHOICE_BAND] =
     {
-        .name = _("CHOICE BAND"),
+        .name = LANGUAGE_STRING(
+            "CHOICE BAND",
+            "WAHLBAND"),
         .itemId = ITEM_CHOICE_BAND,
         .price = 100,
         .holdEffect = HOLD_EFFECT_CHOICE_BAND,
@@ -3181,7 +3555,9 @@ const struct Item gItems[] =
     },
     [ITEM_KINGS_ROCK] =
     {
-        .name = _("KING'S ROCK"),
+        .name = LANGUAGE_STRING(
+            "KING'S ROCK",
+            "KING-STEIN"),
         .itemId = ITEM_KINGS_ROCK,
         .price = 100,
         .holdEffect = HOLD_EFFECT_FLINCH,
@@ -3198,7 +3574,9 @@ const struct Item gItems[] =
     },
     [ITEM_SILVER_POWDER] =
     {
-        .name = _("SILVERPOWDER"),
+        .name = LANGUAGE_STRING(
+            "SILVERPOWDER",
+            "SILBERSTAUB"),
         .itemId = ITEM_SILVER_POWDER,
         .price = 100,
         .holdEffect = HOLD_EFFECT_BUG_POWER,
@@ -3215,7 +3593,9 @@ const struct Item gItems[] =
     },
     [ITEM_AMULET_COIN] =
     {
-        .name = _("AMULET COIN"),
+        .name = LANGUAGE_STRING(
+            "AMULET COIN",
+            "MÜNZAMULETT"),
         .itemId = ITEM_AMULET_COIN,
         .price = 100,
         .holdEffect = HOLD_EFFECT_DOUBLE_PRIZE,
@@ -3232,7 +3612,9 @@ const struct Item gItems[] =
     },
     [ITEM_CLEANSE_TAG] =
     {
-        .name = _("CLEANSE TAG"),
+        .name = LANGUAGE_STRING(
+            "CLEANSE TAG",
+            "SCHUTZBAND"),
         .itemId = ITEM_CLEANSE_TAG,
         .price = 200,
         .holdEffect = HOLD_EFFECT_REPEL,
@@ -3249,7 +3631,9 @@ const struct Item gItems[] =
     },
     [ITEM_SOUL_DEW] =
     {
-        .name = _("SOUL DEW"),
+        .name = LANGUAGE_STRING(
+            "SOUL DEW",
+            "SEELENTAU"),
         .itemId = ITEM_SOUL_DEW,
         .price = 200,
         .holdEffect = HOLD_EFFECT_SOUL_DEW,
@@ -3266,7 +3650,9 @@ const struct Item gItems[] =
     },
     [ITEM_DEEP_SEA_TOOTH] =
     {
-        .name = _("DEEPSEATOOTH"),
+        .name = LANGUAGE_STRING(
+            "DEEPSEATOOTH",
+            "ABYSSZAHN"),
         .itemId = ITEM_DEEP_SEA_TOOTH,
         .price = 200,
         .holdEffect = HOLD_EFFECT_DEEP_SEA_TOOTH,
@@ -3283,7 +3669,9 @@ const struct Item gItems[] =
     },
     [ITEM_DEEP_SEA_SCALE] =
     {
-        .name = _("DEEPSEASCALE"),
+        .name = LANGUAGE_STRING(
+            "DEEPSEASCALE",
+            "ABYSSPLATTE"),
         .itemId = ITEM_DEEP_SEA_SCALE,
         .price = 200,
         .holdEffect = HOLD_EFFECT_DEEP_SEA_SCALE,
@@ -3300,7 +3688,9 @@ const struct Item gItems[] =
     },
     [ITEM_SMOKE_BALL] =
     {
-        .name = _("SMOKE BALL"),
+        .name = LANGUAGE_STRING(
+            "SMOKE BALL",
+            "RAUCHBALL"),
         .itemId = ITEM_SMOKE_BALL,
         .price = 200,
         .holdEffect = HOLD_EFFECT_CAN_ALWAYS_RUN,
@@ -3317,7 +3707,9 @@ const struct Item gItems[] =
     },
     [ITEM_EVERSTONE] =
     {
-        .name = _("EVERSTONE"),
+        .name = LANGUAGE_STRING(
+            "EVERSTONE",
+            "EWIGSTEIN"),
         .itemId = ITEM_EVERSTONE,
         .price = 200,
         .holdEffect = HOLD_EFFECT_PREVENT_EVOLVE,
@@ -3334,7 +3726,9 @@ const struct Item gItems[] =
     },
     [ITEM_FOCUS_BAND] =
     {
-        .name = _("FOCUS BAND"),
+        .name = LANGUAGE_STRING(
+            "FOCUS BAND",
+            "FOKUS-BAND"),
         .itemId = ITEM_FOCUS_BAND,
         .price = 200,
         .holdEffect = HOLD_EFFECT_FOCUS_BAND,
@@ -3351,7 +3745,9 @@ const struct Item gItems[] =
     },
     [ITEM_LUCKY_EGG] =
     {
-        .name = _("LUCKY EGG"),
+        .name = LANGUAGE_STRING(
+            "LUCKY EGG",
+            "GLÜCKS-EI"),
         .itemId = ITEM_LUCKY_EGG,
         .price = 200,
         .holdEffect = HOLD_EFFECT_LUCKY_EGG,
@@ -3368,7 +3764,9 @@ const struct Item gItems[] =
     },
     [ITEM_SCOPE_LENS] =
     {
-        .name = _("SCOPE LENS"),
+        .name = LANGUAGE_STRING(
+            "SCOPE LENS",
+            "SCOPE-LINSE"),
         .itemId = ITEM_SCOPE_LENS,
         .price = 200,
         .holdEffect = HOLD_EFFECT_SCOPE_LENS,
@@ -3385,7 +3783,9 @@ const struct Item gItems[] =
     },
     [ITEM_METAL_COAT] =
     {
-        .name = _("METAL COAT"),
+        .name = LANGUAGE_STRING(
+            "METAL COAT",
+            "METALLMANTEL"),
         .itemId = ITEM_METAL_COAT,
         .price = 100,
         .holdEffect = HOLD_EFFECT_STEEL_POWER,
@@ -3402,7 +3802,9 @@ const struct Item gItems[] =
     },
     [ITEM_LEFTOVERS] =
     {
-        .name = _("LEFTOVERS"),
+        .name = LANGUAGE_STRING(
+            "LEFTOVERS",
+            "ÜBERRESTE"),
         .itemId = ITEM_LEFTOVERS,
         .price = 200,
         .holdEffect = HOLD_EFFECT_LEFTOVERS,
@@ -3419,7 +3821,9 @@ const struct Item gItems[] =
     },
     [ITEM_DRAGON_SCALE] =
     {
-        .name = _("DRAGON SCALE"),
+        .name = LANGUAGE_STRING(
+            "DRAGON SCALE",
+            "DRACHENHAUT"),
         .itemId = ITEM_DRAGON_SCALE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_DRAGON_SCALE,
@@ -3436,7 +3840,9 @@ const struct Item gItems[] =
     },
     [ITEM_LIGHT_BALL] =
     {
-        .name = _("LIGHT BALL"),
+        .name = LANGUAGE_STRING(
+            "LIGHT BALL",
+            "KUGELBLITZ"),
         .itemId = ITEM_LIGHT_BALL,
         .price = 100,
         .holdEffect = HOLD_EFFECT_LIGHT_BALL,
@@ -3453,7 +3859,9 @@ const struct Item gItems[] =
     },
     [ITEM_SOFT_SAND] =
     {
-        .name = _("SOFT SAND"),
+        .name = LANGUAGE_STRING(
+            "SOFT SAND",
+            "PUDERSAND"),
         .itemId = ITEM_SOFT_SAND,
         .price = 100,
         .holdEffect = HOLD_EFFECT_GROUND_POWER,
@@ -3470,7 +3878,9 @@ const struct Item gItems[] =
     },
     [ITEM_HARD_STONE] =
     {
-        .name = _("HARD STONE"),
+        .name = LANGUAGE_STRING(
+            "HARD STONE",
+            "GRANITSTEIN"),
         .itemId = ITEM_HARD_STONE,
         .price = 100,
         .holdEffect = HOLD_EFFECT_ROCK_POWER,
@@ -3487,7 +3897,9 @@ const struct Item gItems[] =
     },
     [ITEM_MIRACLE_SEED] =
     {
-        .name = _("MIRACLE SEED"),
+        .name = LANGUAGE_STRING(
+            "MIRACLE SEED",
+            "WUNDERSAAT"),
         .itemId = ITEM_MIRACLE_SEED,
         .price = 100,
         .holdEffect = HOLD_EFFECT_GRASS_POWER,
@@ -3504,7 +3916,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLACK_GLASSES] =
     {
-        .name = _("BLACKGLASSES"),
+        .name = LANGUAGE_STRING(
+            "BLACKGLASSES",
+            "SCHATTENGLAS"),
         .itemId = ITEM_BLACK_GLASSES,
         .price = 100,
         .holdEffect = HOLD_EFFECT_DARK_POWER,
@@ -3521,7 +3935,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLACK_BELT] =
     {
-        .name = _("BLACK BELT"),
+        .name = LANGUAGE_STRING(
+            "BLACK BELT",
+            "SCHWARZGURT"),
         .itemId = ITEM_BLACK_BELT,
         .price = 100,
         .holdEffect = HOLD_EFFECT_FIGHTING_POWER,
@@ -3538,7 +3954,9 @@ const struct Item gItems[] =
     },
     [ITEM_MAGNET] =
     {
-        .name = _("MAGNET"),
+        .name = LANGUAGE_STRING(
+            "MAGNET",
+            "MAGNET"),
         .itemId = ITEM_MAGNET,
         .price = 100,
         .holdEffect = HOLD_EFFECT_ELECTRIC_POWER,
@@ -3555,7 +3973,9 @@ const struct Item gItems[] =
     },
     [ITEM_MYSTIC_WATER] =
     {
-        .name = _("MYSTIC WATER"),
+        .name = LANGUAGE_STRING(
+            "MYSTIC WATER",
+            "ZAUBERWASSER"),
         .itemId = ITEM_MYSTIC_WATER,
         .price = 100,
         .holdEffect = HOLD_EFFECT_WATER_POWER,
@@ -3572,7 +3992,9 @@ const struct Item gItems[] =
     },
     [ITEM_SHARP_BEAK] =
     {
-        .name = _("SHARP BEAK"),
+        .name = LANGUAGE_STRING(
+            "SHARP BEAK",
+            "HACKATTACK"),
         .itemId = ITEM_SHARP_BEAK,
         .price = 100,
         .holdEffect = HOLD_EFFECT_FLYING_POWER,
@@ -3589,7 +4011,9 @@ const struct Item gItems[] =
     },
     [ITEM_POISON_BARB] =
     {
-        .name = _("POISON BARB"),
+        .name = LANGUAGE_STRING(
+            "POISON BARB",
+            "GIFTSTICH"),
         .itemId = ITEM_POISON_BARB,
         .price = 100,
         .holdEffect = HOLD_EFFECT_POISON_POWER,
@@ -3606,7 +4030,9 @@ const struct Item gItems[] =
     },
     [ITEM_NEVER_MELT_ICE] =
     {
-        .name = _("NEVERMELTICE"),
+        .name = LANGUAGE_STRING(
+            "NEVERMELTICE",
+            "EWIGES EIS"),
         .itemId = ITEM_NEVER_MELT_ICE,
         .price = 100,
         .holdEffect = HOLD_EFFECT_ICE_POWER,
@@ -3623,7 +4049,9 @@ const struct Item gItems[] =
     },
     [ITEM_SPELL_TAG] =
     {
-        .name = _("SPELL TAG"),
+        .name = LANGUAGE_STRING(
+            "SPELL TAG",
+            "BANNSTICKER"),
         .itemId = ITEM_SPELL_TAG,
         .price = 100,
         .holdEffect = HOLD_EFFECT_GHOST_POWER,
@@ -3640,7 +4068,9 @@ const struct Item gItems[] =
     },
     [ITEM_TWISTED_SPOON] =
     {
-        .name = _("TWISTEDSPOON"),
+        .name = LANGUAGE_STRING(
+            "TWISTEDSPOON",
+            "KRÜMMLÖFFEL"),
         .itemId = ITEM_TWISTED_SPOON,
         .price = 100,
         .holdEffect = HOLD_EFFECT_PSYCHIC_POWER,
@@ -3657,7 +4087,9 @@ const struct Item gItems[] =
     },
     [ITEM_CHARCOAL] =
     {
-        .name = _("CHARCOAL"),
+        .name = LANGUAGE_STRING(
+            "CHARCOAL",
+            "HOLZKOHLE"),
         .itemId = ITEM_CHARCOAL,
         .price = 9800,
         .holdEffect = HOLD_EFFECT_FIRE_POWER,
@@ -3674,7 +4106,9 @@ const struct Item gItems[] =
     },
     [ITEM_DRAGON_FANG] =
     {
-        .name = _("DRAGON FANG"),
+        .name = LANGUAGE_STRING(
+            "DRAGON FANG",
+            "DRACHENZAHN"),
         .itemId = ITEM_DRAGON_FANG,
         .price = 100,
         .holdEffect = HOLD_EFFECT_DRAGON_POWER,
@@ -3691,7 +4125,9 @@ const struct Item gItems[] =
     },
     [ITEM_SILK_SCARF] =
     {
-        .name = _("SILK SCARF"),
+        .name = LANGUAGE_STRING(
+            "SILK SCARF",
+            "SEIDENSCHAL"),
         .itemId = ITEM_SILK_SCARF,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NORMAL_POWER,
@@ -3708,7 +4144,9 @@ const struct Item gItems[] =
     },
     [ITEM_UP_GRADE] =
     {
-        .name = _("UP-GRADE"),
+        .name = LANGUAGE_STRING(
+            "UP-GRADE",
+            "UP-GRADE"),
         .itemId = ITEM_UP_GRADE,
         .price = 2100,
         .holdEffect = HOLD_EFFECT_UP_GRADE,
@@ -3725,7 +4163,9 @@ const struct Item gItems[] =
     },
     [ITEM_SHELL_BELL] =
     {
-        .name = _("SHELL BELL"),
+        .name = LANGUAGE_STRING(
+            "SHELL BELL",
+            "SEEGESANG"),
         .itemId = ITEM_SHELL_BELL,
         .price = 200,
         .holdEffect = HOLD_EFFECT_SHELL_BELL,
@@ -3742,7 +4182,9 @@ const struct Item gItems[] =
     },
     [ITEM_SEA_INCENSE] =
     {
-        .name = _("SEA INCENSE"),
+        .name = LANGUAGE_STRING(
+            "SEA INCENSE",
+            "SEERAUCH"),
         .itemId = ITEM_SEA_INCENSE,
         .price = 9600,
         .holdEffect = HOLD_EFFECT_WATER_POWER,
@@ -3759,7 +4201,9 @@ const struct Item gItems[] =
     },
     [ITEM_LAX_INCENSE] =
     {
-        .name = _("LAX INCENSE"),
+        .name = LANGUAGE_STRING(
+            "LAX INCENSE",
+            "LAXRAUCH"),
         .itemId = ITEM_LAX_INCENSE,
         .price = 9600,
         .holdEffect = HOLD_EFFECT_EVASION_UP,
@@ -3776,7 +4220,9 @@ const struct Item gItems[] =
     },
     [ITEM_LUCKY_PUNCH] =
     {
-        .name = _("LUCKY PUNCH"),
+        .name = LANGUAGE_STRING(
+            "LUCKY PUNCH",
+            "LUCKY PUNCH"),
         .itemId = ITEM_LUCKY_PUNCH,
         .price = 10,
         .holdEffect = HOLD_EFFECT_LUCKY_PUNCH,
@@ -3793,7 +4239,9 @@ const struct Item gItems[] =
     },
     [ITEM_METAL_POWDER] =
     {
-        .name = _("METAL POWDER"),
+        .name = LANGUAGE_STRING(
+            "METAL POWDER",
+            "METALLSTAUB"),
         .itemId = ITEM_METAL_POWDER,
         .price = 10,
         .holdEffect = HOLD_EFFECT_METAL_POWDER,
@@ -3810,7 +4258,9 @@ const struct Item gItems[] =
     },
     [ITEM_THICK_CLUB] =
     {
-        .name = _("THICK CLUB"),
+        .name = LANGUAGE_STRING(
+            "THICK CLUB",
+            "KAMPFKNOCHEN"),
         .itemId = ITEM_THICK_CLUB,
         .price = 500,
         .holdEffect = HOLD_EFFECT_THICK_CLUB,
@@ -3827,7 +4277,9 @@ const struct Item gItems[] =
     },
     [ITEM_STICK] =
     {
-        .name = _("STICK"),
+        .name = LANGUAGE_STRING(
+            "STICK",
+            "LAUCHSTANGE"),
         .itemId = ITEM_STICK,
         .price = 200,
         .holdEffect = HOLD_EFFECT_STICK,
@@ -3844,7 +4296,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E2] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3861,7 +4315,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E3] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3878,7 +4334,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E4] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3895,7 +4353,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E5] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3912,7 +4372,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E6] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3929,7 +4391,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E7] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3946,7 +4410,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E8] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3963,7 +4429,9 @@ const struct Item gItems[] =
     },
     [ITEM_0E9] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3980,7 +4448,9 @@ const struct Item gItems[] =
     },
     [ITEM_0EA] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -3997,7 +4467,9 @@ const struct Item gItems[] =
     },
     [ITEM_0EB] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4014,7 +4486,9 @@ const struct Item gItems[] =
     },
     [ITEM_0EC] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4031,7 +4505,9 @@ const struct Item gItems[] =
     },
     [ITEM_0ED] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4048,7 +4524,9 @@ const struct Item gItems[] =
     },
     [ITEM_0EE] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4065,7 +4543,9 @@ const struct Item gItems[] =
     },
     [ITEM_0EF] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4082,7 +4562,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F0] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4099,7 +4581,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F1] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4116,7 +4600,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F2] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4133,7 +4619,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F3] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4150,7 +4638,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F4] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4167,7 +4657,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F5] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4184,7 +4676,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F6] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4201,7 +4695,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F7] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4218,7 +4714,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F8] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4235,7 +4733,9 @@ const struct Item gItems[] =
     },
     [ITEM_0F9] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4252,7 +4752,9 @@ const struct Item gItems[] =
     },
     [ITEM_0FA] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4269,7 +4771,9 @@ const struct Item gItems[] =
     },
     [ITEM_0FB] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4286,7 +4790,9 @@ const struct Item gItems[] =
     },
     [ITEM_0FC] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4303,7 +4809,9 @@ const struct Item gItems[] =
     },
     [ITEM_0FD] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4320,7 +4828,9 @@ const struct Item gItems[] =
     },
     [ITEM_RED_SCARF] =
     {
-        .name = _("RED SCARF"),
+        .name = LANGUAGE_STRING(
+            "RED SCARF",
+            "ROTER SCHAL"),
         .itemId = ITEM_RED_SCARF,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4337,7 +4847,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLUE_SCARF] =
     {
-        .name = _("BLUE SCARF"),
+        .name = LANGUAGE_STRING(
+            "BLUE SCARF",
+            "BLAUER SCHAL"),
         .itemId = ITEM_BLUE_SCARF,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4354,7 +4866,9 @@ const struct Item gItems[] =
     },
     [ITEM_PINK_SCARF] =
     {
-        .name = _("PINK SCARF"),
+        .name = LANGUAGE_STRING(
+            "PINK SCARF",
+            "ROSA SCHAL"),
         .itemId = ITEM_PINK_SCARF,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4371,7 +4885,9 @@ const struct Item gItems[] =
     },
     [ITEM_GREEN_SCARF] =
     {
-        .name = _("GREEN SCARF"),
+        .name = LANGUAGE_STRING(
+            "GREEN SCARF",
+            "GRÜNER SCHAL"),
         .itemId = ITEM_GREEN_SCARF,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4388,7 +4904,9 @@ const struct Item gItems[] =
     },
     [ITEM_YELLOW_SCARF] =
     {
-        .name = _("YELLOW SCARF"),
+        .name = LANGUAGE_STRING(
+            "YELLOW SCARF",
+            "GELBER SCHAL"),
         .itemId = ITEM_YELLOW_SCARF,
         .price = 100,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4405,7 +4923,9 @@ const struct Item gItems[] =
     },
     [ITEM_MACH_BIKE] =
     {
-        .name = _("MACH BIKE"),
+        .name = LANGUAGE_STRING(
+            "MACH BIKE",
+            "EILRAD"),
         .itemId = ITEM_MACH_BIKE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4422,7 +4942,9 @@ const struct Item gItems[] =
     },
     [ITEM_COIN_CASE] =
     {
-        .name = _("COIN CASE"),
+        .name = LANGUAGE_STRING(
+            "COIN CASE",
+            "MÜNZKORB"),
         .itemId = ITEM_COIN_CASE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4439,7 +4961,9 @@ const struct Item gItems[] =
     },
     [ITEM_ITEMFINDER] =
     {
-        .name = _("ITEMFINDER"),
+        .name = LANGUAGE_STRING(
+            "ITEMFINDER",
+            "DETEKTOR"),
         .itemId = ITEM_ITEMFINDER,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4456,7 +4980,9 @@ const struct Item gItems[] =
     },
     [ITEM_OLD_ROD] =
     {
-        .name = _("OLD ROD"),
+        .name = LANGUAGE_STRING(
+            "OLD ROD",
+            "ANGEL"),
         .itemId = ITEM_OLD_ROD,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4473,7 +4999,9 @@ const struct Item gItems[] =
     },
     [ITEM_GOOD_ROD] =
     {
-        .name = _("GOOD ROD"),
+        .name = LANGUAGE_STRING(
+            "GOOD ROD",
+            "PROFIANGEL"),
         .itemId = ITEM_GOOD_ROD,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4490,7 +5018,9 @@ const struct Item gItems[] =
     },
     [ITEM_SUPER_ROD] =
     {
-        .name = _("SUPER ROD"),
+        .name = LANGUAGE_STRING(
+            "SUPER ROD",
+            "SUPERANGEL"),
         .itemId = ITEM_SUPER_ROD,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4507,7 +5037,9 @@ const struct Item gItems[] =
     },
     [ITEM_SS_TICKET] =
     {
-        .name = _("S.S. TICKET"),
+        .name = LANGUAGE_STRING(
+            "S.S. TICKET",
+            "BOOTSTICKET"),
         .itemId = ITEM_SS_TICKET,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4524,7 +5056,9 @@ const struct Item gItems[] =
     },
     [ITEM_CONTEST_PASS] =
     {
-        .name = _("CONTEST PASS"),
+        .name = LANGUAGE_STRING(
+            "CONTEST PASS",
+            "WETTB.-KARTE"),
         .itemId = ITEM_CONTEST_PASS,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4541,7 +5075,9 @@ const struct Item gItems[] =
     },
     [ITEM_10B] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4558,7 +5094,9 @@ const struct Item gItems[] =
     },
     [ITEM_WAILMER_PAIL] =
     {
-        .name = _("WAILMER PAIL"),
+        .name = LANGUAGE_STRING(
+            "WAILMER PAIL",
+            "WAILMERKANNE"),
         .itemId = ITEM_WAILMER_PAIL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4575,7 +5113,9 @@ const struct Item gItems[] =
     },
     [ITEM_DEVON_GOODS] =
     {
-        .name = _("DEVON GOODS"),
+        .name = LANGUAGE_STRING(
+            "DEVON GOODS",
+            "DEVON-WAREN"),
         .itemId = ITEM_DEVON_GOODS,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4592,7 +5132,9 @@ const struct Item gItems[] =
     },
     [ITEM_SOOT_SACK] =
     {
-        .name = _("SOOT SACK"),
+        .name = LANGUAGE_STRING(
+            "SOOT SACK",
+            "ASCHETASCHE"),
         .itemId = ITEM_SOOT_SACK,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4609,7 +5151,9 @@ const struct Item gItems[] =
     },
     [ITEM_BASEMENT_KEY] =
     {
-        .name = _("BASEMENT KEY"),
+        .name = LANGUAGE_STRING(
+            "BASEMENT KEY",
+            "KELLERÖFFNER"),
         .itemId = ITEM_BASEMENT_KEY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4626,7 +5170,9 @@ const struct Item gItems[] =
     },
     [ITEM_ACRO_BIKE] =
     {
-        .name = _("ACRO BIKE"),
+        .name = LANGUAGE_STRING(
+            "ACRO BIKE",
+            "KUNSTRAD"),
         .itemId = ITEM_ACRO_BIKE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4643,7 +5189,9 @@ const struct Item gItems[] =
     },
     [ITEM_POKEBLOCK_CASE] =
     {
-        .name = _("{POKEBLOCK} CASE"),
+        .name = LANGUAGE_STRING(
+            "{POKEBLOCK} CASE",
+            "{POKEBLOCK}BOX"),
         .itemId = ITEM_POKEBLOCK_CASE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4660,7 +5208,9 @@ const struct Item gItems[] =
     },
     [ITEM_LETTER] =
     {
-        .name = _("LETTER"),
+        .name = LANGUAGE_STRING(
+            "LETTER",
+            "BRIEF"),
         .itemId = ITEM_LETTER,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4677,7 +5227,9 @@ const struct Item gItems[] =
     },
     [ITEM_EON_TICKET] =
     {
-        .name = _("EON TICKET"),
+        .name = LANGUAGE_STRING(
+            "EON TICKET",
+            "ÄON-TICKET"),
         .itemId = ITEM_EON_TICKET,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4694,7 +5246,9 @@ const struct Item gItems[] =
     },
     [ITEM_RED_ORB] =
     {
-        .name = _("RED ORB"),
+        .name = LANGUAGE_STRING(
+            "RED ORB",
+            "ROTE KUGEL"),
         .itemId = ITEM_RED_ORB,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4711,7 +5265,9 @@ const struct Item gItems[] =
     },
     [ITEM_BLUE_ORB] =
     {
-        .name = _("BLUE ORB"),
+        .name = LANGUAGE_STRING(
+            "BLUE ORB",
+            "BLAUE KUGEL"),
         .itemId = ITEM_BLUE_ORB,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4728,7 +5284,9 @@ const struct Item gItems[] =
     },
     [ITEM_SCANNER] =
     {
-        .name = _("SCANNER"),
+        .name = LANGUAGE_STRING(
+            "SCANNER",
+            "SCANNER"),
         .itemId = ITEM_SCANNER,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4745,7 +5303,9 @@ const struct Item gItems[] =
     },
     [ITEM_GO_GOGGLES] =
     {
-        .name = _("GO-GOGGLES"),
+        .name = LANGUAGE_STRING(
+            "GO-GOGGLES",
+            "WÜSTENGLAS"),
         .itemId = ITEM_GO_GOGGLES,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4762,7 +5322,9 @@ const struct Item gItems[] =
     },
     [ITEM_METEORITE] =
     {
-        .name = _("METEORITE"),
+        .name = LANGUAGE_STRING(
+            "METEORITE",
+            "METEORIT"),
         .itemId = ITEM_METEORITE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4779,7 +5341,9 @@ const struct Item gItems[] =
     },
     [ITEM_ROOM_1_KEY] =
     {
-        .name = _("RM. 1 KEY"),
+        .name = LANGUAGE_STRING(
+            "RM. 1 KEY",
+            "K1-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_1_KEY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4796,7 +5360,9 @@ const struct Item gItems[] =
     },
     [ITEM_ROOM_2_KEY] =
     {
-        .name = _("RM. 2 KEY"),
+        .name = LANGUAGE_STRING(
+            "RM. 2 KEY",
+            "K2-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_2_KEY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4813,7 +5379,9 @@ const struct Item gItems[] =
     },
     [ITEM_ROOM_4_KEY] =
     {
-        .name = _("RM. 4 KEY"),
+        .name = LANGUAGE_STRING(
+            "RM. 4 KEY",
+            "K4-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_4_KEY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4830,7 +5398,9 @@ const struct Item gItems[] =
     },
     [ITEM_ROOM_6_KEY] =
     {
-        .name = _("RM. 6 KEY"),
+        .name = LANGUAGE_STRING(
+            "RM. 6 KEY",
+            "K6-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_6_KEY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4847,7 +5417,9 @@ const struct Item gItems[] =
     },
     [ITEM_STORAGE_KEY] =
     {
-        .name = _("STORAGE KEY"),
+        .name = LANGUAGE_STRING(
+            "STORAGE KEY",
+            "L.-SCHLÜSSEL"),
         .itemId = ITEM_STORAGE_KEY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4864,7 +5436,9 @@ const struct Item gItems[] =
     },
     [ITEM_ROOT_FOSSIL] =
     {
-        .name = _("ROOT FOSSIL"),
+        .name = LANGUAGE_STRING(
+            "ROOT FOSSIL",
+            "WURZELFOSSIL"),
         .itemId = ITEM_ROOT_FOSSIL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4881,7 +5455,9 @@ const struct Item gItems[] =
     },
     [ITEM_CLAW_FOSSIL] =
     {
-        .name = _("CLAW FOSSIL"),
+        .name = LANGUAGE_STRING(
+            "CLAW FOSSIL",
+            "KLAUENFOSSIL"),
         .itemId = ITEM_CLAW_FOSSIL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4898,7 +5474,9 @@ const struct Item gItems[] =
     },
     [ITEM_DEVON_SCOPE] =
     {
-        .name = _("DEVON SCOPE"),
+        .name = LANGUAGE_STRING(
+            "DEVON SCOPE",
+            "DEVON-SCOPE"),
         .itemId = ITEM_DEVON_SCOPE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4915,7 +5493,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_FOCUS_PUNCH] =
     {
-        .name = _("TM01"),
+        .name = LANGUAGE_STRING(
+            "TM01",
+            "TM01"),
         .itemId = ITEM_TM_FOCUS_PUNCH,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4932,7 +5512,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_DRAGON_CLAW] =
     {
-        .name = _("TM02"),
+        .name = LANGUAGE_STRING(
+            "TM02",
+            "TM02"),
         .itemId = ITEM_TM_DRAGON_CLAW,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4949,7 +5531,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_WATER_PULSE] =
     {
-        .name = _("TM03"),
+        .name = LANGUAGE_STRING(
+            "TM03",
+            "TM03"),
         .itemId = ITEM_TM_WATER_PULSE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4966,7 +5550,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_CALM_MIND] =
     {
-        .name = _("TM04"),
+        .name = LANGUAGE_STRING(
+            "TM04",
+            "TM04"),
         .itemId = ITEM_TM_CALM_MIND,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -4983,7 +5569,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_ROAR] =
     {
-        .name = _("TM05"),
+        .name = LANGUAGE_STRING(
+            "TM05",
+            "TM05"),
         .itemId = ITEM_TM_ROAR,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5000,7 +5588,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_TOXIC] =
     {
-        .name = _("TM06"),
+        .name = LANGUAGE_STRING(
+            "TM06",
+            "TM06"),
         .itemId = ITEM_TM_TOXIC,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5017,7 +5607,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_HAIL] =
     {
-        .name = _("TM07"),
+        .name = LANGUAGE_STRING(
+            "TM07",
+            "TM07"),
         .itemId = ITEM_TM_HAIL,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5034,7 +5626,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_BULK_UP] =
     {
-        .name = _("TM08"),
+        .name = LANGUAGE_STRING(
+            "TM08",
+            "TM08"),
         .itemId = ITEM_TM_BULK_UP,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5051,7 +5645,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_BULLET_SEED] =
     {
-        .name = _("TM09"),
+        .name = LANGUAGE_STRING(
+            "TM09",
+            "TM09"),
         .itemId = ITEM_TM_BULLET_SEED,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5068,7 +5664,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_HIDDEN_POWER] =
     {
-        .name = _("TM10"),
+        .name = LANGUAGE_STRING(
+            "TM10",
+            "TM10"),
         .itemId = ITEM_TM_HIDDEN_POWER,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5085,7 +5683,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SUNNY_DAY] =
     {
-        .name = _("TM11"),
+        .name = LANGUAGE_STRING(
+            "TM11",
+            "TM11"),
         .itemId = ITEM_TM_SUNNY_DAY,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5102,7 +5702,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_TAUNT] =
     {
-        .name = _("TM12"),
+        .name = LANGUAGE_STRING(
+            "TM12",
+            "TM12"),
         .itemId = ITEM_TM_TAUNT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5119,7 +5721,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_ICE_BEAM] =
     {
-        .name = _("TM13"),
+        .name = LANGUAGE_STRING(
+            "TM13",
+            "TM13"),
         .itemId = ITEM_TM_ICE_BEAM,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5136,7 +5740,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_BLIZZARD] =
     {
-        .name = _("TM14"),
+        .name = LANGUAGE_STRING(
+            "TM14",
+            "TM14"),
         .itemId = ITEM_TM_BLIZZARD,
         .price = 5500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5153,7 +5759,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_HYPER_BEAM] =
     {
-        .name = _("TM15"),
+        .name = LANGUAGE_STRING(
+            "TM15",
+            "TM15"),
         .itemId = ITEM_TM_HYPER_BEAM,
         .price = 7500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5170,7 +5778,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_LIGHT_SCREEN] =
     {
-        .name = _("TM16"),
+        .name = LANGUAGE_STRING(
+            "TM16",
+            "TM16"),
         .itemId = ITEM_TM_LIGHT_SCREEN,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5187,7 +5797,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_PROTECT] =
     {
-        .name = _("TM17"),
+        .name = LANGUAGE_STRING(
+            "TM17",
+            "TM17"),
         .itemId = ITEM_TM_PROTECT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5204,7 +5816,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_RAIN_DANCE] =
     {
-        .name = _("TM18"),
+        .name = LANGUAGE_STRING(
+            "TM18",
+            "TM18"),
         .itemId = ITEM_TM_RAIN_DANCE,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5221,7 +5835,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_GIGA_DRAIN] =
     {
-        .name = _("TM19"),
+        .name = LANGUAGE_STRING(
+            "TM19",
+            "TM19"),
         .itemId = ITEM_TM_GIGA_DRAIN,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5238,7 +5854,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SAFEGUARD] =
     {
-        .name = _("TM20"),
+        .name = LANGUAGE_STRING(
+            "TM20",
+            "TM20"),
         .itemId = ITEM_TM_SAFEGUARD,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5255,7 +5873,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_FRUSTRATION] =
     {
-        .name = _("TM21"),
+        .name = LANGUAGE_STRING(
+            "TM21",
+            "TM21"),
         .itemId = ITEM_TM_FRUSTRATION,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5272,7 +5892,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SOLAR_BEAM] =
     {
-        .name = _("TM22"),
+        .name = LANGUAGE_STRING(
+            "TM22",
+            "TM22"),
         .itemId = ITEM_TM_SOLAR_BEAM,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5289,7 +5911,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_IRON_TAIL] =
     {
-        .name = _("TM23"),
+        .name = LANGUAGE_STRING(
+            "TM23",
+            "TM23"),
         .itemId = ITEM_TM_IRON_TAIL,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5306,7 +5930,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_THUNDERBOLT] =
     {
-        .name = _("TM24"),
+        .name = LANGUAGE_STRING(
+            "TM24",
+            "TM24"),
         .itemId = ITEM_TM_THUNDERBOLT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5323,7 +5949,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_THUNDER] =
     {
-        .name = _("TM25"),
+        .name = LANGUAGE_STRING(
+            "TM25",
+            "TM25"),
         .itemId = ITEM_TM_THUNDER,
         .price = 5500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5340,7 +5968,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_EARTHQUAKE] =
     {
-        .name = _("TM26"),
+        .name = LANGUAGE_STRING(
+            "TM26",
+            "TM26"),
         .itemId = ITEM_TM_EARTHQUAKE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5357,7 +5987,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_RETURN] =
     {
-        .name = _("TM27"),
+        .name = LANGUAGE_STRING(
+            "TM27",
+            "TM27"),
         .itemId = ITEM_TM_RETURN,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5374,7 +6006,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_DIG] =
     {
-        .name = _("TM28"),
+        .name = LANGUAGE_STRING(
+            "TM28",
+            "TM28"),
         .itemId = ITEM_TM_DIG,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5391,7 +6025,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_PSYCHIC] =
     {
-        .name = _("TM29"),
+        .name = LANGUAGE_STRING(
+            "TM29",
+            "TM29"),
         .itemId = ITEM_TM_PSYCHIC,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5408,7 +6044,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SHADOW_BALL] =
     {
-        .name = _("TM30"),
+        .name = LANGUAGE_STRING(
+            "TM30",
+            "TM30"),
         .itemId = ITEM_TM_SHADOW_BALL,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5425,7 +6063,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_BRICK_BREAK] =
     {
-        .name = _("TM31"),
+        .name = LANGUAGE_STRING(
+            "TM31",
+            "TM31"),
         .itemId = ITEM_TM_BRICK_BREAK,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5442,7 +6082,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_DOUBLE_TEAM] =
     {
-        .name = _("TM32"),
+        .name = LANGUAGE_STRING(
+            "TM32",
+            "TM32"),
         .itemId = ITEM_TM_DOUBLE_TEAM,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5459,7 +6101,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_REFLECT] =
     {
-        .name = _("TM33"),
+        .name = LANGUAGE_STRING(
+            "TM33",
+            "TM33"),
         .itemId = ITEM_TM_REFLECT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5476,7 +6120,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SHOCK_WAVE] =
     {
-        .name = _("TM34"),
+        .name = LANGUAGE_STRING(
+            "TM34",
+            "TM34"),
         .itemId = ITEM_TM_SHOCK_WAVE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5493,7 +6139,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_FLAMETHROWER] =
     {
-        .name = _("TM35"),
+        .name = LANGUAGE_STRING(
+            "TM35",
+            "TM35"),
         .itemId = ITEM_TM_FLAMETHROWER,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5510,7 +6158,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SLUDGE_BOMB] =
     {
-        .name = _("TM36"),
+        .name = LANGUAGE_STRING(
+            "TM36",
+            "TM36"),
         .itemId = ITEM_TM_SLUDGE_BOMB,
         .price = 1000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5527,7 +6177,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SANDSTORM] =
     {
-        .name = _("TM37"),
+        .name = LANGUAGE_STRING(
+            "TM37",
+            "TM37"),
         .itemId = ITEM_TM_SANDSTORM,
         .price = 2000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5544,7 +6196,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_FIRE_BLAST] =
     {
-        .name = _("TM38"),
+        .name = LANGUAGE_STRING(
+            "TM38",
+            "TM38"),
         .itemId = ITEM_TM_FIRE_BLAST,
         .price = 5500,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5561,7 +6215,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_ROCK_TOMB] =
     {
-        .name = _("TM39"),
+        .name = LANGUAGE_STRING(
+            "TM39",
+            "TM39"),
         .itemId = ITEM_TM_ROCK_TOMB,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5578,7 +6234,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_AERIAL_ACE] =
     {
-        .name = _("TM40"),
+        .name = LANGUAGE_STRING(
+            "TM40",
+            "TM40"),
         .itemId = ITEM_TM_AERIAL_ACE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5595,7 +6253,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_TORMENT] =
     {
-        .name = _("TM41"),
+        .name = LANGUAGE_STRING(
+            "TM41",
+            "TM41"),
         .itemId = ITEM_TM_TORMENT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5612,7 +6272,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_FACADE] =
     {
-        .name = _("TM42"),
+        .name = LANGUAGE_STRING(
+            "TM42",
+            "TM42"),
         .itemId = ITEM_TM_FACADE,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5629,7 +6291,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SECRET_POWER] =
     {
-        .name = _("TM43"),
+        .name = LANGUAGE_STRING(
+            "TM43",
+            "TM43"),
         .itemId = ITEM_TM_SECRET_POWER,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5646,7 +6310,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_REST] =
     {
-        .name = _("TM44"),
+        .name = LANGUAGE_STRING(
+            "TM44",
+            "TM44"),
         .itemId = ITEM_TM_REST,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5663,7 +6329,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_ATTRACT] =
     {
-        .name = _("TM45"),
+        .name = LANGUAGE_STRING(
+            "TM45",
+            "TM45"),
         .itemId = ITEM_TM_ATTRACT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5680,7 +6348,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_THIEF] =
     {
-        .name = _("TM46"),
+        .name = LANGUAGE_STRING(
+            "TM46",
+            "TM46"),
         .itemId = ITEM_TM_THIEF,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5697,7 +6367,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_STEEL_WING] =
     {
-        .name = _("TM47"),
+        .name = LANGUAGE_STRING(
+            "TM47",
+            "TM47"),
         .itemId = ITEM_TM_STEEL_WING,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5714,7 +6386,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SKILL_SWAP] =
     {
-        .name = _("TM48"),
+        .name = LANGUAGE_STRING(
+            "TM48",
+            "TM48"),
         .itemId = ITEM_TM_SKILL_SWAP,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5731,7 +6405,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_SNATCH] =
     {
-        .name = _("TM49"),
+        .name = LANGUAGE_STRING(
+            "TM49",
+            "TM49"),
         .itemId = ITEM_TM_SNATCH,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5748,7 +6424,9 @@ const struct Item gItems[] =
     },
     [ITEM_TM_OVERHEAT] =
     {
-        .name = _("TM50"),
+        .name = LANGUAGE_STRING(
+            "TM50",
+            "TM50"),
         .itemId = ITEM_TM_OVERHEAT,
         .price = 3000,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5765,7 +6443,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_CUT] =
     {
-        .name = _("HM01"),
+        .name = LANGUAGE_STRING(
+            "HM01",
+            "VM01"),
         .itemId = ITEM_HM_CUT,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5782,7 +6462,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_FLY] =
     {
-        .name = _("HM02"),
+        .name = LANGUAGE_STRING(
+            "HM02",
+            "VM02"),
         .itemId = ITEM_HM_FLY,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5799,7 +6481,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_SURF] =
     {
-        .name = _("HM03"),
+        .name = LANGUAGE_STRING(
+            "HM03",
+            "VM03"),
         .itemId = ITEM_HM_SURF,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5816,7 +6500,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_STRENGTH] =
     {
-        .name = _("HM04"),
+        .name = LANGUAGE_STRING(
+            "HM04",
+            "VM04"),
         .itemId = ITEM_HM_STRENGTH,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5833,7 +6519,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_FLASH] =
     {
-        .name = _("HM05"),
+        .name = LANGUAGE_STRING(
+            "HM05",
+            "VM05"),
         .itemId = ITEM_HM_FLASH,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5850,7 +6538,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_ROCK_SMASH] =
     {
-        .name = _("HM06"),
+        .name = LANGUAGE_STRING(
+            "HM06",
+            "VM06"),
         .itemId = ITEM_HM_ROCK_SMASH,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5867,7 +6557,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_WATERFALL] =
     {
-        .name = _("HM07"),
+        .name = LANGUAGE_STRING(
+            "HM07",
+            "VM07"),
         .itemId = ITEM_HM_WATERFALL,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5884,7 +6576,9 @@ const struct Item gItems[] =
     },
     [ITEM_HM_DIVE] =
     {
-        .name = _("HM08"),
+        .name = LANGUAGE_STRING(
+            "HM08",
+            "VM08"),
         .itemId = ITEM_HM_DIVE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5901,7 +6595,9 @@ const struct Item gItems[] =
     },
     [ITEM_15B] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
@@ -5918,7 +6614,9 @@ const struct Item gItems[] =
     },
     [ITEM_15C] =
     {
-        .name = _("????????"),
+        .name = LANGUAGE_STRING(
+            "????????",
+            "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
         .holdEffect = HOLD_EFFECT_NONE,
