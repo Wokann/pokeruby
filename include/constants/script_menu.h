@@ -55,16 +55,16 @@
 #define MULTI_ACRO_BIKE_INFO               44
 #define MULTI_SATISFACTION                 45
 #define MULTI_STERN_DEEPSEA                46
-#define MULTI_UNUSED_ASH_VENDOR            47
+#define MULTI_UNUSED_ASH_VENDOR            47 // Replaced by scrollable multichoice
 #define MULTI_GAME_CORNER_DOLLS            48
 #define MULTI_GAME_CORNER_COINS            49
 #define MULTI_HOWS_FISHING                 50
 #define MULTI_EXIT_51                      51
 #define MULTI_SSTIDAL_SLATEPORT_WITH_BATTLE_TOWER 52
-#define MULTI_SSTIDAL_BATTLE_TOWER          53
+#define MULTI_SSTIDAL_BATTLE_TOWER         53
 #define MULTI_RIGHTLEFT                    54
 #define MULTI_GAME_CORNER_TMS              55
-#define MULTI_SSTIDAL_LILYCOVE              56
+#define MULTI_SSTIDAL_LILYCOVE             56
 #define MULTI_FLOORS                       57
 #define MULTI_SHARDS_R                     58
 #define MULTI_SHARDS_Y                     59
