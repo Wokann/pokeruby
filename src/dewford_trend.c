@@ -9,7 +9,6 @@
 #include "text.h"
 #include "ewram.h"
 
-
 enum {
     SORT_MODE_NORMAL,
     SORT_MODE_MAX_FIRST,
