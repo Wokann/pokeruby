@@ -1788,8 +1788,7 @@ void CalculateMonStats(struct Pokemon *mon)
 }
 
 #if DEBUG
-// TODO: check other revisions
-#if !(ENGLISH && REVISION == 0)
+#if !ENGLISH
 void Nakamura_NakaGenderTest_RecalcStats(struct Pokemon *mon)
 {
     s32 currentHP = GetMonData(mon, MON_DATA_HP, NULL);

@@ -246,7 +246,7 @@ static const struct MenuAction sMenuActions_TopMenu[] = {
     {sString_ControlWORK, {.u8_void = ControlWorks}},
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sString_ContestMenuTitle[] = _("コンテスト");
 
 static const u8 sString_Contest_PokemonNo[] = _("ポケモンナンバー");
@@ -269,7 +269,7 @@ static const struct MenuAction sMenuActions_ContestPicTest[] = {
     {sString_Contest_PokeArt, {.u8_void = ContestGraphics_Show}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sString_Contest_ArtMuseumTitle[] = _("びじゅつかん");
 
 static const u8 sString_Contest_ArtMuseum_PokemonNo[] = _("ポケモンナンバー");
@@ -292,7 +292,7 @@ static const struct MenuAction sMenuActions_ArtMuseumPicTest[] = {
     {sString_Contest_ArtMuseum_PokeArt, {.u8_void = MuseumGraphics_Show}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sString_Contest_PreviewTitle[] = _("プレビュー");
 
 static const u8 sString_Contest_Preview_PokemonNo[] = _("ポケモンナンバー");
@@ -315,7 +315,7 @@ static const struct MenuAction sMenuActions_PreviewPicTest[] = {
     {sString_Contest_Preview_PokeArt, {.u8_void = PreviewGraphics_Show}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sString_TrickRelated[] = _("カラクリかんれん");
 #else
 static const u8 sString_TrickRelated[] = _("Trick related");
@@ -323,7 +323,7 @@ static const u8 sString_TrickRelated[] = _("Trick related");
 
 static const u8 sString_TrickRelated_Level[] = _("Level");
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sString_TrickRelated_TrickMaster[] = _("MASTER");
 #else
 static const u8 sString_TrickRelated_TrickMaster[] = _("Trick Master");
@@ -1878,7 +1878,7 @@ static const u16 sLocalWorkPageVars[][9] = {
     {VAR_TEMP_9, VAR_TEMP_A, VAR_TEMP_B, VAR_TEMP_C, VAR_TEMP_D, VAR_TEMP_E, VAR_TEMP_F}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sText_TrickHouseLevelHeading[] = _("レベル");
 static const u8 sText_TrickHouseScene1[] = _("シーン1");
 static const u8 sText_TrickHouseScene2[] = _("シーン2");
@@ -1911,7 +1911,7 @@ static const struct MenuAction sMenuActions_TrickHouseLevels[] = {
     {sText_TrickHouseScene8, {.u8_void = DummyMenuAction}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sText_TrickMasterHeading[] = _("カラクリだいおう");
 #else
 static const u8 sText_TrickMasterHeading[] = _("Trick Master");
@@ -1931,7 +1931,7 @@ static const struct MenuAction sMenuActions_TrickMasterEntranceStates[] = {
     {sText_TrickMasterGone, {.u8_void = DummyMenuAction}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sDummyNickname[] = _("ポケモンめい");
 static const u8 sDummyTrainerName[] = _("ブリーダーめい");
 #else

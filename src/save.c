@@ -718,7 +718,7 @@ u8 TrySavingData(u8 saveType) // TrySave
 
     HandleSavingData(saveType);
     if (!gDamagedSaveSectors
-#if (DEBUG && GERMAN)
+#if DEBUG && !(ENGLISH && REVISION == 0)
         && gDebugForceFlashError == FALSE
 #endif
         )

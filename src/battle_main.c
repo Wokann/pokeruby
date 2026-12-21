@@ -2255,8 +2255,7 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
     case 15:
     case 20:
     case 25:
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         FillDebugBattleTextBuffer(0, 8);
 #else
         FillDebugBattleTextBuffer(0, 20);
@@ -2269,8 +2268,7 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
             sDebugBattlePartyFieldData[fieldIndex][2]);
         Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 3);
-// TODO: check other revisions
-#if !(ENGLISH && REVISION == 0)
+#if !ENGLISH
         Text_InitWindow(
             &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
@@ -2311,8 +2309,7 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
     case 17:
     case 22:
     case 27:
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         FillDebugBattleTextBuffer(0, 11);
 #else
         FillDebugBattleTextBuffer(0, 24);
@@ -2325,8 +2322,7 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
             sDebugBattlePartyFieldData[fieldIndex][2]);
         Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyData[gDebugBattlePartyEditorSide][fieldIndex], STR_CONV_MODE_LEADING_ZEROS, 3);
-// TODO: check other revisions
-#if !(ENGLISH && REVISION == 0)
+#if !ENGLISH
         Text_InitWindow(
             &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
@@ -2354,8 +2350,7 @@ void DrawDebugBattlePartyField(u8 fieldIndex)
     case 19:
     case 24:
     case 29:
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         FillDebugBattleTextBuffer(0, 2);
 #else
         FillDebugBattleTextBuffer(0, 4);
@@ -2432,8 +2427,7 @@ void DrawDebugBattleMove(void)
     
     if (fieldIndex < PARTY_SIZE * 5)
     {
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         FillDebugBattleTextBuffer(0, 10);
 #else
         FillDebugBattleTextBuffer(0, 24);
@@ -2446,8 +2440,7 @@ void DrawDebugBattleMove(void)
             sDebugBattleMoveFieldData[gDebugBattlePartyEditorMoveSlot][2]);
         Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
         ConvertIntToDecimalStringN(gBattleTextBuff1, gDebugBattlePartyMoves[gDebugBattlePartyEditorSide][fieldIndex / 5][gDebugBattlePartyEditorMoveSlot], STR_CONV_MODE_LEADING_ZEROS, 3);
-// TODO: check other revisions
-#if !(ENGLISH && REVISION == 0)
+#if !ENGLISH
         Text_InitWindow(
             &gDebugBattlePartyEditorWindow,
             gBattleTextBuff1,
@@ -2472,8 +2465,7 @@ void DrawDebugBattleAbilities(u8 monRecordOffset)
 {
     if (monRecordOffset < PARTY_SIZE * 5)
     {
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         FillDebugBattleTextBuffer(0, 7);
 #else
         FillDebugBattleTextBuffer(0, 18);
@@ -2493,8 +2485,7 @@ void DrawDebugBattleAbilities(u8 monRecordOffset)
             sDebugBattleAbilityFieldData[1],
             sDebugBattleAbilityFieldData[2]);
         Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         FillDebugBattleTextBuffer(0, 7);
 #else
         FillDebugBattleTextBuffer(0, 18);
@@ -2547,8 +2538,7 @@ void DrawDebugBattleModeValue(void)
     Text_PrintWindowToEnd(&gDebugBattlePartyEditorWindow);
 }
 
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 extern const u8 gText_DebugBattleSceneOn[];
 extern const u8 gText_DebugBattleSceneOff[];
 extern const u8 gText_DebugBattleSoundMono[];
@@ -2557,8 +2547,7 @@ extern const u8 gText_DebugBattleSoundStereo[];
 
 void debug_ShowCurrentAnimAudioOptions(void)
 {
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
     if (gSaveBlock2.optionsBattleSceneOff)
         Text_InitWindow(
             &gDebugBattlePartyEditorWindow,

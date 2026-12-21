@@ -527,7 +527,7 @@ const u8 *GetTrainerPartnerName(void);
 bool32 ShouldHideGenderIconForLanguage(u16 species, u8 *name, u8 language);
 bool32 ShouldHideGenderIcon(u16 species, u8 *name);
 
-#if DEBUG && !(ENGLISH && REVISION == 0)
+#if DEBUG && !ENGLISH
 void Nakamura_NakaGenderTest_RecalcStats(struct Pokemon *);
 #endif
 

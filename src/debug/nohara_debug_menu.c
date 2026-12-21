@@ -109,7 +109,7 @@ bool8 NoharaDebugMenu_HandleInput(void)
     }
 }
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 const u8 gText_NoharaDebug_TV_SecretTypePrompt[] = _("ひみつがたを すぐみれるように    ひだりキーで\n"
                                        "データタイプを へんこうしますか？  きりかえ");
 #else
@@ -502,7 +502,7 @@ void NoharaDebugMenu_TV_CreateShow(u8 slot, u8 showKind)
             break;
     }
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
     switch (showKind)
     {
         case TVSHOW_FAN_CLUB_LETTER:

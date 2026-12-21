@@ -2339,7 +2339,7 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
 
 #if DEBUG
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
     static const u8 sText_RouletteDebugSetCoins[] = _("コインの かず STARTで きめて\nAーp1　Bーm1　R:Lー×10");
 #else
     static const u8 sText_RouletteDebugSetCoins[] = _("Set　COIN　and　Press　START\nAーp1　Bーm1　R:Lー×10");
@@ -2347,7 +2347,7 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
 
 void Task_RouletteDebugSetCoins(u8 taskId)
 {
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
     u8 coinText[] = {0xFD, 0x02, 0xFF};
 #endif
 
@@ -2357,7 +2357,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         if (gTasks[taskId].data[13] == 10000)
             gTasks[taskId].data[13] = 0;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
@@ -2371,7 +2371,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         if (gTasks[taskId].data[13] == -1)
             gTasks[taskId].data[13] = 9999;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
@@ -2385,7 +2385,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         if (gTasks[taskId].data[13] > 9999)
             gTasks[taskId].data[13] -= 9999;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
@@ -2399,7 +2399,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         if (gTasks[taskId].data[13] < 0)
             gTasks[taskId].data[13] += 9999;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
@@ -2412,7 +2412,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         gSaveBlock1.coins = gTasks[taskId].data[13];
         gTasks[taskId].func = Task_PrintRouletteEntryMsg;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
@@ -2426,7 +2426,7 @@ void Task_RouletteDebugSetCoins(u8 taskId)
         gSaveBlock1.coins = gTasks[taskId].data[13];
         gTasks[taskId].func = Task_PrintRouletteEntryMsg;
         ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
 #else
@@ -2445,7 +2445,7 @@ void Task_RouletteDebugInit(u8 taskId)
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
     StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
     Menu_DrawStdWindowFrame(0, 0, 9, 3);
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
     Menu_PrintText(gStringVar4, 2, 1);
 #else
     MenuPrint_RightAligned(gStringVar4, 9, 1);

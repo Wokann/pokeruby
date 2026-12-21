@@ -1,8 +1,8 @@
 // main.c
-#if (DEBUG && ENGLISH && REVISION == 0)
+#if (DEBUG && ENGLISH)
 	.space 0x8
 #endif
-#if DEBUG && !(ENGLISH && REVISION == 0)
+#if DEBUG && !ENGLISH
 	.align 2
 gKeyRepeatStartDelay:
 	.space 0x4

@@ -1602,7 +1602,7 @@ const struct WatanabeDebugMenuItem gWatanabePokemonEditorCategories[] = {
     {gWatanabePokemonEditorContestStatsFields, {.byteValue = 0x6}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 const u8 gText_WatanabePokemonEditorStatusHealthy[] = _("ふつう");
 const u8 gText_WatanabePokemonEditorStatusSleep[] = _("ねむり");
 const u8 gText_WatanabePokemonEditorStatusPoison[] = _("どく");
@@ -1630,7 +1630,7 @@ const struct WatanabeDebugMenuItem gWatanabePokemonEditorStatusItems[] = {
     {gText_WatanabePokemonEditorStatusToxic, {.byteValue = STATUS1_TOXIC_POISON}}
 };
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 const u8 gText_WatanabePokemonAddedToParty[] = _("ポケモンを てもちに くわえました");
 const u8 gText_WatanabePokemonAddedToPc[] = _("ポケモンを ボックスに くわえました");
 #else
@@ -2001,7 +2001,7 @@ void WatanabeDebug_CreatePokemon(void)
 {
     u32 ivs;
     u8 eggName[] = DTR("たまご", "EGG");
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
     u8 otName[] = _("デバッグポケ1");
 #else
     u8 otName[] = _("DebugーG");

@@ -501,6 +501,7 @@ make sapphire_rev2
 | English | 1.1 | `ruby_rev1` | `sapphire_rev1` |
 | English | 1.2 | `ruby_rev2` | `sapphire_rev2` |
 | English | Debug Rev0 | `ruby_debug` | `sapphire_debug` |
+| English | Debug Rev1 | `ruby_rev1_debug` | `sapphire_rev1_debug` |
 | German | 1.0 | `ruby_de` | `sapphire_de` |
 | German | 1.1 | `ruby_de_rev1` | `sapphire_de_rev1` |
 | German | Debug Rev0 | `ruby_de_debug` | `sapphire_de_debug` |
@@ -571,7 +572,7 @@ For example, to check English Sapphire Rev2, run:
 make compare_sapphire_rev2
 ```
 
-To build and verify all 27 ROMs, run:
+To build and verify all 29 ROMs, run:
 
 ```bash
 make compare_all

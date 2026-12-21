@@ -103,7 +103,7 @@ static bool8 TopMenu_HandleJoypad(void)
     if (JOY_NEW(A_BUTTON))
     {
         MenuFunc func = sNakamuraTopMenuActions[Menu_GetCursorPos()].func.u8_void;
-#if !(ENGLISH && REVISION == 0)
+#if !ENGLISH
         Menu_DestroyCursor();
 #endif
         return func();
@@ -756,7 +756,7 @@ static bool8 GiveAllDecorations(void)
 // FISHING POINTS (Feebas)
 // =======================================================
 
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
 static const u8 sText_FishingLocations[] = _(
                                     "つりばしょ     R119\n"
                                     " Y1\n"
@@ -1003,8 +1003,7 @@ static void NakaGenderTest_AdjustLevel(u8 partySlot, s8 levelDelta)
         if (sNakaGenderTestData[partySlot].level < MIN_LEVEL)
             sNakaGenderTestData[partySlot].level = MAX_LEVEL;
         SetMonData(gPlayerParty + partySlot, MON_DATA_EXP, gExperienceTables[gSpeciesInfo[sNakaGenderTestData[partySlot].species].growthRate] + sNakaGenderTestData[partySlot].level);
-// TODO: check other revisions
-#if (ENGLISH && REVISION == 0)
+#if ENGLISH
         CalculateMonStats(gPlayerParty + partySlot);
 #else
         // This helper still sets Shedinja's max HP to 1, but only clamps current HP to the new maximum.
