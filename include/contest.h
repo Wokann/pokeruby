@@ -71,6 +71,7 @@ enum
     CONTEST_STRING_NONE = 255
 };
 
+// Constants for changing in-contest Condition (the stars that appear during appeals)
 enum {
     CONDITION_NO_CHANGE,
     CONDITION_GAIN,
@@ -79,71 +80,35 @@ enum {
 
 struct ContestPokemon
 {
-    /*0x00*/ u16 species;
-    /*0x02*/ u8 nickname[POKEMON_NAME_LENGTH + 1];
-    /*0x0D*/ u8 trainerName[PLAYER_NAME_LENGTH + 1];
-    /*0x15*/ u8 trainerGfxId;
-    /*0x18*/ u32 aiFlags;
-    /*0x1C*/ u8 whichRank:2;
-             u8 aiPool_Cool:1;
-             u8 aiPool_Beauty:1;
-             u8 aiPool_Cute:1;
-             u8 aiPool_Smart:1;
-             u8 aiPool_Tough:1;
-    /*0x1E*/ u16 moves[MAX_MON_MOVES]; // moves
-    /*0x26*/ u8 cool; // cool
-    /*0x27*/ u8 beauty; // beauty
-    /*0x28*/ u8 cute; // cute
-    /*0x29*/ u8 smart; // smart
-    /*0x2A*/ u8 tough; // tough
-    /*0x2B*/ u8 sheen; // sheen
-    /*0x2C*/ u8 unk2C[12];
-    /*0x38*/ u32 personality;  // personality
-    /*0x3C*/ u32 otId;  // otId
-}; // wow
-
-struct ContestAIInfo {
- /*0x00*/ u8 aiState;
- /*0x02*/ u16 nextMove;
- /*0x04*/ u8 nextMoveIndex;
- /*0x05*/ u8 moveScores[MAX_MON_MOVES];
- /*0x09*/ u8 aiAction;
- /*0x0A*/ u8 filler[0x6]; // TODO: don't know what's here
- /*0x10*/ u8 currentAIFlag;
- /*0x14*/ u32 aiFlags;
- /*0x18*/ s16 scriptResult;
- /*0x1A*/ s16 vars[3];
- /*0x20*/ const u8 *stack[8];
- /*0x40*/ u8 stackSize;
- /*0x41*/ u8 contestantId;
+    u16 species;
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
+    u8 trainerName[PLAYER_NAME_LENGTH + 1];
+    u8 trainerGfxId;
+    u32 aiFlags;
+    u8 whichRank:2;
+    u8 aiPool_Cool:1;
+    u8 aiPool_Beauty:1;
+    u8 aiPool_Cute:1;
+    u8 aiPool_Smart:1;
+    u8 aiPool_Tough:1;
+    u16 moves[MAX_MON_MOVES];
+    u8 cool;
+    u8 beauty;
+    u8 cute;
+    u8 smart;
+    u8 tough;
+    u8 sheen;
+    u8 unk2C[12];
+    u32 personality;
+    u32 otId;
 };
-
-extern struct ContestPokemon gContestMons[CONTESTANT_COUNT];
-
-void ResetLinkContestBoolean(void);
-void LoadContestBgAfterMoveAnim(void);
-void CB2_StartContest(void);
-void CreateContestMonFromParty(u8 partyIndex);
-void SetContestants(u8 contestType, u8 rank);
-u8 GetContestEntryEligibility(struct Pokemon *pkmn);
-u16 CalculateContestantRound1Points(u8 who, u8 contestCategory);
-void CalculateRound1Points(u8 contestCategory);
-bool8 IsSpeciesNotUnown(u16 species);
-void CalculateFinalScores(void);
-void SortContestants(bool8 useRanking);
-bool8 SaveContestWinner(u8 rank);
-u8 GetContestWinnerSaveIdx(u8 rank, bool8 shift);
-void ClearContestWinnerPicsInContestHall(void);
-s8 Contest_GetMoveExcitement(u16 move);
-
-// Contest Shared EWRAM
 
 struct ContestTempSave
 {
-    /*0x18004*/ u16 cachedWindowPalettes[16][16];
-    /*0x18204*/ u16 cachedPlttBufferUnfaded[PLTT_BUFFER_SIZE];
-    /*0x18604*/ u16 cachedPlttBufferFaded[PLTT_BUFFER_SIZE];
-    /*0x18A04*/ u8 savedJunk[0x800];
+    u16 cachedWindowPalettes[16][16];
+    u16 cachedPlttBufferUnfaded[PLTT_BUFFER_SIZE];
+    u16 cachedPlttBufferFaded[PLTT_BUFFER_SIZE];
+    u8 savedJunk[0x800];
 };
 
 struct ContestMoveAnimData
@@ -159,102 +124,85 @@ struct ContestMoveAnimData
 
 struct Contest
 {
-    /*0x19204*/ u8 playerMoveChoice;
-    /*0x19205*/ u8 appealNumber;
-    /*0x19206*/ u8 playerCodes[CONTESTANT_COUNT];
-    /*0x1920A*/ bool16 unused1:1;
-                bool16 unused2:1;
-                bool16 unused3:1;
-                bool16 unused4:1;
-                bool16 waitForJudgeSpeechBubble:1;
-                bool16 isShowingApplauseMeter:1;
-                bool16 applauseMeterIsMoving:1;
-                bool16 animatingAudience:1;
-    /*0x1920B*/ bool16 waitForAudienceBlend:1;
-                bool16 sliderHeartsAnimating:1;
-                bool16 waitForLink:1;
-    /*0x1920C*/ u8 mainTaskId;
-    /*0x1920D*/ u8 rankingSpriteIds[CONTESTANT_COUNT];
-    /*0x19211*/ u8 judgeAttentionTaskId;
-    /*0x19212*/ u8 blendTaskId;
-    /*0x19213*/ u8 filler19213;
-    /*0x19214*/ u8 turnNumber;
-    /*0x19215*/ u8 currentContestant;
-    /*0x19216*/ u8 judgeSpeechBubbleSpriteId;
-    /*0x19217*/ s8 applauseLevel;
-    /*0x19218*/ u8 prevTurnOrder[CONTESTANT_COUNT];
-    /*0x1921C*/ u32 unusedRng;   // saved RNG value?
-                u16 moveHistory[CONTEST_NUM_APPEALS][CONTESTANT_COUNT];  // move history?
-                u8 excitementHistory[CONTEST_NUM_APPEALS][CONTESTANT_COUNT];  // excitement history
-                u8 applauseMeterSpriteId;    // sprite ID
-    /*0x1925D*/ u8 contestSetupState;
-    /*0x1925E*/ u8 moveAnimTurnCount;
+    u8 playerMoveChoice;
+    u8 appealNumber;
+    u8 playerCodes[CONTESTANT_COUNT];
+    bool16 unused1:1;
+    bool16 unused2:1;
+    bool16 unused3:1;
+    bool16 unused4:1;
+    bool16 waitForJudgeSpeechBubble:1;
+    bool16 isShowingApplauseMeter:1;
+    bool16 applauseMeterIsMoving:1;
+    bool16 animatingAudience:1;
+    bool16 waitForAudienceBlend:1;
+    bool16 sliderHeartsAnimating:1; // When the slider heart is appearing/disappearing
+    bool16 waitForLink:1;
+    u8 mainTaskId;
+    u8 rankingSpriteIds[CONTESTANT_COUNT];
+    u8 judgeAttentionTaskId;
+    u8 blendTaskId;
+    u8 filler19213;
+    u8 turnNumber;
+    u8 currentContestant;
+    u8 judgeSpeechBubbleSpriteId;
+    s8 applauseLevel;
+    u8 prevTurnOrder[CONTESTANT_COUNT];
+    u32 unusedRng;
+    u16 moveHistory[CONTEST_NUM_APPEALS][CONTESTANT_COUNT];
+    u8 excitementHistory[CONTEST_NUM_APPEALS][CONTESTANT_COUNT];
+    u8 applauseMeterSpriteId;
+    u8 contestSetupState;
+    u8 moveAnimTurnCount;
 };
 
 struct ContestantStatus
 {
- /*0x00*/ s16 baseAppeal;
- /*0x02*/ s16 appeal;
- /*0x04*/ s16 pointTotal;
- /*0x06*/ u16 currMove;
- /*0x08*/ u16 prevMove;
- /*0x0A*/ u8 moveCategory;
- /*0x0B*/ u8 ranking:2;
-          u8 unused1:2; // unused
-          u8 moveRepeatCount:3;
-          bool8 noMoreTurns:1;  // used a one-time move?
- /*0x0C*/ bool8 nervous:1;
-          u8 numTurnsSkipped:2;
- /*0x0D*/ s8 condition;
- /*0x0E*/ u8 jam;
- /*0x0F*/ u8 jamReduction;
+    s16 baseAppeal;
+    s16 appeal;
+    s16 pointTotal;
+    u16 currMove;
+    u16 prevMove;
+    u8 moveCategory;
+    u8 ranking:2;
+    u8 unused1:2;
+    u8 moveRepeatCount:3;
+    bool8 noMoreTurns:1;  // used a one-time move?
+    bool8 nervous:1;
+    u8 numTurnsSkipped:2;
+    s8 condition;
+    u8 jam;
+    u8 jamReduction;
 
-          // Flags set by move effect
- /*0x10*/ bool8 resistant:1;
-          bool8 immune:1;
-          bool8 moreEasilyStartled:1;
-          bool8 usedRepeatableMove:1;
-          u8 conditionMod:2; // 1: just raised condition; 2: appeal greatly improved by condition
-          u8 turnOrderMod:2; // 1: defined; 2: random
- /*0x11*/ u8 turnOrderModAction:2; // 1: made first; 2: made last; 3: made random
-          bool8 turnSkipped:1;
-          bool8 exploded:1;
-          bool8 overrideCategoryExcitementMod:1;
-          bool8 appealTripleCondition:1;
+    // Flags set by move effect
+    bool8 resistant:1;
+    bool8 immune:1;
+    bool8 moreEasilyStartled:1;
+    bool8 usedRepeatableMove:1;
+    u8 conditionMod:2; // 1: just raised condition; 2: just lost condition
+    u8 turnOrderMod:2; // 1: defined; 2: random
+    u8 turnOrderModAction:2; // 1: made first; 2: made last; 3: made random
+    bool8 turnSkipped:1;
+    bool8 exploded:1;
+    bool8 overrideCategoryExcitementMod:1;
+    bool8 appealTripleCondition:1;
 
- /*0x12*/ u8 jamSafetyCount;
- /*0x13*/ u8 effectStringId;   // status action?
- /*0x14*/ u8 effectStringId2;
- /*0x15*/ bool8 repeatedMove:1;
-          bool8 unused2:1; // unused
-          bool8 repeatedPrevMove:1;
-          bool8 completedComboFlag:1;
-          bool8 hasJudgesAttention:1;
-          bool8 judgesAttentionWasRemoved:1;
-          bool8 usedComboMove:1;
- /*0x16*/ bool8 completedCombo;
- /*0x17*/ u8 comboAppealBonus;
- /*0x18*/ u8 repeatJam;
- /*0x19*/ u8 nextTurnOrder;  // turn position
- /*0x1A*/ u8 attentionLevel;  // How much the Pokemon "stood out"
- /*0x1B*/ u8 contestantAnimTarget;
-};
-
-struct ContestGraphicsState
-{
-    u8 sliderHeartSpriteId;
-    u8 nextTurnSpriteId;
-    bool8 sliderUpdating:1;
-    bool8 boxBlinking:1;
-    bool8 updatingAppealHearts:1;
-};
-
-struct ContestExcitement
-{
-    s8 moveExcitement;
-    bool8 frozen:1;
-    u8 freezer:3;
-    s8 excitementAppealBonus;
+    u8 jamSafetyCount;
+    u8 effectStringId;   // status action?
+    u8 effectStringId2;
+    bool8 repeatedMove:1;
+    bool8 unused2:1;
+    bool8 repeatedPrevMove:1; // never read
+    bool8 completedComboFlag:1;
+    bool8 hasJudgesAttention:1;
+    bool8 judgesAttentionWasRemoved:1;
+    bool8 usedComboMove:1;
+    bool8 completedCombo;
+    u8 comboAppealBonus;
+    u8 repeatJam;
+    u8 nextTurnOrder;  // turn position
+    u8 attentionLevel;  // How much the Pokémon "stood out"
+    u8 contestantAnimTarget;
 };
 
 struct ContestAppealMoveResults
@@ -267,6 +215,40 @@ struct ContestAppealMoveResults
     u8 contestant;
 };
 
+struct ContestAIInfo
+{
+    /*0x00*/ u8 aiState;
+    /*0x02*/ u16 nextMove;
+    /*0x04*/ u8 nextMoveIndex;
+    /*0x05*/ u8 moveScores[MAX_MON_MOVES];
+    /*0x09*/ u8 aiAction;
+    /*0x0A*/ u8 filler[6]; // TODO: don't know what's here
+    /*0x10*/ u8 currentAIFlag;
+    /*0x14*/ u32 aiFlags;
+    /*0x18*/ s16 scriptResult;
+    /*0x1A*/ s16 vars[3];
+    /*0x20*/ const u8 *stack[8];
+    /*0x40*/ u8 stackSize;
+    /*0x41*/ u8 contestantId;
+};
+
+struct ContestExcitement
+{
+    s8 moveExcitement;
+    bool8 frozen:1;
+    u8 freezer:3;
+    s8 excitementAppealBonus;
+};
+
+struct ContestGraphicsState
+{
+    u8 sliderHeartSpriteId;
+    u8 nextTurnSpriteId;
+    bool8 sliderUpdating:1;
+    bool8 boxBlinking:1;
+    bool8 updatingAppealHearts:1;
+};
+
 struct ContestFinalStandings
 {
     s32 totalPoints;
@@ -275,42 +257,58 @@ struct ContestFinalStandings
     s32 contestant;
 };
 
-extern bool8 gContestArtistDebugActive;
-extern u8 gContestPlayerMonIndex;
-extern u8 gLinkContestFlags;
-extern u32 gContestRngValue;
-extern u8 gContestantTurnOrder[CONTESTANT_COUNT];
+// Ruby keeps its fixed shared-memory views instead of heap resources.
+#define gCurContestWinner ((*(struct ContestWinner*)(gSharedMem + 0x15DE0)))
+#define gCurContestWinnerIsForArtist (gSharedMem[0x15DDF])
+#define gCurContestWinnerSaveIdx (gSharedMem[0x15DDE])
+#define eContest (*(struct Contest *)(gSharedMem + 0x19204))
+#define eContestantStatus ((struct ContestantStatus *)(gSharedMem + 0x19260))
+#define eContestAppealResults (*(struct ContestAppealMoveResults *)(gSharedMem + 0x192D0))
+#define eContestAI (*(struct ContestAIInfo *)(gSharedMem + 0x192E4))
+#define eContestExcitement (*(struct ContestExcitement *)(gSharedMem + 0x19328))
+#define eContestGfxState ((struct ContestGraphicsState *)(gSharedMem + 0x19338))
+#define eUnzippedContestAudience_Gfx (&gSharedMem[0x15800]) // overlaps other contest vars
+#define eContestAudienceFrame2_Gfx (eUnzippedContestAudience_Gfx + 0x1000)
+#define eContestDebugMode (gSharedMem[0x18000])
+#define eContestTempSave (*(struct ContestTempSave *)(gSharedMem + 0x18004))
+
+extern struct ContestPokemon gContestMons[CONTESTANT_COUNT];
 extern s16 gContestMonRound1Points[CONTESTANT_COUNT];
 extern s16 gContestMonTotalPoints[CONTESTANT_COUNT];
 extern s16 gContestMonAppealPointTotals[CONTESTANT_COUNT];
 extern s16 gContestMonRound2Points[CONTESTANT_COUNT];
 extern u8 gContestFinalStandings[CONTESTANT_COUNT];
-extern u8 gContestantTurnOrder[CONTESTANT_COUNT];
-extern u8 gContestLinkLeaderIndex;
-extern u16 gSpecialVar_ContestRank;
-extern u16 gSpecialVar_ContestCategory;
 extern u8 gContestMonPartyIndex;
+extern u8 gContestPlayerMonIndex;
+extern u8 gContestantTurnOrder[CONTESTANT_COUNT];
+extern u8 gLinkContestFlags;
+extern u8 gContestLinkLeaderIndex;
+extern u16 gSpecialVar_ContestCategory;
+extern u16 gSpecialVar_ContestRank;
+extern bool8 gContestArtistDebugActive;
+extern u32 gContestRngValue;
 
+// contest.c
+void ResetLinkContestBoolean(void);
+void LoadContestBgAfterMoveAnim(void);
+void CB2_StartContest(void);
+void CreateContestMonFromParty(u8 partyIndex);
+void SetContestants(u8 contestType, u8 rank);
+u8 GetContestEntryEligibility(struct Pokemon *pkmn);
+u16 CalculateContestantRound1Points(u8 who, u8 contestCategory);
+void CalculateRound1Points(u8 contestCategory);
+bool8 IsSpeciesNotUnown(u16 species);
+bool8 Contest_IsMonsTurnDisabled(u8 contestant);
+void CalculateFinalScores(void);
+void SortContestants(bool8 useRanking);
 void SetContestantEffectStringID(u8 contestant, u8 effectStringId);
 void SetContestantEffectStringID2(u8 contestant, u8 effectStringId);
-void MakeContestantNervous(u8 p);
-bool8 Contest_IsMonsTurnDisabled(u8 contestant);
-bool8 IsContestantAllowedToCombo(u8 contestant);
 void SetStartledString(u8 contestant, u8 jam);
+void MakeContestantNervous(u8 p);
+s8 Contest_GetMoveExcitement(u16 move);
+bool8 IsContestantAllowedToCombo(u8 contestant);
+bool8 SaveContestWinner(u8 rank);
+u8 GetContestWinnerSaveIdx(u8 rank, bool8 shift);
+void ClearContestWinnerPicsInContestHall(void);
 
-// Ruby keeps its fixed shared-memory views instead of heap resources.
-#define gCurContestWinner               ((*(struct ContestWinner*)(gSharedMem + 0x15DE0)))
-#define gCurContestWinnerIsForArtist    (gSharedMem[0x15DDF])
-#define gCurContestWinnerSaveIdx        (gSharedMem[0x15DDE])
-#define eContest                        (*(struct Contest *)(gSharedMem + 0x19204))
-#define eContestantStatus               ((struct ContestantStatus *)(gSharedMem + 0x19260))
-#define eContestAppealResults           (*(struct ContestAppealMoveResults *)(gSharedMem + 0x192D0))
-#define eContestAI                      (*(struct ContestAIInfo *)(gSharedMem + 0x192E4))
-#define eContestExcitement              (*(struct ContestExcitement *)(gSharedMem + 0x19328))
-#define eContestGfxState                ((struct ContestGraphicsState *)(gSharedMem + 0x19338))
-#define eUnzippedContestAudience_Gfx    (&gSharedMem[0x15800]) // overlaps other contest vars
-#define eContestAudienceFrame2_Gfx     (eUnzippedContestAudience_Gfx + 0x1000)
-#define eContestDebugMode         (gSharedMem[0x18000])
-#define eContestTempSave                (*(struct ContestTempSave *)(gSharedMem + 0x18004))
-
-#endif // GUARD_CONTEST_H
+#endif //GUARD_CONTEST_H

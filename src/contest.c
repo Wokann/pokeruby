@@ -245,27 +245,6 @@ static void FieldCB_ContestReturnToField(void);
 
 COMMON_DATA u32 gContestRngValue = 0;
 
-extern const u8 gContestMoveSelectTextRects[][4];
-extern const u8 gText_AppealNumWhichMoveWillBePlayed[];
-extern const u8 gText_AppealNumButItCantParticipate[];
-extern const u8 gText_MonAppealedWithMove[];
-extern const u8 gText_MonWasWatchingOthers[];
-extern const u8 gText_JudgeLookedAtMonExpectantly[];
-extern const u8 gText_AppealComboWentOverWell[];
-extern const u8 gText_AppealComboWentOverVeryWell[];
-extern const u8 gText_AppealComboWentOverExcellently[];
-extern const u8 gText_MonWasTooNervousToMove[];
-extern const u8 gText_AllOutOfAppealTime[];
-extern const u8 gText_RepeatedAppeal[];
-extern const u8 gText_MonsXWentOverGreat[];
-extern const u8 gText_MonsXDidntGoOverWell[];
-extern const u8 gText_MonsXGotTheCrowdGoing[];
-extern const u8 gText_MonCantAppealNextTurn[];
-extern const u8 gText_CrowdContinuesToWatchMon[];
-extern const u8 gText_MonsMoveIsIgnored[];
-extern const u8 gText_ContestComboMoveColor[];
-extern const u8 gText_ContestRepeatedMoveColor[];
-
 EWRAM_DATA bool8 gContestArtistDebugActive = FALSE;
 EWRAM_DATA struct ContestPokemon gContestMons[CONTESTANT_COUNT] = {0};
 EWRAM_DATA s16 gContestMonRound1Points[CONTESTANT_COUNT] = {0};
@@ -1192,8 +1171,8 @@ static void Task_ReadyStartLinkContest(u8 taskId)
 
 static bool8 SetupContestGraphics(u8 *stateVar)
 {
-    u16 tempPalette1[16];
-    u16 tempPalette2[16];
+    u16 ALIGNED(4) tempPalette1[16];
+    u16 ALIGNED(4) tempPalette2[16];
 
     switch (*stateVar)
     {

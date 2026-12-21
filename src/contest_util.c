@@ -2117,7 +2117,7 @@ static void Task_LinkContest_CalculateTurnOrderRS(u8 taskId)
         taskId, Task_LinkContest_CommunicateTurnOrder, Task_LinkContest_FinalizeConnection);
 }
 
-u8 LinkContest_GetLeaderIndex(u8 * ids)
+u8 LinkContest_GetLeaderIndex(u8 *ids)
 {
     s32 i;
     u8 leaderIdx = 0;
