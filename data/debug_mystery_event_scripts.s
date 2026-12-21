@@ -1,4 +1,3 @@
-.if DEBUG
 #define __ASSEMBLER__ 1
 #include "mystery_event_script.h"
 #undef __ASSEMBLER__
@@ -24,6 +23,7 @@
 	.include "asm/macros/event.inc"
 	.include "asm/macros/mystery_event_script.inc"
 
+.if DEBUG
 	.section .rodata
 
 .ifdef ENGLISH
