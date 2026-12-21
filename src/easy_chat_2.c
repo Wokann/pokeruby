@@ -2489,7 +2489,7 @@ u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord)
     }
 }
 
-u8 *ConvertEasyChatWordsToString(u8 *dest, u16 *src, u16 columns, u16 rows)
+u8 *ConvertEasyChatWordsToString(u8 *dest, const u16 *src, u16 columns, u16 rows)
 {
     u16 i;
     u16 j;
@@ -2527,7 +2527,7 @@ u8 *ConvertEasyChatWordsToString(u8 *dest, u16 *src, u16 columns, u16 rows)
     return dest;
 }
 
-u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, u16 *src, u16 columns, u16 rows)
+u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, const u16 *src, u16 columns, u16 rows)
 {
     u16 i;
     u16 j;

@@ -1,7 +1,7 @@
 #ifndef GUARD_EASYCHAT_H
 #define GUARD_EASYCHAT_H
 
-#include "constants/easy_chat.h"
+#include "main.h"
 
 struct Sprite;
 
@@ -26,7 +26,7 @@ struct EasyChatWindowAnimSource
 
 struct EasyChatScreen
 {
-    void (*exitCallback)(void);  // main cb 2
+    MainCallback exitCallback;  // main cb 2
     u16 *savedPhrase;
     u8 type;
     u8 frameId;
@@ -35,7 +35,7 @@ struct EasyChatScreen
     u16 currentPhrase[9];
     void (*screenCallback)(void);
     u16 funcState;
-    u8 inAlphabetMode;
+    bool8 inAlphabetMode;
     u8 selectedPhraseWordIndex;
     u16 numUnlockedGroups;
     u8 unlockedGroupIds[11][2];
@@ -125,23 +125,23 @@ struct EasyChatScreen
 // The phrase editor and its display and word routines share this pointer.
 extern struct EasyChatScreen *const gEasyChatScreen;
 
-void ShowEasyChatScreen(void);
-void DoEasyChatScreen(u8 type, u16 *words, void (*exitCallback)(void), u8 displayedPersonType);
-u16 GetRandomEasyChatWordFromGroup(u16 groupId);
-void InitializeEasyChatWordArray(u16 *words, u16 length);
 void InitEasyChatPhrases(void);
-bool8 IsEasyChatGroupUnlocked(u8 groupId);
-u16 EasyChat_GetNumWordsInGroup(u8 groupId);
+void ShowEasyChatScreen(void);
 u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord);
 u16 GetEasyChatWordStringLength(u16 easyChatWord);
-u8 *ConvertEasyChatWordsToString(u8 *dest, u16 *src, u16 columns, u16 rows);
-u16 GetRandomEasyChatWordFromUnlockedGroup(u16 groupId);
-void UnlockTrendySaying(u8 wordIndex);
+void InitializeEasyChatWordArray(u16 *words, u16 length);
+u8 *ConvertEasyChatWordsToString(u8 *dest, const u16 *src, u16 columns, u16 rows);
+u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, const u16 *src, u16 columns, u16 rows);
+u16 GetRandomEasyChatWordFromGroup(u16 groupId);
 u16 UnlockRandomTrendySaying(void);
-u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, u16 *src, u16 columns, u16 rows);
+bool8 IsEasyChatGroupUnlocked(u8 groupId);
+u16 EasyChat_GetNumWordsInGroup(u8 groupId);
+u16 GetRandomEasyChatWordFromUnlockedGroup(u16 groupId);
+void DoEasyChatScreen(u8 type, u16 *words, MainCallback exitCallback, u8 displayedPersonType);
+void UnlockTrendySaying(u8 wordIndex);
 
 #if GERMAN
-u32 GetEasyChatWordIndexInGroup(s32, s32);
+u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId);
 #endif
 
 #endif // GUARD_EASYCHAT_H

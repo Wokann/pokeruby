@@ -1082,13 +1082,19 @@
 #define PHRASE_COOL_LATIOS          4
 #define PHRASE_SUPER_HUSTLE         5 // German uses SUPER + EC_EMPTY_WORD.
 
+#define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
+
 #if GERMAN
 #define EC_MAX_WORDS_IN_GROUP 270
 #else
 #define EC_MAX_WORDS_IN_GROUP 255
 #endif
 #define NUM_WORD_SELECT_COLUMNS 2
-#define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
+
+// If the Pokémon or Move group tables have an ID higher than 511, the word will be seen as
+// invalid due to the index looping back to the beginning and not matching the proper value.
+// To allow for higher values on those tables, increase the value of EC_MASK_BITS and the max value
+// will increase to (2 ^ EC_MASK_BITS). Keep in mind that existing saved words will be shifted.
 #define EC_MASK_BITS 9
 #define EC_MASK_GROUP ((1 << (16 - EC_MASK_BITS)) - 1)
 #define EC_MASK_INDEX ((1 << EC_MASK_BITS) - 1)
@@ -1100,7 +1106,6 @@
 
 #define EC_GROUP(word) ((word) >> EC_MASK_BITS)
 #define EC_INDEX(word) ((word) & EC_MASK_INDEX)
-
 #define EC_WORD(group, index) ((((group) & EC_MASK_GROUP) << EC_MASK_BITS) | ((index) & EC_MASK_INDEX))
 
 #define EC_EMPTY_WORD 0xFFFF
