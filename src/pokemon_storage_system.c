@@ -736,9 +736,6 @@ enum {
     SCREEN_CHANGE_NAME_BOX,
 };
 
-#define MENU_WALLPAPER_SETS_START MENU_SCENERY_1
-#define MENU_WALLPAPERS_START MENU_FOREST
-
 // Static RAM declarations
 
 static EWRAM_DATA bool8 sInPartyMenu = FALSE;
