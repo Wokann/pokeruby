@@ -37,7 +37,9 @@ French:
 Spanish:
 
 * **pokeruby_es.gba** `sha1: 1f49f7289253dcbfecbc4c5ba3e67aa0652ec83c`
+* **pokeruby_es_rev1.gba** `sha1: 9ac73481d7f5d150a018309bba91d185ce99fb7c`
 * **pokesapphire_es.gba** `sha1: 3a6489189e581c4b29914071b79207883b8c16d8`
+* **pokesapphire_es_rev1.gba** `sha1: 0fe9ad1e602e2fafa090aee25e43d6980625173c`
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 

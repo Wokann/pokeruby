@@ -180,8 +180,8 @@ ALL_BUILDS += ruby_fr ruby_fr_rev1
 ALL_BUILDS += sapphire_fr sapphire_fr_rev1
 
 # Spanish
-ALL_BUILDS += ruby_es
-ALL_BUILDS += sapphire_es
+ALL_BUILDS += ruby_es ruby_es_rev1
+ALL_BUILDS += sapphire_es sapphire_es_rev1
 
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
