@@ -61,6 +61,7 @@ void ConditionGraph_InitResetScanline(void);
 bool8 ConditionGraph_ResetScanline(void);
 void ConditionGraph_Draw(void);
 bool8 ConditionGraph_TryUpdate(void);
+void ConditionGraph_Update(struct UCoords16 *positions);
 void ConditionGraph_CalcPositions(u8 *conditions, struct UCoords16 *positions);
 void ConditionGraph_SetNewPositions(struct UCoords16 *old, struct UCoords16 *new);
 

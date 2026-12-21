@@ -127,11 +127,6 @@ extern const struct SpriteTemplate gSpinningPokenavSpriteTemplate;
 extern const struct SpritePalette gSpritePalette_TrainerEyesName;
 extern const struct SpriteTemplate gSpriteTemplate_TrainerEyesName;
 
-// Static ROM declarations
-
-u8 PokenavList_PageUp(void);
-u8 PokenavList_PageDown(void);
-
 // .rodata
 
 extern const u8 gConditionToLineLength[];
@@ -605,7 +600,7 @@ void UpdateMapSecInfoWindow(void)
 {
     bool8 someBool = FALSE;
     u16 top = 4;
-    u16 mapSectionId;
+    mapsec_u16_t mapSectionId;
     u8 pos;
 
     switch (gPokenavState->regionMap.mapSecType)

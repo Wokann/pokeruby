@@ -7,7 +7,6 @@
 #include "constants/maps.h"
 #include "constants/songs.h"
 #include "constants/region_map_sections.h"
-#include "constants/wild_encounter.h"
 #include "sound.h"
 #include "ewram.h"
 #include "main.h"
@@ -122,16 +121,18 @@ static const u16 sAreaGlow_Pal[] = INCGFX_U16("graphics/pokedex/area_glow.png", 
 
 static const u32 sAreaGlow_Gfx[] = INCGFX_U32("graphics/pokedex/area_glow.png", ".4bpp.lz");
 
-static const u16 sSpeciesHiddenFromAreaScreen[] = {SPECIES_WYNAUT};
+static const u16 sSpeciesHiddenFromAreaScreen[] = { SPECIES_WYNAUT };
 
-static const u16 sFeebasData[][3] = {
+static const u16 sFeebasData[][3] =
+{
     {SPECIES_FEEBAS, MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119)},
     {NUM_SPECIES}
 };
 
-static const u16 sLandmarkData[][2] = {
-    {MAPSEC_SKY_PILLAR,      FLAG_LANDMARK_SKY_PILLAR},
-    {MAPSEC_SEAFLOOR_CAVERN, FLAG_LANDMARK_SEAFLOOR_CAVERN},
+static const mapsec_u16_t sLandmarkData[][2] =
+{
+    {MAPSEC_SKY_PILLAR,       FLAG_LANDMARK_SKY_PILLAR},
+    {MAPSEC_SEAFLOOR_CAVERN,  FLAG_LANDMARK_SEAFLOOR_CAVERN},
     {MAPSEC_NONE}
 };
 
@@ -363,6 +364,8 @@ static bool8 MapHasSpecies(const struct WildPokemonHeader *info, u16 species)
         return TRUE;
     if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
         return TRUE;
+// When searching the fishing encounters, this incorrectly uses the size of the land encounters.
+// As a result it's reading out of bounds of the fishing encounters tables.
     if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
         return TRUE;
     if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))

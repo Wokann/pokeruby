@@ -410,7 +410,7 @@ static bool8 IsHiddenItemPresentInConnection(const struct MapConnection *connect
 {
     const struct MapHeader *connectionHeader;
     u16 connectionX, connectionY;
-    u32 localOffset;
+    s32 localOffset;
     s32 localLength;
 
     connectionHeader = GetMapHeaderFromConnection(connection);

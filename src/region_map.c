@@ -1250,11 +1250,17 @@ struct RegionMapState *const gRegionMapState = &eRegionMapState;
 static const struct SpritePalette sFlyTargetIconsSpritePalette = {sFlyTargetIcons_Pal, TAG_FLY_ICON};
 
 // Fly targets that are not cities or towns
-static const u16 sRedOutlineFlyDestinations[][2] =
+static const mapsec_u16_t sRedOutlineFlyDestinations[][2] =
 {
     // flag, mapSectionId
-    {FLAG_LANDMARK_BATTLE_TOWER, MAPSEC_BATTLE_TOWER},
-    {0xFFFF, MAPSEC_NONE},
+    {
+        FLAG_LANDMARK_BATTLE_TOWER,
+        MAPSEC_BATTLE_TOWER
+    },
+    {
+        -1,
+        MAPSEC_NONE
+    }
 };
 
 static const struct OamData sFlyDestIcon_OamData =

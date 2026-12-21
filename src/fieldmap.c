@@ -16,7 +16,7 @@ struct ConnectionFlags
     u8 east:1;
 };
 
-EWRAM_DATA static u16 sBackupMapData[MAX_MAP_DATA_SIZE] = {0};
+EWRAM_DATA static u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE] = {0};
 EWRAM_DATA struct MapHeader gMapHeader = {0};
 EWRAM_DATA struct Camera gCamera = {0};
 EWRAM_DATA static struct ConnectionFlags sMapConnectionFlags = {0};
@@ -112,7 +112,7 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     for (i = 0; i < count; i++, connection++)
     {
         struct MapHeader const *cMap = GetMapHeaderFromConnection(connection);
-        u32 offset = connection->offset;
+        s32 offset = connection->offset;
 
         switch (connection->direction)
         {
@@ -782,29 +782,29 @@ static void LoadTilesetPalette(const struct Tileset *tileset, int destOffset, in
     }
 }
 
-void CopyPrimaryTilesetToVram(const struct MapLayout *mapLayout)
+void CopyPrimaryTilesetToVram(struct MapLayout const *mapLayout)
 {
     void *dest = (void*)(BG_VRAM);
     CopyTilesetToVram(mapLayout->primaryTileset, dest);
 }
 
-void CopySecondaryTilesetToVram(const struct MapLayout *mapLayout)
+void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout)
 {
     void *dest = (void*)(BG_VRAM + NUM_TILES_IN_PRIMARY * TILE_SIZE_4BPP);
     CopyTilesetToVram(mapLayout->secondaryTileset, dest);
 }
 
-static void LoadPrimaryTilesetPalette(const struct MapLayout *mapLayout)
+static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
 {
     LoadTilesetPalette(mapLayout->primaryTileset, BG_PLTT_ID(0), NUM_PALS_IN_PRIMARY * PLTT_SIZE_4BPP);
 }
 
-void LoadSecondaryTilesetPalette(const struct MapLayout *mapLayout)
+void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout)
 {
     LoadTilesetPalette(mapLayout->secondaryTileset, BG_PLTT_ID(NUM_PALS_IN_PRIMARY), (NUM_PALS_TOTAL - NUM_PALS_IN_PRIMARY) * PLTT_SIZE_4BPP);
 }
 
-void CopyMapTilesetsToVram(const struct MapLayout *mapLayout)
+void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
 {
     if (mapLayout)
     {
@@ -813,7 +813,7 @@ void CopyMapTilesetsToVram(const struct MapLayout *mapLayout)
     }
 }
 
-void LoadMapTilesetPalettes(const struct MapLayout *mapLayout)
+void LoadMapTilesetPalettes(struct MapLayout const *mapLayout)
 {
     if (mapLayout)
     {

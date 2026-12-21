@@ -8,7 +8,17 @@
 #include "region_map.h"
 #include "mon_markings.h"
 
-enum {
+struct PokenavMonListItem
+{
+    /*0x0*/ u8 data;
+    /*0x1*/ u8 boxId;
+    /*0x2*/ u16 monId:5;
+    /*0x2*/ u16 rank:9;
+    /*0x3*/ u16 hasMon:1;
+};
+
+enum
+{
     POKENAV_GFX_MAIN_MENU,
     POKENAV_GFX_CONDITION_MENU,
     POKENAV_GFX_RIBBONS_MENU,
@@ -26,7 +36,50 @@ enum {
 
 #define POKENAV_GFX_SUBMENUS_START POKENAV_GFX_SEARCH_MENU
 
-enum {
+enum
+{
+    POKENAV_MENU_TYPE_MAIN,
+    POKENAV_MENU_TYPE_CONDITION,
+    POKENAV_MENU_TYPE_CONDITION_SEARCH,
+};
+
+// Each menu indexes its own description table.
+enum
+{
+    POKENAV_MENUITEM_MAP,
+    POKENAV_MENUITEM_CONDITION,
+    POKENAV_MENUITEM_TRAINER_EYES,
+    POKENAV_MENUITEM_RIBBONS,
+    POKENAV_MENUITEM_SWITCH_OFF,
+    POKENAV_MENUITEM_MAIN_COUNT,
+    POKENAV_DESCRIPTION_NO_RIBBONS = POKENAV_MENUITEM_MAIN_COUNT,
+    POKENAV_DESCRIPTION_NO_TRAINERS,
+};
+
+enum
+{
+    POKENAV_MENUITEM_CONDITION_PARTY,
+    POKENAV_MENUITEM_CONDITION_SEARCH,
+    POKENAV_MENUITEM_CONDITION_CANCEL,
+    POKENAV_MENUITEM_CONDITION_COUNT,
+};
+
+enum
+{
+    POKENAV_MENUITEM_CONDITION_SEARCH_COOL,
+    POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY,
+    POKENAV_MENUITEM_CONDITION_SEARCH_CUTE,
+    POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
+    POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
+    POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
+    POKENAV_MENUITEM_CONDITION_SEARCH_COUNT,
+};
+
+// Max menu options (condition search uses 6)
+#define MAX_POKENAV_MENUITEMS POKENAV_MENUITEM_CONDITION_SEARCH_COUNT
+
+enum
+{
     HELPBAR_CONDITION_MON_LIST,
     HELPBAR_CONDITION_PARTY,
     HELPBAR_CONDITION_MON_STATUS,
@@ -40,59 +93,25 @@ enum {
     HELPBAR_RIBBONS_CHECK,
 };
 
-enum {
-    POKENAV_MENU_TYPE_MAIN,
-    POKENAV_MENU_TYPE_CONDITION,
-    POKENAV_MENU_TYPE_CONDITION_SEARCH,
-};
-
-// Each menu indexes its own description table.
-enum {
-    POKENAV_MENUITEM_MAP,
-    POKENAV_MENUITEM_CONDITION,
-    POKENAV_MENUITEM_TRAINER_EYES,
-    POKENAV_MENUITEM_RIBBONS,
-    POKENAV_MENUITEM_SWITCH_OFF,
-    POKENAV_MENUITEM_MAIN_COUNT,
-    POKENAV_DESCRIPTION_NO_RIBBONS = POKENAV_MENUITEM_MAIN_COUNT,
-    POKENAV_DESCRIPTION_NO_TRAINERS,
-};
-
-enum {
-    POKENAV_MENUITEM_CONDITION_PARTY,
-    POKENAV_MENUITEM_CONDITION_SEARCH,
-    POKENAV_MENUITEM_CONDITION_CANCEL,
-    POKENAV_MENUITEM_CONDITION_COUNT,
-};
-
-enum {
-    POKENAV_MENUITEM_CONDITION_SEARCH_COOL,
-    POKENAV_MENUITEM_CONDITION_SEARCH_BEAUTY,
-    POKENAV_MENUITEM_CONDITION_SEARCH_CUTE,
-    POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
-    POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
-    POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
-    POKENAV_MENUITEM_CONDITION_SEARCH_COUNT,
-};
-
-#define MAX_POKENAV_MENUITEMS POKENAV_MENUITEM_CONDITION_SEARCH_COUNT
-
-enum {
+enum
+{
     POKENAV_LIST_CONDITION_SEARCH,
     POKENAV_LIST_RIBBONS,
     POKENAV_LIST_TRAINER_EYES,
 };
 
-enum {
+enum
+{
     CHECK_PAGE_STRATEGY,
     CHECK_PAGE_POKEMON,
     CHECK_PAGE_INTRO_1,
     CHECK_PAGE_INTRO_2,
-    CHECK_PAGE_ENTRY_COUNT,
+    CHECK_PAGE_ENTRY_COUNT
 };
 
 // League trainers follow the rematch entries in Trainer's Eyes.
-enum {
+enum
+{
     TRAINER_EYES_ROXANNE,
     TRAINER_EYES_BRAWLY,
     TRAINER_EYES_WATTSON,
@@ -112,14 +131,16 @@ enum {
 #define TRAINER_EYES_COUNT (REMATCH_TABLE_ENTRIES + TRAINER_EYES_LEAGUE_COUNT)
 #define POKENAV_LIST_ROWS 8
 
-struct TrainerEyesEntry {
+struct TrainerEyesEntry
+{
     /*0x0*/ u16 opponentId;
-    /*0x2*/ u16 regionMapSectionId;
+    /*0x2*/ mapsec_u16_t regionMapSectionId;
     /*0x4*/ u8 rematchTableIdx;
     /*0x5*/ u8 rematchNo;
 };
 
-struct UsePokeblockSession {
+struct UsePokeblockSession
+{
     /*0x00*/ void (*callback)(void);
     /*0x04*/ MainCallback exitCallback;
     /*0x08*/ struct Pokeblock *pokeblock;
@@ -138,19 +159,8 @@ struct UsePokeblockSession {
     /*0x66*/ s16 pokeblockStatBoosts[CONDITION_COUNT];
 };
 
-struct UnkPokenavStruct_Sub3 {
-    /*0x00*/s16 unk0;
-};
-
-struct PokenavMonListItem {
-    /*0x0*/ u8 data;
-    /*0x1*/ u8 boxId;
-    /*0x2*/ u16 monId:5;
-    /*0x2*/ u16 rank:9;
-    /*0x3*/ u16 hasMon:1;
-};
-
-struct PokenavState {
+struct PokenavState
+{
     /*0x0000*/ u16 portraitPaletteBuffers[6][0x40];
     /*0x0300*/ void (*currentMenuCb1)(void);
     /*0x0304*/ u16 callbackStep;
@@ -310,7 +320,8 @@ struct PokenavState {
     /*0x131E4*/ u8 spriteGfxScratchBuffer[0x1000];
 };
 
-enum {
+enum
+{
     GFXTAG_OPTIONS,
     GFXTAG_LEFT_HEADER,
     GFXTAG_SUBMENU_LEFT_HEADER,
@@ -329,7 +340,8 @@ enum {
     GFXTAG_CONDITION_MARKINGS_MENU,
 };
 
-enum {
+enum
+{
     PALTAG_OPTIONS_DEFAULT,
     PALTAG_OPTIONS_ALT,
     PALTAG_LEFT_HEADER,
@@ -351,96 +363,84 @@ enum {
     PALTAG_CONDITION_MON_MARKINGS = 21,
 };
 
-enum {
+enum
+{
     RIBBON_TILE_NUM_OFFSET,
     RIBBON_PAL_NUM_OFFSET,
 };
 
 extern struct PokenavState *const gPokenavState;
 
-bool8 LoadUsePokeblockMenuGfx(void);
-void PrintPokeblockMonNature(void);
-void BeginPokenavLeftHeaderLoad(u8);
-void PrintPokenavMonListRow(u16 listId, u16 row);
-void PrintTrainerEyesListRow(u16 listIndex, u16 tilemapRow);
-void SpriteCB_BlinkingBlueLight(struct Sprite *sprite);
-void SpriteCB_MoveLeftHeader(struct Sprite *sprite);
-void MonPicGfxSpriteCallback(struct Sprite *sprite);
-void SpriteCB_RightArrow(struct Sprite *sprite);
-void SpriteCB_UpdatePokenavListUpDownArrow(struct Sprite *sprite);
-void SpriteCB_PartyPokeball(struct Sprite *sprite);
-void SpriteCB_ConditionSparkle(struct Sprite *sprite);
-void SpriteCB_SpinningPokenav(struct Sprite *sprite);
-void DoConditionGraphEnterTransition(void);
-void ToggleGraphData(bool8 bg2on);
-void OpenConditionMonMarkingsMenu(void);
-void SaveAndCloseConditionMonMarkingsMenu(void);
-void DestroyPokenavPortraitSprite(void);
-void DestroyConditionMonMarkingsSprite(void);
-void DestroyConditionPartyPokeballIndicators(void);
-void DoConditionGraphExitTransition(void);
-bool8 UpdatePokenavPaletteTransition(void);
-void StartPokenavPaletteTransition(u8 menuType);
-
-void InitPokenavMenuHeaderGfx(void);
-bool8 LoadPokenavLeftHeaderStep(u8);
-void CreateOrUpdatePokenavPortraitSprite(u8);
-void CreateConditionPartyPokeballIndicators(void);
-void LoadConditionSparkles(void);
-void InitPartyConditionListParameters(void);
-void ConditionGraph_Update(struct UCoords16 *positions);
-void CalcPokeblockConditionGraphPositions(u8 *, struct UCoords16 *);
-void ConditionGraph_DrawAtYOffset(u8);
-void CB2_InitPokeNav(void);
-void UpdateSelection(bool8);
-bool8 UpdateConditionGraphMonScroll(void);
-void StartPokeblockConditionGraphReset(struct UCoords16*, struct UCoords16*);
-bool8 UpdatePokeblockConditionGraphReset(void);
-void CalculateNumAdditionalSparkles(u8 monIndex);
-void StopConditionGraphScanlineEffect(void);
-void CreateOrUpdateTrainerEyesPortrait(u8 portraitSlot);
-
-void RedrawSelectedTrainerEyesListRow(void);
-void UpdateTrainerEyesNameSprites(u8 *);
-void UpdatePokenavListIndicesAfterScroll(s16 delta);
-void InitAnyMonHasRibbonScan(void);
-
-void InitPokenavMenuOptions(void);
-void InitPokenavBackground(void);
-bool8 LoadPokenavBackgroundStep(void);
-void ResetPokenavSetupStep(void);
-void SetPokenavDisplayForScreen(u8);
+// pokenav_before.c
 void HandleMainMenuInput(void);
-void SetPokenavDisplayForMenu(void);
-void StartPokenavMenuTransition(u8, u8, u8);
-bool8 UpdatePokenavMenuTransition(void);
-bool8 UpdateMainMenuCursorPos(void);
-void PausePokenavCallbackForLink(void);
-void OpenRibbonsMonList(void);
+void CB2_InitPokeNav(void);
+void CB2_ContinueInitPokeNav(void);
+void InitPokenavMenuOptions(void);
+void SetPokenavCallback(void (*callback)(void));
+void OpenPokenavMenuInitial(void);
 void OpenPokenavRegionMap(void);
 void OpenPokenavConditionMenu(void);
-void ShutdownPokenav(void);
-void OpenTrainerEyesList(void);
-bool8 SlideMenuHeaderUp(void);
-void SetPokenavDisplayForTransition(void);
-void PokenavCallback_Init_ConditionGraph_Party(void);
 void OpenPokenavConditionSearchMenu(void);
 void OpenConditionSearchResults(void);
 void PokenavCallback_Init_ConditionGraph_Search(void);
+void PokenavCallback_Init_ConditionGraph_Party(void);
 void HandlePokenavConditionGraph(void);
+void OpenRibbonsMonList(void);
 void OpenRibbonsSummaryMenu(void);
 void OpenRibbonsMonListFromRibbonsSummary(void);
+void OpenTrainerEyesList(void);
 void HandleTrainerEyesListInput(void);
 void HandleTrainerEyesDetails(void);
 void TrainerEyes_ReturnToMainMenu(void);
+void ShutdownPokenav(void);
+void StartPokenavMenuTransition(u8 menuType, u8 cursorPos, u8 menuGfxId);
+bool8 UpdatePokenavMenuTransition(void);
+bool8 UpdateMainMenuCursorPos(void);
+void SetPokenavDisplayForTransition(void);
+void SetPokenavDisplayForMenu(void);
+void SetPokenavDisplayForScreen(u8 screenId);
+void PausePokenavCallbackForLink(void);
 void WaitForPokenavLinkQueue(void);
+
+// pokenav.c
+void ResetPokenavSetupStep(void);
+void InitPokenavBackground(void);
+bool8 LoadPokenavBackgroundStep(void);
+bool8 SlideMenuHeaderUp(void);
+bool8 SlideMenuHeaderDown(void);
+void PrintHelpBarText(u8 textId);
+void InitPokenavMenuGfx(u8 menuType);
+bool8 LoadPokenavMenuGfxStep(u8 menuType);
+void PrintCurrentOptionDescription(u8 menuType, u8 cursorPos);
+void StartPokenavPaletteTransition(u8 menuType);
+bool8 UpdatePokenavPaletteTransition(void);
+void SetPokenavMenuPalette(u8 menuType);
+void InitPokenavPaletteGradient(u8 stage);
+void BuildPokenavPaletteGradient(const u16 *startColors, const u16 *endColors, u8 stepCount, u8 colorCount, u16 *gradient);
+void DestroyMovingDotsBgTask(void);
+void InitPokenavRegionMapGfx(void);
+bool8 LoadPokenavRegionMapGfxStep(void);
+void UpdateMapSecInfoWindow(void);
+void UpdateRegionMapHelpBar(void);
+bool8 UpdateRegionMapBgYForZoom(bool8 zoomOut);
+void InitCityMapDecompression(void);
+bool8 DecompressCityMapsStep(void);
+void InitRegionMapCityBanner(void);
+void ShowRegionMapCityBanner(void);
+void HideRegionMapCityBanner(void);
+void UpdateRegionMapCityBanner(void);
+void InitConditionGraphScreen(void);
+bool8 LoadConditionGraphScreenStep(void);
+void ToggleGraphData(bool8 bg2on);
+void InitPokenavListScreen(u8 listMode);
+bool8 LoadPokenavListScreenStep(void);
+bool8 UpdatePokenavListScroll(void);
 void PrintPokenavListIndexOrRank(void);
-bool8 PrintPokenavListRowStep(void);
-u8 *BufferRibbonsMonListIndexText(u8*, u16);
-void PrintTrainerEyesListStats(u8);
+void PrintTrainerEyesListStats(u8 drawStep);
 bool8 LoadPokenavListRowsStep(void);
-u8 *BufferPokenavMonListRowText(u8*, u16, u8);
-void BufferTrainerEyesListRowText(u8*, u16);
+bool8 PrintPokenavListRowStep(void);
+void PrintPokenavMonListRow(u16 listId, u16 row);
+void PrintTrainerEyesListRow(u16 listIndex, u16 tilemapRow);
 void InitTrainerEyesListErase(void);
 bool8 EraseTrainerEyesListStep(void);
 void InitTrainerEyesListRestore(void);
@@ -452,56 +452,75 @@ bool8 EraseTrainerEyesDescriptionStep(void);
 void BeginTrainerEyesDetailEnterScroll(void);
 void BeginTrainerEyesDetailExitScroll(void);
 bool8 UpdateTrainerEyesDetailScroll(void);
-bool8 UpdatePokenavListScroll(void);
-void PrintTrainerEyesLocation(u8);
-void TruncateTrainerEyesLocationAtControlCode(u8*);
+void PrintTrainerEyesLocation(u8 listIndex);
+void RedrawSelectedTrainerEyesListRow(void);
 bool8 LoadRibbonsSummaryScreenStep(void);
-void InitPokenavMonInfoHeaderGfx(void);
 void DrawMonRibbonIcons(void);
 void CopyRibbonsSummaryTilemapToVram(void);
 void PrintRibbonsSummaryMonInfo(void);
 void PrintRibbonNameAndDescription(void);
-bool8 LoadPokenavMonInfoHeaderGfxStep(u8);
+void PrintCurrentMonRibbonCount(void);
+void InitPokenavMonInfoHeaderGfx(void);
+bool8 LoadPokenavMonInfoHeaderGfxStep(u8 forRibbons);
+bool8 LoadUsePokeblockMenuGfx(void);
+void PrintPokeblockMonNature(void);
+void TruncateTrainerEyesLocationAtControlCode(u8 *text);
 void PrintLandmarkNames(void);
 void StopRegionMapLinkLandmarks(void);
 void StartRegionMapLinkLandmarks(void);
 void InitPokenavMenuOptionGfx(void);
 bool8 LoadPokenavMenuOptionGfxStep(void);
-void InitPokenavMenuOptionSprites(u8);
-bool8 CreateMenuOptionSprites(u8);
-void LoadMenuOptionSpriteSheet(u8);
+void InitPokenavMenuOptionSprites(u8 menuType);
+bool8 CreateMenuOptionSprites(u8 menuType);
 void StartOptionAnimations_Enter(void);
 bool8 UpdateMenuOptionEntryHighlight(void);
-bool8 AreMenuOptionSpriteOffsetsAtRest(void);
 bool8 AreMenuOptionSpritesMoving(void);
 void StartOptionAnimations_Exit(void);
-void StopMenuOptionHighlight(void);
-void SpriteCB_MenuOptionExit(struct Sprite *sprite);
 bool8 UpdateMenuOptionSpritesSlideOut(void);
-bool8 AreOtherMenuOptionSpritesGone(void);
-void StartSelectedMenuOptionFadeOut(void);
-bool8 AreSelectedMenuOptionSpritesGone(void);
 void UpdateMenuOptionBlendRegisters(void);
 void ResetMenuOptionBlendOnPokenavExit(void);
+void StopMenuOptionHighlight(void);
+void StartSelectedMenuOptionFadeOut(void);
+void SpriteCB_MenuOptionExit(struct Sprite *sprite);
 void SpriteCB_UpdateMenuOptionSelectionOffset(struct Sprite *sprite);
+bool8 AreMenuOptionSpriteOffsetsAtRest(void);
+bool8 AreOtherMenuOptionSpritesGone(void);
+bool8 AreSelectedMenuOptionSpritesGone(void);
 void DestroyMenuOptionSprite(struct Sprite *sprite);
+void LoadMenuOptionSpriteSheet(u8 menuType);
 void CreateRematchBlueLightSprite(void);
 void DestroyRematchBlueLightSprite(void);
+void SpriteCB_BlinkingBlueLight(struct Sprite *sprite);
+void InitPokenavMenuHeaderGfx(void);
 bool8 LoadPokenavMenuHeaderGfxStep(void);
+void SpriteCB_MoveLeftHeader(struct Sprite *sprite);
 void SpriteCB_UpdateRegionMapHeaderZoom(struct Sprite *sprite);
-void HideMainOrSubMenuLeftHeader(u8);
-void DestroyPokenavLeftHeaderSprites(u8);
+void BeginPokenavLeftHeaderLoad(u8 menuGfxId);
+bool8 LoadPokenavLeftHeaderStep(u8 menuGfxId);
+void HideMainOrSubMenuLeftHeader(u8 menuGfxId);
+void DestroyPokenavLeftHeaderSprites(u8 menuGfxId);
 void CreatePokenavRegionMapIcons(void);
 void FreePokenavRegionMapIcons(void);
-void SpriteCB_UpdateTrainerEyesPortraitPosition(struct Sprite *sprite);
+void MonPicGfxSpriteCallback(struct Sprite *sprite);
+void CreateOrUpdatePokenavPortraitSprite(u8 portraitSlot);
+void DestroyPokenavPortraitSprite(void);
+void CreateOrUpdateTrainerEyesPortrait(u8 portraitSlot);
 void DestroyTrainerEyesPortrait(void);
-void CreateListArrowSprites(u8);
+void SpriteCB_UpdateTrainerEyesPortraitPosition(struct Sprite *sprite);
+void CreateListArrowSprites(u8 paletteType);
 void DestroyListArrows(void);
+void SpriteCB_RightArrow(struct Sprite *sprite);
+void SpriteCB_UpdatePokenavListUpDownArrow(struct Sprite *sprite);
 void RefreshPokenavListArrowVisibility(void);
-void ToggleListArrows(u8);
+void ToggleListArrows(u8 invisible);
+void SpriteCB_PartyPokeball(struct Sprite *sprite);
+void CreateConditionPartyPokeballIndicators(void);
+void DestroyConditionPartyPokeballIndicators(void);
 void CreateConditionMonMarkingsSprite(void);
+void DestroyConditionMonMarkingsSprite(void);
 void MonMarkingsCallback(struct Sprite *sprite);
-void SetMonMarkings(u16, u16, u8);
+void OpenConditionMonMarkingsMenu(void);
+void SaveAndCloseConditionMonMarkingsMenu(void);
 void InitRibbonIconGfx(void);
 bool8 LoadRibbonIconGfxStep(void);
 void InitRibbonIconExpansion(void);
@@ -515,64 +534,59 @@ bool8 IsRibbonAnimating(void);
 void ZoomOutSelectedRibbon(void);
 bool8 UpdateRibbonZoomOutAndDestroySprite(void);
 void FreeRibbonsSummarySprites(void);
+void LoadConditionSparkles(void);
+void SpriteCB_ConditionSparkle(struct Sprite *sprite);
 void InitPokenavSpinningIconSprite(void);
 bool8 InitPokenavMainMenuResources(void);
-void CreateTrainerEyesNameSprites(u8*);
+void SpriteCB_SpinningPokenav(struct Sprite *sprite);
+void CreateTrainerEyesNameSprites(u8 *text);
 void DestroyTrainerEyesNameSprites(void);
-u8 *BufferConditionSearchRankText(u8 *, u16);
+void UpdateTrainerEyesNameSprites(u8 *text);
+u8 *BufferPokenavMonListRowText(u8 *str, u16 listId, u8 displayMode);
+u8 *BufferConditionSearchRankText(u8 *dst, u16 num);
+u8 *BufferRibbonsMonListIndexText(u8 *dst, u16 index);
+void SetMonMarkings(u16 box, u16 monIndex, u8 markings);
+void InitPartyConditionListParameters(void);
 void InitSearchResultsConditionList(void);
 void InitConditionSearchResults(void);
 bool8 BuildConditionSearchResultsStep(void);
+void DoConditionGraphEnterTransition(void);
+void DoConditionGraphExitTransition(void);
+void UpdateSelection(bool8 moveUp);
+bool8 UpdateConditionGraphMonScroll(void);
+void StartPokeblockConditionGraphReset(struct UCoords16 *old, struct UCoords16 *new);
+bool8 UpdatePokeblockConditionGraphReset(void);
+void CalcPokeblockConditionGraphPositions(u8 *conditions, struct UCoords16 positions[]);
+void StopConditionGraphScanlineEffect(void);
+void ConditionGraph_DrawAtYOffset(u8 yOffset);
+u8 HandlePokenavListDpadInput(void);
+u8 PokenavList_MoveCursorUp(void);
+u8 PokenavList_MoveCursorDown(void);
+u8 PokenavList_PageDown(void);
+u8 PokenavList_PageUp(void);
+void UpdatePokenavListIndicesAfterScroll(s16 delta);
+void RestorePokenavListSelection(void);
+void InitAnyMonHasRibbonScan(void);
+bool8 AnyMonHasRibbonScanStep(void);
+void InitRibbonsMonList(void);
+bool8 BuildRibbonsMonListStep(void);
+void GetMonRibbons(void);
+u8 HandleRibbonsSummaryCursorInput(void);
+void BeginRibbonsSummaryMonSwitch(s8 direction);
+bool8 UpdateRibbonsSummaryMonSwitch(void);
 
-void InitRegionMapCityBanner(void);
-void HideRegionMapCityBanner(void);
-void ShowRegionMapCityBanner(void);
-bool8 DecompressCityMapsStep(void);
-void InitCityMapDecompression(void);
-void BuildPokenavPaletteGradient(const u16 *, const u16 *, u8, u8, u16 *);
-void SetPokenavMenuPalette(u8);
-void InitPokenavPaletteGradient(u8);
-void StopTrainerEyesRematchIconFlash(void);
-void SetTrainerEyesRematchIconWindow(bool8);
+// trainers_eye.c
+void BuildTrainerEyesList(void);
 void InitTrainerEyesPortrait(void);
 bool8 SlideTrainerEyesPortraitIn(void);
 bool8 SlideTrainerEyesPortraitOut(void);
-bool8 UpdateTrainerEyesDetailSelection(void);
-void ChangeTrainerEyesDetailSelection(s8);
 void InitTrainerEyesRematchIconFlash(void);
-void PrintCurrentMonRibbonCount(void);
-void BeginRibbonsSummaryMonSwitch(s8);
-bool8 UpdateRibbonsSummaryMonSwitch(void);
-u8 HandleRibbonsSummaryCursorInput(void);
-void GetMonRibbons(void);
-void InitRibbonsMonList(void);
-bool8 BuildRibbonsMonListStep(void);
-void InitConditionGraphScreen(void);
-bool8 LoadConditionGraphScreenStep(void);
-void RestorePokenavListSelection(void);
-u8 HandlePokenavListDpadInput(void);
-void InitPokenavListScreen(u8);
-bool8 LoadPokenavListScreenStep(void);
-void UpdateMapSecInfoWindow(void);
-bool8 UpdateRegionMapBgYForZoom(bool8);
-void UpdateRegionMapHelpBar(void);
-void PrintHelpBarText(u8);
-void DestroyMovingDotsBgTask(void);
-void InitPokenavRegionMapGfx(void);
-bool8 LoadPokenavRegionMapGfxStep(void);
-bool8 AnyMonHasRibbonScanStep(void);
-void BuildTrainerEyesList(void);
-void InitPokenavMenuGfx(u8);
-bool8 LoadPokenavMenuGfxStep(u8);
-void PrintCurrentOptionDescription(u8, u8);
-bool8 SlideMenuHeaderDown(void);
-void SetPokenavCallback(void (*func)(void));
-void CB2_ContinueInitPokeNav(void);
-void OpenPokenavMenuInitial(void);
-void UpdateRegionMapCityBanner(void);
 void UpdateTrainerEyesRematchIconFlash(void);
-
-u8 PokenavList_MoveCursorUp(void);
-u8 PokenavList_MoveCursorDown(void);
+void SetTrainerEyesRematchIconWindow(bool8 singleRow);
+void StopTrainerEyesRematchIconFlash(void);
+void BufferTrainerEyesListRowText(u8 *str, u16 index);
+void ChangeTrainerEyesDetailSelection(s8 delta);
+bool8 UpdateTrainerEyesDetailSelection(void);
+void CalculateNumAdditionalSparkles(u8 monIndex);
 
 #endif // GUARD_POKENAV_H

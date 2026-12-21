@@ -19,7 +19,7 @@ enum {
     MB_UNUSED_0E,
     MB_MT_PYRE_HOLE,
     MB_POND_WATER,
-    MB_INTERIOR_DEEP_WATER,
+    MB_INTERIOR_DEEP_WATER, // Also used on Routes 131 and 134; functionally the same as MB_DEEP_WATER
     MB_DEEP_WATER,
     MB_WATERFALL,
     MB_SOOTOPOLIS_DEEP_WATER,
@@ -245,6 +245,6 @@ enum {
     NUM_METATILE_BEHAVIORS
 };
 
-#define MB_INVALID 0xFF
+#define MB_INVALID   UCHAR_MAX
 
 #endif // GUARD_METATILE_BEHAVIORS_H
