@@ -153,9 +153,6 @@ $(INTERFACEGFXDIR)/wordgroup_frame.4bpp: %.4bpp: %.png
 graphics/credits/the_end_copyright.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 90
 
-$(TILESETDIR)/secondary/shop/tiles.4bpp: %.4bpp: %.png
-	$(GFX) $< $@ -num_tiles 502
-
 else
 include override-de.mk
 endif

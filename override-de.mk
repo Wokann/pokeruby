@@ -9,6 +9,3 @@ $(INTROGFXDIR)/copyright.4bpp: $(INTROGFXDIR)/copyright.png
 
 graphics/credits/the_end_copyright.4bpp: graphics/credits/the_end_copyright.png
 	$(GFX) $< $@ -num_tiles 92
-
-$(TILESETDIR)/secondary/shop/tiles.4bpp: $(TILESETDIR)/secondary/shop/tiles.png
-	$(GFX) $< $@ -num_tiles 503

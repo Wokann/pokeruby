@@ -1,1 +1,1 @@
-git checkout data/ graphics
+git checkout graphics/
