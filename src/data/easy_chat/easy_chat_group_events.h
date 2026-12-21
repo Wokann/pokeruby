@@ -1,6 +1,5 @@
 #ifndef DATA_TEXT_EASY_CHAT_GROUPS_EVENTS_WORDS
 #define DATA_TEXT_EASY_CHAT_GROUPS_EVENTS_WORDS
-#if ENGLISH
 const u8 gEasyChatGroupWords_Events[] = _(
                                     "APPEAL$"
                                     "EVENTS$"
@@ -25,30 +24,4 @@ const u8 gEasyChatGroupWords_Events[] = _(
                                     "RANK$"
                                     "RIBBON$"
                                     );
-#elif GERMAN
-const u8 gEasyChatGroupWords_Events[] = _(
-                                    "AUSDRUCK$"
-                                    "EVENTS$"
-                                    "BABYSITTEN$"
-                                    "BEERE$"
-                                    "WETTBEWERB$"
-                                    "MC$"
-                                    "JUROR$"
-                                    "SUPER$"
-                                    "BÜHNE$"
-                                    "RUHMESHALLE$"
-                                    "ENTWICKLUNG$"
-                                    "HYPER$"
-                                    "DUELLTURM$"
-                                    "LEITER$"
-                                    "KAMPFRAUM$"
-                                    "VERSTECKTE$"
-                                    "GEHEIMBASIS$"
-                                    "MIXEN$"
-                                    "{POKEBLOCK}$"
-                                    "MEISTER$"
-                                    "KLASSE$"
-                                    "BAND$"
-                                    );
-#endif // GAME_LANGUAGE
 #endif // DATA_TEXT_EASY_CHAT_GROUPS_EVENTS_WORDS

@@ -120,6 +120,29 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 // Invalid sound, indicates the end of the sounds for the word.
 #define NULL_BARD_SOUND { .songId = PHONEME_ID_NONE }
 
+#if GERMAN
+#include "data/bard_music/german/pokemon.h"
+#include "data/bard_music/german/trainer.h"
+#include "data/bard_music/german/status.h"
+#include "data/bard_music/german/battle.h"
+#include "data/bard_music/german/greetings.h"
+#include "data/bard_music/german/people.h"
+#include "data/bard_music/german/voices.h"
+#include "data/bard_music/german/speech.h"
+#include "data/bard_music/german/endings.h"
+#include "data/bard_music/german/feelings.h"
+#include "data/bard_music/german/conditions.h"
+#include "data/bard_music/german/actions.h"
+#include "data/bard_music/german/lifestyle.h"
+#include "data/bard_music/german/hobbies.h"
+#include "data/bard_music/german/time.h"
+#include "data/bard_music/german/misc.h"
+#include "data/bard_music/german/adjectives.h"
+#include "data/bard_music/german/events.h"
+#include "data/bard_music/german/moves.h"
+#include "data/bard_music/german/trendysaying.h"
+#include "data/bard_music/german/pokemon_2.h"
+#else
 #include "data/bard_music/pokemon.h"
 #include "data/bard_music/trainer.h"
 #include "data/bard_music/status.h"
@@ -141,6 +164,7 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 #include "data/bard_music/moves.h"
 #include "data/bard_music/trendysaying.h"
 #include "data/bard_music/pokemon_2.h"
+#endif
 
 static const struct BardSoundTemplate (*const sBardSoundTemplatesTable[EC_NUM_GROUPS])[MAX_BARD_SOUNDS_PER_WORD] = {
     [EC_GROUP_POKEMON] = sBardSoundTemplates_Pokemon,
@@ -172,22 +196,17 @@ static s16 GetWordPitch(int tableIndex, int pitchIndex)
     return sPitchTables[tableIndex][pitchIndex];
 }
 
-#if ENGLISH
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 {
     const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
-
-    return sounds[word];
-}
-#elif GERMAN
-const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
-{
-    const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
+#if GERMAN
     u32 index = GetEasyChatWordIndexInGroup(group, word);
 
     return sounds[index];
-}
+#else
+    return sounds[word];
 #endif
+}
 
 s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex)
 {

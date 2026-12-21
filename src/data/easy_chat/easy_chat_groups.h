@@ -1,3 +1,27 @@
+#if GERMAN
+#include "easy_chat_group_pokemon.h"
+#include "german/easy_chat_group_trainer.h"
+#include "german/easy_chat_group_status.h"
+#include "german/easy_chat_group_battle.h"
+#include "german/easy_chat_group_greetings.h"
+#include "german/easy_chat_group_people.h"
+#include "german/easy_chat_group_voices.h"
+#include "german/easy_chat_group_speech.h"
+#include "german/easy_chat_group_endings.h"
+#include "german/easy_chat_group_feelings.h"
+#include "german/easy_chat_group_conditions.h"
+#include "german/easy_chat_group_actions.h"
+#include "german/easy_chat_group_lifestyle.h"
+#include "german/easy_chat_group_hobbies.h"
+#include "german/easy_chat_group_time.h"
+#include "german/easy_chat_group_misc.h"
+#include "german/easy_chat_group_adjectives.h"
+#include "german/easy_chat_group_events.h"
+#include "easy_chat_group_move_1.h"
+#include "easy_chat_group_move_2.h"
+#include "german/easy_chat_group_trendy_saying.h"
+#include "easy_chat_group_pokemon2.h"
+#else
 #include "easy_chat_group_pokemon.h"
 #include "easy_chat_group_trainer.h"
 #include "easy_chat_group_status.h"
@@ -20,6 +44,7 @@
 #include "easy_chat_group_move_2.h"
 #include "easy_chat_group_trendy_saying.h"
 #include "easy_chat_group_pokemon2.h"
+#endif
 
 const u8 *const gEasyChatGroupWords[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON]          = (const u8 *)gEasyChatGroup_Pokemon,
@@ -46,7 +71,11 @@ const u8 *const gEasyChatGroupWords[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON_NATIONAL] = (const u8 *)gEasyChatGroup_Pokemon2,
 };
 
+#if GERMAN
+#include "german/easy_chat_words_by_letter.h"
+#else
 #include "easy_chat_words_by_letter.h"
+#endif
 
 const u8 gEasyChatGroupSizes[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON]          = ARRAY_COUNT(gEasyChatGroup_Pokemon),
@@ -73,6 +102,30 @@ const u8 gEasyChatGroupSizes[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON_NATIONAL] = ARRAY_COUNT(gEasyChatGroup_Pokemon2),
 };
 
+#if GERMAN
+#include "german/easy_chat_group_pokemon_order.h"
+#include "german/easy_chat_group_trainer_order.h"
+#include "german/easy_chat_group_status_order.h"
+#include "german/easy_chat_group_battle_order.h"
+#include "german/easy_chat_group_greetings_order.h"
+#include "german/easy_chat_group_people_order.h"
+#include "german/easy_chat_group_voices_order.h"
+#include "german/easy_chat_group_speech_order.h"
+#include "german/easy_chat_group_endings_order.h"
+#include "german/easy_chat_group_feelings_order.h"
+#include "german/easy_chat_group_conditions_order.h"
+#include "german/easy_chat_group_actions_order.h"
+#include "german/easy_chat_group_lifestyle_order.h"
+#include "german/easy_chat_group_hobbies_order.h"
+#include "german/easy_chat_group_time_order.h"
+#include "german/easy_chat_group_misc_order.h"
+#include "german/easy_chat_group_adjectives_order.h"
+#include "german/easy_chat_group_events_order.h"
+#include "german/easy_chat_group_move_1_order.h"
+#include "german/easy_chat_group_move_2_order.h"
+#include "german/easy_chat_group_trendy_saying_order.h"
+#include "german/easy_chat_group_pokemon2_order.h"
+#else
 #include "easy_chat_group_pokemon_order.h"
 #include "easy_chat_group_trainer_order.h"
 #include "easy_chat_group_status_order.h"
@@ -95,6 +148,7 @@ const u8 gEasyChatGroupSizes[EC_NUM_GROUPS] = {
 #include "easy_chat_group_move_2_order.h"
 #include "easy_chat_group_trendy_saying_order.h"
 #include "easy_chat_group_pokemon2_order.h"
+#endif
 
 const u16 *const gEasyChatGroupOrders[EC_NUM_GROUPS] = {
     [EC_GROUP_POKEMON]          = gEasyChatGroupOrder_Pokemon,
