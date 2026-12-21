@@ -591,11 +591,7 @@ static const struct SpriteTemplate sSpriteTemplate_JudgeSpeechBubble = {
     .callback = SpriteCallbackDummy,
 };
 
-#if defined(ENGLISH)
 #include "data/contest_text_tables.h"
-#elif defined(GERMAN)
-#include "data/contest_text_tables_de.h"
-#endif //ENGLISH
 
 UNUSED
 const u8 ALIGNED(2) _unk_83CC3BE[] = __("ピラ");

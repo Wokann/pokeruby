@@ -1,3 +1,6 @@
+#if GERMAN
+#include "german/trainer_eye_descriptions.h"
+#else // ENGLISH
 static const u8 TrainerEyeDescription_AromaLady_Rose[] = _(
     "Becalm fighting emotions.$"
     "Fragrant GRASS POKéMON$"
@@ -411,6 +414,7 @@ static const u8 TrainerEyeDescription_Champion_Steven[] = _(
     "The ultimate STEEL POKéMON$"
     "When it comes down to it,$"
     "I'm still the strongest!");
+#endif
 
 const u8 *const gTrainerEyeDescriptions[TRAINER_EYES_COUNT] =
 {

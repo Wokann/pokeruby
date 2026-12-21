@@ -164,13 +164,8 @@ COMMON_DATA TaskFunc gSavedTaskFuncForLinkRecvQueueSpace = NULL;
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
 static EWRAM_DATA struct Sprite *sMarkingsSprite = NULL;
 
-#if ENGLISH
 #include "data/text/move_descriptions.h"
 #include "data/text/nature_names.h"
-#elif GERMAN
-#include "data/text/move_descriptions_de.h"
-#include "data/text/nature_names_de.h"
-#endif
 
 enum
 {
