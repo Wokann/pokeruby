@@ -86,8 +86,7 @@
 #define LINKTYPE_MYSTERY_EVENT         0x5501
 #define LINKTYPE_CONTEST_GMODE         0x6601
 
-enum
-{
+enum {
     BLOCK_REQ_SIZE_NONE, // Identical to 200
     BLOCK_REQ_SIZE_200,
     BLOCK_REQ_SIZE_100,
@@ -95,8 +94,8 @@ enum
     BLOCK_REQ_SIZE_40,
 };
 
-#define MASTER_HANDSHAKE 0x8FFF
-#define SLAVE_HANDSHAKE  0xB9A0
+#define MASTER_HANDSHAKE  0x8FFF
+#define SLAVE_HANDSHAKE   0xB9A0
 
 #define SIO_MULTI_CNT ((struct SioMultiCnt *)REG_ADDR_SIOCNT)
 
@@ -139,24 +138,24 @@ struct LinkPlayer
     /* 0x08 */ u8 name[11];
     /* 0x13 */ u8 gender;
     /* 0x14 */ u32 linkType;
-    /* 0x18 */ u16 id;
+    /* 0x18 */ u16 id; // battler id in battles
     /* 0x1A */ u16 language;
 };
 
 struct LinkPlayerBlock
 {
-    u8 magic1[16];
+    char magic1[16];
     struct LinkPlayer linkPlayer;
-    u8 magic2[16];
+    char magic2[16];
 };
 
 // circular queues
 
 struct SendQueue
 {
-    u16 data[CMD_LENGTH][QUEUE_CAPACITY];
-    u8 pos;
-    u8 count;
+    /* 0x000 */ u16 data[CMD_LENGTH][QUEUE_CAPACITY];
+    /* 0x320 */ u8 pos;
+    /* 0x321 */ u8 count;
 };
 
 struct RecvQueue
@@ -168,43 +167,100 @@ struct RecvQueue
 
 struct Link
 {
-    u8 isMaster; // 0: slave, 8: master
-    u8 state;
-    u8 localId; // local multi-player ID
-    u8 playerCount;
-    u16 handshakeBuffer[MAX_LINK_PLAYERS];
-    bool8 receivedNothing;
-    s8 serialIntrCounter;
-    bool8 handshakeAsMaster;
-    u8 handshakeCode;
+    /* 0x000 */ u8 isMaster; // 0: slave, 8: master
+    /* 0x001 */ u8 state;
+    /* 0x002 */ u8 localId; // local multi-player ID
+    /* 0x003 */ u8 playerCount;
+    /* 0x004 */ u16 handshakeBuffer[MAX_LINK_PLAYERS];
+    /* 0x00c */ bool8 receivedNothing;
+    /* 0x00d */ s8 serialIntrCounter;
+    /* 0x00e */ bool8 handshakeAsMaster;
+    /* 0x00f */ u8 handshakeCode;
 
     // error conditions
-    bool8 hardwareError; // hardware reported an error
-    bool8 badChecksum; // checksum didn't match between devices
-    u8 queueFull; // send or recv queue out of space
-    u8 lag; // connection is lagging
+    /* 0x010 */ bool8 hardwareError; // hardware reported an error
+    /* 0x011 */ bool8 badChecksum; // checksum didn't match between devices
+    /* 0x012 */ u8 queueFull; // send or recv queue out of space
+    /* 0x013 */ u8 lag; // connection is lagging
 
-    u16 checksum;
+    /* 0x014 */ u16 checksum;
 
-    u8 sendCmdIndex;
-    u8 recvCmdIndex;
+    /* 0x016 */ u8 sendCmdIndex;
+    /* 0x017 */ u8 recvCmdIndex;
 
-    struct SendQueue sendQueue;
-    struct RecvQueue recvQueue;
+    /* 0x018 */ struct SendQueue sendQueue;
+    /* 0x33c */ struct RecvQueue recvQueue;
 };
 
-struct BlockRequest {
-    void * address;
+struct BlockRequest
+{
+    void *address;
     u32 size;
 };
 
 extern const struct BlockRequest gBlockRequests[5];
 
 extern struct Link gLink;
+extern bool8 gLinkOpen;
+extern u16 gRecvCmds[CMD_LENGTH][MAX_LINK_PLAYERS];
+// TODO: Why is gBlockSendBuffer a u8 array, while gBlockRecvBuffer is a u16 array?
+extern u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE];
+extern u16 gLinkType;
+extern u32 gLinkStatus;
+extern u16 gBlockRecvBuffer[MAX_LINK_PLAYERS][BLOCK_BUFFER_SIZE / sizeof(u16)];
+extern u16 gSendCmd[CMD_LENGTH];
+extern struct LinkPlayer gLinkPlayers[MAX_LINK_PLAYERS];
+extern bool8 gReceivedRemoteLinkPlayers;
+extern u32 gBerryBlenderKeySendAttempts;
+
+void Task_DestroySelf(u8 taskId);
+void OpenLink(void);
+void CloseLink(void);
+u16 LinkMain2(const u16 *heldKeys);
+void ClearLinkCallback(void);
+void ClearLinkCallback_2(void);
+u8 GetLinkPlayerCount(void);
+void OpenLinkTimed(void);
+u8 GetLinkPlayerDataExchangeStatusTimed(void);
+bool8 IsLinkPlayerDataExchangeComplete(void);
+u32 GetLinkPlayerTrainerId(u8 multiplayerId);
+void ResetLinkPlayers(void);
+u8 GetMultiplayerId(void);
+u8 BitmaskAllOtherLinkPlayers(void);
+bool8 SendBlock(u8 unused, const void *src, u16 size);
+u8 GetBlockReceivedStatus(void);
+void ResetBlockReceivedFlags(void);
+void ResetBlockReceivedFlag(u8 multiplayerId);
+u8 GetLinkPlayerCount_2(void);
+bool8 IsLinkMaster(void);
+void CB2_LinkError(void);
+bool8 GetSioMultiSI(void);
+bool8 IsLinkConnectionEstablished(void);
+bool8 HasLinkErrorOccurred(void);
+void ResetSerial(void);
+u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS]);
+void LinkVSync(void);
+void Timer3Intr(void);
+void SerialCB(void);
+bool8 IsLinkTaskFinished(void);
+void SetLinkStandbyCallback(void);
+void CheckShouldAdvanceLinkState(void);
+void SetCloseLinkCallback(void);
+void SetLinkDebugValues(u32 seed, u32 flags);
+void SetBerryBlenderLinkCallback(void);
+void SendBerryBlenderNoSpaceForPokeblocks(void);
+void SetSuppressLinkErrorMessage(bool8 flag);
+void ResetLinkPlayerCount(void);
+void SaveLinkPlayers(u8 playerCount);
+
+extern u16 gLinkPartnersHeldKeys[MAX_LINK_PLAYERS];
 extern u32 gLinkDebugSeed;
-extern u32 gLinkDebugFlags;
+extern struct LinkPlayerBlock gLocalLinkPlayerBlock;
 extern bool8 gLinkErrorOccurred;
 extern u8 gLinkDummy2;
+extern u8 gDebugEReaderEmulationRHeldCount;
+extern u32 gLinkDebugFlags;
+extern bool8 gRemoteLinkPlayersNotReceived[MAX_LINK_PLAYERS];
 extern bool8 gBlockReceivedStatus[MAX_LINK_PLAYERS];
 extern u16 gLinkHeldKeys;
 extern bool8 gReadyToExitStandby[MAX_LINK_PLAYERS];
@@ -213,21 +269,10 @@ extern bool8 gSuppressLinkErrorMessage;
 extern u8 gSavedLinkPlayerCount;
 extern u8 gSavedMultiplayerId;
 extern struct LinkTestBGInfo gLinkTestBGInfo;
+extern void (*gLinkCallback)(void);
+extern u8 gShouldAdvanceLinkState;
 extern u16 gLinkTestBlockChecksums[MAX_LINK_PLAYERS];
 extern u8 gBlockRequestType;
-extern u8 gLastSendQueueCount;
-extern u8 gLastRecvQueueCount;
-extern u16 gLinkSavedIme;
-extern struct LinkPlayer gLocalLinkPlayer;
-extern u32 gBerryBlenderKeySendAttempts;
-extern u16 gRecvCmds[CMD_LENGTH][MAX_LINK_PLAYERS];
-// TODO: Why is gBlockSendBuffer a u8 array, while gBlockRecvBuffer is a u16 array?
-extern u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE];
-extern u16 gBlockRecvBuffer[MAX_LINK_PLAYERS][BLOCK_BUFFER_SIZE / sizeof(u16)];
-extern u16 gLinkType;
-extern u32 gLinkStatus;
-extern u16 gSendCmd[CMD_LENGTH];
-extern u8 gShouldAdvanceLinkState;
 #if GERMAN
 enum
 {
@@ -240,69 +285,30 @@ enum
 extern u8 gGermanDeferredBlockRequestType;
 extern u8 gGermanBlockRequestState;
 #endif
-extern struct LinkPlayer gLinkPlayers[];
-extern u16 gLinkPartnersHeldKeys[];
-extern struct LinkPlayerBlock gLocalLinkPlayerBlock;
-extern bool8 gReceivedRemoteLinkPlayers;
-extern bool8 gLinkOpen;
-extern bool8 gRemoteLinkPlayersNotReceived[MAX_LINK_PLAYERS];
-extern void (*gLinkCallback)(void);
-extern u8 gDebugEReaderEmulationRHeldCount;
+extern u8 gLastSendQueueCount;
+extern u8 gLastRecvQueueCount;
+extern u16 gLinkSavedIme;
+extern struct LinkPlayer gLocalLinkPlayer;
 
-void Task_DestroySelf(u8 taskId);
 void SetLocalLinkPlayerId(u8 playerId);
-void OpenLink(void);
-void CloseLink(void);
-u16 LinkMain2(u16 *heldKeys);
-void StartSendingKeysToLink(void);
-bool32 IsSendingKeysToLink(void);
-void ClearLinkCallback(void);
-void ClearLinkCallback_2(void);
-u8 GetLinkPlayerCount(void);
-void OpenLinkTimed(void);
-u8 GetLinkPlayerDataExchangeStatusTimed(void);
-bool8 IsLinkPlayerDataExchangeComplete(void);
-u32 GetLinkPlayerTrainerId(u8 multiplayerId);
-void ResetLinkPlayers(void);
-void SetBerryBlenderLinkCallback(void);
-void SendBerryBlenderNoSpaceForPokeblocks(void);
-u8 GetMultiplayerId(void);
-u8 BitmaskAllOtherLinkPlayers(void);
-bool8 SendBlock(u8 unused, void *src, u16 size);
-bool8 SendBlockRequest(u8 blockReqType);
-bool8 IsLinkTaskFinished(void);
-u8 GetBlockReceivedStatus(void);
-void ResetBlockReceivedFlags(void);
-void ResetBlockReceivedFlag(u8 multiplayerId);
-void CheckShouldAdvanceLinkState(void);
-void SetLinkDebugValues(u32 seed, u32 flags);
-u8 GetSavedLinkPlayerCountAsBitFlags(void);
-void SaveLinkPlayers(u8 playerCount);
 u8 GetSavedPlayerCount(void);
 u8 GetSavedMultiplayerId(void);
-bool8 DoesLinkPlayerCountMatchSaved(void);
-void CheckLinkPlayersMatchSaved(void);
-void ResetLinkPlayerCount(void);
-u8 GetLinkPlayerCount_2(void);
-bool8 IsLinkMaster(void);
-void SetCloseLinkCallback(void);
+bool8 SendBlockRequest(u8 blockReqType);
+u8 GetSavedLinkPlayerCountAsBitFlags(void);
 void SetCloseLinkCallbackHandleJP(void);
-void SetLinkStandbyCallback(void);
-void CB2_LinkError(void);
-bool8 GetSioMultiSI(void);
-bool8 IsLinkConnectionEstablished(void);
-void SetSuppressLinkErrorMessage(bool8 flag);
-bool8 HasLinkErrorOccurred(void);
-void ResetSerial(void);
-u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS]);
-void LinkVSync(void);
-void Timer3Intr(void);
-void SerialCB(void);
+void CheckLinkPlayersMatchSaved(void);
+void StartSendingKeysToLink(void);
+bool8 DoesLinkPlayerCountMatchSaved(void);
+bool32 IsSendingKeysToLink(void);
+
 void LinkTestScreen(void);
-void InitDebugHexPrinter(u16 *digitsGfxDest, u32 charBaseOffset, u16 *tilemap, u32 displayId);
-void PrintDebugHex(u32 value, int left, int top, int digitCount, int displayId);
 u32 GetBerryBlenderKeySendAttempts(void);
 void LinkTest_PrintHex(u32 num, u8 x, u8 y, u8 maxDigits);
 void LoadLinkTestBgGfx(u8 paletteNum, u8 bgNum, u8 screenBaseBlock, u8 charBaseBlock);
+
+#if DEBUG
+void InitDebugHexPrinter(u16 *digitsGfxDest, u32 charBaseOffset, u16 *tilemap, u32 displayId);
+void PrintDebugHex(u32 value, int left, int top, int digitCount, int displayId);
+#endif // DEBUG
 
 #endif // GUARD_LINK_H
