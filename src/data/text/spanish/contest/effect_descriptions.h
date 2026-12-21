@@ -1,0 +1,52 @@
+const u8 gText_HighlyAppealingMove[] = _("Resulta muy llamativo.");
+const u8 gText_UserMoreEasilyStartled[] = _("Tras usarlo, será fácil\nque te asusten.");
+const u8 gText_GreatAppealButNoMoreToEnd[] = _("Gusta mucho, pero impide\nseguir participando.");
+const u8 gText_UsedRepeatedlyWithoutBoringJudge[] = _("Por más que se use, el JUEZ\nno se aburrirá nunca.");
+const u8 gText_AvoidStartledByOthersOnce[] = _("Puede evitar que\nte asusten una vez.");
+const u8 gText_AvoidStartledByOthers[] = _("Puede evitar\nque te asusten.");
+const u8 gText_AvoidStartledByOthersLittle[] = _("Reduce la probabilidad\nde que te asusten.");
+const u8 gText_UserLessLikelyStartled[] = _("Tras usarlo, será difícil\nque te asusten.");
+const u8 gText_SlightlyStartleFrontMon[] = _("Asusta un poco al POKéMON\nque tengas enfrente.");
+const u8 gText_SlightlyStartleAppealed[] = _("Asusta un poco a los que\nya se han exhibido.");
+const u8 gText_StartleAppealedBeforeUser[] = _("Asusta al POKéMON que se\nha exhibido antes que tú.");
+const u8 gText_StartleAllAppealed[] = _("Asusta a los POKéMON que\nya se han exhibido.");
+const u8 gText_BadlyStartleFrontMon[] = _("Aterra al último POKéMON\nque se exhibió.");
+const u8 gText_BadlyStartleAppealed[] = _("Aterra a los que\nya se han exhibido.");
+const u8 gText_StartleAppealedBeforeUser2[] = _("Asusta al POKéMON que se\nha exhibido antes que tú.");
+const u8 gText_StartleAllAppealed2[] = _("Asusta a los POKéMON que se\nhan exhibido antes que tú.");
+const u8 gText_ShiftJudgesAttentionFromOthers[] = _("Hace que el JUEZ deje de\nprestar atención al resto.");
+const u8 gText_StartleMonHasJudgesAttention[] = _("Asusta más al POKéMON que\ncapta la atención del JUEZ.");
+const u8 gText_JamOthersMissesTurn[] = _("Inhibe a los otros,\npero pierdes un turno.");
+const u8 gText_StartleMonsMadeSameTypeAppeal[] = _("Asusta más a los que usaron\nrecursos del mismo tipo.");
+const u8 gText_BadlyStartleCoolAppeals[] = _("Aterra a los que han hecho\nalarde de CARISMA.");
+const u8 gText_BadlyStartleBeautyAppeals[] = _("Aterra a los que han hecho\nalarde de BELLEZA.");
+const u8 gText_BadlyStartleCuteAppeals[] = _("Aterra a los que han hecho\nalarde de DULZURA.");
+const u8 gText_BadlyStartleSmartAppeals[] = _("Aterra a los que han hecho\nalarde de INGENIO.");
+const u8 gText_BadlyStartleToughAppeals[] = _("Aterra a los que han hecho\nalarde de DUREZA.");
+
+const u8 gText_MakeMonAfterUserNervous[] = _("Pone nervioso al POKéMON\nque va detrás de ti.");
+
+const u8 gText_MakeAllMonsAfterUserNervous[] = _("Inquieta a los POKéMON\nque van detrás de ti.");
+
+const u8 gText_WorsenConditionOfThoseMadeAppeals[] = _("Baja la forma de los que\nse han exhibido.");
+
+const u8 gText_BadlyStartleMonsGoodCondition[] = _("Aterra a los POKéMON que\nestán en buena forma.");
+const u8 gText_AppealGreatIfPerformedFirst[] = _("La exhibición es un éxito\nsi se es el primero.");
+const u8 gText_AppealGreatIfPerformedLast[] = _("La exhibición es un éxito\nsi se es el último.");
+const u8 gText_AppealAsGoodAsThoseBeforeIt[] = _("La exhibición es tan buena\ncomo las anteriores.");
+const u8 gText_AppealAsGoodAsOneBeforeIt[] = _("La exhibición es tan buena\ncomo la anterior.");
+const u8 gText_AppealBetterLaterItsPerformed[] = _("Causa mayor impacto cuanto\nmás tarde se usa.");
+const u8 gText_AppealVariesDependingOnTiming[] = _("El impacto que tenga varía\nsegún cuándo se use.");
+const u8 gText_WorksWellIfSameTypeAsBefore[] = _("Funciona bien si es del\nmismo tipo que el anterior.");
+const u8 gText_WorksWellIfDifferentTypeAsBefore[] = _("Funciona bien si es de tipo\ndistinto que el anterior.");
+const u8 gText_AffectedByAppealInFront[] = _("El éxito dependerá de la\nactuación precedente.");
+const u8 gText_UpsConditionHelpsPreventNervousness[] = _("Mejora tu forma y te ayuda\na mantener la calma.");
+const u8 gText_AppealWorksWellIfConditionGood[] = _("Resulta muy lucido\nsi estás en buena forma.");
+const u8 gText_NextAppealMadeEarlier[] = _("En la siguiente ronda, deja\nque te exhibas antes.");
+const u8 gText_NextAppealMadeLater[] = _("En la siguiente ronda, deja\nque te exhibas más tarde.");
+const u8 gText_TurnOrderMoreEasilyScrambled[] = _("Puede alterar los turnos\nen la siguiente ronda.");
+const u8 gText_ScrambleOrderOfNextAppeals[] = _("Altera los turnos en la\nsiguiente ronda.");
+const u8 gText_AppealExcitesAudienceInAnyContest[] = _("Entusiasma al público\nen cualquier CONCURSO.");
+const u8 gText_BadlyStartlesMonsGoodAppeals[] = _("Aterra a todos los POKéMON\nque se han exhibido bien.");
+const u8 gText_AppealBestMoreCrowdExcited[] = _("El lucimiento es mayor si\nel público está entregado.");
+const u8 gText_TemporarilyStopCrowdExcited[] = _("Templa momentáneamente\nel fervor del público.");

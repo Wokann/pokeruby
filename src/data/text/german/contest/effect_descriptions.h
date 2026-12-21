@@ -1,0 +1,52 @@
+const u8 gText_HighlyAppealingMove[] = _("Eine sehr ansprechende\nVorführung.");
+const u8 gText_UserMoreEasilyStartled[] = _("Einsatz der Attacke macht\nPKMN leichter irritierbar.");
+const u8 gText_GreatAppealButNoMoreToEnd[] = _("Großartiger Ausdruck, der\nsich nicht steigern lässt.");
+const u8 gText_UsedRepeatedlyWithoutBoringJudge[] = _("Langweilt den JUROR auch\nbei Wiederholung nicht.");
+const u8 gText_AvoidStartledByOthersOnce[] = _("Kann Irritation durch\nandere einmal verhindern.");
+const u8 gText_AvoidStartledByOthers[] = _("Kann Irritation durch\nandere verhindern.");
+const u8 gText_AvoidStartledByOthersLittle[] = _("Kann Irritation durch an-\ndere ein wenig eindämmen.");
+const u8 gText_UserLessLikelyStartled[] = _("Einsatz der Attacke dämmt\ndanach Irritation ein.");
+const u8 gText_SlightlyStartleFrontMon[] = _("Irritiert das vordere\nPOKéMON ein wenig.");
+const u8 gText_SlightlyStartleAppealed[] = _("Irritiert die POKéMON ein\nwenig, die schon auftraten.");
+const u8 gText_StartleAppealedBeforeUser[] = _("Irritiert das POKéMON, das\nvorher aufgetreten ist.");
+const u8 gText_StartleAllAppealed[] = _("Irritiert alle POKéMON,\ndie bisher auftraten.");
+const u8 gText_BadlyStartleFrontMon[] = _("Irritiert das vordere\nPOKéMON sehr stark.");
+const u8 gText_BadlyStartleAppealed[] = _("Irritiert die POKéMON, die\nschon aufgetreten sind.");
+const u8 gText_StartleAppealedBeforeUser2[] = _("Irritiert das POKéMON, das\nvorher aufgetreten ist.");
+const u8 gText_StartleAllAppealed2[] = _("Irritiert alle POKéMON, die\nvorher aufgetreten sind.");
+const u8 gText_ShiftJudgesAttentionFromOthers[] = _("Lenkt den JUROR von den\nanderen POKéMON ab.");
+const u8 gText_StartleMonHasJudgesAttention[] = _("Irritiert PKMN, bes. die,\nauf die der JUROR achtet.");
+const u8 gText_JamOthersMissesTurn[] = _("Stört die anderen und An-\nwender setzt 1 Runde aus.");
+const u8 gText_StartleMonsMadeSameTypeAppeal[] = _("Irritiert PKMN, bes. die, die\nAusdruck gl. Typs zeigten.");
+const u8 gText_BadlyStartleCoolAppeals[] = _("Irritiert PKMN, die Ausdrck.\ndes Typs COOL vorführten.");
+const u8 gText_BadlyStartleBeautyAppeals[] = _("Irritiert PKMN, die Ausdrck.\ndes Typs SCHÖN vorführten.");
+const u8 gText_BadlyStartleCuteAppeals[] = _("Irritiert PKMN, die Ausdrck.\ndes Typs ANMUT vorführten.");
+const u8 gText_BadlyStartleSmartAppeals[] = _("Irritiert PKMN, die Ausdrck.\ndes Typs KLUG vorführten.");
+const u8 gText_BadlyStartleToughAppeals[] = _("Irritiert PKMN, die Ausdrck.\ndes Typs STARK vorführten.");
+
+const u8 gText_MakeMonAfterUserNervous[] = _("Macht nachfolgendes\nPOKéMON nervös.");
+
+const u8 gText_MakeAllMonsAfterUserNervous[] = _("Macht alle nachfolgenden\nPOKéMON nervös.");
+
+const u8 gText_WorsenConditionOfThoseMadeAppeals[] = _("Schwächt Kondition der\nPKMN, die bisher auftraten.");
+
+const u8 gText_BadlyStartleMonsGoodCondition[] = _("Irritiert POKéMON, die eine\ngute Kondition haben.");
+const u8 gText_AppealGreatIfPerformedFirst[] = _("Ausdruck gelingt sehr gut,\nwenn als Erster vorgeführt.");
+const u8 gText_AppealGreatIfPerformedLast[] = _("Ausdruck gelingt sehr gut,\nwenn zuletzt vorgeführt.");
+const u8 gText_AppealAsGoodAsThoseBeforeIt[] = _("Ausdruck gelingt so gut\nwie die der Vorgänger.");
+const u8 gText_AppealAsGoodAsOneBeforeIt[] = _("Ausdruck gelingt so gut\nwie der des Vorgängers.");
+const u8 gText_AppealBetterLaterItsPerformed[] = _("Je später der Auftritt,\ndesto besser der Ausdruck.");
+const u8 gText_AppealVariesDependingOnTiming[] = _("Die Qualität des Ausdrucks\nhängt vom Timing ab.");
+const u8 gText_WorksWellIfSameTypeAsBefore[] = _("Gelingt gut, wenn vom\nselben Typ wie der vorige.");
+const u8 gText_WorksWellIfDifferentTypeAsBefore[] = _("Gelingt gut, wenn vom\nanderen Typ als der vorige.");
+const u8 gText_AffectedByAppealInFront[] = _("Hängt von Qualität des Aus-\ndrucks des Vorgängers ab.");
+const u8 gText_UpsConditionHelpsPreventNervousness[] = _("Verbessert die Kondition\nund verhindert Nervosität.");
+const u8 gText_AppealWorksWellIfConditionGood[] = _("Ausdruck gelingt gut, wenn\nKondition des PKMN gut ist.");
+const u8 gText_NextAppealMadeEarlier[] = _("Der nächste Ausdruck kann\nfrüher vorgeführt werden.");
+const u8 gText_NextAppealMadeLater[] = _("Der nächste Ausdruck kann\nspäter vorgeführt werden.");
+const u8 gText_TurnOrderMoreEasilyScrambled[] = _("Ändert die Reihenfolge der\nnächst. Auftritte leichter.");
+const u8 gText_ScrambleOrderOfNextAppeals[] = _("Ändert die Reihenfolge der\nnächsten Auftritte.");
+const u8 gText_AppealExcitesAudienceInAnyContest[] = _("Verzückt das Publikum in \njedem WETTBEWERB.");
+const u8 gText_BadlyStartlesMonsGoodAppeals[] = _("Irritiert alle POKéMON,\nderen Ausdruck gut war.");
+const u8 gText_AppealBestMoreCrowdExcited[] = _("Gelingt am besten, wenn\ndas Publikum gespannt ist.");
+const u8 gText_TemporarilyStopCrowdExcited[] = _("Bremst zeitweise Begeis-\nterung des Publikums.");

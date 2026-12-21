@@ -1,0 +1,52 @@
+const u8 gText_HighlyAppealingMove[] = _("Une démonstration qui\nplaît énormément.");
+const u8 gText_UserMoreEasilyStartled[] = _("Le POKéMON est facilement\neffrayé après cette démo.");
+const u8 gText_GreatAppealButNoMoreToEnd[] = _("Plaît énormément, mais ne\npermet plus aucune démo.");
+const u8 gText_UsedRepeatedlyWithoutBoringJudge[] = _("Peut être utilisé plusieurs\nfois sans ennuyer le JUGE.");
+const u8 gText_AvoidStartledByOthersOnce[] = _("Peut éviter une fois d'être\neffrayé par les autres.");
+const u8 gText_AvoidStartledByOthers[] = _("Peut éviter d'être effrayé\npar les autres.");
+const u8 gText_AvoidStartledByOthersLittle[] = _("Peut un peu éviter d'être\neffrayé par les autres.");
+const u8 gText_UserLessLikelyStartled[] = _("Le POKéMON a moins de\nchances d'être effrayé.");
+const u8 gText_SlightlyStartleFrontMon[] = _("Effraie légèrement le\nPOKéMON précédent.");
+const u8 gText_SlightlyStartleAppealed[] = _("Effraie légèrement ceux\nqui ont plu.");
+const u8 gText_StartleAppealedBeforeUser[] = _("Effraie le POKéMON ayant\nfait sa démo avant.");
+const u8 gText_StartleAllAppealed[] = _("Effraie les POKéMON ayant\nfait leur démonstration.");
+const u8 gText_BadlyStartleFrontMon[] = _("Effraie beaucoup le\nPOKéMON précédent.");
+const u8 gText_BadlyStartleAppealed[] = _("Effraie beaucoup ceux\nqui ont plu.");
+const u8 gText_StartleAppealedBeforeUser2[] = _("Effraie le POKéMON ayant\nfait sa démo avant.");
+const u8 gText_StartleAllAppealed2[] = _("Effraie tous les POKéMON\nayant fait leur démo avant.");
+const u8 gText_ShiftJudgesAttentionFromOthers[] = _("Détourne l'attention du\nJUGE des autres POKéMON.");
+const u8 gText_StartleMonHasJudgesAttention[] = _("Effraie le POKéMON qui\na l'attention du JUGE.");
+const u8 gText_JamOthersMissesTurn[] = _("Bloque les autres, mais\nperd un tour de démo.");
+const u8 gText_StartleMonsMadeSameTypeAppeal[] = _("Effraie ceux ayant exécuté\nune démo du même type.");
+const u8 gText_BadlyStartleCoolAppeals[] = _("Effraie beaucoup ceux qui\nont fait une démo SG-FD.");
+const u8 gText_BadlyStartleBeautyAppeals[] = _("Effraie beaucoup ceux qui\nont fait une démo BEAUTE.");
+const u8 gText_BadlyStartleCuteAppeals[] = _("Effraie beaucoup ceux qui\nont fait une démo GRACE.");
+const u8 gText_BadlyStartleSmartAppeals[] = _("Effraie beaucoup ceux qui\nont fait une démo INTEL.");
+const u8 gText_BadlyStartleToughAppeals[] = _("Effraie beaucoup ceux qui\nont fait une démo ROBUS.");
+
+const u8 gText_MakeMonAfterUserNervous[] = _("Rend nerveux le POKéMON\nsuivant.");
+
+const u8 gText_MakeAllMonsAfterUserNervous[] = _("Rend nerveux tous les\nPOKéMON suivants.");
+
+const u8 gText_WorsenConditionOfThoseMadeAppeals[] = _("Diminue la condition de\nceux qui ont fait une démo.");
+
+const u8 gText_BadlyStartleMonsGoodCondition[] = _("Effraie beaucoup ceux qui\nsont en bonne condition.");
+const u8 gText_AppealGreatIfPerformedFirst[] = _("Cette démo plaît beaucoup\nsi on l'exécute en premier.");
+const u8 gText_AppealGreatIfPerformedLast[] = _("Cette démo plaît beaucoup\nsi on l'exécute en dernier.");
+const u8 gText_AppealAsGoodAsThoseBeforeIt[] = _("Rend la démo aussi réussie\nque les précédentes.");
+const u8 gText_AppealAsGoodAsOneBeforeIt[] = _("Rend la démo aussi réussie\nque la précédente.");
+const u8 gText_AppealBetterLaterItsPerformed[] = _("Plus cette démo est lancée\ntard, plus elle est réussie.");
+const u8 gText_AppealVariesDependingOnTiming[] = _("La qualité de la démo\ndépend de son timing.");
+const u8 gText_WorksWellIfSameTypeAsBefore[] = _("Démo réussie si du même\ntype que la précédente.");
+const u8 gText_WorksWellIfDifferentTypeAsBefore[] = _("Démo réussie si de type\ndifférent de la précédente.");
+const u8 gText_AffectedByAppealInFront[] = _("Dépend de la façon dont la\ndémo précédente se passe.");
+const u8 gText_UpsConditionHelpsPreventNervousness[] = _("Monte la condition.\nEmpêche d'être nerveux.");
+const u8 gText_AppealWorksWellIfConditionGood[] = _("Démo réussie si la condition\ndu POKéMON est bonne.");
+const u8 gText_NextAppealMadeEarlier[] = _("Prochaine démo exécutée\nplus tôt au tour suivant.");
+const u8 gText_NextAppealMadeLater[] = _("Prochaine démo exécutée\nplus tard au tour suivant.");
+const u8 gText_TurnOrderMoreEasilyScrambled[] = _("Facilite le changement des\npassages du prochain tour.");
+const u8 gText_ScrambleOrderOfNextAppeals[] = _("Mélange l'ordre de passage\ndes démos du prochain tour.");
+const u8 gText_AppealExcitesAudienceInAnyContest[] = _("Une démo qui enthousiasme\nle public de tout CONCOURS.");
+const u8 gText_BadlyStartlesMonsGoodAppeals[] = _("Effraie beaucoup tous les\nPOKéMON qui ont plu.");
+const u8 gText_AppealBestMoreCrowdExcited[] = _("La démo est plus réussie si\nle public est enthousiaste.");
+const u8 gText_TemporarilyStopCrowdExcited[] = _("Empêche provisoirement le\npublic d'être enthousiaste.");

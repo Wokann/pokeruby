@@ -1,0 +1,13 @@
+const u8 gText_RainDance[] = _("DANSE PLUIE");
+const u8 gText_Rage[] = _("FRENESIE");
+const u8 gText_FocusEnergy[] = _("PUISSANCE");
+const u8 gText_Hypnosis[] = _("HYPNOSE");
+const u8 gText_Softboiled[] = _("E-COQUE");
+const u8 gText_HornAttack[] = _("KOUD'KORNE");
+const u8 gText_SwordsDance[] = _("DANSE-LAMES");
+const u8 gText_Conversion[] = _("ADAPTATION");
+const u8 gText_SunnyDay[] = _("ZENITH");
+const u8 gText_Rest2[] = _("REPOS");
+const u8 gText_Vicegrip[] = _("FORCE POIGNE");
+const u8 gText_DefenseCurl[] = _("BOUL'ARMURE");
+const u8 gText_LockOn[] = _("VERROUILLAGE");
