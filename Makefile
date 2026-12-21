@@ -189,8 +189,8 @@ ALL_BUILDS += sapphire_it_debug sapphire_it_rev1_debug
 # French
 ALL_BUILDS += ruby_fr ruby_fr_rev1
 ALL_BUILDS += sapphire_fr sapphire_fr_rev1
-ALL_BUILDS += ruby_fr_debug
-ALL_BUILDS += sapphire_fr_debug
+ALL_BUILDS += ruby_fr_debug ruby_fr_rev1_debug
+ALL_BUILDS += sapphire_fr_debug sapphire_fr_rev1_debug
 
 # Spanish
 ALL_BUILDS += ruby_es ruby_es_rev1
