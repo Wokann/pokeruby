@@ -126,13 +126,6 @@ void Save_ResetSaveCounters(void)
     gDamagedSaveSectors = 0;
 }
 
-enum
-{
-    SECTOR_DAMAGED,
-    SECTOR_OK,
-    SECTOR_CHECK, // unused
-};
-
 static bool32 SetDamagedSectorBits(u8 op, u8 sectorId)
 {
     bool32 retVal = FALSE;
