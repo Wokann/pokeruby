@@ -1,5 +1,5 @@
 *.pal text eol=crlf
-
+*.sh text eol=lf
 *.s text eol=lf
 *.txt text eol=lf
 Makefile text eol=lf
@@ -9,15 +9,21 @@ Makefile text eol=lf
 *.pl text eol=lf
 *.inc text eol=lf
 *.sha1 text eol=lf
-*.sed text eol=lf
 *.json text eol=lf
+*.sed text eol=lf
+*.cpp text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.hpp text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.yml text eol=lf
 
 *.png binary
 *.bin binary
 
 *.h linguist-language=C
 *.inc linguist-language=Assembly
-docs/* linguist-vendored
 # most of the assembly count comes from huge amounts of script include files: it is not fair to count these as assembly. as such, we will instead vendor these. Note that they do take up the majority of the repository.
 data/maps/** linguist-vendored
 data/scripts/** linguist-vendored
@@ -31,5 +37,3 @@ data/event_scripts.s linguist-vendored
 data-de/maps/** linguist-vendored
 data-de/event_scripts.s linguist-vendored
 data-de/scripts/field_move_scripts.inc linguist-vendored
-# sound data
-sound/songs/*.s linguist-vendored

@@ -22,25 +22,25 @@ jobs:
       - name: Checkout DE
         uses: actions/checkout@master
         with:
-          path: 'build_de'
+          path: build_de
 
-      - name: Checkout Symbols
+      - name: Checkout syms
         if: ${{ github.event_name == 'push' }}
         uses: actions/checkout@master
         with:
-          path: 'symbols'
+          path: symbols
           ref: symbols
 
       - name: Checkout agbcc
         uses: actions/checkout@master
         with:
-          repository: 'pret/agbcc'
-          path: 'agbcc'
+          path: agbcc
+          repository: pret/agbcc
 
       - name: Install binutils
         run: |
-          sudo apt-get update
-          sudo apt-get install gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
+          sudo apt update
+          sudo apt install gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
         # build-essential and git are already installed
         # gcc-arm-none-eabi is only needed for the modern build
         # as an alternative to dkP
@@ -50,7 +50,7 @@ jobs:
           ./build.sh
           ./install.sh ../
           ./install.sh ../build_de
-        working-directory: ./agbcc
+        working-directory: agbcc
 
       - name: Compare
         run: make -j${nproc} all syms
@@ -84,34 +84,34 @@ jobs:
 
       - name: Setup German
         run: sh de_before.sh
-        working-directory: ./build_de
+        working-directory: build_de
 
       - name: German Ruby
         env:
           GAME_LANGUAGE: GERMAN
         run: make -j${nproc} all syms
-        working-directory: ./build_de
+        working-directory: build_de
 
       - name: German Ruby Debug
         env:
           GAME_LANGUAGE: GERMAN
           DEBUG: 1
         run: make -j${nproc} all syms
-        working-directory: ./build_de
+        working-directory: build_de
 
       - name: German Ruby rev1
         env:
           GAME_LANGUAGE: GERMAN
           GAME_REVISION: 1
         run: make -j${nproc} all syms
-        working-directory: ./build_de
+        working-directory: build_de
 
       - name: German Sapphire
         env:
           GAME_LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
         run: make -j${nproc} all syms
-        working-directory: ./build_de
+        working-directory: build_de
 
       - name: German Sapphire rev1
         env:
@@ -119,7 +119,7 @@ jobs:
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 1
         run: make -j${nproc} all syms
-        working-directory: ./build_de
+        working-directory: build_de
 
       - name: Modern
         env:
@@ -138,8 +138,8 @@ jobs:
       - name: Move symfiles
         if: ${{ github.event_name == 'push' }}
         run: |
-          cp *.sym symbols/
-          cp build_de/*.sym symbols/
+          cp -v *.sym symbols/
+          cp -v build_de/*.sym symbols/
           echo "SYMBOLS_COMMIT_MSG=$( git log --format=%s -n1 ${GITHUB_SHA} )" >> $GITHUB_ENV
 
       - name: Update symfiles
