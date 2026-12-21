@@ -13,4 +13,4 @@ extern const u8 gText_MysteryEventNewTrainer[];
 extern const u8 gText_MysteryEventNewAdversaryInBattleTower[];
 extern const u8 gText_MysteryEventCantBeUsed[];
 
-#endif //GUARD_MYSTERY_EVENT_MSG_H
+#endif // GUARD_MYSTERY_EVENT_MSG_H
