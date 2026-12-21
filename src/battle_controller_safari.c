@@ -161,7 +161,7 @@ void SetControllerToSafari(void)
 
 static void SafariBufferRunCommand(void)
 {
-    if (gBattleControllerExecFlags & gBitTable[gActiveBattler])
+    if (IS_BATTLE_CONTROLLER_ACTIVE_ON_LOCAL(gActiveBattler))
     {
         if (gBattleBufferA[gActiveBattler][0] < ARRAY_COUNT(sSafariBufferCommands))
             sSafariBufferCommands[gBattleBufferA[gActiveBattler][0]]();
@@ -312,7 +312,7 @@ static void SafariBufferExecCompleted(void)
     }
     else
     {
-        gBattleControllerExecFlags &= ~gBitTable[gActiveBattler];
+        MARK_BATTLE_CONTROLLER_IDLE_ON_LOCAL(gActiveBattler);
     }
 }
 

@@ -420,7 +420,7 @@ static void LinkPartnerBufferExecCompleted(void)
     }
     else
     {
-        gBattleControllerExecFlags &= ~gBitTable[gActiveBattler];
+        MARK_BATTLE_CONTROLLER_IDLE_ON_LOCAL(gActiveBattler);
     }
 }
 
