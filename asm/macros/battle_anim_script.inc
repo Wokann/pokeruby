@@ -1,24 +1,26 @@
+@ commands
+
 	.macro loadspritegfx tag:req
-	.byte 0x00
+	.byte 0x0
 	.2byte \tag
 	.endm
 
 	.macro unloadspritegfx tag:req
-	.byte 0x01
+	.byte 0x1
 	.2byte \tag
 	.endm
 
 	.macro createsprite template:req, anim_battler:req, subpriority_offset:req, argv:vararg
-    .byte 0x02
-    .4byte \template
-    .if \anim_battler == ANIM_TARGET
-    .byte ANIMSPRITE_IS_TARGET | (\subpriority_offset & 0x7F)
-    .else
-    .byte (\subpriority_offset & 0x7F)
-    .endif
-    .byte (.Lsprite_\@_2 - .Lsprite_\@_1) / 2
+	.byte 0x02
+	.4byte \template
+	.if \anim_battler == ANIM_TARGET
+	.byte ANIMSPRITE_IS_TARGET | (\subpriority_offset & 0x7F)
+	.else
+	.byte (\subpriority_offset & 0x7F)
+	.endif
+	.byte (.Lsprite_\@_2 - .Lsprite_\@_1) / 2
 .Lsprite_\@_1:
-    .2byte \argv
+	.2byte \argv
 .Lsprite_\@_2:
 	.endm
 
@@ -33,38 +35,38 @@
 	.endm
 
 	.macro delay frames:req
-	.byte 0x04
+	.byte 0x4
 	.byte \frames
 	.endm
 
 	.macro waitforvisualfinish
-	.byte 0x05
+	.byte 0x5
 	.endm
 
 	.macro nop
-	.byte 0x06
+	.byte 0x6
 	.endm
 
 	.macro nop2
-	.byte 0x07
+	.byte 0x7
 	.endm
 
 	.macro end
-	.byte 0x08
+	.byte 0x8
 	.endm
 
 	.macro playse se:req
-	.byte 0x09
+	.byte 0x9
 	.2byte \se
 	.endm
 
 	.macro monbg battler:req
-	.byte 0x0A
+	.byte 0xa
 	.byte \battler
 	.endm
 
 	.macro clearmonbg battler:req
-	.byte 0x0B
+	.byte 0xb
 	.byte \battler
 	.endm
 
@@ -74,16 +76,16 @@
 	.endm
 
 	.macro blendoff
-	.byte 0x0D
+	.byte 0xd
 	.endm
 
 	.macro call ptr:req
-	.byte 0x0E
+	.byte 0xe
 	.4byte \ptr
 	.endm
 
 	.macro return
-	.byte 0x0F
+	.byte 0xf
 	.endm
 
 	.macro setarg argId:req, value:req
@@ -138,12 +140,12 @@
 	.endm
 
 	.macro setpan pan:req
-	.byte 0x1A
+	.byte 0x1a
 	.byte \pan
 	.endm
 
 	.macro panse se:req, currentPan:req, targetPan:req, incrementPan:req, delay:req
-	.byte 0x1B
+	.byte 0x1b
 	.2byte \se
 	.byte \currentPan
 	.byte \targetPan
@@ -152,7 +154,7 @@
 	.endm
 
 	.macro loopsewithpan se:req, pan:req, wait:req, times:req
-	.byte 0x1C
+	.byte 0x1c
 	.2byte \se
 	.byte \pan
 	.byte \wait
@@ -160,14 +162,14 @@
 	.endm
 
 	.macro waitplaysewithpan se:req, pan:req, wait:req
-	.byte 0x1D
+	.byte 0x1d
 	.2byte \se
 	.byte \pan
 	.byte \wait
 	.endm
 
 	.macro setbldcnt bldcnt:req
-	.byte 0x1E
+	.byte 0x1e
 	.2byte \bldcnt
 	.endm
 
@@ -241,32 +243,32 @@
 	.endm
 
 	.macro splitbgprio_foes battler:req
-	.byte 0x2A
+	.byte 0x2a
 	.byte \battler
 	.endm
 
 	.macro invisible battler:req
-	.byte 0x2B
+	.byte 0x2b
 	.byte \battler
 	.endm
 
 	.macro visible battler:req
-	.byte 0x2C
+	.byte 0x2c
 	.byte \battler
 	.endm
 
 	.macro teamattack_moveback battler:req
-	.byte 0x2D
+	.byte 0x2d
 	.byte \battler
 	.endm
 
 	.macro teamattack_movefwd battler:req
-	.byte 0x2E
+	.byte 0x2e
 	.byte \battler
 	.endm
 
 	.macro stopsound
-	.byte 0x2F
+	.byte 0x2f
 	.endm
 
 @ useful macros

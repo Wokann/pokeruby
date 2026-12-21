@@ -1,3 +1,5 @@
+@ A large number of the Contest AI commands go unused, so their corresponding macros in this file are similarly unused
+
 @ Add a positive/negative value to the score of the move being evaluated.
 
 	.macro score score:req
@@ -73,7 +75,7 @@
 	.4byte \destination
 	.endm
 
-@ the order that the user goes in the current turn
+@ the order that the user goes in the current appeal
 
 	.macro get_user_order
 	.byte 0x0B
@@ -496,6 +498,7 @@
 	.4byte \destination
 	.endm
 
+
 	.macro if_used_combo_starter_eq mon:req, num:req, destination:req
 	.byte 0x51
 	.byte \mon
@@ -747,8 +750,7 @@
 	.byte \varId2
 	.endm
 
-@ Duplicate of above
-
+	@ Duplicate of above
 	.macro addvar_duplicate varId1:req, varId2:req
 	.byte 0x74
 	.byte \varId1
@@ -811,6 +813,7 @@
 	.4byte \destination
 	.endm
 
+	@ NOTE: The random commands are broken (see ContestAICmd_if_random_less_than)
 	.macro if_random_less_than num:req, destination:req
 	.byte 0x7D
 	.byte \num
@@ -851,6 +854,7 @@
 	.4byte \destination
 	.endm
 
+	@ This is used incorrectly to check for an effect; see ContestAICmd_check_user_has_move
 	.macro check_user_has_move move:req
 	.byte 0x85
 	.2byte \move
