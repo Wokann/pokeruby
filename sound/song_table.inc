@@ -4,7 +4,8 @@
 	.equiv MUSIC_PLAYER_SE3,3
 
 	.align 2
-gSongTable:: @ 845548C
+
+gSongTable::
 	song mus_dummy, MUSIC_PLAYER_BGM, 0
 	song se_use_item, MUSIC_PLAYER_SE1, 1
 	song se_pc_login, MUSIC_PLAYER_SE1, 1
@@ -475,5 +476,5 @@ gSongTable:: @ 845548C
 	song mus_gsc_radio_tower_takeover, MUSIC_PLAYER_BGM, 0
 
 	.align 2
-dummy_song_header:      @ 845632C
+dummy_song_header:
 	.byte 0, 0, 0, 0
