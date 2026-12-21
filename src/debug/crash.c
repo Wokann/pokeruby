@@ -33,7 +33,7 @@ void Crash(const u8 *text)
     ResetTasks();
     ResetSpriteData();
     SetMainCallback2(CB2_CrashIdle);
-    DmaFill32Large(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
+    DmaFillLarge32(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
     Text_LoadWindowTemplate(&gContestMainWindowTemplate);
     Text_InitWindowWithTemplate(&gSharedTextWindow, &gContestMainWindowTemplate);
     LoadFontDefaultPalette(&gContestMainWindowTemplate);

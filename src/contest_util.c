@@ -312,7 +312,7 @@ static void LoadContestResultsBgGfx(void)
     u16 tile1;
     u16 tile2;
 
-    DmaFill32Large(3, 0, VRAM, VRAM_SIZE, 0x1000);
+    DmaFillLarge32(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
     LZDecompressVram(gContestResults_Gfx, BG_SCREEN_ADDR(0));
     LZDecompressVram(gContestResults_Bg_Tilemap, BG_SCREEN_ADDR(26));
     LZDecompressVram(gContestResults_Interface_Tilemap, BG_SCREEN_ADDR(28));

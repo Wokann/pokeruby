@@ -4427,7 +4427,7 @@ static void LoadMenuGfx(void)
 {
     LZDecompressWram(gSlotMachineMenu_Gfx, eSlotMachineGfxBuffer);
 
-    DmaCopyLarge16(3, eSlotMachineGfxBuffer, BG_VRAM, SLOTMACHINE_GFX_TILES * TILE_SIZE_4BPP, 0x1000);
+    DmaCopyLarge16(3, eSlotMachineGfxBuffer, (void *)BG_VRAM, SLOTMACHINE_GFX_TILES * TILE_SIZE_4BPP, 0x1000);
 
     LoadPalette(gSlotMachineMenu_Pal, BG_PLTT_ID(0), 5 * PLTT_SIZE_4BPP);
     LoadPalette(sUnkPalette, BG_PLTT_ID(13), PLTT_SIZE_4BPP);

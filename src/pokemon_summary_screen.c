@@ -8,6 +8,7 @@
 #include "data.h"
 #include "daycare.h"
 #include "decompress.h"
+#include "dma3.h"
 #include "event_data.h"
 #include "ewram.h"
 #include "graphics.h"
@@ -3017,25 +3018,6 @@ void DrawSummaryScreenNavigationDots(void)
     DmaCopy16Defvars(3, tilemap, (void *)(VRAM + 0xE056), sizeof(tilemap));
 }
 
-// Like DmaCopyLarge16 but the size check is up top
-#define DmaCopyLargeCheckFirst16(_src,_dest,_size) { \
-    const void * src = (const void *)(_src);         \
-    void * dest = (void *)(_dest);                   \
-    u32 size = (u32)(_size);                         \
-    while (1)                                        \
-    {                                                \
-        if (size <= 0x1000)                          \
-        {                                            \
-            DmaCopy16(3, src, dest, size);           \
-            break;                                   \
-        }                                            \
-        DmaCopy16(3, src, dest, 0x1000);             \
-        src += 0x1000;                               \
-        dest += 0x1000;                              \
-        size -= 0x1000;                              \
-    }                                                \
-}
-
 static void CreateSetStatusSprite(void);
 
 #define tScrollingSpeed data[0]
@@ -3051,10 +3033,10 @@ static void Task_SlideStatusWindow(u8 taskId)
     tVisibleColumns += tScrollingSpeed;
     if (tVisibleColumns != 0)
     {
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x24A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(28) + 0x480), tVisibleColumns * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x26A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(28) + 0x4C0), tVisibleColumns * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x24A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(29) + 0x480), tVisibleColumns * 2);
-        DmaCopyLargeCheckFirst16(&gSummaryPage_Info_Tilemap[(0x26A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(29) + 0x4C0), tVisibleColumns * 2);
+        Dma3CopyLarge16_(&gSummaryPage_Info_Tilemap[(0x24A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(28) + 0x480), tVisibleColumns * 2);
+        Dma3CopyLarge16_(&gSummaryPage_Info_Tilemap[(0x26A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(28) + 0x4C0), tVisibleColumns * 2);
+        Dma3CopyLarge16_(&gSummaryPage_Info_Tilemap[(0x24A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(29) + 0x480), tVisibleColumns * 2);
+        Dma3CopyLarge16_(&gSummaryPage_Info_Tilemap[(0x26A - tVisibleColumns) * 2], (void *)(BG_SCREEN_ADDR(29) + 0x4C0), tVisibleColumns * 2);
     }
     for (i = tVisibleColumns; i < 10; i++)
     {

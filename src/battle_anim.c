@@ -665,7 +665,7 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
         u8 battlerPosition;
 
         GetBattleAnimBg1Data(&animBg);
-        DmaFill32Large(3, 0, animBg.bgTiles, 0x2000, 0x1000);
+        DmaFillLarge32(3, 0, animBg.bgTiles, 0x2000, 0x1000);
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         DmaFill16Defvars(3, 0xFF, (void *)animBg.bgTilemap, 2 * BG_SCREEN_SIZE);
@@ -699,7 +699,7 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
     {
         volatile u8 pointlessZero;
 
-        DmaFill32Large(3, 0, BG_SCREEN_ADDR(12), 0x2000, 0x1000);
+        DmaFillLarge32(3, 0, BG_SCREEN_ADDR(12), 0x2000, 0x1000);
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         DmaFill32Defvars(3, 0, BG_SCREEN_ADDR(30), BG_SCREEN_SIZE);
@@ -776,7 +776,7 @@ void ResetBattleAnimBg(bool8 toBG2)
     GetBattleAnimBg1Data(&animBg);
     if (toBG2 == FALSE || IsContest())
     {
-        DmaFill32Large(3, 0, animBg.bgTiles, 0x2000, 0x1000);
+        DmaFillLarge32(3, 0, animBg.bgTiles, 0x2000, 0x1000);
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         DmaFill32Defvars(3, 0, animBg.bgTilemap, BG_SCREEN_SIZE);
@@ -785,7 +785,7 @@ void ResetBattleAnimBg(bool8 toBG2)
     }
     else
     {
-        DmaFill32Large(3, 0, BG_SCREEN_ADDR(12), 0x2000, 0x1000);
+        DmaFillLarge32(3, 0, BG_SCREEN_ADDR(12), 0x2000, 0x1000);
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         pointlessZero = 0; // is there a stubbed out Dma macro here that left the 0 load in?
         DmaFill32Defvars(3, 0, BG_SCREEN_ADDR(30), BG_SCREEN_SIZE);

@@ -3612,7 +3612,7 @@ void UpdateTrainerEyesNameSprites(u8 *text)
     BuildTrainerEyesNameSpriteGfx(gPokenavState->spriteGfxBuffers[0], text);
     tile = GetSpriteTileStartByTag(GFXTAG_TRAINER_EYES_NAME);
     if (tile != 0xFFFF)
-    DmaCopy32Defvars(3, gPokenavState->spriteGfxBuffers[0], OBJ_VRAM0 + TILE_OFFSET_4BPP(tile), 0x500);
+    DmaCopy32Defvars(3, gPokenavState->spriteGfxBuffers[0], (void *)(OBJ_VRAM0 + TILE_OFFSET_4BPP(tile)), 0x500);
 }
 
 u8 *BufferPokenavMonListRowText(u8 *str, u16 listId, u8 displayMode)

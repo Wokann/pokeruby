@@ -1059,7 +1059,7 @@ static void AnimTask_HazeScrollingFog_Step(u8 taskId)
         break;
     case 3:
         GetBattleAnimBg1Data(&animBg);
-        DmaFill32Large(3, 0, animBg.bgTiles, 0x2000, 0x1000);
+        DmaFillLarge32(3, 0, animBg.bgTiles, 0x2000, 0x1000);
         DmaClear32(3, animBg.bgTilemap, 0x800);
 
         if (!IsContest())
@@ -1163,7 +1163,7 @@ static void AnimTask_MistBallFog_Step(u8 taskId)
         break;
     case 3:
         GetBattleAnimBg1Data(&animBg);
-        DmaFill32Large(3, 0, animBg.bgTiles, 0x2000, 0x1000);
+        DmaFillLarge32(3, 0, animBg.bgTiles, 0x2000, 0x1000);
         DmaClear32(3, animBg.bgTilemap, 0x800);
 
         if (!IsContest())

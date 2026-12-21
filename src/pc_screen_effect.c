@@ -175,7 +175,7 @@ void ComputerScreenCloseEffect(struct PCScreenEffectStruct * effect)
         gSprites[spriteId].sFinished = FALSE;
         gSprites[spriteId].invisible = TRUE;
     }
-    REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
+    REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_DARKEN;
     REG_BLDY = 16;
     HBlankIntrOn(HBlankCB_PCScreenReveal);
 }
@@ -219,9 +219,9 @@ static void HBlankCB_PCScreenBlend(void)
 {
     vu16 vcount = REG_VCOUNT & 0xFF;
     if (vcount == DISPLAY_HEIGHT / 2)
-        REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_LIGHTEN;
+        REG_BLDCNT = BLDCNT_TGT1_BG_ALL | BLDCNT_EFFECT_LIGHTEN;
     else
-        REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
+        REG_BLDCNT = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_DARKEN;
 }
 
 static void HBlankCB_PCScreenReveal(void)
