@@ -43,6 +43,8 @@ bool8 CheckPCHasItem(u16 itemId, u16 count);
 bool8 AddPCItem(u16 itemId, u16 count);
 void RemovePCItem(u8 index, u16 count);
 void SwapRegisteredBike(void);
+void ClearBag(void);
+
 const u8 *GetItemName(u16 itemId);
 u16 GetItemPrice(u16 itemId);
 u8 GetItemHoldEffect(u16 itemId);
@@ -56,7 +58,5 @@ ItemUseFunc GetItemFieldFunc(u16 itemId);
 u8 GetItemBattleUsage(u16 itemId);
 ItemUseFunc GetItemBattleFunc(u16 itemId);
 u8 GetItemSecondaryId(u16 itemId);
-
-void ClearBag(void);
 
 #endif // GUARD_ITEM_H
