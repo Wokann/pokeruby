@@ -1,6 +1,5 @@
 	.include "../constants/gba_constants.inc"
 	.include "../asm/macros/function.inc"
-	.syntax unified
 
 	.text
 
@@ -131,4 +130,4 @@ VBlankIntrWait:
 	thumb_func_end VBlankIntrWait
 	.endif
 
-	.align 2, 0 @ Don't pad with nop.
+	.align 2, 0 @ Don't pad with nop
