@@ -29,15 +29,15 @@ enum
 };
 
 void ClearBGTilemapBuffers(void);
-void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *funcTable);
+void ResetVramOamAndBgCntRegs(void);
+void SetVBlankHBlankCallbacksToNull(void);
+void DoYesNoFuncWithChoice(u8 taskId, const struct YesNoFuncTable *data);
 bool8 AdjustQuantityAccordingToDPadInput(u8 taskId, u16 max);
 u8 GetLRKeysPressed(void);
 u8 GetLRKeysPressedAndHeld(void);
 bool8 IsHoldingItemAllowed(u16 itemId);
 bool8 IsWritingMailAllowed(u16 itemId);
 bool8 MenuHelpers_IsLinkActive(void);
-void ResetVramOamAndBgCntRegs(void);
-void SetVBlankHBlankCallbacksToNull(void);
 void ResetScrollIndicatorState(void);
 void InitDecorationMarkerSpriteIds(u8 *spriteIds, u8 count);
 void CreateDecorationMarkerSprite(u8 marker, u8 *spriteId, s16 x, s16 y);
@@ -56,4 +56,4 @@ void SetScrollIndicatorArrowPriority(u8 id, u8 priority);
 void PrintTriangleCursorWithPalette(u8 left, u8 top, u8 paletteNum);
 #endif // DEBUG
 
-#endif // GUARD_MENU_HELPERS_H
+#endif //GUARD_MENU_HELPERS_H

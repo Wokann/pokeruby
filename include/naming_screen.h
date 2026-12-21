@@ -3,8 +3,7 @@
 
 #include "main.h"
 
-enum
-{
+enum {
     NAMING_SCREEN_PLAYER,
     NAMING_SCREEN_BOX,
     NAMING_SCREEN_CAUGHT_MON,

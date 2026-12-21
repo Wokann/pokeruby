@@ -1,5 +1,5 @@
-#ifndef GUARD_MATSUDADEBUG_H
-#define GUARD_MATSUDADEBUG_H
+#ifndef GUARD_MATSUDA_DEBUG_MENU_H
+#define GUARD_MATSUDA_DEBUG_MENU_H
 
 #define BIT(n) (1 << (n))
 
@@ -19,7 +19,6 @@ void SelectMatsudaDebugContestant1(struct Sprite *sprite, s8 delta);
 void SelectMatsudaDebugContestant2(struct Sprite *sprite, s8 delta);
 void SelectMatsudaDebugContestant3(struct Sprite *sprite, s8 delta);
 void AdjustMatsudaDebugContestRank(struct Sprite *sprite, s8 delta);
-void AdjustMatsudaDebugContestRank(struct Sprite *sprite, s8 delta);
 void AdjustMatsudaDebugContestantCool(struct Sprite *sprite, s8 delta);
 void AdjustMatsudaDebugContestantCute(struct Sprite *sprite, s8 delta);
 void AdjustMatsudaDebugContestantBeauty(struct Sprite *sprite, s8 delta);
@@ -33,4 +32,4 @@ void AdjustMatsudaDebugContestantMove4(struct Sprite *sprite, s8 delta);
 void AdjustMatsudaDebugContestCategory(struct Sprite *sprite, s8 delta);
 void ReturnToFieldWithMatsudaDebugContestScores(struct Sprite *sprite, s8 delta);
 
-#endif
+#endif // GUARD_MATSUDA_DEBUG_MENU_H

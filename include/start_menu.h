@@ -5,7 +5,6 @@
 
 extern bool8 (*gMenuCallback)(void);
 
-//Public functions
 void SetDexPokemonPokenavFlags(void);
 void CreateStartMenuTask(TaskFunc followupFunc);
 void Task_ShowStartMenu(u8 taskId);
@@ -13,10 +12,11 @@ void ShowStartMenu(void);
 void SaveGame(void);
 void CB2_SetUpSaveAfterLinkBattle(void);
 void AppendToList(u8 *list, u8 *pos, u32 newEntry);
+
+#if DEBUG
 void Debug_CreateEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer, const u8 *trainerName, u32 trainerId);
 bool8 DebugMenu_StartDmaTimingTest(void);
 
-#if DEBUG
 #if (ENGLISH && REVISION == 0)
 extern u8 gDebugTextModeDisplayEnabled;
 extern u8 gDebugTextModeDisplaySuspended;
