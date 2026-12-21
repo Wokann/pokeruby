@@ -442,9 +442,9 @@ const u8 *const gContestMoveTypeTextPointers[] = {
 };
 
 #if GERMAN
-const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Ausdruck {NAME_END}! Welche\nAttacke wird gezeigt?");
+const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Ausdruck {APPEAL_NUM}! Welche\nAttacke wird gezeigt?");
 
-const u8 gText_AppealNumButItCantParticipate[] = _("Ausdruck {NAME_END}! Aber es\nkann nicht teilnehmen!");
+const u8 gText_AppealNumButItCantParticipate[] = _("Ausdruck {APPEAL_NUM}! Aber es\nkann nicht teilnehmen!");
 
 const u8 gText_MonAppealedWithMove[] = _("{STR_VAR_1} führt\n{STR_VAR_2} vor!");
 
@@ -470,9 +470,9 @@ const u8 gText_JudgedLookedOnExpectantly[] = _("Der JUROR schaute es\nbesonders 
 const u8 gText_WorkedRatherWell[] = _("Das lief bedeutend\nbesser.");
 const u8 gText_WorkedLittleBetterThanUsual[] = _("Es lief etwas besser\nals sonst.");
 #elif ITALIAN
-const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Esibizione nº {NAME_END}!\nChe mossa eseguire?");
+const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Esibizione nº {APPEAL_NUM}!\nChe mossa eseguire?");
 
-const u8 gText_AppealNumButItCantParticipate[] = _("Esibizione nº {NAME_END}!\nMa non può partecipare!");
+const u8 gText_AppealNumButItCantParticipate[] = _("Esibizione nº {APPEAL_NUM}!\nMa non può partecipare!");
 
 const u8 gText_MonAppealedWithMove[] = _("{STR_VAR_1} si esibisce\ncon {STR_VAR_2}!");
 
@@ -498,9 +498,9 @@ const u8 gText_JudgedLookedOnExpectantly[] = _("Il GIUDICE osserva\ncon interess
 const u8 gText_WorkedRatherWell[] = _("Funziona piuttosto bene.");
 const u8 gText_WorkedLittleBetterThanUsual[] = _("Un po' meglio del solito.");
 #elif FRENCH
-const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Démonstration nº {NAME_END}!\nExécuter quelle capacité?");
+const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Démonstration nº {APPEAL_NUM}!\nExécuter quelle capacité?");
 
-const u8 gText_AppealNumButItCantParticipate[] = _("Démonstration nº {NAME_END}!\nIl ne peut pas participer!");
+const u8 gText_AppealNumButItCantParticipate[] = _("Démonstration nº {APPEAL_NUM}!\nIl ne peut pas participer!");
 
 const u8 gText_MonAppealedWithMove[] = _("{STR_VAR_1} exécute\n{STR_VAR_2}!");
 
@@ -526,9 +526,9 @@ const u8 gText_JudgedLookedOnExpectantly[] = _("Le JUGE lance un regard\nintére
 const u8 gText_WorkedRatherWell[] = _("Il a plutôt bien réussi.");
 const u8 gText_WorkedLittleBetterThanUsual[] = _("C'était un peu mieux\nque d'habitude.");
 #elif SPANISH
-const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("¡Exhibición n.º {NAME_END}!\n¿Qué ataque vas a usar?");
+const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("¡Exhibición n.º {APPEAL_NUM}!\n¿Qué ataque vas a usar?");
 
-const u8 gText_AppealNumButItCantParticipate[] = _("¡Exhibición n.º {NAME_END}!\n¡Pero no puede participar!");
+const u8 gText_AppealNumButItCantParticipate[] = _("¡Exhibición n.º {APPEAL_NUM}!\n¡Pero no puede participar!");
 
 const u8 gText_MonAppealedWithMove[] = _("¡{STR_VAR_1} se exhibe\ncon {STR_VAR_2}!");
 
@@ -554,9 +554,9 @@ const u8 gText_JudgedLookedOnExpectantly[] = _("El JUEZ observa\nmuy interesado.
 const u8 gText_WorkedRatherWell[] = _("Funcionó bastante bien.");
 const u8 gText_WorkedLittleBetterThanUsual[] = _("Funcionó un poco mejor\nque de costumbre.");
 #else // ENGLISH
-const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Appeal no. {NAME_END}!\nWhich move will be played?");
+const u8 gText_AppealNumWhichMoveWillBePlayed[] = _("Appeal no. {APPEAL_NUM}!\nWhich move will be played?");
 
-const u8 gText_AppealNumButItCantParticipate[] = _("Appeal no. {NAME_END}!\nBut it can't participate!");
+const u8 gText_AppealNumButItCantParticipate[] = _("Appeal no. {APPEAL_NUM}!\nBut it can't participate!");
 
 const u8 gText_MonAppealedWithMove[] = _("{STR_VAR_1} appealed with\n{STR_VAR_2}!");
 

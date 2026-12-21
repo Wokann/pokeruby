@@ -409,6 +409,9 @@ DEFENDING_MON = FD 0D
 @ indicates the end of a town/city name (before " TOWN" or " CITY")
 NAME_END = FC 00
 
+@ Replaced by ReplaceContestDigitPlaceholder in contest prompts
+APPEAL_NUM = FC 00
+
 @ more text functions
 
 COLOR = FC 01 @ use a color listed below right after
