@@ -42,10 +42,14 @@ EventScript_CancelCut:: @ 81B0E3C
 	releaseall
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/cut.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/cut.inc"
 .else
 	.include "data/text/cut.inc"
+.endif
 .endif
 
 EventScript_RockSmash:: @ 81B0EB7
@@ -101,10 +105,14 @@ EventScript_CancelSmash:: @ 81B0F48
 	releaseall
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/rock_smash.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/rock_smash.inc"
 .else
 	.include "data/text/rock_smash.inc"
+.endif
 .endif
 
 EventScript_StrengthBoulder:: @ 81B0FCB
@@ -150,10 +158,14 @@ EventScript_CancelStrength:: @ 81B103A
 	releaseall
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/strength.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/strength.inc"
 .else
 	.include "data/text/strength.inc"
+.endif
 .endif
 
 EventScript_UseWaterfall:: @ 81B115A
@@ -176,10 +188,14 @@ EventScript_EndWaterfall::  @ 81B119D
 	releaseall
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/waterfall.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/waterfall.inc"
 .else
 	.include "data/text/waterfall.inc"
+.endif
 .endif
 
 EventScript_UseDive:: @ 81B1220
@@ -230,18 +246,26 @@ EventScript_EndSurface:: @ 81B12BE
 	releaseall
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/dive.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/dive.inc"
 .else
 	.include "data/text/dive.inc"
+.endif
 .endif
 
 EventScript_FailSweetScent:: @ 81B140C
 	msgbox Text_FailSweetScent, MSGBOX_SIGN
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/sweet_scent.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/sweet_scent.inc"
 .else
 	.include "data/text/sweet_scent.inc"
+.endif
 .endif

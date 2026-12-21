@@ -4,6 +4,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -22,6 +23,7 @@ const struct Item gItems[] =
     [ITEM_MASTER_BALL] =
     {
         .name = LANGUAGE_STRING(
+            "MASTER BALL",
             "MASTER BALL",
             "MEISTERBALL"),
         .itemId = ITEM_MASTER_BALL,
@@ -42,6 +44,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ULTRA BALL",
+            "ULTRA BALL",
             "HYPERBALL"),
         .itemId = ITEM_ULTRA_BALL,
         .price = 1200,
@@ -61,6 +64,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GREAT BALL",
+            "MEGA BALL",
             "SUPERBALL"),
         .itemId = ITEM_GREAT_BALL,
         .price = 600,
@@ -79,6 +83,7 @@ const struct Item gItems[] =
     [ITEM_POKE_BALL] =
     {
         .name = LANGUAGE_STRING(
+            "POKé BALL",
             "POKé BALL",
             "POKéBALL"),
         .itemId = ITEM_POKE_BALL,
@@ -99,6 +104,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SAFARI BALL",
+            "SAFARI BALL",
             "SAFARIBALL"),
         .itemId = ITEM_SAFARI_BALL,
         .price = 0,
@@ -118,6 +124,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "NET BALL",
+            "RETE BALL",
             "NETZBALL"),
         .itemId = ITEM_NET_BALL,
         .price = 1000,
@@ -137,6 +144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DIVE BALL",
+            "SUB BALL",
             "TAUCHBALL"),
         .itemId = ITEM_DIVE_BALL,
         .price = 1000,
@@ -156,6 +164,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "NEST BALL",
+            "MINOR BALL",
             "NESTBALL"),
         .itemId = ITEM_NEST_BALL,
         .price = 1000,
@@ -175,6 +184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "REPEAT BALL",
+            "BIS BALL",
             "WIEDERBALL"),
         .itemId = ITEM_REPEAT_BALL,
         .price = 1000,
@@ -193,6 +203,7 @@ const struct Item gItems[] =
     [ITEM_TIMER_BALL] =
     {
         .name = LANGUAGE_STRING(
+            "TIMER BALL",
             "TIMER BALL",
             "TIMERBALL"),
         .itemId = ITEM_TIMER_BALL,
@@ -213,6 +224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LUXURY BALL",
+            "CHIC BALL",
             "LUXUSBALL"),
         .itemId = ITEM_LUXURY_BALL,
         .price = 1000,
@@ -231,6 +243,7 @@ const struct Item gItems[] =
     [ITEM_PREMIER_BALL] =
     {
         .name = LANGUAGE_STRING(
+            "PREMIER BALL",
             "PREMIER BALL",
             "PREMIERBALL"),
         .itemId = ITEM_PREMIER_BALL,
@@ -251,6 +264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "POTION",
+            "POZIONE",
             "TRANK"),
         .itemId = ITEM_POTION,
         .price = 300,
@@ -270,6 +284,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ANTIDOTE",
+            "ANTIDOTO",
             "GEGENGIFT"),
         .itemId = ITEM_ANTIDOTE,
         .price = 100,
@@ -289,6 +304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BURN HEAL",
+            "ANTISCOTTAT.",
             "FEUERHEILER"),
         .itemId = ITEM_BURN_HEAL,
         .price = 250,
@@ -308,6 +324,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ICE HEAL",
+            "ANTIGELO",
             "EISHEILER"),
         .itemId = ITEM_ICE_HEAL,
         .price = 250,
@@ -327,6 +344,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "AWAKENING",
+            "SVEGLIA",
             "AUFWECKER"),
         .itemId = ITEM_AWAKENING,
         .price = 250,
@@ -346,6 +364,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PARLYZ HEAL",
+            "ANTIPARALISI",
             "PARA-HEILER"),
         .itemId = ITEM_PARALYZE_HEAL,
         .price = 200,
@@ -365,6 +384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FULL RESTORE",
+            "RICARICA TOT",
             "TOP-GENESUNG"),
         .itemId = ITEM_FULL_RESTORE,
         .price = 3000,
@@ -384,6 +404,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAX POTION",
+            "POZIONE MAX",
             "TOP-TRANK"),
         .itemId = ITEM_MAX_POTION,
         .price = 2500,
@@ -403,6 +424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HYPER POTION",
+            "IPERPOZIONE",
             "HYPERTRANK"),
         .itemId = ITEM_HYPER_POTION,
         .price = 1200,
@@ -422,6 +444,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SUPER POTION",
+            "SUPERPOZIONE",
             "SUPERTRANK"),
         .itemId = ITEM_SUPER_POTION,
         .price = 700,
@@ -441,6 +464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FULL HEAL",
+            "CURA TOTALE",
             "HYPERHEILER"),
         .itemId = ITEM_FULL_HEAL,
         .price = 600,
@@ -460,6 +484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "REVIVE",
+            "REVITALIZ.",
             "BELEBER"),
         .itemId = ITEM_REVIVE,
         .price = 1500,
@@ -479,6 +504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAX REVIVE",
+            "REVITAL. MAX",
             "TOP-BELEBER"),
         .itemId = ITEM_MAX_REVIVE,
         .price = 4000,
@@ -498,6 +524,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FRESH WATER",
+            "ACQUA FRESCA",
             "TAFELWASSER"),
         .itemId = ITEM_FRESH_WATER,
         .price = 200,
@@ -517,6 +544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SODA POP",
+            "GASSOSA",
             "SPRUDEL"),
         .itemId = ITEM_SODA_POP,
         .price = 300,
@@ -536,6 +564,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LEMONADE",
+            "LEMONSUCCO",
             "LIMONADE"),
         .itemId = ITEM_LEMONADE,
         .price = 350,
@@ -555,6 +584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MOOMOO MILK",
+            "LATTE MUMU",
             "KUHMUH-MILCH"),
         .itemId = ITEM_MOOMOO_MILK,
         .price = 500,
@@ -574,6 +604,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ENERGYPOWDER",
+            "POLVENERGIA",
             "ENERGIESTAUB"),
         .itemId = ITEM_ENERGY_POWDER,
         .price = 500,
@@ -593,6 +624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ENERGY ROOT",
+            "RADICENERGIA",
             "KRAFTWURZEL"),
         .itemId = ITEM_ENERGY_ROOT,
         .price = 800,
@@ -612,6 +644,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HEAL POWDER",
+            "POLVOCURA",
             "HEILPUDER"),
         .itemId = ITEM_HEAL_POWDER,
         .price = 450,
@@ -631,6 +664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "REVIVAL HERB",
+            "VITALERBA",
             "VITALKRAUT"),
         .itemId = ITEM_REVIVAL_HERB,
         .price = 2800,
@@ -650,6 +684,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ETHER",
+            "ETERE",
             "ÄTHER"),
         .itemId = ITEM_ETHER,
         .price = 1200,
@@ -669,6 +704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAX ETHER",
+            "ETERE MAX",
             "TOP-ÄTHER"),
         .itemId = ITEM_MAX_ETHER,
         .price = 2000,
@@ -688,6 +724,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ELIXIR",
+            "ELISIR",
             "ELIXIER"),
         .itemId = ITEM_ELIXIR,
         .price = 3000,
@@ -707,6 +744,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAX ELIXIR",
+            "ELISIR MAX",
             "TOP-ELIXIER"),
         .itemId = ITEM_MAX_ELIXIR,
         .price = 4500,
@@ -726,6 +764,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LAVA COOKIE",
+            "LAVOTTINO",
             "LAVAKEKS"),
         .itemId = ITEM_LAVA_COOKIE,
         .price = 200,
@@ -745,6 +784,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLUE FLUTE",
+            "FLAUTO BLU",
             "BLAUE FLÖTE"),
         .itemId = ITEM_BLUE_FLUTE,
         .price = 100,
@@ -764,6 +804,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "YELLOW FLUTE",
+            "FLAUTO GIAL.",
             "GELBE FLÖTE"),
         .itemId = ITEM_YELLOW_FLUTE,
         .price = 200,
@@ -783,6 +824,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RED FLUTE",
+            "FLAUTO ROSSO",
             "ROTE FLÖTE"),
         .itemId = ITEM_RED_FLUTE,
         .price = 300,
@@ -802,6 +844,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLACK FLUTE",
+            "FLAUTO NERO",
             "SCHW. FLÖTE"),
         .itemId = ITEM_BLACK_FLUTE,
         .price = 400,
@@ -821,6 +864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WHITE FLUTE",
+            "FLAUTO B.NCO",
             "WEISSE FLÖTE"),
         .itemId = ITEM_WHITE_FLUTE,
         .price = 500,
@@ -840,6 +884,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BERRY JUICE",
+            "SUCCODIBACCA",
             "BEERENSAFT"),
         .itemId = ITEM_BERRY_JUICE,
         .price = 100,
@@ -859,6 +904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SACRED ASH",
+            "CENEREMAGICA",
             "ZAUBERASCHE"),
         .itemId = ITEM_SACRED_ASH,
         .price = 200,
@@ -878,6 +924,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SHOAL SALT",
+            "SALE ONDOSO",
             "KÜSTENSALZ"),
         .itemId = ITEM_SHOAL_SALT,
         .price = 20,
@@ -897,6 +944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SHOAL SHELL",
+            "GUSCIONDOSO",
             "KÜSTENSCHALE"),
         .itemId = ITEM_SHOAL_SHELL,
         .price = 20,
@@ -916,6 +964,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RED SHARD",
+            "COCCIO ROSSO",
             "PURPURSTÜCK"),
         .itemId = ITEM_RED_SHARD,
         .price = 200,
@@ -935,6 +984,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLUE SHARD",
+            "COCCIO BLU",
             "INDIGOSTÜCK"),
         .itemId = ITEM_BLUE_SHARD,
         .price = 200,
@@ -954,6 +1004,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "YELLOW SHARD",
+            "COCCIO GIAL.",
             "GELBSTÜCK"),
         .itemId = ITEM_YELLOW_SHARD,
         .price = 200,
@@ -973,6 +1024,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GREEN SHARD",
+            "COCCIO VERDE",
             "GRÜNSTÜCK"),
         .itemId = ITEM_GREEN_SHARD,
         .price = 200,
@@ -991,6 +1043,7 @@ const struct Item gItems[] =
     [ITEM_034] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1011,6 +1064,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1029,6 +1083,7 @@ const struct Item gItems[] =
     [ITEM_036] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1049,6 +1104,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1067,6 +1123,7 @@ const struct Item gItems[] =
     [ITEM_038] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1087,6 +1144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1105,6 +1163,7 @@ const struct Item gItems[] =
     [ITEM_03A] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1125,6 +1184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1143,6 +1203,7 @@ const struct Item gItems[] =
     [ITEM_03C] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1163,6 +1224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1181,6 +1243,7 @@ const struct Item gItems[] =
     [ITEM_03E] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1201,6 +1264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HP UP",
+            "PS-SU",
             "KP-PLUS"),
         .itemId = ITEM_HP_UP,
         .price = 9800,
@@ -1220,6 +1284,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PROTEIN",
+            "PROTEINA",
             "PROTEIN"),
         .itemId = ITEM_PROTEIN,
         .price = 9800,
@@ -1239,6 +1304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "IRON",
+            "FERRO",
             "EISEN"),
         .itemId = ITEM_IRON,
         .price = 9800,
@@ -1258,6 +1324,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CARBOS",
+            "CARBURANTE",
             "CARBON"),
         .itemId = ITEM_CARBOS,
         .price = 9800,
@@ -1277,6 +1344,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CALCIUM",
+            "CALCIO",
             "KALZIUM"),
         .itemId = ITEM_CALCIUM,
         .price = 9800,
@@ -1296,6 +1364,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RARE CANDY",
+            "CARAM. RARA",
             "SONDERBONBON"),
         .itemId = ITEM_RARE_CANDY,
         .price = 4800,
@@ -1315,6 +1384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PP UP",
+            "PP-SU",
             "AP-PLUS"),
         .itemId = ITEM_PP_UP,
         .price = 9800,
@@ -1334,6 +1404,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ZINC",
+            "ZINCO",
             "ZINK"),
         .itemId = ITEM_ZINC,
         .price = 9800,
@@ -1353,6 +1424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PP MAX",
+            "PP-MAX",
             "AP-TOP"),
         .itemId = ITEM_PP_MAX,
         .price = 9800,
@@ -1371,6 +1443,7 @@ const struct Item gItems[] =
     [ITEM_048] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1391,6 +1464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GUARD SPEC.",
+            "SUPERGUARDIA",
             "MEGABLOCK"),
         .itemId = ITEM_GUARD_SPEC,
         .price = 700,
@@ -1410,6 +1484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DIRE HIT",
+            "SUPERCOLPO",
             "ANGRIFFPLUS"),
         .itemId = ITEM_DIRE_HIT,
         .price = 650,
@@ -1429,6 +1504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "X ATTACK",
+            "ATTACCO X",
             "X-ANGRIFF"),
         .itemId = ITEM_X_ATTACK,
         .price = 500,
@@ -1448,6 +1524,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "X DEFEND",
+            "DIFESA X",
             "X-ABWEHR"),
         .itemId = ITEM_X_DEFEND,
         .price = 550,
@@ -1467,6 +1544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "X SPEED",
+            "VELOCITÀ X",
             "X-TEMPO"),
         .itemId = ITEM_X_SPEED,
         .price = 350,
@@ -1486,6 +1564,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "X ACCURACY",
+            "PRECISIONE X",
             "X-TREFFER"),
         .itemId = ITEM_X_ACCURACY,
         .price = 950,
@@ -1505,6 +1584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "X SPECIAL",
+            "SPECIAL X",
             "X-SPEZIAL"),
         .itemId = ITEM_X_SPECIAL,
         .price = 350,
@@ -1524,6 +1604,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "POKé DOLL",
+            "POKé BAMBOLA",
             "POKéPUPPE"),
         .itemId = ITEM_POKE_DOLL,
         .price = 1000,
@@ -1543,6 +1624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FLUFFY TAIL",
+            "CODA SKITTY",
             "ENECO-RUTE"),
         .itemId = ITEM_FLUFFY_TAIL,
         .price = 1000,
@@ -1561,6 +1643,7 @@ const struct Item gItems[] =
     [ITEM_052] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1581,6 +1664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SUPER REPEL",
+            "SUPERREPELL.",
             "SUPERSCHUTZ"),
         .itemId = ITEM_SUPER_REPEL,
         .price = 500,
@@ -1600,6 +1684,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAX REPEL",
+            "REPELL. MAX",
             "TOP-SCHUTZ"),
         .itemId = ITEM_MAX_REPEL,
         .price = 700,
@@ -1619,6 +1704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ESCAPE ROPE",
+            "FUNE DI FUGA",
             "FLUCHTSEIL"),
         .itemId = ITEM_ESCAPE_ROPE,
         .price = 550,
@@ -1638,6 +1724,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "REPEL",
+            "REPELLENTE",
             "SCHUTZ"),
         .itemId = ITEM_REPEL,
         .price = 350,
@@ -1656,6 +1743,7 @@ const struct Item gItems[] =
     [ITEM_057] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1676,6 +1764,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1694,6 +1783,7 @@ const struct Item gItems[] =
     [ITEM_059] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1714,6 +1804,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1732,6 +1823,7 @@ const struct Item gItems[] =
     [ITEM_05B] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1752,6 +1844,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1771,6 +1864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SUN STONE",
+            "PIETRASOLARE",
             "SONNENSTEIN"),
         .itemId = ITEM_SUN_STONE,
         .price = 2100,
@@ -1790,6 +1884,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MOON STONE",
+            "PIETRALUNARE",
             "MONDSTEIN"),
         .itemId = ITEM_MOON_STONE,
         .price = 0,
@@ -1809,6 +1904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FIRE STONE",
+            "PIETRAFOCAIA",
             "FEUERSTEIN"),
         .itemId = ITEM_FIRE_STONE,
         .price = 2100,
@@ -1828,6 +1924,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "THUNDERSTONE",
+            "PIETRATUONO",
             "DONNERSTEIN"),
         .itemId = ITEM_THUNDER_STONE,
         .price = 2100,
@@ -1847,6 +1944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WATER STONE",
+            "PIETRAIDRICA",
             "WASSERSTEIN"),
         .itemId = ITEM_WATER_STONE,
         .price = 2100,
@@ -1866,6 +1964,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LEAF STONE",
+            "PIETRAFOGLIA",
             "BLATTSTEIN"),
         .itemId = ITEM_LEAF_STONE,
         .price = 2100,
@@ -1884,6 +1983,7 @@ const struct Item gItems[] =
     [ITEM_063] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1904,6 +2004,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1922,6 +2023,7 @@ const struct Item gItems[] =
     [ITEM_065] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -1942,6 +2044,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -1961,6 +2064,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TINYMUSHROOM",
+            "MINIFUNGO",
             "MINIPILZ"),
         .itemId = ITEM_TINY_MUSHROOM,
         .price = 500,
@@ -1980,6 +2084,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BIG MUSHROOM",
+            "GRANDE FUNGO",
             "RIESENPILZ"),
         .itemId = ITEM_BIG_MUSHROOM,
         .price = 5000,
@@ -1998,6 +2103,7 @@ const struct Item gItems[] =
     [ITEM_069] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -2018,6 +2124,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PEARL",
+            "PERLA",
             "PERLE"),
         .itemId = ITEM_PEARL,
         .price = 1400,
@@ -2037,6 +2144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BIG PEARL",
+            "GRANDE PERLA",
             "RIESENPERLE"),
         .itemId = ITEM_BIG_PEARL,
         .price = 7500,
@@ -2056,6 +2164,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "STARDUST",
+            "POLVOSTELLA",
             "STERNENSTAUB"),
         .itemId = ITEM_STARDUST,
         .price = 2000,
@@ -2075,6 +2184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "STAR PIECE",
+            "PEZZO STELLA",
             "STERNENSTÜCK"),
         .itemId = ITEM_STAR_PIECE,
         .price = 9800,
@@ -2094,6 +2204,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "NUGGET",
+            "PEPITA",
             "NUGGET"),
         .itemId = ITEM_NUGGET,
         .price = 10000,
@@ -2113,6 +2224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HEART SCALE",
+            "SQUAMA CUORE",
             "HERZSCHUPPE"),
         .itemId = ITEM_HEART_SCALE,
         .price = 100,
@@ -2131,6 +2243,7 @@ const struct Item gItems[] =
     [ITEM_070] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -2151,6 +2264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -2169,6 +2283,7 @@ const struct Item gItems[] =
     [ITEM_072] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -2189,6 +2304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -2207,6 +2323,7 @@ const struct Item gItems[] =
     [ITEM_074] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -2227,6 +2344,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -2245,6 +2363,7 @@ const struct Item gItems[] =
     [ITEM_076] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -2265,6 +2384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -2283,6 +2403,7 @@ const struct Item gItems[] =
     [ITEM_078] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -2303,6 +2424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ORANGE MAIL",
+            "MESS. AGRUME",
             "ZIGZAGBRIEF"),
         .itemId = ITEM_ORANGE_MAIL,
         .price = 50,
@@ -2322,6 +2444,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HARBOR MAIL",
+            "MESS. PORTO",
             "HAFENBRIEF"),
         .itemId = ITEM_HARBOR_MAIL,
         .price = 50,
@@ -2341,6 +2464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GLITTER MAIL",
+            "MESS. LUCI",
             "GLITZERBRIEF"),
         .itemId = ITEM_GLITTER_MAIL,
         .price = 50,
@@ -2360,6 +2484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MECH MAIL",
+            "MESS. TECNO",
             "EILBRIEF"),
         .itemId = ITEM_MECH_MAIL,
         .price = 50,
@@ -2379,6 +2504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WOOD MAIL",
+            "MESS. BOSCO",
             "WALDBRIEF"),
         .itemId = ITEM_WOOD_MAIL,
         .price = 50,
@@ -2398,6 +2524,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WAVE MAIL",
+            "MESS. ONDA",
             "WELLENBRIEF"),
         .itemId = ITEM_WAVE_MAIL,
         .price = 50,
@@ -2417,6 +2544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BEAD MAIL",
+            "MESS. PERLE",
             "PERLENBRIEF"),
         .itemId = ITEM_BEAD_MAIL,
         .price = 50,
@@ -2436,6 +2564,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SHADOW MAIL",
+            "MESS. OMBRA",
             "DUNKELBRIEF"),
         .itemId = ITEM_SHADOW_MAIL,
         .price = 50,
@@ -2455,6 +2584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TROPIC MAIL",
+            "MESS. TROPIC",
             "TROPENBRIEF"),
         .itemId = ITEM_TROPIC_MAIL,
         .price = 50,
@@ -2474,6 +2604,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DREAM MAIL",
+            "MESS. SOGNO",
             "TRAUMBRIEF"),
         .itemId = ITEM_DREAM_MAIL,
         .price = 50,
@@ -2493,6 +2624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FAB MAIL",
+            "MESS. LUSSO",
             "EDELBRIEF"),
         .itemId = ITEM_FAB_MAIL,
         .price = 50,
@@ -2512,6 +2644,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RETRO MAIL",
+            "MESS. RÉTRO",
             "RETROBRIEF"),
         .itemId = ITEM_RETRO_MAIL,
         .price = 0,
@@ -2531,6 +2664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CHERI BERRY",
+            "BACCALIEGIA",
             "AMRENABEERE"),
         .itemId = ITEM_CHERI_BERRY,
         .price = 20,
@@ -2550,6 +2684,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CHESTO BERRY",
+            "BACCASTAGNA",
             "MARONBEERE"),
         .itemId = ITEM_CHESTO_BERRY,
         .price = 20,
@@ -2569,6 +2704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PECHA BERRY",
+            "BACCAPESCA",
             "PIRSIFBEERE"),
         .itemId = ITEM_PECHA_BERRY,
         .price = 20,
@@ -2588,6 +2724,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RAWST BERRY",
+            "BACCAFRAGO",
             "FRAGIABEERE"),
         .itemId = ITEM_RAWST_BERRY,
         .price = 20,
@@ -2607,6 +2744,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ASPEAR BERRY",
+            "BACCAPERINA",
             "WILBIRBEERE"),
         .itemId = ITEM_ASPEAR_BERRY,
         .price = 20,
@@ -2626,6 +2764,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LEPPA BERRY",
+            "BACCAMELA",
             "JONAGOBEERE"),
         .itemId = ITEM_LEPPA_BERRY,
         .price = 20,
@@ -2645,6 +2784,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ORAN BERRY",
+            "BACCARANCIA",
             "SINELBEERE"),
         .itemId = ITEM_ORAN_BERRY,
         .price = 20,
@@ -2664,6 +2804,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PERSIM BERRY",
+            "BACCAKI",
             "PERSIMBEERE"),
         .itemId = ITEM_PERSIM_BERRY,
         .price = 20,
@@ -2683,6 +2824,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LUM BERRY",
+            "BACCAPRUGNA",
             "PRUNUSBEERE"),
         .itemId = ITEM_LUM_BERRY,
         .price = 20,
@@ -2702,6 +2844,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SITRUS BERRY",
+            "BACCACEDRO",
             "TSITRUBEERE"),
         .itemId = ITEM_SITRUS_BERRY,
         .price = 20,
@@ -2721,6 +2864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FIGY BERRY",
+            "BACCAFICO",
             "GIEFEBEERE"),
         .itemId = ITEM_FIGY_BERRY,
         .price = 20,
@@ -2740,6 +2884,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WIKI BERRY",
+            "BACCAKIWI",
             "WIKIBEERE"),
         .itemId = ITEM_WIKI_BERRY,
         .price = 20,
@@ -2759,6 +2904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAGO BERRY",
+            "BACCAMANGO",
             "MAGOBEERE"),
         .itemId = ITEM_MAGO_BERRY,
         .price = 20,
@@ -2778,6 +2924,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "AGUAV BERRY",
+            "BACCAGUAVA",
             "GAUVEBEERE"),
         .itemId = ITEM_AGUAV_BERRY,
         .price = 20,
@@ -2797,6 +2944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "IAPAPA BERRY",
+            "BACCAPAIA",
             "YAPABEERE"),
         .itemId = ITEM_IAPAPA_BERRY,
         .price = 20,
@@ -2816,6 +2964,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RAZZ BERRY",
+            "BACCALAMPON",
             "HIMMIHBEERE"),
         .itemId = ITEM_RAZZ_BERRY,
         .price = 20,
@@ -2835,6 +2984,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLUK BERRY",
+            "BACCAMORA",
             "MORBBEERE"),
         .itemId = ITEM_BLUK_BERRY,
         .price = 20,
@@ -2854,6 +3004,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "NANAB BERRY",
+            "BACCABANA",
             "NANABBEERE"),
         .itemId = ITEM_NANAB_BERRY,
         .price = 20,
@@ -2873,6 +3024,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WEPEAR BERRY",
+            "BACCAPERA",
             "NIRBEBEERE"),
         .itemId = ITEM_WEPEAR_BERRY,
         .price = 20,
@@ -2892,6 +3044,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PINAP BERRY",
+            "BACCANANAS",
             "SANANABEERE"),
         .itemId = ITEM_PINAP_BERRY,
         .price = 20,
@@ -2911,6 +3064,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "POMEG BERRY",
+            "BACCAGRANA",
             "GRANABEERE"),
         .itemId = ITEM_POMEG_BERRY,
         .price = 20,
@@ -2930,6 +3084,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "KELPSY BERRY",
+            "BACCALGA",
             "SETANGBEERE"),
         .itemId = ITEM_KELPSY_BERRY,
         .price = 20,
@@ -2949,6 +3104,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "QUALOT BERRY",
+            "BACCALOQUAT",
             "QUALOTBEERE"),
         .itemId = ITEM_QUALOT_BERRY,
         .price = 20,
@@ -2968,6 +3124,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HONDEW BERRY",
+            "BACCAMELON",
             "HONMELBEERE"),
         .itemId = ITEM_HONDEW_BERRY,
         .price = 20,
@@ -2987,6 +3144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GREPA BERRY",
+            "BACCAUVA",
             "LABRUSBEERE"),
         .itemId = ITEM_GREPA_BERRY,
         .price = 20,
@@ -3006,6 +3164,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TAMATO BERRY",
+            "BACCAMODORO",
             "TAMOTBEERE"),
         .itemId = ITEM_TAMATO_BERRY,
         .price = 20,
@@ -3025,6 +3184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CORNN BERRY",
+            "BACCAVENA",
             "SAIMBEERE"),
         .itemId = ITEM_CORNN_BERRY,
         .price = 20,
@@ -3044,6 +3204,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAGOST BERRY",
+            "BACCAGOSTAN",
             "MAGOSTBEERE"),
         .itemId = ITEM_MAGOST_BERRY,
         .price = 20,
@@ -3063,6 +3224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RABUTA BERRY",
+            "BACCAMBUTAN",
             "RABUTABEERE"),
         .itemId = ITEM_RABUTA_BERRY,
         .price = 20,
@@ -3082,6 +3244,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "NOMEL BERRY",
+            "BACCALEMON",
             "TRONZIBEERE"),
         .itemId = ITEM_NOMEL_BERRY,
         .price = 20,
@@ -3101,6 +3264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SPELON BERRY",
+            "BACCAMELOS",
             "KIWANBEERE"),
         .itemId = ITEM_SPELON_BERRY,
         .price = 20,
@@ -3120,6 +3284,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PAMTRE BERRY",
+            "BACCAPALMA",
             "PALLMBEERE"),
         .itemId = ITEM_PAMTRE_BERRY,
         .price = 20,
@@ -3139,6 +3304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WATMEL BERRY",
+            "BACCACOMERO",
             "WASMELBEERE"),
         .itemId = ITEM_WATMEL_BERRY,
         .price = 20,
@@ -3158,6 +3324,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DURIN BERRY",
+            "BACCADURIAN",
             "DURINBEERE"),
         .itemId = ITEM_DURIN_BERRY,
         .price = 20,
@@ -3177,6 +3344,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BELUE BERRY",
+            "BACCARTILLO",
             "MYRTILBEERE"),
         .itemId = ITEM_BELUE_BERRY,
         .price = 20,
@@ -3196,6 +3364,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LIECHI BERRY",
+            "BACCALICI",
             "LYDZIBEERE"),
         .itemId = ITEM_LIECHI_BERRY,
         .price = 20,
@@ -3215,6 +3384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GANLON BERRY",
+            "BACCALONGAN",
             "LINGANBEERE"),
         .itemId = ITEM_GANLON_BERRY,
         .price = 20,
@@ -3234,6 +3404,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SALAC BERRY",
+            "BACCASALAK",
             "SALKABEERE"),
         .itemId = ITEM_SALAC_BERRY,
         .price = 20,
@@ -3253,6 +3424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PETAYA BERRY",
+            "BACCAPITAYA",
             "TAHAYBEERE"),
         .itemId = ITEM_PETAYA_BERRY,
         .price = 20,
@@ -3272,6 +3444,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "APICOT BERRY",
+            "BACCACOCCA",
             "APIKOBEERE"),
         .itemId = ITEM_APICOT_BERRY,
         .price = 20,
@@ -3291,6 +3464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LANSAT BERRY",
+            "BACCALANGSA",
             "LANSATBEERE"),
         .itemId = ITEM_LANSAT_BERRY,
         .price = 20,
@@ -3310,6 +3484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "STARF BERRY",
+            "BACCAMBOLA",
             "KRAMBOBEERE"),
         .itemId = ITEM_STARF_BERRY,
         .price = 20,
@@ -3329,6 +3504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ENIGMA BERRY",
+            "BACCAENIGMA",
             "ENIGMABEERE"),
         .itemId = ITEM_ENIGMA_BERRY,
         .price = 20,
@@ -3347,6 +3523,7 @@ const struct Item gItems[] =
     [ITEM_UNUSED_BERRY_1] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -3367,6 +3544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -3385,6 +3563,7 @@ const struct Item gItems[] =
     [ITEM_UNUSED_BERRY_3] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -3405,6 +3584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BRIGHTPOWDER",
+            "LUMINPOLVERE",
             "BLENDPUDER"),
         .itemId = ITEM_BRIGHT_POWDER,
         .price = 10,
@@ -3424,6 +3604,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WHITE HERB",
+            "ERBACHIARA",
             "SCHLOHKRAUT"),
         .itemId = ITEM_WHITE_HERB,
         .price = 100,
@@ -3443,6 +3624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MACHO BRACE",
+            "CRESCICAPPA",
             "MACHOBAND"),
         .itemId = ITEM_MACHO_BRACE,
         .price = 3000,
@@ -3462,6 +3644,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "EXP. SHARE",
+            "CONDIV. ESP.",
             "EP-TEILER"),
         .itemId = ITEM_EXP_SHARE,
         .price = 3000,
@@ -3481,6 +3664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "QUICK CLAW",
+            "RAPIDARTIGLI",
             "FLINKKLAUE"),
         .itemId = ITEM_QUICK_CLAW,
         .price = 100,
@@ -3500,6 +3684,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SOOTHE BELL",
+            "CALMANELLA",
             "SANFTGLOCKE"),
         .itemId = ITEM_SOOTHE_BELL,
         .price = 100,
@@ -3519,6 +3704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MENTAL HERB",
+            "MENTALERBA",
             "MENTALKRAUT"),
         .itemId = ITEM_MENTAL_HERB,
         .price = 100,
@@ -3538,6 +3724,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CHOICE BAND",
+            "BENDASCELTA",
             "WAHLBAND"),
         .itemId = ITEM_CHOICE_BAND,
         .price = 100,
@@ -3557,6 +3744,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "KING'S ROCK",
+            "ROCCIA DI RE",
             "KING-STEIN"),
         .itemId = ITEM_KINGS_ROCK,
         .price = 100,
@@ -3576,6 +3764,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SILVERPOWDER",
+            "ARGENPOLVERE",
             "SILBERSTAUB"),
         .itemId = ITEM_SILVER_POWDER,
         .price = 100,
@@ -3595,6 +3784,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "AMULET COIN",
+            "MONETAMULETO",
             "MÜNZAMULETT"),
         .itemId = ITEM_AMULET_COIN,
         .price = 100,
@@ -3614,6 +3804,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CLEANSE TAG",
+            "VELOPURO",
             "SCHUTZBAND"),
         .itemId = ITEM_CLEANSE_TAG,
         .price = 200,
@@ -3633,6 +3824,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SOUL DEW",
+            "CUORUGIADA",
             "SEELENTAU"),
         .itemId = ITEM_SOUL_DEW,
         .price = 200,
@@ -3652,6 +3844,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DEEPSEATOOTH",
+            "DENTE ABISSI",
             "ABYSSZAHN"),
         .itemId = ITEM_DEEP_SEA_TOOTH,
         .price = 200,
@@ -3671,6 +3864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DEEPSEASCALE",
+            "SQUAMABISSI",
             "ABYSSPLATTE"),
         .itemId = ITEM_DEEP_SEA_SCALE,
         .price = 200,
@@ -3690,6 +3884,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SMOKE BALL",
+            "PALLA FUMO",
             "RAUCHBALL"),
         .itemId = ITEM_SMOKE_BALL,
         .price = 200,
@@ -3709,6 +3904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "EVERSTONE",
+            "PIETRASTANTE",
             "EWIGSTEIN"),
         .itemId = ITEM_EVERSTONE,
         .price = 200,
@@ -3728,6 +3924,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "FOCUS BAND",
+            "BANDANA",
             "FOKUS-BAND"),
         .itemId = ITEM_FOCUS_BAND,
         .price = 200,
@@ -3747,6 +3944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LUCKY EGG",
+            "FORTUNUOVO",
             "GLÜCKS-EI"),
         .itemId = ITEM_LUCKY_EGG,
         .price = 200,
@@ -3766,6 +3964,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SCOPE LENS",
+            "MIRINO",
             "SCOPE-LINSE"),
         .itemId = ITEM_SCOPE_LENS,
         .price = 200,
@@ -3785,6 +3984,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "METAL COAT",
+            "METALCOPERTA",
             "METALLMANTEL"),
         .itemId = ITEM_METAL_COAT,
         .price = 100,
@@ -3804,6 +4004,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LEFTOVERS",
+            "AVANZI",
             "ÜBERRESTE"),
         .itemId = ITEM_LEFTOVERS,
         .price = 200,
@@ -3823,6 +4024,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DRAGON SCALE",
+            "SQUAMA DRAGO",
             "DRACHENHAUT"),
         .itemId = ITEM_DRAGON_SCALE,
         .price = 2100,
@@ -3842,6 +4044,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LIGHT BALL",
+            "ELETTROPALLA",
             "KUGELBLITZ"),
         .itemId = ITEM_LIGHT_BALL,
         .price = 100,
@@ -3861,6 +4064,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SOFT SAND",
+            "SABBIA SOFF.",
             "PUDERSAND"),
         .itemId = ITEM_SOFT_SAND,
         .price = 100,
@@ -3880,6 +4084,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HARD STONE",
+            "PIETRADURA",
             "GRANITSTEIN"),
         .itemId = ITEM_HARD_STONE,
         .price = 100,
@@ -3899,6 +4104,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MIRACLE SEED",
+            "MIRACOLSEME",
             "WUNDERSAAT"),
         .itemId = ITEM_MIRACLE_SEED,
         .price = 100,
@@ -3918,6 +4124,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLACKGLASSES",
+            "OCCHIALINERI",
             "SCHATTENGLAS"),
         .itemId = ITEM_BLACK_GLASSES,
         .price = 100,
@@ -3937,6 +4144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLACK BELT",
+            "CINTURANERA",
             "SCHWARZGURT"),
         .itemId = ITEM_BLACK_BELT,
         .price = 100,
@@ -3956,6 +4164,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MAGNET",
+            "CALAMITA",
             "MAGNET"),
         .itemId = ITEM_MAGNET,
         .price = 100,
@@ -3975,6 +4184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MYSTIC WATER",
+            "ACQUA MAGICA",
             "ZAUBERWASSER"),
         .itemId = ITEM_MYSTIC_WATER,
         .price = 100,
@@ -3994,6 +4204,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SHARP BEAK",
+            "BECCAFFILATO",
             "HACKATTACK"),
         .itemId = ITEM_SHARP_BEAK,
         .price = 100,
@@ -4013,6 +4224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "POISON BARB",
+            "VELENACULEO",
             "GIFTSTICH"),
         .itemId = ITEM_POISON_BARB,
         .price = 100,
@@ -4032,6 +4244,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "NEVERMELTICE",
+            "GELOMAI",
             "EWIGES EIS"),
         .itemId = ITEM_NEVER_MELT_ICE,
         .price = 100,
@@ -4051,6 +4264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SPELL TAG",
+            "SPETTROTARGA",
             "BANNSTICKER"),
         .itemId = ITEM_SPELL_TAG,
         .price = 100,
@@ -4070,6 +4284,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TWISTEDSPOON",
+            "CUCCH. TORTO",
             "KRÜMMLÖFFEL"),
         .itemId = ITEM_TWISTED_SPOON,
         .price = 100,
@@ -4089,6 +4304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CHARCOAL",
+            "CARBONELLA",
             "HOLZKOHLE"),
         .itemId = ITEM_CHARCOAL,
         .price = 9800,
@@ -4108,6 +4324,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DRAGON FANG",
+            "DENTEDIDRAGO",
             "DRACHENZAHN"),
         .itemId = ITEM_DRAGON_FANG,
         .price = 100,
@@ -4127,6 +4344,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SILK SCARF",
+            "SCIARPA SETA",
             "SEIDENSCHAL"),
         .itemId = ITEM_SILK_SCARF,
         .price = 100,
@@ -4146,6 +4364,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "UP-GRADE",
+            "UPGRADE",
             "UP-GRADE"),
         .itemId = ITEM_UP_GRADE,
         .price = 2100,
@@ -4165,6 +4384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SHELL BELL",
+            "CONCHINELLA",
             "SEEGESANG"),
         .itemId = ITEM_SHELL_BELL,
         .price = 200,
@@ -4184,6 +4404,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SEA INCENSE",
+            "MAREAROMA",
             "SEERAUCH"),
         .itemId = ITEM_SEA_INCENSE,
         .price = 9600,
@@ -4203,6 +4424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LAX INCENSE",
+            "DISTRAROMA",
             "LAXRAUCH"),
         .itemId = ITEM_LAX_INCENSE,
         .price = 9600,
@@ -4222,6 +4444,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LUCKY PUNCH",
+            "FORTUNPUGNO",
             "LUCKY PUNCH"),
         .itemId = ITEM_LUCKY_PUNCH,
         .price = 10,
@@ -4241,6 +4464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "METAL POWDER",
+            "METALPOLVERE",
             "METALLSTAUB"),
         .itemId = ITEM_METAL_POWDER,
         .price = 10,
@@ -4260,6 +4484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "THICK CLUB",
+            "OSSOSPESSO",
             "KAMPFKNOCHEN"),
         .itemId = ITEM_THICK_CLUB,
         .price = 500,
@@ -4279,6 +4504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "STICK",
+            "GAMBO",
             "LAUCHSTANGE"),
         .itemId = ITEM_STICK,
         .price = 200,
@@ -4297,6 +4523,7 @@ const struct Item gItems[] =
     [ITEM_0E2] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4317,6 +4544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4335,6 +4563,7 @@ const struct Item gItems[] =
     [ITEM_0E4] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4355,6 +4584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4373,6 +4603,7 @@ const struct Item gItems[] =
     [ITEM_0E6] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4393,6 +4624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4411,6 +4643,7 @@ const struct Item gItems[] =
     [ITEM_0E8] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4431,6 +4664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4449,6 +4683,7 @@ const struct Item gItems[] =
     [ITEM_0EA] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4469,6 +4704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4487,6 +4723,7 @@ const struct Item gItems[] =
     [ITEM_0EC] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4507,6 +4744,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4525,6 +4763,7 @@ const struct Item gItems[] =
     [ITEM_0EE] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4545,6 +4784,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4563,6 +4803,7 @@ const struct Item gItems[] =
     [ITEM_0F0] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4583,6 +4824,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4601,6 +4843,7 @@ const struct Item gItems[] =
     [ITEM_0F2] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4621,6 +4864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4639,6 +4883,7 @@ const struct Item gItems[] =
     [ITEM_0F4] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4659,6 +4904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4677,6 +4923,7 @@ const struct Item gItems[] =
     [ITEM_0F6] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4697,6 +4944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4715,6 +4963,7 @@ const struct Item gItems[] =
     [ITEM_0F8] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4735,6 +4984,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4753,6 +5003,7 @@ const struct Item gItems[] =
     [ITEM_0FA] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4773,6 +5024,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4791,6 +5043,7 @@ const struct Item gItems[] =
     [ITEM_0FC] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -4811,6 +5064,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -4830,6 +5084,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RED SCARF",
+            "FASCIA ROSSA",
             "ROTER SCHAL"),
         .itemId = ITEM_RED_SCARF,
         .price = 100,
@@ -4849,6 +5104,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLUE SCARF",
+            "FASCIA BLU",
             "BLAUER SCHAL"),
         .itemId = ITEM_BLUE_SCARF,
         .price = 100,
@@ -4868,6 +5124,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "PINK SCARF",
+            "FASCIA ROSA",
             "ROSA SCHAL"),
         .itemId = ITEM_PINK_SCARF,
         .price = 100,
@@ -4887,6 +5144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GREEN SCARF",
+            "FASCIA VERDE",
             "GRÜNER SCHAL"),
         .itemId = ITEM_GREEN_SCARF,
         .price = 100,
@@ -4906,6 +5164,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "YELLOW SCARF",
+            "FASCIA GIAL.",
             "GELBER SCHAL"),
         .itemId = ITEM_YELLOW_SCARF,
         .price = 100,
@@ -4925,6 +5184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "MACH BIKE",
+            "BICI CORSA",
             "EILRAD"),
         .itemId = ITEM_MACH_BIKE,
         .price = 0,
@@ -4944,6 +5204,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "COIN CASE",
+            "SALVADANAIO",
             "MÜNZKORB"),
         .itemId = ITEM_COIN_CASE,
         .price = 0,
@@ -4963,6 +5224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ITEMFINDER",
+            "DETECTOR",
             "DETEKTOR"),
         .itemId = ITEM_ITEMFINDER,
         .price = 0,
@@ -4982,6 +5244,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "OLD ROD",
+            "AMO VECCHIO",
             "ANGEL"),
         .itemId = ITEM_OLD_ROD,
         .price = 0,
@@ -5001,6 +5264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GOOD ROD",
+            "AMO BUONO",
             "PROFIANGEL"),
         .itemId = ITEM_GOOD_ROD,
         .price = 0,
@@ -5020,6 +5284,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SUPER ROD",
+            "SUPER AMO",
             "SUPERANGEL"),
         .itemId = ITEM_SUPER_ROD,
         .price = 0,
@@ -5039,6 +5304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "S.S. TICKET",
+            "BIGL. NAVE",
             "BOOTSTICKET"),
         .itemId = ITEM_SS_TICKET,
         .price = 0,
@@ -5058,6 +5324,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CONTEST PASS",
+            "TESSERA GARE",
             "WETTB.-KARTE"),
         .itemId = ITEM_CONTEST_PASS,
         .price = 0,
@@ -5076,6 +5343,7 @@ const struct Item gItems[] =
     [ITEM_10B] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,
@@ -5096,6 +5364,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "WAILMER PAIL",
+            "VASO WAILMER",
             "WAILMERKANNE"),
         .itemId = ITEM_WAILMER_PAIL,
         .price = 0,
@@ -5115,6 +5384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DEVON GOODS",
+            "MERCE DEVON",
             "DEVON-WAREN"),
         .itemId = ITEM_DEVON_GOODS,
         .price = 0,
@@ -5134,6 +5404,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "SOOT SACK",
+            "SACCO CENERE",
             "ASCHETASCHE"),
         .itemId = ITEM_SOOT_SACK,
         .price = 0,
@@ -5153,6 +5424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BASEMENT KEY",
+            "CHIAVE SOTT.",
             "KELLERÖFFNER"),
         .itemId = ITEM_BASEMENT_KEY,
         .price = 0,
@@ -5172,6 +5444,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ACRO BIKE",
+            "BICI CROSS",
             "KUNSTRAD"),
         .itemId = ITEM_ACRO_BIKE,
         .price = 0,
@@ -5191,6 +5464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "{POKEBLOCK} CASE",
+            "PORTA{POKEMELLE}",
             "{POKEBLOCK}BOX"),
         .itemId = ITEM_POKEBLOCK_CASE,
         .price = 0,
@@ -5210,6 +5484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "LETTER",
+            "LETTERA",
             "BRIEF"),
         .itemId = ITEM_LETTER,
         .price = 0,
@@ -5229,6 +5504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "EON TICKET",
+            "BIGL. EONE",
             "ÄON-TICKET"),
         .itemId = ITEM_EON_TICKET,
         .price = 0,
@@ -5248,6 +5524,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RED ORB",
+            "SFERA ROSSA",
             "ROTE KUGEL"),
         .itemId = ITEM_RED_ORB,
         .price = 0,
@@ -5267,6 +5544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "BLUE ORB",
+            "SFERA BLU",
             "BLAUE KUGEL"),
         .itemId = ITEM_BLUE_ORB,
         .price = 0,
@@ -5285,6 +5563,7 @@ const struct Item gItems[] =
     [ITEM_SCANNER] =
     {
         .name = LANGUAGE_STRING(
+            "SCANNER",
             "SCANNER",
             "SCANNER"),
         .itemId = ITEM_SCANNER,
@@ -5305,6 +5584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "GO-GOGGLES",
+            "OCCHIALONI",
             "WÜSTENGLAS"),
         .itemId = ITEM_GO_GOGGLES,
         .price = 0,
@@ -5323,6 +5603,7 @@ const struct Item gItems[] =
     [ITEM_METEORITE] =
     {
         .name = LANGUAGE_STRING(
+            "METEORITE",
             "METEORITE",
             "METEORIT"),
         .itemId = ITEM_METEORITE,
@@ -5343,6 +5624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RM. 1 KEY",
+            "CHIAVE CAB.1",
             "K1-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_1_KEY,
         .price = 0,
@@ -5362,6 +5644,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RM. 2 KEY",
+            "CHIAVE CAB.2",
             "K2-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_2_KEY,
         .price = 0,
@@ -5381,6 +5664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RM. 4 KEY",
+            "CHIAVE CAB.4",
             "K4-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_4_KEY,
         .price = 0,
@@ -5400,6 +5684,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "RM. 6 KEY",
+            "CHIAVE CAB.6",
             "K6-SCHLÜSSEL"),
         .itemId = ITEM_ROOM_6_KEY,
         .price = 0,
@@ -5419,6 +5704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "STORAGE KEY",
+            "CHIAVE STIVA",
             "L.-SCHLÜSSEL"),
         .itemId = ITEM_STORAGE_KEY,
         .price = 0,
@@ -5438,6 +5724,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "ROOT FOSSIL",
+            "RADIFOSSILE",
             "WURZELFOSSIL"),
         .itemId = ITEM_ROOT_FOSSIL,
         .price = 0,
@@ -5457,6 +5744,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "CLAW FOSSIL",
+            "FOSSILUNGHIA",
             "KLAUENFOSSIL"),
         .itemId = ITEM_CLAW_FOSSIL,
         .price = 0,
@@ -5476,6 +5764,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "DEVON SCOPE",
+            "DEVONSCOPIO",
             "DEVON-SCOPE"),
         .itemId = ITEM_DEVON_SCOPE,
         .price = 0,
@@ -5495,6 +5784,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM01",
+            "MT01",
             "TM01"),
         .itemId = ITEM_TM_FOCUS_PUNCH,
         .price = 3000,
@@ -5514,6 +5804,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM02",
+            "MT02",
             "TM02"),
         .itemId = ITEM_TM_DRAGON_CLAW,
         .price = 3000,
@@ -5533,6 +5824,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM03",
+            "MT03",
             "TM03"),
         .itemId = ITEM_TM_WATER_PULSE,
         .price = 3000,
@@ -5552,6 +5844,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM04",
+            "MT04",
             "TM04"),
         .itemId = ITEM_TM_CALM_MIND,
         .price = 3000,
@@ -5571,6 +5864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM05",
+            "MT05",
             "TM05"),
         .itemId = ITEM_TM_ROAR,
         .price = 1000,
@@ -5590,6 +5884,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM06",
+            "MT06",
             "TM06"),
         .itemId = ITEM_TM_TOXIC,
         .price = 3000,
@@ -5609,6 +5904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM07",
+            "MT07",
             "TM07"),
         .itemId = ITEM_TM_HAIL,
         .price = 3000,
@@ -5628,6 +5924,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM08",
+            "MT08",
             "TM08"),
         .itemId = ITEM_TM_BULK_UP,
         .price = 3000,
@@ -5647,6 +5944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM09",
+            "MT09",
             "TM09"),
         .itemId = ITEM_TM_BULLET_SEED,
         .price = 3000,
@@ -5666,6 +5964,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM10",
+            "MT10",
             "TM10"),
         .itemId = ITEM_TM_HIDDEN_POWER,
         .price = 3000,
@@ -5685,6 +5984,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM11",
+            "MT11",
             "TM11"),
         .itemId = ITEM_TM_SUNNY_DAY,
         .price = 2000,
@@ -5704,6 +6004,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM12",
+            "MT12",
             "TM12"),
         .itemId = ITEM_TM_TAUNT,
         .price = 3000,
@@ -5723,6 +6024,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM13",
+            "MT13",
             "TM13"),
         .itemId = ITEM_TM_ICE_BEAM,
         .price = 3000,
@@ -5742,6 +6044,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM14",
+            "MT14",
             "TM14"),
         .itemId = ITEM_TM_BLIZZARD,
         .price = 5500,
@@ -5761,6 +6064,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM15",
+            "MT15",
             "TM15"),
         .itemId = ITEM_TM_HYPER_BEAM,
         .price = 7500,
@@ -5780,6 +6084,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM16",
+            "MT16",
             "TM16"),
         .itemId = ITEM_TM_LIGHT_SCREEN,
         .price = 3000,
@@ -5799,6 +6104,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM17",
+            "MT17",
             "TM17"),
         .itemId = ITEM_TM_PROTECT,
         .price = 3000,
@@ -5818,6 +6124,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM18",
+            "MT18",
             "TM18"),
         .itemId = ITEM_TM_RAIN_DANCE,
         .price = 2000,
@@ -5837,6 +6144,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM19",
+            "MT19",
             "TM19"),
         .itemId = ITEM_TM_GIGA_DRAIN,
         .price = 3000,
@@ -5856,6 +6164,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM20",
+            "MT20",
             "TM20"),
         .itemId = ITEM_TM_SAFEGUARD,
         .price = 3000,
@@ -5875,6 +6184,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM21",
+            "MT21",
             "TM21"),
         .itemId = ITEM_TM_FRUSTRATION,
         .price = 1000,
@@ -5894,6 +6204,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM22",
+            "MT22",
             "TM22"),
         .itemId = ITEM_TM_SOLAR_BEAM,
         .price = 3000,
@@ -5913,6 +6224,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM23",
+            "MT23",
             "TM23"),
         .itemId = ITEM_TM_IRON_TAIL,
         .price = 3000,
@@ -5932,6 +6244,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM24",
+            "MT24",
             "TM24"),
         .itemId = ITEM_TM_THUNDERBOLT,
         .price = 3000,
@@ -5951,6 +6264,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM25",
+            "MT25",
             "TM25"),
         .itemId = ITEM_TM_THUNDER,
         .price = 5500,
@@ -5970,6 +6284,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM26",
+            "MT26",
             "TM26"),
         .itemId = ITEM_TM_EARTHQUAKE,
         .price = 3000,
@@ -5989,6 +6304,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM27",
+            "MT27",
             "TM27"),
         .itemId = ITEM_TM_RETURN,
         .price = 1000,
@@ -6008,6 +6324,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM28",
+            "MT28",
             "TM28"),
         .itemId = ITEM_TM_DIG,
         .price = 2000,
@@ -6027,6 +6344,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM29",
+            "MT29",
             "TM29"),
         .itemId = ITEM_TM_PSYCHIC,
         .price = 2000,
@@ -6046,6 +6364,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM30",
+            "MT30",
             "TM30"),
         .itemId = ITEM_TM_SHADOW_BALL,
         .price = 3000,
@@ -6065,6 +6384,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM31",
+            "MT31",
             "TM31"),
         .itemId = ITEM_TM_BRICK_BREAK,
         .price = 3000,
@@ -6084,6 +6404,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM32",
+            "MT32",
             "TM32"),
         .itemId = ITEM_TM_DOUBLE_TEAM,
         .price = 2000,
@@ -6103,6 +6424,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM33",
+            "MT33",
             "TM33"),
         .itemId = ITEM_TM_REFLECT,
         .price = 3000,
@@ -6122,6 +6444,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM34",
+            "MT34",
             "TM34"),
         .itemId = ITEM_TM_SHOCK_WAVE,
         .price = 3000,
@@ -6141,6 +6464,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM35",
+            "MT35",
             "TM35"),
         .itemId = ITEM_TM_FLAMETHROWER,
         .price = 3000,
@@ -6160,6 +6484,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM36",
+            "MT36",
             "TM36"),
         .itemId = ITEM_TM_SLUDGE_BOMB,
         .price = 1000,
@@ -6179,6 +6504,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM37",
+            "MT37",
             "TM37"),
         .itemId = ITEM_TM_SANDSTORM,
         .price = 2000,
@@ -6198,6 +6524,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM38",
+            "MT38",
             "TM38"),
         .itemId = ITEM_TM_FIRE_BLAST,
         .price = 5500,
@@ -6217,6 +6544,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM39",
+            "MT39",
             "TM39"),
         .itemId = ITEM_TM_ROCK_TOMB,
         .price = 3000,
@@ -6236,6 +6564,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM40",
+            "MT40",
             "TM40"),
         .itemId = ITEM_TM_AERIAL_ACE,
         .price = 3000,
@@ -6255,6 +6584,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM41",
+            "MT41",
             "TM41"),
         .itemId = ITEM_TM_TORMENT,
         .price = 3000,
@@ -6274,6 +6604,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM42",
+            "MT42",
             "TM42"),
         .itemId = ITEM_TM_FACADE,
         .price = 3000,
@@ -6293,6 +6624,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM43",
+            "MT43",
             "TM43"),
         .itemId = ITEM_TM_SECRET_POWER,
         .price = 3000,
@@ -6312,6 +6644,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM44",
+            "MT44",
             "TM44"),
         .itemId = ITEM_TM_REST,
         .price = 3000,
@@ -6331,6 +6664,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM45",
+            "MT45",
             "TM45"),
         .itemId = ITEM_TM_ATTRACT,
         .price = 3000,
@@ -6350,6 +6684,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM46",
+            "MT46",
             "TM46"),
         .itemId = ITEM_TM_THIEF,
         .price = 3000,
@@ -6369,6 +6704,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM47",
+            "MT47",
             "TM47"),
         .itemId = ITEM_TM_STEEL_WING,
         .price = 3000,
@@ -6388,6 +6724,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM48",
+            "MT48",
             "TM48"),
         .itemId = ITEM_TM_SKILL_SWAP,
         .price = 3000,
@@ -6407,6 +6744,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM49",
+            "MT49",
             "TM49"),
         .itemId = ITEM_TM_SNATCH,
         .price = 3000,
@@ -6426,6 +6764,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "TM50",
+            "MT50",
             "TM50"),
         .itemId = ITEM_TM_OVERHEAT,
         .price = 3000,
@@ -6445,6 +6784,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM01",
+            "MN01",
             "VM01"),
         .itemId = ITEM_HM_CUT,
         .price = 0,
@@ -6464,6 +6804,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM02",
+            "MN02",
             "VM02"),
         .itemId = ITEM_HM_FLY,
         .price = 0,
@@ -6483,6 +6824,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM03",
+            "MN03",
             "VM03"),
         .itemId = ITEM_HM_SURF,
         .price = 0,
@@ -6502,6 +6844,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM04",
+            "MN04",
             "VM04"),
         .itemId = ITEM_HM_STRENGTH,
         .price = 0,
@@ -6521,6 +6864,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM05",
+            "MN05",
             "VM05"),
         .itemId = ITEM_HM_FLASH,
         .price = 0,
@@ -6540,6 +6884,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM06",
+            "MN06",
             "VM06"),
         .itemId = ITEM_HM_ROCK_SMASH,
         .price = 0,
@@ -6559,6 +6904,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM07",
+            "MN07",
             "VM07"),
         .itemId = ITEM_HM_WATERFALL,
         .price = 0,
@@ -6578,6 +6924,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "HM08",
+            "MN08",
             "VM08"),
         .itemId = ITEM_HM_DIVE,
         .price = 0,
@@ -6597,6 +6944,7 @@ const struct Item gItems[] =
     {
         .name = LANGUAGE_STRING(
             "????????",
+            "????????",
             "????????"),
         .itemId = ITEM_NONE,
         .price = 0,
@@ -6615,6 +6963,7 @@ const struct Item gItems[] =
     [ITEM_15C] =
     {
         .name = LANGUAGE_STRING(
+            "????????",
             "????????",
             "????????"),
         .itemId = ITEM_NONE,

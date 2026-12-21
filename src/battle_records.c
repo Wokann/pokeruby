@@ -296,7 +296,9 @@ void ShowLinkBattleRecords(void)
     PrintLinkBattleWinsLossesDraws(gSaveBlock1.linkBattleRecords);
 #if ENGLISH
     Menu_PrintText(gText_WinLoseDraw, 12, 6);
-#elif GERMAN
+#elif ITALIAN
+    Menu_PrintTextPixelCoords(gText_WinLoseDraw, 82, 48, 1);
+#else
     Menu_PrintTextPixelCoords(gText_WinLoseDraw, 88, 48, 1);
 #endif
 

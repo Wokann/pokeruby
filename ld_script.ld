@@ -66,7 +66,7 @@ SECTIONS {
         src/battle_controller_link_opponent.o(.text);
         src/pokemon.o(.text);
         src/pokemon_2.o(.text);
-        src/de_string_util.o(.text);
+        src/european_string_util.o(.text);
         src/trig.o(.text);
         src/random.o(.text);
         src/util.o(.text);

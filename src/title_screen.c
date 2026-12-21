@@ -36,20 +36,32 @@ enum {
 #define VERSION_BANNER_Y 26
 #define VERSION_BANNER_Y_GOAL 66
 #define START_BANNER_X DISPLAY_WIDTH / 2
-#elif GERMAN
+#else
+#if GERMAN
 #define NUM_PRESS_START_FRAMES 5
+#else
+#define NUM_PRESS_START_FRAMES 3
+#endif
 #define VERSION_BANNER_SHAPE SPRITE_SHAPE(64x64)
 #define VERSION_BANNER_RIGHT_TILEOFFSET 128
 #define VERSION_BANNER_BYTES 0x2000
-#define VERSION_BANNER_LEFT_X 108
-#define VERSION_BANNER_RIGHT_X 172
-#ifdef SAPPHIRE
-#define VERSION_BANNER_Y_GOAL 83
+#if ITALIAN
+#define VERSION_BANNER_LEFT_X 98
 #else
+#define VERSION_BANNER_LEFT_X 108
+#endif
+#define VERSION_BANNER_RIGHT_X (VERSION_BANNER_LEFT_X + 64)
+#if GERMAN && RUBY
 #define VERSION_BANNER_Y_GOAL 84
+#else
+#define VERSION_BANNER_Y_GOAL 83
 #endif
 #define VERSION_BANNER_Y (VERSION_BANNER_Y_GOAL - 40)
-#define START_BANNER_X DISPLAY_WIDTH / 2 - 2
+#if GERMAN
+#define START_BANNER_X (DISPLAY_WIDTH / 2 - 2)
+#else
+#define START_BANNER_X (DISPLAY_WIDTH / 2)
+#endif
 #endif
 
 static void SpriteCB_VersionBannerLeft(struct Sprite *sprite);
@@ -359,12 +371,10 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 #define LEGENDARY_MARKING_COLOR(c) RGB(0, 0, (c))
 #endif
 
-#if defined(GERMAN) && defined(SAPPHIRE)
-#define PLTT_BUFFER_INDEX 9
-#elif defined(SAPPHIRE)
-#define PLTT_BUFFER_INDEX 26
+#ifdef SAPPHIRE
+#define PLTT_BUFFER_INDEX LANG_VAL(26, 8, 9)
 #else
-#define PLTT_BUFFER_INDEX 21
+#define PLTT_BUFFER_INDEX LANG_VAL(21, 22, 21)
 #endif
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)

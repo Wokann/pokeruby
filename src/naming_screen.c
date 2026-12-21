@@ -39,7 +39,11 @@ enum
 };
 
 #define KBROW_COUNT 4
-#define KBCOL_COUNT LANG_VAL(8, 9)
+#if GERMAN
+#define KBCOL_COUNT 9
+#else
+#define KBCOL_COUNT 8
+#endif
 
 enum
 {
@@ -576,10 +580,10 @@ static bool8 MainState_WaitPageSwap(struct Task *task)
         DrawKeyboardPageOnDeckKeys();
         SetInputState(INPUT_STATE_ENABLED);
         GetCursorPos(&cursorX, &cursorY);
-#if ENGLISH
+#if !GERMAN
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7))
             cursorX = 5;
-#elif GERMAN
+#else
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 7 || cursorX == 8))
             cursorX = 6;
 #endif
@@ -860,9 +864,9 @@ static void HandleDpadMovement(struct Task *task)
     if (sDpadDeltaX[dpadDir] != 0)
     {
         //The "others" page only has 5 columns
-#if ENGLISH
+#if !GERMAN
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7))
-#elif GERMAN
+#else
         if (sNamingScreen->currentPage == KBPAGE_SYMBOLS && (cursorX == 6 || cursorX == 7 || cursorX == 8))
 #endif
         {
@@ -1134,11 +1138,11 @@ static void CreateCursorSprite(void)
 }
 
 static const u8 sKeyboardSymbolPositions[KBPAGE_COUNT][KBCOL_COUNT + 1] = {
-#if ENGLISH
+#if !GERMAN
     [KBPAGE_LETTERS_UPPER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Upper page
     [KBPAGE_LETTERS_LOWER] = {1,  3,  5,  8, 10, 12, 14, 17, 19},  //Lower page
     [KBPAGE_SYMBOLS] = {1,  4,  7, 10, 13, 16, 16, 16, 19},  //Others page
-#elif GERMAN
+#else
     [KBPAGE_LETTERS_UPPER] = {2, 3, 4, 5,  9,  10, 11, 12, 16, 19},  //Upper page
     [KBPAGE_LETTERS_LOWER] = {2, 3, 4, 5,  9,  10, 11, 12, 16, 19},  //Lower page
     [KBPAGE_SYMBOLS] = {1, 4, 7, 10, 13, 16, 16, 16, 16, 19},  //Others page
@@ -2086,7 +2090,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 
 static const u8 sKeyboardCharacters[KBPAGE_COUNT][KBROW_COUNT][20] =
 {
-#if ENGLISH
+#if ENGLISH || ITALIAN
     [KBPAGE_LETTERS_UPPER] = {
         _(" A B C  D E F    . "),
         _(" G H I  J K L    , "),

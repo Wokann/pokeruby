@@ -58,6 +58,11 @@ const u8 gText_BronzeCard[] = _("BRONZE");
 const u8 gText_CopperCard[] = _("KUPFER");
 const u8 gText_SilverCard[] = _("SILBER");
 const u8 gText_GoldCard[] = _("GOLD");
+#elif ITALIAN
+const u8 gText_BronzeCard[] = _("BRONZO");
+const u8 gText_CopperCard[] = _("RAME");
+const u8 gText_SilverCard[] = _("ARGENTO");
+const u8 gText_GoldCard[] = _("ORO");
 #else
 const u8 gText_BronzeCard[] = _("BRONZE");
 const u8 gText_CopperCard[] = _("COPPER");
@@ -349,7 +354,7 @@ static void Task_LinkupAwaitConfirmation(u8 taskId)
     ConvertIntToDecimalStringN(gStringVar1, linkPlayerCount, STR_CONV_MODE_LEFT_ALIGN, 1);
     ShowFieldAutoScrollMessage(gText_ConfirmStartLinkWithXPlayers);
     gTasks[taskId].func = Task_LinkupTryConfirmation;
-#elif GERMAN
+#else
     if ((gLinkType == LINKTYPE_MULTI_BATTLE && (u32)linkPlayerCount > 1)
      || (gLinkType != LINKTYPE_MULTI_BATTLE && tMinPlayers <= linkPlayerCount))
     {
@@ -498,11 +503,11 @@ static void Task_LinkupAwaitTrainerCardData(u8 taskId)
         linkType = gLinkType;
         // FIXME: ClearLinkPlayerCountWindow doesn't take any arguments
         ClearLinkPlayerCountWindow(0x4411, linkType);
-#elif GERMAN
+#else
         if (gLinkType != LINKTYPE_BERRY_BLENDER_SETUP)
         {
             if (gLinkType == LINKTYPE_CONTEST_GMODE)
-                gGermanBlockRequestState = GERMAN_BLOCK_REQ_ARMED;
+                gBlockRequestState = BLOCK_REQ_ARMED;
         }
         ClearLinkPlayerCountWindow();
 #endif

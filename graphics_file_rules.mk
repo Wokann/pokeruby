@@ -122,6 +122,9 @@ $(TYPESGFXDIR)/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/%.4bpp) $(contest_types
 $(TYPESGFXDIR)/german/move_types.4bpp: $(foreach type,$(types),$(TYPESGFXDIR)/$(if $(filter normal mystery,$(type)),,german/)$(type).4bpp) $(contest_types:%=$(TYPESGFXDIR)/german/contest_%.4bpp)
 	@cat $^ >$@
 
+$(TYPESGFXDIR)/italian/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/italian/%.4bpp) $(contest_types:%=$(TYPESGFXDIR)/italian/contest_%.4bpp)
+	@cat $^ >$@
+
 $(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal \
                                   $(TYPESGFXDIR)/move_types_2.gbapal \
                                   $(TYPESGFXDIR)/move_types_3.gbapal
@@ -277,6 +280,21 @@ $(PKNAVOPTIONSGFXDIR)/german/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/german
                                                     $(PKNAVOPTIONSGFXDIR)/german/cancel.4bpp
 	@cat $^ >$@
 
+$(PKNAVOPTIONSGFXDIR)/%/options.4bpp: $(PKNAVOPTIONSGFXDIR)/%/hoenn_map.4bpp \
+                                      $(PKNAVOPTIONSGFXDIR)/%/condition.4bpp \
+                                      $(PKNAVOPTIONSGFXDIR)/%/trainers_eyes.4bpp \
+                                      $(PKNAVOPTIONSGFXDIR)/%/ribbons.4bpp \
+                                      $(PKNAVOPTIONSGFXDIR)/%/switch_off.4bpp
+	@cat $^ >$@
+
+$(PKNAVOPTIONSGFXDIR)/%/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/%/cool.4bpp \
+                                               $(PKNAVOPTIONSGFXDIR)/%/beauty.4bpp \
+                                               $(PKNAVOPTIONSGFXDIR)/%/cute.4bpp \
+                                               $(PKNAVOPTIONSGFXDIR)/%/smart.4bpp \
+                                               $(PKNAVOPTIONSGFXDIR)/%/tough.4bpp \
+                                               $(PKNAVOPTIONSGFXDIR)/%/cancel.4bpp
+	@cat $^ >$@
+
 
 ### Fonts ###
 
@@ -301,7 +319,7 @@ graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png
 graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png
 	$(RSFONT) $< $@ 254 1
 
-graphics/fonts/german/font3_lat.4bpp: graphics/fonts/german/font3_lat.png $(RSFONT)
+graphics/fonts/%/font3_lat.4bpp: graphics/fonts/%/font3_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
 graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png

@@ -137,6 +137,12 @@ extern const u8 gText_MixingRecords[];
 extern const u8 gText_RecordMixingComplete[];
 extern const u8 gText_EmptyString2[];
 extern const u8 gText_IsThisTheCorrectTime[];
+#if ITALIAN
+extern const u8 gText_TrainerClassSchoolKidFemale[];
+#endif
+#if ITALIAN
+extern const u8 gText_TrainerClassLeaderPair[];
+#endif
 extern const u8 gText_PkmnFainted_FldPsn[];
 extern const u8 gText_Coins[];
 extern const u8 gText_Silver[];

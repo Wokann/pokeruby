@@ -604,7 +604,7 @@ string generate_layout_headers_text(Json layouts_data) {
              << "\t.incbin \"" << json_to_string(layout, "border_filepath") << "\"\n\n"
              << blockdata_label << "::\n";
         if (!layout["blockdata_filepath_de"].is_null()) {
-            text << ".ifdef GERMAN\n"
+            text << ".ifndef ENGLISH\n"
                  << "\t.incbin \"" << json_to_string(layout, "blockdata_filepath_de") << "\"\n"
                  << ".else\n";
         }

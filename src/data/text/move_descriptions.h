@@ -1,5 +1,7 @@
 #if GERMAN
 #include "german/move_descriptions.h"
+#elif ITALIAN
+#include "italian/move_descriptions.h"
 #else // ENGLISH
 static const u8 sPoundDescription[] = _(
     "Pounds the foe with\n"

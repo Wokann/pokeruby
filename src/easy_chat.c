@@ -19,7 +19,14 @@
 #include "scanline_effect.h"
 #include "text.h"
 
-static const u16 sMysteryEventPhrase[] = {EC_WORD_MYSTERY, EC_WORD_EVENT, EC_WORD_IS, EC_WORD_EXCITING};
+static const u16 sMysteryEventPhrase[] =
+{
+#if ENGLISH || GERMAN
+    EC_WORD_MYSTERY, EC_WORD_EVENT, EC_WORD_IS, EC_WORD_EXCITING
+#elif ITALIAN
+    EC_WORD_EVENT, EC_WORD_MYSTERY, EC_WORD_IS, EC_WORD_EXCITING
+#endif
+};
 
 static const u16 sBerryMasterWifePhrases[][2] =
 {
@@ -29,12 +36,18 @@ static const u16 sBerryMasterWifePhrases[][2] =
     {EC_WORD_OVERWHELMING, EC_POKEMON(LATIAS)},
     {EC_WORD_COOL, EC_POKEMON(LATIOS)},
     {EC_WORD_SUPER, EC_WORD_HUSTLE},
-#else
+#elif GERMAN
     {EC_WORD_GREAT, EC_WORD_FIGHT},
     {EC_WORD_CONTEST, EC_WORD_CHALLENGE},
     {EC_POKEMON(LATIAS), EC_WORD_OVERWHELMING},
     {EC_POKEMON(LATIOS), EC_WORD_COOL},
     {EC_WORD_SUPER, EC_EMPTY_WORD},
+#elif ITALIAN
+    {EC_WORD_THIN, EC_WORD_FIGHTING},
+    {EC_WORD_SUPER, EC_WORD_CONTEST},
+    {EC_POKEMON(LATIAS), EC_WORD_KIND},
+    {EC_POKEMON(LATIOS), EC_WORD_COOL},
+    {EC_WORD_HUSTLE, EC_WORD_YAY},
 #endif
 };
 
@@ -96,7 +109,11 @@ static const struct EasyChatPrompt sEasyChatPrompts[] =
     {gText_WhatYouSayIfYouLose, gText_IsAsShownOkay, TRUE},
     {gText_TheMailMessage, gText_IsAsShownOkay, TRUE},
     {gText_TheMailSalutation, gText_IsAsShownOkay, TRUE},
+#if ITALIAN
+    {gText_TheBardsSong2, gText_IsAsShownOkay, TRUE},
+#else
     {gText_TheBardsSong2, gText_IsAsShownOkay, FALSE},
+#endif
     {gText_TheAnswer, gText_IsAsShownOkay, FALSE},
     {gText_TheTrendySaying, gText_IsAsShownOkay, TRUE},
     {gText_CombineTwoWordsOrPhrases2, gText_ToTeachHerAGoodSaying, TRUE},
@@ -515,22 +532,36 @@ static const u16 sDefaultProfileWords[] =
     EC_WORD_A,
     EC_WORD_POKEMON,
     EC_WORD_GREAT,
-#else
+#elif GERMAN
     EC_WORD_I_AM,
     EC_WORD_BIG,
     EC_WORD_IN,
+    EC_WORD_POKEMON,
+#elif ITALIAN
+    EC_WORD_ABSENT,
+    EC_WORD_LAY,
+    EC_WORD_ALL,
     EC_WORD_POKEMON,
 #endif
 };
 
 static const u16 sDefaultBattleStartWords[] =
 {
+#if ENGLISH || GERMAN
     EC_WORD_ARE,
     EC_WORD_YOU,
     EC_WORD_READY,
     EC_WORD_QUES,
     EC_WORD_HERE_I_COME,
     EC_WORD_EXCL,
+#elif ITALIAN
+    EC_WORD_WILL_BE_HERE,
+    EC_WORD_WHERE,
+    EC_WORD_STRONG,
+    EC_WORD_QUES,
+    EC_WORD_HERE_I_COME,
+    EC_WORD_EXCL,
+#endif
 };
 
 // ResetDefaultEasyChatPhrases

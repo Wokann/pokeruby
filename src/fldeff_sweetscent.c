@@ -4,6 +4,7 @@
 #include "event_scripts.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_weather.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "fldeff.h"
@@ -35,7 +36,12 @@ static void FieldCallback_SweetScent(void)
 
 bool8 FldEff_SweetScent(void)
 {
-    u8 taskId = CreateFieldMoveTask();
+    u8 taskId;
+
+#if ITALIAN
+    SetWeatherScreenFadeOut();
+#endif
+    taskId = CreateFieldMoveTask();
 
     gTasks[taskId].data[8] = (u32)StartSweetScentFieldEffect >> 16;
     gTasks[taskId].data[9] = (u32)StartSweetScentFieldEffect;
@@ -47,6 +53,10 @@ static void StartSweetScentFieldEffect(void)
     u8 taskId;
 
     PlaySE(SE_M_SWEET_SCENT);
+#if ITALIAN
+    CpuFastCopy(gPlttBufferUnfaded, gPaletteDecompressionBuffer, PLTT_SIZE);
+    CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
+#endif
     BeginNormalPaletteFade(~(1 << (gSprites[GetPlayerAvatarSpriteId()].oam.paletteNum + 16)), 4, 0, 8, RGB_RED);
     taskId = CreateTask(TrySweetScentEncounter, 0);
     gTasks[taskId].data[0] = 0;
@@ -81,6 +91,10 @@ static void FailSweetScentEncounter(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+#if ITALIAN
+        CpuFastCopy(gPaletteDecompressionBuffer, gPlttBufferUnfaded, PLTT_SIZE);
+        SetWeatherPalStateIdle();
+#endif
         ScriptContext_SetupScript(EventScript_FailSweetScent);
         DestroyTask(taskId);
     }

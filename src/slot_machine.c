@@ -348,7 +348,11 @@ struct DigitalDisplaySprite
     /*0x02*/ s16 spriteId;
 };
 
-#define SLOTMACHINE_GFX_TILES LANG_VAL(233, 236)
+#if GERMAN
+#define SLOTMACHINE_GFX_TILES 236
+#else
+#define SLOTMACHINE_GFX_TILES 233
+#endif
 
 static void DestroyDigitalDisplayScene(void);
 static u8 CreateStdDigitalDisplaySprite(u8 templateIdx, u8 dispInfoId, s16 spriteId);
@@ -3399,7 +3403,7 @@ static void CreateDigitalDisplayScene(u8 id)
         );
         task->data[4 + i] = spriteId;
 
-#ifdef GERMAN
+#if !ENGLISH
         if (id == DIG_DISPLAY_BONUS_REG && i <= 2)
             gSprites[spriteId].invisible = TRUE;
 #endif

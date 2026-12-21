@@ -696,12 +696,12 @@ void MainMenu_FormatSavegameTime(void)
     u8 playTime[16];
     u8 alignedPlayTime[32];
 
-#if defined(ENGLISH)
+#if !GERMAN
     Menu_PrintText(gText_Time, 16, 3);
     FormatPlayTime(playTime, gSaveBlock2.playTimeHours, gSaveBlock2.playTimeMinutes, TRUE);
     AlignStringInMenuWindow(alignedPlayTime, playTime, 48, 1);
     Menu_PrintText(alignedPlayTime, 22, 3);
-#elif defined(GERMAN)
+#else
     Menu_PrintTextPixelCoords(gText_Time, 124, 24, TRUE);
     FormatPlayTime(playTime, gSaveBlock2.playTimeHours, gSaveBlock2.playTimeMinutes, TRUE);
     AlignStringInMenuWindow(alignedPlayTime, playTime, 40, 1);
@@ -722,9 +722,9 @@ void MainMenu_FormatSavegameBadges(void)
 {
     u8 buffer[16];
 
-#if defined(ENGLISH)
+#if !GERMAN
     Menu_PrintText(gText_ContinueMenuBadges, 16, 5);
-#elif defined(GERMAN)
+#else
     Menu_PrintTextPixelCoords(gText_ContinueMenuBadges, 124, 40, TRUE);
 #endif
     ConvertIntToDecimalStringSimple(buffer, GetBadgeCount());

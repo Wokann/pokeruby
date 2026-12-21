@@ -2906,7 +2906,7 @@ extern const u32 gSummaryPage_InfoEgg_Tilemap[];
 extern const u32 gSummaryPage_Skills_Tilemap[];
 extern const u8 ALIGNED(2) gSummaryPage_BattleMoves_Tilemap[];
 extern const u8 ALIGNED(2) gSummaryPage_ContestMoves_Tilemap[];
-#if GERMAN
+#if !ENGLISH
 extern const u8 gSummaryScreenTextTiles[];
 #endif
 extern const u32 gMoveTypes_Pal[];

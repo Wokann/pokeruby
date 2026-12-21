@@ -2056,6 +2056,15 @@ static bool8 SetMonPicBackgroundPalette(struct Pokemon *mon)
     }
 }
 
+#if ITALIAN
+#define MON_LEVEL_LEFT 2
+#define MON_LEVEL_RIGHT 10
+#else
+#define MON_LEVEL_LEFT 3
+#define MON_LEVEL_RIGHT 9
+#endif
+#define DEX_NUMBER_X 17
+
 static void PrintMonInfo(struct Pokemon *mon)
 {
     bool8 shiny;
@@ -2065,10 +2074,10 @@ static void PrintMonInfo(struct Pokemon *mon)
     if (GetMonData(mon, MON_DATA_IS_EGG))
     {
         Menu_EraseWindowRect(1, 2, 4, 3);
-        Menu_EraseWindowRect(3, 16, 9, 17);
+        Menu_EraseWindowRect(MON_LEVEL_LEFT, 16, MON_LEVEL_RIGHT, 17);
         Menu_EraseWindowRect(0, 12, 11, 15);
         GetMonNickname(mon, gStringVar1);
-        SummaryScreen_PrintColoredText(gStringVar1, PSS_TEXT_COLOR_WHITE, 3, 16);
+        SummaryScreen_PrintColoredText(gStringVar1, PSS_TEXT_COLOR_WHITE, MON_LEVEL_LEFT, 16);
         LoadPalette(sMonPicBackgroundColor_Normal, 4, 2);
     }
     else
@@ -2080,12 +2089,12 @@ static void PrintMonInfo(struct Pokemon *mon)
             if (!shiny)
             {
                 SummaryScreen_PlaceTextTile_White(2, 1, 2);
-                SummaryScreen_PrintColoredIntPixelCoords(dexNum, PSS_TEXT_COLOR_WHITE, 3, STR_CONV_MODE_LEADING_ZEROS, 17, 16, 1);
+                SummaryScreen_PrintColoredIntPixelCoords(dexNum, PSS_TEXT_COLOR_WHITE, 3, STR_CONV_MODE_LEADING_ZEROS, DEX_NUMBER_X, 16, 1);
             }
             else
             {
                 SummaryScreen_PlaceTextTile(2, 8, 1, 2);
-                SummaryScreen_PrintColoredIntPixelCoords(dexNum, PSS_TEXT_COLOR_YELLOW, 3, STR_CONV_MODE_LEADING_ZEROS, 17, 16, 1);
+                SummaryScreen_PrintColoredIntPixelCoords(dexNum, PSS_TEXT_COLOR_YELLOW, 3, STR_CONV_MODE_LEADING_ZEROS, DEX_NUMBER_X, 16, 1);
             }
         }
         else
@@ -2119,8 +2128,8 @@ static void HidePageSpecificSprites(void)
 static void SummaryScreen_PrintPokemonInfoLabels(void)
 {
     Menu_PrintText(gText_TypeSlash, 11, 6);
-    SummaryScreen_PlaceTextTile_White(0, 22, 4);
-    SummaryScreen_PlaceTextTile_White(2, 23, 4);
+    SummaryScreen_PlaceTextTile_White(LANG_VAL(0, 2, 0), 22, 4);
+    SummaryScreen_PlaceTextTile_White(LANG_VAL(2, 0, 2), 23, 4);
 }
 
 static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
@@ -2603,7 +2612,7 @@ static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *mon, u8 left, 
     if (nature != NATURE_BOLD && nature != NATURE_GENTLE)
         ptr = StringCopy(ptr, gText_TrainerMemo_NatureSeparator);
     ptr = StringCopy(ptr, gText_TrainerMemo_Nature);
-#elif GERMAN
+#else
     ptr = StringCopy(gStringVar4, gText_TrainerMemo_Nature);
     ptr = SummaryScreen_CopyColoredString(ptr, gNatureNamePointers[nature], PSS_TEXT_COLOR_RED);
     ptr = StringCopy(ptr, gText_TrainerMemo_NatureSeparator);
@@ -2715,7 +2724,7 @@ static void PrintMonSpeciesLevelAndGender(struct Pokemon *mon)
     buffer[3] = EOS;
 
     Menu_PrintText(gStringVar1, 0, 14);
-    Menu_EraseWindowRect(3, 16, 9, 17);
+    Menu_EraseWindowRect(MON_LEVEL_LEFT, 16, MON_LEVEL_RIGHT, 17);
 
     level = GetMonData(mon, MON_DATA_LEVEL);
 

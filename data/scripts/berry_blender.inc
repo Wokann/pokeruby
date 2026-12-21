@@ -1,9 +1,13 @@
 .set NUM_OPPONENTS, VAR_0x8009
 
+.ifdef ITALIAN
+	.include "data/text/italian/berry_blender.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/berry_blender.inc"
 .else
 	.include "data/text/berry_blender.inc"
+.endif
 .endif
 
 BerryBlender_EventScript_BerryBlender1:: @ 81B7604

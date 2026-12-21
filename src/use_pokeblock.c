@@ -25,7 +25,7 @@
 #include "pokeblock.h"
 #define TAG_UP_DOWN 0
 
-#ifndef GERMAN
+#ifdef ENGLISH
 const u16 gUsePokeblockUpDown_Pal[] = INCGFX_U16("graphics/pokeblock/use_screen/updown.png", ".gbapal");
 const u8 gUsePokeblockUpDown_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/updown.png", ".4bpp");
 #endif

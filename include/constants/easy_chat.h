@@ -1084,7 +1084,7 @@
 
 #define EC_NUM_ALPHABET_GROUPS 27 // 26 (1 for each letter) + 1 (Others)
 
-#if GERMAN
+#if !ENGLISH
 #define EC_MAX_WORDS_IN_GROUP 270
 #else
 #define EC_MAX_WORDS_IN_GROUP 255

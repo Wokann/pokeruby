@@ -3,7 +3,11 @@
 # Default variables
 GAME_VERSION  ?= RUBY
 GAME_REVISION ?= 0
-GAME_LANGUAGE ?= ENGLISH
+# Accept the previous GAME_LANGUAGE option for existing build scripts.
+ifdef GAME_LANGUAGE
+  LANGUAGE := $(GAME_LANGUAGE)
+endif
+LANGUAGE      ?= ENGLISH
 DEBUG         ?= 0
 MODERN        ?= 0
 DEBUG_FIX     ?= 0
@@ -28,16 +32,19 @@ endif
 endif
 
 # Language
-ifeq ($(GAME_LANGUAGE), ENGLISH)
-  GAME_CODE  := $(GAME_CODE)E
+ifeq ($(LANGUAGE), ENGLISH)
+  GAME_CODE := $(GAME_CODE)E
+  BUILD_SUFFIX :=
+else ifeq ($(LANGUAGE), ITALIAN)
+  GAME_CODE := $(GAME_CODE)I
+  BUILD_SUFFIX := _it
+else ifeq ($(LANGUAGE), GERMAN)
+  GAME_CODE := $(GAME_CODE)D
+  BUILD_SUFFIX := _de
 else
-ifeq ($(GAME_LANGUAGE), GERMAN)
-  BUILD_NAME := $(BUILD_NAME)_de
-  GAME_CODE  := $(GAME_CODE)D
-else
-  $(error unknown language $(GAME_LANGUAGE))
+  $(error unknown language $(LANGUAGE))
 endif
-endif
+BUILD_NAME := $(BUILD_NAME)$(BUILD_SUFFIX)
 
 # Revision
 ifeq ($(GAME_REVISION), 1)

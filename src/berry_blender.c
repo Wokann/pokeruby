@@ -265,9 +265,15 @@ static const u8 sJPText_Akito[10] = _("あきと"); // Akito (Mori)
 static const u8 sJPText_Shigeru[10] = _("シゲル"); // Shigeru (Ohmori)
 static const u8 sJPText_Yoshinori[10] = _("ヨシノリ"); // Yoshinori (Matsuda)
 
+#if ITALIAN
+static const u8 sText_2Pok[] = _("Pok2");
+static const u8 sText_3Pok[] = _("Pok3");
+static const u8 sText_4Pok[] = _("Pok4");
+#else
 static const u8 sText_2Pok[] = _("2Pok");
 static const u8 sText_3Pok[] = _("3Pok");
 static const u8 sText_4Pok[] = _("4Pok");
+#endif
 static const u8 *const sBlenderLinkPlayerCountTexts[] =
 {
     sText_2Pok, sText_3Pok, sText_4Pok
@@ -279,10 +285,14 @@ static const u8 sText_2P[4] = _("2P");
 static const u8 sText_3P[4] = _("3P");
 static const u8 sText_4P[4] = _("4P");
 
-#ifdef ENGLISH
+#if ENGLISH
 static const u8 sText_Mister[] = _("MISTER");
 static const u8 sText_Laddie[] = _("LADDIE");
 static const u8 sText_Lassie[] = _("LASSIE");
+#elif ITALIAN
+static const u8 sText_Mister[] = _("MELLO");
+static const u8 sText_Laddie[] = _("MILLA");
+static const u8 sText_Lassie[] = _("MILLO");
 #else // GERMAN
 static const u8 sText_Mister[] = _("OPI");
 static const u8 sText_Laddie[] = _("KUMPEL");
@@ -2454,12 +2464,12 @@ static void CB2_CheckPlayAgainLink(void)
         gBerryBlender->gameEndState = 3;
         DestroyMenuCursor();
         Menu_EraseWindowRect(23, 8, 28, 13);
-#ifdef ENGLISH
+#if ENGLISH
         StringCopy(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
         StringAppend(gStringVar4, sText_ApostropheSPokeblockCaseIsFull);
 #else
         StringCopy(gStringVar4, sText_ApostropheSPokeblockCaseIsFull);
-        GermanStringReplaceNamePlaceholder(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
+        LocalizedStringReplaceNamePlaceholder(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
 #endif
         MenuPrintMessage(gStringVar4, 1, 15);
         break;
@@ -2467,12 +2477,12 @@ static void CB2_CheckPlayAgainLink(void)
         gBerryBlender->gameEndState++;
         DestroyMenuCursor();
         Menu_EraseWindowRect(23, 8, 28, 13);
-#ifdef ENGLISH
+#if ENGLISH
         StringCopy(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
         StringAppend(gStringVar4, sText_HasNoBerriesToPut);
 #else
         StringCopy(gStringVar4, sText_HasNoBerriesToPut);
-        GermanStringReplaceNamePlaceholder(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
+        LocalizedStringReplaceNamePlaceholder(gStringVar4, gLinkPlayers[gBerryBlender->canceledPlayerId].name);
 #endif
         MenuPrintMessage(gStringVar4, 1, 15);
         break;
@@ -3074,10 +3084,10 @@ bool8 PrintBlendingResults(void)
 
                 StringCopy(txtPtr, gBerryBlender->blendedBerries[place].name);
                 ConvertInternationalString(txtPtr, gLinkPlayers[place].language);
-#ifdef ENGLISH
+#if ENGLISH
                 StringAppend(txtPtr, sText_SpaceBerry);
 #else
-                GermanStringFormatName(txtPtr, sText_SpaceBerry);
+                LocalizedStringFormatName(txtPtr, sText_SpaceBerry);
 #endif
                 txtPtr = gBerryBlender->stringVar;
                 txtPtr = ConvertIntToDecimalStringSimple(txtPtr, i + 1);
@@ -3094,7 +3104,7 @@ bool8 PrintBlendingResults(void)
             txtPtr = StringCopy(txtPtr, sText_MaximumSpeed);
             txtPtr = AlignInt1InMenuWindow(txtPtr, gBerryBlender->maxRPM / 100, 121, 1);
 
-#ifdef ENGLISH
+#if ENGLISH
             txtPtr[0] = CHAR_SPACE;
             txtPtr[1] = CHAR_PERIOD;
             txtPtr[2] = CHAR_SPACE;
@@ -3115,7 +3125,7 @@ bool8 PrintBlendingResults(void)
             txtPtr = gBerryBlender->stringVar;
             txtPtr = StringCopy(txtPtr, sText_Time);
 
-#ifdef ENGLISH
+#if ENGLISH
             txtPtr = AlignStringInMenuWindow(txtPtr, text[0], 102, 1);
 #else
             txtPtr = AlignStringInMenuWindow(txtPtr, text[0], 99, 1);
@@ -3175,10 +3185,10 @@ static void PrintMadePokeblockString(struct Pokeblock* pokeblock, u8* dst)
 
     dst[0] = EOS;
     StringCopy(dst, gPokeblockNames[pokeblock->color]);
-#ifdef ENGLISH
+#if ENGLISH
     StringAppend(dst, sText_WasMade);
 #else
-    GermanStringFormatName(dst, sText_WasMade);
+    LocalizedStringFormatName(dst, sText_WasMade);
 #endif
     StringAppend(dst, sText_NewLine);
 
@@ -3582,7 +3592,7 @@ void ShowBerryBlenderRecordWindow(void)
         u32 record = gSaveBlock1.berryBlenderRecords[i];
         u8* txtPtr = AlignInt1InMenuWindow(text, record / 100, 18, 1);
 
-#ifdef ENGLISH
+#if ENGLISH
         txtPtr[0] = CHAR_SPACE;
         txtPtr[1] = CHAR_PERIOD;
         txtPtr[2] = CHAR_SPACE;

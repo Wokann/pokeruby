@@ -149,9 +149,9 @@ COMMON_DATA struct Link gLink = {0};
 COMMON_DATA u8 gLastRecvQueueCount = 0;
 COMMON_DATA u16 gLinkSavedIme = 0;
 
-#ifdef GERMAN
-u8 gGermanDeferredBlockRequestType;
-u8 gGermanBlockRequestState;
+#ifndef ENGLISH
+u8 gDeferredBlockRequestType;
+u8 gBlockRequestState;
 #endif
 
 EWRAM_DATA bool8 sLinkTestDebugValuesEnabled = FALSE;
@@ -561,20 +561,20 @@ static void ProcessRecvCmds(u8 unusedParam)
         case LINKCMD_SEND_BLOCK_REQ:
 #if defined(ENGLISH)
             SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
-#elif defined(GERMAN)
-            if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_ARMED)
+#else
+            if (gBlockRequestState == BLOCK_REQ_ARMED)
             {
-                gGermanBlockRequestState = GERMAN_BLOCK_REQ_PENDING;
-                gGermanDeferredBlockRequestType = gRecvCmds[1][i];
+                gBlockRequestState = BLOCK_REQ_PENDING;
+                gDeferredBlockRequestType = gRecvCmds[1][i];
             }
-            else if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_PENDING || gGermanBlockRequestState == GERMAN_BLOCK_REQ_CATEGORY_READY)
+            else if (gBlockRequestState == BLOCK_REQ_PENDING || gBlockRequestState == BLOCK_REQ_CATEGORY_READY)
             {
                 SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
 
-                if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_PENDING)
-                    gGermanBlockRequestState = GERMAN_BLOCK_REQ_ARMED;
+                if (gBlockRequestState == BLOCK_REQ_PENDING)
+                    gBlockRequestState = BLOCK_REQ_ARMED;
                 else
-                    gGermanBlockRequestState = GERMAN_BLOCK_REQ_INACTIVE;
+                    gBlockRequestState = BLOCK_REQ_INACTIVE;
             }
             else
             {
@@ -691,7 +691,7 @@ void OpenLinkTimed(void)
 {
     sPlayerDataExchangeStatus = EXCHANGE_NOT_STARTED;
     sTimeOutCounter = 0;
-#if defined(GERMAN)
+#ifndef ENGLISH
     ResetBlockSend();
 #endif
     OpenLink();

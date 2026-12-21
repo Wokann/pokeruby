@@ -217,7 +217,7 @@ static const struct SpritePalette sCryMeterNeedleSpritePalettes[] =
 
 #if ENGLISH
 #define CRY_METER_MAP_WIDTH 10
-#elif GERMAN
+#else
 #define CRY_METER_MAP_WIDTH 32
 #endif
 

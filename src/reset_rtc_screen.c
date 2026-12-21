@@ -185,6 +185,28 @@ const u8 gText_Colon3[] = _(" : ");
 #define sTaskId data[0]
 #define sState  data[1]
 
+#if ITALIAN
+#define RTC_WINDOW_RIGHT 26
+#define RTC_CONFIRM_LEFT 22
+#else
+#define RTC_WINDOW_RIGHT 25
+#define RTC_CONFIRM_LEFT 20
+#endif
+
+#if ITALIAN
+#define RTC_DAYS_X 62
+#define RTC_HOURS_X 104
+#define RTC_MINUTES_X 125
+#define RTC_SECONDS_X 146
+#define RTC_CONFIRM_X 171
+#else
+#define RTC_DAYS_X 53
+#define RTC_HOURS_X 86
+#define RTC_MINUTES_X 107
+#define RTC_SECONDS_X 128
+#define RTC_CONFIRM_X 155
+#endif
+
 static void SpriteCB_Cursor_UpOrRight(struct Sprite *sprite)
 {
     int state = gTasks[sprite->sTaskId].tSelection;
@@ -197,35 +219,35 @@ static void SpriteCB_Cursor_UpOrRight(struct Sprite *sprite)
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_UP;
             sprite->animDelayCounter = 0;
-            sprite->x = 53;
+            sprite->x = RTC_DAYS_X;
             sprite->y = 68;
             break;
         case SELECTION_HOURS:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_UP;
             sprite->animDelayCounter = 0;
-            sprite->x = 86;
+            sprite->x = RTC_HOURS_X;
             sprite->y = 68;
             break;
         case SELECTION_MINS:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_UP;
             sprite->animDelayCounter = 0;
-            sprite->x = 107;
+            sprite->x = RTC_MINUTES_X;
             sprite->y = 68;
             break;
         case SELECTION_SECS:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_UP;
             sprite->animDelayCounter = 0;
-            sprite->x = 128;
+            sprite->x = RTC_SECONDS_X;
             sprite->y = 68;
             break;
         case SELECTION_CONFIRM:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_RIGHT;
             sprite->animDelayCounter = 0;
-            sprite->x = 155;
+            sprite->x = RTC_CONFIRM_X;
             sprite->y = 80;
             break;
         case SELECTION_NONE:
@@ -247,28 +269,28 @@ static void SpriteCB_Cursor_Down(struct Sprite *sprite)
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_DOWN;
             sprite->animDelayCounter = 0;
-            sprite->x = 53;
+            sprite->x = RTC_DAYS_X;
             sprite->y = 92;
             break;
         case SELECTION_HOURS:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_DOWN;
             sprite->animDelayCounter = 0;
-            sprite->x = 86;
+            sprite->x = RTC_HOURS_X;
             sprite->y = 92;
             break;
         case SELECTION_MINS:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_DOWN;
             sprite->animDelayCounter = 0;
-            sprite->x = 107;
+            sprite->x = RTC_MINUTES_X;
             sprite->y = 92;
             break;
         case SELECTION_SECS:
             sprite->invisible = FALSE;
             sprite->animNum = ARROW_DOWN;
             sprite->animDelayCounter = 0;
-            sprite->x = 128;
+            sprite->x = RTC_SECONDS_X;
             sprite->y = 92;
             break;
         case SELECTION_CONFIRM:
@@ -287,12 +309,12 @@ static void ResetRtcScreen_CreateCursor(u8 taskId)
 
     LoadSpritePalette(&sSpritePalette_Arrow);
 
-    spriteId = CreateSpriteAtEnd(&sSpriteTemplate_Arrow, 53, 68, 0);
+    spriteId = CreateSpriteAtEnd(&sSpriteTemplate_Arrow, RTC_DAYS_X, 68, 0);
     gSprites[spriteId].callback = SpriteCB_Cursor_UpOrRight;
     gSprites[spriteId].sTaskId = taskId;
     gSprites[spriteId].sState = -1;
 
-    spriteId = CreateSpriteAtEnd(&sSpriteTemplate_Arrow, 53, 68, 0);
+    spriteId = CreateSpriteAtEnd(&sSpriteTemplate_Arrow, RTC_DAYS_X, 68, 0);
     gSprites[spriteId].callback = SpriteCB_Cursor_Down;
     gSprites[spriteId].sTaskId = taskId;
     gSprites[spriteId].sState = -1;
@@ -305,7 +327,7 @@ static void ResetRtcScreen_FreeCursorPalette(void)
 
 static void ResetRtcScreen_HideChooseTimeWindow(void)
 {
-    Menu_EraseWindowRect(3, 8, 25, 11);
+    Menu_EraseWindowRect(3, 8, RTC_WINDOW_RIGHT, 11);
 }
 
 static void ResetRtcScreen_PrintTime(u8 x, u8 y, u16 days, u8 hours, u8 minutes, u8 seconds)
@@ -329,8 +351,8 @@ static void ResetRtcScreen_PrintTime(u8 x, u8 y, u16 days, u8 hours, u8 minutes,
 
 static void ResetRtcScreen_ShowChooseTimeWindow(u16 days, u8 hours, u8 minutes, u8 seconds)
 {
-    Menu_DrawStdWindowFrame(3, 8, 25, 11);
-    Menu_PrintText(gText_Confirm2, 20, 9);
+    Menu_DrawStdWindowFrame(3, 8, RTC_WINDOW_RIGHT, 11);
+    Menu_PrintText(gText_Confirm2, RTC_CONFIRM_LEFT, 9);
     ResetRtcScreen_PrintTime(4, 9, days, hours, minutes, seconds);
 }
 

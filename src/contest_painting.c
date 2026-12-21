@@ -229,11 +229,16 @@ static void PrintContestPaintingCaption(u8 contestType, bool8 isForArtist)
     category = gContestPaintingWinner->contestCategory;
     if (contestType < MUSEUM_CONTEST_WINNERS_START)
     {
+#if ITALIAN
+        ptr = StringCopy(ptr, gContestPaintingWinnerTitle);
+        ptr = StringCopy(ptr, sContestCategoryNames[category]);
+#else
         ptr = StringCopy(ptr, sContestCategoryNames[category]);
         ptr = StringCopy(ptr, gContestPaintingWinnerTitle);
+#endif
 #if ENGLISH
         ptr = StringCopy(ptr, gContestPaintingWinner->trainerName);
-#elif GERMAN
+#else
         ptr = StringCopy_Nickname(ptr, gContestPaintingWinner->monName);
 #endif
 
@@ -245,7 +250,7 @@ static void PrintContestPaintingCaption(u8 contestType, bool8 isForArtist)
         ptr = StringCopy(ptr, gContestPaintingTrainerSeparator);
 #if ENGLISH
         ptr = StringCopy_Nickname(ptr, gContestPaintingWinner->monName);
-#elif GERMAN
+#else
         ptr = StringCopy(ptr, gContestPaintingWinner->trainerName);
 #endif
 

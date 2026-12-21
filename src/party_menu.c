@@ -3740,7 +3740,7 @@ static void DisplayLevelUpStatsPg1(u8 taskId)
         u8 x;
         u8 y;
         u32 stat;
-#if GERMAN
+#if !ENGLISH
         u8 *ptr;
 #endif
 
@@ -3752,7 +3752,7 @@ static void DisplayLevelUpStatsPg1(u8 taskId)
         x = (i / 3) * 9 + 11;
         y = ((i % 3) << 1) + 1;
 
-#if GERMAN
+#if !ENGLISH
         ptr = StringCopy(gStringVar1, sStatNames[i]);
         *ptr++ = EXT_CTRL_CODE_BEGIN;
         *ptr++ = EXT_CTRL_CODE_CLEAR_TO;

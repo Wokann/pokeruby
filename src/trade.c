@@ -44,7 +44,7 @@
 #include "trade.h"
 #include "ewram.h"
 
-#ifdef ENGLISH
+#if ENGLISH
 #define CopyTradeTilemapToBufferAndRequestUpload CopyTradeTilemapToBuffer
 asm(".set CopyTradeTilemapToBufferAndRequestUpload, CopyTradeTilemapToBuffer");
 #endif
@@ -1799,7 +1799,7 @@ void PrintLevelAndGender(u8 whichParty, u8 monIdx, u8 x, u8 y, u8 width, u8 heig
         gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 32] = gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 33];
         gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 31] = gTradeMenu->tilemapState.tilemapBuffer[x + 32 * y - 36] | 0x400;
     }
-#ifdef GERMAN
+#if !ENGLISH
     gTradeMenu->tilemapState.needsUpload = TRUE;
 #endif
 }
@@ -1895,7 +1895,7 @@ static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *buffer, u8 destX
 #endif
 }
 
-#if GERMAN
+#if !ENGLISH
 static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags) {
     CopyTradeTilemapToBuffer(buffer, destX, destY, tilemap, rectWidth, rectHeight, tileFlags);
 
@@ -3369,7 +3369,7 @@ static void GetInGameTradeMail(struct Mail *mail, const struct InGameTrade *trad
 
     StringCopy(mail->playerName, trade->otName);
 
-#if GERMAN
+#if !ENGLISH
     PadNameString(mail->playerName, CHAR_SPACE);
 #endif
 

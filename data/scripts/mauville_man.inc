@@ -103,10 +103,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_TeachWord::
 @ Trader
 @-------------------------------------------------------------------------------
 
+.ifdef ITALIAN
+	.include "data/text/italian/mauville_man_trader.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man_trader.inc"
 .else
 	.include "data/text/mauville_man_trader.inc"
+.endif
 .endif
 
 MauvilleCity_PokemonCenter_1F_EventScript_Trader::
@@ -191,10 +195,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor::
 @ Storyteller
 @-------------------------------------------------------------------------------
 
+.ifdef ITALIAN
+	.include "data/text/italian/mauville_man_storyteller.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man_storyteller.inc"
 .else
 	.include "data/text/mauville_man_storyteller.inc"
+.endif
 .endif
 
 MauvilleCity_PokemonCenter_1F_EventScript_Storyteller::
@@ -268,10 +276,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory:
 @ Giddy
 @-------------------------------------------------------------------------------
 
+.ifdef ITALIAN
+	.include "data/text/italian/mauville_man_giddy.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man_giddy.inc"
 .else
 	.include "data/text/mauville_man_giddy.inc"
+.endif
 .endif
 
 MauvilleCity_PokemonCenter_1F_EventScript_Giddy::
@@ -318,8 +330,12 @@ MauvilleCity_PokemonCenter_1F_EventScript_ToldEnoughTales::
 	release
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/mauville_man.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/mauville_man.inc"
 .else
 	.include "data/text/mauville_man.inc"
+.endif
 .endif

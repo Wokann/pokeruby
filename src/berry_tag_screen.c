@@ -266,14 +266,18 @@ static void PrintAllBerryData(void)
     u32 sizeMajor;
     u32 sizeMinor;
 #endif
-#if GERMAN
+#if GERMAN || ITALIAN
     u8 buffer[16];
 #endif
 
     ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_ItemId - FIRST_BERRY_INDEX + 1, STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 12, 4);
 
-#if ENGLISH
+#if ITALIAN
+    StringCopy(buffer, gText_Berry2);
+    StringAppend(buffer, berryInfo->name);
+    Menu_PrintText(buffer, 14, 4);
+#elif !GERMAN
     Menu_PrintText(berryInfo->name, 14, 4);
 #elif GERMAN
     StringCopy(buffer, berryInfo->name);

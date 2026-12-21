@@ -1687,7 +1687,7 @@ static bool8 IsPartyMonNicknamedForInterview(u8 monIdx)
 
     return TRUE;
 }
-#elif GERMAN
+#else
 static bool8 IsPartyMonNicknamedForInterview(u8 monIdx)
 {
     u8 langData[4];

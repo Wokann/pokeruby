@@ -191,7 +191,11 @@ void SpriteCB_Cursor(struct Sprite *sprite)
             if (row == gEasyChatScreen->numRows)
             {
                 sprite->y = 96;
+#if ITALIAN
+                sprite->x = (column * 8 + 3) * 8 + 4;
+#else
                 sprite->x = (column * 7  + 3) * 8 + 4;
+#endif
             }
             else
             {
@@ -261,7 +265,7 @@ static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] =
 {
-    ANIMCMD_FRAME(LANG_VAL(8, 0), 5),
+    ANIMCMD_FRAME(LANG_VAL(8, 0, 0), 5),
     ANIMCMD_END,
 };
 
@@ -309,7 +313,7 @@ static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] =
 {
-    ANIMCMD_FRAME(LANG_VAL(40, 16), 5),
+    ANIMCMD_FRAME(LANG_VAL(40, 16, 16), 5),
     ANIMCMD_END,
 };
 
@@ -452,7 +456,7 @@ void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
             sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_BUTTON:
-            sprite->x = LANG_VAL(216, 214);
+            sprite->x = LANG_VAL(216, 214, 214);
             sprite->y = gEasyChatScreen->keyboardRow * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_OTHERS:
@@ -487,7 +491,7 @@ void SpriteCB_RectangleCursorEnd(struct Sprite *sprite)
             sprite->x = gEasyChatScreen->rectangleCursorPrimarySprite->x + 64;
             sprite->y = gEasyChatScreen->rectangleCursorPrimarySprite->y;
             break;
-#if GERMAN
+#if GERMAN || ITALIAN
         case RECTCURSOR_ANIM_ON_BUTTON:
             sprite->x = gEasyChatScreen->rectangleCursorPrimarySprite->x + 28;
             sprite->y = gEasyChatScreen->rectangleCursorPrimarySprite->y;
@@ -1419,17 +1423,21 @@ static const u8 sEasyChatKeyboardAlphabet[NUM_ALPHABET_ROWS][32] =
 
 #else
 
-static const u8 sEasyChatGermanAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}mehr");
-static const u8 sEasyChatGermanAlphabetRow1[] = _("{MIN_LETTER_SPACING 8} G H I  J K L      ");
-static const u8 sEasyChatGermanAlphabetRow2[] = _("{MIN_LETTER_SPACING 8} M N O  P Q R S    ");
-static const u8 sEasyChatGermanAlphabetRow3[] = _("{MIN_LETTER_SPACING 8} T U V  W X Y Z    ");
+#if GERMAN
+static const u8 sEasyChatAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}mehr");
+#elif ITALIAN
+static const u8 sEasyChatAlphabetRow0[] = _("{MIN_LETTER_SPACING 8} A B C  D E F  {MIN_LETTER_SPACING 0}altro");
+#endif
+static const u8 sEasyChatAlphabetRow1[] = _("{MIN_LETTER_SPACING 8} G H I  J K L      ");
+static const u8 sEasyChatAlphabetRow2[] = _("{MIN_LETTER_SPACING 8} M N O  P Q R S    ");
+static const u8 sEasyChatAlphabetRow3[] = _("{MIN_LETTER_SPACING 8} T U V  W X Y Z    ");
 static const u8 *const sEasyChatKeyboardAlphabet[] =
 {
-    sEasyChatGermanAlphabetRow0,
-    sEasyChatGermanAlphabetRow1,
-    sEasyChatGermanAlphabetRow2,
-    sEasyChatGermanAlphabetRow3,
-    sEasyChatGermanAlphabetRow0 + 21,  // pointer to "mehr". What is this for?
+    sEasyChatAlphabetRow0,
+    sEasyChatAlphabetRow1,
+    sEasyChatAlphabetRow2,
+    sEasyChatAlphabetRow3,
+    sEasyChatAlphabetRow0 + 21,  // pointer to the localized "others" label. What is this for?
 };
 
 #endif
@@ -2400,7 +2408,7 @@ static bool8 IsEasyChatWordInvalid(u16 easyChatWord)
     }
 }
 
-#if GERMAN
+#ifndef ENGLISH
 u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId)
 {
     s32 i;

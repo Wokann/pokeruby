@@ -11,7 +11,7 @@ jobs:
     env:
       GAME_VERSION: RUBY
       GAME_REVISION: 0
-      GAME_LANGUAGE: ENGLISH
+      LANGUAGE: ENGLISH
       DEBUG: 0
       MODERN: 0
       COMPARE: 1
@@ -78,30 +78,30 @@ jobs:
 
       - name: German Ruby
         env:
-          GAME_LANGUAGE: GERMAN
+          LANGUAGE: GERMAN
         run: make -j${nproc} all syms
 
       - name: German Ruby Debug
         env:
-          GAME_LANGUAGE: GERMAN
+          LANGUAGE: GERMAN
           DEBUG: 1
         run: make -j${nproc} all syms
 
       - name: German Ruby rev1
         env:
-          GAME_LANGUAGE: GERMAN
+          LANGUAGE: GERMAN
           GAME_REVISION: 1
         run: make -j${nproc} all syms
 
       - name: German Sapphire
         env:
-          GAME_LANGUAGE: GERMAN
+          LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
         run: make -j${nproc} all syms
 
       - name: German Sapphire rev1
         env:
-          GAME_LANGUAGE: GERMAN
+          LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
           GAME_REVISION: 1
         run: make -j${nproc} all syms
@@ -119,7 +119,7 @@ jobs:
 
       - name: German Sapphire Debug
         env:
-          GAME_LANGUAGE: GERMAN
+          LANGUAGE: GERMAN
           GAME_VERSION: SAPPHIRE
           DEBUG: 1
         run: make -j${nproc} all syms

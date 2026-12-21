@@ -1,6 +1,6 @@
 #include "global.h"
 
-#ifdef GERMAN
+#ifndef ENGLISH
 #include "data.h"
 #include "pokemon_icon.h"
 #include "decoration.h"
@@ -173,4 +173,4 @@ static const struct GFRomHeader sGFRomHeader = {
     .moveDescriptions = NULL,
     .unk20 = 0xFFFFFFFF,
 };
-#endif // GERMAN
+#endif // !ENGLISH

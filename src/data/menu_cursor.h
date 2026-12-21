@@ -1,7 +1,7 @@
 #ifndef GUARD_DATA_MENU_CURSOR_H
 #define GUARD_DATA_MENU_CURSOR_H
 
-#if GERMAN
+#if !ENGLISH
 const u8 OutlineCursorTiles_00[] = INCGFX_U8("graphics/interface/german/outline_cursor_00.png", ".4bpp");
 const u8 OutlineCursorTiles_01[] = INCGFX_U8("graphics/interface/german/outline_cursor_01.png", ".4bpp");
 const u8 OutlineCursorTiles_02[] = INCGFX_U8("graphics/interface/german/outline_cursor_02.png", ".4bpp");
@@ -122,7 +122,7 @@ const struct SpriteTemplate gBlendedOutlineCursorSpriteTemplates[] = {
 };
 
 
-#if GERMAN
+#if !ENGLISH
 const struct Subsprite gSubsprites_BlendedOutlineCursor_Width0Or1[] = {
     {  -1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 0, 0 },
     {   1, -1, SPRITE_SHAPE(8x32), SPRITE_SIZE(8x32), 8, 0 }
@@ -452,7 +452,7 @@ const struct SubspriteTable gDynamicOutlineCursorSubspriteTables[] = {
     {13, sMenuCursorSubsprites},
     {14, sMenuCursorSubsprites},
     {15, sMenuCursorSubsprites},
-    {LANG_VAL(1, 16), sMenuCursorSubsprites},
+    {LANG_VAL(1, 16, 16), sMenuCursorSubsprites},
     {17, sMenuCursorSubsprites},
     {18, sMenuCursorSubsprites},
     {19, sMenuCursorSubsprites},
@@ -496,7 +496,7 @@ const struct SubspriteTable gOutlineCursorWindowSubspriteTable[] = {
     {3, sMenuCursorSubsprites}
 };
 
-#if GERMAN
+#if !ENGLISH
 const struct Subsprite gOutlineCursorSubspriteTemplate_Left = {
     .y = -1, .shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32)
 };

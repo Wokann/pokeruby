@@ -505,7 +505,13 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     u8 labelText[72];
     const u8 *category;
     u8 srcIndex;
+#if ITALIAN
+    u8 *dst;
+    const u8 categoryRow = 2;
+#else
     u8 dstIndex;
+    const u8 categoryRow = 0;
+#endif
     u16 species;
 
     u8 labelLeft;
@@ -528,6 +534,18 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     species = GetStarterPokemon(selection);
     category = GetPokedexCategoryName(SpeciesToNationalPokedexNum(species));
     AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
+#if ITALIAN
+    labelText[5] = EXT_CTRL_CODE_BEGIN;
+    labelText[6] = EXT_CTRL_CODE_CLEAR;
+    labelText[7] = 0;
+    dst = StringCopy(labelText + 8, gText_Pokemon4);
+    *dst++ = CHAR_SPACE;
+    srcIndex = 0;
+    while (category[srcIndex] != EOS && srcIndex <= 10)
+        *dst++ = category[srcIndex++];
+    *dst = EOS;
+    labelText[7] = (112 - GetStringWidthInMenuWindow(labelText)) / 2;
+#else
 #if ENGLISH
     dstIndex = 5;
     SET_CHAR(labelText, 5, EXT_CTRL_CODE_BEGIN);
@@ -555,18 +573,19 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     labelText[6] = EXT_CTRL_CODE_CLEAR;
     labelText[7] = (0x70 - 6 * srcIndex) >> 1;
 #endif
+#endif
     Menu_PrintText(
         labelText,
         sStarterLabelCoords[selection][0],
-        sStarterLabelCoords[selection][1]);
+        sStarterLabelCoords[selection][1] + categoryRow);
     AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
 
     //Copy Pokemon name to label
-    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], LANG_VAL(0x6B, 0x70), LANG_VAL(1, 2));
+    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], LANG_VAL(0x6B, 0x70, 0x70), LANG_VAL(1, 2, 2));
     Menu_PrintText(
         labelText,
         sStarterLabelCoords[selection][0],
-        sStarterLabelCoords[selection][1] + 2);
+        sStarterLabelCoords[selection][1] + (2 - categoryRow));
 
     labelLeft = sStarterLabelCoords[selection][0] * TILE_WIDTH + 4;
     labelRight = (sStarterLabelCoords[selection][0] + 13) * TILE_WIDTH + 4;

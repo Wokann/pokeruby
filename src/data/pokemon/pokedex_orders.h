@@ -1,4 +1,4 @@
-#if ENGLISH
+#if !GERMAN
 const u16 gPokedexOrder_Alphabetical[] =
 {
     NATIONAL_DEX_OLD_UNOWN_B,

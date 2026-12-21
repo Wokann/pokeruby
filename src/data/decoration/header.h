@@ -5,6 +5,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_NONE,
         .name = LANGUAGE_STRING(
             "SMALL DESK",
+            "TAVOLO PICCOLO",
             DECORNAME_SMALL_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -19,6 +20,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SMALL_DESK,
         .name = LANGUAGE_STRING(
             "SMALL DESK",
+            "TAVOLO PICCOLO",
             DECORNAME_SMALL_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -33,6 +35,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_POKEMON_DESK,
         .name = LANGUAGE_STRING(
             "POKéMON DESK",
+            "TAVOLO POKéMON",
             DECORNAME_POKEMON_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -47,6 +50,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_HEAVY_DESK,
         .name = LANGUAGE_STRING(
             "HEAVY DESK",
+            "TAVOLO PESANTE",
             DECORNAME_HEAVY_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x2,
@@ -61,6 +65,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RAGGED_DESK,
         .name = LANGUAGE_STRING(
             "RAGGED DESK",
+            "TAVOLO GREZZO",
             DECORNAME_RAGGED_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x2,
@@ -75,6 +80,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_COMFORT_DESK,
         .name = LANGUAGE_STRING(
             "COMFORT DESK",
+            "TAVOLO COMODO",
             DECORNAME_COMFORT_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x2,
@@ -89,6 +95,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PRETTY_DESK,
         .name = LANGUAGE_STRING(
             "PRETTY DESK",
+            "BEL TAVOLO",
             DECORNAME_PRETTY_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -103,6 +110,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BRICK_DESK,
         .name = LANGUAGE_STRING(
             "BRICK DESK",
+            "TAVOLO MATTONI",
             DECORNAME_BRICK_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -117,6 +125,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CAMP_DESK,
         .name = LANGUAGE_STRING(
             "CAMP DESK",
+            "TAVOLO DA CAMPO",
             DECORNAME_CAMP_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -131,6 +140,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_HARD_DESK,
         .name = LANGUAGE_STRING(
             "HARD DESK",
+            "TAVOLO DURO",
             DECORNAME_HARD_DESK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -145,6 +155,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SMALL_CHAIR,
         .name = LANGUAGE_STRING(
             "SMALL CHAIR",
+            "SEDIA PICCOLA",
             DECORNAME_SMALL_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -159,6 +170,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_POKEMON_CHAIR,
         .name = LANGUAGE_STRING(
             "POKéMON CHAIR",
+            "SEDIA POKéMON",
             DECORNAME_POKEMON_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -173,6 +185,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_HEAVY_CHAIR,
         .name = LANGUAGE_STRING(
             "HEAVY CHAIR",
+            "SEDIA PESANTE",
             DECORNAME_HEAVY_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -187,6 +200,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PRETTY_CHAIR,
         .name = LANGUAGE_STRING(
             "PRETTY CHAIR",
+            "BELLA SEDIA",
             DECORNAME_PRETTY_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -201,6 +215,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_COMFORT_CHAIR,
         .name = LANGUAGE_STRING(
             "COMFORT CHAIR",
+            "SEDIA COMODA",
             DECORNAME_COMFORT_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -215,6 +230,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RAGGED_CHAIR,
         .name = LANGUAGE_STRING(
             "RAGGED CHAIR",
+            "SEDIA GREZZA",
             DECORNAME_RAGGED_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -229,6 +245,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BRICK_CHAIR,
         .name = LANGUAGE_STRING(
             "BRICK CHAIR",
+            "SEDIA MATTONI",
             DECORNAME_BRICK_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -243,6 +260,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CAMP_CHAIR,
         .name = LANGUAGE_STRING(
             "CAMP CHAIR",
+            "SEDIA DA CAMPO",
             DECORNAME_CAMP_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -257,6 +275,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_HARD_CHAIR,
         .name = LANGUAGE_STRING(
             "HARD CHAIR",
+            "SEDIA DURA",
             DECORNAME_HARD_CHAIR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -271,6 +290,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RED_PLANT,
         .name = LANGUAGE_STRING(
             "RED PLANT",
+            "PIANTA ROSSA",
             DECORNAME_RED_PLANT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -285,6 +305,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_TROPICAL_PLANT,
         .name = LANGUAGE_STRING(
             "TROPICAL PLANT",
+            "TROPICPIANTA",
             DECORNAME_TROPICAL_PLANT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -299,6 +320,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PRETTY_FLOWERS,
         .name = LANGUAGE_STRING(
             "PRETTY FLOWERS",
+            "BEI FIORI",
             DECORNAME_PRETTY_FLOWERS),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -313,6 +335,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_COLORFUL_PLANT,
         .name = LANGUAGE_STRING(
             "COLORFUL PLANT",
+            "PIANTA COLORATA",
             DECORNAME_COLORFUL_PLANT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_2x2,
@@ -327,6 +350,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BIG_PLANT,
         .name = LANGUAGE_STRING(
             "BIG PLANT",
+            "PIANTA GRANDE",
             DECORNAME_BIG_PLANT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_2x2,
@@ -341,6 +365,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GORGEOUS_PLANT,
         .name = LANGUAGE_STRING(
             "GORGEOUS PLANT",
+            "PIANTA CHIC",
             DECORNAME_GORGEOUS_PLANT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_2x2,
@@ -355,6 +380,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RED_BRICK,
         .name = LANGUAGE_STRING(
             "RED BRICK",
+            "MATTONE ROSSO",
             DECORNAME_RED_BRICK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -369,6 +395,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_YELLOW_BRICK,
         .name = LANGUAGE_STRING(
             "YELLOW BRICK",
+            "MATTONE GIALLO",
             DECORNAME_YELLOW_BRICK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -383,6 +410,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BLUE_BRICK,
         .name = LANGUAGE_STRING(
             "BLUE BRICK",
+            "MATTONE BLU",
             DECORNAME_BLUE_BRICK),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -397,6 +425,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RED_BALLOON,
         .name = LANGUAGE_STRING(
             "RED BALLOON",
+            "PALLONE ROSSO",
             DECORNAME_RED_BALLOON),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -411,6 +440,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BLUE_BALLOON,
         .name = LANGUAGE_STRING(
             "BLUE BALLOON",
+            "PALLONE BLU",
             DECORNAME_BLUE_BALLOON),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -425,6 +455,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_YELLOW_BALLOON,
         .name = LANGUAGE_STRING(
             "YELLOW BALLOON",
+            "PALLONE GIALLO",
             DECORNAME_YELLOW_BALLOON),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -439,6 +470,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RED_TENT,
         .name = LANGUAGE_STRING(
             "RED TENT",
+            "TENDA ROSSA",
             DECORNAME_RED_TENT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -453,6 +485,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BLUE_TENT,
         .name = LANGUAGE_STRING(
             "BLUE TENT",
+            "TENDA BLU",
             DECORNAME_BLUE_TENT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -467,6 +500,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SOLID_BOARD,
         .name = LANGUAGE_STRING(
             "SOLID BOARD",
+            "ASSE SOLIDA",
             DECORNAME_SOLID_BOARD),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -481,6 +515,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SLIDE,
         .name = LANGUAGE_STRING(
             "SLIDE",
+            "SCIVOLO",
             DECORNAME_SLIDE),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_2x4,
@@ -495,6 +530,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_FENCE_LENGTH,
         .name = LANGUAGE_STRING(
             "FENCE LENGTH",
+            "BARRIERA LUNGA",
             DECORNAME_FENCE_LENGTH),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -509,6 +545,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_FENCE_WIDTH,
         .name = LANGUAGE_STRING(
             "FENCE WIDTH",
+            "BARRIERA LARGA",
             DECORNAME_FENCE_WIDTH),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -523,6 +560,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_TIRE,
         .name = LANGUAGE_STRING(
             "TIRE",
+            "CERCHIONE",
             DECORNAME_TIRE),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_2x2,
@@ -537,6 +575,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_STAND,
         .name = LANGUAGE_STRING(
             "STAND",
+            "PALCHETTO",
             DECORNAME_STAND),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_4x2,
@@ -551,6 +590,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_MUD_BALL,
         .name = LANGUAGE_STRING(
             "MUD BALL",
+            "PALLA FANGO",
             DECORNAME_MUD_BALL),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -565,6 +605,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BREAKABLE_DOOR,
         .name = LANGUAGE_STRING(
             "BREAKABLE DOOR",
+            "PORTA FRAGILE",
             DECORNAME_BREAKABLE_DOOR),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -579,6 +620,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SAND_ORNAMENT,
         .name = LANGUAGE_STRING(
             "SAND ORNAMENT",
+            "STATUA FRAGILE",
             DECORNAME_SAND_ORNAMENT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -593,6 +635,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SILVER_SHIELD,
         .name = LANGUAGE_STRING(
             "SILVER SHIELD",
+            "SCUDO ARGENTEO",
             DECORNAME_SILVER_SHIELD),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -607,6 +650,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GOLD_SHIELD,
         .name = LANGUAGE_STRING(
             "GOLD SHIELD",
+            "SCUDO AUREO",
             DECORNAME_GOLD_SHIELD),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -621,6 +665,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GLASS_ORNAMENT,
         .name = LANGUAGE_STRING(
             "GLASS ORNAMENT",
+            "STATUA VITREA",
             DECORNAME_GLASS_ORNAMENT),
         .permission = DECORPERM_BEHIND_FLOOR,
         .shape = DECORSHAPE_1x2,
@@ -634,6 +679,7 @@ const struct Decoration gDecorations[] =
     {
         .id = DECOR_TV,
         .name = LANGUAGE_STRING(
+            "TV",
             "TV",
             DECORNAME_TV),
         .permission = DECORPERM_SOLID_FLOOR,
@@ -649,6 +695,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_ROUND_TV,
         .name = LANGUAGE_STRING(
             "ROUND TV",
+            "TV ROTONDA",
             DECORNAME_ROUND_TV),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -663,6 +710,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CUTE_TV,
         .name = LANGUAGE_STRING(
             "CUTE TV",
+            "TV CARINA",
             DECORNAME_CUTE_TV),
         .permission = DECORPERM_SOLID_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -677,6 +725,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GLITTER_MAT,
         .name = LANGUAGE_STRING(
             "GLITTER MAT",
+            "TAPP. BRILLANTE",
             DECORNAME_GLITTER_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -691,6 +740,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_JUMP_MAT,
         .name = LANGUAGE_STRING(
             "JUMP MAT",
+            "TAPPETO SALTO",
             DECORNAME_JUMP_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -705,6 +755,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SPIN_MAT,
         .name = LANGUAGE_STRING(
             "SPIN MAT",
+            "TAPPETO GIRO",
             DECORNAME_SPIN_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -719,6 +770,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_C_LOW_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "C Low NOTE MAT",
+            "TAPP. DO BASSO",
             DECORNAME_C_LOW_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -733,6 +785,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_D_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "D NOTE MAT",
+            "TAPPETO RE",
             DECORNAME_D_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -747,6 +800,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_E_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "E NOTE MAT",
+            "TAPPETO MI",
             DECORNAME_E_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -761,6 +815,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_F_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "F NOTE MAT",
+            "TAPPETO FA",
             DECORNAME_F_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -775,6 +830,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_G_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "G NOTE MAT",
+            "TAPPETO SOL",
             DECORNAME_G_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -789,6 +845,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_A_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "A NOTE MAT",
+            "TAPPETO LA",
             DECORNAME_A_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -803,6 +860,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_B_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "B NOTE MAT",
+            "TAPPETO SI",
             DECORNAME_B_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -817,6 +875,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_C_HIGH_NOTE_MAT,
         .name = LANGUAGE_STRING(
             "C High NOTE MAT",
+            "TAPPETO DO ALTO",
             DECORNAME_C_HIGH_NOTE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_1x1,
@@ -831,6 +890,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SURF_MAT,
         .name = LANGUAGE_STRING(
             "SURF MAT",
+            "TAPPETO SURF",
             DECORNAME_SURF_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -845,6 +905,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_THUNDER_MAT,
         .name = LANGUAGE_STRING(
             "THUNDER MAT",
+            "TAPPETO TUONO",
             DECORNAME_THUNDER_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -859,6 +920,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_FIRE_BLAST_MAT,
         .name = LANGUAGE_STRING(
             "FIRE BLAST MAT",
+            "TAPP.FUOCOBOMBA",
             DECORNAME_FIRE_BLAST_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -873,6 +935,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_POWDER_SNOW_MAT,
         .name = LANGUAGE_STRING(
             "POWDER SNOW MAT",
+            "TAPP. POLNEVE",
             DECORNAME_POWDER_SNOW_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -887,6 +950,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_ATTRACT_MAT,
         .name = LANGUAGE_STRING(
             "ATTRACT MAT",
+            "TAPP.ATTRAZIONE",
             DECORNAME_ATTRACT_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -901,6 +965,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_FISSURE_MAT,
         .name = LANGUAGE_STRING(
             "FISSURE MAT",
+            "TAPP. ABISSO",
             DECORNAME_FISSURE_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -915,6 +980,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SPIKES_MAT,
         .name = LANGUAGE_STRING(
             "SPIKES MAT",
+            "TAPP. PUNTE",
             DECORNAME_SPIKES_MAT),
         .permission = DECORPERM_PASS_FLOOR,
         .shape = DECORSHAPE_3x3,
@@ -929,6 +995,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BALL_POSTER,
         .name = LANGUAGE_STRING(
             "BALL POSTER",
+            "POSTER BALL",
             DECORNAME_BALL_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
@@ -943,6 +1010,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GREEN_POSTER,
         .name = LANGUAGE_STRING(
             "GREEN POSTER",
+            "POSTER VERDE",
             DECORNAME_GREEN_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
@@ -957,6 +1025,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RED_POSTER,
         .name = LANGUAGE_STRING(
             "RED POSTER",
+            "POSTER ROSSO",
             DECORNAME_RED_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
@@ -971,6 +1040,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BLUE_POSTER,
         .name = LANGUAGE_STRING(
             "BLUE POSTER",
+            "POSTER BLU",
             DECORNAME_BLUE_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
@@ -985,6 +1055,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CUTE_POSTER,
         .name = LANGUAGE_STRING(
             "CUTE POSTER",
+            "POSTER CARINO",
             DECORNAME_CUTE_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_1x1,
@@ -999,6 +1070,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PIKA_POSTER,
         .name = LANGUAGE_STRING(
             "PIKA POSTER",
+            "POSTER PIKA",
             DECORNAME_PIKA_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
@@ -1013,6 +1085,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_LONG_POSTER,
         .name = LANGUAGE_STRING(
             "LONG POSTER",
+            "POSTER LUNGO",
             DECORNAME_LONG_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
@@ -1027,6 +1100,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SEA_POSTER,
         .name = LANGUAGE_STRING(
             "SEA POSTER",
+            "POSTER MARE",
             DECORNAME_SEA_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
@@ -1041,6 +1115,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SKY_POSTER,
         .name = LANGUAGE_STRING(
             "SKY POSTER",
+            "POSTER CIELO",
             DECORNAME_SKY_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
@@ -1055,6 +1130,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_KISS_POSTER,
         .name = LANGUAGE_STRING(
             "KISS POSTER",
+            "POSTER SMACK",
             DECORNAME_KISS_POSTER),
         .permission = DECORPERM_NA_WALL,
         .shape = DECORSHAPE_2x1,
@@ -1069,6 +1145,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PICHU_DOLL,
         .name = LANGUAGE_STRING(
             "PICHU DOLL",
+            "BAMBOLA PICHU",
             DECORNAME_PICHU_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1083,6 +1160,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PIKACHU_DOLL,
         .name = LANGUAGE_STRING(
             "PIKACHU DOLL",
+            "BAMBOLA PIKACHU",
             DECORNAME_PIKACHU_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1097,6 +1175,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_MARILL_DOLL,
         .name = LANGUAGE_STRING(
             "MARILL DOLL",
+            "BAMBOLA MARILL",
             DECORNAME_MARILL_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1111,6 +1190,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_TOGEPI_DOLL,
         .name = LANGUAGE_STRING(
             "TOGEPI DOLL",
+            "BAMBOLA TOGEPI",
             DECORNAME_TOGEPI_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1125,6 +1205,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CYNDAQUIL_DOLL,
         .name = LANGUAGE_STRING(
             "CYNDAQUIL DOLL",
+            "BAMB. CYNDAQUIL",
             DECORNAME_CYNDAQUIL_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1139,6 +1220,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CHIKORITA_DOLL,
         .name = LANGUAGE_STRING(
             "CHIKORITA DOLL",
+            "BAMB. CHIKORITA",
             DECORNAME_CHIKORITA_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1153,6 +1235,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_TOTODILE_DOLL,
         .name = LANGUAGE_STRING(
             "TOTODILE DOLL",
+            "BAMB. TOTODILE",
             DECORNAME_TOTODILE_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1167,6 +1250,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_JIGGLYPUFF_DOLL,
         .name = LANGUAGE_STRING(
             "JIGGLYPUFF DOLL",
+            "BAMB.JIGGLYPUFF",
             DECORNAME_JIGGLYPUFF_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1181,6 +1265,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_MEOWTH_DOLL,
         .name = LANGUAGE_STRING(
             "MEOWTH DOLL",
+            "BAMB. MEOWTH",
             DECORNAME_MEOWTH_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1195,6 +1280,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CLEFAIRY_DOLL,
         .name = LANGUAGE_STRING(
             "CLEFAIRY DOLL",
+            "BAMB. CLEFAIRY",
             DECORNAME_CLEFAIRY_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1209,6 +1295,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_DITTO_DOLL,
         .name = LANGUAGE_STRING(
             "DITTO DOLL",
+            "BAMBOLA DITTO",
             DECORNAME_DITTO_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1223,6 +1310,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SMOOCHUM_DOLL,
         .name = LANGUAGE_STRING(
             "SMOOCHUM DOLL",
+            "BAMB. SMOOCHUM",
             DECORNAME_SMOOCHUM_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1237,6 +1325,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_TREECKO_DOLL,
         .name = LANGUAGE_STRING(
             "TREECKO DOLL",
+            "BAMBOLA TREECKO",
             DECORNAME_TREECKO_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1251,6 +1340,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_TORCHIC_DOLL,
         .name = LANGUAGE_STRING(
             "TORCHIC DOLL",
+            "BAMBOLA TORCHIC",
             DECORNAME_TORCHIC_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1265,6 +1355,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_MUDKIP_DOLL,
         .name = LANGUAGE_STRING(
             "MUDKIP DOLL",
+            "BAMBOLA MUDKIP",
             DECORNAME_MUDKIP_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1279,6 +1370,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_DUSKULL_DOLL,
         .name = LANGUAGE_STRING(
             "DUSKULL DOLL",
+            "BAMBOLA DUSKULL",
             DECORNAME_DUSKULL_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1293,6 +1385,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_WYNAUT_DOLL,
         .name = LANGUAGE_STRING(
             "WYNAUT DOLL",
+            "BAMBOLA WYNAUT",
             DECORNAME_WYNAUT_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1307,6 +1400,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BALTOY_DOLL,
         .name = LANGUAGE_STRING(
             "BALTOY DOLL",
+            "BAMBOLA BALTOY",
             DECORNAME_BALTOY_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1321,6 +1415,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_KECLEON_DOLL,
         .name = LANGUAGE_STRING(
             "KECLEON DOLL",
+            "BAMBOLA KECLEON",
             DECORNAME_KECLEON_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1335,6 +1430,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_AZURILL_DOLL,
         .name = LANGUAGE_STRING(
             "AZURILL DOLL",
+            "BAMBOLA AZURILL",
             DECORNAME_AZURILL_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1349,6 +1445,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SKITTY_DOLL,
         .name = LANGUAGE_STRING(
             "SKITTY DOLL",
+            "BAMBOLA SKITTY",
             DECORNAME_SKITTY_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1363,6 +1460,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SWABLU_DOLL,
         .name = LANGUAGE_STRING(
             "SWABLU DOLL",
+            "BAMBOLA SWABLU",
             DECORNAME_SWABLU_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1377,6 +1475,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GULPIN_DOLL,
         .name = LANGUAGE_STRING(
             "GULPIN DOLL",
+            "BAMBOLA GULPIN",
             DECORNAME_GULPIN_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1391,6 +1490,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_LOTAD_DOLL,
         .name = LANGUAGE_STRING(
             "LOTAD DOLL",
+            "BAMBOLA LOTAD",
             DECORNAME_LOTAD_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1405,6 +1505,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SEEDOT_DOLL,
         .name = LANGUAGE_STRING(
             "SEEDOT DOLL",
+            "BAMBOLA SEEDOT",
             DECORNAME_SEEDOT_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1419,6 +1520,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_PIKA_CUSHION,
         .name = LANGUAGE_STRING(
             "PIKA CUSHION",
+            "CUSCINO PIKA",
             DECORNAME_PIKA_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1433,6 +1535,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_ROUND_CUSHION,
         .name = LANGUAGE_STRING(
             "ROUND CUSHION",
+            "CUSCINO ROTONDO",
             DECORNAME_ROUND_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1447,6 +1550,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_KISS_CUSHION,
         .name = LANGUAGE_STRING(
             "KISS CUSHION",
+            "CUSCINO SMACK",
             DECORNAME_KISS_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1461,6 +1565,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_ZIGZAG_CUSHION,
         .name = LANGUAGE_STRING(
             "ZIGZAG CUSHION",
+            "CUSCINO ZIGZAG",
             DECORNAME_ZIGZAG_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1475,6 +1580,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SPIN_CUSHION,
         .name = LANGUAGE_STRING(
             "SPIN CUSHION",
+            "CUSCINO GIRO",
             DECORNAME_SPIN_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1489,6 +1595,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_DIAMOND_CUSHION,
         .name = LANGUAGE_STRING(
             "DIAMOND CUSHION",
+            "CUSC. DIAMANTE",
             DECORNAME_DIAMOND_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1503,6 +1610,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BALL_CUSHION,
         .name = LANGUAGE_STRING(
             "BALL CUSHION",
+            "CUSCINO BALL",
             DECORNAME_BALL_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1517,6 +1625,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_GRASS_CUSHION,
         .name = LANGUAGE_STRING(
             "GRASS CUSHION",
+            "CUSCINO ERBA",
             DECORNAME_GRASS_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1531,6 +1640,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_FIRE_CUSHION,
         .name = LANGUAGE_STRING(
             "FIRE CUSHION",
+            "CUSCINO FUOCO",
             DECORNAME_FIRE_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1545,6 +1655,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_WATER_CUSHION,
         .name = LANGUAGE_STRING(
             "WATER CUSHION",
+            "CUSCINO ACQUA",
             DECORNAME_WATER_CUSHION),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x1,
@@ -1559,6 +1670,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_SNORLAX_DOLL,
         .name = LANGUAGE_STRING(
             "SNORLAX DOLL",
+            "BAMBOLA SNORLAX",
             DECORNAME_SNORLAX_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1573,6 +1685,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_RHYDON_DOLL,
         .name = LANGUAGE_STRING(
             "RHYDON DOLL",
+            "BAMBOLA RHYDON",
             DECORNAME_RHYDON_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1587,6 +1700,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_LAPRAS_DOLL,
         .name = LANGUAGE_STRING(
             "LAPRAS DOLL",
+            "BAMBOLA LAPRAS",
             DECORNAME_LAPRAS_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1601,6 +1715,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_VENUSAUR_DOLL,
         .name = LANGUAGE_STRING(
             "VENUSAUR DOLL",
+            "BAMB. VENUSAUR",
             DECORNAME_VENUSAUR_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1615,6 +1730,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_CHARIZARD_DOLL,
         .name = LANGUAGE_STRING(
             "CHARIZARD DOLL",
+            "BAMB. CHARIZARD",
             DECORNAME_CHARIZARD_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1629,6 +1745,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_BLASTOISE_DOLL,
         .name = LANGUAGE_STRING(
             "BLASTOISE DOLL",
+            "BAMB. BLASTOISE",
             DECORNAME_BLASTOISE_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1643,6 +1760,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_WAILMER_DOLL,
         .name = LANGUAGE_STRING(
             "WAILMER DOLL",
+            "BAMB. WAILMER",
             DECORNAME_WAILMER_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1657,6 +1775,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_REGIROCK_DOLL,
         .name = LANGUAGE_STRING(
             "REGIROCK DOLL",
+            "BAMB. REGIROCK",
             DECORNAME_REGIROCK_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1671,6 +1790,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_REGICE_DOLL,
         .name = LANGUAGE_STRING(
             "REGICE DOLL",
+            "BAMBOLA REGICE",
             DECORNAME_REGICE_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,
@@ -1685,6 +1805,7 @@ const struct Decoration gDecorations[] =
         .id = DECOR_REGISTEEL_DOLL,
         .name = LANGUAGE_STRING(
             "REGISTEEL DOLL",
+            "BAMB. REGISTEEL",
             DECORNAME_REGISTEEL_DOLL),
         .permission = DECORPERM_SPRITE,
         .shape = DECORSHAPE_1x2,

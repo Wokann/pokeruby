@@ -56,12 +56,12 @@ gLinkErrorOccurred:
 gLinkDebugFlags:
 	.space 0x4
 	.space 0x4
-#ifdef GERMAN
+#ifndef ENGLISH
 	.align 2
-gGermanDeferredBlockRequestType:
+gDeferredBlockRequestType:
 	.space 0x4
 	.align 2
-gGermanBlockRequestState:
+gBlockRequestState:
 	.space 0x4
 #endif
 	.align 2

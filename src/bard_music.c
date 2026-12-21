@@ -60,59 +60,61 @@ static const s16 *const sPitchTables[NUM_BARD_PITCH_TABLES_PER_SIZE * 7] = {
     sPitch6_0, sPitch6_1, sPitch6_2, sPitch6_3, sPitch6_4,
     sPitch7_0, sPitch7_1, sPitch7_2, sPitch7_3, sPitch7_4
 };
+#define PHONEME_LENGTH_OFFSET LANG_VAL(0, 9, 0)
+
 static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
-    [PHONEME_ID(PH_TRAP_BLEND)] = 9,
-    [PHONEME_ID(PH_TRAP_HELD)] = 22,
-    [PHONEME_ID(PH_TRAP_SOLO)] = 15,
-    [PHONEME_ID(PH_FACE_BLEND)] = 16,
-    [PHONEME_ID(PH_FACE_HELD)] = 39,
-    [PHONEME_ID(PH_FACE_SOLO)] = 21,
-    [PHONEME_ID(PH_CLOTH_BLEND)] = 9,
-    [PHONEME_ID(PH_CLOTH_HELD)] = 30,
-    [PHONEME_ID(PH_CLOTH_SOLO)] = 24,
-    [PHONEME_ID(PH_DRESS_BLEND)] = 15,
-    [PHONEME_ID(PH_DRESS_HELD)] = 25,
-    [PHONEME_ID(PH_DRESS_SOLO)] = 12,
-    [PHONEME_ID(PH_FLEECE_BLEND)] = 22,
-    [PHONEME_ID(PH_FLEECE_HELD)] = 45,
-    [PHONEME_ID(PH_FLEECE_SOLO)] = 24,
-    [PHONEME_ID(PH_KIT_BLEND)] = 15,
-    [PHONEME_ID(PH_KIT_HELD)] = 40,
-    [PHONEME_ID(PH_KIT_SOLO)] = 9,
-    [PHONEME_ID(PH_PRICE_BLEND)] = 21,
-    [PHONEME_ID(PH_PRICE_HELD)] = 42,
-    [PHONEME_ID(PH_PRICE_SOLO)] = 18,
-    [PHONEME_ID(PH_LOT_BLEND)] = 9,
-    [PHONEME_ID(PH_LOT_HELD)] = 22,
-    [PHONEME_ID(PH_LOT_SOLO)] = 15,
-    [PHONEME_ID(PH_GOAT_BLEND)] = 27,
-    [PHONEME_ID(PH_GOAT_HELD)] = 48,
-    [PHONEME_ID(PH_GOAT_SOLO)] = 18,
-    [PHONEME_ID(PH_THOUGHT_BLEND)] = 27,
-    [PHONEME_ID(PH_THOUGHT_HELD)] = 33,
-    [PHONEME_ID(PH_THOUGHT_SOLO)] = 24,
-    [PHONEME_ID(PH_CHOICE_BLEND)] = 25,
-    [PHONEME_ID(PH_CHOICE_HELD)] = 39,
-    [PHONEME_ID(PH_CHOICE_SOLO)] = 19,
-    [PHONEME_ID(PH_MOUTH_BLEND)] = 16,
-    [PHONEME_ID(PH_MOUTH_HELD)] = 54,
-    [PHONEME_ID(PH_MOUTH_SOLO)] = 18,
-    [PHONEME_ID(PH_FOOT_BLEND)] = 9,
-    [PHONEME_ID(PH_FOOT_HELD)] = 45,
-    [PHONEME_ID(PH_FOOT_SOLO)] = 15,
-    [PHONEME_ID(PH_GOOSE_BLEND)] = 12,
-    [PHONEME_ID(PH_GOOSE_HELD)] = 39,
-    [PHONEME_ID(PH_GOOSE_SOLO)] = 23,
-    [PHONEME_ID(PH_STRUT_BLEND)] = 5,
-    [PHONEME_ID(PH_STRUT_HELD)] = 45,
-    [PHONEME_ID(PH_STRUT_SOLO)] = 12,
-    [PHONEME_ID(PH_CURE_BLEND)] = 21,
-    [PHONEME_ID(PH_CURE_HELD)] = 48,
-    [PHONEME_ID(PH_CURE_SOLO)] = 12,
-    [PHONEME_ID(PH_NURSE_BLEND)] = 21,
-    [PHONEME_ID(PH_NURSE_HELD)] = 69,
-    [PHONEME_ID(PH_NURSE_SOLO)] = 18,
-    [NUM_PHONEME_SONGS] = 15, // This is the length that will be used by PREV_BARD_SOUND to hold the previous phoneme sound.
+    [PHONEME_ID(PH_TRAP_BLEND)] = 9 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_TRAP_HELD)] = 22 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_TRAP_SOLO)] = 15 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FACE_BLEND)] = 16 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FACE_HELD)] = 39 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FACE_SOLO)] = 21 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CLOTH_BLEND)] = 9 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CLOTH_HELD)] = 30 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CLOTH_SOLO)] = 24 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_DRESS_BLEND)] = 15 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_DRESS_HELD)] = 25 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_DRESS_SOLO)] = 12 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FLEECE_BLEND)] = 22 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FLEECE_HELD)] = 45 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FLEECE_SOLO)] = 24 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_KIT_BLEND)] = 15 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_KIT_HELD)] = 40 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_KIT_SOLO)] = 9 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_PRICE_BLEND)] = 21 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_PRICE_HELD)] = 42 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_PRICE_SOLO)] = 18 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_LOT_BLEND)] = 9 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_LOT_HELD)] = 22 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_LOT_SOLO)] = 15 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_GOAT_BLEND)] = 27 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_GOAT_HELD)] = 48 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_GOAT_SOLO)] = 18 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_THOUGHT_BLEND)] = 27 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_THOUGHT_HELD)] = 33 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_THOUGHT_SOLO)] = 24 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CHOICE_BLEND)] = 25 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CHOICE_HELD)] = 39 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CHOICE_SOLO)] = 19 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_MOUTH_BLEND)] = 16 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_MOUTH_HELD)] = 54 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_MOUTH_SOLO)] = 18 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FOOT_BLEND)] = 9 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FOOT_HELD)] = 45 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_FOOT_SOLO)] = 15 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_GOOSE_BLEND)] = 12 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_GOOSE_HELD)] = 39 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_GOOSE_SOLO)] = 23 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_STRUT_BLEND)] = 5 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_STRUT_HELD)] = 45 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_STRUT_SOLO)] = 12 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CURE_BLEND)] = 21 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CURE_HELD)] = 48 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_CURE_SOLO)] = 12 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_NURSE_BLEND)] = 21 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_NURSE_HELD)] = 69 + PHONEME_LENGTH_OFFSET,
+    [PHONEME_ID(PH_NURSE_SOLO)] = 18 + PHONEME_LENGTH_OFFSET,
+    [NUM_PHONEME_SONGS] = 15 + PHONEME_LENGTH_OFFSET, // This is the length that will be used by PREV_BARD_SOUND to hold the previous phoneme sound.
 };
 // Indicates that the previous sound should be held.
 #define PREV_BARD_SOUND { .songId = NUM_PHONEME_SONGS }
@@ -142,6 +144,28 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 #include "data/bard_music/german/moves.h"
 #include "data/bard_music/german/trendysaying.h"
 #include "data/bard_music/german/pokemon_2.h"
+#elif ITALIAN
+#include "data/bard_music/italian/pokemon.h"
+#include "data/bard_music/italian/trainer.h"
+#include "data/bard_music/italian/status.h"
+#include "data/bard_music/italian/battle.h"
+#include "data/bard_music/italian/greetings.h"
+#include "data/bard_music/italian/people.h"
+#include "data/bard_music/italian/voices.h"
+#include "data/bard_music/italian/speech.h"
+#include "data/bard_music/italian/endings.h"
+#include "data/bard_music/italian/feelings.h"
+#include "data/bard_music/italian/conditions.h"
+#include "data/bard_music/italian/actions.h"
+#include "data/bard_music/italian/lifestyle.h"
+#include "data/bard_music/italian/hobbies.h"
+#include "data/bard_music/italian/time.h"
+#include "data/bard_music/italian/misc.h"
+#include "data/bard_music/italian/adjectives.h"
+#include "data/bard_music/italian/events.h"
+#include "data/bard_music/italian/moves.h"
+#include "data/bard_music/italian/trendysaying.h"
+#include "data/bard_music/italian/pokemon_2.h"
 #else
 #include "data/bard_music/pokemon.h"
 #include "data/bard_music/trainer.h"
@@ -199,7 +223,7 @@ static s16 GetWordPitch(int tableIndex, int pitchIndex)
 const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 {
     const struct BardSoundTemplate (*sounds)[MAX_BARD_SOUNDS_PER_WORD] = sBardSoundTemplatesTable[group];
-#if GERMAN
+#ifndef ENGLISH
     u32 index = GetEasyChatWordIndexInGroup(group, word);
 
     return sounds[index];

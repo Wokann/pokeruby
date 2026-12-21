@@ -153,6 +153,12 @@ const struct BagPocket gBagPockets[POCKETS_COUNT] =
     [KEYITEMS_POCKET]  = {gSaveBlock1.bagPocket_KeyItems, BAG_KEYITEMS_COUNT},
 };
 
+#if GERMAN
+#define KEY_ITEM_NAME_WIDTH 99
+#else
+#define KEY_ITEM_NAME_WIDTH 96
+#endif
+
 static void ItemMenu_UseOutOfBattle(u8);
 static void ItemMenu_Toss(u8);
 static void ItemMenu_Cancel(u8);
@@ -1181,7 +1187,7 @@ static void PrintKeyItemRows(u16 taskId, int topItemOffset, int bottomItemOffset
         y = i * 2 + 2;
         text = gStringVar1;
         text = SetBagHighlightedItemTextColor(taskId, text, i);
-        AlignStringInMenuWindow(text, GetItemName(gCurrentBagPocketItemSlots[slot].itemId), LANG_VAL(0x60, 0x63), 0);
+        AlignStringInMenuWindow(text, GetItemName(gCurrentBagPocketItemSlots[slot].itemId), KEY_ITEM_NAME_WIDTH, 0);
         Menu_PrintText(gStringVar1, 14, y);
         if (sDrawRegisteredIconDuringPocketSwitch)
         {

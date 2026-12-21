@@ -43,7 +43,7 @@ const u16 gMetatileAttributes_Sootopolis[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_InsideBuilding[] = INCBIN_U16("data/tilesets/primary/building/metatiles.bin");
 const u16 gMetatileAttributes_InsideBuilding[] = INCBIN_U16("data/tilesets/primary/building/metatile_attributes.bin");
 
-#if GERMAN
+#if GERMAN || ITALIAN
 const u16 gMetatiles_Shop[] = INCBIN_U16("data/tilesets/secondary/shop/german/metatiles.bin");
 #else
 const u16 gMetatiles_Shop[] = INCBIN_U16("data/tilesets/secondary/shop/metatiles.bin");

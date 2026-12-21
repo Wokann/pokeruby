@@ -7,17 +7,36 @@
 #include "ewram.h"
 #include "constants/trainers.h"
 
-#if GERMAN
+#include "battle_message.h"
+#include "battle_setup.h"
+#include "constants/characters.h"
+#include "constants/battle_string_ids.h"
+#include "string_util.h"
+#include "strings.h"
 
-const u8 *GetGermanSchoolKidTrainerClassName(u8 gender)
+#if !ENGLISH
+
+const u8 *GetLocalizedSchoolKidTrainerClassName(u8 gender)
 {
+#if ITALIAN
+    const u8 *name;
+    if (gender == MALE)
+    {
+        gender = TRAINER_CLASS_SCHOOL_KID;
+        name = gTrainerClassNames[gender];
+    }
+    else
+        name = gText_TrainerClassSchoolKidFemale;
+    return name;
+#else
     if (gender)
         gender++;
     gender = TRAINER_CLASS_SCHOOL_KID;
     return gTrainerClassNames[gender];
+#endif
 }
 
-const u8 *GetGermanRivalTrainerClassName(u8 gender)
+const u8 *GetLocalizedRivalTrainerClassName(u8 gender)
 {
     if (gender)
         gender++;
@@ -25,15 +44,27 @@ const u8 *GetGermanRivalTrainerClassName(u8 gender)
     return gTrainerClassNames[gender];
 }
 
-const u8 *GetGermanLeaderTrainerClassName(u8 gender)
+const u8 *GetLocalizedLeaderTrainerClassName(u8 gender)
 {
+#if ITALIAN
+    const u8 *name;
+    if (gender == MALE)
+    {
+        gender = TRAINER_CLASS_LEADER;
+        name = gTrainerClassNames[gender];
+    }
+    else
+        name = gText_TrainerClassLeaderPair;
+    return name;
+#else
     if (gender)
         gender++;
     gender = TRAINER_CLASS_LEADER;
     return gTrainerClassNames[gender];
+#endif
 }
 
-const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
+const u8 *GetLocalizedTrainerClassName(s32 trainerSource, u32 trainerId)
 {
     const u8 *name;
     u8 trainerClass, facilityClass, genderOrMusicId;
@@ -44,7 +75,7 @@ const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
         trainerClass = GetSecretBaseTrainerClass();
         genderOrMusicId = eSecretBaseRecord->gender;
         if (trainerClass == TRAINER_CLASS_SCHOOL_KID)
-            name = GetGermanSchoolKidTrainerClassName(genderOrMusicId);
+            name = GetLocalizedSchoolKidTrainerClassName(genderOrMusicId);
         else
             name = gTrainerClassNames[trainerClass];
         break;
@@ -52,9 +83,9 @@ const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
         facilityClass = GetBattleTowerTrainerFacilityClass();
         trainerClass = GetBattleTowerOpponentClass();
         if (facilityClass == FACILITY_CLASS_SCHOOL_KID_F)
-            name = GetGermanSchoolKidTrainerClassName(FEMALE);
+            name = GetLocalizedSchoolKidTrainerClassName(FEMALE);
         else if (facilityClass == FACILITY_CLASS_MAY_1 || facilityClass == FACILITY_CLASS_MAY_2 || facilityClass == FACILITY_CLASS_MAY_3)
-            name = GetGermanRivalTrainerClassName(FEMALE);
+            name = GetLocalizedRivalTrainerClassName(FEMALE);
         else
             name = gTrainerClassNames[trainerClass];
         break;
@@ -62,9 +93,9 @@ const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
         facilityClass = GetEreaderTrainerFacilityClass();
         trainerClass = GetEreaderTrainerClassId();
         if (facilityClass == FACILITY_CLASS_SCHOOL_KID_F)
-            name = GetGermanSchoolKidTrainerClassName(FEMALE);
+            name = GetLocalizedSchoolKidTrainerClassName(FEMALE);
         else if (facilityClass == FACILITY_CLASS_MAY_1 || facilityClass == FACILITY_CLASS_MAY_2 || facilityClass == FACILITY_CLASS_MAY_3)
-            name = GetGermanRivalTrainerClassName(FEMALE);
+            name = GetLocalizedRivalTrainerClassName(FEMALE);
         else
             name = gTrainerClassNames[trainerClass];
         break;
@@ -72,16 +103,16 @@ const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
         trainerClass = gTrainers[trainerId].trainerClass;
         genderOrMusicId = GetTrainerEncounterMusicId(trainerId);
         if (trainerClass == TRAINER_CLASS_SCHOOL_KID)
-            name = GetGermanSchoolKidTrainerClassName(genderOrMusicId);
+            name = GetLocalizedSchoolKidTrainerClassName(genderOrMusicId);
         else if (trainerClass == TRAINER_CLASS_RIVAL && genderOrMusicId == TRAINER_ENCOUNTER_MUSIC_FEMALE)
-            name = GetGermanRivalTrainerClassName(FEMALE);
+            name = GetLocalizedRivalTrainerClassName(FEMALE);
         else if (trainerClass == TRAINER_CLASS_LEADER)
         {
             if (gTrainers[trainerId].doubleBattle == TRUE)
                 genderOrMusicId = FEMALE;
             else
                 genderOrMusicId = MALE;
-            name = GetGermanLeaderTrainerClassName(genderOrMusicId);
+            name = GetLocalizedLeaderTrainerClassName(genderOrMusicId);
         }
         else
             name = gTrainerClassNames[trainerClass];
@@ -90,7 +121,8 @@ const u8 *GetGermanTrainerClassName(s32 trainerSource, u32 trainerId)
     return name;
 }
 
-const u8 *GetGermanBattleString(u32 unusedStringId, const u8 *battleString)
+
+const u8 *GetLocalizedBattleString(u16 stringId, const u8 *battleString)
 {
     return battleString;
 }

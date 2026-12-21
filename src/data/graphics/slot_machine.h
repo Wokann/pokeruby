@@ -23,7 +23,11 @@ const u8 gSlotMachineReelSymbol3Tiles[] = INCGFX_U8("graphics/slot_machine/reel_
 const u8 gSlotMachineReelSymbol4Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/4.png", ".4bpp");
 const u8 gSlotMachineReelSymbol5Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/5.png", ".4bpp");
 const u8 gSlotMachineReelSymbol6Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/6.png", ".4bpp");
+#if ITALIAN
+const u8 gSlotMachineReelSymbol7Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/italian/7.png", ".4bpp");
+#else
 const u8 gSlotMachineReelSymbol7Tiles[] = INCGFX_U8("graphics/slot_machine/reel_symbols/7.png", ".4bpp");
+#endif
 
 const u8 gSlotMachineNumber0Tiles[] = INCGFX_U8("graphics/slot_machine/numbers/0.png", ".4bpp");
 const u8 gSlotMachineNumber1Tiles[] = INCGFX_U8("graphics/slot_machine/numbers/1.png", ".4bpp");

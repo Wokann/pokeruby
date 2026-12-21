@@ -22,11 +22,11 @@
 #include "trig.h"
 #include "ewram.h"
 
-#define NUM_MON_SLIDES LANG_VAL(68, 65)
-#define LAST_PAGE LANG_VAL(PAGE_TEXT_EDITOR, PAGE_NOE_TESTING)
-#define FOREST_RIVAL_ARRIVAL_SINE_INDEX LANG_VAL(0x45, 8)
-#define CREDITS_PAGE_HOLD_FRAMES LANG_VAL(0x82, 0x8D)
-#define FOREST_RIVAL_PULL_AHEAD_DELAY LANG_VAL(499, 554)
+#define NUM_MON_SLIDES LANG_VAL(68, 65, 65)
+#define LAST_PAGE LANG_VAL(PAGE_TEXT_EDITOR, PAGE_NOE_TESTING, PAGE_NOE_TESTING)
+#define FOREST_RIVAL_ARRIVAL_SINE_INDEX LANG_VAL(0x45, 8, 8)
+#define CREDITS_PAGE_HOLD_FRAMES LANG_VAL(0x82, 0x8D, 0x8D)
+#define FOREST_RIVAL_PULL_AHEAD_DELAY LANG_VAL(499, 554, 554)
 
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
 #define COLOR_LIGHT_GREEN RGB(13, 20, 12)
@@ -143,7 +143,7 @@ static const u8 sTheEnd_LetterMap_D[] =
     1, 0x86, 0x87,
 };
 
-#ifdef GERMAN
+#if !ENGLISH
 const u8 sTheEnd_LetterMap_F[] = {
     1, 0, 0,
     1, 0xFF, 0xFF,
@@ -1316,6 +1316,15 @@ static void DrawTheEnd(u16 offset, u16 palette)
     DrawLetterMapTiles(sTheEnd_LetterMap_N, 11, 7, offset, palette);
     DrawLetterMapTiles(sTheEnd_LetterMap_D, 15, 7, offset, palette);
     DrawLetterMapTiles(sTheEnd_LetterMap_E, 19, 7, offset, palette);
+#elif ITALIAN
+    DrawLetterMapTiles(sTheEnd_LetterMap_F, 7, 7, offset, palette);
+    DrawLetterMapTiles(sTheEnd_LetterMap_I, 11, 7, offset, palette);
+    DrawLetterMapTiles(sTheEnd_LetterMap_N, 15, 7, offset, palette);
+    DrawLetterMapTiles(sTheEnd_LetterMap_E, 19, 7, offset, palette);
+#else
+    DrawLetterMapTiles(sTheEnd_LetterMap_F, 9, 7, offset, palette);
+    DrawLetterMapTiles(sTheEnd_LetterMap_I, 13, 7, offset, palette);
+    DrawLetterMapTiles(sTheEnd_LetterMap_N, 17, 7, offset, palette);
 #endif
 }
 

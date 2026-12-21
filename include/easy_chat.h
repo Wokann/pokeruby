@@ -140,7 +140,7 @@ u16 GetRandomEasyChatWordFromUnlockedGroup(u16 groupId);
 void DoEasyChatScreen(u8 type, u16 *words, MainCallback exitCallback, u8 displayedPersonType);
 void UnlockTrendySaying(u8 wordIndex);
 
-#if GERMAN
+#ifndef ENGLISH
 u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId);
 #endif
 

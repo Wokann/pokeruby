@@ -257,10 +257,14 @@ EventScript_EggHatch:: @ 81B25BC
 	releaseall
 	end
 
+.ifdef ITALIAN
+	.include "data/text/italian/day_care.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/day_care.inc"
 .else
 	.include "data/text/day_care.inc"
+.endif
 .endif
 
 @ XXX JP

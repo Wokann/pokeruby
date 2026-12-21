@@ -690,8 +690,8 @@ u8 *GetSecretBaseName(u8 *dest, u8 secretBaseIdx)
 
 #if ENGLISH
     return StringAppend(dest, gText_ApostropheSBase);
-#elif GERMAN
-    return GermanStringFormatName(dest, gText_ApostropheSBase);
+#else
+    return LocalizedStringFormatName(dest, gText_ApostropheSBase);
 #endif
 }
 

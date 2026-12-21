@@ -20,32 +20,32 @@
 #define REVISION 0
 #endif
 
-#if (ENGLISH && REVISION == 2) || (GERMAN && REVISION == 1)
+#if (ENGLISH && REVISION == 2) || (!ENGLISH && REVISION == 1)
 #define BUGFIX_BERRY
 #endif
 
-#if (ENGLISH && REVISION >= 1) || GERMAN
+#if (ENGLISH && REVISION >= 1) || !ENGLISH
 #define BUGFIX_GLYPHWIDTH
 #define BUGFIX_SAVEFAILEDSCREEN1
 #endif
 
-#if GERMAN
+#if !ENGLISH
 #define BUGFIX_SAVEFAILEDSCREEN2
 #endif
 
 // European editions of Ruby/Sapphire and all editions of Emerald have this fix.
-#if GERMAN
+#if !ENGLISH
 #define BUGFIX_TRAINERAPPROACH
 #endif
 
-#if (ENGLISH && REVISION >= 1) || GERMAN
+#if (ENGLISH && REVISION >= 1) || !ENGLISH
 #define BUGFIX_EVO_NAME
 #endif
 
 #ifdef ENGLISH
 #define UNITS_IMPERIAL
 #define CHAR_DEC_SEPARATOR CHAR_PERIOD
-#elif GERMAN
+#else
 #define UNITS_METRIC
 #define CHAR_DEC_SEPARATOR CHAR_COMMA
 #endif

@@ -430,7 +430,7 @@ static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 *
 #define LEFT_MESSAGE_X 6
 #define RIGHT_MESSAGE_X 21
 #define TILE_OFFSET_LOSS 168
-#elif GERMAN
+#else
 #define LEFT_MESSAGE_X 5
 #define RIGHT_MESSAGE_X 20
 #define TILE_OFFSET_LOSS 172

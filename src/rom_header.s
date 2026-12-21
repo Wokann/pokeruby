@@ -52,7 +52,7 @@ GPIOPortReadEnable::
 
 	.space 4
 
-@ German builds reserve 0x30 bytes before the GF ROM header.
-	.ifdef GERMAN
+@ European localizations reserve 0x30 bytes before the GF ROM header.
+	.ifndef ENGLISH
 	.space 0x30, 0xFF
 	.endif

@@ -841,6 +841,55 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_BELLOSSOM,
     }
+#elif ITALIAN
+    [INGAME_TRADE_MAKUHITA] =
+    {
+        .nickname = _("AGATA"),
+        .species = SPECIES_MAKUHITA,
+        .ivs = {5, 5, 4, 4, 4, 4},
+        .abilityNum = TRUE,
+        .otId = 49562,
+        .conditions = {5, 5, 5, 5, 30},
+        .personality = 0x9C40,
+        .heldItem = ITEM_X_ATTACK,
+        .mailNum = -1,
+        .otName = _("LEANDRO"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_SLAKOTH,
+    },
+    [INGAME_TRADE_SKITTY] =
+    {
+        .nickname = _("SKITIT"),
+        .species = SPECIES_SKITTY,
+        .ivs = {5, 4, 4, 5, 4, 4},
+        .abilityNum = FALSE,
+        .otId = 2259,
+        .conditions = {5, 5, 30, 5, 5},
+        .personality = 0x498A2E17,
+        .heldItem = ITEM_GLITTER_MAIL,
+        .mailNum = 0,
+        .otName = _("LOLA"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_PIKACHU,
+    },
+    [INGAME_TRADE_CORSOLA] =
+    {
+        .nickname = _("COROSO"),
+        .species = SPECIES_CORSOLA,
+        .ivs = {4, 4, 5, 4, 4, 5},
+        .abilityNum = TRUE,
+        .otId = 50183,
+        .conditions = {5, 30, 5, 5, 5},
+        .personality = 0x4C970B7F,
+        .heldItem = ITEM_TROPIC_MAIL,
+        .mailNum = 1,
+        .otName = _("BETTA"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_BELLOSSOM,
+    }
 #endif
 };
 
@@ -892,6 +941,30 @@ static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =
         EC_WORD_IS,
         EC_WORD_SO,
         EC_WORD_PRETTY,
+        0
+    }
+#elif ITALIAN
+    {
+        EC_WORD_THANKS,
+        EC_POKEMON(PIKACHU),
+        EC_WORD_IT,
+        EC_WORD_WITH,
+        EC_POKEMON(SKITTY),
+        EC_WORD_NOW,
+        EC_WORD_COME,
+        EC_WORD_MAGAZINE,
+        EC_EMPTY_WORD,
+        0
+    }, {
+        EC_WORD_WEREN_T,
+        EC_MOVE2(PETAL_DANCE),
+        EC_WORD_WHOM,
+        EC_WORD_LIKES,
+        EC_WORD_NITWIT,
+        EC_WORD_DON_T,
+        EC_WORD_IS,
+        EC_WORD_TO,
+        EC_WORD_ALL_RIGHT,
         0
     }
 #endif

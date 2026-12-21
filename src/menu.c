@@ -643,7 +643,7 @@ int Menu_PrintTextAndClearRemainingRows(const u8 *str, u8 left, u16 top, u8 widt
 
     if (newlineCount < height)
         Menu_BlankWindowRect(left, top + 2 * newlineCount, left + width - 1, height + top - 1);
-#elif GERMAN
+#else
     u8 lastTileOffset;
     if ((left & (TILE_WIDTH - 1)) == 0)
         lastTileOffset = (width + (TILE_WIDTH - 1)) / TILE_WIDTH - 1;
@@ -770,8 +770,8 @@ void Menu_DestroyCursor(void)
     DestroyMenuCursor();
 }
 
-#if GERMAN
-void GermanStringReplaceNamePlaceholder(u8 *buffer, u8 *name)
+#if !ENGLISH
+void LocalizedStringReplaceNamePlaceholder(u8 *buffer, u8 *name)
 {
     u8 *expanded, *src, *dest;
 
@@ -803,7 +803,7 @@ void GermanStringReplaceNamePlaceholder(u8 *buffer, u8 *name)
     }
 }
 
-u8 *GermanStringFormatName(u8 *name, const u8 *format)
+u8 *LocalizedStringFormatName(u8 *name, const u8 *format)
 {
     u32 length;
     u8 *formatBuffer;
@@ -813,7 +813,7 @@ u8 *GermanStringFormatName(u8 *name, const u8 *format)
 
     StringCopy(formatBuffer, format);
 
-    GermanStringReplaceNamePlaceholder(formatBuffer, name);
+    LocalizedStringReplaceNamePlaceholder(formatBuffer, name);
 
     return StringCopy(name, formatBuffer);
 }

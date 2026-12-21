@@ -897,9 +897,9 @@ void InitBattlerHealthboxCoords(u8 battler)
     UpdateSpritePos(gHealthboxSpriteIds[battler], x, y);
 }
 
-#if ENGLISH
+#if !GERMAN
 #define CHAR_LV_SEPARATOR CHAR_COLON
-#elif GERMAN
+#else
 #define CHAR_LV_SEPARATOR CHAR_PERIOD
 #endif
 
@@ -1956,10 +1956,10 @@ static u8 GetStatusIconForBattlerId(u8 statusElementId, u8 battler)
     StringAppend(textOrGfxPtr, BattleText_HighlightRed);
     status = GetBattlerPosition(gSprites[healthboxSpriteId].hMain_Battler);
     textOrGfxPtr = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180];
-    numTiles = 5;
+    numTiles = LANG_VAL(5, 6, 5);
     RenderTextHandleBold(textOrGfxPtr, gDisplayedStringBattle);
     textOrGfxPtr = &eBattleInterfaceGfxBuffer[0x520 + status * 0x180 + 32];
-    for (i = 6; i < 6 + numTiles; i++)
+    for (i = LANG_VAL(6, 5, 6); i < LANG_VAL(6, 5, 6) + numTiles; i++)
     {
         CpuCopy32(textOrGfxPtr, OBJ_VRAM0 + (gSprites[healthboxSpriteId].oam.tileNum + 0x18 + (i % 8) + (i / 8 * 64)) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
         textOrGfxPtr += 64;

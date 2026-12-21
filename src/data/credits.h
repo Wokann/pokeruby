@@ -52,7 +52,7 @@ enum
     PAGE_NOA_TESTING,
     PAGE_BRAILLE_CODE_CHECK_1,
     PAGE_BRAILLE_CODE_CHECK_2,
-#elif GERMAN
+#else
     PAGE_NOE_TESTING,
     PAGE_BRAILLE_CODE_CHECK_1,
 #endif
@@ -63,11 +63,11 @@ enum
     PAGE_COUNT
 };
 
-#if GERMAN
-static const u8 sCreditsText_PkmnRubyVersion[] = _("POKéMON RUBIN-EDITION");
-static const u8 sCreditsText_PkmnSapphireVersion[] = _("POKéMON SAPHIR-EDITION");
+#if !ENGLISH
+static const u8 sCreditsText_PkmnRubyVersion[] = LANGUAGE_STRING("", "POKéMON VERSIONE RUBINO", "POKéMON RUBIN-EDITION");
+static const u8 sCreditsText_PkmnSapphireVersion[] = LANGUAGE_STRING("", "POKéMON VERSIONE ZAFFIRO", "POKéMON SAPHIR-EDITION");
 #endif
-static const u8 sCreditsText_Credits[] = _("{PALETTE 9}Credits");
+static const u8 sCreditsText_Credits[] = LANGUAGE_STRING("{PALETTE 9}Credits", "{PALETTE 9}Riconoscimenti", "{PALETTE 9}Credits");
 static const u8 sCreditsText_ExecutiveDirector[] = _("{PALETTE 9}Executive Director");
 static const u8 sCreditsText_Director[] = _("{PALETTE 9}Director");
 static const u8 sCreditsText_ArtDirector[] = _("{PALETTE 9}Art Director");
@@ -98,8 +98,8 @@ static const u8 sCreditsText_ExecProducers[] = _("{PALETTE 9}Executive Producers
 static const u8 sCreditsText_InfoSupervisors[] = _("{PALETTE 9}Information Supervisors");
 static const u8 sCreditsText_TaskManagers[] = _("{PALETTE 9}Task Managers");
 static const u8 sCreditsText_BrailleCodeCheck[] = _("{PALETTE 9}Braille Code Check");
-#if GERMAN
-static const u8 sCreditsText_GermanVersionCoordinators[] = _("{PALETTE 9}German Version Coordinators");
+#if !ENGLISH
+static const u8 sCreditsText_VersionCoordinators[] = LANGUAGE_STRING("", "{PALETTE 9}Italian Version Coordinators", "{PALETTE 9}German Version Coordinators");
 static const u8 sCreditsText_Translators[] = _("{PALETTE 9}Translators");
 #else
 static const u8 sCreditsText_EnglishVersion[] = _("{PALETTE 9}English Version Coordinators");
@@ -108,7 +108,7 @@ static const u8 sCreditsText_Translator[] = _("{PALETTE 9}Translator");
 static const u8 sCreditsText_ProductSupport[] = _("{PALETTE 9}Product Support");
 static const u8 sCreditsText_Artwork[] = _("{PALETTE 9}Artwork");
 static const u8 sCreditsText_TextEditor[] = _("{PALETTE 9}Text Editor");
-#if GERMAN
+#if !ENGLISH
 static const u8 sCreditsText_NOEProductTesting[] = _("{PALETTE 9}NOE Product Testing");
 #else
 static const u8 sCreditsText_NOAProductTesting[] = _("{PALETTE 9}NOA Product Testing");
@@ -195,7 +195,11 @@ static const u8 sCreditsText_SethMcMahill[] = _("Seth McMahill");
 static const u8 sCreditsText_NobOgasawara[] = _("Nob Ogasawara");
 #endif
 static const u8 sCreditsText_SouichiYamamoto[] = _("Souichi Yamamoto");
+#if ENGLISH || GERMAN
 static const u8 sCreditsText_MasanoriFunakoshi[] = _("Masanori Funakoshi");
+#else
+static const u8 sCreditsText_EmptyDesigner[] = _("");
+#endif
 #if ENGLISH
 static const u8 sCreditsText_KazuhiroFujihara[] = _("Kazuhiro Fujihara");
 #endif
@@ -217,12 +221,12 @@ static const u8 sCreditsText_AnthonyHowitt[] = _("Anthony Howitt");
 static const u8 sCreditsText_GailTilden[] = _("Gail Tilden");
 #endif
 static const u8 sCreditsText_EuropeanBlindUnion[] = _("European Blind Union");
-#if GERMAN
+#if !ENGLISH
 static const u8 sCreditsText_NaokoSaeki[] = _("Naoko Saeki");
 static const u8 sCreditsText_KayoSadahisa[] = _("Kayo Sadahisa");
-static const u8 sCreditsText_DanielSchafers[] = _("Daniel Schäfers");
-static const u8 sCreditsText_MartinaDeimel[] = _("Martina Deimel");
-static const u8 sCreditsText_AndreaJahn[] = _("Andrea Jähn");
+static const u8 sCreditsText_VersionCoordinator1[] = LANGUAGE_STRING("", "Andrea Salvi", "Daniel Schäfers");
+static const u8 sCreditsText_VersionCoordinator2[] = LANGUAGE_STRING("", "Elena Nardo", "Martina Deimel");
+static const u8 sCreditsText_VersionCoordinator3[] = LANGUAGE_STRING("", "Giovanna Prati", "Andrea Jähn");
 static const u8 sCreditsText_AngelVictoria[] = _("Ángel Victoria");
 static const u8 sCreditsText_MatthewMawer[] = _("Matthew Mawer");
 static const u8 sCreditsText_AlessioDanieli[] = _("Alessio Danieli");
@@ -251,7 +255,7 @@ static const struct CreditsEntry sCreditsEntry_PkmnVersion = {8, sCreditsText_Pk
 #endif
 static const struct CreditsEntry sCreditsEntry_Credits = {11, sCreditsText_Credits};
 static const struct CreditsEntry sCreditsEntry_ExecutiveDirector = {8, sCreditsText_ExecutiveDirector};
-#if GERMAN
+#if !ENGLISH
 static const struct CreditsEntry sCreditsEntry_Director = {12, sCreditsText_Director};
 static const struct CreditsEntry sCreditsEntry_ArtDirector = {10, sCreditsText_ArtDirector};
 static const struct CreditsEntry sCreditsEntry_BattleDirector = {10, sCreditsText_BattleDirector};
@@ -264,7 +268,7 @@ static const struct CreditsEntry sCreditsEntry_MainProgrammer = {10,  sCreditsTe
 #endif
 static const struct CreditsEntry sCreditsEntry_BattleSystemPgrms = {8, sCreditsText_BattleSystemPgrms};
 static const struct CreditsEntry sCreditsEntry_FieldSystemPgrms = {7, sCreditsText_FieldSystemPgrms};
-#if GERMAN
+#if !ENGLISH
 static const struct CreditsEntry sCreditsEntry_Programmers = {12, sCreditsText_Programmers};
 static const struct CreditsEntry sCreditsEntry_MainGraphicDesigner = {7, sCreditsText_MainGraphicDesigner};
 #else
@@ -272,7 +276,7 @@ static const struct CreditsEntry sCreditsEntry_Programmers = {12,  sCreditsText_
 static const struct CreditsEntry sCreditsEntry_MainGraphicDesigner = {7,  sCreditsText_MainGraphicDesigner};
 #endif
 static const struct CreditsEntry sCreditsEntry_PkmnGraphicDesigners = {6, sCreditsText_PkmnGraphicDesigners};
-#if GERMAN
+#if !ENGLISH
 static const struct CreditsEntry sCreditsEntry_PkmnDesigners = {10, sCreditsText_PkmnDesigners};
 static const struct CreditsEntry sCreditsEntry_MusicComposition = {13, sCreditsText_MusicComposition};
 #else
@@ -373,7 +377,7 @@ static const struct CreditsEntry sCreditsEntry_SatoshiMitsuhara = {11, sCreditsT
 static const struct CreditsEntry sCreditsEntry_JapanBrailleLibrary = {9, sCreditsText_JapanBrailleLibrary};
 static const struct CreditsEntry sCreditsEntry_TomotakaKomura = {11, sCreditsText_TomotakaKomura};
 static const struct CreditsEntry sCreditsEntry_MikikoOhashi = {11, sCreditsText_MikikoOhashi};
-#if GERMAN
+#if !ENGLISH
 static const struct CreditsEntry sCreditsEntry_Translators = {0, sCreditsText_Translators};
 #else
 static const struct CreditsEntry sCreditsEntry_EnglishVersion = {0, sCreditsText_EnglishVersion};
@@ -391,7 +395,11 @@ static const struct CreditsEntry sCreditsEntry_SethMcMahill = {0, sCreditsText_S
 static const struct CreditsEntry sCreditsEntry_NobOgasawara = {0, sCreditsText_NobOgasawara};
 #endif
 static const struct CreditsEntry sCreditsEntry_SouichiYamamoto = {0, sCreditsText_SouichiYamamoto};
+#if ENGLISH || GERMAN
 static const struct CreditsEntry sCreditsEntry_MasanoriFunakoshi = {0, sCreditsText_MasanoriFunakoshi};
+#else
+static const struct CreditsEntry sCreditsEntry_MasanoriFunakoshi = {0, sCreditsText_EmptyDesigner};
+#endif
 #if ENGLISH
 static const struct CreditsEntry sCreditsEntry_KazuhiroFujihara = {0, sCreditsText_KazuhiroFujihara};
 #endif
@@ -413,7 +421,7 @@ static const struct CreditsEntry sCreditsEntry_AnthonyHowitt = {0, sCreditsText_
 static const struct CreditsEntry sCreditsEntry_GailTilden = {0, sCreditsText_GailTilden};
 #endif
 static const struct CreditsEntry sCreditsEntry_EuropeanBlindUnion = {0, sCreditsText_EuropeanBlindUnion};
-#if GERMAN
+#if !ENGLISH
 #ifdef SAPPHIRE
 static const struct CreditsEntry sCreditsEntry_PkmnVersion = {0, sCreditsText_PkmnSapphireVersion};
 #else
@@ -422,10 +430,10 @@ static const struct CreditsEntry sCreditsEntry_PkmnVersion = {0, sCreditsText_Pk
 static const struct CreditsEntry sCreditsEntry_NOEProductTesting = {0, sCreditsText_NOEProductTesting};
 static const struct CreditsEntry sCreditsEntry_NaokoSaeki = {0, sCreditsText_NaokoSaeki};
 static const struct CreditsEntry sCreditsEntry_KayoSadahisa = {0, sCreditsText_KayoSadahisa};
-static const struct CreditsEntry sCreditsEntry_GermanVersionCoordinators = {0, sCreditsText_GermanVersionCoordinators};
-static const struct CreditsEntry sCreditsEntry_DanielSchafers = {0, sCreditsText_DanielSchafers};
-static const struct CreditsEntry sCreditsEntry_MartinaDeimel = {0, sCreditsText_MartinaDeimel};
-static const struct CreditsEntry sCreditsEntry_AndreaJahn = {0, sCreditsText_AndreaJahn};
+static const struct CreditsEntry sCreditsEntry_VersionCoordinators = {0, sCreditsText_VersionCoordinators};
+static const struct CreditsEntry sCreditsEntry_VersionCoordinator1 = {0, sCreditsText_VersionCoordinator1};
+static const struct CreditsEntry sCreditsEntry_VersionCoordinator2 = {0, sCreditsText_VersionCoordinator2};
+static const struct CreditsEntry sCreditsEntry_VersionCoordinator3 = {0, sCreditsText_VersionCoordinator3};
 static const struct CreditsEntry sCreditsEntry_AngelVictoria = {0, sCreditsText_AngelVictoria};
 static const struct CreditsEntry sCreditsEntry_MatthewMawer = {0, sCreditsText_MatthewMawer};
 static const struct CreditsEntry sCreditsEntry_AlessioDanieli = {0, sCreditsText_AlessioDanieli};
@@ -720,9 +728,9 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         _,
         _,
     },
-#if GERMAN
+#if !ENGLISH
     [PAGE_TRANSLATION_COORDINATOR] = {
-        &sCreditsEntry_GermanVersionCoordinators,
+        &sCreditsEntry_VersionCoordinators,
         &sCreditsEntry_HiroyukiUesugi,
         &sCreditsEntry_KayoSadahisa,
         _,
@@ -730,9 +738,9 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
     },
     [PAGE_TRANSLATORS] = {
         &sCreditsEntry_Translators,
-        &sCreditsEntry_DanielSchafers,
-        &sCreditsEntry_MartinaDeimel,
-        &sCreditsEntry_AndreaJahn,
+        &sCreditsEntry_VersionCoordinator1,
+        &sCreditsEntry_VersionCoordinator2,
+        &sCreditsEntry_VersionCoordinator3,
         _,
     },
     [PAGE_PROGRAMMERS] = {
@@ -772,7 +780,7 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         _,
         _,
     },
-#if GERMAN
+#if !ENGLISH
     [PAGE_PRODUCT_SUPPORT] = {
         &sCreditsEntry_ProductSupport,
         &sCreditsEntry_KimikoNakamichi,

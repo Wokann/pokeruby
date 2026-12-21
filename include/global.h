@@ -38,12 +38,15 @@
 #define INCBIN_S32  INCBIN
 #endif // IDE support
 
-#if GERMAN
-#define LANG_VAL(_english, _german) (_german)
-#define LANGUAGE_STRING(_english, _german) _(_german)
-#else // ENGLISH
-#define LANG_VAL(_english, _german) (_english)
-#define LANGUAGE_STRING(_english, _german) _(_english)
+#if ITALIAN
+#define LANG_VAL(_english, _italian, _german) (_italian)
+#define LANGUAGE_STRING(_english, _italian, _german) _(_italian)
+#elif GERMAN
+#define LANG_VAL(_english, _italian, _german) (_german)
+#define LANGUAGE_STRING(_english, _italian, _german) _(_german)
+#else //ENGLISH
+#define LANG_VAL(_english, _italian, _german) (_english)
+#define LANGUAGE_STRING(_english, _italian, _german) _(_english)
 #endif
 
 // For debug menu translations.

@@ -39,6 +39,8 @@
 #include "data/battle_tower/trainers.h"
 #elif GERMAN
 #include "data/battle_tower/trainers_de.h"
+#elif ITALIAN
+#include "data/battle_tower/trainers_it.h"
 #endif
 
 static const u16 sBattleTowerHeldItems[] =
@@ -1586,7 +1588,7 @@ void TryHideBattleTowerReporter(void)
     }
 }
 
-#if GERMAN
+#if !ENGLISH
 u8 GetBattleTowerTrainerFacilityClass(void)
 {
     if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)

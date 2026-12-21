@@ -273,17 +273,17 @@ extern void (*gLinkCallback)(void);
 extern u8 gShouldAdvanceLinkState;
 extern u16 gLinkTestBlockChecksums[MAX_LINK_PLAYERS];
 extern u8 gBlockRequestType;
-#if GERMAN
+#if !ENGLISH
 enum
 {
-    GERMAN_BLOCK_REQ_INACTIVE,
-    GERMAN_BLOCK_REQ_ARMED,
-    GERMAN_BLOCK_REQ_PENDING,
-    GERMAN_BLOCK_REQ_CATEGORY_READY,
+    BLOCK_REQ_INACTIVE,
+    BLOCK_REQ_ARMED,
+    BLOCK_REQ_PENDING,
+    BLOCK_REQ_CATEGORY_READY,
 };
 
-extern u8 gGermanDeferredBlockRequestType;
-extern u8 gGermanBlockRequestState;
+extern u8 gDeferredBlockRequestType;
+extern u8 gBlockRequestState;
 #endif
 extern u8 gLastSendQueueCount;
 extern u8 gLastRecvQueueCount;

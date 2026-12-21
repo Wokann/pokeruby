@@ -1219,8 +1219,8 @@ static void PrintNameOnCardBack(void)
 
 #if ENGLISH
     StringAppend(str, gText_PlayersTrainerCard);
-#elif GERMAN
-    GermanStringFormatName(str, gText_PlayersTrainerCard);
+#else
+    LocalizedStringFormatName(str, gText_PlayersTrainerCard);
 #endif
 
     MenuPrint_RightAligned(gStringVar1, 28, 2);
@@ -1261,7 +1261,7 @@ static void PrintLinkBattleResultsOnCard(void)
     if (sData->hasLinkResults)
     {
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleWins);
-        MenuPrint_RightAligned(buffer, 22, 7);
+        MenuPrint_RightAligned(buffer, LANG_VAL(22, 20, 22), 7);
 
         ConvertIntToDecimalStringSimple(buffer, sData->trainerCard.linkBattleLosses);
         MenuPrint_RightAligned(buffer, 28, 7);

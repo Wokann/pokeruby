@@ -302,7 +302,7 @@ const u8 gPokedexCryScreen_Tilemap[] = INCGFX_U8("graphics/pokedex/cry_screen.bi
 const u8 gPokedexSizeScreen_Tilemap[] = INCGFX_U8("graphics/pokedex/size_screen.bin", ".lz");
 #if ENGLISH
 static const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/caught_ball.png", ".4bpp.lz");
-#elif GERMAN
+#else
 extern const u8 sCaughtBall_Gfx[];
 #endif
 
@@ -630,6 +630,8 @@ const u8 gEmptySpacce_83A05F6[] = {0, 0};  // Padding, maybe?
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 #if GERMAN
 #include "data/pokemon/german/pokedex_text.h"
+#elif ITALIAN
+#include "data/pokemon/italian/pokedex_text.h"
 #else // ENGLISH
 #include "data/pokemon/pokedex_text.h"
 #endif
@@ -2817,9 +2819,11 @@ static u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId)
     return taskId;
 }
 
-#if ENGLISH
+#define MEASUREMENT_LEFT 16
+
+#if ENGLISH || ITALIAN
 #define CATEGORY_LEFT (11)
-#elif GERMAN
+#else
 #define CATEGORY_LEFT (16)
 #endif
 
@@ -2870,13 +2874,13 @@ static void Task_LoadInfoScreen(u8 taskId)
             PrintEntryScreenDexNum(sPokedexListItem->dexNum, 0xD, 3);
         PrintEntryScreenSpeciesName(sPokedexListItem->dexNum, 0x10, 3);
         Menu_PrintText(gText_5MarksPokemon, CATEGORY_LEFT, 5);
-        Menu_PrintText(gText_UnkHeight, 16, 7);
-        Menu_PrintText(gText_UnkWeight, 16, 9);
+        Menu_PrintText(gText_UnkHeight, MEASUREMENT_LEFT, 7);
+        Menu_PrintText(gText_UnkWeight, MEASUREMENT_LEFT, 9);
         if (sPokedexListItem->owned)
         {
             PrintMonCategoryText(gPokedexEntries[sPokedexListItem->dexNum].categoryName, CATEGORY_LEFT, 5);
-            PrintMonHeight(gPokedexEntries[sPokedexListItem->dexNum].height, 16, 7);
-            PrintMonWeight(gPokedexEntries[sPokedexListItem->dexNum].weight, 16, 9);
+            PrintMonHeight(gPokedexEntries[sPokedexListItem->dexNum].height, MEASUREMENT_LEFT, 7);
+            PrintMonWeight(gPokedexEntries[sPokedexListItem->dexNum].weight, MEASUREMENT_LEFT, 9);
             Menu_PrintText(gPokedexEntries[sPokedexListItem->dexNum].descriptionPage1, 2, 13);
             RS_DrawFootprint(14, 0x3FC);
         }
@@ -3589,11 +3593,11 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
             PrintEntryScreenDexNum(dexNum, 13, 3);
         PrintEntryScreenSpeciesName(dexNum, 16, 3);
         Menu_PrintText(gText_5MarksPokemon, CATEGORY_LEFT, 5);
-        Menu_PrintText(gText_UnkHeight, 16, 7);
-        Menu_PrintText(gText_UnkWeight, 16, 9);
+        Menu_PrintText(gText_UnkHeight, MEASUREMENT_LEFT, 7);
+        Menu_PrintText(gText_UnkWeight, MEASUREMENT_LEFT, 9);
         PrintMonCategoryText(gPokedexEntries[dexNum].categoryName, CATEGORY_LEFT, 5);
-        PrintMonHeight(gPokedexEntries[dexNum].height, 16, 7);
-        PrintMonWeight(gPokedexEntries[dexNum].weight, 16, 9);
+        PrintMonHeight(gPokedexEntries[dexNum].height, MEASUREMENT_LEFT, 7);
+        PrintMonWeight(gPokedexEntries[dexNum].weight, MEASUREMENT_LEFT, 9);
         Menu_PrintText(gPokedexEntries[dexNum].descriptionPage1, 2, 13);
         RS_DrawFootprint(14, 0x3FC);
         gTasks[taskId].tState++;
@@ -3998,6 +4002,17 @@ static void PrintMonCategoryText(const u8 *categoryName, u8 left, u8 top)
 {
     u8 str[32];
     u8 i;
+#if ITALIAN
+    u8 pos;
+    i = 0;
+    pos = 0;
+    while (gText_5MarksPokemon[i] != EOS && gText_5MarksPokemon[i] != CHAR_QUESTION_MARK && gText_5MarksPokemon[i] != CHAR_LEFT_PAREN)
+        str[pos++] = gText_5MarksPokemon[i++];
+    i = 0;
+    while (categoryName[i] != EOS && i < 11)
+        str[pos++] = categoryName[i++];
+    str[pos] = EOS;
+#else
 #if ENGLISH
     u8 suffixIndex;
 #endif
@@ -4012,6 +4027,7 @@ static void PrintMonCategoryText(const u8 *categoryName, u8 left, u8 top)
         str[i++] = gText_5MarksPokemon[suffixIndex++];
 #endif
     str[i] = EOS;
+#endif
     MenuPrint_AlignedToRightOfReferenceString(str, left, top, gText_5MarksPokemon);
 }
 
@@ -4052,7 +4068,7 @@ static void UNUSED PrintDecimalNum(u16 num, u8 left, u8 top)
     str[5] = EOS;
     Menu_PrintText(str, left, top);
 }
-#elif GERMAN
+#else
 static void UNUSED PrintDecimalNum(u16 num, u8 left, u8 top)
 {
     u8 buffer[8];
@@ -4469,9 +4485,9 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 t
     return resultsCount;
 }
 
-#if ENGLISH
+#if !GERMAN
 #define SEARCH_TEXT_BOX_WIDTH (208)
-#elif GERMAN
+#else
 #define SEARCH_TEXT_BOX_WIDTH (216)
 #endif
 

@@ -3,7 +3,7 @@
 
 #if ENGLISH
 #define ACTION_PROMPT_TILE_OFFSET 440
-#elif GERMAN
+#else
 #define ACTION_PROMPT_TILE_OFFSET 444
 #endif
 

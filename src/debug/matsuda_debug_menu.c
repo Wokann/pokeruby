@@ -403,7 +403,7 @@ static const u8 sMatsudaDebugSelectedContestantNamePrefix[] = _("{COLOR CYAN}{HI
 static const u8 sText_MatsudaDebugStart[] = DTR("かいし", "START");
 static const u8 sText_MatsudaDebugBack[] = DTR("もどる", "BACK");
 
-#ifdef GERMAN
+#ifndef ENGLISH
 static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP,");
 #else
 static const u8 sMatsudaDebugContestRound1PointsLabel[] = _("{COLOR MAGENTA}BP.");

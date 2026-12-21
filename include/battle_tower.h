@@ -58,7 +58,7 @@ void SetEReaderTrainerChecksum(struct BattleTowerEReaderTrainer *ereaderTrainer)
 void CopyEReaderTrainerGreeting(void);
 void TryHideBattleTowerReporter(void);
 
-#if GERMAN
+#if !ENGLISH
 u8 GetBattleTowerTrainerFacilityClass(void);
 u8 GetEreaderTrainerFacilityClass(void);
 #endif

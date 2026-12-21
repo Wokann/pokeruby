@@ -13,6 +13,8 @@ extern struct BagPocket gBagPockets[POCKETS_COUNT];
 
 #if GERMAN
 #include "data/text/german/item_descriptions.h"
+#elif ITALIAN
+#include "data/text/italian/item_descriptions.h"
 #else // ENGLISH
 #include "data/text/item_descriptions.h"
 #endif
@@ -24,8 +26,14 @@ void CopyItemName(u16 itemId, u8 *dst)
 {
     if (itemId == ITEM_ENIGMA_BERRY)
     {
+#if ITALIAN
+        const u8 *name = GetBerryInfo(ITEM_TO_BERRY(ITEM_ENIGMA_BERRY))->name;
+        StringCopy(dst, gText_Berry2);
+        StringAppend(dst, name);
+#else
         StringCopy(dst, GetBerryInfo(ITEM_TO_BERRY(ITEM_ENIGMA_BERRY))->name);
         StringAppend(dst, gText_Berry2);
+#endif
     }
     else
     {

@@ -355,6 +355,6 @@ gSpecials::
 	def_special DoesPartyHaveEnigmaBerry
 	def_special GenerateContestRand
 	def_special ValidateMixingGameLanguage, waitstate=1
-.ifdef GERMAN
-	def_special Special_GermanNoOp
+.ifndef ENGLISH
+	def_special Special_EuropeanNoOp
 .endif

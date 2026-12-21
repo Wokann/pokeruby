@@ -104,14 +104,14 @@ MID_BUILDDIR = $(OBJ_DIR)/$(MID_SUBDIR)
 SHELL := bash -o pipefail
 
 # Set flags for tools
-ASFLAGS := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(GAME_LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
+ASFLAGS := -mcpu=arm7tdmi -I include --defsym $(GAME_VERSION)=1 --defsym REVISION=$(GAME_REVISION) --defsym DEBUG_FIX=$(DEBUG_FIX) --defsym $(LANGUAGE)=1 --defsym DEBUG=$(DEBUG) --defsym MODERN=$(MODERN)
 
 INCLUDE_DIRS := include
 INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
 INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
 
 O_LEVEL ?= 2
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=$(MODERN) -Werror -D$(GAME_VERSION) -DREVISION=$(GAME_REVISION) -D$(GAME_LANGUAGE) -DDEBUG_FIX=$(DEBUG_FIX) -DDEBUG=$(DEBUG)
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=$(MODERN) -Werror -D$(GAME_VERSION) -DREVISION=$(GAME_REVISION) -D$(LANGUAGE) -DDEBUG_FIX=$(DEBUG_FIX) -DDEBUG=$(DEBUG)
 ifeq ($(MODERN),0)
   CPPFLAGS += -I tools/agbcc/include -I tools/agbcc -nostdinc -undef -std=gnu89
   CC1 := tools/agbcc/bin/agbcc$(EXE)
@@ -171,9 +171,16 @@ ALL_BUILDS += sapphire_de sapphire_de_rev1
 ALL_BUILDS += ruby_de_debug
 ALL_BUILDS += sapphire_de_debug
 
+# Italian
+ALL_BUILDS += ruby_it
+ALL_BUILDS += sapphire_it
+
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
 CLEAN_BUILDS := $(ALL_BUILDS) $(FIXED_BUILDS)
+ifeq (,$(filter $(BUILD_NAME),$(CLEAN_BUILDS)))
+  $(error unsupported build configuration $(BUILD_NAME))
+endif
 
 COMPARE_BUILDS := $(ALL_BUILDS:%=compare_%)
 
@@ -376,13 +383,13 @@ $(OBJ_DIR)/sym_%.txt: sym_%.txt
 	$(CPP) -P $(CPPFLAGS) -x c $< -o $@
 
 $(OBJ_DIR)/sym_bss.ld: $(OBJ_DIR)/sym_bss.txt
-	$(RAMSCRGEN) .bss $< $(GAME_LANGUAGE) > $@
+	$(RAMSCRGEN) .bss $< $(LANGUAGE) > $@
 
 $(OBJ_DIR)/sym_common.ld: $(OBJ_DIR)/sym_common.txt $(C_OBJS) $(RAMSCRGEN)
-	$(RAMSCRGEN) COMMON $< $(GAME_LANGUAGE) -c $(C_BUILDDIR),common_syms > $@
+	$(RAMSCRGEN) COMMON $< $(LANGUAGE) -c $(C_BUILDDIR),common_syms > $@
 
 $(OBJ_DIR)/sym_ewram.ld: $(OBJ_DIR)/sym_ewram.txt
-	$(RAMSCRGEN) ewram_data $< $(GAME_LANGUAGE) > $@
+	$(RAMSCRGEN) ewram_data $< $(LANGUAGE) > $@
 
 # HINT: The '-x' prevents GCC from erroring on '-E' being used with a
 # linker script.
@@ -423,48 +430,17 @@ $(ROM): $(ELF)
 $(SYM): $(ELF)
 	$(OBJDUMP) -t $< | sort -u | grep -E "^0[2389]" | $(PERL) -p -e 's/^(\w{8}) (\w).{6} \S+\t(\w{8}) (\S+)$$/\1 \2 \3 \4/g' > $@
 
-# "friendly" target names for convenience sake
-ruby:              ; @$(MAKE) GAME_VERSION=RUBY
-ruby_debug:        ; @$(MAKE) GAME_VERSION=RUBY DEBUG=1
-ruby_rev1:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=1
-ruby_rev2:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=2
-sapphire:          ; @$(MAKE) GAME_VERSION=SAPPHIRE
-sapphire_debug:    ; @$(MAKE) GAME_VERSION=SAPPHIRE DEBUG=1
-sapphire_rev1:     ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_REVISION=1
-sapphire_rev2:     ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_REVISION=2
-ruby_de:           ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN
-ruby_de_debug:     ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN DEBUG=1
-ruby_de_rev1:      ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN GAME_REVISION=1
-sapphire_de:       ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN
-sapphire_de_debug: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN DEBUG=1
-sapphire_de_rev1:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1
+# Named builds select the same configuration as a direct make invocation.
+language_en := ENGLISH
+language_it := ITALIAN
+language_de := GERMAN
+game_ruby := RUBY
+game_sapphire := SAPPHIRE
 
-ruby_modern:              ; @$(MAKE) GAME_VERSION=RUBY MODERN=1
-ruby_debug_modern:        ; @$(MAKE) GAME_VERSION=RUBY DEBUG=1 MODERN=1
-ruby_rev1_modern:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=1 MODERN=1
-ruby_rev2_modern:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=2 MODERN=1
-sapphire_modern:          ; @$(MAKE) GAME_VERSION=SAPPHIRE MODERN=1
-sapphire_debug_modern:    ; @$(MAKE) GAME_VERSION=SAPPHIRE DEBUG=1 MODERN=1
-sapphire_rev1_modern:     ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_REVISION=1 MODERN=1
-sapphire_rev2_modern:     ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_REVISION=2 MODERN=1
-ruby_de_modern:           ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN MODERN=1
-ruby_de_debug_modern:     ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN DEBUG=1 MODERN=1
-ruby_de_rev1_modern:      ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN GAME_REVISION=1 MODERN=1
-sapphire_de_modern:       ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN MODERN=1
-sapphire_de_debug_modern: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN DEBUG=1 MODERN=1
-sapphire_de_rev1_modern:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1 MODERN=1
-
-compare_ruby:              ; @$(MAKE) GAME_VERSION=RUBY COMPARE=1
-compare_ruby_debug:        ; @$(MAKE) GAME_VERSION=RUBY DEBUG=1 COMPARE=1
-compare_ruby_rev1:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=1 COMPARE=1
-compare_ruby_rev2:         ; @$(MAKE) GAME_VERSION=RUBY GAME_REVISION=2 COMPARE=1
-compare_sapphire:          ; @$(MAKE) GAME_VERSION=SAPPHIRE COMPARE=1
-compare_sapphire_debug:    ; @$(MAKE) GAME_VERSION=SAPPHIRE DEBUG=1 COMPARE=1
-compare_sapphire_rev1:     ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_REVISION=1 COMPARE=1
-compare_sapphire_rev2:     ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_REVISION=2 COMPARE=1
-compare_ruby_de:           ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN COMPARE=1
-compare_ruby_de_debug:     ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN DEBUG=1 COMPARE=1
-compare_ruby_de_rev1:      ; @$(MAKE) GAME_VERSION=RUBY GAME_LANGUAGE=GERMAN GAME_REVISION=1 COMPARE=1
-compare_sapphire_de:       ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN COMPARE=1
-compare_sapphire_de_debug: ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN DEBUG=1 COMPARE=1
-compare_sapphire_de_rev1:  ; @$(MAKE) GAME_VERSION=SAPPHIRE GAME_LANGUAGE=GERMAN GAME_REVISION=1 COMPARE=1
+$(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS): parts = $(subst _, ,$(patsubst compare_%,%,$@))
+$(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS):
+	@$(MAKE) GAME_VERSION=$(game_$(firstword $(parts))) \
+	  LANGUAGE=$(language_$(or $(filter it de,$(parts)),en)) \
+	  GAME_REVISION=$(or $(patsubst rev%,%,$(filter rev%,$(parts))),0) \
+	  DEBUG=$(if $(filter debug,$(parts)),1,0) \
+	  $(if $(filter compare_%,$@),COMPARE=1) $(if $(filter %_modern,$@),MODERN=1)

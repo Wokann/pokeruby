@@ -2508,7 +2508,7 @@ static u8 UpdateWindowText(struct Window *win)
 
 #if defined(ENGLISH)
 #define BATTLE_TEXT_LINE_LENGTH 26
-#elif defined(GERMAN)
+#else
 #define BATTLE_TEXT_LINE_LENGTH 27
 #endif
 

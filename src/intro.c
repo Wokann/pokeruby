@@ -55,6 +55,7 @@ enum {
     PRESENTS_S,
     PRESENTS_N,
     PRESENTS_T,
+    PRESENTS_A,
 };
 
 #define TIMER_BIG_DROP_START             76
@@ -93,7 +94,7 @@ static const u16 sIntroDrops_Pal[] = INCGFX_U16("graphics/intro/scene_1/drops.pa
 static const u16 sIntroLogo_Pal[] = INCGFX_U16("graphics/intro/scene_1/logo.pal", ".gbapal");
 #if ENGLISH
 static const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.png", ".4bpp.lz");
-#elif GERMAN
+#else
 extern const u32 gIntroDropsLogo_Gfx[];
 #endif
 static const u16 sIntro1Bg_Pal[][16] =
@@ -340,8 +341,8 @@ static const union AnimCmd sAnim_GameFreakLogo[] =
     ANIMCMD_FRAME(128, 8),
     ANIMCMD_END,
 };
-#if GERMAN
-static const union AnimCmd sAnim_PresentsLetter_GermanExtra[] =
+#if !ENGLISH
+static const union AnimCmd sAnim_PresentsLetter_Extra[] =
 {
     ANIMCMD_FRAME(118, 8),
     ANIMCMD_END,
@@ -365,8 +366,8 @@ static const union AnimCmd *const sAnims_PresentsLetter[] =
     [PRESENTS_S] = sAnim_PresentsLetter_S,
     [PRESENTS_N] = sAnim_PresentsLetter_N,
     [PRESENTS_T] = sAnim_PresentsLetter_T,
-#if GERMAN
-    sAnim_PresentsLetter_GermanExtra,
+#if !ENGLISH
+    sAnim_PresentsLetter_Extra,
 #endif
 };
 static const union AnimCmd *const sAnims_GameFreakLogo[] =
@@ -394,7 +395,11 @@ static const s16 sPresentsLetterData[][2] =
     {PRESENTS_E, 4},
     {PRESENTS_N, 12},
     {PRESENTS_T, 20},
+#if ITALIAN
+    {PRESENTS_A, 28},
+#else
     {PRESENTS_S, 28},
+#endif
 };
 static void SpriteCB_LogoLetter(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_GameFreakLetter =

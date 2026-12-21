@@ -24,6 +24,8 @@ static const u8 sGentleNatureName[]  = _("ZART");
 static const u8 sSassyNatureName[]   = _("FORSCH");
 static const u8 sCarefulNatureName[] = _("SACHT");
 static const u8 sQuirkyNatureName[]  = _("KAUZIG");
+#elif ITALIAN
+#include "italian/nature_names.h"
 #else // ENGLISH
 static const u8 sHardyNatureName[]   = _("HARDY");
 static const u8 sLonelyNatureName[]  = _("LONELY");

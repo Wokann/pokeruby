@@ -40,6 +40,8 @@ const u8 gText_MoriDebugBreedEgg[] = _("Breed an egg");
 const u8 gText_MoriDebugLongName[] = _("Long name");
 #if (ENGLISH && !DEBUG_FIX)
 const u8 gText_MoriDebugDeletePokeblocks[] = _("ポロックけす");
+#elif ITALIAN
+const u8 gText_MoriDebugDeletePokeblocks[] = _("Delete {POKE}{MELLA}");
 #else
 const u8 gText_MoriDebugDeletePokeblocks[] = _("Delete {POKEBLOCK}");
 #endif

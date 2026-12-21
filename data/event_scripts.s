@@ -449,6 +449,242 @@ gStdScripts_End::
 	.include "data/maps/Route119_House/scripts.inc"
 	.include "data/maps/Route124_DivingTreasureHuntersHouse/scripts.inc"
 
+.ifdef ITALIAN
+	.include "data/maps/PetalburgCity/text_it.inc"
+	.include "data/maps/SlateportCity/text_it.inc"
+	.include "data/maps/MauvilleCity/text_it.inc"
+	.include "data/maps/RustboroCity/text_it.inc"
+	.include "data/maps/FortreeCity/text_it.inc"
+	.include "data/maps/LilycoveCity/text_it.inc"
+	.include "data/maps/MossdeepCity/text_it.inc"
+	.include "data/maps/SootopolisCity/text_it.inc"
+	.include "data/maps/EverGrandeCity/text_it.inc"
+	.include "data/maps/LittlerootTown/text_it.inc"
+	.include "data/maps/OldaleTown/text_it.inc"
+	.include "data/maps/DewfordTown/text_it.inc"
+	.include "data/maps/LavaridgeTown/text_it.inc"
+	.include "data/maps/FallarborTown/text_it.inc"
+	.include "data/maps/VerdanturfTown/text_it.inc"
+	.include "data/maps/PacifidlogTown/text_it.inc"
+	.include "data/maps/Route101/text_it.inc"
+	.include "data/maps/Route102/text_it.inc"
+	.include "data/maps/Route103/text_it.inc"
+	.include "data/maps/Route104/text_it.inc"
+	.include "data/maps/Route106/text_it.inc"
+	.include "data/maps/Route109/text_it.inc"
+	.include "data/maps/Route110/text_it.inc"
+	.include "data/maps/Route111/text_it.inc"
+	.include "data/maps/Route112/text_it.inc"
+	.include "data/maps/Route113/text_it.inc"
+	.include "data/maps/Route114/text_it.inc"
+	.include "data/maps/Route115/text_it.inc"
+	.include "data/maps/Route116/text_it.inc"
+	.include "data/maps/Route117/text_it.inc"
+	.include "data/maps/Route118/text_it.inc"
+	.include "data/maps/Route119/text_it.inc"
+	.include "data/maps/Route120/text_it.inc"
+	.include "data/maps/Route121/text_it.inc"
+	.include "data/maps/Route123/text_it.inc"
+	.include "data/maps/Route124/text_it.inc"
+	.include "data/maps/Route128/text_it.inc"
+	.include "data/maps/LittlerootTown_BrendansHouse_1F/text_it.inc"
+	.include "data/maps/LittlerootTown_BrendansHouse_2F/text_it.inc"
+	.include "data/maps/LittlerootTown_MaysHouse_1F/text_it.inc"
+	.include "data/maps/LittlerootTown_MaysHouse_2F/text_it.inc"
+	.include "data/maps/LittlerootTown_ProfessorBirchsLab/text_it.inc"
+	.include "data/maps/OldaleTown_House1/text_it.inc"
+	.include "data/maps/OldaleTown_House2/text_it.inc"
+	.include "data/maps/OldaleTown_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/OldaleTown_Mart/text_it.inc"
+	.include "data/maps/DewfordTown_House1/text_it.inc"
+	.include "data/maps/DewfordTown_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/DewfordTown_Gym/text_it.inc"
+	.include "data/maps/DewfordTown_Hall/text_it.inc"
+	.include "data/maps/DewfordTown_House2/text_it.inc"
+	.include "data/maps/LavaridgeTown_HerbShop/text_it.inc"
+	.include "data/maps/LavaridgeTown_Gym_1F/text_it.inc"
+	.include "data/maps/LavaridgeTown_House/text_it.inc"
+	.include "data/maps/LavaridgeTown_Mart/text_it.inc"
+	.include "data/maps/LavaridgeTown_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/FallarborTown_Mart/text_it.inc"
+	.include "data/maps/FallarborTown_ContestLobby/text_it.inc"
+	.include "data/maps/FallarborTown_ContestHall/text_it.inc"
+	.include "data/maps/FallarborTown_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/FallarborTown_CozmosHouse/text_it.inc"
+	.include "data/maps/FallarborTown_MoveRelearnersHouse/text_it.inc"
+	.include "data/maps/VerdanturfTown_ContestLobby/text_it.inc"
+	.include "data/maps/VerdanturfTown_ContestHall/text_it.inc"
+	.include "data/maps/VerdanturfTown_Mart/text_it.inc"
+	.include "data/maps/VerdanturfTown_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/VerdanturfTown_WandasHouse/text_it.inc"
+	.include "data/maps/VerdanturfTown_FriendshipRatersHouse/text_it.inc"
+	.include "data/maps/VerdanturfTown_House/text_it.inc"
+	.include "data/maps/PacifidlogTown_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/PacifidlogTown_House1/text_it.inc"
+	.include "data/maps/PacifidlogTown_House2/text_it.inc"
+	.include "data/maps/PacifidlogTown_House3/text_it.inc"
+	.include "data/maps/PacifidlogTown_House4/text_it.inc"
+	.include "data/maps/PacifidlogTown_House5/text_it.inc"
+	.include "data/maps/PetalburgCity_WallysHouse/text_it.inc"
+	.include "data/maps/PetalburgCity_Gym/text_it.inc"
+	.include "data/maps/PetalburgCity_House1/text_it.inc"
+	.include "data/maps/PetalburgCity_House2/text_it.inc"
+	.include "data/maps/PetalburgCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/PetalburgCity_Mart/text_it.inc"
+	.include "data/maps/SlateportCity_SternsShipyard_1F/text_it.inc"
+	.include "data/maps/SlateportCity_SternsShipyard_2F/text_it.inc"
+	.include "data/maps/SlateportCity_ContestLobby/text_it.inc"
+	.include "data/maps/SlateportCity_ContestHall/text_it.inc"
+	.include "data/maps/SlateportCity_NameRatersHouse/text_it.inc"
+	.include "data/maps/SlateportCity_PokemonFanClub/text_it.inc"
+	.include "data/maps/SlateportCity_OceanicMuseum_1F/text_it.inc"
+	.include "data/maps/SlateportCity_OceanicMuseum_2F/text_it.inc"
+	.include "data/maps/SlateportCity_Harbor/text_it.inc"
+	.include "data/maps/SlateportCity_House/text_it.inc"
+	.include "data/maps/SlateportCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/SlateportCity_Mart/text_it.inc"
+	.include "data/maps/MauvilleCity_Gym/text_it.inc"
+	.include "data/maps/MauvilleCity_BikeShop/text_it.inc"
+	.include "data/maps/MauvilleCity_House1/text_it.inc"
+	.include "data/maps/MauvilleCity_GameCorner/text_it.inc"
+	.include "data/maps/MauvilleCity_House2/text_it.inc"
+	.include "data/maps/MauvilleCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/MauvilleCity_PokemonCenter_2F/text_it.inc"
+	.include "data/maps/MauvilleCity_Mart/text_it.inc"
+	.include "data/maps/RustboroCity_DevonCorp_1F/text_it.inc"
+	.include "data/maps/RustboroCity_DevonCorp_2F/text_it.inc"
+	.include "data/maps/RustboroCity_DevonCorp_3F/text_it.inc"
+	.include "data/maps/RustboroCity_Gym/text_it.inc"
+	.include "data/maps/RustboroCity_PokemonSchool/text_it.inc"
+	.include "data/maps/RustboroCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/RustboroCity_Mart/text_it.inc"
+	.include "data/maps/RustboroCity_Flat1_1F/text_it.inc"
+	.include "data/maps/RustboroCity_Flat1_2F/text_it.inc"
+	.include "data/maps/RustboroCity_House1/text_it.inc"
+	.include "data/maps/RustboroCity_CuttersHouse/text_it.inc"
+	.include "data/maps/RustboroCity_House2/text_it.inc"
+	.include "data/maps/RustboroCity_Flat2_1F/text_it.inc"
+	.include "data/maps/RustboroCity_Flat2_2F/text_it.inc"
+	.include "data/maps/RustboroCity_Flat2_3F/text_it.inc"
+	.include "data/maps/RustboroCity_House3/text_it.inc"
+	.include "data/maps/FortreeCity_House1/text_it.inc"
+	.include "data/maps/FortreeCity_Gym/text_it.inc"
+	.include "data/maps/FortreeCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/FortreeCity_Mart/text_it.inc"
+	.include "data/maps/FortreeCity_House2/text_it.inc"
+	.include "data/maps/FortreeCity_House3/text_it.inc"
+	.include "data/maps/FortreeCity_House4/text_it.inc"
+	.include "data/maps/FortreeCity_House5/text_it.inc"
+	.include "data/maps/FortreeCity_DecorationShop/text_it.inc"
+	.include "data/maps/LilycoveCity_CoveLilyMotel_1F/text_it.inc"
+	.include "data/maps/LilycoveCity_CoveLilyMotel_2F/text_it.inc"
+	.include "data/maps/LilycoveCity_LilycoveMuseum_1F/text_it.inc"
+	.include "data/maps/LilycoveCity_LilycoveMuseum_2F/text_it.inc"
+	.include "data/maps/LilycoveCity_ContestLobby/text_it.inc"
+	.include "data/maps/LilycoveCity_ContestHall/text_it.inc"
+	.include "data/maps/LilycoveCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/LilycoveCity_PokemonTrainerFanClub/text_it.inc"
+	.include "data/maps/LilycoveCity_Harbor/text_it.inc"
+	.include "data/maps/LilycoveCity_MoveDeletersHouse/text_it.inc"
+	.include "data/maps/LilycoveCity_House1/text_it.inc"
+	.include "data/maps/LilycoveCity_House2/text_it.inc"
+	.include "data/maps/LilycoveCity_House3/text_it.inc"
+	.include "data/maps/LilycoveCity_House4/text_it.inc"
+	.include "data/maps/LilycoveCity_DepartmentStore_1F/text_it.inc"
+	.include "data/maps/LilycoveCity_DepartmentStore_2F/text_it.inc"
+	.include "data/maps/LilycoveCity_DepartmentStore_3F/text_it.inc"
+	.include "data/maps/LilycoveCity_DepartmentStore_4F/text_it.inc"
+	.include "data/maps/LilycoveCity_DepartmentStore_5F/text_it.inc"
+	.include "data/maps/LilycoveCity_DepartmentStoreRooftop/text_it.inc"
+	.include "data/maps/MossdeepCity_Gym/text_it.inc"
+	.include "data/maps/MossdeepCity_House1/text_it.inc"
+	.include "data/maps/MossdeepCity_House2/text_it.inc"
+	.include "data/maps/MossdeepCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/MossdeepCity_PokemonCenter_2F/text_it.inc"
+	.include "data/maps/MossdeepCity_Mart/text_it.inc"
+	.include "data/maps/MossdeepCity_House3/text_it.inc"
+	.include "data/maps/MossdeepCity_StevensHouse/text_it.inc"
+	.include "data/maps/MossdeepCity_House4/text_it.inc"
+	.include "data/maps/MossdeepCity_SpaceCenter_1F/text_it.inc"
+	.include "data/maps/MossdeepCity_SpaceCenter_2F/text_it.inc"
+	.include "data/maps/MossdeepCity_MysteryEventsHouse_1F/text_it.inc"
+	.include "data/maps/SootopolisCity_Gym_1F/text_it.inc"
+	.include "data/maps/SootopolisCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/SootopolisCity_Mart/text_it.inc"
+	.include "data/maps/SootopolisCity_House1/text_it.inc"
+	.include "data/maps/SootopolisCity_House2/text_it.inc"
+	.include "data/maps/SootopolisCity_House3/text_it.inc"
+	.include "data/maps/SootopolisCity_House4/text_it.inc"
+	.include "data/maps/SootopolisCity_House5/text_it.inc"
+	.include "data/maps/SootopolisCity_House6/text_it.inc"
+	.include "data/maps/SootopolisCity_House7/text_it.inc"
+	.include "data/maps/SootopolisCity_BarboachAndShroomishHouse/text_it.inc"
+	.include "data/maps/EverGrandeCity_SidneysRoom/text_it.inc"
+	.include "data/maps/EverGrandeCity_PhoebesRoom/text_it.inc"
+	.include "data/maps/EverGrandeCity_GlaciasRoom/text_it.inc"
+	.include "data/maps/EverGrandeCity_DrakesRoom/text_it.inc"
+	.include "data/maps/EverGrandeCity_ChampionsRoom/text_it.inc"
+	.include "data/maps/EverGrandeCity_PokemonLeague_1F/text_it.inc"
+	.include "data/maps/EverGrandeCity_HallOfFame/text_it.inc"
+	.include "data/maps/EverGrandeCity_PokemonCenter_1F/text_it.inc"
+	.include "data/maps/Route104_MrBrineysHouse/text_it.inc"
+	.include "data/maps/Route111_WinstrateFamilysHouse/text_it.inc"
+	.include "data/maps/Route111_OldLadysRestStop/text_it.inc"
+	.include "data/maps/Route112_CableCarStation/text_it.inc"
+	.include "data/maps/MtChimney_CableCarStation/text_it.inc"
+	.include "data/maps/Route114_FossilManiacsHouse/text_it.inc"
+	.include "data/maps/Route114_FossilManiacsTunnel/text_it.inc"
+	.include "data/maps/Route114_LanettesHouse/text_it.inc"
+	.include "data/maps/Route116_TunnelersRestHouse/text_it.inc"
+	.include "data/maps/MeteorFalls_1F_1R/text_it.inc"
+	.include "data/maps/MeteorFalls_1F_2R/text_it.inc"
+	.include "data/maps/RusturfTunnel/text_it.inc"
+	.include "data/maps/GraniteCave_1F/text_it.inc"
+	.include "data/maps/GraniteCave_StevensRoom/text_it.inc"
+	.include "data/maps/PetalburgWoods/text_it.inc"
+	.include "data/maps/MtChimney/text_it.inc"
+	.include "data/maps/JaggedPass/text_it.inc"
+	.include "data/maps/MtPyre_1F/text_it.inc"
+	.include "data/maps/MtPyre_2F/text_it.inc"
+	.include "data/maps/MtPyre_3F/text_it.inc"
+	.include "data/maps/MtPyre_4F/text_it.inc"
+	.include "data/maps/MtPyre_5F/text_it.inc"
+	.include "data/maps/MtPyre_6F/text_it.inc"
+	.include "data/maps/AquaHideout_1F/text_it.inc"
+	.include "data/maps/AquaHideout_B1F/text_it.inc"
+	.include "data/maps/AquaHideout_B2F/text_it.inc"
+	.include "data/maps/Underwater_SeafloorCavern/text_it.inc"
+	.include "data/maps/SeafloorCavern_Room1/text_it.inc"
+	.include "data/maps/SeafloorCavern_Room3/text_it.inc"
+	.include "data/maps/SeafloorCavern_Room4/text_it.inc"
+	.include "data/maps/VictoryRoad_1F/text_it.inc"
+	.include "data/maps/VictoryRoad_B1F/text_it.inc"
+	.include "data/maps/VictoryRoad_B2F/text_it.inc"
+	.include "data/maps/ShoalCave_LowTideLowerRoom/text_it.inc"
+	.include "data/maps/NewMauville_Entrance/text_it.inc"
+	.include "data/maps/NewMauville_Inside/text_it.inc"
+	.include "data/maps/AbandonedShip_Corridors_1F/text_it.inc"
+	.include "data/maps/AbandonedShip_Rooms_1F/text_it.inc"
+	.include "data/maps/AbandonedShip_Corridors_B1F/text_it.inc"
+	.include "data/maps/AbandonedShip_Rooms_B1F/text_it.inc"
+	.include "data/maps/AbandonedShip_Rooms2_B1F/text_it.inc"
+	.include "data/maps/AbandonedShip_Rooms2_1F/text_it.inc"
+	.include "data/maps/AbandonedShip_CaptainsOffice/text_it.inc"
+	.include "data/maps/AbandonedShip_HiddenFloorCorridors/text_it.inc"
+	.include "data/maps/AbandonedShip_HiddenFloorRooms/text_it.inc"
+	.include "data/text/italian/shared_secret_base.inc"
+	.include "data/maps/InsideOfTruck/text_it.inc"
+	.include "data/maps/SSTidalCorridor/text_it.inc"
+	.include "data/maps/SSTidalLowerDeck/text_it.inc"
+	.include "data/maps/SSTidalRooms/text_it.inc"
+	.include "data/maps/BattleTower_Outside/text_it.inc"
+	.include "data/maps/BattleTower_Lobby/text_it.inc"
+	.include "data/maps/BattleTower_BattleRoom/text_it.inc"
+	.include "data/maps/Route104_Prototype/text_it.inc"
+	.include "data/maps/Route104_PrototypePrettyPetalFlowerShop/text_it.inc"
+	.include "data/maps/Route109_SeashoreHouse/text_it.inc"
+	.include "data/maps/Route110_TrickHouseEntrance/text_it.inc"
+.else
 .ifdef GERMAN
 	.include "data/maps/PetalburgCity/text_de.inc"
 	.include "data/maps/SlateportCity/text_de.inc"
@@ -920,7 +1156,26 @@ gStdScripts_End::
 	.include "data/maps/Route109_SeashoreHouse/text.inc"
 	.include "data/maps/Route110_TrickHouseEntrance/text.inc"
 .endif
+.endif
 
+.ifdef ITALIAN
+	.include "data/maps/Route110_TrickHouseEnd/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle1/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle2/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle3/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle4/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle5/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle6/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle7/text_it.inc"
+	.include "data/maps/Route110_TrickHousePuzzle8/text_it.inc"
+	.include "data/maps/Route110_SeasideCyclingRoadSouthEntrance/text_it.inc"
+	.include "data/maps/Route110_SeasideCyclingRoadNorthEntrance/text_it.inc"
+	.include "data/maps/Route113_GlassWorkshop/text_it.inc"
+	.include "data/maps/Route119_WeatherInstitute_1F/text_it.inc"
+	.include "data/maps/Route119_WeatherInstitute_2F/text_it.inc"
+	.include "data/maps/Route119_House/text_it.inc"
+	.include "data/maps/Route124_DivingTreasureHuntersHouse/text_it.inc"
+.else
 .ifdef GERMAN
 	.include "data/maps/Route110_TrickHouseEnd/text_de.inc"
 	.include "data/maps/Route110_TrickHousePuzzle1/text_de.inc"
@@ -955,6 +1210,7 @@ gStdScripts_End::
 	.include "data/maps/Route119_WeatherInstitute_2F/text.inc"
 	.include "data/maps/Route119_House/text.inc"
 	.include "data/maps/Route124_DivingTreasureHuntersHouse/text.inc"
+.endif
 .endif
 
 	.include "data/scripts/std_msgbox.inc"
@@ -1218,6 +1474,14 @@ Common_EventScript_PlayerHandedOverTheItem:: @ 81A067F
 	.include "data/scripts/elite_four.inc"
 	.include "data/scripts/movement.inc"
 	.include "data/scripts/check_furniture.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/sample_message.inc"
+	.include "data/text/italian/record_mix.inc"
+	.include "data/text/italian/pc.inc"
+	.include "data/text/italian/pkmn_center_nurse.inc"
+	.include "data/text/italian/mart_clerk.inc"
+	.include "data/text/italian/obtain_item.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/sample_message.inc"
 	.include "data/text/german/record_mix.inc"
@@ -1233,11 +1497,16 @@ Common_EventScript_PlayerHandedOverTheItem:: @ 81A067F
 	.include "data/text/mart_clerk.inc"
 	.include "data/text/obtain_item.inc"
 .endif
+.endif
 
+.ifdef ITALIAN
+	.include "data/text/italian/general.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/general.inc"
 .else
 	.include "data/text/general.inc"
+.endif
 .endif
 
 EventScript_SelectWithoutRegisteredItem:: @ 81A14AF
@@ -1251,6 +1520,11 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/debug.inc"
 	.include "data/scripts/berry_tree.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/berry_tree.inc"
+	.include "data/text/italian/secret_power.inc"
+	.include "data/text/italian/secret_base_trainers.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/berry_tree.inc"
 	.include "data/text/german/secret_power.inc"
@@ -1260,31 +1534,49 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/text/secret_power.inc"
 	.include "data/text/secret_base_trainers.inc"
 .endif
+.endif
 	.include "data/scripts/secret_base.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/secret_base.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/secret_base.inc"
 .else
 	.include "data/text/secret_base.inc"
 .endif
+.endif
 	.include "data/scripts/cable_club.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/cable_club.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/cable_club.inc"
 .else
 	.include "data/text/cable_club.inc"
 .endif
+.endif
 	.include "data/scripts/contest_hall.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/contest_hall.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/contest_hall.inc"
 .else
 	.include "data/text/contest_hall.inc"
 .endif
+.endif
 	.include "data/scripts/tv.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/tv.inc"
+	.include "data/text/italian/pokemon_news.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/tv.inc"
 	.include "data/text/german/pokemon_news.inc"
 .else
 	.include "data/text/tv.inc"
 	.include "data/text/pokemon_news.inc"
+.endif
 .endif
 
 	.include "data/scripts/interview.inc"
@@ -1297,10 +1589,14 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/scripts/item_ball_scripts.inc"
 
 	.include "data/scripts/profile_man.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/profile_man.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/profile_man.inc"
 .else
 	.include "data/text/profile_man.inc"
+.endif
 .endif
 
 	.include "data/scripts/day_care.inc"
@@ -1309,6 +1605,11 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	MtPyre_Summit_GruntScripts
 
 	MtChimney_TeamText
+.ifdef ITALIAN
+	.include "data/maps/SeafloorCavern_Room9/text_it.inc"
+	.include "data/maps/CaveOfOrigin_B4F/text_it.inc"
+	.include "data/maps/MtPyre_Summit/text_it.inc"
+.else
 .ifdef GERMAN
 	.include "data/maps/SeafloorCavern_Room9/text_de.inc"
 	.include "data/maps/CaveOfOrigin_B4F/text_de.inc"
@@ -1318,6 +1619,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/maps/CaveOfOrigin_B4F/text.inc"
 	.include "data/maps/MtPyre_Summit/text.inc"
 .endif
+.endif
 
 	.include "data/scripts/flash.inc"
 
@@ -1325,22 +1627,41 @@ Common_EventScript_NopReturn:: @ 81A14DC
 
 	.include "data/scripts/berry_blender.inc"
 
+.ifdef ITALIAN
+	.include "data/text/italian/trainers.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/trainers.inc"
 .else
 	.include "data/text/trainers.inc"
 .endif
+.endif
 
 	.include "data/scripts/repel.inc"
 
 	.include "data/scripts/safari_zone.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/safari_zone.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/safari_zone.inc"
 .else
 	.include "data/text/safari_zone.inc"
 .endif
+.endif
 
 	.include "data/scripts/roulette.inc"
+.ifdef ITALIAN
+	.include "data/text/italian/roulette.inc"
+	.include "data/text/italian/pokemon_size_record.inc"
+	.include "data/text/italian/pokedex_rating.inc"
+	.include "data/text/italian/lottery_corner.inc"
+	.include "data/text/italian/eon_ticket.inc"
+	.include "data/text/italian/braille.inc"
+	.include "data/text/italian/berries.inc"
+	.include "data/text/italian/shoal_cave.inc"
+	.include "data/text/italian/check_furniture.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/roulette.inc"
 	.include "data/text/german/pokemon_size_record.inc"
@@ -1362,6 +1683,7 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.include "data/text/shoal_cave.inc"
 	.include "data/text/check_furniture.inc"
 .endif
+.endif
 	.include "data/scripts/cave_hole.inc"
 
 	.include "data/scripts/test_signpost.inc"
@@ -1371,10 +1693,15 @@ Common_EventScript_NopReturn:: @ 81A14DC
 	.align 2
 	.string "$"
 
+.ifdef ITALIAN
+	.include "data/text/italian/save.inc"
+	.include "data/text/italian/birch_speech.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/save.inc"
 	.include "data/text/german/birch_speech.inc"
 .else
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
+.endif
 .endif

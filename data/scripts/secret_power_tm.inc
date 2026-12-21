@@ -1,7 +1,11 @@
+.ifdef ITALIAN
+	.include "data/text/italian/secret_power_tm.inc"
+.else
 .ifdef GERMAN
 	.include "data/text/german/secret_power_tm.inc"
 .else
 	.include "data/text/secret_power_tm.inc"
+.endif
 .endif
 
 Route111_EventScript_SecretPowerMan:: @ 81A3858

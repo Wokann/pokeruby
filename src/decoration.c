@@ -111,7 +111,7 @@ static void LoadDecorationMenuPalette(void);
 static void PlaceDecoration(u8 taskId);
 static void PlaceDecorationPrompt(u8 taskId);
 static void PrintCurMainMenuDescription(void);
-#ifdef GERMAN
+#if !ENGLISH
 static int PrintDecorationItemDescription(u8 itemIndex);
 #else
 static void PrintDecorationItemDescription(u8 itemIndex);
@@ -213,6 +213,8 @@ EWRAM_DATA static u8 sCurDecorSelectedInRearrangement = 0;
 #include "data/decoration/description.h"
 #elif GERMAN
 #include "data/decoration/description_de.h"
+#elif ITALIAN
+#include "data/text/italian/decoration_descriptions.h"
 #endif
 
 #include "data/decoration/tiles.h"
@@ -519,7 +521,7 @@ void InitDecorationItemsWindow(u8 taskId)
 
 #if ENGLISH
     Menu_DrawStdWindowFrame(15, 12, 29, 19);
-#elif GERMAN
+#else
     if ((sDecorationsCursorPos + sDecorationsScrollOffset) != sNumOwnedDecorationsInCurCategory)
     {
         Menu_DrawStdWindowFrame(15, 12, 29, 19);
@@ -789,7 +791,7 @@ static void PrintDecorationItemDescription(u8 itemIndex)
 {
     Menu_PrintTextAndClearRemainingRows(gDecorations[gCurDecorationItems[itemIndex]].description, 0x80, 0x68, 0x68, 0x30, 0x1);
 }
-#elif GERMAN
+#else
 static int PrintDecorationItemDescription(u8 itemIndex)
 {
     if (itemIndex == sNumOwnedDecorationsInCurCategory)

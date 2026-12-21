@@ -1,0 +1,145 @@
+gPokeNewsTextSlateport_Upcoming::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "L'ENERGIVENDOLO di SELCEPOLI\n"
+	.string "fa ancora parlare di sé!\p"
+	.string "Promette che:“Qualcosa di stupendo\n"
+	.string "accadrà fra giorni: {STR_VAR_1}!”.\p"
+	.string "Anche se non ci ha voluto anticipare\n"
+	.string "nulla, l'ENERGIVENDOLO consiglia:\l"
+	.string "“Mettete qualche soldo da parte.\l"
+	.string "Non ve ne pentirete...”.\p"
+	.string "Sembra che in quel giorno valga la pena\n"
+	.string "recarsi a SELCEPOLI.\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextSlateport_Ongoing::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "È la notizia che tutti attendevamo!\p"
+	.string "L'ENERGIVENDOLO di SELCEPOLI\n"
+	.string "ha in serbo nuove sorprese al MERCATO!\p"
+	.string "CALCIO e PROTEINA sono tra i prodotti\n"
+	.string "in offerta superspeciale!\p"
+	.string "Fate un salto a PORTO SELCEPOLI\n"
+	.string "e realizzate i vostri desideri.\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextSlateport_Ending::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "È la notizia che tutti attendevamo!\p"
+	.string "L'ENERGIVENDOLO di SELCEPOLI\n"
+	.string "ha in serbo nuove sorprese al MERCATO!\p"
+	.string "CALCIO e PROTEINA sono tra i prodotti\n"
+	.string "in offerta superspeciale!\p"
+	.string "L'ENERGIVENDOLO ha ancora un'ampia\n"
+	.string "varietà di scelta sulla sua bancarella.\p"
+	.string "Andate a fare spese a PORTO SELCEPOLI,\n"
+	.string "sarà un vero spasso!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextGameCorner_Upcoming::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "Ci siamo quasi!\n"
+	.string "Manca ancora poco!\p"
+	.string "Il giorno fortunato al CASINÒ avrà\n"
+	.string "luogo fra giorni: {STR_VAR_1}!\p"
+	.string "In quel giorno la fortuna bacerà anche\n"
+	.string "chi di solito non è fortunato!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextGameCorner_Ongoing::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "Finalmente ci siamo!\p"
+	.string "Il tanto atteso giorno fortunato\n"
+	.string "al CASINÒ è arrivato!\p"
+	.string "Tentate la sorte alle SLOT e alla\n"
+	.string "ROULETTE!\p"
+	.string "CICLAMIPOLI è il posto dove andare!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextGameCorner_Ending::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "Finalmente ci siamo!\p"
+	.string "Il tanto atteso giorno fortunato\n"
+	.string "al CASINÒ è arrivato!\p"
+	.string "Tentate la sorte alle SLOT e alla\n"
+	.string "ROULETTE!\p"
+	.string "Il tempo stringe, affrettatevi!\n"
+	.string "CICLAMIPOLI è il posto dove andare!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextLilycove_Upcoming::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "Notizie meravigliose dal CENTRO\n"
+	.string "COMMERCIALE di ALGHEPOLI!\p"
+	.string "La liquidazione al CENTRO COMMERCIALE\n"
+	.string "avrà inizio fra giorni: {STR_VAR_1}!\p"
+	.string "Tutti i gingilli che avete sempre\n"
+	.string "desiderato saranno vostri!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextLilycove_Ongoing::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "È la notizia tanto attesa!\p"
+	.string "È iniziata la liquidazione al CENTRO\n"
+	.string "COMMERCIALE di ALGHEPOLI!\p"
+	.string "Tutti i gingilli che avete sempre\n"
+	.string "desiderato saranno vostri!\p"
+	.string "Sarà amore a prima vista!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+gPokeNewsTextLilycove_Ending::
+	.string "Buongiorno a tutti!\n"
+	.string "Questo è il NOTIZIARIO POKéMON.\p"
+	.string "È la notizia tanto attesa!\p"
+	.string "È iniziata la liquidazione al CENTRO\n"
+	.string "COMMERCIALE di ALGHEPOLI!\p"
+	.string "Tutti i gingilli che avete sempre\n"
+	.string "desiderato saranno vostri!\p"
+	.string "Sarà amore a prima vista!\p"
+	.string "Questo è tutto per il NOTIZIARIO\n"
+	.string "POKéMON.$"
+
+	@ all text advertisements below are unused.
+gTVUnusedText_DevonCorporation::
+	.string "Questo programma è stato offerto\n"
+	.string "dalla DEVON SpA.$"
+
+gTVUnusedText_Contests::
+	.string "Provi molto affetto per i POKéMON?\p"
+	.string "Sei un tipo coraggioso?\p"
+	.string "Fai diventare i tuoi adorati POKéMON\n"
+	.string "delle vere star nelle GARE POKéMON!$"
+
+gTVUnusedText_DayCare::
+	.string "Alleviamo i tuoi adorati POKéMON con\n"
+	.string "tutto il nostro amore!\p"
+	.string "Alla PENSIONE sul PERCORSO 117\n"
+	.string "ci prendiamo cura dei tuoi POKéMON!$"
+
+gTVUnusedText_LavaridgeSpa::
+	.string "Fatevi cullare dalle acque termali!\n"
+	.string "SORGENTI di CUORDILAVA.$"
+
+gTVUnusedText_LilycoveDepartment::
+	.string "Offriamo grande assortimento di merce\n"
+	.string "e professionalità!\p"
+	.string "Il posto ideale per trovare tutto quello\n"
+	.string "di cui hai bisogno!\p"
+	.string "Vieni a trovarci al CENTRO COMMERCIALE\n"
+	.string "di ALGHEPOLI!$"

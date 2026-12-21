@@ -23,7 +23,9 @@ extern ScrCmdFunc gMysteryEventScriptCmdTable[];
 extern ScrCmdFunc gMysteryEventScriptCmdTableEnd[];
 
 // 0x1 in English FRLG, 0x1 in English Emerald
-#define LANGUAGE_MASK LANG_VAL(MEVENT_LANGUAGE_ENGLISH, MEVENT_LANGUAGE_GERMAN)
+// The 16-bit field groups all continental European releases together.
+#define LANGUAGE_MASK_16 LANG_VAL(MEVENT_LANGUAGE_ENGLISH, MEVENT_LANGUAGE_GERMAN, MEVENT_LANGUAGE_GERMAN)
+#define LANGUAGE_MASK_32 LANG_VAL(MEVENT_LANGUAGE_ENGLISH, MEVENT_LANGUAGE_ITALIAN, MEVENT_LANGUAGE_GERMAN)
 
 // 0x1 in FireRed, 0x2 in LeafGreen, 0x200 in Emerald
 #ifdef SAPPHIRE
@@ -41,10 +43,10 @@ static EWRAM_DATA struct ScriptContext sMysteryEventScriptContext = {0};
 
 static bool32 CheckCompatibility(u16 languageMask16, u32 languageMask32, u16 compatibilityMask, u32 version)
 {
-    if (!(languageMask16 & LANGUAGE_MASK))
+    if (!(languageMask16 & LANGUAGE_MASK_16))
         return FALSE;
 
-    if (!(languageMask32 & LANGUAGE_MASK))
+    if (!(languageMask32 & LANGUAGE_MASK_32))
         return FALSE;
 
     // 0x1 in FRLG, 0x4 in Emerald

@@ -11,9 +11,9 @@
 
 static void Task_LinkContest_StartInitFlags(u8 taskId);
 static void Task_LinkContest_InitFlags(u8 taskId);
-#if GERMAN
-static void LinkContest_UpdateGermanHostBlockRequestState(bool32 isCategoryExchange);
-static void LinkContest_HandleGermanNonHostBlockRequest(bool32 isCategoryExchange);
+#if !ENGLISH
+static void LinkContest_UpdateHostBlockRequestState(bool32 isCategoryExchange);
+static void LinkContest_HandleNonHostBlockRequest(bool32 isCategoryExchange);
 #endif
 
 #define tState         data[0]
@@ -129,7 +129,7 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
             gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
-#elif GERMAN
+#else
             case 8:
 #endif
         case 0:
@@ -139,7 +139,7 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
                     memcpy(gBlockSendBuffer, gContestMons + gContestPlayerMonIndex, sizeof(struct ContestPokemon));
                     SendBlockRequest(BLOCK_REQ_SIZE_100);
                     gTasks[taskId].tState++;
-#elif GERMAN
+#else
                     if (gTasks[taskId].tState == 0)
                     {
                         gTasks[taskId].tState = 3;
@@ -147,7 +147,7 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
                     else
                     {
                         memcpy(gBlockSendBuffer, gContestMons + gContestPlayerMonIndex, sizeof(struct ContestPokemon));
-                        LinkContest_UpdateGermanHostBlockRequestState(FALSE);
+                        LinkContest_UpdateHostBlockRequestState(FALSE);
                         SendBlockRequest(BLOCK_REQ_SIZE_100);
                         gTasks[taskId].tState = 1;
                     }
@@ -157,8 +157,8 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
             else
             {
                 memcpy(gBlockSendBuffer, gContestMons + gContestPlayerMonIndex, sizeof(struct ContestPokemon));
-#if GERMAN
-                LinkContest_HandleGermanNonHostBlockRequest(FALSE);
+#if !ENGLISH
+                LinkContest_HandleNonHostBlockRequest(FALSE);
 #endif
                 gTasks[taskId].tState++;
             }
@@ -203,7 +203,7 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
                 gTasks[taskId].tState++;
             }
             break;
-#if GERMAN
+#if !ENGLISH
         case 2:
             gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
@@ -259,7 +259,7 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
             gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
-#elif GERMAN
+#else
         case 8:
 #endif
         case 0:
@@ -271,14 +271,14 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
 #if ENGLISH
                     SendBlockRequest(BLOCK_REQ_SIZE_100);
                     gTasks[taskId].tState++;
-#elif GERMAN
+#else
                     if (gTasks[taskId].tState == 0)
                     {
                         gTasks[taskId].tState = 3;
                     }
                     else
                     {
-                        LinkContest_UpdateGermanHostBlockRequestState(TRUE);
+                        LinkContest_UpdateHostBlockRequestState(TRUE);
                         SendBlockRequest(BLOCK_REQ_SIZE_100);
                         gTasks[taskId].tState = 1;
                     }
@@ -287,8 +287,8 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
             }
             else
             {
-#if GERMAN
-                LinkContest_HandleGermanNonHostBlockRequest(TRUE);
+#if !ENGLISH
+                LinkContest_HandleNonHostBlockRequest(TRUE);
 #endif
                 gTasks[taskId].tState++;
             }
@@ -303,7 +303,7 @@ void Task_LinkContest_CommunicateCategoryRS(u8 taskId)
                 gTasks[taskId].tState++;
             }
             break;
-#if GERMAN
+#if !ENGLISH
         case 2:
             gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
@@ -535,7 +535,7 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
             gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
             break;
-#elif GERMAN
+#else
         case 8:
 #endif
         case 0:
@@ -547,14 +547,14 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
 #if ENGLISH
                     SendBlockRequest(BLOCK_REQ_SIZE_100);
                     gTasks[taskId].tState++;
-#elif GERMAN
+#else
                     if (gTasks[taskId].tState == 0)
                     {
                         gTasks[taskId].tState = 3;
                     }
                     else
                     {
-                        LinkContest_UpdateGermanHostBlockRequestState(FALSE);
+                        LinkContest_UpdateHostBlockRequestState(FALSE);
                         SendBlockRequest(BLOCK_REQ_SIZE_100);
                         gTasks[taskId].tState = 1;
                     }
@@ -563,8 +563,8 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
             }
             else
             {
-#if GERMAN
-                LinkContest_HandleGermanNonHostBlockRequest(FALSE);
+#if !ENGLISH
+                LinkContest_HandleNonHostBlockRequest(FALSE);
 #endif
                 gTasks[taskId].tState++;
             }
@@ -579,7 +579,7 @@ void Task_LinkContest_CommunicateLeaderIdsRS(u8 taskId)
                 gTasks[taskId].tState++;
             }
             break;
-#if GERMAN
+#if !ENGLISH
         case 2:
             gTasks[taskId].tState = 0;
             SwitchTaskToFollowupFunc(taskId);
@@ -641,35 +641,35 @@ void Task_LinkContest_CommunicateTurnOrder(u8 taskId)
     }
 }
 
-#if GERMAN
+#if !ENGLISH
 
-static void LinkContest_UpdateGermanHostBlockRequestState(bool32 isCategoryExchange)
+static void LinkContest_UpdateHostBlockRequestState(bool32 isCategoryExchange)
 {
-    if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_ARMED)
+    if (gBlockRequestState == BLOCK_REQ_ARMED)
     {
         if (isCategoryExchange)
-            gGermanBlockRequestState = GERMAN_BLOCK_REQ_CATEGORY_READY;
+            gBlockRequestState = BLOCK_REQ_CATEGORY_READY;
         else
-            gGermanBlockRequestState = GERMAN_BLOCK_REQ_PENDING;
+            gBlockRequestState = BLOCK_REQ_PENDING;
     }
 }
 
-static void LinkContest_HandleGermanNonHostBlockRequest(bool32 isCategoryExchange)
+static void LinkContest_HandleNonHostBlockRequest(bool32 isCategoryExchange)
 {
-    if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_ARMED)
+    if (gBlockRequestState == BLOCK_REQ_ARMED)
     {
         if (isCategoryExchange)
-            gGermanBlockRequestState = GERMAN_BLOCK_REQ_CATEGORY_READY;
+            gBlockRequestState = BLOCK_REQ_CATEGORY_READY;
         else
-            gGermanBlockRequestState = GERMAN_BLOCK_REQ_PENDING;
+            gBlockRequestState = BLOCK_REQ_PENDING;
     }
-    else if (gGermanBlockRequestState == GERMAN_BLOCK_REQ_PENDING)
+    else if (gBlockRequestState == BLOCK_REQ_PENDING)
     {
-        SendBlock(0, gBlockRequests[gGermanDeferredBlockRequestType].address, gBlockRequests[gGermanDeferredBlockRequestType].size);
+        SendBlock(0, gBlockRequests[gDeferredBlockRequestType].address, gBlockRequests[gDeferredBlockRequestType].size);
         if (isCategoryExchange)
-            gGermanBlockRequestState = GERMAN_BLOCK_REQ_INACTIVE;
+            gBlockRequestState = BLOCK_REQ_INACTIVE;
         else
-            gGermanBlockRequestState = GERMAN_BLOCK_REQ_ARMED;
+            gBlockRequestState = BLOCK_REQ_ARMED;
     }
 }
 

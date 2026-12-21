@@ -187,7 +187,7 @@ void SetOutlineCursorWidth(u8 rowWidth)
 
 #if ENGLISH
     *subsprites = (struct Subsprite){.x = 0, .y = 0, .shape = SPRITE_SHAPE(8x16), .size = SPRITE_SIZE(8x16), .tileOffset = 0, .priority = 0};
-#elif GERMAN
+#else
     *subsprites = gOutlineCursorSubsprite_Left;
 #endif
     subsprites->x = x;
@@ -339,7 +339,7 @@ u8 CreateBlendedOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16
     }
 
     LoadSpriteSheetDeferred(&gBlendedOutlineCursorSpriteSheets[colorIndex & 0xF]);
-    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, LANG_VAL(DISPLAY_HEIGHT, DISPLAY_HEIGHT + 1), subpriority);
+    sBlendedOutlineCursorSpriteId = CreateSprite(&gBlendedOutlineCursorSpriteTemplates[templateIndex], 0, LANG_VAL(DISPLAY_HEIGHT, DISPLAY_HEIGHT + 1, DISPLAY_HEIGHT + 1), subpriority);
 
     if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
     {
@@ -402,8 +402,8 @@ void SetBlendedOutlineCursorWidth(u8 widthIndex)
     return;
 }
 
-#if GERMAN
-void Special_GermanNoOp(void)
+#ifndef ENGLISH
+void Special_EuropeanNoOp(void)
 {
 }
 #endif

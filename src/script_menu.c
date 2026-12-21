@@ -338,7 +338,7 @@ static void CreatePCMultichoice(void)
         width = playersPCWidth;
     else
         width = 8;
-#elif GERMAN
+#else
     s32 optionWidths[4];
     s32 widthCount = 0;
     s32 i;

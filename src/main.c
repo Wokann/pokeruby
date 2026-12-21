@@ -28,7 +28,9 @@ const u8 gGameLanguage = GAME_LANGUAGE;
 // International versions of the debug menu use a different format.
 #if defined(ENGLISH)
 const u8 BuildDateTime[] = "2002 10 15 20:34";
-#elif defined(GERMAN)
+#elif ITALIAN
+const u8 BuildDateTime[] = "$Name: debug-Euro-2003-05-19-A $";
+#else
 const u8 BuildDateTime[] = "$Name: debug-Euro-2003-05-09-A $";
 #endif
 

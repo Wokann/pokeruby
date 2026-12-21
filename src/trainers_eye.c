@@ -176,8 +176,8 @@ void BufferTrainerEyesListRowText(u8 *str, u16 index)
     {
 #if ENGLISH
         dest = StringCopy(dest, gTrainerClassNames[trainer->trainerClass]);
-#elif GERMAN
-        dest = StringCopy(dest, GetGermanTrainerClassName(0, gPokenavState->trainerEyesEntries[index].opponentId));
+#else
+        dest = StringCopy(dest, GetLocalizedTrainerClassName(0, gPokenavState->trainerEyesEntries[index].opponentId));
 #endif
 
         dest[0] = EXT_CTRL_CODE_BEGIN;
