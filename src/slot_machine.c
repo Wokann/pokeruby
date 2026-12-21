@@ -348,11 +348,7 @@ struct DigitalDisplaySprite
     /*0x02*/ s16 spriteId;
 };
 
-#if ENGLISH
-#define SLOTMACHINE_GFX_TILES 233
-#elif GERMAN
-#define SLOTMACHINE_GFX_TILES 236
-#endif
+#define SLOTMACHINE_GFX_TILES LANG_VAL(233, 236)
 
 static void DestroyDigitalDisplayScene(void);
 static u8 CreateStdDigitalDisplaySprite(u8 templateIdx, u8 dispInfoId, s16 spriteId);

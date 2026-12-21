@@ -39,11 +39,7 @@ enum
 };
 
 #define KBROW_COUNT 4
-#ifdef ENGLISH
-#define KBCOL_COUNT 8
-#elif GERMAN
-#define KBCOL_COUNT 9
-#endif
+#define KBCOL_COUNT LANG_VAL(8, 9)
 
 enum
 {

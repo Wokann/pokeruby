@@ -562,11 +562,7 @@ static void CreateStarterPokemonLabel(u8 prevSelection, u8 selection)
     AddTextColorCtrlCode(labelText, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE2, TEXT_COLOR_LIGHT_GRAY);
 
     //Copy Pokemon name to label
-#if ENGLISH
-    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], 0x6B, 1);
-#elif GERMAN
-    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], 0x70, 2);
-#endif
+    AlignStringInMenuWindow(labelText + 5, gSpeciesNames[species], LANG_VAL(0x6B, 0x70), LANG_VAL(1, 2));
     Menu_PrintText(
         labelText,
         sStarterLabelCoords[selection][0],

@@ -13,11 +13,7 @@
 #define SELECTION_OK NUM_MON_MARKINGS
 #define SELECTION_CANCEL (SELECTION_OK + 1)
 
-#ifdef GERMAN
-#define MENU_TEXT_SPRITE_X_OFFSET 24
-#else
-#define MENU_TEXT_SPRITE_X_OFFSET 32
-#endif
+#define MENU_TEXT_SPRITE_X_OFFSET LANG_VAL(32, 24)
 
 static const u16 sMonMarkings_Pal[] = INCGFX_U16("graphics/interface/mon_markings.png", ".gbapal");
 static const ALIGNED(4) u8 sMonMarkings_Gfx[] = INCGFX_U8("graphics/interface/mon_markings.png", ".4bpp");

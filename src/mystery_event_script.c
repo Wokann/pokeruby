@@ -23,11 +23,7 @@ extern ScrCmdFunc gMysteryEventScriptCmdTable[];
 extern ScrCmdFunc gMysteryEventScriptCmdTableEnd[];
 
 // 0x1 in English FRLG, 0x1 in English Emerald
-#if ENGLISH
-#define LANGUAGE_MASK MEVENT_LANGUAGE_ENGLISH
-#elif GERMAN
-#define LANGUAGE_MASK MEVENT_LANGUAGE_GERMAN
-#endif
+#define LANGUAGE_MASK LANG_VAL(MEVENT_LANGUAGE_ENGLISH, MEVENT_LANGUAGE_GERMAN)
 
 // 0x1 in FireRed, 0x2 in LeafGreen, 0x200 in Emerald
 #ifdef SAPPHIRE

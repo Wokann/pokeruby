@@ -860,41 +860,22 @@ static const s8 sContestExcitementTable[CONTEST_CATEGORIES_COUNT][CONTEST_CATEGO
     }
 };
 
-#if defined(ENGLISH)
-#define CONTEST_WINNER_1_NICKNAME    "TAILTA"
-#define CONTEST_WINNER_1_OTNAME      "WYATT"
-#define CONTEST_WINNER_2_NICKNAME    "BRELO"
-#define CONTEST_WINNER_2_OTNAME      "LIANA"
-#define CONTEST_WINNER_3_NICKNAME    "PELEP"
-#define CONTEST_WINNER_3_OTNAME      "TIERA"
-#define CONTEST_WINNER_4_NICKNAME    "PELEP"
-#define CONTEST_WINNER_4_OTNAME      "TIERA"
-#define CONTEST_WINNER_5_NICKNAME    "PELEP"
-#define CONTEST_WINNER_5_OTNAME      "TIERA"
-#define CONTEST_WINNER_6_NICKNAME    "KITSY"
-#define CONTEST_WINNER_6_OTNAME      "OMAR"
-#define CONTEST_WINNER_7_NICKNAME    "GULPS"
-#define CONTEST_WINNER_7_OTNAME      "MACIE"
-#define CONTEST_WINNER_8_NICKNAME    "LOUDED"
-#define CONTEST_WINNER_8_OTNAME      "BRYANT"
-#elif defined(GERMAN)
-#define CONTEST_WINNER_1_NICKNAME    "SCHWALBI"
-#define CONTEST_WINNER_1_OTNAME      "ROSEL"
-#define CONTEST_WINNER_2_NICKNAME    "TUFUNG"
-#define CONTEST_WINNER_2_OTNAME      "WITOLD"
-#define CONTEST_WINNER_3_NICKNAME    "LIPPER"
-#define CONTEST_WINNER_3_OTNAME      "RUFUS"
-#define CONTEST_WINNER_4_NICKNAME    "LIPPER"
-#define CONTEST_WINNER_4_OTNAME      "ELLEN"
-#define CONTEST_WINNER_5_NICKNAME    "LIPPER"
-#define CONTEST_WINNER_5_OTNAME      "AVIA"
-#define CONTEST_WINNER_6_NICKNAME    "CONEC"
-#define CONTEST_WINNER_6_OTNAME      "HAUBERT"
-#define CONTEST_WINNER_7_NICKNAME    "SCHLUCKI"
-#define CONTEST_WINNER_7_OTNAME      "HEILWIG"
-#define CONTEST_WINNER_8_NICKNAME    "KEELO"
-#define CONTEST_WINNER_8_OTNAME      "ISEGRIM"
-#endif
+#define CONTEST_WINNER_1_NICKNAME    LANGUAGE_STRING("TAILTA", "SCHWALBI")
+#define CONTEST_WINNER_1_OTNAME      LANGUAGE_STRING("WYATT", "ROSEL")
+#define CONTEST_WINNER_2_NICKNAME    LANGUAGE_STRING("BRELO", "TUFUNG")
+#define CONTEST_WINNER_2_OTNAME      LANGUAGE_STRING("LIANA", "WITOLD")
+#define CONTEST_WINNER_3_NICKNAME    LANGUAGE_STRING("PELEP", "LIPPER")
+#define CONTEST_WINNER_3_OTNAME      LANGUAGE_STRING("TIERA", "RUFUS")
+#define CONTEST_WINNER_4_NICKNAME    LANGUAGE_STRING("PELEP", "LIPPER")
+#define CONTEST_WINNER_4_OTNAME      LANGUAGE_STRING("TIERA", "ELLEN")
+#define CONTEST_WINNER_5_NICKNAME    LANGUAGE_STRING("PELEP", "LIPPER")
+#define CONTEST_WINNER_5_OTNAME      LANGUAGE_STRING("TIERA", "AVIA")
+#define CONTEST_WINNER_6_NICKNAME    LANGUAGE_STRING("KITSY", "CONEC")
+#define CONTEST_WINNER_6_OTNAME      LANGUAGE_STRING("OMAR", "HAUBERT")
+#define CONTEST_WINNER_7_NICKNAME    LANGUAGE_STRING("GULPS", "SCHLUCKI")
+#define CONTEST_WINNER_7_OTNAME      LANGUAGE_STRING("MACIE", "HEILWIG")
+#define CONTEST_WINNER_8_NICKNAME    LANGUAGE_STRING("LOUDED", "KEELO")
+#define CONTEST_WINNER_8_OTNAME      LANGUAGE_STRING("BRYANT", "ISEGRIM")
 
 const struct ContestWinner gDefaultContestWinners[] = {
     [CONTEST_WINNER_NORMAL - 1] = {
@@ -902,64 +883,64 @@ const struct ContestWinner gDefaultContestWinners[] = {
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_TAILLOW,
         .contestCategory = CONTEST_CATEGORY_SMART,
-        .monName = _(CONTEST_WINNER_1_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_1_OTNAME),
+        .monName = CONTEST_WINNER_1_NICKNAME,
+        .trainerName = CONTEST_WINNER_1_OTNAME,
     },
     [CONTEST_WINNER_SUPER - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_BRELOOM,
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
-        .monName = _(CONTEST_WINNER_2_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_2_OTNAME),
+        .monName = CONTEST_WINNER_2_NICKNAME,
+        .trainerName = CONTEST_WINNER_2_OTNAME,
     },
     [CONTEST_WINNER_HYPER_1 - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_PELIPPER,
         .contestCategory = CONTEST_CATEGORY_COOL,
-        .monName = _(CONTEST_WINNER_3_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_3_OTNAME),
+        .monName = CONTEST_WINNER_3_NICKNAME,
+        .trainerName = CONTEST_WINNER_3_OTNAME,
     },
     [CONTEST_WINNER_HYPER_2 - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_PELIPPER,
         .contestCategory = CONTEST_CATEGORY_COOL,
-        .monName = _(CONTEST_WINNER_4_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_4_OTNAME),
+        .monName = CONTEST_WINNER_4_NICKNAME,
+        .trainerName = CONTEST_WINNER_4_OTNAME,
     },
     [CONTEST_WINNER_HYPER_3 - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_PELIPPER,
         .contestCategory = CONTEST_CATEGORY_COOL,
-        .monName = _(CONTEST_WINNER_5_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_5_OTNAME),
+        .monName = CONTEST_WINNER_5_NICKNAME,
+        .trainerName = CONTEST_WINNER_5_OTNAME,
     },
     [CONTEST_WINNER_MASTER_1 - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_DELCATTY,
         .contestCategory = CONTEST_CATEGORY_SMART,
-        .monName = _(CONTEST_WINNER_6_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_6_OTNAME),
+        .monName = CONTEST_WINNER_6_NICKNAME,
+        .trainerName = CONTEST_WINNER_6_OTNAME,
     },
     [CONTEST_WINNER_MASTER_2 - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_GULPIN,
         .contestCategory = CONTEST_CATEGORY_CUTE,
-        .monName = _(CONTEST_WINNER_7_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_7_OTNAME),
+        .monName = CONTEST_WINNER_7_NICKNAME,
+        .trainerName = CONTEST_WINNER_7_OTNAME,
     },
     [CONTEST_WINNER_MASTER_3 - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
         .species = SPECIES_LOUDRED,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
-        .monName = _(CONTEST_WINNER_8_NICKNAME),
-        .trainerName = _(CONTEST_WINNER_8_OTNAME),
+        .monName = CONTEST_WINNER_8_NICKNAME,
+        .trainerName = CONTEST_WINNER_8_OTNAME,
     },
 };
 

@@ -261,11 +261,7 @@ static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] =
 {
-#if ENGLISH
-    ANIMCMD_FRAME(8, 5),
-#else
-    ANIMCMD_FRAME(0, 5),
-#endif
+    ANIMCMD_FRAME(LANG_VAL(8, 0), 5),
     ANIMCMD_END,
 };
 
@@ -313,11 +309,7 @@ static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] =
 
 static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] =
 {
-#if ENGLISH
-    ANIMCMD_FRAME(40, 5),
-#else
-    ANIMCMD_FRAME(16, 5),
-#endif
+    ANIMCMD_FRAME(LANG_VAL(40, 16), 5),
     ANIMCMD_END,
 };
 
@@ -460,11 +452,7 @@ void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
             sprite->y = (gEasyChatScreen->keyboardRow - gEasyChatScreen->keyboardScrollOffset) * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_BUTTON:
-#if ENGLISH
-            sprite->x = 216;
-#else
-            sprite->x = 214;
-#endif
+            sprite->x = LANG_VAL(216, 214);
             sprite->y = gEasyChatScreen->keyboardRow * 16 + 96;
             break;
         case RECTCURSOR_ANIM_ON_OTHERS:
