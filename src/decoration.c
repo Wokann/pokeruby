@@ -137,7 +137,7 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId);
 static void SetInitialPositions(u8 taskId);
 static void WarpToInitialPosition(u8 taskId);
 static u16 GetDecorationElevation(u8 decoId, u8 tileIndex);
-static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, u16 decIdx);
+static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, u16 decoration);
 static bool8 HasDecorationSpace/*IsThereRoomForMoreDecorations*/(void);
 static void SetUpDecorationShape(u8 taskId);
 static void AttemptPlaceDecoration(u8 taskId);
@@ -1009,7 +1009,7 @@ static u16 GetDecorationElevation(u8 decoId, u8 tileIndex)
     }
 }
 
-static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, u16 decIdx)
+static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, u16 decoration)
 {
     u16 j;
     u16 i;
@@ -1026,63 +1026,63 @@ static void ShowDecorationOnMap_(u16 mapX, u16 mapY, u8 decWidth, u8 decHeight, 
         for (i=0; i<decWidth; i++)
         {
             x = mapX + i;
-            attributes = GetMetatileAttributesById(NUM_TILES_IN_PRIMARY + gDecorations[decIdx].tiles[j * decWidth + i]);
-            if (MetatileBehavior_IsSecretBaseImpassable(attributes) == TRUE || (gDecorations[decIdx].permission != DECORPERM_PASS_FLOOR && (attributes >> METATILE_ATTR_LAYER_SHIFT) != METATILE_LAYER_TYPE_NORMAL))
+            attributes = GetMetatileAttributesById(NUM_TILES_IN_PRIMARY + gDecorations[decoration].tiles[j * decWidth + i]);
+            if (MetatileBehavior_IsSecretBaseImpassable(attributes) == TRUE || (gDecorations[decoration].permission != DECORPERM_PASS_FLOOR && (attributes >> METATILE_ATTR_LAYER_SHIFT) != METATILE_LAYER_TYPE_NORMAL))
                 impassableFlag = MAPGRID_IMPASSABLE; // impassable collision
             else
                 impassableFlag = 0x000; // passable collision
 
-            if (gDecorations[decIdx].permission != DECORPERM_NA_WALL && MetatileBehavior_IsSecretBaseNorthWall(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
+            if (gDecorations[decoration].permission != DECORPERM_NA_WALL && MetatileBehavior_IsSecretBaseNorthWall(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
                 overlapsWall = TRUE;
             else
                 overlapsWall = FALSE;
 
-            elevation = GetDecorationElevation(gDecorations[decIdx].id, j * decWidth + i);
+            elevation = GetDecorationElevation(gDecorations[decoration].id, j * decWidth + i);
             if (elevation != ELEVATION_INVALID)
             {
-                MapGridSetMetatileEntryAt(x, y, (gDecorations[decIdx].tiles[j * decWidth + i] + (NUM_TILES_IN_PRIMARY | overlapsWall)) | impassableFlag | elevation);
+                MapGridSetMetatileEntryAt(x, y, (gDecorations[decoration].tiles[j * decWidth + i] + (NUM_TILES_IN_PRIMARY | overlapsWall)) | impassableFlag | elevation);
             } else
             {
-                MapGridSetMetatileIdAt(x, y, (gDecorations[decIdx].tiles[j * decWidth + i] + (NUM_TILES_IN_PRIMARY | overlapsWall)) | impassableFlag);
+                MapGridSetMetatileIdAt(x, y, (gDecorations[decoration].tiles[j * decWidth + i] + (NUM_TILES_IN_PRIMARY | overlapsWall)) | impassableFlag);
             }
         }
     }
 }
 
-void ShowDecorationOnMap(u16 mapX, u16 mapY, u16 decIdx)
+void ShowDecorationOnMap(u16 mapX, u16 mapY, u16 decoration)
 {
-    switch (gDecorations[decIdx].shape)
+    switch (gDecorations[decoration].shape)
     {
-        case DECORSHAPE_1x1:
-            ShowDecorationOnMap_(mapX, mapY, 1, 1, decIdx);
-            break;
-        case DECORSHAPE_2x1:
-            ShowDecorationOnMap_(mapX, mapY, 2, 1, decIdx);
-            break;
-        case DECORSHAPE_3x1: // unused
-            ShowDecorationOnMap_(mapX, mapY, 3, 1, decIdx);
-            break;
-        case DECORSHAPE_4x2:
-            ShowDecorationOnMap_(mapX, mapY, 4, 2, decIdx);
-            break;
-        case DECORSHAPE_2x2:
-            ShowDecorationOnMap_(mapX, mapY, 2, 2, decIdx);
-            break;
-        case DECORSHAPE_1x2:
-            ShowDecorationOnMap_(mapX, mapY, 1, 2, decIdx);
-            break;
-        case DECORSHAPE_1x3: // unused
-            ShowDecorationOnMap_(mapX, mapY, 1, 3, decIdx);
-            break;
-        case DECORSHAPE_2x4:
-            ShowDecorationOnMap_(mapX, mapY, 2, 4, decIdx);
-            break;
-        case DECORSHAPE_3x3:
-            ShowDecorationOnMap_(mapX, mapY, 3, 3, decIdx);
-            break;
-        case DECORSHAPE_3x2:
-            ShowDecorationOnMap_(mapX, mapY, 3, 2, decIdx);
-            break;
+    case DECORSHAPE_1x1:
+        ShowDecorationOnMap_(mapX, mapY, 1, 1, decoration);
+        break;
+    case DECORSHAPE_2x1:
+        ShowDecorationOnMap_(mapX, mapY, 2, 1, decoration);
+        break;
+    case DECORSHAPE_3x1: // unused
+        ShowDecorationOnMap_(mapX, mapY, 3, 1, decoration);
+        break;
+    case DECORSHAPE_4x2:
+        ShowDecorationOnMap_(mapX, mapY, 4, 2, decoration);
+        break;
+    case DECORSHAPE_2x2:
+        ShowDecorationOnMap_(mapX, mapY, 2, 2, decoration);
+        break;
+    case DECORSHAPE_1x2:
+        ShowDecorationOnMap_(mapX, mapY, 1, 2, decoration);
+        break;
+    case DECORSHAPE_1x3: // unused
+        ShowDecorationOnMap_(mapX, mapY, 1, 3, decoration);
+        break;
+    case DECORSHAPE_2x4:
+        ShowDecorationOnMap_(mapX, mapY, 2, 4, decoration);
+        break;
+    case DECORSHAPE_3x3:
+        ShowDecorationOnMap_(mapX, mapY, 3, 3, decoration);
+        break;
+    case DECORSHAPE_3x2:
+        ShowDecorationOnMap_(mapX, mapY, 3, 2, decoration);
+        break;
     }
 }
 

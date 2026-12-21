@@ -378,7 +378,7 @@ void SetPlayerSecretBase(void)
     VarSet(VAR_SECRET_BASE_MAP, gMapHeader.regionMapSectionId);
 }
 
-void SetOccupiedSecretBaseEntranceMetatiles(const struct MapEvents *events)
+void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
     u16 bgId, i, j;
     s16 tile_id;
