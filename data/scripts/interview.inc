@@ -232,11 +232,11 @@ LilycoveCity_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
 	end
 
 ContestLobby_EventScript_ShowFallarborContestReporter:: @ 81AE1EE
-	clearflag FLAG_HIDE_CONTEST_REPORTER_FALLARBOR
+	clearflag FLAG_HIDE_FALLARBOR_TOWN_CONTEST_REPORTER
 	return
 
 ContestLobby_EventScript_ShowVerdanturfContestReporter:: @ 81AE1F2
-	clearflag FLAG_HIDE_CONTEST_REPORTER_VERDANTURF
+	clearflag FLAG_HIDE_VERDANTURF_TOWN_CONTEST_REPORTER
 	return
 
 ContestLobby_EventScript_ShowSlateportContestReporter:: @ 81AE1F6

@@ -23,7 +23,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MagmaHideout_B2F_EventScript_Tabitha",
-      "flag": "FLAG_HIDE_GRUNTS_HIDEOUTS"
+      "flag": "FLAG_HIDE_EVIL_TEAM_HIDEOUT_GRUNTS_AND_ADMIN"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_VAR_1",
@@ -36,7 +36,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MagmaHideout_B2F_EventScript_Grunt4",
-      "flag": "FLAG_HIDE_GRUNTS_HIDEOUTS"
+      "flag": "FLAG_HIDE_EVIL_TEAM_HIDEOUT_GRUNTS_AND_ADMIN"
     },
     {
       "local_id": "LOCALID_MAGMA_HIDEOUT_SUBMARINE",
@@ -50,7 +50,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_SUBMARINE_SHADOW_HIDEOUT"
+      "flag": "FLAG_HIDE_EVIL_TEAM_HIDEOUT_B2F_SUBMARINE_SHADOW"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_VAR_2",
@@ -63,7 +63,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "MagmaHideout_B2F_EventScript_Grunt6",
-      "flag": "FLAG_HIDE_GRUNTS_HIDEOUTS"
+      "flag": "FLAG_HIDE_EVIL_TEAM_HIDEOUT_GRUNTS_AND_ADMIN"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",

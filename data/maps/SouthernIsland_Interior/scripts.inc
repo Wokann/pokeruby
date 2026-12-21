@@ -59,7 +59,7 @@ SouthernIsland_Interior_EventScript_Lati:: @ 8160BA7
 	delay 50
 	special RemoveCameraObject
 	setwildbattle SPECIES_LATIAS_OR_LATIOS, 50, ITEM_SOUL_DEW
-	setflag FLAG_HIDE_SOUTHERN_ISLAND_UNCHOSEN_EON_DUO_MON
+	setflag FLAG_HIDE_SOUTHERN_ISLAND_LATI
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLatiBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

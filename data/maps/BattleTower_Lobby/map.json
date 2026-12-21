@@ -89,7 +89,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BattleTower_Lobby_EventScript_AwardMan",
-      "flag": "FLAG_HIDE_AWARD_MAN_BATTLE_TOWER"
+      "flag": "FLAG_HIDE_BATTLE_TOWER_AWARD_MAN"
     }
   ],
   "warp_events": [

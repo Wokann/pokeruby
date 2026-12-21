@@ -70,7 +70,7 @@ AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
 	applywaitmovement VAR_0x8008, Common_Movement_FacePlayer
 	msgbox AquaHideout_B2F_Text_AdminPostBattle, MSGBOX_DEFAULT
 	setflag FLAG_EVIL_TEAM_ESCAPED_IN_SUBMARINE
-	setflag FLAG_HIDE_GRUNTS_LILYCOVE
+	setflag FLAG_HIDE_LILYCOVE_CITY_GRUNTS
 	release
 	end
 

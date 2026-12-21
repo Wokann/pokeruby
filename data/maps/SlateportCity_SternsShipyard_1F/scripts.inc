@@ -13,7 +13,7 @@ SlateportCity_SternsShipyard_1F_EventScript_Dock:: @ 8155336
 	closemessage
 	applywaitmovement LOCALID_DOCK, Common_Movement_FaceOriginalDirection
 	setflag FLAG_DOCK_REJECTED_DEVON_GOODS
-	setflag FLAG_HIDE_EVIL_TEAM_SLATEPORT
+	setflag FLAG_HIDE_SLATEPORT_CITY_EVIL_TEAM
 	releaseall
 	end
 

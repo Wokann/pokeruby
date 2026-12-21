@@ -42,8 +42,8 @@ MtPyre_Summit_EventScript_EvilTeamExits:: @ 815D4E1
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_1
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_2
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_3
-	setflag FLAG_HIDE_LEADER_MT_PYRE_SUMMIT
-	setflag FLAG_HIDE_GRUNTS_MT_PYRE_SUMMIT
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_LEADER
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_GRUNTS
 	fadescreen FADE_FROM_BLACK
 	delay 20
 	call MtPyre_Summit_EventScript_SetOrbStolenStoryState

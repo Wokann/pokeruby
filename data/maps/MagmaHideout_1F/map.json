@@ -22,7 +22,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MagmaHideout_1F_EventScript_HideoutEntranceGrunt1",
-      "flag": "FLAG_HIDE_GRUNT_1_BLOCKING_HIDEOUT"
+      "flag": "FLAG_HIDE_EVIL_TEAM_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_VAR_1",
@@ -35,7 +35,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MagmaHideout_1F_EventScript_HideoutEntranceGrunt2",
-      "flag": "FLAG_HIDE_GRUNT_2_BLOCKING_HIDEOUT"
+      "flag": "FLAG_HIDE_EVIL_TEAM_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_VAR_1",

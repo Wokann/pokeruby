@@ -22,7 +22,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "Route119_WeatherInstitute_1F_EventScript_Grunt1",
-      "flag": "FLAG_HIDE_EVIL_TEAM_WEATHER_INSTITUTE"
+      "flag": "FLAG_HIDE_ROUTE_119_WEATHER_INSTITUTE_EVIL_TEAM"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_VAR_2",
@@ -35,7 +35,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
       "script": "Route119_WeatherInstitute_1F_EventScript_Grunt4",
-      "flag": "FLAG_HIDE_EVIL_TEAM_WEATHER_INSTITUTE"
+      "flag": "FLAG_HIDE_ROUTE_119_WEATHER_INSTITUTE_EVIL_TEAM"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",

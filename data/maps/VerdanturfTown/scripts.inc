@@ -5,7 +5,7 @@ VerdanturfTown_MapScripts:: @ 814E854
 VerdanturfTown_OnTransition:: @ 814E85A
 	setflag FLAG_VISITED_VERDANTURF_TOWN
 	setvar VAR_CONTEST_HALL_STATE, 0
-	setflag FLAG_HIDE_CONTEST_REPORTER_VERDANTURF
+	setflag FLAG_HIDE_VERDANTURF_TOWN_CONTEST_REPORTER
 	end
 
 VerdanturfTown_EventScript_Twin:: @ 814E866

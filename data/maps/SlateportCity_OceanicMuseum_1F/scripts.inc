@@ -164,7 +164,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGrunt:: @ 8155C3A
 
 SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitNorth:: @ 8155C98
 	applywaitmovement LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExitNorth
-	setflag FLAG_HIDE_SCARED_GRUNT_OCEANIC_MUSEUM
+	setflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_GRUNT
 	playse SE_EXIT
 	removeobject LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT
 	release
@@ -172,7 +172,7 @@ SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitNorth:: @ 8155C98
 
 SlateportCity_OceanicMuseum_1F_EventScript_FamiliarGruntExitSouth:: @ 8155CAD
 	applywaitmovement LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT, SlateportCity_OceanicMuseum_1F_Movement_FamiliarGruntExit
-	setflag FLAG_HIDE_SCARED_GRUNT_OCEANIC_MUSEUM
+	setflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_GRUNT
 	playse SE_EXIT
 	removeobject LOCALID_OCEANIC_MUSEUM_FAMILIAR_GRUNT
 	release

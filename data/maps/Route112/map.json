@@ -38,7 +38,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route112_EventScript_EvilTeamGrunt1",
-      "flag": "FLAG_HIDE_GRUNTS_BLOCKING_CABLE_CAR"
+      "flag": "FLAG_HIDE_ROUTE_112_GRUNTS_BLOCKING_CABLE_CAR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
@@ -103,7 +103,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route112_EventScript_EvilTeamGrunt2",
-      "flag": "FLAG_HIDE_GRUNTS_BLOCKING_CABLE_CAR"
+      "flag": "FLAG_HIDE_ROUTE_112_GRUNTS_BLOCKING_CABLE_CAR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",

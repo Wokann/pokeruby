@@ -62,7 +62,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_GRUNT_2
 	fadescreen FADE_FROM_BLACK
 	delay 30
-	setflag FLAG_HIDE_EVIL_TEAM_OCEANIC_MUSEUM
+	setflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_GRUNTS
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs, MSGBOX_DEFAULT
 	setvar VAR_0x8004, ITEM_DEVON_GOODS
@@ -72,7 +72,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
 	applywaitmovement LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN, SlateportCity_OceanicMuseum_2F_Movement_SternLeave
 	playse SE_EXIT
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN
-	setflag FLAG_HIDE_EVIL_TEAM_ROUTE110
+	setflag FLAG_HIDE_ROUTE_110_EVIL_TEAM
 	setflag FLAG_DELIVERED_DEVON_GOODS
 	clearflag FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE
 	setflag FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE

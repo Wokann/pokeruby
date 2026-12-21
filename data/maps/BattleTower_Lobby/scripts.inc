@@ -16,19 +16,19 @@ BattleTower_Lobby_EventScript_RefreshShieldAwardMan:: @ 816029C
 	goto_if_set FLAG_RECEIVED_SILVER_SHIELD, BattleTower_Lobby_EventScript_TryShowGoldShieldAwardMan
 	specialvar VAR_0x8007, GetBestBattleTowerStreak
 	goto_if_lt VAR_0x8007, 50, BattleTower_Lobby_EventScript_HideShieldAwardMan
-	clearflag FLAG_HIDE_AWARD_MAN_BATTLE_TOWER
+	clearflag FLAG_HIDE_BATTLE_TOWER_AWARD_MAN
 	special TryInitBattleTowerAwardManObjectEvent
 	return
 
 BattleTower_Lobby_EventScript_TryShowGoldShieldAwardMan:: @ 81602CD
 	specialvar VAR_0x8007, GetBestBattleTowerStreak
 	goto_if_lt VAR_0x8007, 100, BattleTower_Lobby_EventScript_HideShieldAwardMan
-	clearflag FLAG_HIDE_AWARD_MAN_BATTLE_TOWER
+	clearflag FLAG_HIDE_BATTLE_TOWER_AWARD_MAN
 	special TryInitBattleTowerAwardManObjectEvent
 	return
 
 BattleTower_Lobby_EventScript_HideShieldAwardMan:: @ 81602E4
-	setflag FLAG_HIDE_AWARD_MAN_BATTLE_TOWER
+	setflag FLAG_HIDE_BATTLE_TOWER_AWARD_MAN
 	return
 
 BattleTower_Lobby_OnTransition:: @ 81602E8

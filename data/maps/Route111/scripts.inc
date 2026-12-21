@@ -48,8 +48,8 @@ Route111_EventScript_RootFossil:: @ 8150023
 	goto_if_eq VAR_RESULT, NO, Route111_EventScript_LeaveRootFossil
 	giveitem ITEM_ROOT_FOSSIL
 	closemessage
-	setflag FLAG_HIDE_ROOT_FOSSIL
-	setflag FLAG_HIDE_CLAW_FOSSIL
+	setflag FLAG_HIDE_ROUTE_111_ROOT_FOSSIL
+	setflag FLAG_HIDE_ROUTE_111_CLAW_FOSSIL
 	removeobject LOCALID_ROUTE111_ROOT_FOSSIL
 	delay 30
 	applywaitmovement LOCALID_ROUTE111_CLAW_FOSSIL, Route111_Movement_BlinkOtherFossil
@@ -68,8 +68,8 @@ Route111_EventScript_ClawFossil:: @ 8150069
 	goto_if_eq VAR_RESULT, NO, Route111_EventScript_LeaveClawFossil
 	giveitem ITEM_CLAW_FOSSIL
 	closemessage
-	setflag FLAG_HIDE_CLAW_FOSSIL
-	setflag FLAG_HIDE_ROOT_FOSSIL
+	setflag FLAG_HIDE_ROUTE_111_CLAW_FOSSIL
+	setflag FLAG_HIDE_ROUTE_111_ROOT_FOSSIL
 	removeobject LOCALID_ROUTE111_CLAW_FOSSIL
 	delay 30
 	applywaitmovement LOCALID_ROUTE111_ROOT_FOSSIL, Route111_Movement_BlinkOtherFossil

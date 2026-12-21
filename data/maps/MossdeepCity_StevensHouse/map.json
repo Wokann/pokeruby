@@ -63,7 +63,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MossdeepCity_StevensHouse_EventScript_Letter",
-      "flag": "FLAG_HIDE_STEVENS_LETTER"
+      "flag": "FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_LETTER"
     }
   ],
   "warp_events": [

@@ -36,7 +36,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "FLAG_HIDE_LEADER_MT_PYRE_SUMMIT"
+      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_LEADER"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_OLD_LADY",
@@ -64,7 +64,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt1",
-      "flag": "FLAG_HIDE_GRUNTS_MT_PYRE_SUMMIT"
+      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_GRUNTS"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_GRUNT_2",
@@ -78,7 +78,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt2",
-      "flag": "FLAG_HIDE_GRUNTS_MT_PYRE_SUMMIT"
+      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_GRUNTS"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_GRUNT_3",
@@ -92,7 +92,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt3",
-      "flag": "FLAG_HIDE_GRUNTS_MT_PYRE_SUMMIT"
+      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_GRUNTS"
     }
   ],
   "warp_events": [
