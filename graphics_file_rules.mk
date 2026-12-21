@@ -304,40 +304,40 @@ $(PKNAVOPTIONSGFXDIR)/%/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/%/cool.4bpp
 
 ### Fonts ###
 
-graphics/fonts/font0_jpn.1bpp: graphics/fonts/font0_jpn.png
+graphics/fonts/font0_jpn.1bpp: graphics/fonts/font0_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 240 1
 
-graphics/fonts/font1_jpn.1bpp: graphics/fonts/font1_jpn.png
+graphics/fonts/font1_jpn.1bpp: graphics/fonts/font1_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 256 0
 
-graphics/fonts/font3_jpn.4bpp: graphics/fonts/font3_jpn.png
+graphics/fonts/font3_jpn.4bpp: graphics/fonts/font3_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 252 2
 
-graphics/fonts/font4_jpn.4bpp: graphics/fonts/font4_jpn.png
+graphics/fonts/font4_jpn.4bpp: graphics/fonts/font4_jpn.png $(RSFONT)
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/font0_lat.1bpp: graphics/fonts/font0_lat.png
+graphics/fonts/font0_lat.1bpp: graphics/fonts/font0_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 256 1
 
-graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png
+graphics/fonts/font1_lat.1bpp: graphics/fonts/font1_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 256 0
 
-graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png
+graphics/fonts/font3_lat.4bpp: graphics/fonts/font3_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
 graphics/fonts/%/font3_lat.4bpp: graphics/fonts/%/font3_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
-graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png
+graphics/fonts/font3_lat_rev1.4bpp: graphics/fonts/font3_lat_rev1.png $(RSFONT)
 	$(RSFONT) $< $@ 254 1
 
-graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png
+graphics/fonts/font4_lat.4bpp: graphics/fonts/font4_lat.png $(RSFONT)
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png
+graphics/fonts/font4_lat_rev1.4bpp: graphics/fonts/font4_lat_rev1.png $(RSFONT)
 	$(RSFONT) $< $@ 220 0
 
-graphics/fonts/braille.1bpp: graphics/fonts/braille.png
+graphics/fonts/braille.1bpp: graphics/fonts/braille.png $(RSFONT)
 	$(RSFONT) $< $@ 192 0
 
 

@@ -10,9 +10,7 @@ endif
 LANGUAGE      ?= ENGLISH
 GAME_BOX      ?= 0
 DEBUG         ?= 0
-MODERN        ?= 0
 DEBUG_FIX     ?= 0
-COMPARE       ?= 0
 
 # For gbafix
 MAKER_CODE  := 01
@@ -56,12 +54,10 @@ BUILD_NAME := $(BUILD_NAME)$(BUILD_SUFFIX)
 # Revision
 ifeq ($(GAME_REVISION), 1)
   BUILD_NAME := $(BUILD_NAME)_rev1
-else
-ifeq ($(GAME_REVISION), 2)
+else ifeq ($(GAME_REVISION), 2)
   BUILD_NAME := $(BUILD_NAME)_rev2
 else ifneq ($(GAME_REVISION), 0)
   $(error unknown revision $(GAME_REVISION))
-endif
 endif
 
 # Only German Sapphire Rev0 has a distinct international Box image.
