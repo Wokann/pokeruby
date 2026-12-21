@@ -22,7 +22,8 @@
 #include "constants/species.h"
 #include "constants/metatile_labels.h"
 
-static void UseFlyAncientTomb_Finish(void);
+static void DoBrailleRegisteelEffect(void);
+void UseFlyAncientTomb_Callback(void);
 static void Task_BrailleWait(u8 taskId);
 static bool32 BrailleWait_CheckButtonPress(void);
 static void Task_SealedChamberShakingEffect(u8 taskId);
@@ -112,7 +113,7 @@ bool8 ShouldDoBrailleRegisteelEffect(void)
     return FALSE;
 }
 
-void DoBrailleRegisteelEffect(void)
+void SetUpPuzzleEffectRegisteel(void)
 {
     gFieldEffectArguments[0] = gMonMenuSelection;
     FieldEffectStart(FLDEFF_USE_FLY_ANCIENT_TOMB);
@@ -130,10 +131,10 @@ bool8 FldEff_UseFlyAncientTomb(void)
 void UseFlyAncientTomb_Callback(void)
 {
     FieldEffectActiveListRemove(FLDEFF_USE_FLY_ANCIENT_TOMB);
-    UseFlyAncientTomb_Finish();
+    DoBrailleRegisteelEffect();
 }
 
-static void UseFlyAncientTomb_Finish(void)
+static void DoBrailleRegisteelEffect(void)
 {
     MapGridSetMetatileIdAt(7 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_ID(Cave, SealedChamberEntrance_TopLeft));
     MapGridSetMetatileIdAt(8 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_ID(Cave, SealedChamberEntrance_TopMid));

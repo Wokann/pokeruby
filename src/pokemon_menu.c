@@ -863,7 +863,7 @@ static bool8 SetUpFieldMove_Fly(void)
     if (ShouldDoBrailleRegisteelEffect())
     {
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = DoBrailleRegisteelEffect;
+        gPostMenuFieldCallback = SetUpPuzzleEffectRegisteel;
         return TRUE;
     }
     if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
