@@ -42,6 +42,9 @@
 .ifdef ITALIAN
     .set LANGUAGE_MASK_32, MEVENT_LANGUAGE_ITALIAN
 .endif
+.ifdef FRENCH
+    .set LANGUAGE_MASK_32, MEVENT_LANGUAGE_FRENCH
+.endif
 
 .ifdef SAPPHIRE
     .set VERSION_MASK, MEVENT_VERSION_SAPPHIRE
@@ -72,6 +75,11 @@ sText_DebugMysteryEventEonTicketCollect:
 sText_DebugMysteryEventEonTicketCollect:
 	.string "Vai da tuo padre alla PALESTRA di\n"
 	.string "PETALIPOLI.$"
+.endif
+.ifdef FRENCH
+sText_DebugMysteryEventEonTicketCollect:
+	.string "Va voir ton père à l’ARENE de\n"
+	.string "CLEMENTI-VILLE.$"
 .endif
 sDebugMysteryEventEonTicketRamScript:
 	setvaddress sDebugMysteryEventEonTicketRamScript
@@ -155,6 +163,21 @@ sText_DebugMysteryEventEonTicketKeyItemsFull:
 	.string "Sposta qualche STRUMENTO BASE\n"
 	.string "nel tuo PC e poi torna.$"
 .endif
+.ifdef FRENCH
+sText_DebugMysteryEventEonTicketLetter:
+	.string "PAPA: {PLAYER}! Content de te voir!\n"
+	.string "Il y a une lettre là pour toi, {PLAYER}.$"
+sText_DebugMysteryEventEonTicketReceived:
+	.string "PAPA: On dirait un PASSE pour le ferry,\n"
+	.string "mais je n’en avais encore jamais vu.\p"
+	.string "Tu devrais aller à NENUCRIQUE\n"
+	.string "pour te renseigner.$"
+sText_DebugMysteryEventEonTicketKeyItemsFull:
+	.string "PAPA: {PLAYER}, la POCHE OBJETS RARES\n"
+	.string "de ton SAC est pleine.\p"
+	.string "Mets quelques-uns de ces objets en\n"
+	.string "sûreté sur ton PC et reviens me voir.$"
+.endif
 
 sDebugMysteryEventEonTicketRamScriptEnd:
 	.size sDebugMysteryEventEonTicketRamScript, sDebugMysteryEventEonTicketRamScriptEnd - sDebugMysteryEventEonTicketRamScript
@@ -206,6 +229,14 @@ sText_DebugMysteryEventEonTicketAlreadyUsed:
 sText_DebugMysteryEventEonTicketBagFull:
 	.string "La TASCA STRUMENTI BASE \n"
 	.string "del tuo ZAINO è piena.$"
+.endif
+.ifdef FRENCH
+sText_DebugMysteryEventEonTicketAlreadyUsed:
+	.string "Cet EVENEMENT ne se produit\n"
+	.string "qu’une seule fois.$"
+sText_DebugMysteryEventEonTicketBagFull:
+	.string "La POCHE OBJETS RARES de ton SAC\n"
+	.string "est pleine.$"
 .endif
 
 sDebugMysteryEventEonTicketPayloadEnd:
@@ -271,6 +302,14 @@ sText_DebugMysteryEventLuvdiscGiftReceived:
 sText_DebugMysteryEventLuvdiscGiftPartyFull:
 	.string "La tua squadra è completa.\n"
 	.string "Impossibile aggiungere un POKéMON.$"
+.endif
+.ifdef FRENCH
+sText_DebugMysteryEventLuvdiscGiftReceived:
+	.string "Un POKéMON a été ajouté à l’équipe\n"
+	.string "du joueur.$"
+sText_DebugMysteryEventLuvdiscGiftPartyFull:
+	.string "L’équipe du joueur est complète.\n"
+	.string "Impossible d’y ajouter un POKéMON.$"
 .endif
 
 gDebugMysteryEventMarineRibbonScript::
@@ -358,6 +397,11 @@ sText_DebugMysteryEventGanlonBerryCollect:
 	.string "Vai a trovare tuo padre alla\n"
 	.string "PALESTRA di PETALIPOLI.$"
 .endif
+.ifdef FRENCH
+sText_DebugMysteryEventGanlonBerryCollect:
+	.string "Va voir ton père à l’ARENE de\n"
+	.string "CLEMENTI-VILLE.$"
+.endif
 
 sDebugMysteryEventGanlonBerryRamScript:
 	setvaddress sDebugMysteryEventGanlonBerryRamScript
@@ -397,6 +441,12 @@ sText_DebugMysteryEventGanlonBerryReceived:
 	.string "PAPÀ: Ciao, {PLAYER}!\p"
 	.string "Ho appena ricevuto una BACCA rara.\n"
 	.string "Vorrei che la prendessi tu.$"
+.endif
+.ifdef FRENCH
+sText_DebugMysteryEventGanlonBerryReceived:
+	.string "PAPA: Bonjour, {PLAYER}!\p"
+	.string "Je viens de recevoir une BAIE rare.\n"
+	.string "Tiens, je te la donne.$"
 .endif
 
 sDebugMysteryEventGanlonBerryPayloadEnd:
@@ -446,6 +496,13 @@ sText_DebugMysteryEventRegisteelDollReceived:
 	.string "Hai ricevuto {STR_VAR_1}!$"
 sText_DebugMysteryEventRegisteelDollNoRoom:
 	.string "Non hai spazio per {STR_VAR_1}...$"
+.endif
+.ifdef FRENCH
+sText_DebugMysteryEventRegisteelDollReceived:
+	.string "Tu as reçu {STR_VAR_1}!$"
+sText_DebugMysteryEventRegisteelDollNoRoom:
+	.string "Il n’y a pas de place pour recevoir\n"
+	.string "{STR_VAR_1}...$"
 .endif
 
 sDebugMysteryEventRegisteelDollPayloadEnd:
