@@ -78,4 +78,4 @@ void Bike_UpdateBikeCounterSpeed(u8 counter);
 s16 GetPlayerSpeed(void);
 void Bike_HandleBumpySlopeJump(void);
 
-#endif
+#endif // GUARD_BIKE_H

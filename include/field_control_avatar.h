@@ -26,13 +26,13 @@ struct FieldInput
 void FieldClearPlayerInput(struct FieldInput *input);
 void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys);
 int ProcessPlayerFieldInput(struct FieldInput *input);
-const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
-void ClearPoisonStepCounter(void);
 void RestartWildEncounterImmunitySteps(void);
-const u8 *GetCoordEventScriptAtMapPosition(struct MapPosition *position);
 const u8 *GetObjectEventScriptPointerPlayerFacing(void);
-u8 TrySetDiveWarp(void);
 bool8 TryDoDiveWarp(struct MapPosition *position, u16 metatileBehavior);
 int SetCableClubWarp(void);
+u8 TrySetDiveWarp(void);
+const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatileBehavior, u8 direction);
+const u8 *GetCoordEventScriptAtMapPosition(struct MapPosition *position);
+void ClearPoisonStepCounter(void);
 
-#endif
+#endif // GUARD_FIELDCONTROLAVATAR_H

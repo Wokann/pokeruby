@@ -69,7 +69,7 @@ static void DestroyTask_DrawFieldMessage(void)
         DestroyTask(taskId);
 }
 
-bool8 ShowFieldMessage(const u8 *message)
+bool8 ShowFieldMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
     {
@@ -77,13 +77,13 @@ bool8 ShowFieldMessage(const u8 *message)
     }
     else
     {
-        ExpandStringAndStartDrawFieldMessage(message);
+        ExpandStringAndStartDrawFieldMessage(str);
         sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
         return TRUE;
     }
 }
 
-bool8 ShowFieldAutoScrollMessage(const u8 *message)
+bool8 ShowFieldAutoScrollMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
     {
@@ -92,15 +92,15 @@ bool8 ShowFieldAutoScrollMessage(const u8 *message)
     else
     {
         sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
-        ExpandStringAndStartDrawFieldMessage(message);
+        ExpandStringAndStartDrawFieldMessage(str);
         return TRUE;
     }
 }
 
-bool8 ForceShowFieldAutoScrollMessage(const u8 *message)
+bool8 ForceShowFieldAutoScrollMessage(const u8 *str)
 {
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
-    ExpandStringAndStartDrawFieldMessage(message);
+    ExpandStringAndStartDrawFieldMessage(str);
     return TRUE;
 }
 

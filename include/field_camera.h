@@ -15,12 +15,11 @@ extern struct CameraObject gFieldCamera;
 extern u16 gTotalCameraPixelOffsetX;
 extern u16 gTotalCameraPixelOffsetY;
 
-void ResetFieldCamera(void);
-void FieldUpdateBgTilemapScroll(void);
-void GetCameraOffsetWithPan(u16 *x, u16 *y);
 void DrawWholeMapView(void);
 void CurrentMapDrawMetatileAt(int x, int y);
+void GetCameraOffsetWithPan(s16 *x, s16 *y);
 void DrawDoorMetatileAt(int x, int y, u16 *tiles);
+void ResetFieldCamera(void);
 void ResetCameraUpdateInfo(void);
 u32 InitCameraUpdateCallback(u8 trackedSpriteId);
 void CameraUpdate(void);
@@ -28,5 +27,6 @@ void SetCameraPanningCallback(void (*callback)(void));
 void SetCameraPanning(s16 horizontal, s16 vertical);
 void InstallCameraPanAheadCallback(void);
 void UpdateCameraPanning(void);
+void FieldUpdateBgTilemapScroll(void);
 
-#endif // GUARD_FIELD_CAMERA_H
+#endif //GUARD_FIELD_CAMERA_H

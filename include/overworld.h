@@ -2,7 +2,6 @@
 #define GUARD_OVERWORLD_H
 
 #include "main.h"
-#include "sprite.h"
 
 #define LINK_KEY_CODE_NULL 0x00
 #define LINK_KEY_CODE_EMPTY 0x11
@@ -43,11 +42,13 @@ struct LinkPlayerObjectEvent
 
 extern struct WarpData gLastUsedWarp;
 extern struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4];
-extern const struct UCoords32 gDirectionToVectors[];
+
 extern u16 gHeldKeyCodeToSend;
 extern void (*gFieldCallback)(void);
-extern u8 gFieldLinkPlayerCount;
 extern u8 gLocalLinkPlayerId;
+extern u8 gFieldLinkPlayerCount;
+
+extern const struct UCoords32 gDirectionToVectors[];
 
 void Overworld_ResetStateAfterFly(void);
 void Overworld_ResetStateAfterTeleport(void);
@@ -109,6 +110,7 @@ u8 GetLastUsedWarpMapType(void);
 bool8 IsMapTypeOutdoors(u8 mapType);
 bool8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType);
 bool8 IsMapTypeIndoors(u8 mapType);
+mapsec_u8_t GetSavedWarpRegionMapSectionId(void);
 mapsec_u8_t GetCurrentRegionMapSectionId(void);
 u8 GetCurrentMapBattleScene(void);
 bool32 IsOverworldLinkActive(void);
@@ -120,6 +122,7 @@ void CB2_LoadMap(void);
 void CB2_ReturnToFieldContestHall(void);
 void CB2_ReturnToFieldCableClub(void);
 void CB2_ReturnToField(void);
+void CB2_ReturnToFieldFromMultiplayer(void);
 void CB2_ReturnToFieldWithOpenMenu(void);
 void CB2_ReturnToFieldContinueScript(void);
 void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
@@ -134,13 +137,10 @@ bool32 Overworld_RecvKeysFromLinkIsRunning(void);
 bool32 Overworld_SendKeysToLinkIsRunning(void);
 bool32 IsSendingKeysOverCable(void);
 void ClearLinkPlayerObjectEvents(void);
-void CB2_ReturnToFieldFromMultiplayer(void);
 
 #if DEBUG
 void CB2_InitTestMenu(void);
 void CB2_DebugFieldStart(void);
 #endif
-
-mapsec_u8_t GetSavedWarpRegionMapSectionId(void);
 
 #endif // GUARD_OVERWORLD_H

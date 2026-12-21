@@ -32,9 +32,9 @@ void Debug_CycleWarpDestinationAndWarp(void);
 #endif
 
 void AnimateFlash(u8 newFlashLevel);
-void WriteFlashScanlineEffectBuffer(u8 flashLevel);
 void DoOrbEffect(void);
 void FadeOutOrbEffect(void);
+void WriteFlashScanlineEffectBuffer(u8 flashLevel);
 bool8 IsPlayerStandingStill(void);
 
 #endif // GUARD_FIELD_SCREEN_EFFECT_H

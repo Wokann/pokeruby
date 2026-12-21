@@ -1,12 +1,12 @@
 #ifndef GUARD_TILESET_ANIMS_H
 #define GUARD_TILESET_ANIMS_H
 
-void TransferTilesetAnimsBuffer(void);
 void InitTilesetAnimations(void);
 void InitSecondaryTilesetAnimation(void);
 void UpdateTilesetAnimations(void);
+void TransferTilesetAnimsBuffer(void);
+
 void InitTilesetAnim_General(void);
-void InitTilesetAnim_Building(void);
 void InitTilesetAnim_Petalburg(void);
 void InitTilesetAnim_Rustboro(void);
 void InitTilesetAnim_Dewford(void);
@@ -20,11 +20,12 @@ void InitTilesetAnim_Mossdeep(void);
 void InitTilesetAnim_EverGrande(void);
 void InitTilesetAnim_Pacifidlog(void);
 void InitTilesetAnim_Sootopolis(void);
+void InitTilesetAnim_Building(void);
+void InitTilesetAnim_Cave(void);
+void InitTilesetAnim_BikeShop(void);
 void InitTilesetAnim_Underwater(void);
 void InitTilesetAnim_SootopolisGym(void);
-void InitTilesetAnim_Cave(void);
-void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_MauvilleGym(void);
-void InitTilesetAnim_BikeShop(void);
+void InitTilesetAnim_EliteFour(void);
 
 #endif // GUARD_TILESET_ANIMS_H
