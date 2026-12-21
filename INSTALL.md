@@ -518,6 +518,7 @@ make sapphire_rev2
 | French | Debug Rev1 | `ruby_fr_rev1_debug` | `sapphire_fr_rev1_debug` |
 | Spanish | 1.0 | `ruby_es` | `sapphire_es` |
 | Spanish | 1.1 | `ruby_es_rev1` | `sapphire_es_rev1` |
+| Spanish | Debug Rev0 | `ruby_es_debug` | `sapphire_es_debug` |
 
 ## Pokémon Box
 
@@ -578,7 +579,7 @@ For example, to check English Sapphire Rev2, run:
 make compare_sapphire_rev2
 ```
 
-To build and verify all 41 ROMs, run:
+To build and verify all 43 ROMs, run:
 
 ```bash
 make compare_all

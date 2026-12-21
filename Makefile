@@ -195,6 +195,8 @@ ALL_BUILDS += sapphire_fr_debug sapphire_fr_rev1_debug
 # Spanish
 ALL_BUILDS += ruby_es ruby_es_rev1
 ALL_BUILDS += sapphire_es sapphire_es_rev1
+ALL_BUILDS += ruby_es_debug
+ALL_BUILDS += sapphire_es_debug
 
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))

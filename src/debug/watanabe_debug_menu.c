@@ -2007,6 +2007,8 @@ void WatanabeDebug_CreatePokemon(void)
     u8 otName[] = _("DebugーI");
 #elif FRENCH
     u8 otName[] = _("DebugーF");
+#elif SPANISH
+    u8 otName[] = _("DebugーS");
 #else
     u8 otName[] = _("DebugーG");
 #endif
