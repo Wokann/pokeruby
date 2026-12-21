@@ -1,30 +1,23 @@
-@ Note: ROM header data is populated by gbafix using the Makefile settings.
+@ Note: ROM header data is empty space here.
+@ It's populated by gbafix using data provided in the Makefile.
 
-	.syntax unified
-	.text
-	.arm
-
-	.global Start
-Start: @ 8000000
+Start::
 	b Init
 
-	# These will be set by gbafix
-
-	.global RomHeaderNintendoLogo
-RomHeaderNintendoLogo:
-	.space 0x9c
+RomHeaderNintendoLogo::
+	.space 156
 
 RomHeaderGameTitle:
 	.space 12
 
-RomHeaderGameCode:
-	.4byte 0
+RomHeaderGameCode::
+	.space 4
 
 RomHeaderMakerCode:
-	.2byte 0
+	.space 2
 
 RomHeaderMagic:
-	.byte 0x96
+	.byte 0
 
 RomHeaderMainUnitCode:
 	.byte 0
@@ -35,7 +28,7 @@ RomHeaderDeviceType:
 RomHeaderReserved1:
 	.space 7
 
-RomHeaderSoftwareVersion:
+RomHeaderSoftwareVersion::
 	.byte 0
 
 RomHeaderChecksum:
@@ -44,22 +37,20 @@ RomHeaderChecksum:
 RomHeaderReserved2:
 	.space 2
 
-@ 80000C0
 	.word 0
 
-	.global GPIOPortData
-GPIOPortData: @ 80000C4
-	.hword 0
+GPIOPortData::
+	.2byte 0
 
-	.global GPIOPortDirection
-GPIOPortDirection: @ 80000C6
-	.hword 0
+GPIOPortDirection::
+	.2byte 0
 
-	.global GPIOPortReadEnable
-GPIOPortReadEnable: @ 80000C8
-	.hword 0
+GPIOPortReadEnable::
+	.2byte 0
 
-	.space 6
+	.2byte 0
+
+	.space 4
 
 @ German builds reserve 0x30 bytes before the GF ROM header.
 	.ifdef GERMAN

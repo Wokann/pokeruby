@@ -9,7 +9,8 @@
 #include "pokeball.h"
 #include "constants/flags.h"
 
-// This header exposes ROM and save-file metadata to external applications.
+// The purpose of this struct is for outside applications to be
+// able to access parts of the ROM or its save file, like a public API.
 // Its field order must match the original header.
 struct GFRomHeader
 {
@@ -122,6 +123,7 @@ static const struct GFRomHeader sGFRomHeader = {
     .trainerNameLength = TRAINER_NAME_LENGTH,
     .pokemonNameLength1 = POKEMON_NAME_LENGTH,
     .pokemonNameLength2 = POKEMON_NAME_LENGTH,
+    // Two of the below 12s are likely move/ability name length, given their presence in this header
     .unk5 = 12,
     .unk6 = 12,
     .unk7 = 6,
