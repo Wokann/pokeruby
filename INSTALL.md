@@ -5,14 +5,9 @@ These instructions explain how to set up the tools required to build **pokeruby*
 These instructions come with notes which can be expanded by clicking the "<i>Note...</i>" text.
 In general, you should not need to open these unless if you get an error or if you need additional clarification.
 
-Ruby and Sapphire use the same checkout, including German and Debug builds.
-For matching ROMs, install the host tools and ARM binutils first, then build
-and install agbcc. The [README](README.md) lists the supported ROMs and checksums.
+If you run into trouble, ask for help on Discord or IRC (see [README.md](README.md)).
 
 ## Windows
-
-If you already use WSL2, keep both repositories in the Linux filesystem (for example, under `~/decomps`) and follow the [Debian/Ubuntu instructions](#debianubuntu-based-distributions). Run all build commands in the same environment.
-
 Windows has instructions for building with three possible terminals, providing 3 different options in case the user stumbles upon unexpected errors.
 - [Windows 10/11 (WSL1)](#windows-1011-wsl1) (**Fastest, highly recommended**, Windows 10 and 11 only)
 - [Windows (msys2)](#windows-msys2) (Second fastest)
@@ -78,12 +73,12 @@ Some tips before proceeding:
     sudo apt update && sudo apt upgrade
     ```
 
-> Note: If the repository you plan to build has older installation instructions that require devkitARM, then follow the [legacy WSL1 instructions](docs/legacy_WSL1_INSTALL.md) from here.
+> Note: If the repository you plan to build has an **[older revision of the INSTALL.md](https://github.com/pret/pokeruby/blob/2ec8ae4bec77ae4c5dac798a44e497d33be5dd7f/INSTALL.md)**, then follow the [legacy WSL1 instructions](docs/legacy_WSL1_INSTALL.md) from here.
 
 4. Certain packages are required to build pokeruby. Install these packages by running the following command:
 
     ```bash
-    sudo apt install build-essential binutils-arm-none-eabi git libpng-dev pkg-config
+    sudo apt install build-essential binutils-arm-none-eabi git libpng-dev
     ```
     <details>
         <summary><i>Note...</i></summary>
@@ -114,9 +109,6 @@ Otherwise, ask for help on Discord or IRC (see [README.md](README.md)), or conti
 
 ## Windows (msys2)
 
-Check that `arm-none-eabi-as` and `arm-none-eabi-ld` are on your PATH after installing devkitARM.
-
-
 - If devkitARM is **not installed**, then go to [Installing devkitARM](#installing-devkitarm).
 - If devkitARM is installed, but msys2 **hasn't previously been set up for another decompilation project**, then go to [Setting up msys2](#setting-up-msys2).
 - Otherwise, **open msys2** and go to [Choosing where to store pokeruby (msys2)](#choosing-where-to-store-pokeruby-msys2).
@@ -135,7 +127,7 @@ Note that in msys2, Copy is Ctrl+Insert and Paste is Shift+Insert.
 
     ```bash
     pacman -Sy msys2-keyring
-    pacman -S make gcc zlib-devel git pkgconf
+    pacman -S make gcc zlib-devel git
     ```
     <details>
         <summary><i>Note...</i></summary>
@@ -210,8 +202,6 @@ Otherwise, ask for help on Discord or IRC (see [README.md](README.md)), or conti
     - `gcc-core`
     - `gcc-g++`
     - `libpng-devel`
-    - `zlib-devel`
-    - `pkg-config`
 
     To quickly find these, use the search bar and type the name of each package. Ensure that the selected package name is the **exact** same as the one you're trying to download, e.g. `cmake` is **NOT** the same as `make`.
 
@@ -260,9 +250,6 @@ Note that the directory **must exist** in Windows. If you want to store pokeruby
 If this works, then proceed to [Installation](#installation). Otherwise, ask for help on Discord or IRC (see [README.md](README.md)).
 
 ## macOS
-
-The Makefile uses `arm-none-eabi-cpp` on macOS. Use `gmake` for GNU Make if necessary.
-
 1. If the Xcode Command Line Tools are not installed, download the tools [here](https://developer.apple.com/xcode/resources/), open your Terminal, and run the following command:
 
     ```bash
@@ -285,7 +272,7 @@ The Makefile uses `arm-none-eabi-cpp` on macOS. Use `gmake` for GNU Make if nece
 3. Run the following command to install libpng.
 
     ```bash
-    brew install git make libpng pkg-config
+    brew install libpng
     ```
     libpng is now installed.
 
@@ -338,13 +325,13 @@ Open Terminal and enter the following commands, depending on which distro you're
 ### Debian/Ubuntu-based distributions
 Run the following command to install the necessary packages:
 ```bash
-sudo apt install build-essential binutils-arm-none-eabi git libpng-dev pkg-config
+sudo apt install build-essential binutils-arm-none-eabi git libpng-dev
 ```
 Then proceed to [Choosing where to store pokeruby (Linux)](#choosing-where-to-store-pokeruby-linux).
 <details>
     <summary><i>Note for legacy repos...</i></summary>
 
->   If the repository you plan to build has older installation instructions that require devkitARM,
+>   If the repository you plan to build has an **[older revision of the INSTALL.md](https://github.com/pret/pokeruby/blob/2ec8ae4bec77ae4c5dac798a44e497d33be5dd7f/INSTALL.md)**,
 >   then you will have to install devkitARM. Install all the above packages except binutils-arm-none-eabi, and follow the instructions to
 >   [install devkitARM on Debian/Ubuntu-based distributions](#installing-devkitarm-on-debianubuntu-based-distributions).
 </details>
@@ -352,13 +339,13 @@ Then proceed to [Choosing where to store pokeruby (Linux)](#choosing-where-to-st
 ### Arch Linux
 Run this command as root to install the necessary packages:
 ```bash
-pacman -S base-devel arm-none-eabi-binutils arm-none-eabi-newlib git libpng pkgconf
+pacman -S base-devel arm-none-eabi-binutils arm-none-eabi-newlib git libpng
 ```
 Then proceed to [Choosing where to store pokeruby (Linux)](#choosing-where-to-store-pokeruby-linux).
 <details>
     <summary><i>Note for legacy repos...</i></summary>
 
->   If the repository you plan to build has older installation instructions that require devkitARM,
+>   If the repository you plan to build has an **[older revision of the INSTALL.md](https://github.com/pret/pokeruby/blob/2ec8ae4bec77ae4c5dac798a44e497d33be5dd7f/INSTALL.md)**,
 >   then you will have to install devkitARM. Install all the above packages except binutils-arm-none-eabi, and follow the instructions to
 >   [install devkitARM on Arch Linux](#installing-devkitarm-on-arch-linux).
 </details>
@@ -373,12 +360,12 @@ Then proceed to [Choosing where to store pokeruby (Linux)](#choosing-where-to-st
 ### OpenBSD
 Install requirements:
 ```bash
-pkg_add gmake bash arm-none-eabi-binutils clang git png pkgconf
+pkg_add gmake bash arm-none-eabi-binutils clang git
 ```
 
 Clone pokeruby & agbcc, and Build agbcc
 ```bash
-git clone -b sync-name-from-pokeemerald-2 https://github.com/Wokann/pokeruby.git
+git clone https://github.com/pret/pokeruby
 git clone https://github.com/pret/agbcc
 cd agbcc && ./build.sh
 ./install.sh ../pokeruby
@@ -417,12 +404,18 @@ If this works, then proceed to [Installation](#installation). Otherwise, ask for
 
 ## Installation
 
-Use this branch for the build targets below. Start in the directory containing your pokeruby checkout. If you already have a checkout of this branch, keep it and proceed with step 2. The host tools require Bash, GNU Make, GCC, G++ with C++17 support, pkg-config, libpng and zlib development files. Install `sha1sum` or `shasum` to compare ROMs.
+<details>
+    <summary><i>Note for Windows users...</i></summary>
+
+>   Consider adding an exception for the `pokeruby` and/or `decomps` folder in Windows Security using
+>   [these instructions](https://support.microsoft.com/help/4028485). This prevents Microsoft Defender from
+>   scanning them which might improve performance while building.
+</details>
 
 1. If pokeruby is not already downloaded (some users may prefer to download pokeruby via a git client like GitHub Desktop), run:
 
     ```bash
-    git clone -b sync-name-from-pokeemerald-2 https://github.com/Wokann/pokeruby.git
+    git clone https://github.com/pret/pokeruby
     ```
 
     <details>
@@ -476,8 +469,6 @@ Use this branch for the build targets below. Start in the directory containing y
     cd ..
     ```
 
-The compiler is installed in `pokeruby/tools/agbcc`. It is not a Git submodule.
-
 Now you're ready to [build **pokeruby**](#build-pokeruby)
 ## Build pokeruby
 If you aren't in the pokeruby directory already, then **change directory** to the pokeruby folder:
@@ -494,26 +485,27 @@ If it has built successfully you will have the output file **pokeruby.gba** in y
 > If you switched terminals since the last build (e.g. from msys2 to WSL1), you must run `make clean-tools` once before any subsequent `make` commands.
 </details>
 
-The default build produces **pokeruby.gba** (English Ruby 1.0).
-Make builds the host tools and generates the required data automatically.
+## Ruby and Sapphire versions
+
 For German builds, follow the setup and restore steps below.
-To build a specific ROM, pass one target from the table to `make`.
+
+The names in the Ruby and Sapphire columns are Make targets. Run `make`
+followed by the name of the version you want. For example, to build
+English Sapphire Rev2 (`pokesapphire_rev2.gba`), run:
+
+```bash
+make sapphire_rev2
+```
 
 | Language | Release | Ruby | Sapphire |
 | --- | --- | --- | --- |
 | English | 1.0 | `ruby` | `sapphire` |
 | English | 1.1 | `ruby_rev1` | `sapphire_rev1` |
 | English | 1.2 | `ruby_rev2` | `sapphire_rev2` |
-| English | Debug | `ruby_debug` | `sapphire_debug` |
+| English | Debug Rev0 | `ruby_debug` | `sapphire_debug` |
 | German | 1.0 | `ruby_de` | `sapphire_de` |
 | German | 1.1 | `ruby_de_rev1` | `sapphire_de_rev1` |
-| German | Debug | `ruby_de_debug` | `sapphire_de_debug` |
-
-## Notes
-
-* If the base tools are not found on macOS in new Terminal sessions after the first successful build, run `echo "if [ -f ~/.bashrc ]; then . ~/.bashrc; fi" >> ~/.bash_profile` once to prevent the issue from occurring again. Verify that the `devkitarm-rules` package is installed as well; if not, install it by running `sudo dkp-pacman -S devkitarm-rules`.
-
-* If the repository was previously set up using Cygwin, delete the `.exe` files in the subfolders of the `tools` folder except for `agbcc` and try building again. [Learn the differences between MSYS2 and Cygwin.](https://github.com/msys2/msys2/wiki/How-does-MSYS2-differ-from-Cygwin)
+| German | Debug Rev0 | `ruby_de_debug` | `sapphire_de_debug` |
 
 ## Notes about the German language ROMs
 This repository also supports the German versions of Ruby and Sapphire. However, due to major differences in scripts, text, and graphics, a special configuration needs to be set up before compilation and torn down after.
@@ -547,18 +539,6 @@ To restore the repository (**MUST BE DONE BEFORE ATTEMPTING TO BUILD ANY ENGLISH
 
 # Building guidance
 
-## Additional Debug menu translations
-
-To use the additional Debug menu translations, run:
-
-```bash
-make -j16 DEBUG_FIX=1 ruby_debug
-```
-
-This produces `pokeruby_debug_fixed.gba`. The option selects Debug mode
-and uses a separate build directory. These modified ROMs have no reference
-checksum. Omit `DEBUG_FIX=1` when running a comparison.
-
 ## Parallel builds
 
 See [the GNU docs](https://www.gnu.org/software/make/manual/html_node/Parallel.html) and [this Stack Exchange thread](https://unix.stackexchange.com/questions/208568) for more information.
@@ -591,27 +571,12 @@ pokeruby.gba: FAILED
 shasum: WARNING: 1 computed checksum did NOT match
 ```
 
-Prefix any target in the table with `compare_` to build and verify that ROM
-in one step. For example, run `make -j16 compare_sapphire_rev2`. For German
-versions, follow the setup and restore steps above.
-
-## Keeping intermediate files
-
-The default C build pipes each stage into the next. To keep the preprocessed
-C and assembly files for inspection, run:
+To build and verify a single ROM, add `compare_` to its target name.
+For example, to check English Sapphire Rev2, run:
 
 ```bash
-make clean
-make -j16 KEEP_TEMPS=1 compare_ruby
+make compare_sapphire_rev2
 ```
-
-For example, the intermediate files for `src/main.c` are
-`build/ruby/src/main.i` and `build/ruby/src/main.s`.
-
-## Building without dependency scanning
-
-Use `make NODEP=1` only when changes are confined to existing C or assembly
-sources. Changes to headers, included files and assets may be missed.
 
 ## devkitARM's C compiler
 
@@ -619,9 +584,7 @@ This project supports the `arm-none-eabi-gcc` compiler included with devkitARM. 
 ```bash
 make modern
 ```
-This produces **pokeruby_modern.gba**. This build is not intended to match the original ROM.
-
-If devkitARM is not installed, follow the instructions below.
+Otherwise, follow the instructions below to install devkitARM.
 ### Installing devkitARM on WSL1
 
 1. `gdebi-core` must be installed beforehand in order to install devkitPro pacman (which facilitates the installation of devkitARM). Install this with the following command:
@@ -728,3 +691,9 @@ To build **pokeruby_modern.elf** with debug symbols under a modern toolchain:
 make modern DINFO=1
 ```
 Note that this is not necessary for a non-modern build since those are built with debug symbols by default.
+
+# Useful additional tools
+
+* [porymap](https://github.com/huderlem/porymap) for viewing and editing maps
+* [poryscript](https://github.com/huderlem/poryscript) for scripting ([VS Code extension](https://marketplace.visualstudio.com/items?itemName=karathan.poryscript))
+* [Tilemap Studio](https://github.com/Rangi42/tilemap-studio) for viewing and editing tilemaps

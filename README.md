@@ -2,19 +2,23 @@
 
 This is a decompilation of Pokémon Ruby and Sapphire.
 
-English is the default language. Both games support the following AGBCC builds.
+It builds the following ROMs:
 
-| Language | Release | Ruby | Sapphire |
-| --- | --- | --- | --- |
-| English | 1.0 | [`pokeruby.gba`](ruby.sha1) | [`pokesapphire.gba`](sapphire.sha1) |
-| English | 1.1 | [`pokeruby_rev1.gba`](ruby_rev1.sha1) | [`pokesapphire_rev1.gba`](sapphire_rev1.sha1) |
-| English | 1.2 | [`pokeruby_rev2.gba`](ruby_rev2.sha1) | [`pokesapphire_rev2.gba`](sapphire_rev2.sha1) |
-| English | Debug | [`pokeruby_debug.gba`](ruby_debug.sha1) | [`pokesapphire_debug.gba`](sapphire_debug.sha1) |
-| German | 1.0 | [`pokeruby_de.gba`](ruby_de.sha1) | [`pokesapphire_de.gba`](sapphire_de.sha1) |
-| German | 1.1 | [`pokeruby_de_rev1.gba`](ruby_de_rev1.sha1) | [`pokesapphire_de_rev1.gba`](sapphire_de_rev1.sha1) |
-| German | Debug | [`pokeruby_de_debug.gba`](ruby_de_debug.sha1) | [`pokesapphire_de_debug.gba`](sapphire_de_debug.sha1) |
+English:
 
-Each ROM name links to its expected SHA-1.
+* **pokeruby.gba** `sha1: f28b6ffc97847e94a6c21a63cacf633ee5c8df1e`
+* **pokeruby_rev1.gba** `sha1: 610b96a9c9a7d03d2bafb655e7560ccff1a6d894`
+* **pokeruby_rev2.gba** `sha1: 5b64eacf892920518db4ec664e62a086dd5f5bc8`
+* **pokesapphire.gba** `sha1: 3ccbbd45f8553c36463f13b938e833f652b793e4`
+* **pokesapphire_rev1.gba** `sha1: 4722efb8cd45772ca32555b98fd3b9719f8e60a9`
+* **pokesapphire_rev2.gba** `sha1: 89b45fb172e6b55d51fc0e61989775187f6fe63c`
+
+German:
+
+* **pokeruby_de.gba** `sha1: 1c2a53332382e14dab8815e3a6dd81ad89534050`
+* **pokeruby_de_rev1.gba** `sha1: 424740be1fc67a5ddb954794443646e6aeee2c1b`
+* **pokesapphire_de.gba** `sha1: fa0bd1abe04fea17016f585454d0f1392f342a21`
+* **pokesapphire_de_rev1.gba** `sha1: 7e6e034f9cdca6d2c4a270fdb50a94def5883d17`
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 

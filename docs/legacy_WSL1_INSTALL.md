@@ -3,13 +3,13 @@
 1. Certain packages are required to build pokeruby. Install these packages by running the following command:
 
     ```bash
-    sudo apt install build-essential git libpng-dev pkg-config gdebi-core
+    sudo apt install build-essential git libpng-dev gdebi-core
     ```
     > Note: If the above command does not work, try the above command but replacing `apt` with `apt-get`.
 
 2. Once the packages have finished installing, download the devkitPro pacman package [here](https://github.com/devkitPro/pacman/releases). The file to download is `devkitpro-pacman.amd64.deb`.
 
-3. Windows files are accessible from WSL. To install the devkitPro package, you'll need to change to the **current working directory** where the package file was saved.
+3. WSL has its own file system that's not accessible from Windows, but Windows files *are* accessible from WSL. To install the devkitPro package, you'll need to change to the **current working directory** where the package file was saved.
 
     For example, if the package file was saved to **C:\Users\\_\<user>_\Downloads** (the Downloads location for most users), enter this command, where *\<user>* is your **Windows** username:
 
