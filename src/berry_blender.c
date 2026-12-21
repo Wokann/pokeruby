@@ -26,6 +26,7 @@
 #include "strings.h"
 
 #include "task.h"
+#include "text.h"
 #include "text_window.h"
 #include "trig.h"
 #include "constants/songs.h"
@@ -172,9 +173,6 @@ struct BlenderDebug
     s8 field_19;
     s16 BPM;
 };
-
-extern const struct WindowTemplate gBerryBlenderWindowTemplate;
-
 
 // ewram
 static EWRAM_DATA u8 sBlenderDebugRngTestState = 0;

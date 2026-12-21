@@ -1,6 +1,7 @@
 #include "global.h"
 #include "landmark.h"
 #include "event_data.h"
+#include "strings.h"
 #include "constants/region_map_sections.h"
 
 struct Landmark
@@ -15,44 +16,6 @@ struct LandmarkList
     u8 id;
     const struct Landmark *const *landmarks;
 };
-
-extern const u8 LandmarkName_FlowerShop[];
-extern const u8 LandmarkName_PetalburgWoods[];
-extern const u8 LandmarkName_MrBrineysCottage[];
-extern const u8 LandmarkName_AbandonedShip[];
-extern const u8 LandmarkName_SeashoreHouse[];
-extern const u8 LandmarkName_SlateportBeach[];
-extern const u8 LandmarkName_CyclingRoad[];
-extern const u8 LandmarkName_NewMauville[];
-extern const u8 LandmarkName_TrickHouse[];
-extern const u8 LandmarkName_OldLadysRestShop[];
-extern const u8 LandmarkName_Desert[];
-extern const u8 LandmarkName_WinstrateFamily[];
-extern const u8 LandmarkName_CableCar[];
-extern const u8 LandmarkName_GlassWorkshop[];
-extern const u8 LandmarkName_WeatherInstitute[];
-extern const u8 LandmarkName_MeteorFalls[];
-extern const u8 LandmarkName_TunnelersRestHouse[];
-extern const u8 LandmarkName_RusturfTunnel[];
-extern const u8 LandmarkName_PokemonDayCare[];
-extern const u8 LandmarkName_SafariZoneEntrance[];
-extern const u8 LandmarkName_MtPyre[];
-extern const u8 LandmarkName_ShoalCave[];
-extern const u8 LandmarkName_SeafloorCavern[];
-extern const u8 LandmarkName_GraniteCave[];
-extern const u8 LandmarkName_OceanCurrent[];
-extern const u8 LandmarkName_LanettesHouse[];
-extern const u8 LandmarkName_FieryPath[];
-extern const u8 LandmarkName_JaggedPass[];
-extern const u8 LandmarkName_BerryMastersHouse[];
-extern const u8 LandmarkName_IslandCave[];
-extern const u8 LandmarkName_DesertRuins[];
-extern const u8 LandmarkName_ScorchedSlab[];
-extern const u8 LandmarkName_AncientTomb[];
-extern const u8 LandmarkName_SealedChamber[];
-extern const u8 LandmarkName_FossilManiacsHouse[];
-extern const u8 LandmarkName_HuntersHouse[];
-extern const u8 LandmarkName_SkyPillar[];
 
 static const struct Landmark Landmark_FlowerShop = {LandmarkName_FlowerShop, FLAG_LANDMARK_FLOWER_SHOP};
 static const struct Landmark Landmark_PetalburgWoods = {LandmarkName_PetalburgWoods, -1};

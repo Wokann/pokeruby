@@ -26,9 +26,6 @@
 #include "trig.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
-extern u8 gTileBuffer[];
-
-extern const struct WindowTemplate gMenuTextWindowTemplate;
 
 static void Task_WaitForFadeOut(u8 taskId);
 static void CB2_InitLearnMove(void);

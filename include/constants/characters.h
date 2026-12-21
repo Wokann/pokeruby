@@ -11,6 +11,7 @@
 #define CHAR_E_CIRCUMFLEX      0x07
 #define CHAR_E_DIAERESIS       0x08
 #define CHAR_I_GRAVE           0x09
+//#define CHAR_I_ACUTE         0x0A // Is 0x5A instead
 #define CHAR_I_CIRCUMFLEX      0x0B
 #define CHAR_I_DIAERESIS       0x0C
 #define CHAR_O_GRAVE           0x0D
@@ -24,12 +25,14 @@
 #define CHAR_ESZETT            0x15
 #define CHAR_a_GRAVE           0x16
 #define CHAR_a_ACUTE           0x17
+//#define CHAR_a_CIRCUMFLEX    0x18 // Is 0x68 instead
 #define CHAR_c_CEDILLA         0x19
 #define CHAR_e_GRAVE           0x1A
 #define CHAR_e_ACUTE           0x1B
 #define CHAR_e_CIRCUMFLEX      0x1C
 #define CHAR_e_DIAERESIS       0x1D
 #define CHAR_i_GRAVE           0x1E
+//#define CHAR_i_ACUTE         0x1F // Is 0x6F instead
 #define CHAR_i_CIRCUMFLEX      0x20
 #define CHAR_i_DIAERESIS       0x21
 #define CHAR_o_GRAVE           0x22
@@ -45,6 +48,7 @@
 #define CHAR_SUPER_ER          0x2C
 #define CHAR_AMPERSAND         0x2D
 #define CHAR_PLUS              0x2E
+//
 #define CHAR_LV                0x34
 #define CHAR_EQUALS            0x35
 #define CHAR_SEMICOLON         0x36
@@ -62,15 +66,20 @@
 #define CHAR_PERCENT           0x5B
 #define CHAR_LEFT_PAREN        0x5C
 #define CHAR_RIGHT_PAREN       0x5D
+//
 #define CHAR_a_CIRCUMFLEX      0x68
+//
 #define CHAR_i_ACUTE           0x6F
+//
 #define CHAR_UP_ARROW          0x79
 #define CHAR_DOWN_ARROW        0x7A
 #define CHAR_LEFT_ARROW        0x7B
 #define CHAR_RIGHT_ARROW       0x7C
+//
 #define CHAR_SUPER_E           0x84
 #define CHAR_LESS_THAN         0x85
 #define CHAR_GREATER_THAN      0x86
+//
 #define CHAR_SUPER_RE          0xA0
 #define CHAR_0                 0xA1
 #define CHAR_1                 0xA2
@@ -158,36 +167,12 @@
 #define CHAR_a_DIAERESIS       0xF4
 #define CHAR_o_DIAERESIS       0xF5
 #define CHAR_u_DIAERESIS       0xF6
-#define CHAR_PROMPT_SCROLL  0xFA // waits for button press and scrolls dialog
-#define CHAR_PROMPT_CLEAR   0xFB // waits for button press and clears dialog
-#define EXT_CTRL_CODE_BEGIN 0xFC // extended control code
-#define PLACEHOLDER_BEGIN   0xFD // string placeholder
-#define CHAR_NEWLINE        0xFE
-#define EOS                 0xFF // end of string
-
-#define TEXT_COLOR_TRANSPARENT 0x00
-#define TEXT_COLOR_DARK_GRAY   0x01
-#define TEXT_COLOR_RED         0x02
-#define TEXT_COLOR_GREEN       0x03
-#define TEXT_COLOR_BLUE        0x04
-#define TEXT_COLOR_YELLOW      0x05
-#define TEXT_COLOR_CYAN        0x06
-#define TEXT_COLOR_MAGENTA     0x07
-#define TEXT_COLOR_LIGHT_GRAY  0x08
-#define TEXT_COLOR_BLACK       0x09
-#define TEXT_COLOR_BLACK2      0x0A
-#define TEXT_COLOR_SILVER      0x0B
-#define TEXT_COLOR_WHITE       0x0C
-#define TEXT_COLOR_SKY_BLUE    0x0D
-#define TEXT_COLOR_LIGHT_BLUE  0x0E
-#define TEXT_COLOR_WHITE2      0x0F
-
-#define TEXT_DYNAMIC_COLOR_1    0x0A
-#define TEXT_DYNAMIC_COLOR_2    0x0B
-#define TEXT_DYNAMIC_COLOR_3    0x0C
-#define TEXT_DYNAMIC_COLOR_4    0x0D
-#define TEXT_DYNAMIC_COLOR_5    0x0E
-#define TEXT_DYNAMIC_COLOR_6    0x0F
+#define CHAR_PROMPT_SCROLL     0xFA // waits for button press and scrolls dialog
+#define CHAR_PROMPT_CLEAR      0xFB // waits for button press and clears dialog
+#define EXT_CTRL_CODE_BEGIN    0xFC // extended control code
+#define PLACEHOLDER_BEGIN      0xFD // string placeholder
+#define CHAR_NEWLINE           0xFE
+#define EOS                    0xFF // end of string
 
 #define EXT_CTRL_CODE_COLOR                  0x01
 #define EXT_CTRL_CODE_HIGHLIGHT              0x02
@@ -212,20 +197,50 @@
 #define EXT_CTRL_CODE_JPN                    0x15
 #define EXT_CTRL_CODE_ENG                    0x16
 
-#define PLACEHOLDER_ID_UNKNOWN        0x0
-#define PLACEHOLDER_ID_PLAYER         0x1
-#define PLACEHOLDER_ID_STRING_VAR_1   0x2
-#define PLACEHOLDER_ID_STRING_VAR_2   0x3
-#define PLACEHOLDER_ID_STRING_VAR_3   0x4
-#define PLACEHOLDER_ID_KUN            0x5
-#define PLACEHOLDER_ID_RIVAL          0x6
-#define PLACEHOLDER_ID_VERSION        0x7
-#define PLACEHOLDER_ID_EVIL_TEAM      0x8
-#define PLACEHOLDER_ID_GOOD_TEAM      0x9
-#define PLACEHOLDER_ID_EVIL_LEADER    0xA
-#define PLACEHOLDER_ID_GOOD_LEADER    0xB
+#define TEXT_COLOR_TRANSPARENT  0x0
+#define TEXT_COLOR_DARK_GRAY    0x1
+#define TEXT_COLOR_RED          0x2
+#define TEXT_COLOR_GREEN        0x3
+#define TEXT_COLOR_BLUE         0x4
+#define TEXT_COLOR_YELLOW       0x5
+#define TEXT_COLOR_CYAN         0x6
+#define TEXT_COLOR_MAGENTA      0x7
+#define TEXT_COLOR_LIGHT_GRAY   0x8
+#define TEXT_COLOR_BLACK        0x9
+#define TEXT_COLOR_BLACK2       0xA
+#define TEXT_COLOR_SILVER       0xB
+#define TEXT_COLOR_WHITE        0xC
+#define TEXT_COLOR_SKY_BLUE     0xD
+#define TEXT_COLOR_LIGHT_BLUE   0xE
+#define TEXT_COLOR_WHITE2       0xF
+
+#define TEXT_DYNAMIC_COLOR_1    0xA
+#define TEXT_DYNAMIC_COLOR_2    0xB
+#define TEXT_DYNAMIC_COLOR_3    0xC
+#define TEXT_DYNAMIC_COLOR_4    0xD
+#define TEXT_DYNAMIC_COLOR_5    0xE
+#define TEXT_DYNAMIC_COLOR_6    0xF
+
+#define PLACEHOLDER_ID_UNKNOWN       0x0
+#define PLACEHOLDER_ID_PLAYER        0x1
+#define PLACEHOLDER_ID_STRING_VAR_1  0x2
+#define PLACEHOLDER_ID_STRING_VAR_2  0x3
+#define PLACEHOLDER_ID_STRING_VAR_3  0x4
+#define PLACEHOLDER_ID_KUN           0x5
+#define PLACEHOLDER_ID_RIVAL         0x6
+#define PLACEHOLDER_ID_VERSION       0x7
+#define PLACEHOLDER_ID_EVIL_TEAM     0x8
+#define PLACEHOLDER_ID_GOOD_TEAM     0x9
+#define PLACEHOLDER_ID_EVIL_LEADER   0xA
+#define PLACEHOLDER_ID_GOOD_LEADER   0xB
 #define PLACEHOLDER_ID_EVIL_LEGENDARY 0xC
 #define PLACEHOLDER_ID_GOOD_LEGENDARY 0xD
+
+// battle placeholders are located in battle_message.h
+
+// Hiragana from 0x1-0x50, Katakana from 0x51-0xA0.
+// This excludes Japanese punctuation, which end at 0xB0
+#define JAPANESE_CHAR_END 0xA0
 
 // Note that while all dot combinations are represented in
 // the Braille font, they are not all meaningful characters.
@@ -293,8 +308,5 @@
 #define BRAILLE_CHAR_8 BRAILLE_CHAR_H
 #define BRAILLE_CHAR_9 BRAILLE_CHAR_I
 #define BRAILLE_CHAR_0 BRAILLE_CHAR_J
-
-// Hiragana and Katakana, excluding punctuation.
-#define JAPANESE_CHAR_END 0xA0
 
 #endif // GUARD_CHARACTERS_H
