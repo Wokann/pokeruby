@@ -546,6 +546,12 @@ For example, to check English Sapphire Rev2, run:
 make compare_sapphire_rev2
 ```
 
+To build and verify all 14 ROMs, run:
+
+```bash
+make compare_all
+```
+
 ## devkitARM's C compiler
 
 This project supports the `arm-none-eabi-gcc` compiler included with devkitARM. If devkitARM (a.k.a. gba-dev) has already been installed as part of the platform-specific instructions, simply run:

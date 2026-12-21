@@ -159,16 +159,34 @@ MAKEFLAGS += --no-print-directory
 # Delete files that weren't built properly
 .DELETE_ON_ERROR:
 
-ALL_BUILDS := ruby ruby_debug ruby_rev1 ruby_rev2 sapphire sapphire_debug sapphire_rev1 sapphire_rev2 ruby_de ruby_de_debug ruby_de_rev1 sapphire_de sapphire_de_debug sapphire_de_rev1
+# English
+ALL_BUILDS := ruby ruby_rev1 ruby_rev2
+ALL_BUILDS += sapphire sapphire_rev1 sapphire_rev2
+ALL_BUILDS += ruby_debug
+ALL_BUILDS += sapphire_debug
+
+# German
+ALL_BUILDS += ruby_de ruby_de_rev1
+ALL_BUILDS += sapphire_de sapphire_de_rev1
+ALL_BUILDS += ruby_de_debug
+ALL_BUILDS += sapphire_de_debug
+
 MODERN_BUILDS := $(ALL_BUILDS:%=%_modern)
 FIXED_BUILDS := $(addsuffix _fixed,$(filter %_debug,$(ALL_BUILDS)))
 CLEAN_BUILDS := $(ALL_BUILDS) $(FIXED_BUILDS)
 
 COMPARE_BUILDS := $(ALL_BUILDS:%=compare_%)
 
+# Only one configuration may write shared tools and generated inputs at a time.
+# Each recursive build still uses the requested parallelism.
+BUILD_WRAPPERS := compare_all $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS)
+ifneq (,$(filter $(BUILD_WRAPPERS),$(MAKECMDGOALS)))
+.NOTPARALLEL:
+endif
+
 RULES_NO_SCAN += libagbsyscall clean clean-assets tidy tidymodern tidynonmodern generated clean-generated
 .PHONY: all rom modern compare
-RULES_NO_SCAN += $(ALL_BUILDS) $(MODERN_BUILDS) $(COMPARE_BUILDS)
+RULES_NO_SCAN += $(BUILD_WRAPPERS)
 .PHONY: syms
 .PHONY: $(RULES_NO_SCAN)
 
@@ -228,6 +246,7 @@ $(shell mkdir -p $(SUBDIRS))
 # Pretend rules that are actually flags defer to `make all`
 modern: all
 compare: all
+compare_all: $(COMPARE_BUILDS)
 
 # Other rules
 rom: $(ROM)
