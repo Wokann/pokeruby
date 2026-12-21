@@ -1872,22 +1872,18 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite 
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 {
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
-    {
-        graphicsId = VarGetObjectEventGraphicsId(graphicsId + 16);
-    }
+        graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
-    {
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
-    }
+
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
 
 static void SetObjectEventDynamicGraphicsId(struct ObjectEvent *objectEvent)
 {
     if (objectEvent->graphicsId >= OBJ_EVENT_GFX_VARS)
-    {
-        objectEvent->graphicsId = VarGetObjectEventGraphicsId(objectEvent->graphicsId + 16);
-    }
+        objectEvent->graphicsId = VarGetObjectEventGraphicsId(objectEvent->graphicsId - OBJ_EVENT_GFX_VARS);
 }
 
 void SetObjectInvisibility(u8 localId, u8 mapNum, u8 mapGroup, bool8 invisible)
