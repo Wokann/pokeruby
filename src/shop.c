@@ -1,49 +1,45 @@
 #include "global.h"
-#include "list_menu.h"
-#include "constants/rgb.h"
-#include "constants/characters.h"
-#include "constants/event_object_movement.h"
-#include "dma3.h"
-#include "shop.h"
 #include "decompress.h"
+#include "decoration.h"
+#include "decoration_inventory.h"
+#include "dma3.h"
+#include "event_object_movement.h"
+#include "ewram.h"
+#include "field_camera.h"
+#include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
+#include "fieldmap.h"
+#include "graphics.h"
+#include "item.h"
 #include "item_menu.h"
+#include "list_menu.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
 #include "money.h"
+#include "overworld.h"
 #include "palette.h"
+#include "scanline_effect.h"
 #include "script.h"
+#include "shop.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
 #include "tv.h"
-#include "scanline_effect.h"
-#include "event_object_movement.h"
-#include "field_player_avatar.h"
-#include "fieldmap.h"
-#include "item.h"
-#include "decoration.h"
+#include "constants/characters.h"
+#include "constants/event_object_movement.h"
 #include "constants/items.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
-#include "overworld.h"
-#include "decoration_inventory.h"
-#include "field_camera.h"
-#include "ewram.h"
-#include "graphics.h"
+
 #define MAX_ITEMS_SHOWN 8
 #define SHOP_MENU_PALETTE_ID 12
 
-
-
-
-
-enum
-{
-    MART_TYPE_NORMAL, // normal mart
+enum {
+    MART_TYPE_NORMAL,
     MART_TYPE_DECOR,
     MART_TYPE_DECOR2,
 };
@@ -67,49 +63,57 @@ enum
 
 struct MartInfo
 {
-    /* 0x0 */ void (* callback) (void);
-    /* 0x4 */ const u16 *itemList;
-    /* 0x8 */ u8 itemCount; // how many unique items are there for sale?
-    /* 0x9 */ u8 selectedRow; // this shows the on-screen true index of the cursor and not the current item selected.
-    /* 0xA */ u8 lastMenuOptionIndex; // Last valid menu option index: 2 for BUY/SELL/QUIT, 1 for BUY/QUIT.
-    /* 0xB */ u8 scrollOffset; // when your cursor is far down, there are choices that have scrolled up past the top. this is the count of that.
-    /* 0xC */ u8 martType; // 0-2. 0 is normal mart while 1-2 seem to be decor shops or non-stackable purchases in general.
-    /* 0xD */ u8 maxQuantity; // maximum purchase quantity allowed by the player's budget.
+    void (*callback)(void);
+    const u16 *itemList;
+    u8 itemCount;
+    u8 selectedRow; // Row on screen. Add scrollOffset to get the item list index.
+    u8 lastMenuOptionIndex; // 2 for BUY/SELL/QUIT, 1 for BUY/QUIT.
+    u8 scrollOffset;
+    u8 martType;
+    u8 maxQuantity; // Capped at MAX_BAG_ITEM_CAPACITY even when the player can afford more.
 };
 
-static void Shop_DisplayPriceInList(int firstRow, int lastRow, bool32 hasControlCode);
-static void Shop_PrintItemDescText(void);
-static void BuyMenuReturnToItemList(u8 taskId);
-static void ExitBuyMenu(u8 taskId);
-static void Task_ExitBuyMenu(u8 taskId);
-static void RecordItemPurchase(u8 taskId);
-static void Task_HandleShopMenuBuy(u8 taskId);
-static void Task_HandleShopMenuSell(u8 taskId);
-static void Task_HandleShopMenuQuit(u8 taskId);
-static void BuyMenuTryMakePurchase(u8 taskId);
-static void Task_CancelItemPurchase(u8 taskId);
-static void Task_ShopMenu(u8 taskId);
-static void Task_GoToBuyOrSellMenu(u8 taskId);
-static void CB2_InitBuyMenu(void);
-static void LoadBuyMenuPaletteColors(void);
-static void BuyMenuAddScrollIndicatorArrows(void);
-static void BuyMenuDrawMapGraphics(void);
-static void Shop_InitMenus(int, int);
-static void Shop_PrintItemDesc(void);
-static void Task_BuyMenu(u8 taskId);
-static void BuyMenuCollectObjectEventData(void);
-static void BuyMenuDrawObjectEvents(void);
-
-// iwram
 static struct MartInfo sMartInfo;
 
-// ewram
 EWRAM_DATA u32 gMartTotalCost = 0;
 EWRAM_DATA s16 gMartViewportObjects[OBJECT_EVENTS_COUNT][4] = {0};
 EWRAM_DATA struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
 
-// rodata
+static void Task_ShopMenu(u8 taskId);
+static void Task_HandleShopMenuQuit(u8 taskId);
+static void CB2_InitBuyMenu(void);
+static void Task_GoToBuyOrSellMenu(u8 taskId);
+static void Task_ReturnToShopMenu(u8 taskId);
+static void ShowShopMenuAfterExitingBuyOrSellMenu(u8 taskId);
+static void BuyMenuAddScrollIndicatorArrows(void);
+static void Task_BuyMenu(u8 taskId);
+static void BuyMenuDrawMapGraphics(void);
+static void BuyMenuCopyMenuBgToBg1TilemapBuffer(void);
+static void BuyMenuCollectObjectEventData(void);
+static void BuyMenuDrawObjectEvents(void);
+static void BuyMenuDrawMapBg(void);
+static void BuyMenuDrawMapMetatileLayer(u16 *dest, s16 offset1, s16 offset2, const u16 *src);
+static void ExitBuyMenu(u8 taskId);
+static void Task_ExitBuyMenu(u8 taskId);
+static void BuyMenuTryMakePurchase(u8 taskId);
+static void BuyMenuReturnToItemList(u8 taskId);
+static void Task_BuyHowManyDialogueInit(u8 taskId);
+static void BuyMenuConfirmPurchase(u8 taskId);
+static void BuyMenuPrintItemQuantityAndPrice(u8 taskId);
+static void Task_BuyHowManyDialogueHandleInput(u8 taskId);
+static void BuyMenuSubtractMoney(u8 taskId);
+static void RecordItemPurchase(u8 taskId);
+static void Task_ReturnToItemListAfterItemPurchase(u8 taskId);
+static void Task_HandleShopMenuBuy(u8 taskId);
+static void Task_HandleShopMenuSell(u8 taskId);
+static void Shop_DisplayPriceInList(int firstRow, int lastRow, bool32 hasControlCode);
+static void Shop_PrintItemDescText(void);
+static void Task_CancelItemPurchase(u8 taskId);
+static void LoadBuyMenuPaletteColors(void);
+static void Shop_InitMenus(int firstRow, int lastRow);
+static void Shop_PrintItemDesc(void);
+
 static const struct MenuAction sShopMenuActions_BuySellQuit[] =
 {
     { gText_ShopBuy, {.void_u8=Task_HandleShopMenuBuy} },
@@ -161,7 +165,7 @@ static u8 CreateShopMenu(u8 martType)
         Menu_DrawStdWindowFrame(0, 0, 10, 5);
         PrintMenuActionTexts(1, 1, ARRAY_COUNT(sMartBuyNoSellOptionList), sShopMenuActions_BuySellQuit, sMartBuyNoSellOptionList);
     }
-    InitMenu(0, 1, 1, sMartInfo.lastMenuOptionIndex + 1, 0, 9); // add 1 for cancel
+    InitMenu(0, 1, 1, sMartInfo.lastMenuOptionIndex + 1, 0, 9);
 
     return CreateTask(Task_ShopMenu, 8);
 }
@@ -178,6 +182,7 @@ static void SetShopItemsForSale(const u16 *items)
     sMartInfo.itemList = items;
     sMartInfo.itemCount = 0;
 
+    // Read items until ITEM_NONE / DECOR_NONE is reached
     while (sMartInfo.itemList[i])
     {
         sMartInfo.itemCount++;
@@ -187,7 +192,8 @@ static void SetShopItemsForSale(const u16 *items)
 
 static void Task_ShopMenu(u8 taskId)
 {
-    const u8 taskIdConst = taskId; // why is a local const needed to match?
+    // Passing taskId directly to the menu callbacks changes the code generated by agbcc.
+    const u8 taskIdConst = taskId;
 
     if (JOY_REPEAT(DPAD_UP))
     {
@@ -220,6 +226,7 @@ static void Task_ShopMenu(u8 taskId)
     }
 }
 
+#define tItemCount  data[1]
 #define tCallbackHi data[8]
 #define tCallbackLo data[9]
 
@@ -248,14 +255,14 @@ static void Task_HandleShopMenuQuit(u8 taskId)
     DestroyTask(taskId);
 
     if (sMartInfo.callback)
-        sMartInfo.callback(); // run the callback if it exists.
+        sMartInfo.callback();
 }
 
 static void Task_GoToBuyOrSellMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        SetMainCallback2((void *)((u16)gTasks[taskId].tCallbackHi << 16 | (u16)gTasks[taskId].tCallbackLo));
+        SetMainCallback2((MainCallback)((u16)gTasks[taskId].tCallbackHi << 16 | (u16)gTasks[taskId].tCallbackLo));
         DestroyTask(taskId);
     }
 }
@@ -283,7 +290,7 @@ static void Task_ReturnToShopMenu(u8 taskId)
 void MapPostLoadHook_ReturnToShopMenu(void)
 {
     FadeInFromBlack();
-    CreateTask(Task_ReturnToShopMenu, 0x8);
+    CreateTask(Task_ReturnToShopMenu, 8);
 }
 
 void Shop_RunExitSellMenuTask(u8 taskId)
@@ -386,7 +393,8 @@ static void BuyMenuUpdateScrollIndicatorVisibility(void)
         SetScrollIndicatorArrowInvisibility(SCROLL_ARROW_DOWN, VISIBLE);
 }
 
-// what is the point of this function? the tiles always get overwritten by BuyMenuDrawTextboxBG.
+// Redrawing the map can overwrite the top edge of the shop window.
+// Restore the two tiles even when the rest of the menu background isn't copied again.
 static void BuyMenuFillMapTopTilePair(u16 *tilemap, s16 tileColumn, s16 tileRowOffset)
 {
     tilemap[tileColumn + tileRowOffset] = ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1);
@@ -405,7 +413,7 @@ static void BuyMenuDrawMapMetatileLayer(u16 *dest, s16 offset1, s16 offset2, con
 static void BuyMenuDrawMapMetatile(s16 x, s16 y, const u16 *src, u8 metatileLayerType)
 {
     x <<= 1;
-    y = (y <<6) + 0x40;
+    y = (y << 6) + 0x40;
 
     switch (metatileLayerType)
     {
@@ -427,7 +435,7 @@ static void BuyMenuDrawMapMetatile(s16 x, s16 y, const u16 *src, u8 metatileLaye
 // used to draw the border tiles around the viewport.
 static void BuyMenuDrawMapBorderMetatile(s16 x, s16 y, u16 *src)
 {
-    x <<=1;
+    x <<= 1;
     y = (y << 6) + 0x40;
 
     BuyMenuDrawMapMetatileLayer(gBGTilemapBuffers[3], x, y, src);
@@ -520,7 +528,7 @@ static void BuyMenuDrawObjectEvents(void)
 {
     u8 i;
 
-    for (i = 0; i < OBJECT_EVENTS_COUNT; i++) // max objects?
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         if (gMartViewportObjects[i][OBJ_EVENT_ID] == OBJECT_EVENTS_COUNT)
             continue;
@@ -567,8 +575,6 @@ static void Shop_PrintItemDesc(void)
 {
     Shop_PrintItemDescText();
 }
-
-#define tItemCount data[1]
 
 static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
 {
@@ -689,6 +695,7 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
         Shop_DisplayPriceInList(sMartInfo.selectedRow, sMartInfo.selectedRow, FALSE);
         PlaySE(SE_SELECT);
 
+        // Purchasing 10+ Poke Balls gets the player a Premier Ball
         if (sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow] == ITEM_POKE_BALL && gTasks[taskId].tItemCount >= 10 && AddBagItem(ITEM_PREMIER_BALL, 1) == TRUE)
             DisplayItemMessageOnField(taskId, gText_ThrowInPremierBall, BuyMenuReturnToItemList, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
         else
@@ -732,13 +739,13 @@ static void BuyMenuTryMakePurchase(u8 taskId)
                 DisplayItemMessageOnField(taskId, gText_NoMoreRoomForThis, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
             }
         }
-        else // a normal mart is only type 0, so types 1 and 2 are decoration marts.
+        else // Decoration shop
         {
             if (DecorationAdd(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]))
             {
                 if (sMartInfo.martType == MART_TYPE_DECOR)
                     DisplayItemMessageOnField(taskId, gText_ThankYouIllSendItHome, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
-                else
+                else // MART_TYPE_DECOR2
                     DisplayItemMessageOnField(taskId, gText_ThanksIllSendItHome, BuyMenuSubtractMoney, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
             }
             else
@@ -794,7 +801,6 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
     }
 }
 
-// set the item count in the mart info to the maximum allowed by the player's budget.
 static void Task_BuyHowManyDialogueInit(u8 taskId)
 {
     u16 maxQuantity;
@@ -897,30 +903,30 @@ static void Task_BuyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        if (JOY_REPEAT(DPAD_ANY) == DPAD_UP) // only up can be pressed
+        if (JOY_REPEAT(DPAD_ANY) == DPAD_UP)
         {
             if (sMartInfo.selectedRow == 0)
             {
-                if (sMartInfo.scrollOffset == 0) // if there are no choices above, dont bother
+                if (sMartInfo.scrollOffset == 0)
                     return;
 
                 PlaySE(SE_SELECT);
-                sMartInfo.scrollOffset--; // since cursor is at the top and there are choices above the top, scroll the menu up by updating scrollOffset.
+                sMartInfo.scrollOffset--;
                 Shop_MoveItemListUp();
                 Shop_DisplayPriceInList(0, 0, FALSE);
                 Shop_PrintItemDescText();
                 BuyMenuUpdateScrollIndicatorVisibility();
             }
-            else // if the cursor is not 0, scrollOffset cannot be updated yet since the cursor is at the top of the menu, so update cursor.
+            else
             {
                 PlaySE(SE_SELECT);
-                sMartInfo.selectedRow = Menu_MoveCursor(-1); // move cursor up
+                sMartInfo.selectedRow = Menu_MoveCursor(-1);
                 Shop_PrintItemDescText();
             }
         }
-        else if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN) // only down can be pressed
+        else if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN)
         {
-            if (sMartInfo.selectedRow == MAX_ITEMS_SHOWN - 1) // are you at the bottom of the menu?
+            if (sMartInfo.selectedRow == MAX_ITEMS_SHOWN - 1)
             {
                 if (sMartInfo.scrollOffset + sMartInfo.selectedRow == sMartInfo.itemCount) // are you at cancel?
                     return;
@@ -943,7 +949,7 @@ static void Task_BuyMenu(u8 taskId)
         {
             PlaySE(SE_SELECT);
 
-            if (sMartInfo.scrollOffset + sMartInfo.selectedRow != sMartInfo.itemCount) // did you not hit CANCEL?
+            if (sMartInfo.scrollOffset + sMartInfo.selectedRow != sMartInfo.itemCount)
             {
                 PauseScrollIndicatorArrow(SCROLL_ARROW_UP);
                 PauseScrollIndicatorArrow(SCROLL_ARROW_DOWN);
@@ -957,31 +963,31 @@ static void Task_BuyMenu(u8 taskId)
                     gMartTotalCost = (GetItemPrice(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]) >> IsPokeNewsActive(POKENEWS_SLATEPORT)); // set 1x price
                     if (!IsEnoughMoney(gSaveBlock1.money, gMartTotalCost))
                     {
-                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1)); // tail merge
+                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
-                    else // _080B42BA
+                    else
                     {
                         CopyItemName(sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow], gStringVar1);
                         StringExpandPlaceholders(gStringVar4, gText_Var1CertainlyHowMany);
                         DisplayItemMessageOnField(taskId, gStringVar4, Task_BuyHowManyDialogueInit, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
                 }
-                else // _080B428C
+                else // Decoration shop
                 {
                     gMartTotalCost = gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].price;
 
                     if (!IsEnoughMoney(gSaveBlock1.money, gMartTotalCost))
                     {
-                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1)); // tail merge
+                        DisplayItemMessageOnField(taskId, gText_YouDontHaveMoney, Shop_DoPricePrintAndReturnToBuyMenu, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
                     else
-                    {    
+                    {
                         StringCopy(gStringVar1, gDecorations[sMartInfo.itemList[sMartInfo.scrollOffset + sMartInfo.selectedRow]].name);
                         ConvertIntToDecimalStringN(gStringVar2, gMartTotalCost, STR_CONV_MODE_LEFT_ALIGN, 0x8);
 
                         if (sMartInfo.martType == MART_TYPE_DECOR)
                             StringExpandPlaceholders(gStringVar4, gText_Var1IsItThatllBeVar2);
-                        else
+                        else // MART_TYPE_DECOR2
                             StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
                         DisplayItemMessageOnField(taskId, gStringVar4, BuyMenuConfirmPurchase, ((SHOP_MENU_PALETTE_ID << 12) | 0x3E1));
                     }
