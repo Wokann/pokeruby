@@ -1,21 +1,21 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
 #include "battle.h"
-#include "data.h"
+#include "battle_anim.h"
 #include "decompress.h"
 #include "graphics.h"
-#include "m4a.h"
 #include "main.h"
+#include "m4a.h"
 #include "pokeball.h"
 #include "pokemon.h"
-#include "battle_anim.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "trig.h"
 #include "util.h"
+#include "data.h"
 #include "ewram.h"
+#include "constants/songs.h"
 
 static void Task_DoPokeballSendOutAnim(u8 taskId);
 static void SpriteCB_PlayerMonSendOut_1(struct Sprite *sprite);
@@ -406,7 +406,7 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
         return;
     }
 
-    gSprites[ballSpriteId].data[0] = 0x22;
+    gSprites[ballSpriteId].data[0] = 34;
     gSprites[ballSpriteId].data[2] = GetBattlerSpriteCoord(gBattlerTarget, BATTLER_COORD_X);
     gSprites[ballSpriteId].data[4] = GetBattlerSpriteCoord(gBattlerTarget, BATTLER_COORD_Y) - 16;
     gSprites[ballSpriteId].data[5] = -40;
@@ -421,10 +421,10 @@ static void SpriteCB_BallThrow(struct Sprite *sprite)
 {
     if (TranslateAnimHorizontalArc(sprite))
     {
+        u16 ballId; // Original type uncertain: both u16 and u32 match.
         u8 taskId = sprite->oam.affineParam;
         u8 opponentBattler = gTasks[taskId].tOpponentBattler;
         u8 noOfShakes = gTasks[taskId].tThrowId;
-        u32 ballId;  // not sure of this type
 
         StartSpriteAnim(sprite, 1);
         sprite->affineAnimPaused = TRUE;
@@ -434,7 +434,7 @@ static void SpriteCB_BallThrow(struct Sprite *sprite)
         sprite->y2 = 0;
         sprite->data[5] = 0;
         ballId = ItemIdToBallId(GetBattlerPokeballItemId(opponentBattler));
-        AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 0x1C, ballId);
+        AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
         sprite->data[0] = LaunchBallFadeMonTask(FALSE, opponentBattler, 14, ballId);
         sprite->sBattler = opponentBattler;
         sprite->data[7] = noOfShakes;
@@ -456,8 +456,7 @@ static void SpriteCB_BallThrow_ReachMon(struct Sprite *sprite)
 
 static void SpriteCB_BallThrow_StartShrinkMon(struct Sprite *sprite)
 {
-    sprite->data[5]++;
-    if (sprite->data[5] == 10)
+    if (++sprite->data[5] == 10)
     {
         sprite->data[5] = 0;
         sprite->callback = SpriteCB_BallThrow_ShrinkMon;
@@ -967,6 +966,7 @@ static u8 LaunchBallFadeMonTaskForPokeball(bool8 unFadeLater, u8 spritePalNum, u
     return LaunchBallFadeMonTask(unFadeLater, spritePalNum, selectedPalettes, BALL_POKE);
 }
 
+// Sprite data for the Poké Ball
 #define sMonSpriteId data[0]
 #define sDelay       data[1]
 #define sMonPalNum   data[2]
@@ -976,6 +976,7 @@ static u8 LaunchBallFadeMonTaskForPokeball(bool8 unFadeLater, u8 spritePalNum, u
 #define sFinalMonY   data[6]
 #define sTrigIdx     data[7]
 
+// Poké Ball in Birch intro, and when receiving via trade
 void CreatePokeballSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u8 oamPriority, u8 subpriority, u8 delay, u32 fadePalettes)
 {
     u8 spriteId;
@@ -1012,6 +1013,7 @@ static void SpriteCB_PokeballReleaseMon(struct Sprite *sprite)
             subpriority = 0;
         StartSpriteAnim(sprite, 1);
         AnimateBallOpenParticlesForPokeball(sprite->x, sprite->y - 5, sprite->oam.priority, subpriority);
+        // sDelay re-used to store task id but never read
         sprite->sDelay = LaunchBallFadeMonTaskForPokeball(TRUE, monPalNum, selectedPalettes);
         sprite->callback = SpriteCB_ReleasedMonFlyOut;
         gSprites[spriteId].invisible = FALSE;
@@ -1031,8 +1033,7 @@ static void SpriteCB_ReleasedMonFlyOut(struct Sprite *sprite)
     bool8 emergeAnimFinished = FALSE;
     bool8 atFinalPosition = FALSE;
     u8 monSpriteId = sprite->sMonSpriteId;
-    u16 x;
-    u16 y;
+    u16 x, y;
 
     if (sprite->animEnded)
         sprite->invisible = TRUE;
@@ -1103,6 +1104,7 @@ static void SpriteCB_TradePokeball(struct Sprite *sprite)
             subpriority = 0;
         StartSpriteAnim(sprite, 1);
         AnimateBallOpenParticlesForPokeball(sprite->x, sprite->y - 5, sprite->oam.priority, subpriority);
+        // sDelay re-used to store task id but never read
         sprite->sDelay = LaunchBallFadeMonTaskForPokeball(TRUE, monPalNum, selectedPalettes);
         sprite->callback = SpriteCB_TradePokeballSendOff;
         StartSpriteAffineAnim(&gSprites[monSpriteId], BATTLER_AFFINE_RETURN);
@@ -1241,6 +1243,7 @@ void LoadBallGfx(u8 ballId)
     switch (ballId)
     {
     case BALL_DIVE:
+    // BUG: BALL_TIMER also has a unique open sprite, but the default case overwrites it.
     case BALL_LUXURY:
     case BALL_PREMIER:
         break;
