@@ -11,6 +11,7 @@
 #include "title_screen.h"
 #include "sound.h"
 #include "pokedex_cry_screen.h"
+
 // local task defines
 #define tWindowSelected data[0]
 #define tBgmIndex data[1]
@@ -60,24 +61,24 @@ COMMON_DATA struct MusicPlayerInfo *gSoundCheckCryPlayer = NULL;
 
 COMMON_DATA u16 gSoundTestCryNum = 0;
 
-void Task_InitSoundCheckMenu(u8);
-void Task_DrawSoundCheckMenuValues(u8);
-void Task_ProcessSoundCheckInputAndScheduleRedraw(u8);
-void Task_ExitSoundCheckToTitleScreen(u8);
-void HighlightSelectedWindow(u8);
-void PrintSoundNumber(u16, u16, u16);
-void PrintSoundCheckName(const u8 *const, u16, u16);
-void Task_DrawDriverTestMenu(u8);
-void Task_ProcessDriverTestInput(u8);
-void AdjustSelectedDriverParam(s8);
+void Task_InitSoundCheckMenu(u8 taskId);
+void Task_DrawSoundCheckMenuValues(u8 taskId);
+void Task_ProcessSoundCheckInputAndScheduleRedraw(u8 taskId);
+void Task_ExitSoundCheckToTitleScreen(u8 taskId);
+void HighlightSelectedWindow(u8 windowType);
+void PrintSoundNumber(u16 soundIndex, u16 x, u16 y);
+void PrintSoundCheckName(const u8 *const string, u16 x, u16 y);
+void Task_DrawDriverTestMenu(u8 taskId);
+void Task_ProcessDriverTestInput(u8 taskId);
+void AdjustSelectedDriverParam(s8 delta);
 void PrintDriverTestMenuText(void);
-void UpdateDriverTestCursor(u8, u8);
-void PrintSignedNumber(int, u16, u16, u8);
-void Task_DrawSoundCheckPanTest(u8);
-void Task_ProcessSoundCheckPanTestInput(u8);
+void UpdateDriverTestCursor(u8 previousSelection, u8 newSelection);
+void PrintSignedNumber(int number, u16 x, u16 y, u8 digits);
+void Task_DrawSoundCheckPanTest(u8 taskId);
+void Task_ProcessSoundCheckPanTestInput(u8 taskId);
 void PrintSoundCheckPanTestValues(void);
-void Task_InitCryTest(u8);
-void Task_ProcessCryTestInput(u8);
+void Task_InitCryTest(u8 taskId);
+void Task_ProcessCryTestInput(u8 taskId);
 void PrintCryNumber(void);
 
 void CB2_SoundCheckMenu(void)
@@ -152,7 +153,7 @@ void CB2_StartSoundCheckMenu(void)
     gTasks[taskId].tSeIndex = 0;
     gTasks[taskId].tStartedBgmIndex = 0;
     sSoundCheckExtraSoundUpdates = FALSE;
-    gTasks[taskId].tStartedBgmIndex = 0; // why?
+    gTasks[taskId].tStartedBgmIndex = 0; // Redundant reset. Was this meant for tStartedSeIndex?
     m4aSoundInit();
 }
 
@@ -189,7 +190,7 @@ static const u8 sDriverTestCursorCoords[] = { 1, 1, 1, 3, 1, 5, 1, 7, 1, 9, 1, 1
 static const u8 *const sBGMNames[];
 static const u8 *const sSENames[];
 
-void Task_DrawSoundCheckMenuValues(u8 taskId) // Task_HandleDrawingSoundCheckMenuText
+void Task_DrawSoundCheckMenuValues(u8 taskId)
 {
     HighlightSelectedWindow(gTasks[taskId].tWindowSelected);
     PrintSoundNumber(gTasks[taskId].tBgmIndex + MUS_STOP, 7, 8); // print by BGM index
@@ -215,7 +216,7 @@ bool8 Task_ProcessSoundCheckMenuInput(u8 taskId)
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        if (gTasks[taskId].tWindowSelected != 0) // is playing?
+        if (gTasks[taskId].tWindowSelected != MUS_WINDOW) // Sound effect selected
         {
             if (gTasks[taskId].tStartedSeIndex != 0)
             {
@@ -278,7 +279,7 @@ bool8 Task_ProcessSoundCheckMenuInput(u8 taskId)
     }
     else if (JOY_REPEAT(DPAD_RIGHT))
     {
-        if (gTasks[taskId].tWindowSelected != 0)
+        if (gTasks[taskId].tWindowSelected != MUS_WINDOW)
         {
             if (gTasks[taskId].tSeIndex > 0)
                 gTasks[taskId].tSeIndex--;
@@ -296,7 +297,7 @@ bool8 Task_ProcessSoundCheckMenuInput(u8 taskId)
     }
     else if (JOY_REPEAT(DPAD_LEFT))
     {
-        if (gTasks[taskId].tWindowSelected != 0)
+        if (gTasks[taskId].tWindowSelected != MUS_WINDOW)
         {
             if (gTasks[taskId].tSeIndex < SOUND_CHECK_LAST_SE_INDEX)
                 gTasks[taskId].tSeIndex++;
@@ -358,7 +359,7 @@ void HighlightSelectedWindow(u8 windowType)
     }
 }
 
-void PrintSoundNumber(u16 soundIndex, u16 x, u16 y) // PrintSoundNumber ?
+void PrintSoundNumber(u16 soundIndex, u16 x, u16 y)
 {
     u8 i;
     u8 str[5];
@@ -403,7 +404,7 @@ void PrintSoundCheckName(const u8 *const string, u16 x, u16 y)
     Menu_PrintText(str, x, y);
 }
 
-void Task_DrawDriverTestMenu(u8 taskId) // Task_DrawDriverTestMenu
+void Task_DrawDriverTestMenu(u8 taskId)
 {
     u8 bbackStr[] = DTR("Bぼたんで　もどる", "B BUTTON: BACK");
     u8 aplayStr[] = DTR("Aぼたんで　さいせい", "A BUTTON: PLAY");
@@ -594,9 +595,9 @@ void AdjustSelectedDriverParam(s8 delta)
         0, 255,         // Release
         0, 65535,       // Progress
         -64, 63         // Chorus
-                        // Priority??? Why is it missing?
     };
 
+    // BUG: Priority is selectable, but its missing range makes the checks below read past paramRanges.
     sSoundTestParams[sDriverTestSelection] += delta;
 
     if (sSoundTestParams[sDriverTestSelection] > paramRanges[MULTI_DIM_ARR(sDriverTestSelection, B_16, MAX)])
@@ -1232,7 +1233,7 @@ SOUND_LIST_SE
 void Task_InitCryTest(u8 taskId)
 {
     struct CryScreenWindow waveformWindow, meterWindow;
-    u8 zero;
+    u8 zero; // Written before both initializations but never read. Original purpose unknown.
 
     Text_LoadWindowTemplate(&gDefaultMenuWindowTemplate);
     InitMenuWindow(&gMenuTextWindowTemplate);
@@ -1246,7 +1247,7 @@ void Task_InitCryTest(u8 taskId)
     waveformWindow.yPos = 30;
     waveformWindow.xPos = 4;
 
-    zero = 0; // wtf?
+    zero = 0;
     gDexCryScreenState = 0;
 
     while (LoadCryWaveformWindow(&waveformWindow, 3) == FALSE)
@@ -1258,7 +1259,7 @@ void Task_InitCryTest(u8 taskId)
     meterWindow.xPos = 12;
     meterWindow.yPos = 12;
 
-    zero = 0; // wtf?
+    zero = 0;
     gDexCryScreenState = 0;
 
     while (LoadCryMeter(&meterWindow, 2) == FALSE)
