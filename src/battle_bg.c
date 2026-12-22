@@ -1,11 +1,11 @@
 #include "global.h"
 #include "battle.h"
-#include "battle_setup.h"
 #include "battle_bg.h"
+#include "battle_main.h"
 #include "battle_message.h"
+#include "battle_setup.h"
 #include "data.h"
 #include "battle_gfx_sfx_util.h"
-#include "battle_main.h"
 #include "decompress.h"
 #include "ewram.h"
 #include "graphics.h"
@@ -13,15 +13,15 @@
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
+#include "sound.h"
 #include "task.h"
 #include "text.h"
 #include "text_window.h"
 #include "trig.h"
-#include "sound.h"
 #include "constants/map_types.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
-#include "constants/rgb.h"
 
 struct BattleBackground
 {
@@ -372,55 +372,64 @@ void LoadBattleTextboxAndBackground(void)
 
 static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 *dest)
 {
-    int i;
+    s32 i;
     u16 pokeballStatuses = 0;
     u16 tiles[PARTY_SIZE];
 
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI) {
-        if (gTasks[taskId].data[5]) {
-            switch (multiplayerId) {
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    {
+        if (gTasks[taskId].data[5] != 0)
+        {
+            switch (multiplayerId)
+            {
             case 0:
-                pokeballStatuses = gTasks[taskId].data[3] & 0x3f;
+                pokeballStatuses = 0x3F & gTasks[taskId].data[3];
                 break;
             case 1:
-                pokeballStatuses = (gTasks[taskId].data[4] & 0xfc0) >> 6;
+                pokeballStatuses = (0xFC0 & gTasks[taskId].data[4]) >> 6;
                 break;
             case 2:
-                pokeballStatuses = (gTasks[taskId].data[3] & 0xfc0) >> 6;
+                pokeballStatuses = (0xFC0 & gTasks[taskId].data[3]) >> 6;
                 break;
             case 3:
-                pokeballStatuses = gTasks[taskId].data[4] & 0x3f;
-                break;
-            }
-        } else {
-            switch (multiplayerId) {
-            case 0:
-                pokeballStatuses = gTasks[taskId].data[3] & 0x3f;
-                break;
-            case 1:
-                pokeballStatuses = gTasks[taskId].data[4] & 0x3f;
-                break;
-            case 2:
-                pokeballStatuses = (gTasks[taskId].data[3] & 0xfc0) >> 6;
-                break;
-            case 3:
-                pokeballStatuses = (gTasks[taskId].data[4] & 0xfc0) >> 6;
+                pokeballStatuses = 0x3F & gTasks[taskId].data[4];
                 break;
             }
         }
-        for (i = 0; i < PARTY_SIZE / 2; i++) {
+        else
+        {
+            switch (multiplayerId)
+            {
+            case 0:
+                pokeballStatuses = 0x3F & gTasks[taskId].data[3];
+                break;
+            case 1:
+                pokeballStatuses = 0x3F & gTasks[taskId].data[4];
+                break;
+            case 2:
+                pokeballStatuses = (0xFC0 & gTasks[taskId].data[3]) >> 6;
+                break;
+            case 3:
+                pokeballStatuses = (0xFC0 & gTasks[taskId].data[4]) >> 6;
+                break;
+            }
+        }
+
+        for (i = 0; i < PARTY_SIZE / 2; i++)
             tiles[i] = ((pokeballStatuses & (3 << (i * 2))) >> (i * 2)) + 0x6001;
-        }
+
         CpuSet(tiles, dest, PARTY_SIZE / 2);
-    } else {
-        if (multiplayerId == gBattleStruct->multiplayerId) {
+    }
+    else
+    {
+        if (multiplayerId == gBattleStruct->multiplayerId)
             pokeballStatuses = gTasks[taskId].data[3];
-        } else {
+        else
             pokeballStatuses = gTasks[taskId].data[4];
-        }
-        for (i = 0; i < PARTY_SIZE; i++) {
+
+        for (i = 0; i < PARTY_SIZE; i++)
             tiles[i] = ((pokeballStatuses & (3 << (i * 2))) >> (i * 2)) + 0x6001;
-        }
+
         CpuSet(tiles, dest, PARTY_SIZE);
     }
 }
@@ -535,13 +544,16 @@ static void DrawLinkBattleVsScreenOutcomeText(void)
 void InitLinkBattleVsScreen(u8 taskId)
 {
     u8 palId;
-    int i;
+    s32 i;
 
-    switch (gTasks[taskId].data[0]) {
+    switch (gTasks[taskId].data[0])
+    {
 
     case 0:
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI) {
-            for (i = 0; i < MAX_LINK_PLAYERS; i++) {
+        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        {
+            for (i = 0; i < MAX_LINK_PLAYERS; i++)
+            {
                 u8 windowId = (gLinkPlayers[i].id & (MAX_LINK_PLAYERS - 1));
                 Text_InitWindowAtPixelPosition(
                     gLinkResultWindows[windowId].window,
@@ -553,12 +565,15 @@ void InitLinkBattleVsScreen(u8 taskId)
                 Text_PrintWindowToEnd(gLinkResultWindows[windowId].window);
                 DrawLinkBattleParticipantPokeballs(taskId, windowId, gLinkResultWindows[windowId].pokeballTilemapDest);
             }
-        } else {
+        }
+        else
+        {
             u8 windowId = 4;
 
             u8 playerId = gBattleStruct->multiplayerId;
-            u8 opponentId = gBattleStruct->multiplayerId ^ BIT_SIDE;
-            if (gLinkPlayers[playerId].id) {
+            u8 opponentId = playerId ^ BIT_SIDE;
+            if (gLinkPlayers[playerId].id != 0)
+            {
                 opponentId = gBattleStruct->multiplayerId;
                 playerId = gBattleStruct->multiplayerId ^ BIT_SIDE;
             }
@@ -585,7 +600,6 @@ void InitLinkBattleVsScreen(u8 taskId)
         }
         gTasks[taskId].data[0]++;
         break;
-
     case 1:
         palId = AllocSpritePalette(TAG_VS_LETTERS);
         gPlttBufferUnfaded[OBJ_PLTT_ID(palId) + 15] = gPlttBufferFaded[OBJ_PLTT_ID(palId) + 15] = RGB_WHITE;
@@ -595,26 +609,32 @@ void InitLinkBattleVsScreen(u8 taskId)
         gSprites[gBattleStruct->linkBattleVsSpriteId_S].invisible = TRUE;
         gTasks[taskId].data[0]++;
         break;
-
     case 2:
-        if (gTasks[taskId].data[5]) {
-            gBattle_BG1_X = (-20) - (Sin2(gTasks[taskId].data[1]) / 32);
-            gBattle_BG2_X = (-140) - (Sin2(gTasks[taskId].data[2]) / 32);
+        if (gTasks[taskId].data[5] != 0)
+        {
+            gBattle_BG1_X = -(20) - (Sin2(gTasks[taskId].data[1]) / 32);
+            gBattle_BG2_X = -(140) - (Sin2(gTasks[taskId].data[2]) / 32);
             gBattle_BG1_Y = -36;
             gBattle_BG2_Y = -36;
-        } else {
-            gBattle_BG1_X = (-20) - (Sin2(gTasks[taskId].data[1]) / 32);
-            gBattle_BG1_Y = (-164) + (Cos2(gTasks[taskId].data[1]) / 32);
-            gBattle_BG2_X = (-140) - (Sin2(gTasks[taskId].data[2]) / 32);
-            gBattle_BG2_Y = (-164) + (Cos2(gTasks[taskId].data[2]) / 32);
         }
-        if (gTasks[taskId].data[2]) {
+        else
+        {
+            gBattle_BG1_X = -(20) - (Sin2(gTasks[taskId].data[1]) / 32);
+            gBattle_BG1_Y = (Cos2(gTasks[taskId].data[1]) / 32) - 164;
+            gBattle_BG2_X = -(140) - (Sin2(gTasks[taskId].data[2]) / 32);
+            gBattle_BG2_Y = (Cos2(gTasks[taskId].data[2]) / 32) - 164;
+        }
+
+        if (gTasks[taskId].data[2] != 0)
+        {
             gTasks[taskId].data[2] -= 2;
             gTasks[taskId].data[1] += 2;
-        } else {
-            if (gTasks[taskId].data[5]) {
+        }
+        else
+        {
+            if (gTasks[taskId].data[5] != 0)
                 DrawLinkBattleVsScreenOutcomeText();
-            }
+
             PlaySE(SE_M_HARDEN);
             DestroyTask(taskId);
             gSprites[gBattleStruct->linkBattleVsSpriteId_V].invisible = FALSE;
