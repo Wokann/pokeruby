@@ -1,62 +1,46 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "easy_chat.h"
-#include "new_game.h"
-#include "pokemon.h"
-#include "party_menu.h"
-#include "palette.h"
-#include "menu.h"
-#include "start_menu.h"
-#include "sound.h"
-#include "main.h"
-#include "overworld.h"
-#include "menu_helpers.h"
-#include "pokemon_summary_screen.h"
-#include "data.h"
-#include "string_util.h"
-#include "strings.h"
-#include "item_use.h"
-#include "item.h"
-#include "event_data.h"
-#include "mail.h"
-#include "field_player_avatar.h"
 #include "braille_puzzles.h"
+#include "data.h"
+#include "easy_chat.h"
+#include "event_data.h"
+#include "ewram.h"
+#include "field_control_avatar.h"
+#include "field_effect.h"
+#include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
-#include "field_effect.h"
+#include "fieldmap.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
-#include "field_control_avatar.h"
-#include "metatile_behavior.h"
-#include "fieldmap.h"
-#include "region_map.h"
+#include "item.h"
 #include "item_menu.h"
+#include "item_use.h"
+#include "mail.h"
+#include "main.h"
+#include "menu.h"
+#include "menu_helpers.h"
+#include "metatile_behavior.h"
+#include "new_game.h"
+#include "overworld.h"
+#include "palette.h"
+#include "party_menu.h"
 #include "player_pc.h"
-#include "ewram.h"
+#include "pokemon.h"
+#include "pokemon_summary_screen.h"
+#include "region_map.h"
 #include "script.h"
+#include "sound.h"
+#include "start_menu.h"
+#include "string_util.h"
+#include "strings.h"
 #include "constants/easy_chat.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
-/*
-Pokemon menu:
-    The menu that appears when you
-    click on a pokemon in
-    overworld 'pokemon' menu
-*/
 
-struct PokeMenuFieldMoveFunc
-{
-    bool8 (*fieldMoveFunc)(void);
-    u8 msgId;
-};
-
-static void CB2_ReturnToPartyMenuFromWritingMail(void);
-void CB2_BagMenuFromParty(void);
-
-#define sFieldMovesTerminator 0xFF // note: should be changed to 0xFFFF, because currently it makes it impossible to add a field move with 0xFF index
-
+// Actions available when selecting a Pokémon in the field party menu.
 enum {
     MENU_SUMMARY,
     MENU_SWITCH,
@@ -72,6 +56,7 @@ enum {
 };
 
 // In CursorCb_FieldMove, field moves <= FIELD_MOVE_WATERFALL are assumed to line up with the badge flags.
+// Badge flag names are commented here for people searching for references to remove the badge requirement.
 enum {
     FIELD_MOVE_CUT,         // FLAG_BADGE01_GET
     FIELD_MOVE_FLASH,       // FLAG_BADGE02_GET
@@ -90,7 +75,15 @@ enum {
     FIELD_MOVES_COUNT
 };
 
-// this file's functions
+struct PokeMenuFieldMoveFunc
+{
+    bool8 (*fieldMoveFunc)(void);
+    u8 msgId;
+};
+
+void CB2_BagMenuFromParty(void);
+
+static void CB2_ReturnToPartyMenuFromWritingMail(void);
 static void CB2_ReturnToPartyMenuFromReadingMail(void);
 static void CB2_ReturnToPartyOrBagMenuFromWritingMail(void);
 static void Task_HandleSelectionMenuInput(u8 taskId);
@@ -168,6 +161,8 @@ static const struct MenuAction sCursorOptions[] =
     [MENU_FIELD_MOVES + FIELD_MOVE_SWEET_SCENT] = {gMoveNames[MOVE_SWEET_SCENT], {CursorCb_FieldMove}},
 };
 
+#define FIELD_MOVES_TERMINATOR 0xFF
+
 static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
 {
     [FIELD_MOVE_CUT]          = MOVE_CUT,
@@ -184,7 +179,9 @@ static const u16 sFieldMoves[FIELD_MOVES_COUNT + 1] =
     [FIELD_MOVE_MILK_DRINK]   = MOVE_MILK_DRINK,
     [FIELD_MOVE_SOFT_BOILED]  = MOVE_SOFT_BOILED,
     [FIELD_MOVE_SWEET_SCENT]  = MOVE_SWEET_SCENT,
-    [FIELD_MOVES_COUNT]       = sFieldMovesTerminator,
+    // NOTE: The terminator shares its value with MOVE_SPIT_UP. To add it as a field move,
+    //       change the terminator to 0xFFFF or use the table length instead.
+    [FIELD_MOVES_COUNT]       = FIELD_MOVES_TERMINATOR,
 };
 
 static const u8 sPartyMenuAction_GiveTakeItemCancel[] = {MENU_GIVE, MENU_TAKE_ITEM, MENU_CANCEL2, 0};
@@ -222,7 +219,8 @@ static void SetPartyMonFieldSelectionActions(void)
     u16 i, j;
 
     sPokeMenuOptionsNo = 0;
-    // if checking pokemon is an egg, we can't give it an item and it doesn't know any move
+
+    // Eggs have no field move or held item actions.
     if (GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_IS_EGG))
     {
         AppendToList(sPokeMenuOptionsOrder, &sPokeMenuOptionsNo, MENU_SUMMARY);
@@ -231,9 +229,10 @@ static void SetPartyMonFieldSelectionActions(void)
     }
     else
     {
-        for (i = 0; i < MAX_MON_MOVES; i++) // 4, max number of possible field moves
+        // Add field moves to action list
+        for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            for (j = 0; sFieldMoves[j] != sFieldMovesTerminator; j++)
+            for (j = 0; sFieldMoves[j] != FIELD_MOVES_TERMINATOR; j++)
             {
                 if (GetMonData(&gPlayerParty[gMonMenuSelection], i + MON_DATA_MOVE1) == sFieldMoves[j])
                 {
@@ -245,7 +244,7 @@ static void SetPartyMonFieldSelectionActions(void)
         }
         AppendToList(sPokeMenuOptionsOrder, &sPokeMenuOptionsNo, MENU_SUMMARY);
 
-        // can't switch a pokemon if it's the only one in the party
+        // Only offer Switch if there is a second Pokémon.
         if (GetMonData(&gPlayerParty[1], MON_DATA_SPECIES) != SPECIES_NONE)
             AppendToList(sPokeMenuOptionsOrder, &sPokeMenuOptionsNo, MENU_SWITCH);
 
@@ -741,7 +740,7 @@ static void CursorCb_Cancel2(u8 taskId)
 
 static void CursorCb_FieldMove(u8 taskId)
 {
-    s16* data = gTasks[taskId].data;
+    s16 *data = gTasks[taskId].data;
 
     Menu_DestroyCursor();
     tFieldMoveId = sPokeMenuOptionsOrder[sPokeMenuCursorPos] - MENU_FIELD_MOVES;
@@ -756,7 +755,7 @@ static void CursorCb_FieldMove(u8 taskId)
     }
     else if (tFieldMoveId <= FIELD_MOVE_WATERFALL && FlagGet(FLAG_BADGE01_GET + tFieldMoveId) != TRUE)
     {
-        // can't use a field HM move without a proper badge
+        // Field moves up to and including Waterfall require the corresponding Badge.
         Menu_EraseWindowRect(19, 0, 29, 19);
         PartyMenuEraseMsgBoxAndFrame();
         DisplayPartyMenuMessage(gText_CantUseUntilNewBadge, TRUE);
