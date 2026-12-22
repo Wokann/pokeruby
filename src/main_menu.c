@@ -12,20 +12,21 @@
 #include "mystery_event_menu.h"
 #include "naming_screen.h"
 #include "option_menu.h"
+#include "overworld.h"
 #include "palette.h"
 #include "pokeball.h"
-#include "overworld.h"
 #include "rtc.h"
 #include "save_menu_util.h"
 #include "save.h"
+#include "scanline_effect.h"
 #include "sound.h"
-#include "string_util.h"
 #include "strings.h"
+#include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "title_screen.h"
-#include "scanline_effect.h"
 #include "ewram.h"
+
 #define BirchSpeechUpdateWindowText() ((u8)Menu_UpdateWindowTextOverrideLineLength(24))
 
 //Menu layouts
@@ -179,7 +180,7 @@ static void CB2_MainMenu(void)
     UpdatePaletteFade();
 }
 
-void VBlankCB_MainMenu(void)
+static void VBlankCB_MainMenu(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -263,7 +264,7 @@ u32 InitMainMenu(bool8 returningFromOptionsMenu)
     return 0;
 }
 
-void Task_MainMenuCheckSaveFile(u8 taskId)
+static void Task_MainMenuCheckSaveFile(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
@@ -322,7 +323,7 @@ void Task_MainMenuCheckSaveFile(u8 taskId)
     }
 }
 
-void Task_WaitForSaveFileErrorWindow(u8 taskId)
+static void Task_WaitForSaveFileErrorWindow(u8 taskId)
 {
     if (Menu_UpdateWindowText())
     {
@@ -334,7 +335,7 @@ void Task_WaitForSaveFileErrorWindow(u8 taskId)
     }
 }
 
-void Task_MainMenuCheckBattery(u8 taskId)
+static void Task_MainMenuCheckBattery(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -361,7 +362,7 @@ void Task_MainMenuCheckBattery(u8 taskId)
     }
 }
 
-void Task_WaitForBatteryDryErrorWindow(u8 taskId)
+static void Task_WaitForBatteryDryErrorWindow(u8 taskId)
 {
     if (Menu_UpdateWindowText())
     {
@@ -373,7 +374,7 @@ void Task_WaitForBatteryDryErrorWindow(u8 taskId)
     }
 }
 
-void Task_DisplayMainMenu(u8 taskId)
+static void Task_DisplayMainMenu(u8 taskId)
 {
     u16 palette;
 
@@ -436,13 +437,13 @@ void Task_DisplayMainMenu(u8 taskId)
     }
 }
 
-void Task_HighlightSelectedMainMenuItem(u8 taskId)
+static void Task_HighlightSelectedMainMenuItem(u8 taskId)
 {
     HighlightSelectedMainMenuItem(gTasks[taskId].tMenuType, gTasks[taskId].tCurrItem);
     gTasks[taskId].func = Task_HandleMainMenuInput;
 }
 
-bool8 HandleMainMenuInput(u8 taskId)
+static bool8 HandleMainMenuInput(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
     {
@@ -497,14 +498,14 @@ bool8 HandleMainMenuInput(u8 taskId)
     return FALSE;
 }
 
-void Task_HandleMainMenuInput(u8 taskId)
+static void Task_HandleMainMenuInput(u8 taskId)
 {
     bool8 currentMenuItemChanged = HandleMainMenuInput(taskId);
     if (currentMenuItemChanged)
         gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
 }
 
-void Task_HandleMainMenuAPressed(u8 taskId)
+static void Task_HandleMainMenuAPressed(u8 taskId)
 {
     enum
     {
@@ -593,7 +594,7 @@ void Task_HandleMainMenuAPressed(u8 taskId)
     }
 }
 
-void Task_HandleMainMenuBPressed(u8 taskId)
+static void Task_HandleMainMenuBPressed(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
@@ -605,7 +606,7 @@ void Task_HandleMainMenuBPressed(u8 taskId)
 #undef tMenuType
 #undef tCurrItem
 
-void HighlightSelectedMainMenuItem(u8 menuType, u8 selectedMenuItem)
+static void HighlightSelectedMainMenuItem(u8 menuType, u8 selectedMenuItem)
 {
     REG_WIN0H = MENU_WIN_HCOORDS;
 
@@ -677,7 +678,7 @@ void PrintMainMenuItem(const u8 *text, u8 left, u8 top)
     Menu_PrintText(buffer, left, top);
 }
 
-void MainMenu_FormatSavegameText(void)
+static void MainMenu_FormatSavegameText(void)
 {
     MainMenu_FormatSavegamePlayer();
     MainMenu_FormatSavegamePokedex();
@@ -685,13 +686,13 @@ void MainMenu_FormatSavegameText(void)
     MainMenu_FormatSavegameBadges();
 }
 
-void MainMenu_FormatSavegamePlayer(void)
+static void MainMenu_FormatSavegamePlayer(void)
 {
     Menu_PrintText(gText_ContinueMenuPlayer, 2, 3);
     Menu_PrintText(gSaveBlock2.playerName, 9, 3);
 }
 
-void MainMenu_FormatSavegameTime(void)
+static void MainMenu_FormatSavegameTime(void)
 {
     u8 playTime[16];
     u8 alignedPlayTime[32];
@@ -709,7 +710,7 @@ void MainMenu_FormatSavegameTime(void)
 #endif
 }
 
-void MainMenu_FormatSavegamePokedex(void)
+static void MainMenu_FormatSavegamePokedex(void)
 {
     u8 buffer[16];
 
@@ -718,7 +719,7 @@ void MainMenu_FormatSavegamePokedex(void)
     Menu_PrintText(buffer, 9, 5);
 }
 
-void MainMenu_FormatSavegameBadges(void)
+static void MainMenu_FormatSavegameBadges(void)
 {
     u8 buffer[16];
 
@@ -731,15 +732,15 @@ void MainMenu_FormatSavegameBadges(void)
     Menu_PrintTextPixelCoords(buffer, 205, 40, 1);
 }
 
-#define tPlayerSpriteId      data[2]
-#define tBG1HOFS             data[4]
+#define tPlayerSpriteId data[2]
+#define tBG1HOFS data[4]
 #define tIsDoneFadingSprites data[5]
-#define tPlayerGender        data[6]
-#define tTimer               data[7]
-#define tBirchSpriteId       data[8]
-#define tAzurillSpriteId     data[9]
-#define tBrendanSpriteId     data[10]
-#define tMaySpriteId         data[11]
+#define tPlayerGender data[6]
+#define tTimer data[7]
+#define tBirchSpriteId data[8]
+#define tAzurillSpriteId data[9]
+#define tBrendanSpriteId data[10]
+#define tMaySpriteId data[11]
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
@@ -1325,7 +1326,7 @@ static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
 
 // Re-initializes graphics state after running the naming screen
 // and continues the new game speech
-void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
+static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
 {
     u8 taskId;
     u8 spriteId;
@@ -1410,11 +1411,11 @@ void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
       DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
 }
 
-void SpriteCB_Null(struct Sprite *sprite)
+static void SpriteCB_Null(struct Sprite *sprite)
 {
 }
 
-void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
+static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
 {
     u32 y = (sprite->y << 16) + sprite->data[0] + 0xC000;
     sprite->y = y >> 16;
@@ -1435,7 +1436,7 @@ u8 NewGameBirchSpeech_CreateAzurillSprite(u8 x, u8 y)
     return CreateSprite(&gMultiuseSpriteTemplate, x, y, 0);
 }
 
-void AddBirchSpeechObjects(u8 taskId)
+static void AddBirchSpeechObjects(u8 taskId)
 {
     u8 spriteId;
 
@@ -1479,11 +1480,11 @@ void AddBirchSpeechObjects(u8 taskId)
 
 // Sprite Fade task
 
-#define tMainTask    data[0]
+#define tMainTask data[0]
 #define tAlphaCoeff1 data[1]
 #define tAlphaCoeff2 data[2]
-#define tDelay       data[3]
-#define tDelayTimer  data[4]
+#define tDelay data[3]
+#define tDelayTimer data[4]
 
 static void Task_NewGameBirchSpeech_FadeOutTarget1InTarget2(u8 taskId)
 {
@@ -1492,19 +1493,16 @@ static void Task_NewGameBirchSpeech_FadeOutTarget1InTarget2(u8 taskId)
         gTasks[gTasks[taskId].tMainTask].tIsDoneFadingSprites = TRUE;
         DestroyTask(taskId);
     }
+    else if (gTasks[taskId].tDelayTimer)
+    {
+        gTasks[taskId].tDelayTimer--;
+    }
     else
     {
-        if (gTasks[taskId].tDelayTimer)
-        {
-            gTasks[taskId].tDelayTimer--;
-        }
-        else
-        {
-            gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
-            gTasks[taskId].tAlphaCoeff1--;
-            gTasks[taskId].tAlphaCoeff2++;
-            REG_BLDALPHA = gTasks[taskId].tAlphaCoeff1 + (gTasks[taskId].tAlphaCoeff2 * 256);
-        }
+        gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
+        gTasks[taskId].tAlphaCoeff1--;
+        gTasks[taskId].tAlphaCoeff2++;
+        REG_BLDALPHA = gTasks[taskId].tAlphaCoeff1 + (gTasks[taskId].tAlphaCoeff2 * 256);
     }
 }
 
@@ -1570,34 +1568,35 @@ static void NewGameBirchSpeech_StartFadeInTarget1OutTarget2(u8 taskId, u8 delay)
 #undef tDelay
 #undef tDelayTimer
 
+#undef tIsDoneFadingSprites
 
 // Background fade task
 
-#define tMainTask    data[0]
-#define tPalIndex    data[1]
+#define tMainTask data[0]
+#define tPalIndex data[1]
 #define tDelayBefore data[2]
-#define tDelay       data[3]
-#define tDelayTimer  data[4]
+#define tDelay data[3]
+#define tDelayTimer data[4]
 
 static void Task_NewGameBirchSpeech_FadePlatformIn(u8 taskId)
 {
     if (gTasks[taskId].tDelayBefore)
+    {
         gTasks[taskId].tDelayBefore--;
+    }
+    else if (gTasks[taskId].tPalIndex == 8)
+    {
+        DestroyTask(taskId);
+    }
+    else if (gTasks[taskId].tDelayTimer)
+    {
+        gTasks[taskId].tDelayTimer--;
+    }
     else
     {
-        if (gTasks[taskId].tPalIndex == 8)
-            DestroyTask(taskId);
-        else
-        {
-            if (gTasks[taskId].tDelayTimer)
-                gTasks[taskId].tDelayTimer--;
-            else
-            {
-                gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
-                gTasks[taskId].tPalIndex++;
-                LoadPalette(&sBirchSpeechBgGradientPal[gTasks[taskId].tPalIndex], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(8));
-            }
-        }
+        gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
+        gTasks[taskId].tPalIndex++;
+        LoadPalette(&sBirchSpeechBgGradientPal[gTasks[taskId].tPalIndex], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(8));
     }
 }
 
@@ -1615,22 +1614,22 @@ static void NewGameBirchSpeech_StartFadePlatformIn(u8 taskId, u8 delay)
 static void Task_NewGameBirchSpeech_FadePlatformOut(u8 taskId)
 {
     if (gTasks[taskId].tDelayBefore)
+    {
         gTasks[taskId].tDelayBefore--;
+    }
+    else if (gTasks[taskId].tPalIndex == 0)
+    {
+        DestroyTask(taskId);
+    }
+    else if (gTasks[taskId].tDelayTimer)
+    {
+        gTasks[taskId].tDelayTimer--;
+    }
     else
     {
-        if (gTasks[taskId].tPalIndex == 0)
-            DestroyTask(taskId);
-        else
-        {
-            if (gTasks[taskId].tDelayTimer)
-                gTasks[taskId].tDelayTimer--;
-            else
-            {
-                gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
-                gTasks[taskId].tPalIndex--;
-                LoadPalette(&sBirchSpeechBgGradientPal[gTasks[taskId].tPalIndex], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(8));
-            }
-        }
+        gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
+        gTasks[taskId].tPalIndex--;
+        LoadPalette(&sBirchSpeechBgGradientPal[gTasks[taskId].tPalIndex], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(8));
     }
 }
 
