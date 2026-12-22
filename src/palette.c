@@ -1,8 +1,9 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "palette.h"
 #include "util.h"
 #include "decompress.h"
+#include "constants/rgb.h"
+
 enum
 {
     NORMAL_FADE,
@@ -41,30 +42,32 @@ struct PaletteStruct
     u8 countdown2;
 };
 
-ALIGNED(4) EWRAM_DATA u16 gPlttBufferUnfaded[PLTT_BUFFER_SIZE] = {0};
-ALIGNED(4) EWRAM_DATA u16 gPlttBufferFaded[PLTT_BUFFER_SIZE] = {0};
-EWRAM_DATA static struct PaletteStruct sPaletteStructs[NUM_PALETTE_STRUCTS] = {0};
-EWRAM_DATA struct PaletteFadeControl gPaletteFade = {0};
-EWRAM_DATA static u32 UNUSED sFiller = 0;
-EWRAM_DATA static u32 sPlttBufferTransferPending = 0;
-EWRAM_DATA u8 ALIGNED(2) gPaletteDecompressionBuffer[PLTT_SIZE] = {0};
-
-static const struct PaletteStructTemplate sDummyPaletteStructTemplate = {
-    .id = 0xFFFF,
-    .state = 1
-};
-
 static void PaletteStruct_Copy(struct PaletteStruct *, u32 *);
 static void PaletteStruct_Blend(struct PaletteStruct *, u32 *);
 static void PaletteStruct_TryEnd(struct PaletteStruct *);
+static void PaletteStruct_Reset(u8);
 static u8 PaletteStruct_GetPalNum(u16);
-static void PaletteStruct_Reset(u8 paletteNum);
 static u8 UpdateNormalPaletteFade(void);
 static void BeginFastPaletteFadeInternal(u8);
 static u8 UpdateFastPaletteFade(void);
 static u8 UpdateHardwarePaletteFade(void);
 static void UpdateBlendRegisters(void);
 static bool8 IsSoftwarePaletteFadeFinishing(void);
+
+// palette buffers require alignment with agbcc because
+// unaligned word reads are issued in BlendPalette otherwise
+ALIGNED(4) EWRAM_DATA u16 gPlttBufferUnfaded[PLTT_BUFFER_SIZE] = {0};
+ALIGNED(4) EWRAM_DATA u16 gPlttBufferFaded[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA struct PaletteStruct sPaletteStructs[NUM_PALETTE_STRUCTS] = {0};
+EWRAM_DATA struct PaletteFadeControl gPaletteFade = {0};
+static EWRAM_DATA u32 UNUSED sFiller = 0;
+static EWRAM_DATA u32 sPlttBufferTransferPending = 0;
+EWRAM_DATA u8 ALIGNED(2) gPaletteDecompressionBuffer[PLTT_SIZE] = {0};
+
+static const struct PaletteStructTemplate sDummyPaletteStructTemplate = {
+    .id = 0xFFFF,
+    .state = 1
+};
 
 void LoadCompressedPalette(const void *src, u16 offset, u16 size)
 {
@@ -470,6 +473,8 @@ static u8 UpdateNormalPaletteFade(void)
             }
         }
 
+        // gPaletteFade.active cannot change since the last time it was checked. So this
+        // is equivalent to `return PALETTE_FADE_STATUS_ACTIVE;`
         return gPaletteFade.active ? PALETTE_FADE_STATUS_ACTIVE : PALETTE_FADE_STATUS_DONE;
     }
 }
@@ -675,6 +680,8 @@ static u8 UpdateFastPaletteFade(void)
     gPaletteFade.objPaletteToggle ^= TRUE;
 
     if (gPaletteFade.objPaletteToggle)
+        // gPaletteFade.active cannot change since the last time it was checked. So this
+        // is equivalent to `return PALETTE_FADE_STATUS_ACTIVE;`
         return gPaletteFade.active ? PALETTE_FADE_STATUS_ACTIVE : PALETTE_FADE_STATUS_DONE;
 
     if (gPaletteFade.y - gPaletteFade.deltaY < 0)
@@ -702,6 +709,8 @@ static u8 UpdateFastPaletteFade(void)
         gPaletteFade.softwareFadeFinishing = TRUE;
     }
 
+    // gPaletteFade.active cannot change since the last time it was checked. So this
+    // is equivalent to `return PALETTE_FADE_STATUS_ACTIVE;`
     return gPaletteFade.active ? PALETTE_FADE_STATUS_ACTIVE : PALETTE_FADE_STATUS_DONE;
 }
 
@@ -765,6 +774,7 @@ static u8 UpdateHardwarePaletteFade(void)
         gPaletteFade.shouldResetBlendRegisters = FALSE;
     }
 
+    // UpdateBlendRegisters clears active when the final hardware fade is transferred.
     return gPaletteFade.active ? PALETTE_FADE_STATUS_ACTIVE : PALETTE_FADE_STATUS_DONE;
 }
 
