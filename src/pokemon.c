@@ -1,6 +1,15 @@
 #include "global.h"
 #include "battle.h"
 #include "data.h"
+#include "ewram.h"
+#include "main.h"
+#include "overworld.h"
+#include "pokemon.h"
+#include "random.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "text.h"
+#include "util.h"
 #include "constants/abilities.h"
 #include "constants/battle_move_effects.h"
 #include "constants/characters.h"
@@ -8,18 +17,11 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
-#include "main.h"
-#include "pokemon.h"
-#include "random.h"
-#include "overworld.h"
-#include "sprite.h"
-#include "string_util.h"
-#include "text.h"
-#include "ewram.h"
-#include "util.h"
 #include "constants/trainers.h"
 
-static EWRAM_DATA u8 sLearningMoveTableID = 0;
+static u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move);
+
+EWRAM_DATA static u8 sLearningMoveTableID = 0;
 
 COMMON_DATA u8 gPlayerPartyCount = 0;
 COMMON_DATA struct Pokemon gPlayerParty[PARTY_SIZE] = {0};
@@ -1337,8 +1339,6 @@ const s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
 #include "data/pokemon/evolution.h"
 #include "data/pokemon/level_up_learnset_pointers.h"
 
-static u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move);
-
 void ZeroBoxMonData(struct BoxPokemon *boxMon)
 {
     u8 *raw = (u8 *)boxMon;
@@ -1382,7 +1382,6 @@ void ZeroEnemyPartyMons(void)
 void CreateMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 fixedPersonality, u8 otIdType, u32 fixedOtId)
 {
     u32 mail;
-
     ZeroMonData(mon);
     CreateBoxMon(&mon->box, species, level, fixedIV, hasFixedPersonality, fixedPersonality, otIdType, fixedOtId);
     SetMonData(mon, MON_DATA_LEVEL, &level);
@@ -1407,21 +1406,22 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
 
     SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
 
-    //Determine original trainer ID
-    if (otIdType == OT_ID_RANDOM_NO_SHINY) //Pokemon cannot be shiny
+    // Determine original trainer ID
+    if (otIdType == OT_ID_RANDOM_NO_SHINY)
     {
         u32 shinyValue;
         do
         {
+            // Choose random OT IDs until one that results in a non-shiny Pokémon
             value = Random32();
             shinyValue = GET_SHINY_VALUE(value, personality);
         } while (shinyValue < SHINY_ODDS);
     }
-    else if (otIdType == OT_ID_PRESET) //Pokemon has a preset OT ID
+    else if (otIdType == OT_ID_PRESET)
     {
         value = fixedOtId;
     }
-    else //Player is the OT
+    else // Player is the OT
     {
         value = gSaveBlock2.playerTrainerId[0]
               | (gSaveBlock2.playerTrainerId[1] << 8)
@@ -1710,7 +1710,7 @@ u16 CalculateBoxMonChecksum(struct BoxPokemon *boxMon)
 
 #define CALC_STAT(base, iv, ev, statIndex, field)               \
 {                                                               \
-    u8 baseStat = gSpeciesInfo[species].base;                     \
+    u8 baseStat = gSpeciesInfo[species].base;                   \
     s32 n = (((2 * baseStat + iv + ev / 4) * level) / 100) + 5; \
     u8 nature = GetNature(mon);                                 \
     n = ModifyStatByNature(nature, n, statIndex);               \
@@ -1771,8 +1771,11 @@ void CalculateMonStats(struct Pokemon *mon)
     else
     {
         if (currentHP == 0 && oldMaxHP == 0)
+        {
             currentHP = newMaxHP;
-        else if (currentHP != 0) {
+        }
+        else if (currentHP != 0)
+        {
             // BUG: currentHP is unintentionally able to become <= 0 after the instruction below.
             currentHP += newMaxHP - oldMaxHP;
             #ifdef BUGFIX
@@ -1781,7 +1784,9 @@ void CalculateMonStats(struct Pokemon *mon)
             #endif
         }
         else
+        {
             return;
+        }
     }
 
     SetMonData(mon, MON_DATA_HP, &currentHP);
