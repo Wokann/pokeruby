@@ -1,29 +1,32 @@
 #include "global.h"
+#include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
-#include "event_data.h"
-#include "field_effect.h"
-#include "constants/items.h"
+#include "string_util.h"
 #include "mail.h"
+#include "pokemon_storage_system.h"
+#include "event_data.h"
+#include "random.h"
 #include "main.h"
+#include "text.h"
 #include "menu.h"
+#include "international_string_util.h"
+#include "script.h"
+#include "strings.h"
+#include "party_menu.h"
+#include "overworld.h"
+#include "field_effect.h"
+#include "sound.h"
+#include "trade.h"
+#include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/region_map_sections.h"
-#include "international_string_util.h"
-#include "overworld.h"
-#include "party_menu.h"
-#include "pokemon.h"
-#include "pokemon_storage_system.h"
-#include "random.h"
-#include "script.h"
 #include "constants/songs.h"
-#include "sound.h"
 #include "constants/species.h"
-#include "string_util.h"
-#include "strings.h"
 
-#include "text.h"
-#include "trade.h"
+static void ClearDaycareMonMail(struct DaycareMail *mail);
+static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *daycare);
+static u8 GetDaycareCompatibilityScore(struct DayCare *daycare);
 
 // RAM buffers used to assist with BuildEggMoveset()
 // Retain the two spare entries in Ruby's level-up and egg-move buffers.
@@ -32,10 +35,6 @@ static u16 sHatchedEggFatherMoves[MAX_MON_MOVES];
 static u16 sHatchedEggFinalMoves[MAX_MON_MOVES];
 static u16 sHatchedEggEggMoves[EGG_MOVES_ARRAY_COUNT + 2];
 static u16 sHatchedEggMotherMoves[MAX_MON_MOVES];
-
-static void ClearDaycareMonMail(struct DaycareMail *mail);
-static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *daycare);
-static u8 GetDaycareCompatibilityScore(struct DayCare *daycare);
 
 #include "data/pokemon/egg_moves.h"
 
@@ -51,16 +50,14 @@ static const u8 sJapaneseEggNickname[] = _("タマゴ"); // "tamago" ("egg" in J
 
 u8 *GetMonNickname2(struct Pokemon *mon, u8 *dest)
 {
-    u8 nickname[POKEMON_NAME_LENGTH * 2];
-
+    u8 nickname[POKEMON_NAME_BUFFER_SIZE];
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     return StringCopy_Nickname(dest, nickname);
 }
 
 u8 *GetBoxMonNickname(struct BoxPokemon *mon, u8 *dest)
 {
-    u8 nickname[POKEMON_NAME_LENGTH * 2];
-
+    u8 nickname[POKEMON_NAME_BUFFER_SIZE];
     GetBoxMonData(mon, MON_DATA_NICKNAME, nickname);
     return StringCopy_Nickname(dest, nickname);
 }
@@ -107,7 +104,7 @@ void InitDaycareMailRecordMixing(struct BoxPokemon *daycareMons, struct RecordMi
     mixMail->numDaycareMons = numDaycareMons;
 }
 
-static s8 Daycare_FindEmptySpot(struct BoxPokemon * daycareMons)
+static s8 Daycare_FindEmptySpot(struct BoxPokemon *daycareMons)
 {
     u8 i;
 
@@ -120,7 +117,7 @@ static s8 Daycare_FindEmptySpot(struct BoxPokemon * daycareMons)
     return -1;
 }
 
-static void StorePokemonInDaycare(struct Pokemon * mon, struct DayCare * daycare)
+static void StorePokemonInDaycare(struct Pokemon *mon, struct DayCare *daycare)
 {
     s8 emptySlot;
     u8 mailId;
@@ -151,11 +148,12 @@ void StoreSelectedPokemonInDaycare(void)
     StorePokemonInDaycare(&gPlayerParty[gMonMenuSelection], &gSaveBlock1.daycare);
 }
 
-// Shifts the second daycare pokemon slot into the first slot.
-static void ShiftDaycareSlots(struct DayCare * daycare)
+// Shifts the second daycare Pokémon slot into the first slot.
+static void ShiftDaycareSlots(struct DayCare *daycare)
 {
-    // This condition is only satisfied when the player takes out the first pokemon from the daycare.
-    if (GetBoxMonData(&daycare->mons[1], MON_DATA_SPECIES) != SPECIES_NONE && GetBoxMonData(&daycare->mons[0], MON_DATA_SPECIES) == SPECIES_NONE)
+    // This condition is only satisfied when the player takes out the first Pokémon from the daycare.
+    if (GetBoxMonData(&daycare->mons[1], MON_DATA_SPECIES) != SPECIES_NONE
+        && GetBoxMonData(&daycare->mons[0], MON_DATA_SPECIES) == SPECIES_NONE)
     {
         daycare->mons[0] = daycare->mons[1];
         ZeroBoxMonData(&daycare->mons[1]);
@@ -167,7 +165,7 @@ static void ShiftDaycareSlots(struct DayCare * daycare)
     }
 }
 
-static void ApplyDaycareExperience(struct Pokemon * mon)
+static void ApplyDaycareExperience(struct Pokemon *mon)
 {
     s32 i;
     bool8 firstMove;
@@ -200,7 +198,7 @@ static void ApplyDaycareExperience(struct Pokemon * mon)
     CalculateMonStats(mon);
 }
 
-static u16 TakeSelectedPokemonFromDaycare(struct DayCare * daycare, u8 slot)
+static u16 TakeSelectedPokemonFromDaycare(struct DayCare *daycare, u8 slot)
 {
     u16 species;
     u32 experience;
@@ -237,7 +235,7 @@ u16 TakePokemonFromDaycare(void)
     return TakeSelectedPokemonFromDaycare(&gSaveBlock1.daycare, gSpecialVar_0x8004);
 }
 
-static u8 GetLevelAfterDaycareSteps(struct BoxPokemon * mon, u32 steps)
+static u8 GetLevelAfterDaycareSteps(struct BoxPokemon *mon, u32 steps)
 {
     struct BoxPokemon tempMon = *mon;
 
@@ -313,7 +311,7 @@ static void ClearDaycareMonMail(struct DaycareMail *mail)
     ClearMail(&mail->message);
 }
 
-void ClearAllDaycareData(struct DayCare *daycare)
+static void UNUSED ClearAllDaycareData(struct DayCare *daycare)
 {
     u8 slot;
     for (slot = 0; slot < ARRAY_COUNT(daycare->mons); slot++)
@@ -392,7 +390,7 @@ static void RemoveIVIndexFromList(u8 *ivs, u8 selectedIv)
     s32 i, j;
     u8 temp[NUM_STATS];
 
-    ivs[selectedIv] = 0xff;
+    ivs[selectedIv] = 0xFF;
     for (i = 0; i < NUM_STATS; i++)
     {
         temp[i] = ivs[i];
@@ -401,7 +399,7 @@ static void RemoveIVIndexFromList(u8 *ivs, u8 selectedIv)
     j = 0;
     for (i = 0; i < NUM_STATS; i++)
     {
-        if (temp[i] != 0xff)
+        if (temp[i] != 0xFF)
             ivs[j++] = temp[i];
     }
 }
@@ -426,7 +424,8 @@ static void InheritIVs(struct Pokemon *egg, struct DayCare *daycare)
         // Randomly pick an IV from the available list.
         selectedIvs[i] = availableIVs[Random() % (NUM_STATS - i)];
 
-        // Remove the selected IV index from the available IV indicies.
+        // BUG: After the list shifts, the stat ID can differ from its index.
+        // Removing the wrong entry lets the same stat be inherited twice.
         RemoveIVIndexFromList(availableIVs, selectedIvs[i]);
     }
 
@@ -843,10 +842,10 @@ u8 GetDaycareState(void)
     return DAYCARE_NO_MONS;
 }
 
+// Determine if the two given egg group lists contain any of the
+// same egg groups.
 static bool8 EggGroupsOverlap(u16 *eggGroups1, u16 *eggGroups2)
 {
-    // Determine if the two given egg group lists contain any of the
-    // same egg groups.
     s32 i, j;
 
     for (i = 0; i < EGG_GROUPS_PER_MON; i++)
@@ -854,9 +853,7 @@ static bool8 EggGroupsOverlap(u16 *eggGroups1, u16 *eggGroups2)
         for (j = 0; j < EGG_GROUPS_PER_MON; j++)
         {
             if (eggGroups1[i] == eggGroups2[j])
-            {
                 return TRUE;
-            }
         }
     }
 
