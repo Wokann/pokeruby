@@ -1,40 +1,40 @@
 #include "global.h"
 #include "battle_anim.h"
-#include "trig.h"
 #include "main.h"
-#include "sound.h"
+#include "trig.h"
 #include "constants/battle.h"
 #include "constants/songs.h"
+#include "sound.h"
 
-static void AnimLightning(struct Sprite *sprite);
-static void AnimLightning_Step(struct Sprite *sprite);
-static void AnimUnusedSpinningFist(struct Sprite *sprite);
-static void AnimUnusedSpinningFist_Step(struct Sprite *sprite);
-static void AnimUnusedCirclingShock(struct Sprite *sprite);
-static void AnimSparkElectricity(struct Sprite *sprite);
-static void AnimZapCannonSpark(struct Sprite *sprite);
-static void AnimZapCannonSpark_Step(struct Sprite *sprite);
-static void AnimThunderboltOrb(struct Sprite *sprite);
-static void AnimThunderboltOrb_Step(struct Sprite *sprite);
-static void AnimSparkElectricityFlashing(struct Sprite *sprite);
-static void AnimSparkElectricityFlashing_Step(struct Sprite *sprite);
-static void AnimElectricity(struct Sprite *sprite);
+static void AnimLightning(struct Sprite *);
+static void AnimLightning_Step(struct Sprite *);
+static void AnimUnusedSpinningFist(struct Sprite *);
+static void AnimUnusedSpinningFist_Step(struct Sprite *);
+static void AnimUnusedCirclingShock(struct Sprite *);
+static void AnimSparkElectricity(struct Sprite *);
+static void AnimZapCannonSpark(struct Sprite *);
+static void AnimZapCannonSpark_Step(struct Sprite *);
+static void AnimThunderboltOrb(struct Sprite *);
+static void AnimThunderboltOrb_Step(struct Sprite *);
+static void AnimSparkElectricityFlashing(struct Sprite *);
+static void AnimSparkElectricityFlashing_Step(struct Sprite *);
+static void AnimElectricity(struct Sprite *);
 static void AnimTask_ElectricBolt_Step(u8 taskId);
-static void AnimElectricBoltSegment(struct Sprite *sprite);
-static void AnimThunderWave(struct Sprite *sprite);
-static void AnimThunderWave_Step(struct Sprite *sprite);
+static void AnimElectricBoltSegment(struct Sprite *);
+static void AnimThunderWave(struct Sprite *);
+static void AnimThunderWave_Step(struct Sprite *);
 static void AnimTask_ElectricChargingParticles_Step(u8 taskId);
-static void AnimElectricChargingParticles(struct Sprite *sprite);
-static void AnimElectricChargingParticles_Step(struct Sprite *sprite);
-static void AnimGrowingChargeOrb(struct Sprite *sprite);
-static void AnimElectricPuff(struct Sprite *sprite);
-static void AnimVoltTackleOrbSlide(struct Sprite *sprite);
-static void AnimVoltTackleOrbSlide_Step(struct Sprite *sprite);
+static void AnimElectricChargingParticles(struct Sprite *);
+static void AnimElectricChargingParticles_Step(struct Sprite *);
+static void AnimGrowingChargeOrb(struct Sprite *);
+static void AnimElectricPuff(struct Sprite *);
+static void AnimVoltTackleOrbSlide(struct Sprite *);
+static void AnimVoltTackleOrbSlide_Step(struct Sprite *);
 static bool8 CreateVoltTackleBolt(struct Task *task, u8 taskId);
-static void AnimVoltTackleBolt(struct Sprite *sprite);
-static void AnimGrowingShockWaveOrb(struct Sprite *sprite);
+static void AnimVoltTackleBolt(struct Sprite *);
+static void AnimGrowingShockWaveOrb(struct Sprite *);
 static bool8 CreateShockWaveBoltSprite(struct Task *task, u8 taskId);
-static void AnimShockWaveProgressingBolt(struct Sprite *sprite);
+static void AnimShockWaveProgressingBolt(struct Sprite *);
 static bool8 CreateShockWaveLightningSprite(struct Task *task, u8 taskId);
 static void AnimShockWaveLightning(struct Sprite *sprite);
 
@@ -463,13 +463,9 @@ const struct SpriteTemplate gShockWaveProgressingBoltSpriteTemplate =
 static void AnimLightning(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
-    {
         sprite->x -= gBattleAnimArgs[0];
-    }
     else
-    {
         sprite->x += gBattleAnimArgs[0];
-    }
 
     sprite->y += gBattleAnimArgs[1];
     sprite->callback = AnimLightning_Step;
@@ -478,21 +474,15 @@ static void AnimLightning(struct Sprite *sprite)
 static void AnimLightning_Step(struct Sprite *sprite)
 {
     if (sprite->animEnded)
-    {
         DestroyAnimSprite(sprite);
-    }
 }
 
 static void AnimUnusedSpinningFist(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
-    {
         sprite->x -= gBattleAnimArgs[0];
-    }
     else
-    {
         sprite->x += gBattleAnimArgs[0];
-    }
 
     sprite->callback = AnimUnusedSpinningFist_Step;
 }
@@ -500,9 +490,7 @@ static void AnimUnusedSpinningFist(struct Sprite *sprite)
 static void AnimUnusedSpinningFist_Step(struct Sprite *sprite)
 {
     if (sprite->affineAnimEnded)
-    {
         DestroySpriteAndMatrix(sprite);
-    }
 }
 
 static void AnimUnusedCirclingShock(struct Sprite *sprite)
@@ -520,12 +508,10 @@ static void AnimUnusedCirclingShock(struct Sprite *sprite)
         sprite->x += gBattleAnimArgs[0];
         sprite->y += gBattleAnimArgs[1];
     }
-
     sprite->data[0] = 0;
     sprite->data[1] = gBattleAnimArgs[2];
     sprite->data[2] = gBattleAnimArgs[3];
     sprite->data[3] = gBattleAnimArgs[4];
-
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
     sprite->callback = TranslateSpriteInCircle;
 }
@@ -547,23 +533,15 @@ static void AnimSparkElectricity(struct Sprite *sprite)
         break;
     case ANIM_ATK_PARTNER:
         if (!IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
-        {
             battler = gBattleAnimAttacker;
-        }
         else
-        {
             battler = BATTLE_PARTNER(gBattleAnimAttacker);
-        }
         break;
     case ANIM_DEF_PARTNER:
         if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
-        {
             battler = BATTLE_PARTNER(gBattleAnimTarget);
-        }
         else
-        {
             battler = gBattleAnimTarget;
-        }
         break;
     }
 
@@ -582,9 +560,7 @@ static void AnimSparkElectricity(struct Sprite *sprite)
     sprite->y2 = (gSineTable[gBattleAnimArgs[0] + 64] * gBattleAnimArgs[1]) >> 8;
 
     if (gBattleAnimArgs[6] & 1)
-    {
         sprite->oam.priority = GetBattlerSpriteBGPriority(battler) + 1;
-    }
 
     matrixNum = sprite->oam.matrixNum;
     sineVal = gSineTable[gBattleAnimArgs[2]];
@@ -600,19 +576,16 @@ static void AnimSparkElectricity(struct Sprite *sprite)
 static void AnimZapCannonSpark(struct Sprite *sprite)
 {
     InitSpritePosToAnimAttacker(sprite, TRUE);
-
     sprite->data[0] = gBattleAnimArgs[3];
     sprite->data[1] = sprite->x;
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[3] = sprite->y;
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
-
     InitAnimLinearTranslation(sprite);
     sprite->data[5] = gBattleAnimArgs[2];
     sprite->data[6] = gBattleAnimArgs[5];
     sprite->data[7] = gBattleAnimArgs[4];
     sprite->oam.tileNum += gBattleAnimArgs[6] * 4;
-
     sprite->callback = AnimZapCannonSpark_Step;
     sprite->callback(sprite);
 }
@@ -623,12 +596,9 @@ static void AnimZapCannonSpark_Step(struct Sprite *sprite)
     {
         sprite->x2 += Sin(sprite->data[7], sprite->data[5]);
         sprite->y2 += Cos(sprite->data[7], sprite->data[5]);
-
         sprite->data[7] = (sprite->data[7] + sprite->data[6]) & 0xFF;
-        if (sprite->data[7] % 3 == 0)
-        {
+        if(!(sprite->data[7] % 3))
             sprite->invisible ^= TRUE;
-        }
     }
     else
     {
@@ -643,11 +613,8 @@ static void AnimThunderboltOrb_Step(struct Sprite *sprite)
         sprite->invisible ^= TRUE;
         sprite->data[5] = sprite->data[4];
     }
-
     if (sprite->data[3]-- <= 0)
-    {
         DestroyAnimSprite(sprite);
-    }
 }
 
 static void AnimThunderboltOrb(struct Sprite *sprite)
@@ -702,6 +669,7 @@ static void AnimSparkElectricityFlashing_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
+// Electricity arcs around the target. Used for Paralysis and various electric move hits
 static void AnimElectricity(struct Sprite *sprite)
 {
     InitSpritePosToAnimTarget(sprite, FALSE);
@@ -717,6 +685,7 @@ static void AnimElectricity(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
+// The vertical falling thunder bolt used in Thunder Wave/Shock/Bolt
 void AnimTask_ElectricBolt(u8 taskId)
 {
     gTasks[taskId].data[0] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X) + gBattleAnimArgs[0];
@@ -736,7 +705,7 @@ static void AnimTask_ElectricBolt_Step(u8 taskId)
     s16 x = gTasks[taskId].data[0];
     s16 y = gTasks[taskId].data[1];
 
-    if (gTasks[taskId].data[2] == 0)
+    if (!gTasks[taskId].data[2])
     {
         tileOffset = 0;
         tileStride = 1;
@@ -796,7 +765,7 @@ static void AnimTask_ElectricBolt_Step(u8 taskId)
 
 static void AnimElectricBoltSegment(struct Sprite *sprite)
 {
-    if (sprite->data[0] == 0)
+    if (!sprite->data[0])
     {
         sprite->oam.shape = SPRITE_SHAPE(8x16);
         sprite->oam.size = SPRITE_SIZE(8x16);
@@ -806,11 +775,11 @@ static void AnimElectricBoltSegment(struct Sprite *sprite)
         sprite->oam.shape = SPRITE_SHAPE(16x16);
         sprite->oam.size = SPRITE_SIZE(16x16);
     }
-
     if (++sprite->data[1] == 15)
         DestroySprite(sprite);
 }
 
+// The horizontal bands of electricity used in Thunder Wave
 static void AnimThunderWave(struct Sprite *sprite)
 {
     u8 spriteId;
@@ -836,6 +805,7 @@ static void AnimThunderWave_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
+// Animates small electric orbs moving from around the battler inward. For Charge/Shock Wave
 void AnimTask_ElectricChargingParticles(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -905,12 +875,9 @@ static void AnimTask_ElectricChargingParticles_Step(u8 taskId)
             }
         }
     }
-    else
+    else if(task->data[7] == 0)
     {
-        if (task->data[7] == 0)
-        {
-            DestroyAnimVisualTask(taskId);
-        }
+        DestroyAnimVisualTask(taskId);
     }
 }
 
@@ -946,6 +913,7 @@ static void AnimGrowingChargeOrb(struct Sprite *sprite)
     sprite->callback = RunStoredCallbackWhenAffineAnimEnds;
 }
 
+// The quick electric burst at the end of Charge / during the Volt Tackle hit
 static void AnimElectricPuff(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
@@ -965,6 +933,7 @@ static void AnimElectricPuff(struct Sprite *sprite)
     sprite->callback = RunStoredCallbackWhenAnimEnds;
 }
 
+// Creates an orb of electricity that grows then slides off-screen. The attacker slides with it
 static void AnimVoltTackleOrbSlide(struct Sprite *sprite)
 {
     StartSpriteAffineAnim(sprite, 1);
@@ -991,10 +960,7 @@ static void AnimVoltTackleOrbSlide_Step(struct Sprite *sprite)
         sprite->x += sprite->data[7];
         gSprites[sprite->data[6]].x2 += sprite->data[7];
         if ((u16)(sprite->x + 80) > 400)
-        {
             DestroySpriteAndMatrix(sprite);
-        }
-        break;
     }
 }
 
@@ -1036,6 +1002,7 @@ void AnimTask_VoltTackleAttackerReappear(u8 taskId)
             {
                 task->data[0]++;
             }
+
         }
         break;
     case 2:
@@ -1051,10 +1018,10 @@ void AnimTask_VoltTackleAttackerReappear(u8 taskId)
     case 3:
         gSprites[task->data[15]].invisible = FALSE;
         DestroyAnimVisualTask(taskId);
-        break;
     }
 }
 
+// The horizontal bolts of electricity for Volt Tackle
 void AnimTask_VoltTackleBolt(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -1100,7 +1067,6 @@ void AnimTask_VoltTackleBolt(u8 taskId)
                 task->data[3] = task->data[4];
                 task->data[4] = temp;
             }
-            break;
         }
 
         if (task->data[3] < task->data[4])
@@ -1127,7 +1093,6 @@ void AnimTask_VoltTackleBolt(u8 taskId)
     case 2:
         if (task->data[7] == 0)
             DestroyAnimVisualTask(taskId);
-        break;
     }
 }
 
@@ -1188,6 +1153,7 @@ static void AnimGrowingShockWaveOrb(struct Sprite *sprite)
     }
 }
 
+// Thin bolt of electricity that moves up and down toward the target. Used by Shock Wave
 void AnimTask_ShockWaveProgressingBolt(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -1303,6 +1269,7 @@ static bool8 CreateShockWaveBoltSprite(struct Task *task, u8 taskId)
     }
 }
 
+// Count down the active sprites in AnimTask_ShockWaveProgressingBolt when this segment expires.
 static void AnimShockWaveProgressingBolt(struct Sprite *sprite)
 {
     if (++sprite->data[0] > 12)
@@ -1348,6 +1315,7 @@ void AnimTask_ShockWaveLightning(u8 taskId)
 static bool8 CreateShockWaveLightningSprite(struct Task *task, u8 taskId)
 {
     u8 spriteId = CreateSprite(&gLightningSpriteTemplate, task->data[13], task->data[14], task->data[12]);
+
     if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].callback = AnimShockWaveLightning;
@@ -1355,16 +1323,10 @@ static bool8 CreateShockWaveLightningSprite(struct Task *task, u8 taskId)
         gSprites[spriteId].data[7] = 10;
         task->data[10]++;
     }
-
     if (task->data[14] >= task->data[15])
-    {
         return TRUE;
-    }
-    else
-    {
-        task->data[14] += 32;
-        return FALSE;
-    }
+    task->data[14] += 32;
+    return FALSE;
 }
 
 static void AnimShockWaveLightning(struct Sprite *sprite)
