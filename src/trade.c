@@ -1,48 +1,47 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/battle.h"
-#include "constants/region_map_sections.h"
 #include "battle_anim.h"
-#include "international_string_util.h"
-#include "string_util.h"
-#include "text.h"
-#include "main.h"
-#include "constants/species.h"
-#include "constants/items.h"
-#include "constants/moves.h"
-#include "constants/easy_chat.h"
-#include "link.h"
-
-#include "graphics.h"
-#include "palette.h"
-#include "task.h"
-#include "menu.h"
-#include "text_window.h"
-#include "pokemon_icon.h"
+#include "battle_interface.h"
 #include "cable_club.h"
-#include "party_menu.h"
-#include "constants/songs.h"
-#include "sound.h"
 #include "data.h"
-#include "pokemon_summary_screen.h"
-#include "overworld.h"
 #include "daycare.h"
-#include "event_data.h"
-#include "strings.h"
-#include "load_save.h"
-#include "save.h"
-#include "script.h"
-#include "field_screen_effect.h"
 #include "decompress.h"
-#include "mail.h"
+#include "event_data.h"
 #include "evolution_scene.h"
+#include "ewram.h"
+#include "field_effect.h"
+#include "field_screen_effect.h"
+#include "graphics.h"
+#include "international_string_util.h"
+#include "link.h"
+#include "load_save.h"
+#include "mail.h"
+#include "main.h"
+#include "menu.h"
+#include "overworld.h"
+#include "palette.h"
+#include "party_menu.h"
 #include "pokeball.h"
 #include "pokedex.h"
-#include "field_effect.h"
-#include "util.h"
-#include "battle_interface.h"
+#include "pokemon_icon.h"
+#include "pokemon_summary_screen.h"
+#include "save.h"
+#include "script.h"
+#include "sound.h"
+#include "string_util.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "text_window.h"
 #include "trade.h"
-#include "ewram.h"
+#include "util.h"
+#include "constants/battle.h"
+#include "constants/easy_chat.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/region_map_sections.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
 
 #if ENGLISH
 #define CopyTradeTilemapToBufferAndRequestUpload CopyTradeTilemapToBuffer
@@ -103,7 +102,9 @@ enum {
 #define QUEUE_DELAY_MSG   3
 #define QUEUE_DELAY_DATA  5
 
-// Offsets from GFXTAG_MENU_TEXT and indexes into sMenuTextTileBuffers.
+// The following tags are offsets from GFXTAG_MENU_TEXT
+// They're looped over in CB2_CreateTradeMenu and CB2_ReturnToTradeMenu
+// and used as indexes into sMenuTextTileBuffers
 // Ruby has five Choose-a-Pokemon sheets, not Emerald's six.
 enum {
     GFXTAG_PLAYER_NAME_L,
@@ -132,69 +133,8 @@ enum {
     STATUS_CANCEL,
 };
 
+// Checked to confirm DrawSelectedMonScreen has reached final state
 #define DRAW_SELECTED_FINISH 5
-
-enum {
-    STATE_START,
-    STATE_MON_SLIDE_IN,
-    // 2-9 unused
-    STATE_SEND_MSG = 10,
-    STATE_BYE_BYE,
-    STATE_POKEBALL_DEPART,
-    STATE_POKEBALL_DEPART_WAIT,
-    STATE_FADE_OUT_TO_GBA_SEND,
-    // 15-19 unused
-    STATE_WAIT_FADE_OUT_TO_GBA_SEND = 20,
-    STATE_FADE_IN_TO_GBA_SEND,
-    STATE_WAIT_FADE_IN_TO_GBA_SEND,
-    STATE_GBA_ZOOM_OUT,
-    STATE_GBA_FLASH_SEND,
-    STATE_GBA_STOP_FLASH_SEND,
-    STATE_PAN_AWAY_GBA,
-    STATE_CREATE_LINK_MON_LEAVING,
-    STATE_LINK_MON_TRAVEL_OUT,
-    STATE_FADE_OUT_TO_CROSSING,
-    STATE_WAIT_FADE_OUT_TO_CROSSING,
-    STATE_FADE_IN_TO_CROSSING,
-    STATE_WAIT_FADE_IN_TO_CROSSING,
-    STATE_CROSSING_LINK_MONS_ENTER,
-    STATE_CROSSING_BLEND_WHITE_1,
-    STATE_CROSSING_BLEND_WHITE_2,
-    STATE_CROSSING_BLEND_WHITE_3,
-    STATE_CROSSING_CREATE_MON_PICS,
-    STATE_CROSSING_MON_PICS_MOVE,
-    STATE_CROSSING_LINK_MONS_EXIT,
-    STATE_CREATE_LINK_MON_ARRIVING,
-    STATE_FADE_OUT_TO_GBA_RECV,
-    STATE_WAIT_FADE_OUT_TO_GBA_RECV,
-    STATE_LINK_MON_TRAVEL_IN,
-    STATE_PAN_TO_GBA,
-    STATE_DESTROY_LINK_MON,
-    STATE_LINK_MON_ARRIVED_DELAY,
-    STATE_MOVE_GBA_TO_CENTER,
-    STATE_GBA_FLASH_RECV,
-    STATE_UNUSED,
-    STATE_GBA_STOP_FLASH_RECV,
-    STATE_GBA_ZOOM_IN,
-    STATE_FADE_OUT_TO_NEW_MON,
-    // 53-59 unused
-    STATE_WAIT_FADE_OUT_TO_NEW_MON = 60,
-    STATE_FADE_IN_TO_NEW_MON,
-    STATE_WAIT_FADE_IN_TO_NEW_MON,
-    STATE_POKEBALL_ARRIVE,
-    STATE_FADE_POKEBALL_TO_NORMAL,
-    STATE_POKEBALL_ARRIVE_WAIT,
-    STATE_SHOW_NEW_MON,
-    STATE_NEW_MON_MSG,
-    STATE_TAKE_CARE_OF_MON,
-    STATE_AFTER_NEW_MON_DELAY,
-    STATE_CHECK_RIBBONS,
-    STATE_END_LINK_TRADE,
-    STATE_TRY_EVOLUTION,
-    STATE_FADE_OUT_END,
-    STATE_WAIT_FADE_OUT_END,
-    STATE_LINK_MON_TRAVEL_OFFSCREEN = 200,
-};
 
 #define Trade_SendData(ptr) (SendBlock(BitmaskAllOtherLinkPlayers(), ptr->linkData, 20))
 
@@ -212,14 +152,6 @@ struct InGameTrade {
     /*0x36*/ u8 otGender;
     /*0x37*/ u8 sheen;
     /*0x38*/ u16 requestedSpecies;
-};
-
-struct UnkStructC {
-    /*0x00*/ u16 words[9];
-    /*0x10*/ u8 string[8];
-    /*0x1A*/ u8 otId[4];
-    /*0x1E*/ u16 species;
-    /*0x20*/ u16 heldItem;
 };
 
 struct TradeTilemapBuffer {
@@ -290,72 +222,77 @@ struct TradeSharedMem {
     /*0x0f000*/ struct TradeAnimState tradeAnim;
 };
 
-static void CB2_CreateTradeMenu(void);
-static void RenderTradeMenuTextTiles(const struct WindowTemplate *, u8 *, const u8 *, u8);
-static void DrawBottomRowText(const u8 *, u8 *, u8);
-static void DummyTradeSetupMessage(u8, u8);
-static void InitTradeMenuActionQueue(void);
-static void InitTradeTilemapBuffer(struct TradeTilemapBuffer *, void *);
-static void VBlankCB_TradeMenu(void);
-static void PrintTradeMessage(u8);
-static bool8 BufferTradeParties(void);
-static void SaveTradeGiftRibbons(void);
-static bool8 LoadUISpriteGfx(void);
-static void ComputePartyTradeableFlags(u8);
-static void PrintPartyNicknames(u8);
-static void SetActiveMenuOptions(void);
-static void LoadTradeBgGfx(u8);
-static void ComputePartyHPBarLevels(u8);
-static void SetTradePartyHPBarSprites(void);
-static void CB1_UpdateLink(void);
-static void CB2_TradeMenu(void);
-static void UploadTradeTilemapIfNeeded(struct TradeTilemapBuffer *);
-static void RunTradeMenuCallback(void);
-static void DoQueuedActions(void);
-static void DrawSelectedMonScreen(u8);
-static void PrintPartyLevelsAndGenders(u8);
-static void MarkTradeTilemapForUpload(struct TradeTilemapBuffer *);
-static void Task_DrawSelectionSummary(u8);
-static void Task_DrawSelectionTrade(u8);
-static void SetSelectedMon(u8);
-static void QueueAction(u16, u8);
-static void PrintTradePartnerPartyNicknames(void);
-static u8 CountCachedLiveMonsExceptSelected(const u8 *, u8, u8);
-static void RedrawPartyWindow(u8);
-u8 GetMonNicknameWidth(u8 *, u8, u8);
-static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
-static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
-static void UNUSED BufferMovesString(u8 *, u8, u8);
-void PrintLevelAndGender(u8, u8, u8, u8, u8, u8);
-static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *);
-static bool8 DoTradeAnim(void);
-static void CB2_WaitTradeComplete(void);
-static u8 TradeGetMultiplayerId(void);
-static void CB2_ReturnToTradeMenuAfterLinkTrade(void);
-static void Task_InGameTrade(u8);
-static void GetInGameTradeMail(struct Mail *, const struct InGameTrade *);
-static void CB2_SaveAndEndTrade(void);
-static void SpriteCB_BouncingPokeball(struct Sprite *);
-static void SpriteCB_BouncingPokeballDepart(struct Sprite *);
-static void SetTradeSequenceBgGpuRegs(u8);
-static void SpriteCB_LinkMonGlow(struct Sprite *);
-static void SpriteCB_LinkMonShadow(struct Sprite *);
-static void SpriteCB_CableEndSending(struct Sprite *);
-static void SpriteCB_GbaScreen(struct Sprite *);
-static void SpriteCB_BouncingPokeballArrive(struct Sprite *);
-static void CheckPartnersMonForRibbons(void);
-static void CB2_InGameTrade(void);
-static void BufferInGameTradeMonName(void);
-static void LoadTradeSequenceSpriteSheetsAndPalettes(void);
-static void BufferTradeSceneStrings(void);
-void CB2_UpdateLinkTrade(void);
+// Entries 0-2 are used for the player's name text
+// Entries 3-5 are used for the partner's name text
+// Entries 6-7 are used for the Cancel text
+// Entries 8-12 are used for the Choose a Pokémon text
+static EWRAM_DATA u8 *sMenuTextTileBuffers[NUM_MENU_TEXT_SPRITES] = {NULL};
 
-static EWRAM_DATA u8 *sMenuTextTileBuffers[NUM_MENU_TEXT_SPRITES] = {0};
 EWRAM_DATA struct Mail gTradeMail[PARTY_SIZE] = {0};
 EWRAM_DATA u8 gSelectedTradeMonPositions[2] = {0};
 
 COMMON_DATA struct TradeMenuState *gTradeMenu = NULL;
 COMMON_DATA struct TradeAnimState *gTradeAnim = NULL;
+
+static void CB2_CreateTradeMenu(void);
+static void RenderTradeMenuTextTiles(const struct WindowTemplate *, u8 *, const u8 *, u8);
+static void VBlankCB_TradeMenu(void);
+static void CB2_TradeMenu(void);
+static void UploadTradeTilemapIfNeeded(struct TradeTilemapBuffer *);
+static void LoadTradeBgGfx(u8);
+static void SetActiveMenuOptions(void);
+static bool8 BufferTradeParties(void);
+static void CB1_UpdateLink(void);
+static void RunTradeMenuCallback(void);
+static void SetSelectedMon(u8);
+static void DrawSelectedMonScreen(u8);
+static u8 GetMonNicknameWidth(u8 *, u8, u8);
+static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
+static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
+static void UNUSED BufferMovesString(u8 *, u8, u8);
+static void PrintPartyNicknames(u8);
+static void PrintLevelAndGender(u8, u8, u8, u8, u8, u8);
+static void PrintPartyLevelsAndGenders(u8);
+static void MarkTradeTilemapForUpload(struct TradeTilemapBuffer *);
+static void PrintTradePartnerPartyNicknames(void);
+static u8 CountCachedLiveMonsExceptSelected(const u8 *, u8, u8);
+static void RedrawPartyWindow(u8);
+static void Task_DrawSelectionSummary(u8);
+static void Task_DrawSelectionTrade(u8);
+static void QueueAction(u16, u8);
+static void DoQueuedActions(void);
+static void PrintTradeMessage(u8);
+static bool8 LoadUISpriteGfx(void);
+static void DrawBottomRowText(const u8 *, u8 *, u8);
+static void DummyTradeSetupMessage(u8, u8);
+static void InitTradeMenuActionQueue(void);
+static void InitTradeTilemapBuffer(struct TradeTilemapBuffer *, void *);
+static void ComputePartyTradeableFlags(u8);
+static void ComputePartyHPBarLevels(u8);
+static void SetTradePartyHPBarSprites(void);
+static void SaveTradeGiftRibbons(void);
+static void SpriteCB_LinkMonGlow(struct Sprite *);
+static void SpriteCB_LinkMonShadow(struct Sprite *);
+static void SpriteCB_CableEndSending(struct Sprite *);
+static void SpriteCB_GbaScreen(struct Sprite *);
+static void CB2_InGameTrade(void);
+static void SetTradeSequenceBgGpuRegs(u8);
+static void LoadTradeSequenceSpriteSheetsAndPalettes(void);
+static void BufferTradeSceneStrings(void);
+static bool8 DoTradeAnim(void);
+static void SpriteCB_BouncingPokeball(struct Sprite *);
+static void SpriteCB_BouncingPokeballDepart(struct Sprite *);
+static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *);
+static void SpriteCB_BouncingPokeballArrive(struct Sprite *);
+static void BufferInGameTradeMonName(void);
+static void GetInGameTradeMail(struct Mail *, const struct InGameTrade *);
+static void CB2_UpdateLinkTrade(void);
+static void CB2_WaitTradeComplete(void);
+static u8 TradeGetMultiplayerId(void);
+static void CB2_ReturnToTradeMenuAfterLinkTrade(void);
+static void CB2_SaveAndEndTrade(void);
+static void Task_InGameTrade(u8);
+static void CheckPartnersMonForRibbons(void);
 
 #include "data/trade.h"
 
@@ -799,7 +736,7 @@ static void CB2_TradeMenu(void)
     UpdatePaletteFade();
 }
 
-void LoadTradeBgGfx(u8 state)
+static void LoadTradeBgGfx(u8 state)
 {
     int i;
 
@@ -837,42 +774,53 @@ void LoadTradeBgGfx(u8 state)
     }
 }
 
-void SetActiveMenuOptions(void)
+static void SetActiveMenuOptions(void)
 {
     int i;
-    for (i = 0; i < PARTY_SIZE; i ++)
+
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         if (i < gTradeMenu->partyCounts[TRADE_PLAYER])
         {
+            // Present player Pokémon
             gSprites[gTradeMenu->partySpriteIds[TRADE_PLAYER][i]].invisible = FALSE;
             gTradeMenu->optionsActive[i] = TRUE;
         }
         else
         {
+            // Absent player Pokémon
             gTradeMenu->optionsActive[i] = FALSE;
         }
+
         if (i < gTradeMenu->partyCounts[TRADE_PARTNER])
         {
+            // Present partner Pokémon
             gSprites[gTradeMenu->partySpriteIds[TRADE_PARTNER][i]].invisible = FALSE;
             gTradeMenu->optionsActive[i + PARTY_SIZE] = TRUE;
         }
         else
         {
+            // Absent partner Pokémon
             gTradeMenu->optionsActive[i + PARTY_SIZE] = FALSE;
         }
     }
+
+    // Cancel is always active
     gTradeMenu->optionsActive[PARTY_SIZE * 2] = TRUE;
 }
 
-static void DummyTradeSetupMessage(u8 messageId, u8 unused) {}
+static void DummyTradeSetupMessage(u8 messageId, u8 unused)
+{
+}
 
 // why not just use memcpy?
-static void Trade_Memcpy(void *dest, void *src, u32 size)
+static void Trade_Memcpy(void *dest, const void *src, u32 size)
 {
     u8 *_dest = dest;
-    u8 *_src = src;
-    int i;
-    for (i = 0; i < size; i ++) _dest[i] = _src[i];
+    const u8 *_src = src;
+    u32 i;
+    for (i = 0; i < size; i++)
+        _dest[i] = _src[i];
 }
 
 static bool8 BufferTradeParties(void)
@@ -1668,7 +1616,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
     }
 }
 
-u8 GetMonNicknameWidth(u8 *str, u8 whichParty, u8 partyIdx)
+static u8 GetMonNicknameWidth(u8 *str, u8 whichParty, u8 partyIdx)
 {
     u8 nickname[POKEMON_NAME_LENGTH + 1];
     if (whichParty == TRADE_PLAYER)
@@ -1752,7 +1700,7 @@ static void PrintPartyNicknames(u8 whichParty)
     }
 }
 
-void PrintLevelAndGender(u8 whichParty, u8 monIdx, u8 x, u8 y, u8 width, u8 height)
+static void PrintLevelAndGender(u8 whichParty, u8 monIdx, u8 x, u8 y, u8 width, u8 height)
 {
     u8 nickname[24];
     u8 level;
@@ -1878,12 +1826,12 @@ static void InitTradeTilemapBuffer(struct TradeTilemapBuffer *buffer, void *dest
     buffer->vramAddr = dest;
 }
 
-static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags) {
+static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags)
+{
     int y, x;
 
     for (y = 0; y < rectHeight; y++)
     {
-
         for (x = 0; x < rectWidth; x++)
         {
             buffer->tilemapBuffer[(destY * 32 + destX) + y * 32 + x] = tilemap[rectWidth * y + x] | tileFlags;
@@ -1896,7 +1844,8 @@ static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *buffer, u8 destX
 }
 
 #if !ENGLISH
-static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags) {
+static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *buffer, u8 destX, u8 destY, const u16 *tilemap, u8 rectWidth, u8 rectHeight, u16 tileFlags)
+{
     CopyTradeTilemapToBuffer(buffer, destX, destY, tilemap, rectWidth, rectHeight, tileFlags);
 
     buffer->needsUpload = TRUE;
@@ -2135,7 +2084,7 @@ static void RenderTradeMenuTextTiles(const struct WindowTemplate *windowConfig, 
 
 static void SpriteCB_LinkMonGlow(struct Sprite *sprite)
 {
-    if (++ sprite->data[0] == 10)
+    if (++sprite->data[0] == 10)
     {
         PlaySE(SE_BALL);
         sprite->data[0] = 0;
@@ -2146,31 +2095,34 @@ static void SpriteCB_LinkMonShadow(struct Sprite *sprite)
 {
     if (sprite->data[1] == 0)
     {
-        if (++ sprite->data[0] == 12)
+        if (++sprite->data[0] == 12)
             sprite->data[0] = 0;
+
         LoadPalette(&sLinkMonShadow_Pal[sprite->data[0]], OBJ_PLTT_ID2(sprite->oam.paletteNum) + 4, PLTT_SIZEOF(1));
     }
 }
 
 static void SpriteCB_CableEndSending(struct Sprite *sprite)
 {
-    sprite->data[0] ++;
-    sprite->y2 ++;
+    sprite->data[0]++;
+    sprite->y2++;
+
     if (sprite->data[0] == 10)
         DestroySprite(sprite);
 }
 
 static void SpriteCB_CableEndReceiving(struct Sprite *sprite)
 {
-    sprite->data[0] ++;
-    sprite->y2 --;
+    sprite->data[0]++;
+    sprite->y2--;
+
     if (sprite->data[0] == 10)
         DestroySprite(sprite);
 }
 
 static void SpriteCB_GbaScreen(struct Sprite *sprite)
 {
-    if (++ sprite->data[0] == 15)
+    if (++sprite->data[0] == 15)
     {
         PlaySE(SE_M_MINIMIZE);
         sprite->data[0] = 0;
@@ -2230,22 +2182,20 @@ static void ClearLinkTimeoutTimer(void)
     gTradeAnim->linkTimeoutZero2 = 0;
 }
 
-void CheckForLinkTimeout(void)
+static void CheckForLinkTimeout(void)
 {
     if (gTradeAnim->linkTimeoutZero1 == gTradeAnim->linkTimeoutZero2)
-    {
-        gTradeAnim->linkTimeoutTimer ++;
-    }
+        gTradeAnim->linkTimeoutTimer++;
     else
-    {
         gTradeAnim->linkTimeoutTimer = 0;
-    }
+
     if (gTradeAnim->linkTimeoutTimer > 0xb4)
     {
         gTradeAnim->linkTimeoutTimer = 0;
         gTradeAnim->linkTimeoutZero2 = 0;
         gTradeAnim->linkTimeoutZero1 = 0;
     }
+
     gTradeAnim->linkTimeoutZero2 = gTradeAnim->linkTimeoutZero1;
 }
 
@@ -2293,8 +2243,71 @@ static void LoadTradeMonPic(u8 whichParty, u8 state)
     }
 }
 
-void CB2_LinkTrade(void)
+// States for DoTradeAnim, initialized by both trade entry points.
+enum {
+    STATE_START,
+    STATE_MON_SLIDE_IN,
+    // 2-9 unused
+    STATE_SEND_MSG = 10,
+    STATE_BYE_BYE,
+    STATE_POKEBALL_DEPART,
+    STATE_POKEBALL_DEPART_WAIT,
+    STATE_FADE_OUT_TO_GBA_SEND,
+    // 15-19 unused
+    STATE_WAIT_FADE_OUT_TO_GBA_SEND = 20,
+    STATE_FADE_IN_TO_GBA_SEND,
+    STATE_WAIT_FADE_IN_TO_GBA_SEND,
+    STATE_GBA_ZOOM_OUT,
+    STATE_GBA_FLASH_SEND,
+    STATE_GBA_STOP_FLASH_SEND,
+    STATE_PAN_AWAY_GBA,
+    STATE_CREATE_LINK_MON_LEAVING,
+    STATE_LINK_MON_TRAVEL_OUT,
+    STATE_FADE_OUT_TO_CROSSING,
+    STATE_WAIT_FADE_OUT_TO_CROSSING,
+    STATE_FADE_IN_TO_CROSSING,
+    STATE_WAIT_FADE_IN_TO_CROSSING,
+    STATE_CROSSING_LINK_MONS_ENTER,
+    STATE_CROSSING_BLEND_WHITE_1,
+    STATE_CROSSING_BLEND_WHITE_2,
+    STATE_CROSSING_BLEND_WHITE_3,
+    STATE_CROSSING_CREATE_MON_PICS,
+    STATE_CROSSING_MON_PICS_MOVE,
+    STATE_CROSSING_LINK_MONS_EXIT,
+    STATE_CREATE_LINK_MON_ARRIVING,
+    STATE_FADE_OUT_TO_GBA_RECV,
+    STATE_WAIT_FADE_OUT_TO_GBA_RECV,
+    STATE_LINK_MON_TRAVEL_IN,
+    STATE_PAN_TO_GBA,
+    STATE_DESTROY_LINK_MON,
+    STATE_LINK_MON_ARRIVED_DELAY,
+    STATE_MOVE_GBA_TO_CENTER,
+    STATE_GBA_FLASH_RECV,
+    STATE_UNUSED,
+    STATE_GBA_STOP_FLASH_RECV,
+    STATE_GBA_ZOOM_IN,
+    STATE_FADE_OUT_TO_NEW_MON,
+    // 53-59 unused
+    STATE_WAIT_FADE_OUT_TO_NEW_MON = 60,
+    STATE_FADE_IN_TO_NEW_MON,
+    STATE_WAIT_FADE_IN_TO_NEW_MON,
+    STATE_POKEBALL_ARRIVE,
+    STATE_FADE_POKEBALL_TO_NORMAL,
+    STATE_POKEBALL_ARRIVE_WAIT,
+    STATE_SHOW_NEW_MON,
+    STATE_NEW_MON_MSG,
+    STATE_TAKE_CARE_OF_MON,
+    STATE_AFTER_NEW_MON_DELAY,
+    STATE_CHECK_RIBBONS,
+    STATE_END_LINK_TRADE,
+    STATE_TRY_EVOLUTION,
+    STATE_FADE_OUT_END,
+    STATE_WAIT_FADE_OUT_END,
+    STATE_LINK_MON_TRAVEL_OFFSCREEN = 200,
+};
+
 // Link trade init
+void CB2_LinkTrade(void)
 {
     switch (gMain.state)
     {
@@ -3359,7 +3372,8 @@ static void CreateInGameTradePokemonInternal(u8 whichPlayerMon, u8 whichInGameTr
     CalculateMonStats(&gEnemyParty[0]);
 }
 
-static void GetInGameTradeMail(struct Mail *mail, const struct InGameTrade *trade) {
+static void GetInGameTradeMail(struct Mail *mail, const struct InGameTrade *trade)
+{
     s32 i;
 
     for (i = 0; i < MAIL_WORDS_COUNT; i++)
@@ -3393,7 +3407,7 @@ void CreateInGameTradePokemon(void)
     CreateInGameTradePokemonInternal(gSpecialVar_0x8005, gSpecialVar_0x8004);
 }
 
-void CB2_UpdateLinkTrade(void)
+static void CB2_UpdateLinkTrade(void)
 {
     if (DoTradeAnim() == TRUE)
     {
