@@ -1,15 +1,7 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "contest.h"
 #include "battle.h"
 #include "battle_anim.h"
-#include "constants/event_objects.h"
-#include "constants/items.h"
-#include "constants/moves.h"
-#include "constants/songs.h"
-#include "constants/species.h"
-#include "contest_ai.h"
-#include "contest_effect.h"
+#include "contest.h"
 #include "contest_link.h"
 #include "data.h"
 #include "decompress.h"
@@ -20,11 +12,10 @@
 #include "main.h"
 #include "menu.h"
 #include "menu_cursor.h"
-#include "new_game.h"
 #include "overworld.h"
 #include "palette.h"
 #include "random.h"
-#include "scanline_effect.h"
+#include "new_game.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -32,7 +23,197 @@
 #include "task.h"
 #include "text.h"
 #include "tv.h"
+#include "scanline_effect.h"
 #include "util.h"
+#include "contest_effect.h"
+#include "contest_ai.h"
+#include "constants/event_objects.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
+
+// This file's functions.
+static void TaskDummy1(u8 taskId);
+static void SetupContestGpuRegs(void);
+static void InitContestWindows(void);
+static void LoadContestPalettes(void);
+static void InitContestResources(void);
+static void Task_StartContestWaitFade(u8 taskId);
+static void Task_TryStartLinkContest(u8 taskId);
+static void Task_CommunicateMonIdxs(u8 taskId);
+static void Task_EndCommunicateMonIdxs(u8 taskId);
+static void Task_ReadyStartLinkContest(u8 taskId);
+static bool8 SetupContestGraphics(u8 *stateVar);
+static void Task_WaitToRaiseCurtainAtStart(u8 taskId);
+static void Task_RaiseCurtainAtStart(u8 taskId);
+static void VBlankCB_Contest(void);
+static void CB2_ContestMain(void);
+static void Task_DisplayAppealNumberText(u8 taskId);
+static void Task_TryShowMoveSelectScreen(u8 taskId);
+static void Task_ShowMoveSelectScreen(u8 taskId);
+static void Task_HandleMoveSelectInput(u8 taskId);
+static void DrawMoveSelectArrow(s8 moveIndex);
+static void EraseMoveSelectArrow(s8 moveIndex);
+static void Task_SelectedMove(u8 taskId);
+static void Task_EndCommunicateMoveSelections(u8 taskId);
+static void Task_HideMoveSelectScreen(u8 taskId);
+static void Task_HideApplauseMeterForAppealStart(u8 taskId);
+static void Task_WaitHideApplauseMeterForAppealStart(u8 taskId);
+static void Task_AppealSetup(u8 taskId);
+static void Task_DoAppeals(u8 taskId);
+void Task_WaitForAppealNumberText(u8);
+static void Task_EndWaitForLink(u8 taskId);
+static void SpriteCB_MonSlideIn(struct Sprite *sprite);
+static void SpriteCB_MonSlideOut(struct Sprite *sprite);
+static void Task_FinishRoundOfAppeals(u8 taskId);
+static void Task_ReadyUpdateHeartSliders(u8 taskId);
+static void Task_UpdateHeartSliders(u8 taskId);
+static void Task_WaitForHeartSliders(u8 taskId);
+static void Task_RestorePlttBufferUnfaded(u8 taskId);
+static void Task_WaitPrintRoundResult(u8 taskId);
+static void Task_PrintRoundResultText(u8 taskId);
+static void Task_ReUpdateHeartSliders(u8 taskId);
+static void Task_WaitForHeartSlidersAgain(u8 taskId);
+static void Task_DropCurtainAtRoundEnd(u8 taskId);
+static void Task_TryStartNextRoundOfAppeals(u8 taskId);
+static void Task_StartNewRoundOfAppeals(u8 taskId);
+static void Task_EndAppeals(u8 taskId);
+static void Task_WaitForOutOfTimeMsg(u8 taskId);
+static void Task_DropCurtainAtAppealsEnd(u8 taskId);
+static void Task_TryCommunicateFinalStandings(u8 taskId);
+static void Task_CommunicateFinalStandings(u8 taskId);
+static void Task_EndCommunicateFinalStandings(u8 taskId);
+static void Task_ContestReturnToField(u8 taskId);
+static void FieldCB_ContestReturnToField(void);
+void Task_WaitPrintRoundResultText(u8 taskId);
+void ReplaceContestDigitPlaceholder(u8 *, s32);
+static bool8 IsPlayerLinkLeader(void);
+static void TryPutPlayerLast(void);
+static void DrawContestantWindowText(void);
+static u8 *Contest_CopyStringWithColor(u8 *dest, const u8 *src, u8 color);
+static void PrintContestantTrainerName(u8 contestant);
+static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color);
+static void PrintContestantMonName(u8 contestant);
+static void PrintContestantMonNameWithColor(u8 contestant, u8 color);
+void CopyContestTilemapToOffscreenRows(void *);
+static u8 CreateJudgeSprite(void);
+static u8 CreateJudgeSpeechBubbleSprite(void);
+static u8 CreateContestantSprite(u16 species, u32 otId, u32 personality);
+static void PrintContestMoveDescription(u16 move);
+static u16 SanitizeSpecies(u16 species);
+static void ContestClearGeneralTextWindow(void);
+static u16 GetChosenMove(u8 contestant);
+static void GetAllChosenMoves(void);
+static void ContestPrintLinkStandby(void);
+void Task_UpdateUnusedAppealHearts(u8 taskId);
+static void FillContestantWindowBgs(void);
+static void CreateSliderHeartSprites(void);
+static void SetBottomSliderHeartsInvisibility(bool8 invisible);
+static void CreateNextTurnSprites(void);
+static void CreateApplauseMeterSprite(void);
+void nullsub_18(s8);
+void SpriteCB_StartUnusedContestantRankingSpriteAnim(struct Sprite *);
+void SpriteCB_WaitHideUnusedContestantRankingSprite(struct Sprite *);
+void SpriteCB_ShowUnusedContestantRankingSprite(struct Sprite *);
+void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *);
+static void CreateJudgeAttentionEyeTask(void);
+static void CreateUnusedBlendTask(void);
+void Unused_EndBlinkingState(u8 a, int unused);
+void ContestDebugTogglePointTotal(void);
+static void ContestDebugDoPrint(void);
+static void DrawContestantWindows(void);
+static void ApplyNextTurnOrder(void);
+static void SlideApplauseMeterIn(void);
+static void SlideApplauseMeterOut(void);
+static void SetBgForCurtainDrop(void);
+static void UpdateContestantBoxOrder(void);
+static void Task_StartDropCurtainAtRoundEnd(u8 taskId);
+static void AnimateSliderHearts(u8 animId);
+static void CreateInvisibleBattleTargetSprite(void);
+static void CalculateAppealMoveImpact(u8 contestant);
+static void SetMoveAnimAttackerData(u8 contestant);
+static void BlinkContestantBox(u8 spriteId, bool8 b);
+static u8 CreateContestantBoxBlinkSprites(u8 contestant);
+static u16 SanitizeMove(u16 move);
+static void SetMoveSpecificAnimData(u8 contestant);
+static void SetMoveTargetPosition(u16 move);
+static void ClearMoveAnimData(u8 contestant);
+static void StopFlashJudgeAttentionEye(u8 contestant);
+static void DrawUnnervedSymbols(void);
+static void PrintAppealMoveResultText(u8 contestant, u8 stringId);
+static void DoJudgeSpeechBubble(u8 symbolId);
+static void ShowHideNextTurnGfx(bool8 show);
+static u8 UpdateAppealHearts(s16 startAppeal, s16 appealDelta, u8 contestant);
+void Contest_ClearMoveDescriptionBox(void);
+static bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod);
+static bool8 DrawStatusSymbol(u8 contestant);
+static void DrawStatusSymbols(void);
+void DummyAppealHeartUpdate(int);
+void Task_UnusedBrokenBlend(u8 taskId);
+static void StartStopFlashJudgeAttentionEye(u8 contestant);
+static void BlendAudienceBackground(s8 excitementDir, s8 blendDir);
+static void ShowAndUpdateApplauseMeter(s8 unused);
+static void AnimateAudience(void);
+static void UpdateApplauseMeter(void);
+void ClearUnusedContestantMoveText(u8);
+static void RankContestants(void);
+static void SetAttentionLevels(void);
+static void UpdateHeartSliders(void);
+static bool8 SlidersDoneUpdating(void);
+static u16 GetMoveEffectSymbolTileOffset(u16 move, u8 contestant);
+static void DrawMoveEffectSymbol(u16 move, u8 contestant);
+static u16 GetStarTileOffset(u8 unused);
+static void DrawConditionStars(void);
+static u16 GetStatusSymbolTileOffset(u8 unused, u8 status);
+static bool8 ContestantCanUseTurn(u8 contestant);
+static void SetContestantStatusesForNextRound(void);
+static void CalculateTotalPointsForContestant(u8 contestant);
+static s16 GetContestantRound2Points(u8 contestant);
+static void DetermineFinalStandings(void);
+static bool8 DidContestantPlaceHigher(s32 a, s32 b, struct ContestFinalStandings *standings);
+static u16 GetAppealHeartTileOffset(u8 contestant);
+static s8 GetNumHeartsFromAppealPoints(s16 appeal);
+static void Task_UpdateAppealHearts(u8 taskId);
+static void UpdateHeartSlider(u8 contestant);
+static void SpriteCB_UpdateHeartSlider(struct Sprite *sprite);
+static void Task_FlashJudgeAttentionEye(u8 taskId);
+static void UpdateSliderHeartSpriteYPositions(void);
+static void StartFlashJudgeAttentionEye(u8 contestant);
+static void Task_StopFlashJudgeAttentionEye(u8 taskId);
+static void Task_UnusedBlend(u8 taskId);
+static void InitUnusedBlendTaskData(u8 contestant);
+static void UpdateBlendTaskContestantsData(void);
+static void UpdateBlendTaskContestantData(u8 contestant);
+static void DestroyContestantBoxBlinkSprites(u8 spriteId);
+static void SetBlendForContestantBoxBlink(void);
+static void ResetBlendForContestantBoxBlink(void);
+static void SpriteCB_BlinkContestantBox(struct Sprite *sprite);
+static void SpriteCB_EndBlinkContestantBox(struct Sprite *sprite);
+static void SpriteCB_JudgeSpeechBubble(struct Sprite *sprite);
+static u8 StartApplauseOverflowAnimation(void);
+static void Task_ApplauseOverflowAnimation(u8 taskId);
+static void Task_SlideApplauseMeterIn(u8 taskId);
+static void Task_SlideApplauseMeterOut(u8 taskId);
+static void Task_ShowAndUpdateApplauseMeter(u8 taskId);
+static void Task_AnimateAudience(u8 taskId);
+static void Task_BlendAudienceBackground(u8 taskId);
+static const u8 *GetTurnOrderNumberGfx(u8 contestant);
+static void Task_UpdateCurtainDropAtRoundEnd(u8 taskId);
+static void Task_ResetForNextRound(u8 taskId);
+static void Task_UpdateRaiseCurtainAtRoundEnd(u8 taskId);
+static void Task_WaitRaiseCurtainAtRoundEnd(u8 taskId);
+static void Task_StartRaiseCurtainAtRoundEnd(u8 taskId);
+static void Task_WaitForSliderHeartAnim(u8 taskId);
+static void SetBattleTargetSpritePosition(void);
+static void SwapMoveDescAndContestTilemaps(void);
+static void Task_UpdateContestantBoxOrder(u8 taskId);
+
+// An index into a palette where the text color for each contestant is stored.
+// Contestant 0 will use palette color 10, contestant 1 will use color 11, etc.
+#define CONTESTANT_TEXT_COLOR_START 10
+
 enum {
     JUDGE_SYMBOL_SWIRL,
     JUDGE_SYMBOL_SWIRL_UNUSED,
@@ -46,9 +227,11 @@ enum {
 };
 
 enum {
-    SLIDER_HEART_ANIM_NORMAL,
-    SLIDER_HEART_ANIM_DISAPPEAR,
-    SLIDER_HEART_ANIM_APPEAR,
+    STAT_SYMBOL_CIRCLE,
+    STAT_SYMBOL_WAVE,
+    STAT_SYMBOL_X,
+    STAT_SYMBOL_SWIRL,
+    STAT_SYMBOL_SQUARE,
 };
 
 enum {
@@ -56,79 +239,42 @@ enum {
     CONTEST_DEBUG_MODE_PRINT_POINT_TOTAL,
 };
 
-#define CONTESTANT_TEXT_COLOR_START 10
+#define TAG_CONTEST_SYMBOLS_PAL 0xABE0
+#define TAG_JUDGE_SYMBOLS_GFX   0xABE0
+#define TAG_APPLAUSE_METER      0xABE2
 
-void Task_WaitForAppealNumberText(u8);
-void Task_EndWaitForLink(u8 taskId);
-void Task_WaitPrintRoundResultText(u8 taskId);
-void ReplaceContestDigitPlaceholder(u8 *, s32);
-bool8 IsPlayerLinkLeader(void);
-void CopyContestTilemapToOffscreenRows(void *);
-u8 CreateJudgeSprite(void);
-u8 CreateJudgeSpeechBubbleSprite(void);
-u8 CreateContestantSprite(u16 species, u32 otId, u32 personality);
-void SwapMoveDescAndContestTilemaps(void);
-void PrintContestMoveDescription(u16 move);
-void Contest_ClearMoveDescriptionBox(void);
-bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod);
-bool8 DrawStatusSymbol(u8 contestant);
-void DrawStatusSymbols(void);
-void ContestClearGeneralTextWindow(void);
-u16 GetChosenMove(u8 contestant);
-void GetAllChosenMoves(void);
-void ClearUnusedContestantMoveText(u8);
-void RankContestants(void);
-void SetAttentionLevels(void);
-void ContestPrintLinkStandby(void);
-void Task_UpdateUnusedAppealHearts(u8 taskId);
-void FillContestantWindowBgs(void);
-u8 UpdateAppealHearts(s16 startAppeal, s16 appealDelta, u8 contestant);
-void CreateSliderHeartSprites(void);
-void UpdateHeartSliders(void);
-bool8 SlidersDoneUpdating(void);
-void SetBottomSliderHeartsInvisibility(bool8 invisible);
-void CreateNextTurnSprites(void);
-void CreateApplauseMeterSprite(void);
-void nullsub_18(s8);
-void SpriteCB_StartUnusedContestantRankingSpriteAnim(struct Sprite *);
-void SpriteCB_WaitHideUnusedContestantRankingSprite(struct Sprite *);
-void SpriteCB_ShowUnusedContestantRankingSprite(struct Sprite *);
-void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *);
-void CreateJudgeAttentionEyeTask(void);
-void StopFlashJudgeAttentionEye(u8 contestant);
-void CreateUnusedBlendTask(void);
-void DummyAppealHeartUpdate(int);
-void Task_UnusedBrokenBlend(u8 taskId);
-void StartStopFlashJudgeAttentionEye(u8 contestant);
-u8 CreateContestantBoxBlinkSprites(u8 contestant);
-void BlinkContestantBox(u8 spriteId, bool8 b);
-void Unused_EndBlinkingState(u8 a, int unused);
-void ContestDebugTogglePointTotal(void);
-void ContestDebugDoPrint(void);
-void DrawContestantWindows(void);
-void CalculateAppealMoveImpact(u8 contestant);
-void PrintAppealMoveResultText(u8 contestant, u8 stringId);
-void ApplyNextTurnOrder(void);
-void DoJudgeSpeechBubble(u8 symbolId);
-void UpdateApplauseMeter(void);
-void SlideApplauseMeterIn(void);
-void SlideApplauseMeterOut(void);
-void ShowAndUpdateApplauseMeter(s8 unused);
-void AnimateAudience(void);
-void BlendAudienceBackground(s8 excitementDir, s8 blendDir);
-void ShowHideNextTurnGfx(bool8 show);
-void DrawUnnervedSymbols(void);
-void SetBgForCurtainDrop(void);
-void UpdateContestantBoxOrder(void);
-void Task_StartDropCurtainAtRoundEnd(u8 taskId);
-void AnimateSliderHearts(u8 animId);
-u16 SanitizeMove(u16 move);
-void SetMoveSpecificAnimData(u8 contestant);
-void ClearMoveAnimData(u8 contestant);
-void SetMoveAnimAttackerData(u8 contestant);
-void CreateInvisibleBattleTargetSprite(void);
-void SetMoveTargetPosition(u16 move);
+// Ruby keeps 20000-20003 for its unused number sprites.
+#define TAG_UNUSED_RANKING_NUMBERS_GFX  20000
+#define TAG_UNUSED_RANKING_NUMBERS_PAL0 20000
+#define TAG_UNUSED_RANKING_NUMBERS_PAL1 20001
+#define TAG_UNUSED_RANKING_NUMBERS_PAL2 20002
+#define TAG_UNUSED_RANKING_NUMBERS_PAL3 20003
 
+#define TAG_SLIDER_HEART    0x4E24
+#define TAG_JUDGE           0x4E25
+#define TAG_NEXT_TURN_PAL   0x4E26
+#define TAG_NEXT_TURN_1_GFX 0x4E26
+#define TAG_NEXT_TURN_2_GFX 0x4E27
+#define TAG_NEXT_TURN_3_GFX 0x4E28
+#define TAG_NEXT_TURN_4_GFX 0x4E29
+
+#define TAG_BLINK_EFFECT_CONTESTANT0 0x80E8
+#define TAG_BLINK_EFFECT_CONTESTANT1 0x80E9
+#define TAG_BLINK_EFFECT_CONTESTANT2 0x80EA
+#define TAG_BLINK_EFFECT_CONTESTANT3 0x80EB
+
+#define TILE_FILLED_APPEAL_HEART 0x5012
+#define TILE_FILLED_JAM_HEART    0x5014
+#define TILE_EMPTY_APPEAL_HEART  0x5035
+#define TILE_EMPTY_JAM_HEART     0x5036
+
+enum {
+    SLIDER_HEART_ANIM_NORMAL,
+    SLIDER_HEART_ANIM_DISAPPEAR,
+    SLIDER_HEART_ANIM_APPEAR,
+};
+
+// States for Task_DoAppeals
 enum {
     APPEALSTATE_START_TURN,
     APPEALSTATE_WAIT_LINK,
@@ -192,164 +338,25 @@ enum {
     APPEALSTATE_WAIT_MON_MOVE_IGNORED_MSG,
 };
 
-static void TaskDummy1(u8 taskId);
-static void SetupContestGpuRegs(void);
-static void InitContestWindows(void);
-static void LoadContestPalettes(void);
-static void InitContestResources(void);
-static void Task_StartContestWaitFade(u8 taskId);
-static void Task_TryStartLinkContest(u8 taskId);
-static void Task_CommunicateMonIdxs(u8 taskId);
-static void Task_EndCommunicateMonIdxs(u8 taskId);
-static void Task_ReadyStartLinkContest(u8 taskId);
-static bool8 SetupContestGraphics(u8 *stateVar);
-static void Task_WaitToRaiseCurtainAtStart(u8 taskId);
-static void Task_RaiseCurtainAtStart(u8 taskId);
-static void CB2_ContestMain(void);
-static void VBlankCB_Contest(void);
-static void Task_DisplayAppealNumberText(u8 taskId);
-static void Task_TryShowMoveSelectScreen(u8 taskId);
-static void Task_ShowMoveSelectScreen(u8 taskId);
-static void Task_HandleMoveSelectInput(u8 taskId);
-static void DrawMoveSelectArrow(s8 moveIndex);
-static void EraseMoveSelectArrow(s8 moveIndex);
-static void Task_SelectedMove(u8 taskId);
-static void Task_EndCommunicateMoveSelections(u8 taskId);
-static void Task_HideMoveSelectScreen(u8 taskId);
-static void Task_HideApplauseMeterForAppealStart(u8 taskId);
-static void Task_WaitHideApplauseMeterForAppealStart(u8 taskId);
-static void Task_AppealSetup(u8 taskId);
-static void Task_DoAppeals(u8 taskId);
-static void SpriteCB_MonSlideIn(struct Sprite *sprite);
-static void SpriteCB_MonSlideOut(struct Sprite *sprite);
-static void Task_FinishRoundOfAppeals(u8 taskId);
-static void Task_ReadyUpdateHeartSliders(u8 taskId);
-static void Task_UpdateHeartSliders(u8 taskId);
-static void Task_WaitForHeartSliders(u8 taskId);
-static void Task_RestorePlttBufferUnfaded(u8 taskId);
-static void Task_WaitPrintRoundResult(u8 taskId);
-static void Task_PrintRoundResultText(u8 taskId);
-static void Task_ReUpdateHeartSliders(u8 taskId);
-static void Task_WaitForHeartSlidersAgain(u8 taskId);
-static void Task_DropCurtainAtRoundEnd(u8 taskId);
-static void Task_TryStartNextRoundOfAppeals(u8 taskId);
-static void Task_StartNewRoundOfAppeals(u8 taskId);
-static void Task_EndAppeals(u8 taskId);
-static void Task_WaitForOutOfTimeMsg(u8 taskId);
-static void Task_DropCurtainAtAppealsEnd(u8 taskId);
-static void Task_TryCommunicateFinalStandings(u8 taskId);
-static void Task_CommunicateFinalStandings(u8 taskId);
-static void Task_EndCommunicateFinalStandings(u8 taskId);
-static void Task_ContestReturnToField(u8 taskId);
-static void FieldCB_ContestReturnToField(void);
-
-COMMON_DATA u32 gContestRngValue = 0;
-
+// EWRAM vars.
 EWRAM_DATA bool8 gContestArtistDebugActive = FALSE;
 EWRAM_DATA struct ContestPokemon gContestMons[CONTESTANT_COUNT] = {0};
-EWRAM_DATA s16 gContestMonRound1Points[CONTESTANT_COUNT] = {0};
-EWRAM_DATA s16 gContestMonTotalPoints[CONTESTANT_COUNT] = {0};
+EWRAM_DATA s16 gContestMonRound1Points[CONTESTANT_COUNT] = {0}; // "Round 1" points are based on condition
+EWRAM_DATA s16 gContestMonTotalPoints[CONTESTANT_COUNT] = {0}; // Round 1 points + Round 2 points
 EWRAM_DATA s16 gContestMonAppealPointTotals[CONTESTANT_COUNT] = {0};
-EWRAM_DATA s16 gContestMonRound2Points[CONTESTANT_COUNT] = {0};
+EWRAM_DATA s16 gContestMonRound2Points[CONTESTANT_COUNT] = {0}; // "Round 2" points are just appeal points * 2
 EWRAM_DATA u8 gContestFinalStandings[CONTESTANT_COUNT] = {0};  // What "place" each participant came in.
 EWRAM_DATA u8 gContestMonPartyIndex = 0;
 EWRAM_DATA u8 gContestPlayerMonIndex = 0;
 EWRAM_DATA u8 gContestantTurnOrder[CONTESTANT_COUNT] = {0};
 EWRAM_DATA u8 gLinkContestFlags = 0;
+// Bit 0: Is a link contest
 EWRAM_DATA u8 gContestLinkLeaderIndex = 0;
 EWRAM_DATA u16 gSpecialVar_ContestCategory = 0;
 EWRAM_DATA u16 gSpecialVar_ContestRank = 0;
 
-enum {
-    STAT_SYMBOL_CIRCLE,
-    STAT_SYMBOL_WAVE,
-    STAT_SYMBOL_X,
-    STAT_SYMBOL_SWIRL,
-    STAT_SYMBOL_SQUARE,
-};
-
-#define TAG_CONTEST_SYMBOLS_PAL        0xABE0
-#define TAG_JUDGE_SYMBOLS_GFX          0xABE0
-#define TAG_APPLAUSE_METER             0xABE2
-
-// Ruby keeps 20000-20003 for its unused number sprites.
-#define TAG_UNUSED_RANKING_NUMBERS_GFX  20000
-#define TAG_UNUSED_RANKING_NUMBERS_PAL0 20000
-#define TAG_UNUSED_RANKING_NUMBERS_PAL1 20001
-#define TAG_UNUSED_RANKING_NUMBERS_PAL2 20002
-#define TAG_UNUSED_RANKING_NUMBERS_PAL3 20003
-#define TAG_SLIDER_HEART               0x4E24
-#define TAG_JUDGE                      0x4E25
-#define TAG_NEXT_TURN_PAL              0x4E26
-#define TAG_NEXT_TURN_1_GFX            0x4E26
-#define TAG_NEXT_TURN_2_GFX            0x4E27
-#define TAG_NEXT_TURN_3_GFX            0x4E28
-#define TAG_NEXT_TURN_4_GFX            0x4E29
-#define TAG_BLINK_EFFECT_CONTESTANT0   0x80E8
-#define TAG_BLINK_EFFECT_CONTESTANT1   0x80E9
-#define TAG_BLINK_EFFECT_CONTESTANT2   0x80EA
-#define TAG_BLINK_EFFECT_CONTESTANT3   0x80EB
-
-#define TILE_FILLED_APPEAL_HEART 0x5012
-#define TILE_FILLED_JAM_HEART    0x5014
-#define TILE_EMPTY_APPEAL_HEART  0x5035
-#define TILE_EMPTY_JAM_HEART     0x5036
-
-static void TryPutPlayerLast(void);
-static void DrawContestantWindowText(void);
-static u8 *Contest_CopyStringWithColor(u8 *dest, const u8 *src, u8 color);
-static void PrintContestantTrainerName(u8 contestant);
-static void PrintContestantTrainerNameWithColor(u8 contestant, u8 color);
-static void PrintContestantMonName(u8 contestant);
-static void PrintContestantMonNameWithColor(u8 contestant, u8 color);
-static u16 GetMoveEffectSymbolTileOffset(u16 move, u8 contestant);
-static void DrawMoveEffectSymbol(u16 move, u8 contestant);
-static u16 GetStarTileOffset(u8 unused);
-static void DrawConditionStars(void);
-static u16 GetStatusSymbolTileOffset(u8 unused, u8 status);
-static bool8 ContestantCanUseTurn(u8 contestant);
-static void SetContestantStatusesForNextRound(void);
-static void CalculateTotalPointsForContestant(u8 contestant);
-static s16 GetContestantRound2Points(u8 contestant);
-static void DetermineFinalStandings(void);
-static bool8 DidContestantPlaceHigher(s32 a, s32 b, struct ContestFinalStandings *standings);
-static u16 GetAppealHeartTileOffset(u8 contestant);
-static s8 GetNumHeartsFromAppealPoints(s16 appeal);
-static void Task_UpdateAppealHearts(u8 taskId);
-static void UpdateHeartSlider(u8 contestant);
-static void SpriteCB_UpdateHeartSlider(struct Sprite *sprite);
-static void UpdateSliderHeartSpriteYPositions(void);
-static void StartFlashJudgeAttentionEye(u8 contestant);
-static void Task_StopFlashJudgeAttentionEye(u8 taskId);
-static void Task_FlashJudgeAttentionEye(u8 taskId);
-static void InitUnusedBlendTaskData(u8 contestant);
-static void UpdateBlendTaskContestantsData(void);
-static void UpdateBlendTaskContestantData(u8 contestant);
-static void Task_UnusedBlend(u8 taskId);
-static void DestroyContestantBoxBlinkSprites(u8 spriteId);
-static void SetBlendForContestantBoxBlink(void);
-static void ResetBlendForContestantBoxBlink(void);
-static void SpriteCB_BlinkContestantBox(struct Sprite *sprite);
-static void SpriteCB_EndBlinkContestantBox(struct Sprite *sprite);
-static void SpriteCB_JudgeSpeechBubble(struct Sprite *sprite);
-static u8 StartApplauseOverflowAnimation(void);
-static void Task_ApplauseOverflowAnimation(u8 taskId);
-static void Task_SlideApplauseMeterIn(u8 taskId);
-static void Task_SlideApplauseMeterOut(u8 taskId);
-static void Task_ShowAndUpdateApplauseMeter(u8 taskId);
-static void Task_AnimateAudience(u8 taskId);
-static void Task_BlendAudienceBackground(u8 taskId);
-static const u8 *GetTurnOrderNumberGfx(u8 contestant);
-static void Task_UpdateCurtainDropAtRoundEnd(u8 taskId);
-static void Task_ResetForNextRound(u8 taskId);
-static void Task_UpdateRaiseCurtainAtRoundEnd(u8 taskId);
-static void Task_WaitRaiseCurtainAtRoundEnd(u8 taskId);
-static void Task_StartRaiseCurtainAtRoundEnd(u8 taskId);
-static void Task_WaitForSliderHeartAnim(u8 taskId);
-static u16 SanitizeSpecies(u16 species);
-static void SetBattleTargetSpritePosition(void);
-
-extern void Task_UpdateContestantBoxOrder(u8 taskId);
+// IWRAM common vars.
+COMMON_DATA u32 gContestRngValue = 0;
 
 extern void (*const gContestEffectFuncs[])(void);
 
@@ -392,8 +399,16 @@ const u8 gUnusedContestantRankingSpriteCoords[CONTESTANT_COUNT][2] = {
     { 224, 144 },
 };
 
-static const u8 sSliderHeartYPositions[CONTESTANT_COUNT] = { 36, 76, 116, 156 };
-static const u8 sNextTurnSpriteYPositions[CONTESTANT_COUNT] = { 36, 76, 116, 156 };
+static const u8 sSliderHeartYPositions[CONTESTANT_COUNT] =
+{
+    36, 76, 116, 156
+};
+
+// The "Next Turn" sprites cover up the slider, so the y positions are the same as above
+static const u8 sNextTurnSpriteYPositions[CONTESTANT_COUNT] =
+{
+    36, 76, 116, 156
+};
 
 const u8 gContestMoveSelectTextRects[MAX_MON_MOVES][4] = {
     { 0, 31, 9, 39 },
@@ -402,13 +417,15 @@ const u8 gContestMoveSelectTextRects[MAX_MON_MOVES][4] = {
     { 0, 37, 9, 39 },
 };
 
-static const struct SpriteSheet sSpriteSheet_SliderHeart = {
+static const struct SpriteSheet sSpriteSheet_SliderHeart =
+{
     .data = gContestSliderHeart_Gfx,
     .size = TILE_SIZE_4BPP,
     .tag = TAG_SLIDER_HEART
 };
 
-static const struct OamData sOam_SliderHeart = {
+static const struct OamData sOam_SliderHeart =
+{
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -420,36 +437,42 @@ static const struct OamData sOam_SliderHeart = {
     .size = SPRITE_SIZE(8x8),
     .tileNum = 0,
     .priority = 0,
-    .paletteNum = 0
+    .paletteNum = 0,
+    .affineParam = 0
 };
 
 // Idle
-static const union AffineAnimCmd sAffineAnim_SliderHeart_Normal[] = {
+static const union AffineAnimCmd sAffineAnim_SliderHeart_Normal[] =
+{
     AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
-    AFFINEANIMCMD_END
+    AFFINEANIMCMD_END,
 };
 
 // Shrink
-static const union AffineAnimCmd sAffineAnim_SliderHeart_SpinDisappear[] = {
-    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0),   0,  0),
+static const union AffineAnimCmd sAffineAnim_SliderHeart_SpinDisappear[] =
+{
+    AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_FRAME(-10, -10, -20, 20),
     AFFINEANIMCMD_END
 };
 
 // Grow
-static const union AffineAnimCmd sAffineAnim_SliderHeart_SpinAppear[] = {
-    AFFINEANIMCMD_FRAME(56, 56,  0,  0),
+static const union AffineAnimCmd sAffineAnim_SliderHeart_SpinAppear[] =
+{
+    AFFINEANIMCMD_FRAME(56, 56, 0, 0),
     AFFINEANIMCMD_FRAME(10, 10, 20, 20),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_SliderHeart[] = {
-    [SLIDER_HEART_ANIM_NORMAL] = sAffineAnim_SliderHeart_Normal,
+static const union AffineAnimCmd *const sAffineAnims_SliderHeart[] =
+{
+    [SLIDER_HEART_ANIM_NORMAL]    = sAffineAnim_SliderHeart_Normal,
     [SLIDER_HEART_ANIM_DISAPPEAR] = sAffineAnim_SliderHeart_SpinDisappear,
-    [SLIDER_HEART_ANIM_APPEAR] = sAffineAnim_SliderHeart_SpinAppear,
+    [SLIDER_HEART_ANIM_APPEAR]    = sAffineAnim_SliderHeart_SpinAppear
 };
 
-static const struct SpriteTemplate sSpriteTemplate_SliderHeart = {
+static const struct SpriteTemplate sSpriteTemplate_SliderHeart =
+{
     .tileTag = TAG_SLIDER_HEART,
     .paletteTag = TAG_CONTEST_SYMBOLS_PAL,
     .oam = &sOam_SliderHeart,
@@ -461,18 +484,38 @@ static const struct SpriteTemplate sSpriteTemplate_SliderHeart = {
 
 // One graphic for each contestant.
 // Yes, it's loaded four times.
-static const struct CompressedSpriteSheet sSpriteSheet_NextTurn[CONTESTANT_COUNT] = {
-    { .data = gContestNextTurnGfx, .size = 0x100, .tag = TAG_NEXT_TURN_1_GFX },
-    { .data = gContestNextTurnGfx, .size = 0x100, .tag = TAG_NEXT_TURN_2_GFX },
-    { .data = gContestNextTurnGfx, .size = 0x100, .tag = TAG_NEXT_TURN_3_GFX },
-    { .data = gContestNextTurnGfx, .size = 0x100, .tag = TAG_NEXT_TURN_4_GFX },
+static const struct CompressedSpriteSheet sSpriteSheet_NextTurn[CONTESTANT_COUNT] =
+{
+    {
+        .data = gContestNextTurnGfx,
+        .size = 0x100,
+        .tag = TAG_NEXT_TURN_1_GFX
+    },
+    {
+        .data = gContestNextTurnGfx,
+        .size = 0x100,
+        .tag = TAG_NEXT_TURN_2_GFX
+    },
+    {
+        .data = gContestNextTurnGfx,
+        .size = 0x100,
+        .tag = TAG_NEXT_TURN_3_GFX
+    },
+    {
+        .data = gContestNextTurnGfx,
+        .size = 0x100,
+        .tag = TAG_NEXT_TURN_4_GFX
+    }
 };
 
-static const struct SpritePalette sSpritePalette_NextTurn = {
-    .data = gContestPal, .tag = TAG_NEXT_TURN_PAL
+static const struct SpritePalette sSpritePalette_NextTurn =
+{
+    .data = gContestPal,
+    .tag = TAG_NEXT_TURN_PAL
 };
 
-static const struct OamData sOam_NextTurn = {
+static const struct OamData sOam_NextTurn =
+{
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -484,37 +527,93 @@ static const struct OamData sOam_NextTurn = {
     .size = SPRITE_SIZE(32x8),
     .tileNum = 0,
     .priority = 0,
-    .paletteNum = 0
+    .paletteNum = 0,
+    .affineParam = 0
 };
 
-static const struct SpriteTemplate sSpriteTemplates_NextTurn[CONTESTANT_COUNT] = {
-    { .tileTag = TAG_NEXT_TURN_1_GFX, .paletteTag = TAG_NEXT_TURN_PAL, .oam = &sOam_NextTurn, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy },
-    { .tileTag = TAG_NEXT_TURN_2_GFX, .paletteTag = TAG_NEXT_TURN_PAL, .oam = &sOam_NextTurn, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy },
-    { .tileTag = TAG_NEXT_TURN_3_GFX, .paletteTag = TAG_NEXT_TURN_PAL, .oam = &sOam_NextTurn, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy },
-    { .tileTag = TAG_NEXT_TURN_4_GFX, .paletteTag = TAG_NEXT_TURN_PAL, .oam = &sOam_NextTurn, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy },
+static const struct SpriteTemplate sSpriteTemplates_NextTurn[CONTESTANT_COUNT] =
+{
+    {
+        .tileTag = TAG_NEXT_TURN_1_GFX,
+        .paletteTag = TAG_NEXT_TURN_PAL,
+        .oam = &sOam_NextTurn,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    },
+    {
+        .tileTag = TAG_NEXT_TURN_2_GFX,
+        .paletteTag = TAG_NEXT_TURN_PAL,
+        .oam = &sOam_NextTurn,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    },
+    {
+        .tileTag = TAG_NEXT_TURN_3_GFX,
+        .paletteTag = TAG_NEXT_TURN_PAL,
+        .oam = &sOam_NextTurn,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    },
+    {
+        .tileTag = TAG_NEXT_TURN_4_GFX,
+        .paletteTag = TAG_NEXT_TURN_PAL,
+        .oam = &sOam_NextTurn,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    }
 };
 
-static const struct Subsprite sSubsprites_NextTurn[] = {
-    { .x = -26, .y = -4, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0, .priority = 0 },
-    { .x =   6, .y = -4, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4, .priority = 0 },
+static const struct Subsprite sSubsprites_NextTurn[] =
+{
+    {
+        .x = -26,
+        .y = -4,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 0,
+        .priority = 0
+    },
+    {
+        .x = 6,
+        .y = -4,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 4,
+        .priority = 0
+    }
 };
 
-static const struct SubspriteTable sSubspriteTable_NextTurn[] = {
-    { ARRAY_COUNT(sSubsprites_NextTurn), sSubsprites_NextTurn },
+static const struct SubspriteTable sSubspriteTable_NextTurn[] =
+{
+    {
+        .subspriteCount = ARRAY_COUNT(sSubsprites_NextTurn),
+        .subsprites = sSubsprites_NextTurn
+    }
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_ApplauseMeter = {
+static const struct CompressedSpriteSheet sSpriteSheet_ApplauseMeter =
+{
     .data = gContestApplauseGfx,
     .size = 0x400,
     .tag = TAG_APPLAUSE_METER
 };
 
-static const struct SpritePalette sSpritePalette_ApplauseMeter = {
+static const struct SpritePalette sSpritePalette_ApplauseMeter =
+{
     .data = gContestPal,
     .tag = TAG_APPLAUSE_METER
 };
 
-static const struct OamData sOam_ApplauseMeter = {
+static const struct OamData sOam_ApplauseMeter =
+{
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -526,10 +625,11 @@ static const struct OamData sOam_ApplauseMeter = {
     .size = SPRITE_SIZE(64x32),
     .tileNum = 0,
     .priority = 0,
-    .paletteNum = 0
+    .paletteNum = 0,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ApplauseMeter = {
+static const struct SpriteTemplate sSpriteTemplate_ApplauseMeter =
+{
     .tileTag = TAG_APPLAUSE_METER,
     .paletteTag = TAG_APPLAUSE_METER,
     .oam = &sOam_ApplauseMeter,
@@ -539,7 +639,8 @@ static const struct SpriteTemplate sSpriteTemplate_ApplauseMeter = {
     .callback = SpriteCallbackDummy
 };
 
-static const struct OamData sOam_Judge = {
+static const struct OamData sOam_Judge =
+{
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -551,44 +652,49 @@ static const struct OamData sOam_Judge = {
     .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 3,
-    .paletteNum = 2
+    .paletteNum = 2,
 };
 
-static const struct SpriteTemplate sSpriteTemplate_Judge = {
+static const struct SpriteTemplate sSpriteTemplate_Judge =
+{
     .tileTag = TAG_JUDGE,
     .paletteTag = TAG_JUDGE,
     .oam = &sOam_Judge,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_Judge = {
+static const struct CompressedSpriteSheet sSpriteSheet_Judge =
+{
     .data = gContestJudgeGfx,
     .size = 0x800,
     .tag = TAG_JUDGE
 };
 
-static const struct CompressedSpriteSheet sSpriteSheet_JudgeSymbols = {
+static const struct CompressedSpriteSheet sSpriteSheet_JudgeSymbols =
+{
     .data = gContestJudgeSymbolsGfx,
     .size = 0x380,
     .tag = TAG_JUDGE_SYMBOLS_GFX
 };
 
-static const struct CompressedSpritePalette sSpritePalette_JudgeSymbols = {
+static const struct CompressedSpritePalette sSpritePalette_JudgeSymbols =
+{
     .data = gContestJudgeSymbolsPal,
     .tag = TAG_CONTEST_SYMBOLS_PAL
 };
 
-static const struct SpriteTemplate sSpriteTemplate_JudgeSpeechBubble = {
+static const struct SpriteTemplate sSpriteTemplate_JudgeSpeechBubble =
+{
     .tileTag = TAG_JUDGE_SYMBOLS_GFX,
     .paletteTag = TAG_CONTEST_SYMBOLS_PAL,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 #include "data/contest_text_tables.h"
@@ -721,21 +827,52 @@ const struct SpriteTemplate gSpriteTemplates_UnusedContestantRanking[CONTESTANT_
 #undef TAG_UNUSED_RANKING_NUMBERS_PAL3
 
 
-static const struct CompressedSpriteSheet sSpriteSheets_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] = {
-    { .data = gBlankGfxCompressed, .size = 0x1000, .tag = TAG_BLINK_EFFECT_CONTESTANT0 },
-    { .data = gBlankGfxCompressed, .size = 0x1000, .tag = TAG_BLINK_EFFECT_CONTESTANT1 },
-    { .data = gBlankGfxCompressed, .size = 0x1000, .tag = TAG_BLINK_EFFECT_CONTESTANT2 },
-    { .data = gBlankGfxCompressed, .size = 0x1000, .tag = TAG_BLINK_EFFECT_CONTESTANT3 },
+static const struct CompressedSpriteSheet sSpriteSheets_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] =
+{
+    {
+        .data = gBlankGfxCompressed,
+        .size = 0x1000,
+        .tag = TAG_BLINK_EFFECT_CONTESTANT0
+    },
+    {
+        .data = gBlankGfxCompressed,
+        .size = 0x1000,
+        .tag = TAG_BLINK_EFFECT_CONTESTANT1
+    },
+    {
+        .data = gBlankGfxCompressed,
+        .size = 0x1000,
+        .tag = TAG_BLINK_EFFECT_CONTESTANT2
+    },
+    {
+        .data = gBlankGfxCompressed,
+        .size = 0x1000,
+        .tag = TAG_BLINK_EFFECT_CONTESTANT3
+    }
 };
 
-static const struct SpritePalette sSpritePalettes_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] = {
-    { .data = eContestTempSave.cachedWindowPalettes[5], .tag = TAG_BLINK_EFFECT_CONTESTANT0 },
-    { .data = eContestTempSave.cachedWindowPalettes[6], .tag = TAG_BLINK_EFFECT_CONTESTANT1 },
-    { .data = eContestTempSave.cachedWindowPalettes[7], .tag = TAG_BLINK_EFFECT_CONTESTANT2 },
-    { .data = eContestTempSave.cachedWindowPalettes[8], .tag = TAG_BLINK_EFFECT_CONTESTANT3 },
+static const struct SpritePalette sSpritePalettes_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] =
+{
+    {
+        .data = eContestTempSave.cachedWindowPalettes[5],
+        .tag = TAG_BLINK_EFFECT_CONTESTANT0
+    },
+    {
+        .data = eContestTempSave.cachedWindowPalettes[6],
+        .tag = TAG_BLINK_EFFECT_CONTESTANT1
+    },
+    {
+        .data = eContestTempSave.cachedWindowPalettes[7],
+        .tag = TAG_BLINK_EFFECT_CONTESTANT2
+    },
+    {
+        .data = eContestTempSave.cachedWindowPalettes[8],
+        .tag = TAG_BLINK_EFFECT_CONTESTANT3
+    }
 };
 
-static const struct OamData sOam_ContestantsTurnBlinkEffect = {
+static const struct OamData sOam_ContestantsTurnBlinkEffect =
+{
     .y = 0,
     .affineMode = ST_OAM_AFFINE_DOUBLE,
     .objMode = ST_OAM_OBJ_BLEND,
@@ -747,28 +884,33 @@ static const struct OamData sOam_ContestantsTurnBlinkEffect = {
     .size = SPRITE_SIZE(64x64),
     .tileNum = 0,
     .priority = 0,
-    .paletteNum = 0
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
-static const union AffineAnimCmd sAffineAnim_ContestantsTurnBlinkEffect_0[] = {
+static const union AffineAnimCmd sAffineAnim_ContestantsTurnBlinkEffect_0[] =
+{
     AFFINEANIMCMD_FRAME(Q_8_8(1.0), Q_8_8(1.0), 0, 0),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd sAffineAnim_ContestantsTurnBlinkEffect_1[] = {
-    AFFINEANIMCMD_FRAME( 3,  3, 0, 15),
+static const union AffineAnimCmd sAffineAnim_ContestantsTurnBlinkEffect_1[] =
+{
+    AFFINEANIMCMD_FRAME(3, 3, 0, 15),
     AFFINEANIMCMD_FRAME(-3, -3, 0, 15),
-    AFFINEANIMCMD_FRAME( 3,  3, 0, 15),
+    AFFINEANIMCMD_FRAME(3, 3, 0, 15),
     AFFINEANIMCMD_FRAME(-3, -3, 0, 15),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_ContestantsTurnBlinkEffect[] = {
+static const union AffineAnimCmd *const sAffineAnims_ContestantsTurnBlinkEffect[] =
+{
     sAffineAnim_ContestantsTurnBlinkEffect_0,
-    sAffineAnim_ContestantsTurnBlinkEffect_1,
+    sAffineAnim_ContestantsTurnBlinkEffect_1
 };
 
-static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] = {
+static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[CONTESTANT_COUNT] =
+{
     {
         .tileTag = TAG_BLINK_EFFECT_CONTESTANT0,
         .paletteTag = TAG_BLINK_EFFECT_CONTESTANT0,
@@ -776,7 +918,7 @@ static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[C
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = sAffineAnims_ContestantsTurnBlinkEffect,
-        .callback = SpriteCallbackDummy,
+        .callback = SpriteCallbackDummy
     },
     {
         .tileTag = TAG_BLINK_EFFECT_CONTESTANT1,
@@ -785,7 +927,7 @@ static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[C
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = sAffineAnims_ContestantsTurnBlinkEffect,
-        .callback = SpriteCallbackDummy,
+        .callback = SpriteCallbackDummy
     },
     {
         .tileTag = TAG_BLINK_EFFECT_CONTESTANT2,
@@ -794,7 +936,7 @@ static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[C
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = sAffineAnims_ContestantsTurnBlinkEffect,
-        .callback = SpriteCallbackDummy,
+        .callback = SpriteCallbackDummy
     },
     {
         .tileTag = TAG_BLINK_EFFECT_CONTESTANT3,
@@ -803,8 +945,8 @@ static const struct SpriteTemplate sSpriteTemplates_ContestantsTurnBlinkEffect[C
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = sAffineAnims_ContestantsTurnBlinkEffect,
-        .callback = SpriteCallbackDummy,
-    },
+        .callback = SpriteCallbackDummy
+    }
 };
 
 const u8 gText_ContestantTextColorPrefix[] = _("{HIGHLIGHT TRANSPARENT}{COLOR}");
@@ -1140,7 +1282,7 @@ static void Task_ReadyStartLinkContest(u8 taskId)
 {
     if (--gTasks[taskId].data[0] > 0)
         return;
-    GetMultiplayerId(); // unused return value
+    GetMultiplayerId();  // unused return value
     DestroyTask(taskId);
     gTasks[eContest.mainTaskId].func = Task_WaitToRaiseCurtainAtStart;
     gRngValue = gContestRngValue;
@@ -1169,6 +1311,7 @@ static bool8 SetupContestGraphics(u8 *stateVar)
         break;
     case 4:
         LZDecompressVram(gContestInterfaceTilemap, BG_SCREEN_ADDR(28));
+        // The contest code does not read back this copy of screen block 28.
         DmaCopy32Defvars(3, BG_SCREEN_ADDR(28), eContestTempSave.savedJunk, sizeof(eContestTempSave.savedJunk));
         break;
     case 5:
@@ -1197,6 +1340,8 @@ static bool8 SetupContestGraphics(u8 *stateVar)
         gBattleTypeFlags = 0;
         gBattlerAttacker = B_BATTLER_2;
         gBattlerTarget = B_BATTLER_3;
+        // Unclear why judge sprite is assigned here
+        // Overwritten in APPEALSTATE_SLIDE_MON_IN with the attacking contest mon
         gBattlerSpriteIds[gBattlerAttacker] = CreateJudgeSprite();
         CreateInvisibleBattleTargetSprite();
         break;
@@ -1314,7 +1459,8 @@ void Task_WaitForAppealNumberText(u8 taskId)
 
 static void Task_TryShowMoveSelectScreen(u8 taskId)
 {
-    if (JOY_NEW(A_BUTTON) || (gMain.newKeys == B_BUTTON))
+    // Wait for button press to show move select screen
+    if ((JOY_NEW(A_BUTTON)) || (gMain.newKeys == B_BUTTON))
     {
         PlaySE(SE_SELECT);
         if (!Contest_IsMonsTurnDisabled(gContestPlayerMonIndex))
@@ -1324,6 +1470,7 @@ static void Task_TryShowMoveSelectScreen(u8 taskId)
         }
         else
         {
+            // Skip move selection (selected move will be MOVE_NONE)
             gTasks[taskId].func = Task_SelectedMove;
         }
     }
@@ -1356,13 +1503,14 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
          && AreMovesContestCombo(eContestantStatus[gContestPlayerMonIndex].prevMove, move) != 0
          && eContestantStatus[gContestPlayerMonIndex].hasJudgesAttention)
         {
+            // Highlight the text because it's a combo move
             moveNameBuffer = StringCopy(moveName, gText_ContestComboMoveColor);
         }
         else if (move != MOVE_NONE
          && eContestantStatus[gContestPlayerMonIndex].prevMove == move
          && gContestMoves[move].effect != CONTEST_EFFECT_REPETITION_NOT_BORING)
         {
-            // Gray the text because it is a repeated move
+            // Gray the text because it's a repeated move
             moveNameBuffer = StringCopy(moveName, gText_ContestRepeatedMoveColor);
         }
         moveNameBuffer = StringCopy(moveNameBuffer, gMoveNames[move]);
@@ -1408,6 +1556,7 @@ static void Task_HandleMoveSelectInput(u8 taskId)
         switch (gMain.newAndRepeatedKeys)
         {
         case B_BUTTON:
+            // Cancel move selection
             HideOutlineCursor();
             PlaySE(SE_SELECT);
             SetBottomSliderHeartsInvisibility(FALSE);
@@ -1812,6 +1961,7 @@ static void Task_DoAppeals(u8 taskId)
         spriteId = gTasks[taskId].tMonSpriteId;
         if (gSprites[spriteId].callback == SpriteCallbackDummy)
         {
+            // Once mon has slid in, also wait for box to finish blinking
             if (!eContestGfxState[contestant].boxBlinking)
                 gTasks[taskId].tState = APPEALSTATE_PRINT_USED_MOVE_MSG;
         }
@@ -1992,6 +2142,7 @@ static void Task_DoAppeals(u8 taskId)
         return;
     case APPEALSTATE_UPDATE_OPPONENT:
         {
+            // Update each other contestant as a result of this move appeal
             s32 j = 0;
 
             appealStateValue = 0;
@@ -2012,6 +2163,7 @@ static void Task_DoAppeals(u8 taskId)
             }
             if (appealStateValue)
             {
+                // Update contestant
                 gTasks[taskId].data[1] = gContestantTurnOrder[j];
                 PrintAppealMoveResultText(j, eContestantStatus[j].effectStringId);
                 eContestantStatus[j].effectStringId = CONTEST_STRING_NONE;
@@ -2019,6 +2171,7 @@ static void Task_DoAppeals(u8 taskId)
             }
             else
             {
+                // Done updating contestants
                 gTasks[taskId].data[1] = 0;
                 gTasks[taskId].tCounter = 0;
                 gTasks[taskId].tState = APPEALSTATE_TRY_PRINT_SKIP_NEXT_TURN_MSG;
@@ -2027,6 +2180,7 @@ static void Task_DoAppeals(u8 taskId)
         }
         return;
     case APPEALSTATE_WAIT_OPPONENT_RESPONSE_MSG:
+        // Wait for contestants response to current appeal
         if (Contest_RunTextPrinter(&gMenuWindow) != FALSE)
             gTasks[taskId].tState = APPEALSTATE_UPDATE_OPPONENT_HEARTS;
         return;
@@ -2109,6 +2263,7 @@ static void Task_DoAppeals(u8 taskId)
         appealStateValue = eContestantStatus[contestant].completedCombo;
         if (eContestantStatus[contestant].completedCombo != 0)
         {
+            // Finished combo
             ContestClearGeneralTextWindow();
             if (appealStateValue == 1)
                 Text_StartPrinter(&gMenuWindow, gText_AppealComboWentOverWell, 776, 1, 15);
@@ -2458,7 +2613,7 @@ static void Task_DoAppeals(u8 taskId)
 #undef tMonSpriteId
 #undef tCounter
 
-void Task_EndWaitForLink(u8 taskId)
+static void Task_EndWaitForLink(u8 taskId)
 {
     eContest.waitForLink = FALSE;
     DestroyTask(taskId);
@@ -2506,8 +2661,7 @@ static void Task_FinishRoundOfAppeals(u8 taskId)
                 SetAttentionLevels();
             }
             taskId2 = CreateTask(Task_LinkContest_CommunicateAppealsState, 0);
-            SetTaskFuncWithFollowupFunc(
-                taskId2, Task_LinkContest_CommunicateAppealsState, Task_EndWaitForLink);
+            SetTaskFuncWithFollowupFunc(taskId2, Task_LinkContest_CommunicateAppealsState, Task_EndWaitForLink);
             ContestPrintLinkStandby();
             gTasks[taskId].data[0] = 1;
         }
@@ -2618,7 +2772,7 @@ static void Task_ReUpdateHeartSliders(u8 taskId)
     if (gTasks[taskId].data[0]++ > 29)
     {
         gTasks[taskId].data[0] = 0;
-        UpdateHeartSliders();
+        UpdateHeartSliders(); // ? Sliders have already been updated
         gTasks[taskId].func = Task_WaitForHeartSlidersAgain;
     }
 }
@@ -2638,7 +2792,7 @@ static void Task_DropCurtainAtRoundEnd(u8 taskId)
     gTasks[taskId].func = Task_StartDropCurtainAtRoundEnd;
 }
 
-void Task_UpdateContestantBoxOrder(u8 taskId)
+static void Task_UpdateContestantBoxOrder(u8 taskId)
 {
     UpdateContestantBoxOrder();
     gTasks[taskId].func = Task_TryStartNextRoundOfAppeals;
@@ -2698,9 +2852,10 @@ static void Task_WaitForOutOfTimeMsg(u8 taskId)
 
 static void Task_DropCurtainAtAppealsEnd(u8 taskId)
 {
-    if ((s16)(gBattle_BG1_Y -= 7) < 0)
+    gBattle_BG1_Y -= 7;
+    if ((s16)gBattle_BG1_Y < 0)
         gBattle_BG1_Y = 0;
-    if (gBattle_BG1_Y == 0)  // Why cast?
+    if (gBattle_BG1_Y == 0)
     {
         gTasks[taskId].func = Task_TryCommunicateFinalStandings;
         gTasks[taskId].data[0] = 0;
@@ -2728,8 +2883,7 @@ static void Task_CommunicateFinalStandings(u8 taskId)
 {
     u8 taskId2 = CreateTask(Task_LinkContest_CommunicateFinalStandings, 0);
 
-    SetTaskFuncWithFollowupFunc(
-        taskId2, Task_LinkContest_CommunicateFinalStandings, Task_EndCommunicateFinalStandings);
+    SetTaskFuncWithFollowupFunc(taskId2, Task_LinkContest_CommunicateFinalStandings, Task_EndCommunicateFinalStandings);
     gTasks[taskId].func = TaskDummy1;
     ContestPrintLinkStandby();
     SetBottomSliderHeartsInvisibility(FALSE);
@@ -2754,7 +2908,7 @@ static void Task_ContestReturnToField(u8 taskId)
 
 static void FieldCB_ContestReturnToField(void)
 {
-    // Why disable and re-enable again?
+    // Why unlock the field controls when ScriptContext_Enable locks them again?
     UnlockPlayerFieldControls();
     ScriptContext_Enable();
 }
@@ -2786,12 +2940,11 @@ static void TryPutPlayerLast(void)
         gContestPlayerMonIndex = CONTESTANT_COUNT - 1;
 }
 
-bool8 IsPlayerLinkLeader(void)
+static bool8 IsPlayerLinkLeader(void)
 {
     if (gContestPlayerMonIndex == gContestLinkLeaderIndex)
         return TRUE;
-    else
-        return FALSE;
+    return FALSE;
 }
 
 void CreateContestMonFromParty(u8 partyIndex)
@@ -3111,7 +3264,7 @@ void CalculateRound1Points(u8 contestCategory)
         gContestMonRound1Points[i] = CalculateContestantRound1Points(i, contestCategory);
 }
 
-u8 CreateJudgeSprite(void)
+static u8 CreateJudgeSprite(void)
 {
     u8 spriteId;
 
@@ -3123,7 +3276,7 @@ u8 CreateJudgeSprite(void)
     return spriteId;
 }
 
-u8 CreateJudgeSpeechBubbleSprite(void)
+static u8 CreateJudgeSpeechBubbleSprite(void)
 {
     u8 spriteId;
 
@@ -3161,7 +3314,7 @@ u8 CreateUnusedContestantFrontSprite(void)
     return spriteId;
 }
 
-u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
+static u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
 {
     const u32 *lzPaletteData;
     u8 spriteId;
@@ -3204,7 +3357,7 @@ bool8 IsSpeciesNotUnown(u16 species)
 // The contestant info windows and general-purpose text box are drawn on one half, while
 // the moves and move description windows are drawn on another screen. Only the first 32 * 20
 // tiles are actually drawn on screen.
-void SwapMoveDescAndContestTilemaps(void)
+static void SwapMoveDescAndContestTilemaps(void)
 {
     CopyContestTilemapToOffscreenRows(BG_SCREEN_ADDR(24));
     CopyContestTilemapToOffscreenRows(BG_SCREEN_ADDR(28));
@@ -3231,6 +3384,9 @@ static u16 GetMoveEffectSymbolTileOffset(u16 move, u8 contestant)
         offset = 0x9088;
         break;
     default:
+    //case CONTEST_EFFECT_TYPE_WORSEN:
+    //case CONTEST_EFFECT_TYPE_SPECIAL_APPEAL:
+    //case CONTEST_EFFECT_TYPE_TURN_ORDER:
         offset = 0x9086;
         break;
     }
@@ -3238,7 +3394,7 @@ static u16 GetMoveEffectSymbolTileOffset(u16 move, u8 contestant)
     return offset;
 }
 
-void PrintContestMoveDescription(u16 move)
+static void PrintContestMoveDescription(u16 move)
 {
     u8 category;
     u16 categoryTile;
@@ -3259,6 +3415,7 @@ void PrintContestMoveDescription(u16 move)
     else
         categoryTile = 0x408A;
 
+    // The contest category icon is implemented as a 5x2 group of tiles.
     for (i = 0; i < 5; i++)
     {
         *(u16 *)(VRAM + 0xC7D6 + i * 2) = categoryTile;
@@ -3266,6 +3423,7 @@ void PrintContestMoveDescription(u16 move)
         categoryTile++;
     }
 
+    // Appeal hearts
     if (gContestEffects[gContestMoves[move].effect].appeal == 0xFF)
         numHearts = 0;
     else
@@ -3280,6 +3438,7 @@ void PrintContestMoveDescription(u16 move)
             *(u16 *)(VRAM + 0xC7EA + i * 2) = TILE_EMPTY_APPEAL_HEART;
     }
 
+    // Jam hearts
     if (gContestEffects[gContestMoves[move].effect].jam == 0xFF)
         numHearts = 0;
     else
@@ -3343,7 +3502,7 @@ static u16 GetStarTileOffset(u8 unused)
     return 0x2034;
 }
 
-bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
+static bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
 {
     u8 contestantOffset;
     u16 starTile;
@@ -3436,7 +3595,7 @@ static u16 GetStatusSymbolTileOffset(u8 unused, u8 status)
     return offset;
 }
 
-bool8 DrawStatusSymbol(u8 contestant)
+static bool8 DrawStatusSymbol(u8 contestant)
 {
     bool8 statused = TRUE;
     u16 symbolOffset = 0;
@@ -3467,7 +3626,7 @@ bool8 DrawStatusSymbol(u8 contestant)
     return statused;
 }
 
-void DrawStatusSymbols(void)
+static void DrawStatusSymbols(void)
 {
     s32 i;
 
@@ -3475,12 +3634,12 @@ void DrawStatusSymbols(void)
         DrawStatusSymbol(i);
 }
 
-void ContestClearGeneralTextWindow(void)
+static void ContestClearGeneralTextWindow(void)
 {
     Text_FillWindowRectDefPalette(&gSharedTextWindow, 0, 1, 15, 17, 18);
 }
 
-u16 GetChosenMove(u8 contestant)
+static u16 GetChosenMove(u8 contestant)
 {
     if (Contest_IsMonsTurnDisabled(contestant))
         return MOVE_NONE;
@@ -3498,7 +3657,7 @@ u16 GetChosenMove(u8 contestant)
     }
 }
 
-void GetAllChosenMoves(void)
+static void GetAllChosenMoves(void)
 {
     u8 i;
 
@@ -3559,7 +3718,7 @@ void ClearUnusedContestantMoveTexts(void)
         ClearUnusedContestantMoveText(i);
 }
 
-void RankContestants(void)
+static void RankContestants(void)
 {
     u8 i;
     u8 j;
@@ -3578,21 +3737,19 @@ void RankContestants(void)
         {
             if (arr[j - 1] < arr[j])
             {
-                u16 temp = arr[j];
-
-                arr[j] = arr[j - 1];
-                arr[j - 1] = temp;
+                u16 temp;
+                SWAP(arr[j], arr[j - 1], temp);
             }
         }
     }
 
     // For each contestant, find the best rank with their point total.
     // Normally, each point total is different, and this will output the
-    // rankings as expected. However, if two pokemon are tied, then they
+    // rankings as expected. However, if two Pokémon are tied, then they
     // both get the best rank for that point total.
     //
     // For example if the point totals are [100, 80, 80, 50], the ranks will
-    // be [1, 2, 2, 4]. The pokemon with a point total of 80 stop looking
+    // be [1, 2, 2, 4]. The Pokémon with a point total of 80 stop looking
     // when they see the first 80 in the array, so they both share the '2'
     // rank.
     for (i = 0; i < CONTESTANT_COUNT; i++)
@@ -3610,7 +3767,7 @@ void RankContestants(void)
     ApplyNextTurnOrder();
 }
 
-void SetAttentionLevels(void)
+static void SetAttentionLevels(void)
 {
     s32 i;
 
@@ -3770,6 +3927,7 @@ static void DetermineFinalStandings(void)
         }
     }
 
+    // Init data for ranking contestants
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         standings[i].totalPoints = gContestMonTotalPoints[i];
@@ -3789,20 +3947,20 @@ static void DetermineFinalStandings(void)
                 // Swap contestants in array
                 struct ContestFinalStandings temp;
 
-                temp.totalPoints = standings[j - 1].totalPoints;
+                temp.totalPoints  = standings[j - 1].totalPoints;
                 temp.round1Points = standings[j - 1].round1Points;
-                temp.random = standings[j - 1].random;
-                temp.contestant = standings[j - 1].contestant;
+                temp.random       = standings[j - 1].random;
+                temp.contestant   = standings[j - 1].contestant;
 
-                standings[j - 1].totalPoints = standings[j].totalPoints;
+                standings[j - 1].totalPoints  = standings[j].totalPoints;
                 standings[j - 1].round1Points = standings[j].round1Points;
-                standings[j - 1].random = standings[j].random;
-                standings[j - 1].contestant = standings[j].contestant;
+                standings[j - 1].random       = standings[j].random;
+                standings[j - 1].contestant   = standings[j].contestant;
 
-                standings[j].totalPoints = temp.totalPoints;
+                standings[j].totalPoints  = temp.totalPoints;
                 standings[j].round1Points = temp.round1Points;
-                standings[j].random = temp.random;
-                standings[j].contestant = temp.contestant;
+                standings[j].random       = temp.random;
+                standings[j].contestant   = temp.contestant;
             }
         }
     }
@@ -3816,14 +3974,17 @@ static bool8 DidContestantPlaceHigher(s32 a, s32 b, struct ContestFinalStandings
 {
     bool8 retVal;
 
-    if      (standings[a].totalPoints < standings[b].totalPoints)
+    // Rank contestants first based on total points
+    if (standings[a].totalPoints < standings[b].totalPoints)
         retVal = TRUE;
     else if (standings[a].totalPoints > standings[b].totalPoints)
         retVal = FALSE;
+    // If tied, rank on round 1 points
     else if (standings[a].round1Points < standings[b].round1Points)
         retVal = TRUE;
     else if (standings[a].round1Points > standings[b].round1Points)
         retVal = FALSE;
+    // If tied again, choose randomly
     else if (standings[a].random < standings[b].random)
         retVal = TRUE;
     else
@@ -3831,7 +3992,7 @@ static bool8 DidContestantPlaceHigher(s32 a, s32 b, struct ContestFinalStandings
     return retVal;
 }
 
-void ContestPrintLinkStandby(void)
+static void ContestPrintLinkStandby(void)
 {
     gBattle_BG0_Y = 0;
     gBattle_BG2_Y = 0;
@@ -3928,7 +4089,7 @@ void Task_UpdateUnusedAppealHearts(u8 taskId)
 #undef tUnusedHeartContestant
 #undef tUnusedHeartDelay
 
-void FillContestantWindowBgs(void)
+static void FillContestantWindowBgs(void)
 {
     u8 i;
 
@@ -3999,7 +4160,7 @@ static s8 GetNumHeartsFromAppealPoints(s16 appeal)
 #define tContestant  data[3]
 #define tDelayTimer  data[10]
 
-u8 UpdateAppealHearts(s16 startAppeal, s16 appealDelta, u8 contestant)
+static u8 UpdateAppealHearts(s16 startAppeal, s16 appealDelta, u8 contestant)
 {
     u8 taskId;
     s8 startHearts;
@@ -4115,7 +4276,7 @@ static void Task_UpdateAppealHearts(u8 taskId)
 #undef tContestant
 #undef tDelayTimer
 
-void CreateSliderHeartSprites(void)
+static void CreateSliderHeartSprites(void)
 {
     s32 i;
 
@@ -4154,7 +4315,7 @@ static void UpdateHeartSlider(u8 contestant)
     gSprites[spriteId].callback = SpriteCB_UpdateHeartSlider;
 }
 
-void UpdateHeartSliders(void)
+static void UpdateHeartSliders(void)
 {
     s32 i;
 
@@ -4162,7 +4323,7 @@ void UpdateHeartSliders(void)
         UpdateHeartSlider(i);
 }
 
-bool8 SlidersDoneUpdating(void)
+static bool8 SlidersDoneUpdating(void)
 {
     s32 i;
 
@@ -4194,6 +4355,7 @@ static void SpriteCB_UpdateHeartSlider(struct Sprite *sprite)
 #undef sTargetX
 #undef sMoveX
 
+// Y positions change as the contestants change order
 static void UpdateSliderHeartSpriteYPositions(void)
 {
     s32 i;
@@ -4202,12 +4364,14 @@ static void UpdateSliderHeartSpriteYPositions(void)
         gSprites[eContestGfxState[i].sliderHeartSpriteId].y = sSliderHeartYPositions[gContestantTurnOrder[i]];
 }
 
-void SetBottomSliderHeartsInvisibility(bool8 invisible)
+// Used to hide (or subsequently reshow) the bottom two slider hearts that get hidden by text windows by moving them offscreen
+static void SetBottomSliderHeartsInvisibility(bool8 invisible)
 {
     s32 i;
 
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
+        // Skip the top two contestants sliders
         if (gContestantTurnOrder[i] > 1)
         {
             if (!invisible)
@@ -4218,7 +4382,7 @@ void SetBottomSliderHeartsInvisibility(bool8 invisible)
     }
 }
 
-void CreateNextTurnSprites(void)
+static void CreateNextTurnSprites(void)
 {
     s32 i;
 
@@ -4226,16 +4390,16 @@ void CreateNextTurnSprites(void)
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         LoadCompressedSpriteSheet(&sSpriteSheet_NextTurn[i]);
-        eContestGfxState[i].nextTurnSpriteId = CreateSprite(
-            &sSpriteTemplates_NextTurn[i],
-            204, sNextTurnSpriteYPositions[gContestantTurnOrder[i]],
-            0);
+        eContestGfxState[i].nextTurnSpriteId = CreateSprite(&sSpriteTemplates_NextTurn[i],
+                                                           204,
+                                                           sNextTurnSpriteYPositions[gContestantTurnOrder[i]],
+                                                           0);
         SetSubspriteTables(&gSprites[eContestGfxState[i].nextTurnSpriteId], sSubspriteTable_NextTurn);
         gSprites[eContestGfxState[i].nextTurnSpriteId].invisible = TRUE;
     }
 }
 
-void CreateApplauseMeterSprite(void)
+static void CreateApplauseMeterSprite(void)
 {
     u8 spriteId;
 
@@ -4340,7 +4504,7 @@ void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *sprite)
 
 #undef sUnusedRankingContestant
 
-void CreateJudgeAttentionEyeTask(void)
+static void CreateJudgeAttentionEyeTask(void)
 {
     u8 i;
     u8 taskId = CreateTask(Task_FlashJudgeAttentionEye, 30);
@@ -4356,10 +4520,9 @@ static void StartFlashJudgeAttentionEye(u8 contestant)
     gTasks[eContest.judgeAttentionTaskId].data[contestant * 4 + 1] = 0;
 }
 
-void StopFlashJudgeAttentionEye(u8 contestant)
+static void StopFlashJudgeAttentionEye(u8 contestant)
 {
     u8 taskId = CreateTask(Task_StopFlashJudgeAttentionEye, 31);
-
     gTasks[taskId].data[0] = contestant;
 }
 
@@ -4368,11 +4531,11 @@ static void Task_StopFlashJudgeAttentionEye(u8 taskId)
     u8 contestant = gTasks[taskId].data[0];
 
     if (gTasks[eContest.judgeAttentionTaskId].data[contestant * 4 + 0] == 0
-        || gTasks[eContest.judgeAttentionTaskId].data[contestant * 4 + 0] == 0xFF)
+     || gTasks[eContest.judgeAttentionTaskId].data[contestant * 4 + 0] == 0xFF)
     {
         gTasks[eContest.judgeAttentionTaskId].data[contestant * 4 + 0] = 0xFF;
         gTasks[eContest.judgeAttentionTaskId].data[contestant * 4 + 1] = 0;
-        BlendPalette(BG_PLTT_ID(eContest.prevTurnOrder[contestant] + 5) + 6, 2, 0, RGB(31, 31, 18));
+        BlendPalette(BG_PLTT_ID(5 + eContest.prevTurnOrder[contestant]) + 6, 2, 0, RGB(31, 31, 18));
         DestroyTask(taskId);
     }
 }
@@ -4393,19 +4556,16 @@ static void Task_FlashJudgeAttentionEye(u8 taskId)
                 gTasks[taskId].data[offset + 0]--;
 
             if (gTasks[taskId].data[offset + 0] == 16
-                || gTasks[taskId].data[offset + 0] == 0)
+             || gTasks[taskId].data[offset + 0] == 0)
                 gTasks[taskId].data[offset + 1] ^= 1;
 
-            BlendPalette(
-                BG_PLTT_ID(eContest.prevTurnOrder[i] + 5) + 6,
-                2,
-                gTasks[taskId].data[offset + 0],
-                RGB(31, 31, 18));
+            BlendPalette(BG_PLTT_ID(5 + eContest.prevTurnOrder[i]) + 6, 2, gTasks[taskId].data[offset + 0], RGB(31, 31, 18));
         }
     }
 }
 
-void CreateUnusedBlendTask(void)
+// Each blend coefficient stays at 0xFF, so Task_UnusedBlend skips every contestant.
+static void CreateUnusedBlendTask(void)
 {
     u8 i;
 
@@ -4432,8 +4592,7 @@ static void UpdateBlendTaskContestantData(u8 contestant)
 {
     InitUnusedBlendTaskData(contestant);
 
-    // 2-byte DMA copy? Why?
-
+    // Restore the two colors used by Task_UnusedBlend. Why use DMA for one color at a time?
     DmaCopy16Defvars(
         3,
         &gPlttBufferUnfaded[BG_PLTT_ID(5 + contestant) + 10],
@@ -4451,6 +4610,7 @@ void DummyAppealHeartUpdate(int unused)
 {
 }
 
+// See comments on CreateUnusedBlendTask
 static void Task_UnusedBlend(u8 taskId)
 {
     u8 i;
@@ -4610,7 +4770,7 @@ void unref_sub_80B0994(u8 a)
         eContest.unused3 = TRUE;
 }
 
-void StartStopFlashJudgeAttentionEye(u8 contestant)
+static void StartStopFlashJudgeAttentionEye(u8 contestant)
 {
     if (eContestantStatus[contestant].hasJudgesAttention)
         StartFlashJudgeAttentionEye(contestant);
@@ -4619,7 +4779,7 @@ void StartStopFlashJudgeAttentionEye(u8 contestant)
 }
 
 
-u8 CreateContestantBoxBlinkSprites(u8 contestant)
+static u8 CreateContestantBoxBlinkSprites(u8 contestant)
 {
     u8 y = gContestantTurnOrder[contestant] * 40 + 32;
     u8 spriteId1;
@@ -4671,7 +4831,7 @@ static void ResetBlendForContestantBoxBlink(void)
     REG_BLDALPHA = 0;
 }
 
-void BlinkContestantBox(u8 spriteId, bool8 b)
+static void BlinkContestantBox(u8 spriteId, bool8 b)
 {
     u8 spriteId2;
 
@@ -4741,7 +4901,7 @@ void ContestDebugTogglePointTotal(void)
     }
 }
 
-void ContestDebugDoPrint(void)
+static void ContestDebugDoPrint(void)
 {
     u8 digitOffset = 0;
     u8 text[8];
@@ -4821,7 +4981,7 @@ void UnusedSortS32Array(s32 *values, s32 count)
     }
 }
 
-// something to do with contest NPC opponents, I think.
+// Set the initial order from condition scores, or use the current rankings between appeals.
 void SortContestants(bool8 useRanking)
 {
     u8 scratch[CONTESTANT_COUNT];
@@ -4862,7 +5022,7 @@ void SortContestants(bool8 useRanking)
                 if (gContestMonRound1Points[gContestantTurnOrder[sortIndex]] < gContestMonRound1Points[i]
                     || (gContestMonRound1Points[gContestantTurnOrder[sortIndex]] == gContestMonRound1Points[i] && randomOrdering[gContestantTurnOrder[sortIndex]] < randomOrdering[i]))
                 {
-                    // Shift everything larger up to make room.
+                    // Shift the remaining contestants back to make room.
                     for (j = i; j > sortIndex; j--)
                         gContestantTurnOrder[j] = gContestantTurnOrder[j - 1];
 
@@ -4881,7 +5041,7 @@ void SortContestants(bool8 useRanking)
 
         // Invert gContestantTurnOrder; above, it was a list of contestant IDs. Now it's a list of turn orderings.
         //
-        // For example, if contestant 3 had the first turn, then `gContestantTurnOrder[1] = 3`. The turn is the index,
+        // For example, if contestant 3 had the second turn, then `gContestantTurnOrder[1] = 3`. The turn is the index,
         // the contestant is the data. After inverting the list, `gContestantTurnOrder[3] = 1`. The contestant is the index,
         // and the turn is the data.
         memcpy(scratch, gContestantTurnOrder, sizeof(scratch));
@@ -4914,11 +5074,7 @@ void SortContestants(bool8 useRanking)
             }
         }
 
-        // Randomize the order of contestants with tied rankings using Selection Sort.
-        //
-        // Look through the array for tied ranks, and use randomOrdering to break the tie.
-        // This ensures that contestants with the same rank will be randomly ordered. This
-        // uses an in-place slection sort, which involves a lot of extra swapping.
+        // Use randomOrdering to break ties between adjacent contestants.
         for (i = 0; i < CONTESTANT_COUNT - 1; i++)
         {
             for (sortIndex = CONTESTANT_COUNT - 1; sortIndex > i; sortIndex--)
@@ -4936,7 +5092,7 @@ void SortContestants(bool8 useRanking)
     }
 }
 
-void DrawContestantWindows(void)
+static void DrawContestantWindows(void)
 {
     s32 i;
 
@@ -4949,7 +5105,7 @@ void DrawContestantWindows(void)
     DrawContestantWindowText();
 }
 
-void CalculateAppealMoveImpact(u8 contestant)
+static void CalculateAppealMoveImpact(u8 contestant)
 {
     bool8 canUseTurn;
     s32 i;
@@ -5004,7 +5160,7 @@ void CalculateAppealMoveImpact(u8 contestant)
                 eContestantStatus[contestant].usedComboMove = TRUE;
                 eContestantStatus[contestant].hasJudgesAttention = FALSE;
                 eContestantStatus[contestant].comboAppealBonus = eContestantStatus[contestant].baseAppeal * eContestantStatus[contestant].completedCombo;
-                eContestantStatus[contestant].completedComboFlag = TRUE;
+                eContestantStatus[contestant].completedComboFlag = TRUE; // Read by the contest AI
             }
             else
             {
@@ -5042,6 +5198,8 @@ void CalculateAppealMoveImpact(u8 contestant)
             eContestExcitement.excitementAppealBonus = 0;
         }
 
+        // Transform and Role Play require a visible target mon
+        // so randomly choose a contestant to be the "target"
         rnd = Random() % (CONTESTANT_COUNT - 1);
         for (i = 0; i < CONTESTANT_COUNT; i++)
         {
@@ -5080,7 +5238,7 @@ void SetStartledString(u8 contestant, u8 jam)
         SetContestantEffectStringID(contestant, CONTEST_STRING_LOOKED_DOWN);
 }
 
-void PrintAppealMoveResultText(u8 contestant, u8 stringId)
+static void PrintAppealMoveResultText(u8 contestant, u8 stringId)
 {
     StringCopy(gStringVar1, gContestMons[contestant].nickname);
     StringCopy(gStringVar2, gMoveNames[eContestantStatus[contestant].currMove]);
@@ -5105,17 +5263,12 @@ void MakeContestantNervous(u8 p)
     eContestantStatus[p].currMove = MOVE_NONE;
 }
 
-// This function calculates the new turn order for the next round. The
-// algorithm first checks for explicit turn assignments in the
-// ContestantStatus::nextTurnOrder field of each contestant. The remaining
-// turns are assigned such that the turn order will reverse.
+// Honor explicit turn assignments, then fill the remaining turns in the
+// order established by SortContestants or received over the link.
 //
-// For example, if no pokemon have a defined nextTurnOrder, then the 4th
-// will become 1st, the 3rd will become 2nd, etc.
-//
-// Note: This function assumes that multiple pokemon cannot have the same
+// Note: This function assumes that multiple Pokémon cannot have the same
 // nextTurnOrder value.
-void ApplyNextTurnOrder(void)
+static void ApplyNextTurnOrder(void)
 {
     u8 nextContestant = 0;
     s32 i;
@@ -5123,14 +5276,17 @@ void ApplyNextTurnOrder(void)
     u8 newTurnOrder[CONTESTANT_COUNT];
     bool8 isContestantOrdered[CONTESTANT_COUNT];
 
+    // Copy the current turn order.
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         newTurnOrder[i] = gContestantTurnOrder[i];
         isContestantOrdered[i] = FALSE;
     }
 
+    // For each turn, assign a contestant to that turn.
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
+        // Look for explicit turn assignments.
         for (j = 0; j < CONTESTANT_COUNT; j++)
         {
             if (eContestantStatus[j].nextTurnOrder == i)
@@ -5140,23 +5296,32 @@ void ApplyNextTurnOrder(void)
                 break;
             }
         }
+
         if (j == CONTESTANT_COUNT)
         {
+            // No contestant was assigned to this turn. Look for the unassigned contestant
+            // with the lowest turn order value.
+            //
+            // First, look for the first unassigned contestant.
             for (j = 0; j < CONTESTANT_COUNT; j++)
             {
-                if (isContestantOrdered[j] == FALSE && eContestantStatus[j].nextTurnOrder == CONTESTANT_NONE)
+                if (!isContestantOrdered[j] && eContestantStatus[j].nextTurnOrder == CONTESTANT_NONE)
                 {
                     nextContestant = j;
                     j++;
                     break;
                 }
             }
+
+            // Then, look for a better candidate, with a lower turn order value.
             for (; j < CONTESTANT_COUNT; j++)
             {
-                if (isContestantOrdered[j] == FALSE && eContestantStatus[j].nextTurnOrder == CONTESTANT_NONE
-                    && gContestantTurnOrder[nextContestant] > gContestantTurnOrder[j])
+                if (!isContestantOrdered[j] && eContestantStatus[j].nextTurnOrder == CONTESTANT_NONE
+                 && gContestantTurnOrder[nextContestant] > gContestantTurnOrder[j])
                     nextContestant = j;
             }
+
+            // Assign the contestant to this turn.
             newTurnOrder[nextContestant] = i;
             isContestantOrdered[nextContestant] = TRUE;
         }
@@ -5182,7 +5347,7 @@ static void SpriteCB_JudgeSpeechBubble(struct Sprite *sprite)
     }
 }
 
-void DoJudgeSpeechBubble(u8 symbolId)
+static void DoJudgeSpeechBubble(u8 symbolId)
 {
     u8 spriteId = eContest.judgeSpeechBubbleSpriteId;
 
@@ -5201,11 +5366,11 @@ void DoJudgeSpeechBubble(u8 symbolId)
         gSprites[spriteId].oam.tileNum = gSprites[spriteId].data[0] + 8;
         PlaySE(SE_SUCCESS);
         break;
-    case JUDGE_SYMBOL_NUMBER_ONE_UNUSED:
+    case JUDGE_SYMBOL_NUMBER_ONE_UNUSED: // Identical to JUDGE_SYMBOL_NUMBER_ONE
         gSprites[spriteId].oam.tileNum = gSprites[spriteId].data[0] + 12;
         PlaySE(SE_WARP_IN);
         break;
-    case JUDGE_SYMBOL_NUMBER_ONE:  // exactly the same as case 4
+    case JUDGE_SYMBOL_NUMBER_ONE:
         gSprites[spriteId].oam.tileNum = gSprites[spriteId].data[0] + 12;
         PlaySE(SE_WARP_IN);
         break;
@@ -5229,7 +5394,7 @@ void DoJudgeSpeechBubble(u8 symbolId)
     eContest.waitForJudgeSpeechBubble = TRUE;
 }
 
-void UpdateApplauseMeter(void)
+static void UpdateApplauseMeter(void)
 {
     s32 i;
 
@@ -5261,7 +5426,7 @@ s8 Contest_GetMoveExcitement(u16 move)
     return sContestExcitementTable[gSpecialVar_ContestCategory][gContestMoves[move].contestCategory];
 }
 
-// Launches crowd movement task, maybe
+// Flash the applause meter while it is full.
 static u8 StartApplauseOverflowAnimation(void)
 {
     u8 taskId = CreateTask(Task_ApplauseOverflowAnimation, 10);
@@ -5276,14 +5441,21 @@ static void Task_ApplauseOverflowAnimation(u8 taskId)
     if (++gTasks[taskId].data[0] == 1)
     {
         gTasks[taskId].data[0] = 0;
+
+        // Alternate between normal colors and white.
         if (gTasks[taskId].data[3] == 0)
             gTasks[taskId].data[4]++;
         else
             gTasks[taskId].data[4]--;
+
         BlendPalette(OBJ_PLTT_ID(gTasks[taskId].data[2]) + 8, 1, gTasks[taskId].data[4], RGB_WHITE);
+
+        // At the maximum or minimum blending, switch directions.
         if (gTasks[taskId].data[4] == 0 || gTasks[taskId].data[4] == 16)
         {
             gTasks[taskId].data[3] ^= 1;
+
+            // Continue the animation while the applause meter is full.
             if (eContest.applauseLevel < APPLAUSE_METER_SIZE)
             {
                 BlendPalette(OBJ_PLTT_ID(gTasks[taskId].data[2]) + 8, 1, 0, RGB_RED);
@@ -5293,7 +5465,7 @@ static void Task_ApplauseOverflowAnimation(u8 taskId)
     }
 }
 
-void SlideApplauseMeterIn(void)
+static void SlideApplauseMeterIn(void)
 {
     CreateTask(Task_SlideApplauseMeterIn, 10);
     gSprites[eContest.applauseMeterSpriteId].x2 = -70;
@@ -5317,7 +5489,7 @@ static void Task_SlideApplauseMeterIn(u8 taskId)
     }
 }
 
-void SlideApplauseMeterOut(void)
+static void SlideApplauseMeterOut(void)
 {
     if (gSprites[eContest.applauseMeterSpriteId].invisible == TRUE)
     {
@@ -5348,7 +5520,7 @@ static void Task_SlideApplauseMeterOut(u8 taskId)
     }
 }
 
-void ShowAndUpdateApplauseMeter(s8 unused)
+static void ShowAndUpdateApplauseMeter(s8 unused)
 {
     u8 taskId = CreateTask(Task_ShowAndUpdateApplauseMeter, 5);
 
@@ -5396,7 +5568,7 @@ static void UNUSED ShowApplauseMeterNoAnim(void)
     gSprites[eContest.applauseMeterSpriteId].invisible = TRUE;
 }
 
-void AnimateAudience(void)
+static void AnimateAudience(void)
 {
     CreateTask(Task_AnimateAudience, 15);
     eContest.animatingAudience = TRUE;
@@ -5451,7 +5623,7 @@ static void Task_AnimateAudience(u8 taskId)
 #define tTargetBlendCoeff data[3]
 #define tBlendDelay       data[10]
 
-void BlendAudienceBackground(s8 excitementDir, s8 blendDir)
+static void BlendAudienceBackground(s8 excitementDir, s8 blendDir)
 {
     u8 taskId = CreateTask(Task_BlendAudienceBackground, 10);
     u16 blendColor;
@@ -5463,11 +5635,13 @@ void BlendAudienceBackground(s8 excitementDir, s8 blendDir)
         blendColor = RGB(30, 27, 8);
         if (blendDir > 0)
         {
+            // Blend to yellow (amount depends on applause meter)
             blendCoeff = 0;
             targetBlendCoeff = eContest.applauseLevel * 3;
         }
         else
         {
+            // Blend back to original
             blendCoeff = eContest.applauseLevel * 3;
             targetBlendCoeff = 0;
         }
@@ -5477,11 +5651,13 @@ void BlendAudienceBackground(s8 excitementDir, s8 blendDir)
         blendColor = RGB_BLACK;
         if (blendDir > 0)
         {
+            // Blend to black
             blendCoeff = 0;
             targetBlendCoeff = 12;
         }
         else
         {
+            // Black back to original
             blendCoeff = 12;
             targetBlendCoeff = 0;
         }
@@ -5493,6 +5669,7 @@ void BlendAudienceBackground(s8 excitementDir, s8 blendDir)
     // Because this isn't set to TRUE here, the main task doesn't wait for the color blend
     // Unclear if this was intentional or not (perhaps waiting added too much delay). In any case it does nothing now
     eContest.waitForAudienceBlend = FALSE;
+
 }
 
 static void Task_BlendAudienceBackground(u8 taskId)
@@ -5504,8 +5681,10 @@ static void Task_BlendAudienceBackground(u8 taskId)
             gTasks[taskId].tBlendCoeff++;
         else
             gTasks[taskId].tBlendCoeff--;
-        BlendPalette(BG_PLTT_ID(1) + 1, 1, gTasks[taskId].tBlendCoeff, gTasks[taskId].tBlendColor);
+
+        BlendPalette(BG_PLTT_ID(1) + 1,  1, gTasks[taskId].tBlendCoeff, gTasks[taskId].tBlendColor);
         BlendPalette(BG_PLTT_ID(1) + 10, 1, gTasks[taskId].tBlendCoeff, gTasks[taskId].tBlendColor);
+
         if (gTasks[taskId].tBlendCoeff == gTasks[taskId].tTargetBlendCoeff)
         {
             DestroyTask(taskId);
@@ -5520,7 +5699,7 @@ static void Task_BlendAudienceBackground(u8 taskId)
 #undef tTargetBlendCoeff
 #undef tBlendDelay
 
-void ShowHideNextTurnGfx(bool8 show)
+static void ShowHideNextTurnGfx(bool8 show)
 {
     s32 i;
 
@@ -5550,7 +5729,7 @@ static const u8 *GetTurnOrderNumberGfx(u8 contestant)
         return gContestNextTurnNumbersGfx + eContestantStatus[contestant].nextTurnOrder * (2 * TILE_SIZE_4BPP);
 }
 
-void DrawUnnervedSymbols(void)
+static void DrawUnnervedSymbols(void)
 {
     s32 i;
 
@@ -5578,7 +5757,7 @@ bool8 IsContestantAllowedToCombo(u8 contestant)
         return TRUE;
 }
 
-void SetBgForCurtainDrop(void)
+static void SetBgForCurtainDrop(void)
 {
     s32 i;
 
@@ -5607,7 +5786,7 @@ void SetBgForCurtainDrop(void)
     ((vBgCnt *)&REG_BG1CNT)->screenSize = 2;
 }
 
-void UpdateContestantBoxOrder(void)
+static void UpdateContestantBoxOrder(void)
 {
     s32 i;
 
@@ -5629,7 +5808,7 @@ void UpdateContestantBoxOrder(void)
     }
 }
 
-void Task_StartDropCurtainAtRoundEnd(u8 taskId)
+static void Task_StartDropCurtainAtRoundEnd(u8 taskId)
 {
     gBattle_BG1_X = 0;
     gBattle_BG1_Y = DISPLAY_HEIGHT;
@@ -5641,7 +5820,7 @@ static void Task_UpdateCurtainDropAtRoundEnd(u8 taskId)
 {
     if ((s16)(gBattle_BG1_Y -= 7) < 0)
         gBattle_BG1_Y = 0;
-    if (gBattle_BG1_Y == 0)  // Why cast?
+    if (gBattle_BG1_Y == 0)
     {
         gTasks[taskId].data[0] = 0;
         gTasks[taskId].data[1] = 0;
@@ -5676,8 +5855,7 @@ static void Task_ResetForNextRound(u8 taskId)
             if (IsPlayerLinkLeader())
                 SetContestantStatusesForNextRound();
             taskId2 = CreateTask(Task_LinkContest_CommunicateAppealsState, 0);
-            SetTaskFuncWithFollowupFunc(
-                taskId2, Task_LinkContest_CommunicateAppealsState, Task_EndWaitForLink);
+            SetTaskFuncWithFollowupFunc(taskId2, Task_LinkContest_CommunicateAppealsState, Task_EndWaitForLink);
             ContestPrintLinkStandby();
             gTasks[taskId].data[0] = 2;
         }
@@ -5753,7 +5931,7 @@ static void Task_StartRaiseCurtainAtRoundEnd(u8 taskId)
 
 #define tAnimId data[0]
 
-void AnimateSliderHearts(u8 animId)
+static void AnimateSliderHearts(u8 animId)
 {
     s32 i;
     u8 taskId;
@@ -5794,7 +5972,7 @@ static void Task_WaitForSliderHeartAnim(u8 taskId)
 
 #undef tAnimId
 
-u16 SanitizeMove(u16 move)
+static u16 SanitizeMove(u16 move)
 {
     if (move >= MOVES_COUNT)
         move = MOVE_POUND;
@@ -5808,7 +5986,7 @@ static u16 SanitizeSpecies(u16 species)
     return species;
 }
 
-void SetMoveSpecificAnimData(u8 contestant)
+static void SetMoveSpecificAnimData(u8 contestant)
 {
     s32 i;
     u16 move = SanitizeMove(eContestantStatus[contestant].currMove);
@@ -5858,14 +6036,14 @@ void SetMoveSpecificAnimData(u8 contestant)
     SetBattleTargetSpritePosition();
 }
 
-void ClearMoveAnimData(UNUSED u8 contestant)
+static void ClearMoveAnimData(UNUSED u8 contestant)
 {
     memset(&gContestResources__moveAnim, 0, sizeof(gContestResources__moveAnim));
     if (eContest.moveAnimTurnCount != 0)
         eContest.moveAnimTurnCount--;
 }
 
-void SetMoveAnimAttackerData(u8 contestant)
+static void SetMoveAnimAttackerData(u8 contestant)
 {
     gContestResources__moveAnim.contestant = contestant;
     gContestResources__moveAnim.species = SanitizeSpecies(gContestMons[contestant].species);
@@ -5873,7 +6051,7 @@ void SetMoveAnimAttackerData(u8 contestant)
     gContestResources__moveAnim.otId = gContestMons[contestant].otId;
 }
 
-void CreateInvisibleBattleTargetSprite(void)
+static void CreateInvisibleBattleTargetSprite(void)
 {
     gBattlerSpriteIds[B_BATTLER_3] = CreateInvisibleSpriteWithCallback(SpriteCallbackDummy);
     InitSpriteAffineAnim(&gSprites[gBattlerSpriteIds[gBattlerTarget]]);
@@ -5891,7 +6069,7 @@ static void SetBattleTargetSpritePosition(void)
     sprite->invisible = TRUE;
 }
 
-void SetMoveTargetPosition(u16 move)
+static void SetMoveTargetPosition(u16 move)
 {
     switch (gBattleMoves[move].target)
     {
@@ -5963,6 +6141,7 @@ bool8 SaveContestWinner(u8 rank)
     }
     else
     {
+        // Set the most recent winner so the artist can show the player their painting
         gCurContestWinner.personality = gContestMons[i].personality;
         gCurContestWinner.trainerId = gContestMons[i].otId;
         gCurContestWinner.species = gContestMons[i].species;
