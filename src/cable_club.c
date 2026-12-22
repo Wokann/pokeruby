@@ -1,12 +1,10 @@
 #include "global.h"
-#include "cable_club.h"
+#include "main.h"
 #include "battle.h"
 #include "battle_main.h"
 #include "battle_records.h"
-#include "constants/songs.h"
-#include "constants/maps.h"
+#include "cable_club.h"
 #include "contest_util.h"
-#include "script_pokemon_util.h"
 #include "event_data.h"
 #include "field_message_box.h"
 #include "field_specials.h"
@@ -14,12 +12,12 @@
 #include "link.h"
 #include "load_save.h"
 #include "m4a.h"
-#include "main.h"
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
 #include "record_mixing.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "start_menu.h"
 #include "string_util.h"
@@ -28,30 +26,8 @@
 #include "text.h"
 #include "trade.h"
 #include "trainer_card.h"
-
-static void Task_LinkupStart(u8 taskId);
-static void Task_LinkupAwaitConnection(u8 taskId);
-static void Task_LinkupConfirmWhenReady(u8 taskId);
-static void Task_LinkupAwaitConfirmation(u8 taskId);
-static void Task_LinkupTryConfirmation(u8 taskId);
-static void Task_LinkupConfirm(u8 taskId);
-static void Task_LinkupExchangeDataWithLeader(u8 taskId);
-static void Task_LinkupCheckStatusAfterConfirm(u8 taskId);
-static void Task_LinkupAwaitTrainerCardData(u8 taskId);
-static void Task_StopLinkup(u8 taskId);
-static void Task_LinkupFailed(u8 taskId);
-static void Task_LinkupConnectionError(u8 taskId);
-static bool8 TryLinkTimeout(u8 taskId);
-static void Task_ValidateMixingGameLanguage(u8 taskId);
-static void Task_ReestablishLink(u8 taskId);
-static void Task_ReestablishLinkAwaitConnection(u8 taskId);
-static void Task_ReestablishLinkLeader(u8 taskId);
-static void Task_ReestablishLinkAwaitConfirmation(u8 taskId);
-static void CB2_ReturnFromCableClubBattle(void);
-static void CreateTask_StartWiredTrade(void);
-#if DEBUG
-static u8 Debug_GetLinkBlockReceivedFlags(void);
-#endif
+#include "constants/songs.h"
+#include "constants/maps.h"
 
 #ifdef GERMAN
 const u8 gText_BronzeCard[] = _("BRONZE");
@@ -80,13 +56,36 @@ const u8 gText_SilverCard[] = _("SILVER");
 const u8 gText_GoldCard[] = _("GOLD");
 #endif
 
-static const u8 *const sTrainerCardColorNames[] =
-{
+static const u8 *const sTrainerCardColorNames[] = {
     gText_BronzeCard,
     gText_CopperCard,
     gText_SilverCard,
-    gText_GoldCard,
+    gText_GoldCard
 };
+
+static void Task_LinkupStart(u8 taskId);
+static void Task_LinkupAwaitConnection(u8 taskId);
+static void Task_LinkupConfirmWhenReady(u8 taskId);
+static void Task_LinkupAwaitConfirmation(u8 taskId);
+static void Task_LinkupTryConfirmation(u8 taskId);
+static void Task_LinkupConfirm(u8 taskId);
+static void Task_LinkupExchangeDataWithLeader(u8 taskId);
+static void Task_LinkupCheckStatusAfterConfirm(u8 taskId);
+static void Task_LinkupAwaitTrainerCardData(u8 taskId);
+static void Task_StopLinkup(u8 taskId);
+static void Task_LinkupFailed(u8 taskId);
+static void Task_LinkupConnectionError(u8 taskId);
+static bool8 TryLinkTimeout(u8 taskId);
+static void Task_ValidateMixingGameLanguage(u8 taskId);
+static void Task_ReestablishLink(u8 taskId);
+static void Task_ReestablishLinkAwaitConnection(u8 taskId);
+static void Task_ReestablishLinkLeader(u8 taskId);
+static void Task_ReestablishLinkAwaitConfirmation(u8 taskId);
+static void CB2_ReturnFromCableClubBattle(void);
+static void CreateTask_StartWiredTrade(void);
+#if DEBUG
+static u8 Debug_GetLinkBlockReceivedFlags(void);
+#endif
 
 #if DEBUG
 #define tDebugLinkupTaskId         data[0]
@@ -151,6 +150,7 @@ void Task_DebugDisplayLinkTest(u8 taskId)
 #endif
 
 #define tState      data[0]
+
 
 #define tMinPlayers data[1]
 #define tMaxPlayers data[2]
@@ -844,6 +844,7 @@ void ExitLinkRoom(void)
     QueueExitLinkRoomKey();
 }
 
+// Note: gSpecialVar_0x8005 contains the id of the seat the player entered
 static void Task_EnterCableClubSeat(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -868,6 +869,7 @@ static void Task_EnterCableClubSeat(u8 taskId)
         case CABLE_SEAT_WAITING:
             break;
         case CABLE_SEAT_SUCCESS:
+            // Partners linked and ready, switch to relevant link function
             HideFieldMessageBox();
             task->tState = 0;
             SwitchTaskToFollowupFunc(taskId);
@@ -878,6 +880,7 @@ static void Task_EnterCableClubSeat(u8 taskId)
         }
         break;
     case 3:
+        // Exit, failure
         SetLinkWaitingForScript();
         HideFieldMessageBox();
         Menu_EraseScreen();
@@ -967,6 +970,8 @@ void Script_ShowLinkTrainerCard(void)
     ShowTrainerCardInLink(gSpecialVar_0x8006, CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
+// Returns FALSE if the player has no stars. Returns TRUE otherwise, and puts the name of the
+// color into gStringVar2.
 bool32 GetLinkTrainerCardColor(u8 linkPlayerIndex)
 {
     u32 numStars;
@@ -997,7 +1002,10 @@ void Task_WaitForLinkPlayerConnection(u8 taskId)
     }
 
     if (gReceivedRemoteLinkPlayers)
+    {
+        // Players connected, destroy task
         DestroyTask(taskId);
+    }
 }
 
 #undef tTimer
