@@ -1,16 +1,15 @@
 #include "global.h"
-#include "safari_zone.h"
 #include "battle.h"
 #include "event_data.h"
-#include "field_screen_effect.h"
 #include "field_player_avatar.h"
-#include "main.h"
 #include "overworld.h"
+#include "main.h"
 #include "pokeblock.h"
+#include "safari_zone.h"
 #include "script.h"
 #include "string_util.h"
-#include "text.h"
-#include "constants/battle.h"
+#include "constants/game_stat.h"
+#include "field_screen_effect.h"
 
 struct PokeblockFeeder
 {
@@ -23,17 +22,17 @@ struct PokeblockFeeder
 
 #define NUM_POKEBLOCK_FEEDERS 10
 
-static void ClearAllPokeblockFeeders(void);
-static void DecrementFeederStepCounters(void);
+extern const u8 SafariZone_EventScript_TimesUp[];
+extern const u8 SafariZone_EventScript_RetirePrompt[];
+extern const u8 SafariZone_EventScript_OutOfBallsMidBattle[];
+extern const u8 SafariZone_EventScript_OutOfBalls[];
 
 EWRAM_DATA u8 gNumSafariBalls = 0;
 EWRAM_DATA u16 gSafariZoneStepCounter = 0;
 EWRAM_DATA static struct PokeblockFeeder sPokeblockFeeders[NUM_POKEBLOCK_FEEDERS] = {0};
 
-extern const u8 SafariZone_EventScript_OutOfBallsMidBattle[];
-extern const u8 SafariZone_EventScript_RetirePrompt[];
-extern const u8 SafariZone_EventScript_TimesUp[];
-extern const u8 SafariZone_EventScript_OutOfBalls[];
+static void ClearAllPokeblockFeeders(void);
+static void DecrementFeederStepCounters(void);
 
 bool32 GetSafariZoneFlag(void)
 {
@@ -142,7 +141,7 @@ void GetPokeblockFeederInFront(void)
     gSpecialVar_Result = -1;
 }
 
-static void GetPokeblockFeederWithinRange(void)
+void GetPokeblockFeederWithinRange(void)
 {
     s16 x, y;
     u16 i;
@@ -153,7 +152,8 @@ static void GetPokeblockFeederWithinRange(void)
     {
         if (gSaveBlock1.location.mapNum == sPokeblockFeeders[i].mapNum)
         {
-            //Get absolute value of x and y distance from Pokeblock feeder on current map
+            // BUG: After the first feeder on this map, x and y hold distances
+            // from the previous check instead of the player coordinates.
             x -= sPokeblockFeeders[i].x;
             y -= sPokeblockFeeders[i].y;
             if (x < 0)
@@ -171,6 +171,7 @@ static void GetPokeblockFeederWithinRange(void)
     gSpecialVar_Result = -1;
 }
 
+// unused
 struct Pokeblock *SafariZoneGetPokeblockInFront(void)
 {
     GetPokeblockFeederInFront();
@@ -181,7 +182,6 @@ struct Pokeblock *SafariZoneGetPokeblockInFront(void)
         return &sPokeblockFeeders[gSpecialVar_Result].pokeblock;
 }
 
-
 struct Pokeblock *SafariZoneGetActivePokeblock(void)
 {
     GetPokeblockFeederWithinRange();
@@ -191,7 +191,6 @@ struct Pokeblock *SafariZoneGetActivePokeblock(void)
     else
         return &sPokeblockFeeders[gSpecialVar_Result].pokeblock;
 }
-
 
 void SafariZoneActivatePokeblockFeeder(u8 pkblId)
 {
@@ -205,7 +204,7 @@ void SafariZoneActivatePokeblockFeeder(u8 pkblId)
          && sPokeblockFeeders[i].x == 0
          && sPokeblockFeeders[i].y == 0)
         {
-            //Initialize Pokeblock feeder
+            // Initialize Pokeblock feeder
             GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
             sPokeblockFeeders[i].mapNum = gSaveBlock1.location.mapNum;
             sPokeblockFeeders[i].pokeblock = gSaveBlock1.pokeblocks[pkblId];
