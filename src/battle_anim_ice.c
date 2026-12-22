@@ -1,57 +1,61 @@
 #include "global.h"
+#include "battle_anim.h"
+#include "battle.h"
+#include "decompress.h"
 #include "field_weather.h"
 #include "graphics.h"
 #include "main.h"
-#include "trig.h"
-#include "battle_anim.h"
-#include "battle.h"
-#include "constants/battle.h"
-#include "task.h"
-#include "decompress.h"
 #include "palette.h"
 #include "random.h"
+#include "task.h"
+#include "trig.h"
+#include "constants/battle.h"
 
-static void AnimUnusedIceCrystalThrow(struct Sprite *sprite);
-static void AnimUnusedIceCrystalThrow_Step(struct Sprite *sprite);
-static void AnimIcePunchSwirlingParticle(struct Sprite *sprite);
-static void AnimIceBeamParticle(struct Sprite *sprite);
-static void AnimIceEffectParticle(struct Sprite *sprite);
-static void AnimFlickerIceEffectParticle(struct Sprite *sprite);
-static void AnimSwirlingSnowball(struct Sprite *sprite);
-static void AnimSwirlingSnowball_Step1(struct Sprite *sprite);
-static void AnimSwirlingSnowball_Step2(struct Sprite *sprite);
-static void AnimSwirlingSnowball_End(struct Sprite *sprite);
-static void AnimMoveParticleBeyondTarget(struct Sprite *sprite);
-static void AnimWiggleParticleTowardsTarget(struct Sprite *sprite);
-static void AnimWaveFromCenterOfTarget(struct Sprite *sprite);
-static void InitSwirlingFogAnim(struct Sprite *sprite);
-static void AnimSwirlingFogAnim(struct Sprite *sprite);
-static void AnimThrowMistBall(struct Sprite *sprite);
-static void InitPoisonGasCloudAnim(struct Sprite *sprite);
-static void MovePoisonGasCloud(struct Sprite *sprite);
-static void AnimHailBegin(struct Sprite *sprite);
-static void AnimHailContinue(struct Sprite *sprite);
-static void InitIceBallAnim(struct Sprite *sprite);
-static void AnimThrowIceBall(struct Sprite *sprite);
-static void InitIceBallParticle(struct Sprite *sprite);
-static void AnimIceBallParticle(struct Sprite *sprite);
-static void AnimTask_HazeScrollingFog_Step(u8 taskId);
-static void AnimTask_MistBallFog_Step(u8 taskId);
-static void AnimTask_Hail2(u8 taskId);
-static bool8 GenerateHailParticle(u8 hailStructId, u8 affineAnimNum, u8 taskId, u8 c);
+// Ice-type (and related) move battle animations.
 
 enum {
    HAILSTRUCTTYPE_NEGATIVE_POS_MOD = 0,
    HAILSTRUCTTYPE_POSITIVE_POS_MOD = 1,
    HAILSTRUCTTYPE_FIXED_POSITION   = 2,
 };
-struct HailStruct
-{
+
+// Hail: per-slot spawn rule. type + bPosition pick a battler or fixed screen coords;
+// x, y are fallbacks when that battler has no visible sprite.
+struct HailStruct {
     s32 x:10;
     s32 y:10;
     s32 bPosition:8;
     s32 type:4;
 };
+
+static void AnimUnusedIceCrystalThrow(struct Sprite *);
+static void AnimUnusedIceCrystalThrow_Step(struct Sprite *);
+static void AnimIcePunchSwirlingParticle(struct Sprite *);
+static void AnimIceBeamParticle(struct Sprite *);
+static void AnimIceEffectParticle(struct Sprite *);
+static void AnimFlickerIceEffectParticle(struct Sprite *);
+static void AnimSwirlingSnowball(struct Sprite *);
+static void AnimSwirlingSnowball_Step1(struct Sprite *);
+static void AnimSwirlingSnowball_Step2(struct Sprite *);
+static void AnimSwirlingSnowball_End(struct Sprite *);
+static void AnimMoveParticleBeyondTarget(struct Sprite *);
+static void AnimWiggleParticleTowardsTarget(struct Sprite *);
+static void AnimWaveFromCenterOfTarget(struct Sprite *);
+static void InitSwirlingFogAnim(struct Sprite *);
+static void AnimSwirlingFogAnim(struct Sprite *);
+static void AnimThrowMistBall(struct Sprite *);
+static void InitPoisonGasCloudAnim(struct Sprite *);
+static void MovePoisonGasCloud(struct Sprite *);
+static void AnimHailBegin(struct Sprite *);
+static void AnimHailContinue(struct Sprite *);
+static void InitIceBallAnim(struct Sprite *);
+static void AnimThrowIceBall(struct Sprite *);
+static void InitIceBallParticle(struct Sprite *);
+static void AnimIceBallParticle(struct Sprite *);
+static void AnimTask_HazeScrollingFog_Step(u8);
+static void AnimTask_MistBallFog_Step(u8);
+static void AnimTask_Hail2(u8);
+static bool8 GenerateHailParticle(u8 hailStructId, u8 affineAnimNum, u8 taskId, u8 c);
 
 static const union AnimCmd sAnim_Unused[] =
 {
@@ -114,6 +118,7 @@ static const union AnimCmd sAnim_SmallBubblePair[] =
     ANIMCMD_JUMP(0),
 };
 
+// Unused. Selects the first tile of the ice crystal sheet.
 static const union AnimCmd *const sAnims_IceCrystalLargeChunk[] =
 {
     sAnim_IceCrystalLargeChunk,
@@ -526,6 +531,7 @@ const struct SpriteTemplate gIceBallImpactShardSpriteTemplate =
     .callback = InitIceBallParticle,
 };
 
+// Unused
 static void AnimUnusedIceCrystalThrow(struct Sprite *sprite)
 {
     s16 targetX, targetY, attackerX, attackerY;
@@ -573,10 +579,10 @@ static void AnimUnusedIceCrystalThrow_Step(struct Sprite *sprite)
         sprite->data[6] += sprite->data[2];
         sprite->x2 = sprite->data[5];
         sprite->y2 = sprite->data[6];
-        sprite->x2 += Sin(sprite->data[7], sprite->data[3]); 
+        sprite->x2 += Sin(sprite->data[7], sprite->data[3]);
         sprite->y2 += Sin(sprite->data[7], sprite->data[3]);
         sprite->data[7] = (sprite->data[7] + sprite->data[4]) & 0xFF;
-        sprite->data[0] -= 1;
+        sprite->data[0]--;
     }
     else
     {
@@ -589,13 +595,13 @@ static void AnimUnusedIceCrystalThrow_Step(struct Sprite *sprite)
 static void AnimIcePunchSwirlingParticle(struct Sprite *sprite)
 {
     sprite->data[0] = gBattleAnimArgs[0];
-    sprite->data[1] = 60; 
-    sprite->data[2] = 9; 
-    sprite->data[3] = 30; 
+    sprite->data[1] = 60;
+    sprite->data[2] = 9;
+    sprite->data[3] = 30;
     sprite->data[4] = -512;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     sprite->callback = TranslateSpriteInGrowingCircle;
-    TranslateSpriteInGrowingCircle(sprite);
+    sprite->callback(sprite);
 }
 
 // Animates the ice particles in Ice Beam.
@@ -620,11 +626,11 @@ static void AnimIceBeamParticle(struct Sprite *sprite)
     sprite->callback = StartAnimLinearTranslation;
 }
 
-// Animates the ice crystals at the end of Ice Punch, Ice Beam, Tri Attack, 
+// Animates the ice crystals at the end of Ice Punch, Ice Beam, Tri Attack,
 // Weather Ball (Hail), Blizzard, and Powder Snow.
-// arg 0: target x offset
+// arg 0: target x offset (may be negated)
 // arg 1: target y offset
-// arg 2: ??? unknown boolean
+// arg 2: 0 = single target; non-zero = dual targets (average positions + args 0–1).
 static void AnimIceEffectParticle(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[2] == 0)
@@ -657,9 +663,9 @@ static void AnimFlickerIceEffectParticle(struct Sprite *sprite)
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
 // arg 2: target x offset
-// arg 3: target y offset
-// arg 4: particle speed
-// arg 5: multiple targets? (boolean)
+// arg 3: target y offset (single target only)
+// arg 4: particle speed (sub-pixel / fixed-point rate for InitAnimFastLinearTranslationWithSpeed)
+// arg 5: 0 = single target, non-zero = dual targets (average positions)
 static void AnimSwirlingSnowball(struct Sprite *sprite)
 {
     int i;
@@ -698,7 +704,8 @@ static void AnimSwirlingSnowball(struct Sprite *sprite)
         sprite->data[0] = 1;
         AnimFastTranslateLinear(sprite);
 
-        if ((u32)(sprite->x + sprite->x2 + 16) > DISPLAY_WIDTH + 32
+        if (sprite->x + sprite->x2 > DISPLAY_WIDTH + 16
+         || sprite->x + sprite->x2 < -16
          || sprite->y + sprite->y2 > DISPLAY_HEIGHT
          || sprite->y + sprite->y2 < -16)
             break;
@@ -706,8 +713,7 @@ static void AnimSwirlingSnowball(struct Sprite *sprite)
 
     sprite->x += sprite->x2;
     sprite->y += sprite->y2;
-    sprite->y2 = 0;
-    sprite->x2 = 0;
+    sprite->x2 = sprite->y2 = 0;
 
     for (i = 0; i < 8; i++)
         sprite->data[i] = tempDataHolder[i];
@@ -718,43 +724,40 @@ static void AnimSwirlingSnowball(struct Sprite *sprite)
 
 static void AnimSwirlingSnowball_Step1(struct Sprite *sprite)
 {
-    s16 tempVar;
+    s16 amplitude;
 
     sprite->x += sprite->x2;
     sprite->y += sprite->y2;
-    sprite->y2 = 0;
-    sprite->x2 = 0;
+    sprite->x2 = sprite->y2 = 0;
     sprite->data[0] = 128;
 
-    tempVar = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? 20 : -20;
+    amplitude = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? 20 : -20;
 
-    sprite->data[3] = Sin(sprite->data[0], tempVar);
+    sprite->data[3] = Sin(sprite->data[0], amplitude);
     sprite->data[4] = Cos(sprite->data[0], 0xF);
     sprite->data[5] = 0;
     sprite->callback = AnimSwirlingSnowball_Step2;
-    AnimSwirlingSnowball_Step2(sprite);
+    sprite->callback(sprite);
 }
 
 static void AnimSwirlingSnowball_Step2(struct Sprite *sprite)
 {
-    s16 tempVar;
-    tempVar = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? 20 : -20;
+    s16 amplitude;
+    amplitude = GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER ? 20 : -20;
 
     if (sprite->data[5] <= 31)
     {
-        sprite->x2 = Sin(sprite->data[0], tempVar) - sprite->data[3];
+        sprite->x2 = Sin(sprite->data[0], amplitude) - sprite->data[3];
         sprite->y2 = Cos(sprite->data[0], 15)      - sprite->data[4];
         sprite->data[0] = (sprite->data[0] + 16) & 0xFF;
-        sprite->data[5] += 1;
+        sprite->data[5]++;
     }
     else
     {
         sprite->x += sprite->x2;
         sprite->y += sprite->y2;
-        sprite->y2 = 0;
-        sprite->x2 = 0;
-        sprite->data[4] = 0;
-        sprite->data[3] = 0;
+        sprite->x2 = sprite->y2 = 0;
+        sprite->data[3] = sprite->data[4] = 0;
         sprite->callback = AnimSwirlingSnowball_End;
     }
 }
@@ -764,22 +767,24 @@ static void AnimSwirlingSnowball_End(struct Sprite *sprite)
     sprite->data[0] = 1;
     AnimFastTranslateLinear(sprite);
 
-    if ((u32)(sprite->x + sprite->x2 + 16) > DISPLAY_WIDTH + 32
+    if (sprite->x + sprite->x2 > DISPLAY_WIDTH + 16
+     || sprite->x + sprite->x2 < -16
      || sprite->y + sprite->y2 > 256
      || sprite->y + sprite->y2 < -16)
         DestroyAnimSprite(sprite);
 }
 
-// Moves particles towards the target mon and off the screen. Used to animate
-// the large snowballs in Blizzard and the small snowballs in Powder Snow.
+// Step backwards along the trajectory until the sprite is off-screen.
+// Restore the forward motion and add a vertical wobble as it travels past the target.
+// Used by Blizzard ice crystals and Powder Snow snowballs.
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
 // arg 2: target x offset
 // arg 3: target y offset
-// arg 4: speed
-// arg 5: wave amplitude
-// arg 6: wave frequency
-// arg 7: multiple targets? (boolean)
+// arg 4: speed (sub-pixel / fixed-point rate for InitAnimFastLinearTranslationWithSpeed)
+// arg 5: amplitude passed to Sin() for vertical wobble on y2 during the wiggle phase
+// arg 6: angle added to phase each frame (data[7] += arg6)
+// arg 7: 0 = single target, non-zero = dual targets (average positions)
 static void AnimMoveParticleBeyondTarget(struct Sprite *sprite)
 {
     int i;
@@ -818,7 +823,8 @@ static void AnimMoveParticleBeyondTarget(struct Sprite *sprite)
     {
         sprite->data[0] = 1;
         AnimFastTranslateLinear(sprite);
-        if ((u32)(sprite->x + sprite->x2 + 16) > DISPLAY_WIDTH + 32
+        if (sprite->x + sprite->x2 > DISPLAY_WIDTH + 16
+         || sprite->x + sprite->x2 < -16
          || sprite->y + sprite->y2 > DISPLAY_HEIGHT
          || sprite->y + sprite->y2 < -16)
             break;
@@ -826,8 +832,7 @@ static void AnimMoveParticleBeyondTarget(struct Sprite *sprite)
 
     sprite->x += sprite->x2;
     sprite->y += sprite->y2;
-    sprite->y2 = 0;
-    sprite->x2 = 0;
+    sprite->x2 = sprite->y2 = 0;
 
     for (i = 0; i < 8; i++)
         sprite->data[i] = tempDataHolder[i];
@@ -848,17 +853,18 @@ static void AnimWiggleParticleTowardsTarget(struct Sprite *sprite)
     sprite->data[7] = (sprite->data[7] + sprite->data[6]) & 0xFF;
     if (sprite->data[0] == 1)
     {
-        if ((u32)(sprite->x + sprite->x2 + 16) > DISPLAY_WIDTH + 32
+        if (sprite->x + sprite->x2 > DISPLAY_WIDTH + 16
+         || sprite->x + sprite->x2 < -16
          || sprite->y + sprite->y2 > DISPLAY_HEIGHT
          || sprite->y + sprite->y2 < -16)
             DestroyAnimSprite(sprite);
     }
 }
 
-// Animates the ice pilar wave used by Icy Wind.
-// arg 0: initial x pixel offset
-// arg 1: initial y pixel offset
-// arg 2: ??? unknown boolean
+// Rising ground ice spikes near the end of the Icy Wind move animation.
+// arg 0: x offset (may be negated)
+// arg 1: y offset
+// arg 2: 0 = single target (InitSpritePosToAnimTarget), non-zero = dual (average + offsets)
 static void AnimWaveFromCenterOfTarget(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
@@ -878,7 +884,7 @@ static void AnimWaveFromCenterOfTarget(struct Sprite *sprite)
             sprite->y += gBattleAnimArgs[1];
         }
 
-        sprite->data[0]++; 
+        sprite->data[0]++;
     }
     else
     {
@@ -887,18 +893,15 @@ static void AnimWaveFromCenterOfTarget(struct Sprite *sprite)
     }
 }
 
-// Animates the fog that swirls around the mon in Mist and Smog.
-// arg 0: initial x pixel offset
+// Mist / Smog: fog puffs wobble as they move and disappear when the translation ends.
+// arg 0: initial x pixel offset (from attacker or from target; which side is set by arg 4)
 // arg 1: initial y pixel offset
-// arg 2: change in y pixels per rotation
-// arg 3: duration
-// arg 4: animate on opponent? (boolean)
-// arg 5: ??? unknown boolean
+// arg 2: Y delta added to start Y to get the straight-move destination (end Y of that segment)
+// arg 3: number of frames for that straight move (counts down each frame)
+// arg 4: 0 = position from attacker, non-zero = position from target (defender)
+// arg 5: 0 = single target, non-zero = use averaged positions and double the wobble width in double battles
 static void InitSwirlingFogAnim(struct Sprite *sprite)
 {
-    s16 tempVar;
-    u8  battler;
-
     if (gBattleAnimArgs[4] == 0)
     {
         if (gBattleAnimArgs[5] == 0)
@@ -908,43 +911,41 @@ static void InitSwirlingFogAnim(struct Sprite *sprite)
         else
         {
             SetAverageBattlerPositions(gBattleAnimAttacker, FALSE, &sprite->x, &sprite->y);
-            if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER) 
+            if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
                 sprite->x -= gBattleAnimArgs[0];
-            else 
+            else
                 sprite->x += gBattleAnimArgs[0];
 
             sprite->y += gBattleAnimArgs[1];
         }
 
-        battler = gBattleAnimAttacker;
+        sprite->data[7] = gBattleAnimAttacker;
     }
-    else 
+    else
     {
         if (gBattleAnimArgs[5] == 0)
         {
             InitSpritePosToAnimTarget(sprite, FALSE);
         }
-        else 
+        else
         {
             SetAverageBattlerPositions(gBattleAnimTarget, FALSE, &sprite->x, &sprite->y);
             if (GetBattlerSide(gBattleAnimTarget) != B_SIDE_PLAYER)
                 sprite->x -= gBattleAnimArgs[0];
-            else 
+            else
                 sprite->x += gBattleAnimArgs[0];
 
             sprite->y += gBattleAnimArgs[1];
         }
 
-        battler = gBattleAnimTarget;
+        sprite->data[7] = gBattleAnimTarget;
     }
 
-    sprite->data[7] = battler;
-    if (gBattleAnimArgs[5] == 0 || !IsDoubleBattle()) 
-        tempVar = 0x20;
+    if (gBattleAnimArgs[5] == 0 || !IsDoubleBattle())
+        sprite->data[6] = 0x20;
     else
-        tempVar = 0x40;
+        sprite->data[6] = 0x40;
 
-    sprite->data[6] = tempVar;
     if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         sprite->y += 8;
 
@@ -958,7 +959,7 @@ static void InitSwirlingFogAnim(struct Sprite *sprite)
 
     sprite->data[5] = 64;
     sprite->callback = AnimSwirlingFogAnim;
-    AnimSwirlingFogAnim(sprite);
+    sprite->callback(sprite);
 }
 
 // Animates swirling fog initialized by InitSwirlingFogAnim.
@@ -969,8 +970,8 @@ static void AnimSwirlingFogAnim(struct Sprite *sprite)
         sprite->x2 += Sin(sprite->data[5], sprite->data[6]);
         sprite->y2 += Cos(sprite->data[5], -6);
 
-        if ((u16)(sprite->data[5] - 64) <= 0x7F)
-            sprite->oam.priority = GetBattlerSpriteBGPriority(sprite->data[7]); 
+        if (sprite->data[5] > 63 && sprite->data[5] < 192)
+            sprite->oam.priority = GetBattlerSpriteBGPriority(sprite->data[7]);
         else
             sprite->oam.priority = GetBattlerSpriteBGPriority(sprite->data[7]) + 1;
 
@@ -982,7 +983,7 @@ static void AnimSwirlingFogAnim(struct Sprite *sprite)
     }
 }
 
-// Fades mons to black and places foggy overlay in Haze.
+// Adds moving foggy overlay. Used by Haze.
 void AnimTask_HazeScrollingFog(u8 taskId)
 {
     struct BattleAnimBgData animBg;
@@ -1008,7 +1009,7 @@ void AnimTask_HazeScrollingFog(u8 taskId)
 
     if (IsContest())
         RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 0);
-    
+
     gTasks[taskId].func = AnimTask_HazeScrollingFog_Step;
 }
 
@@ -1074,16 +1075,18 @@ static void AnimTask_HazeScrollingFog_Step(u8 taskId)
         REG_BLDALPHA = BLDALPHA_BLEND(0, 0);
         REG_BG1CNT_BITFIELD.priority = 1;
         DestroyAnimVisualTask(taskId);
+        break;
     }
-} 
+}
 
-// Throws the ball in Mist Ball.
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
-// arg 2: targey x offset
+// arg 2: target x offset
 // arg 3: target y offset
 // arg 4: duration
-// arg 5: ??? unknown (seems to vibrate target mon somehow)
+// Mist Ball projectile: one frame sets start on the attacker, then TranslateAnimSpriteToTargetMonLocation
+// runs the move to the target. Args 0–5 are consumed there. Arg 5 packs two flags in one u16: low byte
+// picks which target Y coordinate is used; high byte picks whether attacker coords use mon pic offsets.
 static void AnimThrowMistBall(struct Sprite *sprite)
 {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
@@ -1099,7 +1102,7 @@ void AnimTask_MistBallFog(u8 taskId)
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
     REG_BG1CNT_BITFIELD.priority = 1;
-    REG_BG1CNT_BITFIELD.screenSize = 0; 
+    REG_BG1CNT_BITFIELD.screenSize = 0;
 
     if (!IsContest())
         REG_BG1CNT_BITFIELD.charBaseBlock = 1;
@@ -1178,18 +1181,18 @@ static void AnimTask_MistBallFog_Step(u8 taskId)
         REG_BLDALPHA = BLDALPHA_BLEND(0, 0);
         REG_BG1CNT_BITFIELD.priority = 1;
         DestroyAnimVisualTask(taskId);
+        break;
     }
 }
 
-// Initializes gas clouds in the Poison Gas animation.
-// arg 0: duration
-// arg 1: ? target x offset
-// arg 2: ? target y offset
-// arg 3: ? swirl start x
-// arg 4: ? swirl start y
-// arg 5: ??? unknown
-// arg 6: ??? unknown
-// arg 7: ??? unknown boolean
+// Poison Gas purple cloud: straight approach with wobble, then scripted phases in MovePoisonGasCloud.
+// arg 0: timer for first phase (decrements each frame until phase change)
+// arg 1: x offset from attacker start
+// arg 2: y offset from attacker start
+// arg 3: x offset added to target coords for the first InitAnimLinearTranslation endpoint
+// arg 4: y offset added to target coords for that endpoint
+// arg 5, arg 6: unused (values in the Poison Gas script are ignored here)
+// arg 7: 0 = target endpoint uses BATTLER_COORD_X / BATTLER_COORD_Y; non-zero uses X_2 / Y pic offset
 static void InitPoisonGasCloudAnim(struct Sprite *sprite)
 {
     sprite->data[0] = gBattleAnimArgs[0];
@@ -1205,7 +1208,7 @@ static void InitPoisonGasCloudAnim(struct Sprite *sprite)
         if ((sprite->data[7] & 0x8000) && GET_BATTLER_SIDE2(gBattleAnimAttacker) == B_SIDE_PLAYER)
             sprite->subpriority = gSprites[GetAnimBattlerSpriteId(ANIM_TARGET)].subpriority + 1;
 
-        sprite->data[6] = 1; 
+        sprite->data[6] = 1;
     }
 
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
@@ -1225,7 +1228,7 @@ static void InitPoisonGasCloudAnim(struct Sprite *sprite)
         sprite->data[3] = sprite->y + gBattleAnimArgs[2];
         sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + gBattleAnimArgs[4];
         sprite->data[7] |= GetBattlerSpriteBGPriority(gBattleAnimTarget) << 8;
-    } 
+    }
 
     if (IsContest())
     {
@@ -1237,17 +1240,13 @@ static void InitPoisonGasCloudAnim(struct Sprite *sprite)
     sprite->callback = MovePoisonGasCloud;
 }
 
-// Animates the gas clouds towards the target mon in Poison Gas.
 static void MovePoisonGasCloud(struct Sprite *sprite)
 {
-    int sine;
-
     switch (sprite->data[7] & 0xFF)
     {
     case 0:
         AnimTranslateLinear(sprite);
-        sine = gSineTable[sprite->data[5]];
-        sprite->x2 += sine >> 4;
+        sprite->x2 += Q_24_8_TO_INT(16 * gSineTable[sprite->data[5]]);
         if (sprite->data[6])
             sprite->data[5] = (sprite->data[5] - 8) & 0xFF;
         else
@@ -1271,17 +1270,15 @@ static void MovePoisonGasCloud(struct Sprite *sprite)
                 sprite->data[5] = 80;
 
             sprite->y2 = 0;
-            sine = gSineTable[sprite->data[5]];
-            sprite->x2 = sine >> 3;
+            sprite->x2 = Q_24_8_TO_INT(32 * gSineTable[sprite->data[5]]);
             sprite->data[5] = (sprite->data[5] + 2) & 0xFF;
             InitAnimLinearTranslation(sprite);
         }
         break;
     case 1:
         AnimTranslateLinear(sprite);
-        sine = gSineTable[sprite->data[5]];
-        sprite->x2 += sine >> 3;
-        sprite->y2 += (gSineTable[sprite->data[5] + 0x40] * -3) >> 8;
+        sprite->x2 += Q_24_8_TO_INT(32 * gSineTable[sprite->data[5]]);
+        sprite->y2 += Q_24_8_TO_INT(-3 * gSineTable[sprite->data[5] + 64]);
         if (gMain.inBattle)
         {
             u16 angleFromQuarterTurn = sprite->data[5] - 0x40;
@@ -1371,7 +1368,7 @@ static void AnimTask_Hail2(u8 taskId)
         {
             if (GenerateHailParticle(task->tHailStructId, task->tHailAffineAnimNum, taskId, 1))
                 task->tSpriteCount++;
-            
+
             if (++task->tHailAffineAnimNum == (int)ARRAY_COUNT(sAffineAnims_HailParticle))
             {
                 if (++task->tHailStructId == (int)ARRAY_COUNT(sHailCoordData))
@@ -1412,15 +1409,17 @@ static void AnimTask_Hail2(u8 taskId)
 #define sOwnerTaskId       data[6]
 #define sOwnerTaskSpriteCountField data[7]
 
+// hailStructId: index into sHailCoordData. affineAnimNum: hail affine variant.
+// taskId: owner AnimTask_Hail2. c: gTasks[taskId].data[] index (e.g. tSpriteCount) for sprite bookkeeping.
+// Returns TRUE if sprite created.
 static bool8 GenerateHailParticle(u8 hailStructId, u8 affineAnimNum, u8 taskId, u8 c)
 {
     u8 id;
     s16 battlerX, battlerY;
     s16 spriteX;
     bool8 shouldSpawnImpactEffect = FALSE;
-    s8 type = sHailCoordData[hailStructId].type;
 
-    if (type != HAILSTRUCTTYPE_FIXED_POSITION)
+    if (sHailCoordData[hailStructId].type != HAILSTRUCTTYPE_FIXED_POSITION)
     {
         id = GetBattlerAtPosition(sHailCoordData[hailStructId].bPosition);
         if (IsBattlerSpriteVisible(id))
@@ -1428,7 +1427,7 @@ static bool8 GenerateHailParticle(u8 hailStructId, u8 affineAnimNum, u8 taskId, 
             shouldSpawnImpactEffect = TRUE;
             battlerX = GetBattlerSpriteCoord(id, BATTLER_COORD_X_2);
             battlerY = GetBattlerSpriteCoord(id, BATTLER_COORD_Y_PIC_OFFSET);
-            switch (type)
+            switch (sHailCoordData[hailStructId].type)
             {
             case HAILSTRUCTTYPE_NEGATIVE_POS_MOD:
                 battlerX -= GetBattlerSpriteCoordAttr(id, BATTLER_COORD_ATTR_WIDTH) / 6;
@@ -1442,14 +1441,14 @@ static bool8 GenerateHailParticle(u8 hailStructId, u8 affineAnimNum, u8 taskId, 
         }
         else
         {
-            battlerX = (sHailCoordData[hailStructId].x);
-            battlerY = (sHailCoordData[hailStructId].y);
+            battlerX = sHailCoordData[hailStructId].x;
+            battlerY = sHailCoordData[hailStructId].y;
         }
     }
     else
     {
-        battlerX = (sHailCoordData[hailStructId].x);
-        battlerY = (sHailCoordData[hailStructId].y);
+        battlerX = sHailCoordData[hailStructId].x;
+        battlerY = sHailCoordData[hailStructId].y;
     }
     spriteX = battlerX - ((battlerY + 8) / 2);
     id = CreateSprite(&gHailParticleSpriteTemplate, spriteX, -8, 18);
@@ -1457,23 +1456,19 @@ static bool8 GenerateHailParticle(u8 hailStructId, u8 affineAnimNum, u8 taskId, 
     {
         return FALSE;
     }
-    else
-    {
-        StartSpriteAffineAnim(&gSprites[id], affineAnimNum);
-        gSprites[id].sSpawnImpactEffect = shouldSpawnImpactEffect;
-        gSprites[id].sTargetX = battlerX;
-        gSprites[id].sTargetY = battlerY;
-        gSprites[id].sAffineAnimNum = affineAnimNum;
-        gSprites[id].sOwnerTaskId = taskId;
-        gSprites[id].sOwnerTaskSpriteCountField = c;
-        return TRUE;
-    }
+
+    StartSpriteAffineAnim(&gSprites[id], affineAnimNum);
+    gSprites[id].sSpawnImpactEffect = shouldSpawnImpactEffect;
+    gSprites[id].sTargetX           = battlerX;
+    gSprites[id].sTargetY           = battlerY;
+    gSprites[id].sAffineAnimNum     = affineAnimNum;
+    gSprites[id].sOwnerTaskId       = taskId;
+    gSprites[id].sOwnerTaskSpriteCountField = c;
+    return TRUE;
 }
 
 static void AnimHailBegin(struct Sprite *sprite)
 {
-    u8 spriteId;
-
     sprite->x += 4;
     sprite->y += 8;
 
@@ -1482,12 +1477,14 @@ static void AnimHailBegin(struct Sprite *sprite)
 
     if (sprite->sSpawnImpactEffect == TRUE && sprite->sAffineAnimNum == 0)
     {
-        spriteId = CreateSprite(&gIceCrystalHitLargeSpriteTemplate,
+        sprite->data[0] = CreateSprite(&gIceCrystalHitLargeSpriteTemplate,
                                 sprite->sTargetX, sprite->sTargetY, sprite->subpriority);
 
-        sprite->data[0] = spriteId;
-        if (spriteId != MAX_SPRITES)
+        if (sprite->data[0] != MAX_SPRITES)
         {
+            // The sprite template we're using is shared amongst a few other 
+            // places, which make the sprite flicker. That's not what we want 
+            // here, though. Override the callback.
             gSprites[sprite->data[0]].callback = AnimHailContinue;
             gSprites[sprite->data[0]].sOwnerTaskId = sprite->sOwnerTaskId;
             gSprites[sprite->data[0]].sOwnerTaskSpriteCountField = sprite->sOwnerTaskSpriteCountField;
@@ -1571,19 +1568,19 @@ static void AnimThrowIceBall(struct Sprite *sprite)
 // Initializes the particles that scatter at the end of the Ice Ball animation.
 static void InitIceBallParticle(struct Sprite *sprite)
 {
-    s16 randA, randB;
+    s16 xOffset, yOffset;
 
     sprite->oam.tileNum += 8;
     InitSpritePosToAnimTarget(sprite, TRUE);
 
-    randA = (Random() & 0xFF) + 256;
-    randB = Random() & 0x1FF;
+    xOffset = (Random() & 0xFF) + 256;
+    yOffset = Random() & 0x1FF;
 
-    if (randB > 0xFF)
-        randB = 256 - randB;
+    if (yOffset >= 256)
+        yOffset = 256 - yOffset;
 
-    sprite->data[1] = randA;
-    sprite->data[2] = randB;
+    sprite->data[1] = xOffset;
+    sprite->data[2] = yOffset;
     sprite->callback = AnimIceBallParticle;
 }
 
