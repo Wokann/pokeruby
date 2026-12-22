@@ -1,51 +1,47 @@
 #include "global.h"
-#include "item.h"
 #include "new_game.h"
-#include "battle_records.h"
+#include "random.h"
+#include "pokemon.h"
+#include "roamer.h"
+#include "pokemon_size_record.h"
+#include "script.h"
+#include "script_pokemon_util.h"
+#include "lottery_corner.h"
+#include "play_time.h"
+#include "mauville_old_man.h"
+#include "pokeblock.h"
+#include "dewford_trend.h"
 #include "berry.h"
 #include "clock.h"
-#include "constants/maps.h"
-#include "constants/species.h"
-#include "contest.h"
-#include "script_pokemon_util.h"
-#include "decoration_inventory.h"
-#include "dewford_trend.h"
+#include "rtc.h"
 #include "easy_chat.h"
 #include "event_data.h"
-#include "field_specials.h"
-#include "item_menu.h"
-#include "lottery_corner.h"
-#include "mail.h"
-#include "mauville_old_man.h"
-#include "overworld.h"
-#include "play_time.h"
-#include "player_pc.h"
-#include "pokemon.h"
-#include "pokeblock.h"
-#include "pokedex.h"
-#include "pokemon_size_record.h"
-#include "pokemon_storage_system.h"
-#include "random.h"
-#include "roamer.h"
-#include "rtc.h"
-#include "save.h"
-#include "script.h"
-#include "secret_base.h"
-#include "start_menu.h"
-#include "text.h"
 #include "tv.h"
+#include "text.h"
+#include "overworld.h"
+#include "mail.h"
+#include "battle_records.h"
+#include "item.h"
+#include "pokedex.h"
+#include "save.h"
+#include "contest.h"
+#include "item_menu.h"
+#include "start_menu.h"
+#include "pokemon_storage_system.h"
+#include "decoration_inventory.h"
+#include "secret_base.h"
+#include "player_pc.h"
+#include "field_specials.h"
 #include "constants/items.h"
+#include "constants/maps.h"
+#include "constants/species.h"
 
-static void InitPlayerTrainerId(void);
-static void SetDefaultOptions(void);
-static void ClearPokedexFlags(void);
+extern const u8 EventScript_ResetAllMapFlags[];
+
 static void WarpToTruck(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA u8 gIsDebugMode = FALSE;
-
-
-extern const u8 EventScript_ResetAllMapFlags[];
 
 static const struct ContestWinner sContestWinnerPicDummy =
 {
@@ -84,7 +80,8 @@ void CopyTrainerId(u8 *dst, u8 *src)
 
 static void InitPlayerTrainerId(void)
 {
-    SetTrainerId((Random() << 16) | Random(), gSaveBlock2.playerTrainerId);
+    u32 trainerId = (Random() << 16) | Random();
+    SetTrainerId(trainerId, gSaveBlock2.playerTrainerId);
 }
 
 // L=A isnt set here for some reason.
@@ -112,8 +109,8 @@ void ClearAllContestWinnerPics(void)
     ClearContestWinnerPicsInContestHall();
 
     // Clear Museum paintings
-    for (i = 0; i < NUM_CONTEST_WINNERS - MUSEUM_CONTEST_WINNERS_START; i++)
-        gSaveBlock1.contestWinners[MUSEUM_CONTEST_WINNERS_START + i] = sContestWinnerPicDummy;
+    for (i = MUSEUM_CONTEST_WINNERS_START; i < NUM_CONTEST_WINNERS; i++)
+        gSaveBlock1.contestWinners[i] = sContestWinnerPicDummy;
 }
 
 void ZeroBattleTowerData(void)
