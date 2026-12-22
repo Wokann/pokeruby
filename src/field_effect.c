@@ -6,12 +6,12 @@
 #include "field_camera.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
-#include "fldeff.h"
 #include "field_effect_helpers.h"
-#include "field_screen_effect.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "field_weather.h"
 #include "fieldmap.h"
+#include "fldeff.h"
 #include "main.h"
 #include "menu.h"
 #include "metatile_behavior.h"
@@ -26,15 +26,17 @@
 #include "text.h"
 #include "trig.h"
 #include "util.h"
+#include "constants/field_effects.h"
 #include "constants/event_object_movement.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
-#include "constants/field_effects.h"
 #include "constants/songs.h"
 
 #define subsprite_table(ptr) {.subsprites = ptr, .subspriteCount = (sizeof ptr) / (sizeof(struct Subsprite))}
 
 EWRAM_DATA s32 gFieldEffectArguments[8] = {0};
+
+// Static function declarations
 
 static void Task_PokecenterHeal(u8 taskId);
 static void PokecenterHealEffect_Init(struct Task *task);
@@ -197,8 +199,11 @@ static void FlyInFieldEffect_BirdReturnToBall(struct Task *task);
 static void FlyInFieldEffect_WaitBirdReturn(struct Task *task);
 static void FlyInFieldEffect_End(struct Task *task);
 
+// Static RAM declarations
+
 static u8 sActiveList[32];
 
+// External declarations
 extern u8 *gFieldEffectScriptPointers[];
 
 static const u32 sNewGameBirch_Gfx[] = INCGFX_U32("graphics/birch_speech/birch.png", ".4bpp");
@@ -211,17 +216,18 @@ static const u32 sHofMonitorBig_Gfx[] = INCGFX_U32("graphics/field_effects/pics/
 static const u8 sHofMonitorSmall_Gfx[] = INCGFX_U8("graphics/field_effects/pics/hof_monitor_small.png", ".4bpp");
 static const u16 sHofMonitor_Pal[16] = INCGFX_U16("graphics/field_effects/palettes/hof_monitor.pal", ".gbapal");
 
-// Graphics for the lights streaking past your Pokemon when it uses a field move.
+// Graphics for the lights streaking past your Pokémon when it uses a field move.
 static const u32 sFieldMoveStreaksOutdoors_Gfx[] = INCGFX_U32("graphics/field_effects/pics/field_move_streaks.png", ".4bpp");
 static const u16 sFieldMoveStreaksOutdoors_Pal[16] = INCGFX_U16("graphics/field_effects/pics/field_move_streaks.png", ".gbapal");
 static const u16 sFieldMoveStreaksOutdoors_Tilemap[320] = INCBIN_U16("graphics/field_effects/pics/field_move_streaks.bin");
 
-// The following light streaks effect is used when the map is indoors.
+// The following light streaks effect is used when the map is indoors
 static const u32 sFieldMoveStreaksIndoors_Gfx[] = INCGFX_U32("graphics/field_effects/pics/field_move_streaks_indoors.png", ".4bpp");
 static const u16 sFieldMoveStreaksIndoors_Pal[16] = INCGFX_U16("graphics/field_effects/pics/field_move_streaks_indoors.png", ".gbapal");
 static const u16 sFieldMoveStreaksIndoors_Tilemap[320] = INCBIN_U16("graphics/field_effects/pics/field_move_streaks_indoors.bin");
 
-bool8 (*const gFieldEffectScriptFuncs[])(u8 **, u32 *) = {
+bool8 (*const gFieldEffectScriptFuncs[])(u8 **, u32 *) =
+{
     FieldEffectCmd_loadtiles,
     FieldEffectCmd_loadfadedpal,
     FieldEffectCmd_loadpal,
@@ -351,9 +357,14 @@ static const struct SpriteFrameImage sPicTable_HofMonitorBig[] =
 
 static const struct SpriteFrameImage sPicTable_HofMonitorSmall[] =
 {
-    {.data = sHofMonitorSmall_Gfx, .size = 0x200} // the macro breaks down here
+    {.data = sHofMonitorSmall_Gfx, .size = 0x200} // obj_frame_tiles would use the 0x100-byte image size.
 };
 
+/*
+[0_][] <-1    24x16
+[2 ][] <-3
+   ^-- Origin
+*/
 static const struct Subsprite sSubsprites_PokecenterMonitor[] =
 {
     {
@@ -392,6 +403,11 @@ static const struct Subsprite sSubsprites_PokecenterMonitor[] =
 
 static const struct SubspriteTable sSubspriteTable_PokecenterMonitor = subsprite_table(sSubsprites_PokecenterMonitor);
 
+/*
+[0_____][1_____]    64x16
+[2     ][3     ]
+        ^-- Origin
+*/
 static const struct Subsprite sSubsprites_HofMonitorBig[] =
 {
     {
@@ -449,6 +465,7 @@ static const union AnimCmd sAnim_Flicker[] =
     ANIMCMD_END
 };
 
+// Flicker on and off, for the Pokéballs / monitors during the PokéCenter heal effect
 static const union AnimCmd *const sAnims_Flicker[] =
 {
     sAnim_Static,
@@ -867,7 +884,7 @@ u8 CreateMonSprite_FieldMove(u16 species, u32 otId, u32 personality, s16 x, s16 
 {
     const struct CompressedSpritePalette *spritePalette;
 
-    HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gMonSpriteGfxPtrs[3] /* this is actually u8* or something, pointing to ewram */, gMonSpriteGfxPtrs[3], species, personality);
+    HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gMonSpriteGfxPtrs[3], gMonSpriteGfxPtrs[3], species, personality);
     spritePalette = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
     LoadCompressedSpritePalette(spritePalette);
     SetMultiuseSpriteTemplateToPokemon(species, 3);
@@ -930,6 +947,7 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 }
 
 
+// Task data for Task_PokecenterHeal and Task_HallOfFameRecord
 #define tState           data[0]
 #define tNumMons         data[1]
 #define tFirstBallX      data[2]
@@ -939,12 +957,16 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 #define tBallSpriteId    data[6]
 #define tMonitorSpriteId data[7]
 #define tStartHofFlash   data[15]
+
+// Sprite data for SpriteCB_PokeballGlowEffect
 #define sState      data[0]
 #define sTimer      data[1]
 #define sCounter    data[2]
 #define sPlayHealSe data[5]
 #define sNumMons    data[6]
 #define sSpriteId   data[7]
+
+// Sprite data for SpriteCB_PokeballGlow
 #define sEffectSpriteId data[0]
 
 bool8 FldEff_PokecenterHeal(void)
@@ -1041,7 +1063,7 @@ static void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task)
 {
     if (gSprites[task->tBallSpriteId].sState > 1)
     {
-        task->tStartHofFlash++; // was this ever initialized? is this ever used?
+        task->tStartHofFlash++; // Signal SpriteCB_HallOfFameMonitor after all balls are placed.
         task->tState++;
     }
 }
@@ -1191,6 +1213,7 @@ static void PokeballGlowEffect_WaitForSound(struct Sprite *sprite)
 
 static void PokeballGlowEffect_Idle(struct Sprite *sprite)
 {
+    // Idle until destroyed
 }
 
 static void SpriteCB_PokeballGlow(struct Sprite *sprite)
@@ -1234,7 +1257,8 @@ static void CreateHofMonitorSprite(s16 taskId, s16 x, s16 y, bool8 isSmallMonito
     {
         spriteId = CreateSpriteAtEnd(&sSpriteTemplate_HofMonitorBig, x, y, 0);
         SetSubspriteTables(&gSprites[spriteId], &sSubspriteTable_HofMonitorBig);
-    } else
+    }
+    else
     {
         spriteId = CreateSpriteAtEnd(&sSpriteTemplate_HofMonitorSmall, x, y, 0);
     }
@@ -1537,7 +1561,7 @@ static bool8 EscalatorWarpOut_WaitForPlayer(struct Task *task)
         task->data[3] = 0;
         if ((u8)task->tGoingUp == FALSE)
         {
-            task->tState = 4;
+            task->tState = 4; // jump to EscalatorWarpOut_Down_Ride
         }
         PlaySE(SE_ESCALATOR);
     }
@@ -1658,12 +1682,16 @@ static bool8 EscalatorWarpIn_Init(struct Task *task)
     behavior = MapGridGetMetatileBehaviorAt(x, y);
     task->tState++;
     task->data[1] = 16;
+
     if (behavior == MB_DOWN_ESCALATOR)
     {
+        // If dest is down escalator tile, player is riding up
         behavior = TRUE;
-        task->tState = 3;
-    } else
+        task->tState = 3; // jump to EscalatorWarpIn_Up_Init
+    }
+    else // MB_UP_ESCALATOR
     {
+        // If dest is up escalator tile, player is riding down
         behavior = FALSE;
     }
     StartEscalator(behavior);
@@ -1871,6 +1899,8 @@ static bool8 DiveFieldEffect_TryWarp(struct Task *task)
 {
     struct MapPosition mapPosition;
     PlayerGetDestCoords(&mapPosition.x, &mapPosition.y);
+
+    // Wait for show mon first
     if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     {
         TryDoDiveWarp(&mapPosition, gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior);
@@ -1940,7 +1970,8 @@ static bool8 LavaridgeGymB1FWarpEffect_Rise(struct Task *task, struct ObjectEven
         {
             task->data[1] <<= 1;
         }
-    } else if (!(task->data[2] & 4) && (task->data[1] > 0))
+    }
+    else if (!(task->data[2] & 4) && (task->data[1] > 0))
     {
         task->data[1] >>= 1;
     }
@@ -1954,7 +1985,8 @@ static bool8 LavaridgeGymB1FWarpEffect_Rise(struct Task *task, struct ObjectEven
             {
                 task->data[3]++;
             }
-        } else
+        }
+        else
         {
             task->data[4] = 1;
         }
@@ -2058,6 +2090,7 @@ static bool8 LavaridgeGymB1FWarpExitEffect_End(struct Task *task, struct ObjectE
     return FALSE;
 }
 
+// For the ash effect when jumping off the Lavaridge Gym B1F warp tiles
 u8 FldEff_AshLaunch(void)
 {
     u8 spriteId;
@@ -2107,7 +2140,8 @@ static bool8 LavaridgeGym1FWarpEffect_AshPuff(struct Task *task, struct ObjectEv
             gFieldEffectArguments[3] = sprite->oam.priority;
             task->data[1] = FieldEffectStart(FLDEFF_ASH_PUFF);
             task->data[0]++;
-        } else
+        }
+        else
         {
             task->data[1]++;
             ObjectEventSetHeldMovement(objectEvent, GetWalkInPlaceFasterMovementAction(objectEvent->facingDirection));
@@ -2151,6 +2185,7 @@ static bool8 LavaridgeGym1FWarpEffect_Warp(struct Task *task, struct ObjectEvent
     return FALSE;
 }
 
+// For the ash effect when a trainer pops out of ash, or when the player enters/exits a warp in Lavaridge Gym 1F
 u8 FldEff_AshPuff(void)
 {
     u8 spriteId;
@@ -2430,7 +2465,8 @@ static void TeleportWarpInFieldEffect_SpinEnter(struct Task *task)
             objectEvent->triggerGroundEffectsOnMove = TRUE;
             sprite->subspriteMode = task->data[14];
         }
-    } else
+    }
+    else
     {
         sprite->oam.priority = 1;
         if (sprite->subspriteMode != SUBSPRITES_OFF)
@@ -2475,6 +2511,7 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
 }
 
 
+// Task data for Task_FieldMoveShowMonOutdoors
 #define tState       data[0]
 #define tWinHoriz    data[1]
 #define tWinVert     data[2]
@@ -2483,10 +2520,16 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
 #define tBgHoriz     data[5]
 #define tBgVert      data[6]
 #define tMonSpriteId data[15]
+
+// Sprite data for field move mon sprite
 #define sSpecies       data[0]
 #define sOnscreenTimer data[1]
 #define sSlidOffscreen data[7]
 
+// There are two variants (outdoor/indoor) of the "show mon for a field move" effect
+// Outdoor has a black background with thick white streaks and appears from the right by stretching vertically and horizontally
+// Indoor has blue background with thin white streaks and appears from the left by stretching horizontally
+// For both the background streaks move to the right, and the mon sprite enters from the right and exits left
 bool8 FldEff_FieldMoveShowMon(void)
 {
     u8 taskId;
@@ -2667,6 +2710,22 @@ static void LoadFieldMoveOutdoorStreaksTilemap(u16 offs)
     }
 }
 
+#undef tState
+#undef tWinHoriz
+#undef tWinVert
+#undef tWinIn
+#undef tWinOut
+#undef tBgHoriz
+#undef tBgVert
+#undef tMonSpriteId
+
+// Task data for Task_FieldMoveShowMonIndoors
+#define tState       data[0]
+#define tBgHoriz     data[1]
+#define tBgVert      data[2]
+#define tBgOffsetIdx data[3]
+#define tBgOffset    data[4]
+#define tMonSpriteId data[15]
 
 static void (*const sFieldMoveShowMonIndoorsEffectFuncs[])(struct Task *) = {
     FieldMoveShowMonIndoorsEffect_Init,
@@ -2677,21 +2736,6 @@ static void (*const sFieldMoveShowMonIndoorsEffectFuncs[])(struct Task *) = {
     FieldMoveShowMonIndoorsEffect_SlideBannerOff,
     FieldMoveShowMonIndoorsEffect_End,
 };
-
-#undef tState
-#undef tWinHoriz
-#undef tWinVert
-#undef tWinIn
-#undef tWinOut
-#undef tBgHoriz
-#undef tBgVert
-#undef tMonSpriteId
-#define tState       data[0]
-#define tBgHoriz     data[1]
-#define tBgVert      data[2]
-#define tBgOffsetIdx data[3]
-#define tBgOffset    data[4]
-#define tMonSpriteId data[15]
 
 static void Task_FieldMoveShowMonIndoors(u8 taskId)
 {
@@ -3037,11 +3081,14 @@ static void SpriteCB_NPCFlyOut(struct Sprite *sprite)
 }
 
 
+// Task data for Task_FlyOut/FlyIn
 #define tState          data[0]
 #define tMonId          data[1]
 #define tBirdSpriteId   data[1] //re-used
 #define tTimer          data[2]
 #define tAvatarFlags    data[15]
+
+// Sprite data for the fly bird
 #define sPlayerSpriteId data[6]
 #define sAnimCompleted  data[7]
 
@@ -3332,7 +3379,7 @@ static void SpriteCB_FlyBirdReturnToBall(struct Sprite *sprite)
 
 static void StartFlyBirdReturnToBall(u8 spriteId)
 {
-    StartFlyBirdSwoopDown(spriteId);
+    StartFlyBirdSwoopDown(spriteId); // Reuse the swoop setup, then replace its callback.
     gSprites[spriteId].callback = SpriteCB_FlyBirdReturnToBall;
 }
 
