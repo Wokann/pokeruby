@@ -1,45 +1,45 @@
 #include "global.h"
-#include "battle_setup.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "battle_main.h"
 #include "battle_transition.h"
+#include "main.h"
+#include "task.h"
+#include "safari_zone.h"
+#include "script.h"
+#include "event_data.h"
+#include "metatile_behavior.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
+#include "random.h"
+#include "starter_choose.h"
+#include "script_pokemon_util.h"
+#include "palette.h"
+#include "event_object_movement.h"
+#include "event_scripts.h"
+#include "field_message_box.h"
+#include "sound.h"
+#include "strings.h"
+#include "text.h"
+#include "secret_base.h"
+#include "string_util.h"
+#include "overworld.h"
+#include "field_weather.h"
+#include "fldeff_misc.h"
+#include "field_control_avatar.h"
+#include "field_screen_effect.h"
+#include "data.h"
 #include "constants/battle_setup.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
+#include "constants/songs.h"
+#include "constants/species.h"
 #include "constants/map_types.h"
 #include "constants/maps.h"
 #include "constants/opponents.h"
-#include "constants/songs.h"
-#include "constants/species.h"
+#include "constants/trainers.h"
 #include "constants/weather.h"
 #include "constants/rgb.h"
-#include "script_pokemon_util.h"
-#include "data.h"
-#include "event_data.h"
-#include "event_object_movement.h"
-#include "event_scripts.h"
-#include "field_control_avatar.h"
-#include "field_screen_effect.h"
-#include "field_message_box.h"
-#include "field_player_avatar.h"
-#include "field_weather.h"
-#include "fieldmap.h"
-#include "fldeff_misc.h"
-#include "main.h"
-#include "metatile_behavior.h"
-#include "overworld.h"
-#include "palette.h"
-#include "random.h"
-#include "safari_zone.h"
-#include "script.h"
-#include "secret_base.h"
-#include "sound.h"
-#include "starter_choose.h"
-#include "string_util.h"
-#include "strings.h"
-#include "task.h"
-#include "text.h"
-#include "constants/trainers.h"
 
 enum {
     TRANSITION_TYPE_NORMAL,
@@ -64,8 +64,9 @@ struct TrainerBattleParameter
     u8 ptrType;
 };
 
-static void DoStandardWildBattle(void);
+// this file's functions
 static void DoSafariBattle(void);
+static void DoStandardWildBattle(void);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static u8 GetWildBattleTransition(void);
@@ -73,12 +74,12 @@ static u8 GetTrainerBattleTransition(void);
 static void CB2_GiveStarter(void);
 static void CB2_StartFirstBattle(void);
 static void CB2_EndFirstBattle(void);
-static bool32 IsPlayerDefeated(u32 battleOutcome);
 static void CB2_EndTrainerBattle(void);
-static const u8 *GetIntroSpeechOfApproachingTrainer(void);
-static const u8 *GetTrainerCantBattleSpeech(void);
+static bool32 IsPlayerDefeated(u32 battleOutcome);
 static u16 GetRematchTrainerId(u16 trainerId);
 static void HandleRematchVarsOnBattleEnd(void);
+static const u8 *GetIntroSpeechOfApproachingTrainer(void);
+static const u8 *GetTrainerCantBattleSpeech(void);
 
 EWRAM_DATA static u16 sTrainerBattleMode = TRAINER_BATTLE_SINGLE;
 EWRAM_DATA u16 gTrainerBattleOpponent_A = TRAINER_NONE;
@@ -90,7 +91,7 @@ EWRAM_DATA static u8 *sTrainerCannotBattleSpeech = NULL;
 EWRAM_DATA static u8 *sTrainerBattleEndScript = NULL;
 EWRAM_DATA static u8 *sTrainerABattleScriptRetAddr = NULL;
 
-// The first transition is used if the enemy pokemon are lower level than our pokemon.
+// The first transition is used if the enemy Pokémon are lower level than our Pokémon.
 // Otherwise, the second transition is used.
 static const u8 sBattleTransitionTable_Wild[][2] =
 {
@@ -99,6 +100,7 @@ static const u8 sBattleTransitionTable_Wild[][2] =
     [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,           B_TRANSITION_GRID_SQUARES},
     [TRANSITION_TYPE_WATER]  = {B_TRANSITION_WAVE,           B_TRANSITION_RIPPLE},
 };
+
 static const u8 sBattleTransitionTable_Trainer[][2] =
 {
     [TRANSITION_TYPE_NORMAL] = {B_TRANSITION_POKEBALLS_TRAIL, B_TRANSITION_ANGLED_WIPES},
@@ -119,6 +121,7 @@ static const struct TrainerBattleParameter sOrdinaryBattleParams[] =
     {&sTrainerABattleScriptRetAddr, TRAINER_PARAM_CLEAR_VAL_32BIT},
     {&sTrainerBattleEndScript,      TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR},
 };
+
 static const struct TrainerBattleParameter sContinueScriptBattleParams[] =
 {
     {&sTrainerBattleMode,           TRAINER_PARAM_LOAD_VAL_8BIT},
@@ -131,6 +134,7 @@ static const struct TrainerBattleParameter sContinueScriptBattleParams[] =
     {&sTrainerABattleScriptRetAddr, TRAINER_PARAM_LOAD_VAL_32BIT},
     {&sTrainerBattleEndScript,      TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR},
 };
+
 static const struct TrainerBattleParameter sDoubleBattleParams[] =
 {
     {&sTrainerBattleMode,           TRAINER_PARAM_LOAD_VAL_8BIT},
@@ -143,6 +147,7 @@ static const struct TrainerBattleParameter sDoubleBattleParams[] =
     {&sTrainerABattleScriptRetAddr, TRAINER_PARAM_CLEAR_VAL_32BIT},
     {&sTrainerBattleEndScript,      TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR},
 };
+
 static const struct TrainerBattleParameter sOrdinaryNoIntroBattleParams[] =
 {
     {&sTrainerBattleMode,           TRAINER_PARAM_LOAD_VAL_8BIT},
@@ -155,6 +160,7 @@ static const struct TrainerBattleParameter sOrdinaryNoIntroBattleParams[] =
     {&sTrainerABattleScriptRetAddr, TRAINER_PARAM_CLEAR_VAL_32BIT},
     {&sTrainerBattleEndScript,      TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR},
 };
+
 static const struct TrainerBattleParameter sContinueScriptDoubleBattleParams[] =
 {
     {&sTrainerBattleMode,           TRAINER_PARAM_LOAD_VAL_8BIT},
@@ -237,14 +243,8 @@ const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
 
 static const u16 sBadgeFlags[NUM_BADGES] =
 {
-    FLAG_BADGE01_GET,
-    FLAG_BADGE02_GET,
-    FLAG_BADGE03_GET,
-    FLAG_BADGE04_GET,
-    FLAG_BADGE05_GET,
-    FLAG_BADGE06_GET,
-    FLAG_BADGE07_GET,
-    FLAG_BADGE08_GET,
+    FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET, FLAG_BADGE04_GET,
+    FLAG_BADGE05_GET, FLAG_BADGE06_GET, FLAG_BADGE07_GET, FLAG_BADGE08_GET,
 };
 
 #define tState data[0]
@@ -335,7 +335,7 @@ static void DoTrainerBattle(void)
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
 }
 
-//Initiates battle where Wally catches Ralts
+// Initiates battle where Wally catches Ralts
 void StartWallyTutorialBattle(void)
 {
     CreateMaleMon(&gEnemyParty[0], SPECIES_RALTS, 5);
@@ -469,6 +469,7 @@ u8 BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_MOUNTAIN;
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
     {
+        // Is BRIDGE_TYPE_POND_*?
         if (MetatileBehavior_GetBridgeType(tileBehavior) != BRIDGE_TYPE_OCEAN)
             return BATTLE_ENVIRONMENT_POND;
         if (MetatileBehavior_IsBridgeOverWaterNoEdge(tileBehavior) == TRUE)
@@ -614,14 +615,14 @@ static u8 GetTrainerBattleTransition(void)
         return B_TRANSITION_CHAMPION;
 
     if (gTrainers[gTrainerBattleOpponent_A].doubleBattle == TRUE)
-        minPartyCount = 2; // double battles always at least have 2 pokemon.
+        minPartyCount = 2; // double battles always at least have 2 Pokémon.
     else
         minPartyCount = 1;
 
     transitionType = GetBattleTransitionTypeByMap();
     enemyLevel = GetSumOfEnemyPartyLevel(gTrainerBattleOpponent_A, minPartyCount);
     playerLevel = GetSumOfPlayerPartyLevel(minPartyCount);
-    if (enemyLevel < playerLevel) // is wild mon level than the player's mon level?
+    if (enemyLevel < playerLevel)
         return sBattleTransitionTable_Trainer[transitionType][0];
     else
         return sBattleTransitionTable_Trainer[transitionType][1];
@@ -680,7 +681,7 @@ static void CB2_EndFirstBattle(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-// why not just use the macros? maybe its because they didnt want to uncast const every time?
+// Why not use the T1_READ macros directly? They accept const byte pointers.
 static u32 TrainerBattleLoadArg32(const u8 *ptr)
 {
     return T1_READ_32(ptr);
@@ -852,10 +853,12 @@ bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
     return FlagGet(TRAINER_FLAGS_START + flag);
 }
 
+// Set trainer's movement type so they stop and remain facing that direction
+// Note: Only for trainers who are spoken to directly
+//       For trainers who spot the player this is handled by PlayerFaceApproachingTrainer
 void SetTrainerFacingDirection(void)
 {
     struct ObjectEvent *objectEvent = &gObjectEvents[gSelectedObjectEvent];
-
     SetTrainerMovementType(objectEvent, GetTrainerFacingDirectionMovementType(objectEvent->facingDirection));
 }
 
@@ -1026,7 +1029,7 @@ void PlayTrainerEncounterMusic(void)
     }
 }
 
-//Returns an empty string if a null pointer was passed, otherwise returns str
+// Returns an empty string if a null pointer was passed, otherwise returns string.
 static const u8 *ReturnEmptyStringIfNull(const u8 *string)
 {
     if (string == NULL)
@@ -1072,23 +1075,24 @@ static s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *tab
         if (table[i].trainerIds[0] == trainerId)
             return i;
     }
+
     return -1;
 }
 
 static s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
 {
-    s32 i;
-    s32 j;
+    s32 i, j;
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
         for (j = 0; j < REMATCHES_COUNT; j++)
         {
-            if (table[i].trainerIds[j] == TRAINER_NONE) break; // one-line required to match with -g
+            if (table[i].trainerIds[j] == TRAINER_NONE) break; // one line required to match -g
             if (table[i].trainerIds[j] == trainerId)
                 return i;
         }
     }
+
     return -1;
 }
 
@@ -1103,11 +1107,11 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
         {
             if (gSaveBlock1.trainerRematches[i] != 0)
             {
-                // Trainer already wants rematch. Don't bother updating it
+                // Trainer already wants a rematch. Don't bother updating it.
                 ret = TRUE;
             }
             else if (HasTrainerBeenFought(table[i].trainerIds[0]) == TRUE
-             && (Random() % 100) <= 30)  // 31% chance of getting a rematch
+             && (Random() % 100) <= 30)  // 31% chance of getting a rematch.
             {
                 int rematches = 1;
 
@@ -1119,7 +1123,7 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
             }
         }
     }
-   return ret;
+    return ret;
 }
 
 static bool32 DoesSomeoneWantRematchIn_(const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
@@ -1131,6 +1135,7 @@ static bool32 DoesSomeoneWantRematchIn_(const struct RematchTrainer *table, u16 
         if (table[i].mapGroup == mapGroup && table[i].mapNum == mapNum && gSaveBlock1.trainerRematches[i] != 0)
             return TRUE;
     }
+
     return FALSE;
 }
 
@@ -1143,6 +1148,7 @@ static bool32 IsRematchTrainerIn_(const struct RematchTrainer *table, u16 mapGro
         if (table[i].mapGroup == mapGroup && table[i].mapNum == mapNum)
             return TRUE;
     }
+
     return FALSE;
 }
 
@@ -1176,21 +1182,23 @@ static bool8 IsTrainerReadyForRematch_(const struct RematchTrainer *table, u16 t
 
 static u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBattleTrainerId)
 {
-    s32 i;
     const struct RematchTrainer *trainerEntry;
+    s32 i;
     s32 tableId = FirstBattleTrainerIdToRematchTableId(table, firstBattleTrainerId);
 
     if (tableId == -1)
         return TRAINER_NONE;
+
     trainerEntry = &table[tableId];
     for (i = 1; i < REMATCHES_COUNT; i++)
     {
-        if (trainerEntry->trainerIds[i] == TRAINER_NONE)
+        if (trainerEntry->trainerIds[i] == TRAINER_NONE) // previous entry was this trainer's last one
             return trainerEntry->trainerIds[i - 1];
         if (!HasTrainerBeenFought(trainerEntry->trainerIds[i]))
             return trainerEntry->trainerIds[i];
     }
-    return trainerEntry->trainerIds[REMATCHES_COUNT - 1];
+
+    return trainerEntry->trainerIds[REMATCHES_COUNT - 1]; // already beaten at max stage
 }
 
 static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16 firstBattleTrainerId)
