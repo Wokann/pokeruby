@@ -1,39 +1,41 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "battle_tower.h"
-#include "start_menu.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "event_object_lock.h"
+#include "fieldmap.h"
 #include "field_player_avatar.h"
 #include "field_weather.h"
-#include "fieldmap.h"
 #include "item_menu.h"
 #include "load_save.h"
 #include "m4a.h"
 #include "main.h"
-#include "event_object_lock.h"
 #include "menu.h"
 #include "new_game.h"
 #include "option_menu.h"
-#include "palette.h"
-#include "pokedex.h"
-#include "party_menu.h"
-#include "pokenav.h"
 #include "overworld.h"
+#include "palette.h"
+#include "party_menu.h"
+#include "pokedex.h"
+#include "pokenav.h"
 #include "safari_zone.h"
 #include "save.h"
 #include "save_menu_util.h"
+#include "scanline_effect.h"
 #include "script.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
-#include "string_util.h"
+#include "start_menu.h"
 #include "strings.h"
+#include "string_util.h"
 #include "task.h"
 #include "trainer_card.h"
-#include "scanline_effect.h"
-//Menu actions
-enum {
+#include "constants/rgb.h"
+#include "constants/songs.h"
+
+// Menu actions
+enum
+{
     MENU_ACTION_POKEDEX,
     MENU_ACTION_POKEMON,
     MENU_ACTION_BAG,
@@ -46,21 +48,33 @@ enum {
     MENU_ACTION_PLAYER_LINK
 };
 
+// Save status
+enum
+{
+    SAVE_IN_PROGRESS,
+    SAVE_SUCCESS,
+    SAVE_CANCELED,
+    SAVE_ERROR
+};
+
 #if DEBUG
 static u32 sDmaTimingTestTimerTicks  __attribute__((unused));
 static u32 sDmaTimingTestIterations __attribute__((unused));
 #endif
 
 static u8 (*sSaveDialogCallback)(void);
-static u8 sSaveDialogTimer;    //Number of frames to keep the window on screen after save was completed
+static u8 sSaveDialogTimer; // Counts down after the save message finishes printing.
 static bool8 sSavingComplete;
 
+// IWRAM common
 COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 
+// EWRAM
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
 EWRAM_DATA static u8 sCurrentStartMenuActions[10] = {0};
 
+// Menu action callbacks
 static bool8 StartMenuPokedexCallback(void);
 static bool8 StartMenuPokemonCallback(void);
 static bool8 StartMenuBagCallback(void);
@@ -71,6 +85,30 @@ static bool8 StartMenuOptionCallback(void);
 static bool8 StartMenuExitCallback(void);
 static bool8 StartMenuSafariZoneRetireCallback(void);
 static bool8 StartMenuLinkModePlayerNameCallback(void);
+
+// Menu callbacks
+static bool8 SaveStartCallback(void);
+static bool8 SaveCallback(void);
+static bool8 HandleStartMenuInput(void);
+
+// Save dialog callbacks
+static u8 SaveConfirmSaveCallback(void);
+static u8 SaveYesNoCallback(void);
+static u8 SaveConfirmInputCallback(void);
+static u8 SaveFileExistsCallback(void);
+static u8 SaveConfirmOverwriteCallback(void);
+static u8 SaveOverwriteInputCallback(void);
+static u8 SaveSavingMessageCallback(void);
+static u8 SaveDoSaveCallback(void);
+static u8 SaveSuccessCallback(void);
+static u8 SaveReturnSuccessCallback(void);
+static u8 SaveErrorCallback(void);
+static u8 SaveReturnErrorCallback(void);
+
+// Task callbacks
+static void StartMenuTask(u8 taskId);
+static void SaveGameTask(u8 taskId);
+static void Task_SaveAfterLinkBattle(u8 taskId);
 
 static const struct MenuAction sStartMenuItems[] =
 {
@@ -86,7 +124,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_PLAYER_LINK]     = {gText_MenuPlayer,  {.u8_void = StartMenuLinkModePlayerNameCallback}},
 };
 
-//Private functions
+// Local functions
 static void BuildStartMenuActions(void);
 static void AddStartMenuAction(u8 action);
 static void BuildNormalStartMenu(void);
@@ -95,35 +133,17 @@ static void BuildLinkModeStartMenu(void);
 static void ShowSafariBallsWindow(void);
 static bool32 PrintStartMenuActions(s16 *pIndex, u32 count);
 static bool32 InitStartMenuStep(s16 *step, s16 *index);
-static void StartMenuTask(u8 taskId);
-static bool8 HandleStartMenuInput(void);
-static bool8 SaveStartCallback(void);
-static bool8 SaveCallback(void);
 static void InitSave(void);
 static u8 RunSaveCallback(void);
 static void ShowSaveMessage(const u8 *message, u8 (*saveCallback)(void));
-static void SaveGameTask(u8 taskId);
-static void HideSaveInfoWindow(void);
 static void HideSaveMessageWindow(void);
+static void HideSaveInfoWindow(void);
 static void SaveStartTimer(void);
 static bool8 SaveDialogCheckForTimeoutOrKeypress(void);
 static bool8 SaveDialogCheckForTimeoutAndKeypress(void);
-static u8 SaveConfirmSaveCallback(void);
-static u8 SaveYesNoCallback(void);
-static u8 SaveConfirmInputCallback(void);
-static u8 SaveFileExistsCallback(void);
-static u8 SaveConfirmOverwriteCallback(void);
-static u8 SaveOverwriteInputCallback(void);
-static u8 SaveSavingMessageCallback(void);
-static u8 SaveDoSaveCallback(void);
-static u8 SaveSuccessCallback(void);
-static u8 SaveReturnSuccessCallback(void);
-static u8 SaveErrorCallback(void);
-static u8 SaveReturnErrorCallback(void);
 static void VBlankCB_LinkBattleSave(void);
 static bool32 InitSaveWindowAfterLinkBattle(u8 *state);
 static void CB2_SaveAfterLinkBattle(void);
-static void Task_SaveAfterLinkBattle(u8 taskId);
 
 #if DEBUG
 
@@ -229,13 +249,16 @@ static void BuildStartMenuActions(void)
 {
     sNumStartMenuActions = 0;
     if (IsOverworldLinkActive() == TRUE)
+    {
         BuildLinkModeStartMenu();
+    }
+    else if (GetSafariZoneFlag() == TRUE)
+    {
+        BuildSafariZoneStartMenu();
+    }
     else
     {
-        if (GetSafariZoneFlag() == TRUE)
-            BuildSafariZoneStartMenu();
-        else
-            BuildNormalStartMenu();
+        BuildNormalStartMenu();
     }
 }
 
@@ -247,12 +270,21 @@ static void AddStartMenuAction(u8 action)
 static void BuildNormalStartMenu(void)
 {
     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
+    {
         AddStartMenuAction(MENU_ACTION_POKEDEX);
+    }
     if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
+    {
         AddStartMenuAction(MENU_ACTION_POKEMON);
+    }
+
     AddStartMenuAction(MENU_ACTION_BAG);
+
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
+    {
         AddStartMenuAction(MENU_ACTION_POKENAV);
+    }
+
     AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
@@ -274,14 +306,17 @@ static void BuildLinkModeStartMenu(void)
 {
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
+
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
+    {
         AddStartMenuAction(MENU_ACTION_POKENAV);
+    }
+
     AddStartMenuAction(MENU_ACTION_PLAYER_LINK);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
 
-//Show number of safari balls left
 static void ShowSafariBallsWindow(void)
 {
     AlignInt2InMenuWindow(gStringVar1, gNumSafariBalls, 12, 1);
@@ -289,7 +324,7 @@ static void ShowSafariBallsWindow(void)
     Menu_PrintText(gText_SafariBallStock, 1, 1);
 }
 
-//Prints count menu items starting at *pIndex
+// Print up to count menu items starting at *pIndex.
 static bool32 PrintStartMenuActions(s16 *pIndex, u32 count)
 {
     int index = *pIndex;
@@ -373,9 +408,10 @@ void Task_ShowStartMenu(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
-    switch (task->data[0])
+    switch(task->data[0])
     {
     case 0:
+
         gMenuCallback = HandleStartMenuInput;
         task->data[0]++;
         break;
@@ -405,11 +441,13 @@ static bool8 HandleStartMenuInput(void)
         PlaySE(SE_SELECT);
         sStartMenuCursorPos = Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
     }
+
     if (JOY_NEW(DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
         sStartMenuCursorPos = Menu_MoveCursor(MENU_CURSOR_DELTA_DOWN);
     }
+
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -418,22 +456,28 @@ static bool8 HandleStartMenuInput(void)
             if (GetNationalPokedexCount(FLAG_GET_SEEN) == 0)
                 return FALSE;
         }
+
         gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
-        if (gMenuCallback != StartMenuSaveCallback &&
-           gMenuCallback != StartMenuExitCallback &&
-           gMenuCallback != StartMenuSafariZoneRetireCallback)
-            FadeScreen(FADE_TO_BLACK, 0);
+
+        if (gMenuCallback != StartMenuSaveCallback
+            && gMenuCallback != StartMenuExitCallback
+            && gMenuCallback != StartMenuSafariZoneRetireCallback)
+        {
+           FadeScreen(FADE_TO_BLACK, 0);
+        }
+
         return FALSE;
     }
+
     if (JOY_NEW(START_BUTTON | B_BUTTON))
     {
         CloseMenu();
         return TRUE;
     }
+
     return FALSE;
 }
 
-//When player selects POKEDEX
 static bool8 StartMenuPokedexCallback(void)
 {
     if (!gPaletteFade.active)
@@ -441,120 +485,119 @@ static bool8 StartMenuPokedexCallback(void)
         IncrementGameStat(GAME_STAT_CHECKED_POKEDEX);
         PlayRainStoppingSoundEffect();
         SetMainCallback2(CB2_OpenPokedex);
+
         return TRUE;
     }
+
     return FALSE;
 }
 
-//When player selects POKEMON
 static bool8 StartMenuPokemonCallback(void)
 {
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        SetMainCallback2(CB2_PartyMenuFromStartMenu);
+        SetMainCallback2(CB2_PartyMenuFromStartMenu); // Display party menu
+
         return TRUE;
     }
+
     return FALSE;
 }
 
-//When player selects BAG
 static bool8 StartMenuBagCallback(void)
 {
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        SetMainCallback2(CB2_BagMenuFromStartMenu);
+        SetMainCallback2(CB2_BagMenuFromStartMenu); // Display bag menu
+
         return TRUE;
     }
+
     return FALSE;
 }
 
-//When player selects POKENAV
 static bool8 StartMenuPokeNavCallback(void)
 {
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        SetMainCallback2(CB2_InitPokeNav);
+        SetMainCallback2(CB2_InitPokeNav);  // Display PokéNav
+
         return TRUE;
     }
+
     return FALSE;
 }
 
-//When player selects his/her name
 static bool8 StartMenuPlayerNameCallback(void)
 {
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu);
+        ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
+
         return TRUE;
     }
     return FALSE;
 }
 
-//When player selects SAVE
 static bool8 StartMenuSaveCallback(void)
 {
     Menu_DestroyCursor();
-    gMenuCallback = SaveStartCallback;
+    gMenuCallback = SaveStartCallback; // Display save menu
+
     return FALSE;
 }
 
-//When player selects OPTION
 static bool8 StartMenuOptionCallback(void)
 {
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        SetMainCallback2(CB2_InitOptionMenu);
+        SetMainCallback2(CB2_InitOptionMenu); // Display option menu
         gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu;
+
         return TRUE;
     }
+
     return FALSE;
 }
 
-//When player selects EXIT
 static bool8 StartMenuExitCallback(void)
 {
-    CloseMenu();
+    CloseMenu(); // Hide start menu
+
     return TRUE;
 }
 
-//When player selects RETIRE
 static bool8 StartMenuSafariZoneRetireCallback(void)
 {
     CloseMenu();
     SafariZoneRetirePrompt();
+
     return TRUE;
 }
 
-//When player selects their name in multiplayer mode
 static bool8 StartMenuLinkModePlayerNameCallback(void)
 {
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
         ShowTrainerCardInLink(gLocalLinkPlayerId, CB2_ReturnToFieldWithOpenMenu);
+
         return TRUE;
     }
+
     return FALSE;
 }
-
-//Save dialog status
-enum
-{
-    SAVE_IN_PROGRESS,
-    SAVE_SUCCESS,
-    SAVE_CANCELED,
-    SAVE_ERROR,
-};
 
 static bool8 SaveStartCallback(void)
 {
     InitSave();
     gMenuCallback = SaveCallback;
+
     return FALSE;
 }
 
@@ -564,14 +607,13 @@ static bool8 SaveCallback(void)
     {
     case SAVE_IN_PROGRESS:
         return FALSE;
-    case SAVE_CANCELED:
-        //Go back to start menu
+    case SAVE_CANCELED: // Back to start menu
         Menu_EraseScreen();
         InitStartMenu();
         gMenuCallback = HandleStartMenuInput;
         return FALSE;
     case SAVE_SUCCESS:
-    case SAVE_ERROR:
+    case SAVE_ERROR:    // Close start menu
         Menu_EraseScreen();
         ScriptUnfreezeObjectEvents();
         UnlockPlayerFieldControls();
@@ -629,6 +671,7 @@ static void SaveGameTask(u8 taskId)
     case SAVE_IN_PROGRESS:
         return;
     }
+
     DestroyTask(taskId);
     ScriptContext_Enable();
 }
@@ -651,22 +694,31 @@ static void SaveStartTimer(void)
 static bool8 SaveDialogCheckForTimeoutOrKeypress(void)
 {
     sSaveDialogTimer--;
+
     if (JOY_HELD(A_BUTTON))
     {
         PlaySE(SE_SELECT);
         return TRUE;
     }
     if (sSaveDialogTimer == 0)
+    {
         return TRUE;
+    }
+
     return FALSE;
 }
 
 static bool8 SaveDialogCheckForTimeoutAndKeypress(void)
 {
     if (sSaveDialogTimer != 0)
+    {
         sSaveDialogTimer--;
+    }
     else if (JOY_HELD(A_BUTTON))
+    {
         return TRUE;
+    }
+
     return FALSE;
 }
 
@@ -689,7 +741,7 @@ static u8 SaveConfirmInputCallback(void)
 {
     switch (Menu_ProcessInputNoWrap_())
     {
-    case 0:     //YES
+    case 0: // Yes
         HideSaveMessageWindow();
         switch (gSaveFileStatus)
         {
@@ -707,8 +759,8 @@ static u8 SaveConfirmInputCallback(void)
             return SAVE_IN_PROGRESS;
         }
         break;
-    case MENU_B_PRESSED:    //B button
-    case 1:     //NO
+    case MENU_B_PRESSED:
+    case 1: // No
         HideSaveMessageWindow();
         HideSaveInfoWindow();
         return SAVE_CANCELED;
@@ -735,12 +787,12 @@ static u8 SaveOverwriteInputCallback(void)
 {
     switch (Menu_ProcessInputNoWrap_())
     {
-    case 0:     //YES
+    case 0: // Yes
         HideSaveMessageWindow();
         sSaveDialogCallback = SaveSavingMessageCallback;
         break;
-    case MENU_B_PRESSED:    //B button
-    case 1:     //NO
+    case MENU_B_PRESSED:
+    case 1: // No
         HideSaveMessageWindow();
         HideSaveInfoWindow();
         return SAVE_CANCELED;
@@ -750,7 +802,6 @@ static u8 SaveOverwriteInputCallback(void)
 
 static u8 SaveSavingMessageCallback(void)
 {
-    //"SAVING... DON'T TURN OFF THE POWER."
     ShowSaveMessage(gText_SavingDontTurnOff, SaveDoSaveCallback);
     return SAVE_IN_PROGRESS;
 }
@@ -760,6 +811,7 @@ static u8 SaveDoSaveCallback(void)
     u8 saveStatus;
 
     IncrementGameStat(GAME_STAT_SAVED_GAME);
+
     if (gDifferentSaveFile == TRUE)
     {
         saveStatus = TrySavingData(SAVE_OVERWRITE_DIFFERENT_FILE);
@@ -771,15 +823,9 @@ static u8 SaveDoSaveCallback(void)
     }
 
     if (saveStatus == SAVE_STATUS_OK)
-    {
-        //"(Player) saved the game."
         ShowSaveMessage(gText_PlayerSavedGame, SaveSuccessCallback);
-    }
     else
-    {
-        //"Save error. Please exchange the backup memory."
         ShowSaveMessage(gText_SaveError, SaveErrorCallback);
-    }
 
     SaveStartTimer();
     return SAVE_IN_PROGRESS;
@@ -792,6 +838,7 @@ static u8 SaveSuccessCallback(void)
         PlaySE(SE_SAVE);
         sSaveDialogCallback = SaveReturnSuccessCallback;
     }
+
     return SAVE_IN_PROGRESS;
 }
 
@@ -803,7 +850,9 @@ static u8 SaveReturnSuccessCallback(void)
         return SAVE_SUCCESS;
     }
     else
+    {
         return SAVE_IN_PROGRESS;
+    }
 }
 
 static u8 SaveErrorCallback(void)
@@ -813,13 +862,16 @@ static u8 SaveErrorCallback(void)
         PlaySE(SE_BOO);
         sSaveDialogCallback = SaveReturnErrorCallback;
     }
+
     return SAVE_IN_PROGRESS;
 }
 
 static u8 SaveReturnErrorCallback(void)
 {
     if (!SaveDialogCheckForTimeoutAndKeypress())
+    {
         return SAVE_IN_PROGRESS;
+    }
     else
     {
         HideSaveInfoWindow();
