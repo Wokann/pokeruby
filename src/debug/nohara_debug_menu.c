@@ -191,8 +191,8 @@ const u8 gText_NoharaDebug_TV_NotYetSeen[] = _("Not yet seen");
 const u8 gText_NoharaDebug_TV_HitTable[] = _("Hit Table");
 const u8 gText_NoharaDebug_TV_SetFull[] = _("Set full");
 
-// Normaly these would be struct MenuAction, but the prototype of
-// member .func is not consistent.
+// These callbacks return either void or bool8 and take no arguments.
+// The void callbacks do not match either member of struct MenuAction's function union.
 const struct {
     const u8 * text;
     void *func;

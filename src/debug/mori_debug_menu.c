@@ -145,7 +145,7 @@ u8 MoriDebugMenu_PreparePartyEggsToHatch(void)
 
     for (loopCounter = 0; loopCounter < PARTY_SIZE; loopCounter++)
     {
-        //UB: Too few arguments for function 'GetMonData'
+        // UB: Without UBFIX, the two-argument GetMonData2 aliases the three-argument GetMonData3.
         if ( GetMonData(&gPlayerParty[loopCounter], MON_DATA_IS_EGG) )
         {
             u8 friendship = 0;

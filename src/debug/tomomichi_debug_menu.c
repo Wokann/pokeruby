@@ -4291,7 +4291,7 @@ static void PrintUnsignedShort(u8 left, u8 top, u16 value)
 
 void CB2_DebugMenuTest2NoOp(void)
 {
-// This function likely serves as the entry point into this file.
+    // The disabled Test 2 item installs this empty callback. The menu opens via InitTomomichiDebugWindow.
 }
 
 #endif // DEBUG
