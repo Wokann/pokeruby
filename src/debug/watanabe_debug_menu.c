@@ -1,53 +1,58 @@
 #if DEBUG
 #include "global.h"
-#include "constants/trainers.h"
-#include "constants/rgb.h"
+#include "agb_flash.h"
+#include "battle.h"
+#include "battle_bg.h"
+#include "battle_main.h"
+#include "battle_setup.h"
+#include "data.h"
+#include "debug.h"
+#include "decompress.h"
+#include "ewram.h"
+#include "field_effect.h"
+#include "fieldmap.h"
+#include "item.h"
+#include "load_save.h"
+#include "main.h"
+#include "menu.h"
+#include "overworld.h"
+#include "palette.h"
+#include "pokedex.h"
+#include "pokemon_icon.h"
+#include "pokemon_storage_system.h"
+#include "pokemon_summary_screen.h"
+#include "random.h"
+#include "save.h"
+#include "scanline_effect.h"
+#include "script.h"
+#include "sound.h"
+#include "sprite.h"
+#include "task.h"
+#include "text.h"
 #include "constants/characters.h"
+#include "constants/items.h"
+#include "constants/moves.h"
 #include "constants/pokedex.h"
 #include "constants/pokemon.h"
 #include "constants/region_map_sections.h"
-#include "decompress.h"
-#include "ewram.h"
-#include "random.h"
-#include "agb_flash.h"
-#include "constants/items.h"
-#include "constants/species.h"
-#include "constants/moves.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
-#include "debug.h"
-#include "palette.h"
-#include "scanline_effect.h"
-#include "main.h"
-#include "task.h"
-#include "sprite.h"
-#include "text.h"
-#include "menu.h"
-#include "script.h"
-#include "overworld.h"
-#include "data.h"
-#include "battle_main.h"
-#include "fieldmap.h"
-#include "save.h"
-#include "sound.h"
-#include "pokedex.h"
-#include "load_save.h"
-#include "pokemon_storage_system.h"
-#include "battle.h"
-#include "battle_bg.h"
-#include "battle_setup.h"
-#include "item.h"
-#include "pokemon_summary_screen.h"
-#include "pokemon_icon.h"
-#include "field_effect.h"
-struct WatanabeDebugPokemonEditorField {
+#include "constants/species.h"
+#include "constants/trainers.h"
+
+struct WatanabeDebugPokemonEditorField
+{
     u32 minValue;
     u32 maxValue;
     u8 disableValueAdjustment;
     u8 digitCount;
 };
-struct WatanabeDebugMenuItem {
-    const u8 * text;
-    union {
+
+struct WatanabeDebugMenuItem
+{
+    const u8 *text;
+    union
+    {
         u8 battleModeValues[2];
         u32 trainerAiMask;
         u8 byteValue;
@@ -104,7 +109,8 @@ enum
     WATANABE_FIELD_HP_ATK_DEF = 0xFE,
 };
 
-struct WatanabePokemonCreatorState {
+struct WatanabePokemonCreatorState
+{
     struct Pokemon pokemon;
     u32 values[0x40];
     u32 previousValue;
@@ -114,7 +120,8 @@ struct WatanabePokemonCreatorState {
     u8 textBuffer[259];
 };
 
-struct WatanabeGraphicsBrowserState {
+struct WatanabeGraphicsBrowserState
+{
     u16 graphicsId;
     u8 primarySpriteId;
     u8 backSpriteId;
@@ -132,16 +139,16 @@ struct WatanabeGraphicsBrowserState {
 #define eWatanabePokemonCreatorState (*(struct WatanabePokemonCreatorState *)(gSharedMem + 0x18000))
 #define eWatanabeGraphicsBrowserState (*(struct WatanabeGraphicsBrowserState *)(gSharedMem + 0x18000))
 
-EWRAM_DATA u8 gWatanabeSizeComparisonPalette[PLTT_SIZE_4BPP] = { 0 };
-EWRAM_DATA u8 gWatanabeBattleDebugState[0x10] = { 0 };
-EWRAM_DATA struct WatanabePokemonCreatorState * gWatanabePokemonCreatorState = NULL;
-EWRAM_DATA struct WatanabeGraphicsBrowserState * gWatanabeGraphicsBrowserState = NULL;
+EWRAM_DATA u8 gWatanabeSizeComparisonPalette[PLTT_SIZE_4BPP] = {0};
+EWRAM_DATA u8 gWatanabeBattleDebugState[0x10] = {0};
+EWRAM_DATA struct WatanabePokemonCreatorState *gWatanabePokemonCreatorState = NULL;
+EWRAM_DATA struct WatanabeGraphicsBrowserState *gWatanabeGraphicsBrowserState = NULL;
 
 u32 gWatanabeDebugTrainerAISelectionFlags;
 
 void Task_WatanabeDebugInitSizeComparison(u8 taskId);
 void Task_WatanabeDebugHandleSizeComparisonInput(u8 taskId);
-void WatanabeDebug_InitBattleSetupScreen(u8);
+void WatanabeDebug_InitBattleSetupScreen(u8 isEnemyParty);
 void Task_WatanabeDebugInitPartySelection(u8 taskId);
 void Task_WatanabeDebugShowPlayerPartyCursor(u8 taskId);
 void Task_WatanabeDebugHandlePlayerPartyInput(u8 taskId);
@@ -155,11 +162,11 @@ void Task_WatanabeDebugShowBattleModeCursor(u8 taskId);
 void Task_WatanabeDebugHandleBattleModeInput(u8 taskId);
 void Task_WatanabeDebugShowTrainerAICursor(u8 taskId);
 void Task_WatanabeDebugHandleTrainerAIInput(u8 taskId);
-void WatanabeDebug_DrawTrainerAIOptions(u8);
+void WatanabeDebug_DrawTrainerAIOptions(u8 menuOffset);
 void Task_WatanabeDebugInitBattleEnvironmentMenu(u8 taskId);
 void Task_WatanabeDebugShowBattleEnvironmentCursor(u8 taskId);
 void Task_WatanabeDebugHandleBattleEnvironmentInput(u8 taskId);
-void WatanabeDebug_DrawBattleEnvironmentOptions(u8);
+void WatanabeDebug_DrawBattleEnvironmentOptions(u8 menuOffset);
 void Task_WatanabeDebugInitGenderMenu(u8 taskId);
 void Task_WatanabeDebugShowGenderCursor(u8 taskId);
 void Task_WatanabeDebugHandleGenderInput(u8 taskId);
@@ -178,13 +185,13 @@ void WatanabeDebug_RecreatePokemon(void);
 void WatanabeDebug_RecalculatePokemonForExperience(void);
 void WatanabeDebug_RecalculatePokemonStats(void);
 void WatanabeDebug_CreatePokemon(void);
-void WatanabeDebug_MovePokemonCreatorCursor(u8);
+void WatanabeDebug_MovePokemonCreatorCursor(u8 direction);
 void WatanabeDebug_DrawPokemonCreatorFields(void);
 void WatanabeDebug_RedrawPokemonCreatorFields(void);
-void WatanabeDebug_AdjustPokemonCreatorValue(u8);
-void WatanabeDebug_CopyTextPrefix(u8 *, const u8 *, u8);
-void WatanabeDebug_AppendColoredNumber(u8 *, u32, u8, u8);
-void WatanabeDebug_PrintHexValue(u16, u8, u8, u8);
+void WatanabeDebug_AdjustPokemonCreatorValue(u8 direction);
+void WatanabeDebug_CopyTextPrefix(u8 *dest, const u8 *src, u8 maxLength);
+void WatanabeDebug_AppendColoredNumber(u8 *text, u32 value, u8 digitCount, u8 colorMode);
+void WatanabeDebug_PrintHexValue(u16 value, u8 x, u8 y, u8 digitCount);
 void Task_WatanabeDebugInitPokemonGraphicsBrowser(u8 taskId);
 void Task_WatanabeDebugLoadPokemonGraphics(u8 taskId);
 void Task_WatanabeDebugRefreshPokemonPalette(u8 taskId);
@@ -192,7 +199,7 @@ void Task_WatanabeDebugHandlePokemonGraphicsInput(u8 taskId);
 void Task_WatanabeDebugReloadPokemonGraphics(u8 taskId);
 void Task_WatanabeDebugHandlePokemonColorInput(u8 taskId);
 void Task_WatanabeDebugApplyPokemonPaletteColor(u8 taskId);
-void SpriteCB_WatanabeDebugColorPicker(struct Sprite *);
+void SpriteCB_WatanabeDebugColorPicker(struct Sprite *sprite);
 void Task_WatanabeDebugInitTrainerGraphicsBrowser(u8 taskId);
 void Task_WatanabeDebugLoadTrainerGraphics(u8 taskId);
 void Task_WatanabeDebugRefreshTrainerPalette(u8 taskId);
@@ -657,7 +664,7 @@ void Task_WatanabeDebugHandleSizeComparisonInput(u8 taskId)
 #undef tSizeComparisonPokemonScale
 #undef tSizeComparisonIsTrainerSelected
 
-void WatanabeDebug_FormatSpeciesName(u8 * dest, u16 species)
+void WatanabeDebug_FormatSpeciesName(u8 *dest, u16 species)
 {
     u8 i;
 
@@ -1782,7 +1789,7 @@ void Task_WatanabeDebugWaitForCreationResultDismissal(u8 taskId)
     }
 }
 
-u8 WatanabeDebug_FormatPokemonField(u8 * text, u8 fieldId, u8 colorMode)
+u8 WatanabeDebug_FormatPokemonField(u8 *text, u8 fieldId, u8 colorMode)
 {
     u16 i;
     u8 numberTextLength;
@@ -2187,7 +2194,7 @@ void WatanabeDebug_AdjustPokemonCreatorValue(u8 direction)
     WatanabeDebug_SetPokemonCreatorValue(value, gWatanabePokemonEditorCategories[gWatanabePokemonCreatorState->categoryIndex].text[gWatanabePokemonCreatorState->categoryFieldIndex]);
 }
 
-void WatanabeDebug_AppendColoredDigit(u8 * text, u8 digit, u8 colorMode, u8 digitIndex)
+void WatanabeDebug_AppendColoredDigit(u8 *text, u8 digit, u8 colorMode, u8 digitIndex)
 {
     *text++ = EXT_CTRL_CODE_BEGIN;
     *text++ = EXT_CTRL_CODE_COLOR;
@@ -2203,7 +2210,7 @@ void WatanabeDebug_AppendColoredDigit(u8 * text, u8 digit, u8 colorMode, u8 digi
     text[1] = digit + CHAR_0;
 }
 
-void WatanabeDebug_AppendColoredNumber(u8 * text, u32 value, u8 digitCount, u8 colorMode)
+void WatanabeDebug_AppendColoredNumber(u8 *text, u32 value, u8 digitCount, u8 colorMode)
 {
     u8 textOffset = 0;
 
@@ -2252,7 +2259,7 @@ void WatanabeDebug_AppendColoredNumber(u8 * text, u32 value, u8 digitCount, u8 c
     }
 }
 
-void WatanabeDebug_CopyTextPrefix(u8 * dest, const u8 * src, u8 maxLength)
+void WatanabeDebug_CopyTextPrefix(u8 *dest, const u8 *src, u8 maxLength)
 {
     u8 i;
 
