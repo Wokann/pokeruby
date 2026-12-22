@@ -1,18 +1,18 @@
 #include "global.h"
 #include "money.h"
-#include "constants/characters.h"
+#include "graphics.h"
 #include "event_data.h"
-#include "decompress.h"
+#include "string_util.h"
 #include "menu.h"
 #include "sprite.h"
-#include "string_util.h"
-#include "graphics.h"
+#include "decompress.h"
+#include "constants/characters.h"
 
 #define MAX_MONEY 999999
 
-#define MONEY_LABEL_TAG (0x2722)
+EWRAM_DATA static u8 sMoneyLabelSpriteId = 0;
 
-static EWRAM_DATA u8 sMoneyLabelSpriteId = 0;
+#define MONEY_LABEL_TAG 0x2722
 
 static const struct OamData sOamData_MoneyLabel =
 {
@@ -50,7 +50,7 @@ static const struct SpriteTemplate sSpriteTemplate_MoneyLabel =
     .anims = sSpriteAnimTable_MoneyLabel,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct CompressedSpriteSheet sSpriteSheet_MoneyLabel =
@@ -59,24 +59,24 @@ static const struct CompressedSpriteSheet sSpriteSheet_MoneyLabel =
     .size = 8 * TILE_SIZE_4BPP,
     .tag = MONEY_LABEL_TAG,
 };
+
 static const struct CompressedSpritePalette sSpritePalette_MoneyLabel =
 {
     .data = gShopMenu_Pal,
-    .tag = MONEY_LABEL_TAG,
+    .tag = MONEY_LABEL_TAG
 };
 
 bool8 IsEnoughMoney(u32 budget, u32 cost)
 {
     if (budget >= cost)
-    {
         return TRUE;
-    }
-
-    return FALSE;
+    else
+        return FALSE;
 }
 
 void AddMoney(u32 *moneyPtr, u32 toAdd)
 {
+    // check overflow, can't have less money after you receive more
     if (*moneyPtr > *moneyPtr + toAdd)
     {
         *moneyPtr = MAX_MONEY;
@@ -84,22 +84,18 @@ void AddMoney(u32 *moneyPtr, u32 toAdd)
     }
 
     *moneyPtr += toAdd;
+    // can't have more money than MAX
     if (*moneyPtr > MAX_MONEY)
-    {
         *moneyPtr = MAX_MONEY;
-    }
 }
 
 void RemoveMoney(u32 *moneyPtr, u32 toSub)
 {
+    // can't subtract more than you already have
     if (*moneyPtr < toSub)
-    {
         *moneyPtr = 0;
-    }
     else
-    {
         *moneyPtr -= toSub;
-    }
 }
 
 void GetMoneyAmountText(u8 *buffer, u32 amount, u8 fieldWidth)
