@@ -1,32 +1,32 @@
 #include "global.h"
-#include "constants/flags.h"
-#include "constants/rgb.h"
-#include "trainer_card.h"
-#include "constants/songs.h"
-#include "contest_util.h"
-#include "easy_chat.h"
-#include "event_data.h"
-#include "ewram.h"
-#include "field_effect.h"
-#include "graphics.h"
-#include "link.h"
-#include "m4a.h"
-#include "main.h"
-#include "menu.h"
-#include "international_string_util.h"
-#include "money.h"
-#include "overworld.h"
-#include "palette.h"
-#include "pokedex.h"
-#include "save_menu_util.h"
 #include "scanline_effect.h"
+#include "palette.h"
+#include "task.h"
+#include "main.h"
+#include "link.h"
 #include "sound.h"
 #include "sprite.h"
-#include "string_util.h"
-
+#include "overworld.h"
+#include "menu.h"
+#include "m4a.h"
+#include "event_data.h"
+#include "field_effect.h"
+#include "easy_chat.h"
+#include "ewram.h"
+#include "money.h"
 #include "strings.h"
-#include "task.h"
+#include "string_util.h"
+#include "trainer_card.h"
+#include "international_string_util.h"
+#include "pokedex.h"
+#include "save_menu_util.h"
+#include "graphics.h"
+#include "contest_util.h"
 #include "util.h"
+#include "constants/songs.h"
+#include "constants/flags.h"
+#include "constants/rgb.h"
+
 struct TrainerCardData
 {
     /*0x00*/ u8 mainState;
@@ -48,10 +48,13 @@ struct TrainerCardData
     /*0x20*/ u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][0x10];
     /*0x60*/ MainCallback *callback2;
     /*0x64*/ struct TrainerCard trainerCard;
-    /*0x9C*/ u8 language; // 0x9C
+    /*0x9C*/ u8 language;
 };
 
+// EWRAM
 EWRAM_DATA struct TrainerCard gTrainerCards[4] = {0};
+
+//this file's functions
 
 bool8 TrainerCard_Init(struct Task *);
 bool8 TrainerCard_WaitForFadeInToFinish(struct Task *);
@@ -138,6 +141,7 @@ static const u16 sHoennTrainerCardBadges_Pal[];
 static const u16 sTrainerCardStar_Pal[];
 static const u16 *const sHoennTrainerCardPals[];
 extern const u16 gTrainerCardBackStatValues_Pal[];
+
 #define BADGE_TILE_START 164
 
 static const u8 sHoennTrainerCardBadges_Gfx[] = INCGFX_U8("graphics/trainer_card/badges.png", ".4bpp");
@@ -673,16 +677,14 @@ bool8 TrainerCard_WaitForKeys(struct Task *task)
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        /* It appears that it was previously possible to return the the front side
-           after viewing the back side. This was probably removed due to being
-           unintuitive. */
+        // A flips the card from front to back, then closes it on the next press.
         if (sData->onBack)
         {
             sData->mainState = STATE_CLOSE_CARD;
         }
         else
         {
-            sData->onBack ^= 1; /* Switch to back side  */
+            sData->onBack ^= 1;
             sData->mainState = STATE_START_FLIP;
         }
         return TRUE;
@@ -753,6 +755,7 @@ static void Task_PrintTimeOnCard(u8 taskId)
     u8 buffer[32];
     struct Task *task = &gTasks[taskId];
 
+    // Blink the : in play time
     if (sData->showColon != task->tLastTimeColonBlinkState)
     {
         task->tLastTimeColonBlinkState = sData->showColon;
@@ -766,7 +769,7 @@ static void Task_PrintTimeOnCard(u8 taskId)
 #undef tLastTimeColonBlinkState
 
 #define tFlipState data[0]
-#define tCardTop data[1]
+#define tCardTop   data[1]
 
 static void FlipTrainerCard(void)
 {
@@ -774,6 +777,7 @@ static void FlipTrainerCard(void)
     Task_DoCardFlipTask(taskId);
 }
 
+// Returns TRUE once the flip task has finished.
 static bool8 IsCardFlipTaskActive(void)
 {
     if (FindTaskIdByFunc(Task_DoCardFlipTask) == TASK_NONE)
@@ -784,7 +788,7 @@ static bool8 IsCardFlipTaskActive(void)
 
 static void Task_DoCardFlipTask(u8 taskId)
 {
-    while (sTrainerCardFlipTasks[gTasks[taskId].tFlipState](&gTasks[taskId]))
+    while(sTrainerCardFlipTasks[gTasks[taskId].tFlipState](&gTasks[taskId]))
         ;
 }
 
@@ -809,6 +813,7 @@ static bool8 Task_AnimateCardFlipDown(struct Task *task)
 
     sData->allowDMACopy = FALSE;
     task->tCardTop += 3;
+    // Note: Cannot be DISPLAY_HEIGHT / 2, or cardHeight will be 0
     if (task->tCardTop > 79)
         task->tCardTop = 79;
 
@@ -848,8 +853,9 @@ static bool8 Task_DrawFlippedCardSide(struct Task *task)
 {
     TrainerCard_DestroyPlayTimeTask();
     TrainerCard_DrawCard();
-    if (!sData->onBack) {
-        /* This code never runs because it is impossible to flip the back side back to the front side */
+    if (!sData->onBack)
+    {
+        // Unreachable: TrainerCard_WaitForKeys only starts a flip after setting onBack.
         TrainerCard_CreatePrintPlayTimeTask();
     }
     task->tFlipState++;
@@ -991,11 +997,11 @@ const u8 gText_TrainerCardHofTimeSeparator[] = _(" : ");
 
 static const u16 *const sHoennTrainerCardPals[] =
 {
-    gHoennTrainerCardGreen_Pal,
-    gHoennTrainerCardBronze_Pal,
-    gHoennTrainerCardCopper_Pal,
-    gHoennTrainerCardSilver_Pal,
-    gHoennTrainerCardGold_Pal,
+    gHoennTrainerCardGreen_Pal,  // Default (0 stars)
+    gHoennTrainerCardBronze_Pal, // 1 star
+    gHoennTrainerCardCopper_Pal, // 2 stars
+    gHoennTrainerCardSilver_Pal, // 3 stars
+    gHoennTrainerCardGold_Pal,   // 4 stars
 };
 
 static const u16 sHoennTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_card/female_bg.pal", ".gbapal");
