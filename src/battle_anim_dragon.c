@@ -2,11 +2,9 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_internal.h"
-#include "trig.h"
-#include "sound.h"
 #include "scanline_effect.h"
-
-extern u16 gUnusedOverheatData[];
+#include "task.h"
+#include "trig.h"
 
 static void AnimOutrageFlame(struct Sprite *);
 static void AnimDragonRageFirePlume(struct Sprite *);
@@ -17,6 +15,8 @@ static void AnimOverheatFlame(struct Sprite *);
 static void AnimOverheatFlame_Step(struct Sprite *);
 static void AnimTask_DragonDanceWaver_Step(u8);
 static void UpdateDragonDanceScanlineEffect(struct Task *);
+
+extern u16 gUnusedOverheatData[];
 
 static const union AnimCmd sAnim_OutrageOverheatFire_0[] =
 {
@@ -193,6 +193,7 @@ const struct SpriteTemplate gOverheatFlameSpriteTemplate =
 static void AnimOutrageFlame(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, duration, xVelocity, yVelocity, flickerDuration);
+
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
@@ -202,7 +203,10 @@ static void AnimOutrageFlame(struct Sprite *sprite)
         cmd->yVelocity = -cmd->yVelocity;
     }
     else
+    {
         sprite->x += cmd->x;
+    }
+
     sprite->y += cmd->y;
     sprite->data[0] = cmd->duration;
     sprite->data[1] = cmd->xVelocity;
@@ -216,6 +220,7 @@ static void AnimOutrageFlame(struct Sprite *sprite)
 static void StartDragonFireTranslation(struct Sprite *sprite)
 {
     CMD_ARGS(initialX, initialY, targetX, targetY, duration);
+
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
@@ -234,6 +239,7 @@ static void StartDragonFireTranslation(struct Sprite *sprite)
         sprite->data[4] += cmd->targetY;
         StartSpriteAnim(sprite, 1);
     }
+
     sprite->data[0] = cmd->duration;
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
@@ -244,6 +250,7 @@ static void StartDragonFireTranslation(struct Sprite *sprite)
 static void AnimDragonRageFirePlume(struct Sprite *sprite)
 {
     CMD_ARGS(relativeTo, x, y);
+
     if (cmd->relativeTo == ANIM_ATTACKER)
     {
         sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
@@ -254,6 +261,7 @@ static void AnimDragonRageFirePlume(struct Sprite *sprite)
         sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
         sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
     }
+
     SetAnimSpriteInitialXOffset(sprite, cmd->x);
     sprite->y += cmd->y;
     sprite->callback = RunStoredCallbackWhenAnimEnds;
@@ -265,12 +273,14 @@ static void AnimDragonFireToTarget(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         StartSpriteAffineAnim(sprite, 1);
+
     StartDragonFireTranslation(sprite);
 }
 
 static void AnimDragonDanceOrb(struct Sprite *sprite)
 {
     CMD_ARGS(angle);
+
     u16 height;
     u16 width;
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
@@ -345,6 +355,7 @@ void AnimTask_DragonDanceWaver(u8 taskId)
         scanlineParams.dmaDest = &REG_BG2HOFS;
         task->data[2] = gBattle_BG2_X;
     }
+
     scanlineParams.dmaControl = SCANLINE_EFFECT_DMACNT_16BIT;
     scanlineParams.initState = 1;
     scanlineParams.unused9 = 0;
@@ -353,11 +364,13 @@ void AnimTask_DragonDanceWaver(u8 taskId)
     task->data[4] = y + 32;
     if (task->data[3] < 0)
         task->data[3] = 0;
-    for(i = task->data[3];i <= task->data[4];i++)
+
+    for (i = task->data[3]; i <= task->data[4]; i++)
     {
         gScanlineEffectRegBuffers[0][i] = task->data[2];
         gScanlineEffectRegBuffers[1][i] = task->data[2];
     }
+
     ScanlineEffect_SetParams(scanlineParams);
     task->func = AnimTask_DragonDanceWaver_Step;
 }
@@ -409,6 +422,7 @@ static void UpdateDragonDanceScanlineEffect(struct Task *task)
         gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = ((gSineTable[sineIndex] * task->data[6]) >> 7) + task->data[2];
         sineIndex = (sineIndex + 8) & 0xFF;
     }
+
     task->data[5] = (task->data[5] + 9) & 0xFF;
 }
 
@@ -417,8 +431,9 @@ static void UpdateDragonDanceScanlineEffect(struct Task *task)
 static void AnimOverheatFlame(struct Sprite *sprite)
 {
     CMD_ARGS(speed, angle, xAmplitude, duration, y);
-    int yAmplitude = (cmd->xAmplitude * 3) / 5;
+
     int i;
+    int yAmplitude = (cmd->xAmplitude * 3) / 5;
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
     sprite->data[1] = Cos(cmd->angle, cmd->xAmplitude);
@@ -427,7 +442,7 @@ static void AnimOverheatFlame(struct Sprite *sprite)
     sprite->y += sprite->data[2] * cmd->speed;
     sprite->data[3] = cmd->duration;
     sprite->callback = AnimOverheatFlame_Step;
-    for (i = 0; i <= 6; i++)
+    for (i = 0; i < 7; i++)
         gUnusedOverheatData[i] = sprite->data[i];
 }
 

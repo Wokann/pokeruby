@@ -9261,32 +9261,32 @@ Move_OVERHEAT: @ 81D4AFC
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 2, 0, 15, 1
 	waitforvisualfinish
 	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_ATTACKER
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=0, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=32, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=64, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=96, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=128, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=160, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=192, unk2=30, duration=25, y=-20
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=224, unk2=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=0/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=45/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=90/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=135/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=180/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=225/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=270/360, x_amplitude=30, duration=25, y=-20
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=315/360, x_amplitude=30, duration=25, y=-20
 	delay 5
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=0, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=32, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=64, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=96, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=128, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=160, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=192, unk2=30, duration=25, y=0
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=224, unk2=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=0/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=45/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=90/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=135/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=180/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=225/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=270/360, x_amplitude=30, duration=25, y=0
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=315/360, x_amplitude=30, duration=25, y=0
 	delay 5
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=0, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=32, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=64, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=96, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, unk1=128, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=160, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=192, unk2=30, duration=25, y=10
-	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, unk1=224, unk2=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=0/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=45/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=90/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=135/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=2, speed=1, angle=180/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=225/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=270/360, x_amplitude=30, duration=25, y=10
+	create_overheat_flame_sprite anim_battler=ANIM_ATTACKER, subpriority_offset=66, speed=1, angle=315/360, x_amplitude=30, duration=25, y=10
 	delay 5
 	waitforvisualfinish
 	create_basic_hitsplat_sprite anim_battler=ANIM_TARGET, subpriority_offset=3, x=-5, y=3, relative_to=ANIM_TARGET, animation=0
