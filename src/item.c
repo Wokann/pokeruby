@@ -1,13 +1,15 @@
 #include "global.h"
-#include "constants/characters.h"
-#include "constants/hold_effects.h"
 #include "item.h"
-#include "constants/items.h"
-#include "item_menu.h"
-#include "item_use.h"
 #include "berry.h"
 #include "string_util.h"
+#include "item_menu.h"
 #include "strings.h"
+#include "item_use.h"
+#include "constants/items.h"
+#include "constants/hold_effects.h"
+#include "constants/characters.h"
+
+static void CompactPCItems(void);
 
 extern struct BagPocket gBagPockets[POCKETS_COUNT];
 
@@ -23,8 +25,6 @@ extern struct BagPocket gBagPockets[POCKETS_COUNT];
 #include "data/text/item_descriptions.h"
 #endif
 #include "data/items.h"
-
-static void CompactPCItems(void);
 
 void CopyItemName(u16 itemId, u8 *dst)
 {
@@ -45,7 +45,7 @@ void CopyItemName(u16 itemId, u8 *dst)
     }
 }
 
-//Unreferenced
+// Unused
 s8 FindFreeBagPocketSlot(u8 pocketIndex)
 {
     u8 i;
@@ -78,16 +78,16 @@ bool8 CheckBagHasItem(u16 itemId, u16 count)
     if (GetItemPocket(itemId) == POCKET_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
-    //Check for item slots that contain the item
+    // Check for item slots that contain the item
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
     {
         if (gBagPockets[pocket].itemSlots[i].itemId == itemId)
         {
-            //Does this item slot contain enough of the item?
+            // Does this item slot contain enough of the item?
             if (gBagPockets[pocket].itemSlots[i].quantity >= count)
                 return TRUE;
             count -= gBagPockets[pocket].itemSlots[i].quantity;
-            //Does this item slot and all previous slots contain enough of the item?
+            // Does this item slot and all previous slots contain enough of the item?
             if (count == 0)
                 return TRUE;
         }
@@ -109,7 +109,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
     else
         slotCapacity = MAX_BERRY_CAPACITY;
 
-    //Check space in any existing item slots that already contain this item
+    // Check space in any existing item slots that already contain this item
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
     {
         if (gBagPockets[pocket].itemSlots[i].itemId == itemId)
@@ -124,7 +124,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
         }
     }
 
-    //Check space in empty item slots
+    // Check space in empty item slots
     if (count > 0)
     {
         for (i = 0; i < gBagPockets[pocket].capacity; i++)
@@ -138,14 +138,14 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
             }
         }
         if (count > 0)
-            return FALSE; //No more item slots. The bag is full
+            return FALSE; // No more item slots. The bag is full
     }
 
     return TRUE;
 }
 
-// This function matches if gBagPockets is declared non-const,
-// but it should be fixed anyway.
+// TODO: Match the const definition of gBagPockets in item_menu.c.
+// Adding const to the declaration above changes the code generated for AddBagItem.
 bool8 AddBagItem(u16 itemId, u16 count)
 {
     u8 i;
@@ -156,14 +156,14 @@ bool8 AddBagItem(u16 itemId, u16 count)
     if (GetItemPocket(itemId) == POCKET_NONE)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
-    //Copy the bag pocket
+    // Copy the bag pocket
     memcpy(newItems, gBagPockets[pocket].itemSlots, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
     if (pocket != BERRIES_POCKET)
         slotCapacity = MAX_BAG_ITEM_CAPACITY;
     else
         slotCapacity = MAX_BERRY_CAPACITY;
 
-    //Use any item slots that already contain this item
+    // Use any item slots that already contain this item
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
     {
         if (newItems[i].itemId == itemId)
@@ -171,7 +171,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
             if (newItems[i].quantity + count <= slotCapacity)
             {
                 newItems[i].quantity += count;
-                //Copy pocket back into the bag.
+                // Copy pocket back into the bag.
                 memcpy(gBagPockets[pocket].itemSlots, newItems, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
                 return TRUE;
             }
@@ -184,7 +184,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
         }
     }
 
-    //Put any remaining items into new item slots.
+    // Put any remaining items into new item slots.
     if (count > 0)
     {
         for (i = 0; i < gBagPockets[pocket].capacity; i++)
@@ -202,11 +202,11 @@ bool8 AddBagItem(u16 itemId, u16 count)
             }
         }
         if (count > 0)
-            return FALSE;   //No more empty item slots. The bag is full.
+            return FALSE; // No more item slots. The bag is full
     }
 
   copy_items:
-    //Copy pocket back into the bag.
+    // Copy pocket back into the bag.
     memcpy(gBagPockets[pocket].itemSlots, newItems, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
     return TRUE;
 }
@@ -227,7 +227,7 @@ bool8 RemoveBagItem(u16 itemId, u16 count)
             totalQuantity += gBagPockets[pocket].itemSlots[i].quantity;
     }
     if (totalQuantity < count)
-        return FALSE;   //We don't have enough of the item
+        return FALSE;   // We don't have enough of the item
 
     if (gBagPockets[pocket].capacity > gCurSelectedItemSlotIndex
      && gBagPockets[pocket].itemSlots[gCurSelectedItemSlotIndex].itemId == itemId)
@@ -330,10 +330,10 @@ bool8 AddPCItem(u16 itemId, u16 count)
     s8 freeSlot;
     struct ItemSlot newItems[PC_ITEMS_COUNT];
 
-    //Copy PC items
+    // Copy PC items
     memcpy(newItems, gSaveBlock1.pcItems, sizeof(newItems));
 
-    //Use any item slots that already contain this item
+    // Use any item slots that already contain this item
     for (i = 0; i < PC_ITEMS_COUNT; i++)
     {
         if (newItems[i].itemId == itemId)
@@ -354,17 +354,20 @@ bool8 AddPCItem(u16 itemId, u16 count)
         }
     }
 
-    //Put any remaining items into a new item slot.
+    // Put any remaining items into a new item slot.
     if (count > 0)
     {
         freeSlot = FindFreePCItemSlot();
         if (freeSlot == -1)
             return FALSE;
-        newItems[freeSlot].itemId = itemId;
-        newItems[freeSlot].quantity = count;
+        else
+        {
+            newItems[freeSlot].itemId = itemId;
+            newItems[freeSlot].quantity = count;
+        }
     }
 
-    //Copy items back to the PC
+    // Copy items back to the PC
     memcpy(gSaveBlock1.pcItems, newItems, sizeof(gSaveBlock1.pcItems));
     return TRUE;
 }
@@ -424,6 +427,7 @@ const u8 *GetItemName(u16 itemId)
     return gItems[SanitizeItemId(itemId)].name;
 }
 
+// Unused
 u16 GetItemId(u16 itemId)
 {
     return gItems[SanitizeItemId(itemId)].itemId;
@@ -480,7 +484,7 @@ u8 GetItemImportance(u16 itemId)
     return gItems[SanitizeItemId(itemId)].importance;
 }
 
-// unused
+// Unused
 u8 GetItemRegistrability(u16 itemId)
 {
     return gItems[SanitizeItemId(itemId)].registrability;
