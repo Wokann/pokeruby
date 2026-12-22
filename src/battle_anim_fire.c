@@ -1,45 +1,45 @@
 #include "global.h"
 #include "battle_anim.h"
-#include "trig.h"
 #include "battle.h"
-#include "task.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "palette.h"
-#include "util.h"
 #include "main.h"
+#include "constants/songs.h"
+#include "palette.h"
+#include "sound.h"
+#include "util.h"
+#include "task.h"
+#include "trig.h"
 
-static void AnimFireSpiralInward(struct Sprite *sprite);
-static void AnimFireSpread(struct Sprite *sprite);
-static void AnimFirePlume(struct Sprite *sprite);
-static void AnimLargeFlame(struct Sprite *sprite);
-static void AnimLargeFlame_Step(struct Sprite *sprite);
-static void AnimUnusedSmallEmber(struct Sprite *sprite);
-static void AnimUnusedSmallEmber_Step(struct Sprite *sprite);
-static void AnimSunlight(struct Sprite *sprite);
-static void AnimEmberFlare(struct Sprite *sprite);
-static void AnimBurnFlame(struct Sprite *sprite);
-static void AnimFireRing(struct Sprite *sprite);
-static void AnimFireRing_Step1(struct Sprite *sprite);
-static void AnimFireRing_Step2(struct Sprite *sprite);
-static void AnimFireRing_Step3(struct Sprite *sprite);
-static void UpdateFireRingCircleOffset(struct Sprite *sprite);
-static void AnimFireCross(struct Sprite *sprite);
-static void AnimFireSpiralOutward(struct Sprite *sprite);
-static void AnimFireSpiralOutward_Step1(struct Sprite *sprite);
-static void AnimFireSpiralOutward_Step2(struct Sprite *sprite);
-static void AnimTask_EruptionLaunchRocks_Step(u8 taskId);
-static void CreateEruptionLaunchRocks(u8 spriteId, u8 taskId, u8 activeSpritesIdx);
-static void AnimEruptionLaunchRock(struct Sprite *sprite);
-static u16 GetEruptionLaunchRockInitialYPos(u8 spriteId);
-static void InitEruptionLaunchRockCoordData(struct Sprite *sprite, s16 speedX, s16 speedY);
-static void UpdateEruptionLaunchRockPos(struct Sprite *sprite);
-static void AnimEruptionFallingRock(struct Sprite *sprite);
-static void AnimEruptionFallingRock_Step(struct Sprite *sprite);
-static void AnimWillOWispOrb(struct Sprite *sprite);
-static void AnimWillOWispOrb_Step(struct Sprite *sprite);
-static void AnimWillOWispFire(struct Sprite *sprite);
-static void AnimTask_MoveHeatWaveTargets_Step(u8 taskId);
+static void AnimFireSpiralInward(struct Sprite *);
+static void AnimFireSpread(struct Sprite *);
+static void AnimFirePlume(struct Sprite *);
+static void AnimLargeFlame(struct Sprite *);
+static void AnimLargeFlame_Step(struct Sprite *);
+static void AnimUnusedSmallEmber(struct Sprite *);
+static void AnimUnusedSmallEmber_Step(struct Sprite *);
+static void AnimSunlight(struct Sprite *);
+static void AnimEmberFlare(struct Sprite *);
+static void AnimBurnFlame(struct Sprite *);
+static void AnimFireRing(struct Sprite *);
+static void AnimFireRing_Step1(struct Sprite *);
+static void AnimFireRing_Step2(struct Sprite *);
+static void AnimFireRing_Step3(struct Sprite *);
+static void UpdateFireRingCircleOffset(struct Sprite *);
+static void AnimFireCross(struct Sprite *);
+static void AnimFireSpiralOutward(struct Sprite *);
+static void AnimFireSpiralOutward_Step1(struct Sprite *);
+static void AnimFireSpiralOutward_Step2(struct Sprite *);
+static void AnimTask_EruptionLaunchRocks_Step(u8);
+static void CreateEruptionLaunchRocks(u8, u8, u8);
+static void AnimEruptionLaunchRock(struct Sprite *);
+static u16 GetEruptionLaunchRockInitialYPos(u8);
+static void InitEruptionLaunchRockCoordData(struct Sprite *, s16, s16);
+static void UpdateEruptionLaunchRockPos(struct Sprite *);
+static void AnimEruptionFallingRock(struct Sprite *);
+static void AnimEruptionFallingRock_Step(struct Sprite *);
+static void AnimWillOWispOrb(struct Sprite *);
+static void AnimWillOWispOrb_Step(struct Sprite *);
+static void AnimWillOWispFire(struct Sprite *);
+static void AnimTask_MoveHeatWaveTargets_Step(u8);
 
 static const union AnimCmd sAnim_FireSpiralSpread_0[] =
 {
@@ -466,6 +466,7 @@ static const s8 sShakeDirsPattern1[16] =
     -1, 0, 1, 0, -1, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, 1,
 };
 
+// For the first stage of Fire Punch
 static void AnimFireSpiralInward(struct Sprite *sprite)
 {
     sprite->data[0] = gBattleAnimArgs[0];
@@ -480,6 +481,7 @@ static void AnimFireSpiralInward(struct Sprite *sprite)
     sprite->callback(sprite);
 }
 
+// For the impact spread of fire sprites for moves like Blaze Kick or Fire Punch
 static void AnimFireSpread(struct Sprite *sprite)
 {
     SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
@@ -756,7 +758,7 @@ static void AnimFireSpiralOutward_Step1(struct Sprite *sprite)
     sprite->data[1] = 0;
 
     sprite->callback = AnimFireSpiralOutward_Step2;
-    AnimFireSpiralOutward_Step2(sprite);
+    sprite->callback(sprite);
 }
 
 static void AnimFireSpiralOutward_Step2(struct Sprite *sprite)
@@ -819,15 +821,14 @@ static void AnimTask_EruptionLaunchRocks_Step(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x100, 0x100, 0xE0, 0x200, 0x20);
-
+        PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x100, 0x100, 0xE0, 0x200, 32);
         task->tState++;
     case 1:
         if (++task->tTimer1 > 1)
         {
             task->tTimer1 = 0;
 
-            if (++task->tTimer2 & 0x1)
+            if (++task->tTimer2 & 1)
                 gSprites[task->tAttackerSpriteId].x2 = 3;
             else
                 gSprites[task->tAttackerSpriteId].x2 = -3;
@@ -857,9 +858,9 @@ static void AnimTask_EruptionLaunchRocks_Step(u8 taskId)
         if (++task->tTimer1 > 4)
         {
             if (task->tAttackerSide != B_SIDE_PLAYER)
-                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0xE0, 0x200, 0x180, 0xF0, 0x6);
+                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0xE0, 0x200, 0x180, 0xF0, 6);
             else
-                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0xE0, 0x200, 0x180, 0xC0, 0x6);
+                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0xE0, 0x200, 0x180, 0xC0, 6);
 
             task->tTimer1 = 0;
             task->tState++;
@@ -869,7 +870,6 @@ static void AnimTask_EruptionLaunchRocks_Step(u8 taskId)
         if (!UpdateEruptAnimTask(task))
         {
             CreateEruptionLaunchRocks(task->tAttackerSpriteId, taskId, IDX_ACTIVE_SPRITES);
-
             task->tState++;
         }
         break;
@@ -884,12 +884,12 @@ static void AnimTask_EruptionLaunchRocks_Step(u8 taskId)
                 gSprites[task->tAttackerSpriteId].y2 -= 3;
         }
 
-        if (++task->tTimer3 > 0x18)
+        if (++task->tTimer3 > 24)
         {
             if (task->tAttackerSide != B_SIDE_PLAYER)
-                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x180, 0xF0, 0x100, 0x100, 0x8);
+                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x180, 0xF0, 0x100, 0x100, 8);
             else
-                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x180, 0xC0, 0x100, 0x100, 0x8);
+                PrepareEruptAnimTaskData(task, task->tAttackerSpriteId, 0x180, 0xC0, 0x100, 0x100, 8);
 
             if (task->tTimer2 & 1)
                 gSprites[task->tAttackerSpriteId].y2 -= 3;
@@ -908,15 +908,13 @@ static void AnimTask_EruptionLaunchRocks_Step(u8 taskId)
         {
             gSprites[task->tAttackerSpriteId].y = task->tAttackerY;
             ResetSpriteRotScale(task->tAttackerSpriteId);
-
             task->tTimer2 = 0;
             task->tState++;
         }
         break;
     case 6:
-        if (!task->tActiveSprites)
+        if (task->tActiveSprites == 0)
             DestroyAnimVisualTask(taskId);
-
         break;
     default:
         break;
@@ -933,12 +931,12 @@ static void CreateEruptionLaunchRocks(u8 spriteId, u8 taskId, u8 activeSpritesId
 
     if(GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
     {
-        x -= 0xC;
+        x -= 12;
         sign = 1;
     }
     else
     {
-        x += 0x10;
+        x += 16;
         sign = -1;
     }
 
@@ -975,16 +973,12 @@ static void AnimEruptionLaunchRock(struct Sprite *sprite)
 
 static u16 GetEruptionLaunchRockInitialYPos(u8 spriteId)
 {
-    u16 y = gSprites[spriteId].y + gSprites[spriteId].y2 + gSprites[spriteId].centerToCornerVecY;
+    s16 y = gSprites[spriteId].y + gSprites[spriteId].y2 + gSprites[spriteId].centerToCornerVecY;
 
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
-    {
-        y = ((y << 16) + 0x4A0000) >> 16;
-    }
+        y += 74;
     else
-    {
-        y = ((y << 16) + 0x2C0000) >> 16;
-    }
+        y += 44;
 
     return y;
 }
@@ -1064,6 +1058,7 @@ static void AnimEruptionFallingRock_Step(struct Sprite *sprite)
     switch (sprite->sState)
     {
     case 0:
+        // Wait to begin falling
         if (sprite->sFallDelay != 0)
         {
             sprite->sFallDelay--;
@@ -1073,6 +1068,7 @@ static void AnimEruptionFallingRock_Step(struct Sprite *sprite)
         sprite->sState++;
         // fall through
     case 1:
+        // Rock is falling
         sprite->y += 8;
         if (sprite->y >= sprite->sTargetY)
         {
@@ -1081,23 +1077,18 @@ static void AnimEruptionFallingRock_Step(struct Sprite *sprite)
         }
         break;
     case 2:
+        // Bounce up and down on landing spot
         if (++sprite->sBounceTimer > 1)
         {
             sprite->sBounceTimer = 0;
             if ((++sprite->sBounceDir & 1) != 0)
-            {
                 sprite->y2 = -3;
-            }
             else
-            {
                 sprite->y2 = 3;
-            }
         }
 
         if (++sprite->sEndTimer > 16)
-        {
             DestroyAnimSprite(sprite);
-        }
         break;
     }
 }
@@ -1351,6 +1342,7 @@ void AnimTask_BlendBackground(u8 taskId)
 #define tVertical    data[3]
 #define tPatternId   data[4]
 
+// Shakes target horizontally or vertically tMaxShakes times, following a set pattern of alternations
 void AnimTask_ShakeTargetInPattern(u8 taskId)
 {
     s8 dir;
@@ -1367,7 +1359,7 @@ void AnimTask_ShakeTargetInPattern(u8 taskId)
 
     spriteId = gBattlerSpriteIds[gBattleAnimTarget];
 
-    if (!gTasks[taskId].tPatternId)
+    if (gTasks[taskId].tPatternId == 0)
         dir = sShakeDirsPattern0[gTasks[taskId].tShakeNum % 10];
     else
         dir = sShakeDirsPattern1[gTasks[taskId].tShakeNum % 10];
