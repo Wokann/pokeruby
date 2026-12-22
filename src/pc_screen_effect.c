@@ -5,6 +5,7 @@
 #include "sprite.h"
 #include "pc_screen_effect.h"
 #include "fldeff_misc.h"
+
 static void HBlankCB_PCScreenBlend(void);
 static void HBlankCB_PCScreenReveal(void);
 static void SpriteCB_PCScreenMoveOutward(struct Sprite *);
@@ -12,17 +13,20 @@ static void SpriteCB_PCScreenMoveInward(struct Sprite *);
 static void HBlankIntrOn(IntrFunc);
 static void HBlankIntrOff(void);
 
-struct OamData gPCScreenEffectOam = {
+struct OamData gPCScreenEffectOam =
+{
     .shape = SPRITE_SHAPE(32x8),
     .size = SPRITE_SIZE(32x8)
 };
 
-union AnimCmd gPCScreenEffectAnim[] = {
+union AnimCmd gPCScreenEffectAnim[] =
+{
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END
 };
 
-const union AnimCmd *gPCScreenEffectAnimTable[] = {
+const union AnimCmd *gPCScreenEffectAnimTable[] =
+{
     gPCScreenEffectAnim
 };
 
@@ -38,6 +42,7 @@ EWRAM_DATA struct PCScreenEffectStruct *gPCScreenEffect = NULL;
 #define sTargetX    data[2]
 #define sFinished   data[4]
 
+// For accessing Pokémon storage PC or the Hall of Fame PC
 void ComputerScreenOpenEffect(struct PCScreenEffectStruct *effect)
 {
     u16 i;
@@ -45,18 +50,18 @@ void ComputerScreenOpenEffect(struct PCScreenEffectStruct *effect)
     struct SpriteSheet sprSheet = { gPCScreenEffectGfx, sizeof(gPCScreenEffectGfx), 0 };
     struct SpritePalette sprPalette = { gPCScreenEffectPal, 0 };
     struct SpriteTemplate sprTemplate =
-        {
-            0,
-            0,
-            &gPCScreenEffectOam,
-            gPCScreenEffectAnimTable,
-            NULL,
-            gDummySpriteAffineAnimTable,
-            SpriteCB_PCScreenMoveOutward,
-        };
+    {
+        0,
+        0,
+        &gPCScreenEffectOam,
+        gPCScreenEffectAnimTable,
+        NULL,
+        gDummySpriteAffineAnimTable,
+        SpriteCB_PCScreenMoveOutward,
+    };
 
     sprSheet.tag = effect->tileTag;
-    sprTemplate.tileTag =  effect->tileTag;
+    sprTemplate.tileTag = effect->tileTag;
     sprPalette.tag = effect->paletteTag;
     sprTemplate.paletteTag = effect->paletteTag;
 
@@ -66,7 +71,7 @@ void ComputerScreenOpenEffect(struct PCScreenEffectStruct *effect)
     effect->revealHalfHeight = 1;
     effect->spritesFinished = 0;
     effect->state = 0;
-    effect->selectedPalettes  = ~(0x10000 << IndexOfSpritePaletteTag(effect->paletteTag)) & PALETTES_OBJECTS;
+    effect->selectedPalettes = ~(0x10000 << IndexOfSpritePaletteTag(effect->paletteTag)) & PALETTES_OBJECTS;
 
     if (effect->horzIncrement == 0)
         effect->horzIncrement = 16;
@@ -116,7 +121,7 @@ bool8 UpdateComputerScreenOpenEffect(void)
     }
 }
 
-void ComputerScreenCloseEffect(struct PCScreenEffectStruct * effect)
+void ComputerScreenCloseEffect(struct PCScreenEffectStruct *effect)
 {
     u16 i;
     u8 spriteId;
@@ -124,15 +129,15 @@ void ComputerScreenCloseEffect(struct PCScreenEffectStruct * effect)
     struct SpriteSheet spriteSheet = { gPCScreenEffectGfx, sizeof(gPCScreenEffectGfx), 0 };
     struct SpritePalette spritePalette = { gPCScreenEffectPal, 0 };
     struct SpriteTemplate spriteTemplate =
-        {
-            0,
-            0,
-            &gPCScreenEffectOam,
-            gPCScreenEffectAnimTable,
-            NULL,
-            gDummySpriteAffineAnimTable,
-            SpriteCB_PCScreenMoveInward,
-        };
+    {
+        0,
+        0,
+        &gPCScreenEffectOam,
+        gPCScreenEffectAnimTable,
+        NULL,
+        gDummySpriteAffineAnimTable,
+        SpriteCB_PCScreenMoveInward,
+    };
 
     spriteSheet.tag = effect->tileTag;
     spriteTemplate.tileTag = effect->tileTag;
@@ -164,7 +169,7 @@ void ComputerScreenCloseEffect(struct PCScreenEffectStruct * effect)
         }
         else
         {
-            // Fakematching
+            // Fakematching: i * 32 + 0x80 gives the same x but generates different code.
             spriteId = CreateSprite(&spriteTemplate, ((i << 21) + (0x80 << 16)) >> 16, DISPLAY_HEIGHT / 2, 0);
             if (spriteId == MAX_SPRITES)
                 break;
