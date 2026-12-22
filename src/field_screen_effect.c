@@ -1,52 +1,51 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "cable_club.h"
+#include "event_data.h"
 #include "fieldmap.h"
+#include "field_camera.h"
 #include "field_door.h"
 #include "field_effect.h"
-#include "field_screen_effect.h"
+#include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "field_special_scene.h"
 #include "field_weather.h"
-#include "fldeff.h"
+#include "io_reg.h"
 #include "link.h"
 #include "main.h"
-#include "event_object_lock.h"
+#include "menu.h"
 #include "metatile_behavior.h"
 #include "palette.h"
 #include "overworld.h"
+#include "scanline_effect.h"
 #include "script.h"
 #include "sound.h"
 #include "start_menu.h"
 #include "task.h"
 #include "new_game.h"
+#include "text.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/songs.h"
-#include "event_data.h"
-#include "field_camera.h"
-#include "io_reg.h"
-#include "menu.h"
-#include "text.h"
-#include "scanline_effect.h"
+#include "constants/rgb.h"
+#include "fldeff.h"
 
-static void FillPalBufferWhite(void);
-static void Task_ExitDoor(u8 taskId);
 static void Task_ExitNonAnimDoor(u8 taskId);
 static void Task_ExitNonDoor(u8 taskId);
+static void Task_DoContestHallWarp(u8 taskId);
+static void FillPalBufferWhite(void);
+static void Task_ExitDoor(u8 taskId);
 static bool32 WaitForWeatherFadeIn(void);
 static void Task_WarpAndLoadMap(u8 taskId);
 static void Task_DoDoorWarp(u8 taskId);
-static void Task_DoContestHallWarp(u8 taskId);
+static void Task_EnableScriptAfterMusicFade(u8 taskId);
 
 // data[0] is used universally by tasks in this file as a state for switches
 #define tState       data[0]
 
-static void Task_EnableScriptAfterMusicFade(u8 taskId);
-
+// Smaller flash level -> larger flash radius
 static const u16 sFlashLevelToRadius[] = { 200, 72, 56, 40, 24, 0 };
-
 const s32 gMaxFlashLevel = 4;
 
 static const struct ScanlineEffectParams sFlashEffectParams =
@@ -56,6 +55,7 @@ static const struct ScanlineEffectParams sFlashEffectParams =
     .initState = 1
 };
 
+// code
 static void FillPalBufferWhite(void)
 {
     CpuFastFill16(RGB_WHITE, gPlttBufferFaded, PLTT_SIZE);
@@ -204,6 +204,7 @@ static void SetUpWarpExitTask(void)
     s16 x, y;
     u8 behavior;
     TaskFunc func;
+
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
     if (MetatileBehavior_IsDoor(behavior) == TRUE)
@@ -453,6 +454,8 @@ void DoLavaridgeGym1FWarp(void)
     StartLavaridgeGym1FWarp(10);
 }
 
+// Fade out, then use the regular non-door exit on the destination map.
+// Used by teleporting tiles, e.g. in Aqua Hideout (For the move Teleport see FldEff_TeleportWarpOut)
 void DoTeleportTileWarp(void)
 {
     LockPlayerFieldControls();
@@ -787,6 +790,7 @@ static u8 StartUpdateFlashLevelEffect(s32 centerX, s32 centerY, s32 initialFlash
 #undef tFlashRadiusDelta
 #undef tClearScanlineEffect
 
+// A higher flash level is a smaller flash radius (more darkness). 0 is full brightness
 void AnimateFlash(u8 newFlashLevel)
 {
     u8 curFlashLevel = GetFlashLevel();
@@ -818,9 +822,7 @@ static void LoadOrbEffectPalette(bool8 blueOrb)
         color[0] = RGB_BLUE;
 
     for (i = 0; i < 16; i++)
-    {
         LoadPalette(color, BG_PLTT_ID(15) + i, PLTT_SIZEOF(1));
-    }
 }
 
 static bool8 UpdateOrbEffectBlend(u16 shakeDir)
@@ -831,26 +833,20 @@ static bool8 UpdateOrbEffectBlend(u16 shakeDir)
     if (shakeDir != 0)
     {
         if (lo)
-        {
             lo--;
-        }
     }
     else
     {
         if (hi < 16)
-        {
             hi++;
-        }
     }
 
     REG_BLDALPHA = BLDALPHA_BLEND(lo, hi);
 
     if (lo == 0 && hi == 16)
-    {
         return TRUE;
-    }
-
-    return FALSE;
+    else
+        return FALSE;
 }
 
 #define tBlueOrb     data[1]
