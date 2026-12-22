@@ -1,10 +1,10 @@
 #include "global.h"
-#include "field_camera.h"
 #include "berry.h"
 #include "bike.h"
-#include "event_object_movement.h"
+#include "field_camera.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "event_object_movement.h"
 #include "rotating_gate.h"
 #include "sprite.h"
 #include "text.h"
@@ -20,8 +20,18 @@ struct FieldCameraOffset
     bool8 copyBGToVRAM;
 };
 
+static void RedrawMapSliceNorth(struct FieldCameraOffset *, const struct MapLayout *);
+static void RedrawMapSliceSouth(struct FieldCameraOffset *, const struct MapLayout *);
+static void RedrawMapSliceEast(struct FieldCameraOffset *, const struct MapLayout *);
+static void RedrawMapSliceWest(struct FieldCameraOffset *, const struct MapLayout *);
+static s32 MapPosToBgTilemapOffset(struct FieldCameraOffset *, s32, s32);
+static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *);
+static void DrawMetatileAt(const struct MapLayout *, u16, int, int);
+static void DrawMetatile(s32, const u16 *, u16);
+static void CameraPanningCB_PanAhead(void);
+
 static struct FieldCameraOffset sFieldCameraOffset;
-static u16 sHorizontalCameraPan;
+static s16 sHorizontalCameraPan;
 static s16 sVerticalCameraPan;
 static bool8 sBikeCameraPanFlag;
 static void (*sFieldCameraPanningCallback)(void);
@@ -29,17 +39,6 @@ static void (*sFieldCameraPanningCallback)(void);
 COMMON_DATA struct CameraObject gFieldCamera = {0};
 COMMON_DATA u16 gTotalCameraPixelOffsetY = 0;
 COMMON_DATA u16 gTotalCameraPixelOffsetX = 0;
-
-static void RedrawMapSliceNorth(struct FieldCameraOffset*, const struct MapLayout*);
-static void RedrawMapSliceSouth(struct FieldCameraOffset*, const struct MapLayout*);
-static void RedrawMapSliceEast(struct FieldCameraOffset*, const struct MapLayout*);
-static void RedrawMapSliceWest(struct FieldCameraOffset*, const struct MapLayout*);
-static s32 MapPosToBgTilemapOffset(struct FieldCameraOffset*, s32, s32);
-
-static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout*);
-static void DrawMetatileAt(const struct MapLayout*, u16, int, int);
-static void DrawMetatile(s32, const u16*, u16);
-static void CameraPanningCB_PanAhead(void);
 
 static void ResetCameraOffset(struct FieldCameraOffset *cameraOffset)
 {
@@ -230,12 +229,11 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
 
 static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
 {
-    const u16 *metatiles;
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
+    const u16 *metatiles;
 
     if (metatileId > NUM_METATILES_TOTAL)
         metatileId = 0;
-
     if (metatileId < NUM_METATILES_IN_PRIMARY)
     {
         metatiles = mapLayout->primaryTileset->metatiles;
@@ -245,7 +243,6 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatiles = mapLayout->secondaryTileset->metatiles;
         metatileId -= NUM_METATILES_IN_PRIMARY;
     }
-
     DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
 }
 
@@ -356,7 +353,6 @@ u32 InitCameraUpdateCallback(u8 trackedSpriteId)
 {
     if (gFieldCamera.spriteId != 0)
         DestroySprite(&gSprites[gFieldCamera.spriteId]);
-
     gFieldCamera.spriteId = AddCameraObject(trackedSpriteId);
     gFieldCamera.callback = CameraUpdateCallback;
     return 0;
@@ -430,7 +426,7 @@ void CameraUpdate(void)
     gTotalCameraPixelOffsetY -= movementSpeedY;
 }
 
-void MoveCameraAndRedrawMap(int deltaX, int deltaY)
+void MoveCameraAndRedrawMap(int deltaX, int deltaY) //unused
 {
     CameraMove(deltaX, deltaY);
     UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
@@ -477,7 +473,7 @@ static void CameraPanningCB_PanAhead(void)
     }
     else
     {
-        // this code is never reached.
+        // this code is never reached
         if (gPlayerAvatar.tileTransitionState == T_TILE_TRANSITION)
         {
             sBikeCameraPanFlag ^= 1;
