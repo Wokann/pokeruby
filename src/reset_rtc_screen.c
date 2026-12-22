@@ -300,6 +300,8 @@ static void SpriteCB_Cursor_Down(struct Sprite *sprite)
             sprite->y = 92;
             break;
         case SELECTION_CONFIRM:
+            // The up arrow is used as a right arrow when Confirm is selected
+            // Hide the down arrow
             sprite->invisible = TRUE;
             break;
         case SELECTION_NONE:
@@ -343,14 +345,22 @@ static void ResetRtcScreen_PrintTime(u8 x, u8 y, u16 days, u8 hours, u8 minutes,
     hours %= HOURS_PER_DAY;
     minutes %= MINUTES_PER_HOUR;
     seconds %= SECONDS_PER_MINUTE;
+
+    // Print days
     AlignInt2InMenuWindow(gStringVar1, days, 24, 1);
     dest = StringCopy(dest, gStringVar1);
     dest = StringCopy(dest, gText_Day);
+
+    // Print hours
     AlignInt2InMenuWindow(gStringVar1, hours, 18, 1);
     dest = StringCopy(dest, gStringVar1);
     dest = StringCopy(dest, gText_Colon3);
+
+    // Print minutes
     dest = ConvertIntToDecimalStringN(dest, minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     dest = StringCopy(dest, gText_Colon3);
+
+    // Print seconds
     ConvertIntToDecimalStringN(dest, seconds, STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar4, x, y);
 }
@@ -552,11 +562,13 @@ static void Task_ShowResetRtcPrompt(u8 taskId)
     case 1:
         if (JOY_NEW(B_BUTTON))
         {
+            // Cancel, exit without resetting RTC
             DestroyTask(taskId);
             DoSoftReset();
         }
         else if (JOY_NEW(A_BUTTON))
         {
+            // Confirm
             PlaySE(SE_SELECT);
             DestroyTask(taskId);
         }
@@ -566,6 +578,7 @@ static void Task_ShowResetRtcPrompt(u8 taskId)
 
 #undef tState
 
+// Task states for Task_ResetRtcScreen
 enum {
     MAINSTATE_FADE_IN,
     MAINSTATE_CHECK_SAVE,
@@ -606,6 +619,7 @@ static void Task_ResetRtcScreen(u8 taskId)
         }
         break;
     case MAINSTATE_START_SET_TIME:
+        // Wait for A or B press on prompt first
         if (gTasks[tSubTaskId].isActive != TRUE)
         {
             Menu_EraseScreen();
@@ -620,11 +634,13 @@ static void Task_ResetRtcScreen(u8 taskId)
         {
             if (!gTasks[tSubTaskId].tSetTime)
             {
+                // Exited without setting time, return to "Please reset time"
                 DestroyTask(tSubTaskId);
                 tState = MAINSTATE_START_SET_TIME;
             }
             else
             {
+                // Time has been chosen, reset rtc and save
                 DestroyTask(tSubTaskId);
                 RtcReset();
                 RtcCalcLocalTimeOffset(
@@ -652,7 +668,7 @@ static void Task_ResetRtcScreen(u8 taskId)
             PlaySE(SE_BOO);
         }
         tState = MAINSTATE_WAIT_EXIT;
-        // fall through
+        // fallthrough
     case MAINSTATE_WAIT_EXIT:
         if (JOY_NEW(A_BUTTON))
         {
@@ -663,7 +679,7 @@ static void Task_ResetRtcScreen(u8 taskId)
         {
             break;
         }
-        // fall through
+        // fallthrough
     case MAINSTATE_EXIT:
         if (!gPaletteFade.active)
         {
