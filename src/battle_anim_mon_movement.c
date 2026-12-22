@@ -5,8 +5,6 @@
 #include "task.h"
 #include "trig.h"
 
-
-
 static void AnimTask_ShakeMon_Step(u8 taskId);
 static void AnimTask_ShakeMon2_Step(u8 taskId);
 static void AnimTask_ShakeMonInPlace_Step(u8 taskId);
@@ -482,7 +480,7 @@ static void ReverseVerticalDipDirection(struct Sprite *sprite)
 // arg 2: duration
 static void SlideMonToOriginalPos(struct Sprite *sprite)
 {
-    int monSpriteId;
+    u32 monSpriteId;
     if (!gBattleAnimArgs[0])
         monSpriteId = gBattlerSpriteIds[gBattleAnimAttacker];
     else
@@ -540,7 +538,7 @@ static void SlideMonToOriginalPos_Step(struct Sprite *sprite)
 }
 
 // Linearly translates a mon to a target offset. The horizontal offset
-// is mirrored for the opponent's pokemon, and the vertical offset
+// is mirrored for the opponent's Pokémon, and the vertical offset
 // is only mirrored if arg 3 is set to 1.
 // arg 0: 0 = attacker, 1 = target
 // arg 1: target x pixel offset
@@ -585,14 +583,12 @@ static void SlideMonToOffsetAndBack(struct Sprite *sprite)
     u8 spriteId;
     u8 battler;
     sprite->invisible = TRUE;
+
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
-    {
         battler = gBattleAnimAttacker;
-    }
     else
-    {
         battler = gBattleAnimTarget;
-    }
+
     spriteId = gBattlerSpriteIds[battler];
     if (GetBattlerSide(battler))
     {
@@ -694,6 +690,7 @@ static void AnimTask_WindUpLunge_Step2(u8 taskId)
     }
 }
 
+// To move a mon off-screen when pushed out by Roar/Whirlwind
 void AnimTask_SlideOffScreen(u8 taskId)
 {
     u8 spriteId;
@@ -909,6 +906,7 @@ void AnimTask_RotateMonSpriteToSide(u8 taskId)
     gTasks[taskId].func = AnimTask_RotateMonSpriteToSide_Step;
 }
 
+// Rotates mon to side and back to original position. For Peck and when a held item activates
 void AnimTask_RotateMonToSideAndRestore(u8 taskId)
 {
     u8 spriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[2]);
