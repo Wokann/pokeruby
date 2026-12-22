@@ -1,7 +1,7 @@
 #include "global.h"
+#include "data.h"
 #include "decompress.h"
 #include "pokemon.h"
-#include "data.h"
 #include "constants/species.h"
 #include "text.h"
 #include "ewram.h"
@@ -93,15 +93,19 @@ void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 picDimensio
         else
             unownPicIndex += SPECIES_UNOWN_B - 1;
 
-        if (isFrontPic == FALSE)
+        if (!isFrontPic)
             LZ77UnCompWram(gMonBackPicTable[unownPicIndex].data, dest);
         else
             LZ77UnCompWram(gMonFrontPicTable[unownPicIndex].data, dest);
     }
     else if (species > SPECIES_EGG) // is species unknown? draw the ? icon
+    {
         LZ77UnCompWram(gMonFrontPicTable[0].data, dest);
+    }
     else
+    {
         LZ77UnCompWram(src->data, dest);
+    }
 
     DrawSpindaSpots(species, personality, dest, isFrontPic);
 }
