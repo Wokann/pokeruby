@@ -28,6 +28,12 @@ COMMON_DATA bool8 gDisableMusic = FALSE;
 extern struct ToneData gCryTable[];
 extern struct ToneData gCryTable_Reverse[];
 
+static void Task_Fanfare(u8 taskId);
+static void CreateFanfareTask(void);
+static void Task_DuckBGMForPokemonCry(u8 taskId);
+static void RestoreBGMVolumeAfterPokemonCry(void);
+
+// Each entry pairs a song ID with the number of frames to wait.
 static const struct Fanfare sFanfares[] = {
     [FANFARE_LEVEL_UP]            = { MUS_LEVEL_UP,             80 },
     [FANFARE_OBTAIN_ITEM]         = { MUS_OBTAIN_ITEM,         160 },
@@ -42,11 +48,6 @@ static const struct Fanfare sFanfares[] = {
     [FANFARE_SLOTS_WIN]           = { MUS_SLOTS_WIN,           150 },
     [FANFARE_TOO_BAD]             = { MUS_TOO_BAD,             160 },
 };
-
-static void Task_Fanfare(u8 taskId);
-static void CreateFanfareTask(void);
-static void Task_DuckBGMForPokemonCry(u8 taskId);
-static void RestoreBGMVolumeAfterPokemonCry(void);
 
 void InitMapMusic(void)
 {
@@ -195,6 +196,7 @@ bool8 WaitFanfare(bool8 stop)
     }
 }
 
+// Unused
 void StopFanfareByFanfareNum(u8 fanfareNum)
 {
     m4aSongNumStop(sFanfares[fanfareNum].songNum);
@@ -213,6 +215,8 @@ void PlayFanfare(u16 songNum)
         }
     }
 
+    // songNum is not in sFanfares
+    // Play first fanfare in table instead
     PlayFanfareByFanfareNum(FANFARE_LEVEL_UP);
     CreateFanfareTask();
 }
@@ -298,6 +302,7 @@ void PlayCry_NormalNoDucking(u16 species, s8 pan, s8 volume, u8 priority)
     PlayCryInternal(species, pan, volume, priority, CRY_MODE_NORMAL);
 }
 
+// Assuming it's not CRY_MODE_DOUBLES, this is equivalent to PlayCry_Normal except it allows other modes.
 void PlayCry_ByMode(u16 species, s8 pan, u8 mode)
 {
     if (mode == CRY_MODE_DOUBLES)
@@ -313,6 +318,7 @@ void PlayCry_ByMode(u16 species, s8 pan, u8 mode)
     }
 }
 
+// Used when releasing multiple Pokémon at once in battle.
 void PlayCry_ReleaseDouble(u16 species, s8 pan, u8 mode)
 {
     if (mode == CRY_MODE_DOUBLES)
@@ -346,6 +352,9 @@ void PlayCryInternal(u16 species, s8 pan, s8 volume, u8 priority, u8 mode)
     u8 table;
 
     species--;
+
+    // Set default values
+    // May be overridden depending on mode.
     reverse = FALSE;
     release = 0;
     length = 140;
@@ -392,6 +401,7 @@ void PlayCryInternal(u16 species, s8 pan, s8 volume, u8 priority, u8 mode)
     SetPokemonCryChorus(chorus);
     SetPokemonCryPriority(priority);
 
+    // Select a block of 128 cries. Only the last four entries (384-387) use case 3.
     species = SpeciesToCryId(species);
     index = species % 128;
     table = species / 128;
