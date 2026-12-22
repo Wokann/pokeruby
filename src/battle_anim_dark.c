@@ -1,36 +1,35 @@
 #include "global.h"
 #include "battle.h"
-#include "contest.h"
 #include "battle_anim.h"
 #include "battle_anim_internal.h"
-#include "util.h"
+#include "contest.h"
 #include "decompress.h"
-#include "graphics.h"
 #include "ewram.h"
+#include "graphics.h"
 #include "palette.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
 #include "trig.h"
+#include "util.h"
 #include "constants/battle.h"
 #include "constants/rgb.h"
-
 
 static void AnimUnusedBagSteal(struct Sprite *);
 static void AnimUnusedBagSteal_Step(struct Sprite *);
 static void AnimBite(struct Sprite *);
 static void AnimTearDrop(struct Sprite *);
 static void AnimClawSlash(struct Sprite *);
-static void AnimTask_AttackerFadeToInvisible_Step(u8 taskId);
-static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId);
+static void AnimTask_AttackerFadeToInvisible_Step(u8);
+static void AnimTask_AttackerFadeFromInvisible_Step(u8);
 static void AnimBite_Step1(struct Sprite *);
 static void AnimBite_Step2(struct Sprite *);
 static void AnimTearDrop_Step(struct Sprite *);
-static void AnimTask_MoveAttackerMementoShadow_Step(u8 taskId);
-static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId);
+static void AnimTask_MoveAttackerMementoShadow_Step(u8);
+static void AnimTask_MoveTargetMementoShadow_Step(u8);
 static void DoMementoShadowEffect(struct Task *);
 static void SetAllBattlersSpritePriority(u8);
-static void AnimTask_MetallicShine_Step(u8 taskId);
+static void AnimTask_MetallicShine_Step(u8);
 
 // Unused
 static const struct SpriteTemplate sUnusedBagStealSpriteTemplate =
@@ -194,10 +193,11 @@ const struct SpriteTemplate gClawSlashSpriteTemplate =
     .callback = AnimClawSlash,
 };
 
-// used in Smoke Ball escape, Sky Attack, Feint Attack and Camouflage
+// Used in Smoke Ball escape, Sky Attack, Faint Attack and Camouflage.
 void AnimTask_AttackerFadeToInvisible(u8 taskId)
 {
     CMD_ARGS(stepDelay);
+
     int battler;
     gTasks[taskId].data[0] = cmd->stepDelay;
     battler = gBattleAnimAttacker;
@@ -207,6 +207,7 @@ void AnimTask_AttackerFadeToInvisible(u8 taskId)
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG1;
     else
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG2;
+
     gTasks[taskId].func = AnimTask_AttackerFadeToInvisible_Step;
 }
 
@@ -219,7 +220,7 @@ static void AnimTask_AttackerFadeToInvisible_Step(u8 taskId)
         blendA++;
         blendB--;
         gTasks[taskId].data[1] = BLDALPHA_BLEND(blendB, blendA);
-        REG_BLDALPHA = BLDALPHA_BLEND(blendB, blendA);
+        REG_BLDALPHA = gTasks[taskId].data[1];
         gTasks[taskId].data[2] = 0;
         if (blendA == 16)
         {
@@ -228,16 +229,19 @@ static void AnimTask_AttackerFadeToInvisible_Step(u8 taskId)
         }
     }
     else
+    {
         gTasks[taskId].data[2]++;
+    }
 }
 
 void AnimTask_AttackerFadeFromInvisible(u8 taskId)
 {
     CMD_ARGS(stepDelay);
+
     gTasks[taskId].data[0] = cmd->stepDelay;
     gTasks[taskId].data[1] = BLDALPHA_BLEND(0, 16);
     gTasks[taskId].func = AnimTask_AttackerFadeFromInvisible_Step;
-    REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
+    REG_BLDALPHA = gTasks[taskId].data[1];
 }
 
 static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId)
@@ -249,7 +253,7 @@ static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId)
         blendA--;
         blendB++;
         gTasks[taskId].data[1] = BLDALPHA_BLEND(blendB, blendA);
-        REG_BLDALPHA = BLDALPHA_BLEND(blendB, blendA);
+        REG_BLDALPHA = gTasks[taskId].data[1];
         gTasks[taskId].data[2] = 0;
         if (blendA == 0)
         {
@@ -259,11 +263,12 @@ static void AnimTask_AttackerFadeFromInvisible_Step(u8 taskId)
         }
     }
     else
+    {
         gTasks[taskId].data[2]++;
+    }
 }
 
-// unlike the above is only used in Feint Attack
-
+// Only Faint Attack uses this extra setup before fading back in.
 void AnimTask_InitAttackerFadeFromInvisible(u8 taskId)
 {
     REG_BLDALPHA = BLDALPHA_BLEND(0, 16);
@@ -271,11 +276,11 @@ void AnimTask_InitAttackerFadeFromInvisible(u8 taskId)
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG1;
     else
         REG_BLDCNT = BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG2;
+
     DestroyAnimVisualTask(taskId);
 }
 
-// unused sprite template's callback
-
+// Callback for the unused bag sprite template.
 static void AnimUnusedBagSteal(struct Sprite *sprite)
 {
     sprite->data[1] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
@@ -288,7 +293,7 @@ static void AnimUnusedBagSteal(struct Sprite *sprite)
     sprite->data[4] = -sprite->data[2];
     sprite->data[6] = 0xFFD8;
     sprite->callback = AnimUnusedBagSteal_Step;
-    AnimUnusedBagSteal_Step(sprite);
+    sprite->callback(sprite);
 }
 
 static void AnimUnusedBagSteal_Step(struct Sprite *sprite)
@@ -305,6 +310,7 @@ static void AnimUnusedBagSteal_Step(struct Sprite *sprite)
         sprite->y2 = sprite->data[4] >> 8;
         sprite->data[0]--;
     }
+
     sprite->y2 += Sin(sprite->data[5], sprite->data[6]);
     sprite->data[5] = (sprite->data[5] + 3) & 0xFF;
     if (sprite->data[5] > 0x7F)
@@ -313,17 +319,19 @@ static void AnimUnusedBagSteal_Step(struct Sprite *sprite)
         sprite->data[6] += 20;
         sprite->data[7]++;
     }
+
     if (--sprite->data[0] == 0)
         DestroyAnimSprite(sprite);
 }
 
+// Move sprite inward for Bite/Crunch and Clamp
 static void AnimBite(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, animation, xVelocity, yVelocity, halfDuration);
+
     sprite->x += cmd->x;
     sprite->y += cmd->y;
     StartSpriteAffineAnim(sprite, cmd->animation);
-
     sprite->data[0] = cmd->xVelocity;
     sprite->data[1] = cmd->yVelocity;
     sprite->data[2] = cmd->halfDuration;
@@ -336,7 +344,6 @@ static void AnimBite_Step1(struct Sprite *sprite)
     sprite->data[5] += sprite->data[1];
     sprite->x2 = sprite->data[4] >> 8;
     sprite->y2 = sprite->data[5] >> 8;
-
     if (++sprite->data[3] == sprite->data[2])
         sprite->callback = AnimBite_Step2;
 }
@@ -347,14 +354,15 @@ static void AnimBite_Step2(struct Sprite *sprite)
     sprite->data[5] -= sprite->data[1];
     sprite->x2 = sprite->data[4] >> 8;
     sprite->y2 = sprite->data[5] >> 8;
-
     if (--sprite->data[3] == 0)
         DestroySpriteAndMatrix(sprite);
 }
 
+// Launches a tear drop away from the battler. Used by Fake Tears
 static void AnimTearDrop(struct Sprite *sprite)
 {
     CMD_ARGS(relativeTo, type);
+
     u8 battler;
     s8 xOffset;
 
@@ -664,16 +672,15 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
     {
     case 0:
         task->data[5] += 8;
-        if (task->data[5] >= task->data[7])
+        if (task->data[5] >=  task->data[7])
             task->data[5] = task->data[7];
 
         DoMementoShadowEffect(task);
-
         if (task->data[5] == task->data[7])
             task->data[0]++;
         break;
     case 1:
-        if (task->data[15] - task->data[14] < 64)
+        if (task->data[15] - task->data[14] < 0x40)
         {
             task->data[14] -= 4;
             task->data[15] += 4;
@@ -685,13 +692,11 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
 
         gBattle_WIN0H = WIN_RANGE(task->data[14], task->data[15]);
         task->data[4] += 8;
-
         if (task->data[4] >= task->data[6])
             task->data[4] = task->data[6];
 
         DoMementoShadowEffect(task);
-
-        if (task->data[4] == task->data[6] && task->data[1] != 0)
+        if (task->data[4] == task->data[6] && task->data[1])
         {
             task->data[1] = 0;
             task->data[0]++;
@@ -701,9 +706,10 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
         if (++task->data[1] > 1)
         {
             task->data[1] = 0;
-            if ((++task->data[2] & 1) != 0)
+            task->data[2]++;
+            if (task->data[2] & 1)
             {
-                if (task->data[11] != 0)
+                if (task->data[11])
                     task->data[11]--;
             }
             else
@@ -713,7 +719,6 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
             }
 
             REG_BLDALPHA = BLDALPHA_BLEND(task->data[11], task->data[12]);
-
             if (task->data[11] == 0 && task->data[12] == 16)
                 task->data[0]++;
         }
@@ -725,10 +730,8 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
     case 4:
         gBattle_WIN0H = 0;
         gBattle_WIN0V = 0;
-        REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR
-            | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR;
-        REG_WINOUT = WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR
-            | WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
+        REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR;
+        REG_WINOUT = WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR | WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
         DestroyAnimVisualTask(taskId);
         break;
     }
@@ -814,7 +817,7 @@ void AnimTask_InitMementoShadow(u8 taskId)
 
 void AnimTask_MementoHandleBg(u8 taskId)
 {
-    u8 toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) ^ 1 ? TRUE : FALSE;
+    bool8 toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) ^ 1 ? TRUE : FALSE;
     ResetBattleAnimBg(toBG2);
 
     if (IsBattlerSpriteVisible(BATTLE_PARTNER(gBattleAnimAttacker)))
@@ -823,9 +826,11 @@ void AnimTask_MementoHandleBg(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
+// Animates a deep slash from a claw. Used by Metal Claw, Dragon Claw, and Crush Claw
 static void AnimClawSlash(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, animation);
+
     sprite->x += cmd->x;
     sprite->y += cmd->y;
     StartSpriteAnim(sprite, cmd->animation);
@@ -833,18 +838,22 @@ static void AnimClawSlash(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
+// Makes the attacker metallic and shining.
+// Used by MOVE_HARDEN and MOVE_IRON_DEFENSE.
+// Custom color argument is used in MOVE_POISON_TAIL to make the mon turn purplish/pinkish as if became cloaked in poison.
 void AnimTask_MetallicShine(u8 taskId)
 {
     CMD_ARGS(permanent, useColor, color);
+
     u16 species;
     u8 spriteId;
     u8 newSpriteId;
     u16 paletteNum;
     struct BattleAnimBgData animBg;
-    int priorityChanged = FALSE;
+    bool32 priorityChanged = FALSE;
 
-    gBattle_WIN0H = priorityChanged;
-    gBattle_WIN0V = priorityChanged;
+    gBattle_WIN0H = 0;
+    gBattle_WIN0V = 0;
     REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR
         | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ | WININ_WIN1_CLR;
     REG_WINOUT = WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR
@@ -954,15 +963,17 @@ static void AnimTask_MetallicShine_Step(u8 taskId)
             {
                 gSprites[gBattlerSpriteIds[BATTLE_PARTNER(gBattleAnimAttacker)]].oam.priority++;
             }
-            
+
             DestroyAnimVisualTask(taskIdCopy);
         }
     }
 }
 
+// Changes battler's palette to either grayscale or original.
 void AnimTask_SetGrayscaleOrOriginalPal(u8 taskId)
 {
     CMD_ARGS(battler, mode);
+
     u8 spriteId;
     u8 battler;
     bool8 calcSpriteId = FALSE;
