@@ -3,12 +3,16 @@
 #include "string_util.h"
 #include "text.h"
 
+// iwram bss
 static u16 sErrorStatus;
 static struct SiiRtcInfo sRtc;
 static u8 sProbeResult;
 static u16 sSavedIme;
 
+// iwram common
 COMMON_DATA struct Time gLocalTime = {0};
+
+// const rom
 
 static const struct SiiRtcInfo sRtcDummy = {0, MONTH_JAN, 1}; // 2000 Jan 1
 
