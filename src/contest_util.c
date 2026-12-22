@@ -1,13 +1,13 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/characters.h"
-#include "constants/field_specials.h"
-#include "contest_util.h"
 #include "battle.h"
-#include "constants/songs.h"
+#include "berry.h"
 #include "contest.h"
+#include "contest_util.h"
 #include "contest_link.h"
+#include "contest_painting.h"
 #include "data.h"
+#include "daycare.h"
+#include "debug.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "ewram.h"
@@ -15,35 +15,35 @@
 #include "field_specials.h"
 #include "graphics.h"
 #include "link.h"
+#include "load_save.h"
 #include "main.h"
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "party_menu.h"
 #include "pokedex.h"
+#include "pokemon.h"
 #include "pokemon_icon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
+#include "task.h"
 #include "text.h"
 #include "trig.h"
 #include "tv.h"
 #include "util.h"
-#include "script_pokemon_util.h"
-#include "berry.h"
-#include "constants/items.h"
-#include "constants/species.h"
-#include "contest_painting.h"
-#include "daycare.h"
-#include "debug.h"
-#include "load_save.h"
-#include "party_menu.h"
-#include "pokemon.h"
-#include "task.h"
+#include "constants/characters.h"
 #include "constants/event_objects.h"
+#include "constants/field_specials.h"
+#include "constants/items.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
 
 enum {
     SLIDING_TEXT_OFFSCREEN,
@@ -57,6 +57,14 @@ enum {
     SLIDING_MON_EXITED,
 };
 
+#define GET_CONTEST_WINNER_ID(i) {                                                    \
+    for ((i) = 0; (i) < CONTESTANT_COUNT && gContestFinalStandings[(i)] != 0; (i)++)  \
+        ;                                                                             \
+}
+
+// Gfx/pal tags for the text window sprites on the contest results screen.
+// Both types of text windows are made up of 4 individual sprites
+// These tags are used by the spritesheets, and implicitly in the loop in CreateResultsTextWindowSprites
 #define TAG_TEXT_WINDOW_BASE 3009
 enum {
     TAG_RESULTS_TEXT_WINDOW_LEFT = TAG_TEXT_WINDOW_BASE,
@@ -69,20 +77,20 @@ enum {
     TAG_LINK_TEXT_WINDOW_RIGHT, // 3016
 };
 #define TAG_CONFETTI 3017
+
+// Length of the score bar on the results screen
 #define NUM_BAR_SEGMENTS 11
 #define BAR_SEGMENT_LENGTH 8 // Each segment of the results bar is a single tile, so 8 pixels long
 #define MAX_BAR_LENGTH (NUM_BAR_SEGMENTS * BAR_SEGMENT_LENGTH)
+
+// Starting x/y for the sliding results screen text box
 #define TEXT_BOX_X (DISPLAY_WIDTH + 32)
 #define TEXT_BOX_Y (DISPLAY_HEIGHT - 16)
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-#define GET_CONTEST_WINNER_ID(i) {                                                    \
-    for ((i) = 0; (i) < CONTESTANT_COUNT && gContestFinalStandings[(i)] != 0; (i)++)  \
-        ;                                                                             \
-}
-
-struct ContestResultsInternal {
+struct ContestResultsInternal
+{
     u8 slidingTextBoxSpriteId;
     u8 linkTextBoxSpriteId;
     u8 showResultsTaskId;
@@ -98,7 +106,8 @@ struct ContestResultsInternal {
     u8 numBarsUpdating;
 };
 
-struct ContestMonResults {
+struct ContestMonResults
+{
     s32 relativePreliminaryPoints;
     s32 relativeRound2Points;
     u32 barLengthPreliminary;
@@ -112,52 +121,51 @@ struct ContestMonResults {
 #define eContestMonResults ((struct ContestMonResults *)(gSharedMem + 0x18018))
 #define eContestResultsTextWindowBuffer (gSharedMem + 0x18068)
 
+static void LoadAllContestMonIconPalettes(void);
+static void LoadContestResultsTitleBarTilemaps(void);
+static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints);
+static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints);
+static void LoadAllContestMonIcons(u8 srcOffset, bool8 useDmaNow);
+static void CreateResultsTextWindowSprites(void);
+static void Task_ShowContestResults(u8 taskId);
 static void CB2_ShowContestResults(void);
 static void VBlankCB_ShowContestResults(void);
-static void Task_ShowContestResults(u8 taskId);
+static void Task_SlideContestResultsBg(u8 taskId);
 static void Task_WaitForLinkPartnersBeforeResults(u8 taskId);
 static void Task_CommunicateMonIdxsForResults(u8 taskId);
 static void Task_WaitForLinkPartnerMonIdxs(u8 taskId);
 static void Task_AnnouncePreliminaryResults(u8 taskId);
+static void Task_FlashStarsAndHearts(u8 taskId);
 static void Task_ShowPreliminaryResults(u8 taskId);
 static void Task_AnnounceRound2Results(u8 taskId);
 static void Task_ShowRound2Results(u8 taskId);
 static void Task_AnnounceWinner(u8 taskId);
+static void Task_DrawFinalStandingNumber(u8 taskId);
+static void Task_StartHighlightWinnersBox(u8 taskId);
+static void Task_HighlightWinnersBox(u8 taskId);
 static void Task_ShowWinnerMonBanner(u8 taskId);
+u16 GetResultsTextWindowX(const u8 *string);
 static void Task_SetSeenWinnerMon(u8 taskId);
 static void Task_TryDisconnectLinkPartners(u8 taskId);
 static void Task_WaitForLinkPartnersDisconnect(u8 taskId);
 static void Task_TrySetContestInterviewData(u8 taskId);
 static void Task_EndShowContestResults(u8 taskId);
-static void Task_SlideContestResultsBg(u8 taskId);
-static void Task_FlashStarsAndHearts(u8 taskId);
-static void LoadAllContestMonIcons(u8 srcOffset, bool8 useDmaNow);
-static void LoadAllContestMonIconPalettes(void);
-static void DrawResultsTextWindow(const u8 * text, u8 spriteId);
-static void CreateResultsTextWindowSprites(void);
-u16 GetResultsTextWindowX(const u8 * string);
-static void StartTextBoxSlideIn(s16 x, u16 y, u16 slideOutTimer, u16 slideIncrement);
-static void StartTextBoxSlideOut(u16 slideIncrement);
-static void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
-static void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite);
-static void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
+static void CalculateContestantsResultData(void);
 static void ShowLinkResultsTextBox(const u8 *text);
 static void HideLinkResultsTextBox(void);
-static void LoadContestResultsTitleBarTilemaps(void);
-static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints);
-static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints);
-static void Task_DrawFinalStandingNumber(u8 taskId);
-void Task_HighlightWinnersBox(u8 taskId);
-static void Task_StartHighlightWinnersBox(u8 taskId);
+static void DrawResultsTextWindow(const u8 *text, u8 spriteId);
+static void StartTextBoxSlideIn(s16 x, u16 y, u16 slideOutTimer, u16 slideIncrement);
+static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates);
+static void Task_UpdateContestResultBar(u8 taskId /*r12*/);
+static void StartTextBoxSlideOut(u16 slideIncrement);
+static void BounceMonIconInBox(u8 monIndex, u8 numFrames);
+static void Task_BounceMonIconInBox(u8 taskId);
 static void SpriteCB_WinnerMonSlideIn(struct Sprite *sprite);
 static void SpriteCB_WinnerMonSlideOut(struct Sprite *sprite);
 static void Task_CreateConfetti(u8 taskId);
-static void SpriteCB_Confetti(struct Sprite *sprite);
-static void BounceMonIconInBox(u8 monIndex, u8 numFrames);
-static void Task_BounceMonIconInBox(u8 taskId);
-static void CalculateContestantsResultData(void);
-static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates);
-void Task_UpdateContestResultBar(u8 taskId /*r12*/);
+static void SpriteCB_TextBoxSlideIn(struct Sprite *sprite);
+static void SpriteCB_TextBoxSlideOut(struct Sprite *sprite);
+static void SpriteCB_EndTextBoxSlideIn(struct Sprite *sprite);
 static void Task_StartCommunication(u8 taskId);
 static void Task_StartCommunicateRngRS(u8 taskId);
 static void Task_StartCommunicateLeaderIdsRS(u8 taskId);
@@ -166,6 +174,8 @@ static void Task_LinkContest_SetUpContestRS(u8 taskId);
 static void Task_LinkContest_CalculateTurnOrderRS(u8 taskId);
 static void Task_LinkContest_Disconnect(u8 taskId);
 static void Task_LinkContest_WaitDisconnect(u8 taskId);
+static void SpriteCB_Confetti(struct Sprite *sprite);
+static void Task_ShowContestEntryMonPic(u8 taskId);
 
 static const u16 sResultsTextWindow_Gfx[] = INCGFX_U16("graphics/contest/results_screen/text_window.png", ".4bpp");
 static const u16 sMiscBlank_Pal[] = INCGFX_U16("graphics/interface/blank.pal", ".gbapal");
@@ -488,6 +498,7 @@ static void Task_AnnouncePreliminaryResults(u8 taskId)
     }
     else if (gTasks[taskId].tState == 1)
     {
+        // Wait for "Announcing Results" text to leave
         if (eContestResults.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
         {
             gTasks[taskId].tTimer = 0;
@@ -600,8 +611,9 @@ static void Task_ShowRound2Results(u8 taskId)
     }
 }
 
+// Task data for Task_DrawFinalStandingNumber
 #define tFinalStanding data[0]
-#define tMonIndex data[1]
+#define tMonIndex      data[1]
 
 static void Task_AnnounceWinner(u8 taskId)
 {
@@ -670,9 +682,6 @@ static void Task_AnnounceWinner(u8 taskId)
             break;
     }
 }
-
-#undef tFinalStanding
-#undef tMonIndex
 
 static void Task_ShowWinnerMonBanner(u8 taskId)
 {
@@ -1020,16 +1029,20 @@ static void CreateResultsTextWindowSprites(void)
         LoadSpriteSheet(&sSpriteSheets_ResultsTextWindow[i]);
 
     LoadSpritePalette(&sSpritePalette_ResultsTextWindow);
+
+    // Create sprites for the two window types, each made up of 4 sprites
     for (i = 0; i < (int)ARRAY_COUNT(sSpriteSheets_ResultsTextWindow); i++)
     {
         spriteIds[i] = CreateSprite(&template, TEXT_BOX_X, TEXT_BOX_Y, 10);
         template.tileTag++;
     }
 
+    // Save sprite ids of the sliding text box onto its leftmost sprite
     gSprites[spriteIds[0]].data[0] = spriteIds[1];
     gSprites[spriteIds[0]].data[1] = spriteIds[2];
     gSprites[spriteIds[0]].data[2] = spriteIds[3];
 
+    // Save sprite ids of the link text box onto its leftmost sprite
     gSprites[spriteIds[4]].data[0] = spriteIds[5];
     gSprites[spriteIds[4]].data[1] = spriteIds[6];
     gSprites[spriteIds[4]].data[2] = spriteIds[7];
@@ -1040,7 +1053,7 @@ static void CreateResultsTextWindowSprites(void)
     HideLinkResultsTextBox();
 }
 
-u16 GetResultsTextWindowX(const u8 * string)
+u16 GetResultsTextWindowX(const u8 *string)
 {
     u8 width = (StringLength(string) * 6);
     return 0x70 - (width / 2);
@@ -1051,6 +1064,7 @@ u16 GetResultsTextWindowX(const u8 * string)
 #define sSlideIncrement data[6]
 #define sDistance       data[7]
 
+// If slideOutTimer is -1, it will not automatically slide out
 static void StartTextBoxSlideIn(s16 x, u16 y, u16 slideOutTimer, u16 slideIncrement)
 {
     struct Sprite *sprite = &gSprites[eContestResults.slidingTextBoxSpriteId];
@@ -1089,7 +1103,6 @@ static void EndTextBoxSlideOut(struct Sprite *sprite)
     eContestResults.slidingTextBoxState = SLIDING_TEXT_OFFSCREEN;
 }
 
-
 static void SpriteCB_TextBoxSlideIn(struct Sprite *sprite)
 {
     int i;
@@ -1098,6 +1111,8 @@ static void SpriteCB_TextBoxSlideIn(struct Sprite *sprite)
     delta = (u16)sprite->sDistance + (u16)sprite->sSlideIncrement;
     sprite->x -= delta >> 8;
     sprite->sDistance = (sprite->sSlideIncrement + sprite->sDistance) & 0xFF;
+
+    // Prevent overshooting target
     if (sprite->x < sprite->sTargetX)
         sprite->x = sprite->sTargetX;
 
@@ -1453,6 +1468,7 @@ static void LoadContestResultsTitleBarTilemaps(void)
 }
 #endif
 
+// Represented on results board as stars
 static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints)
 {
     u32 condition;
@@ -1473,6 +1489,7 @@ static u8 GetNumPreliminaryPoints(u8 monIndex, bool8 capPoints)
     return numStars;
 }
 
+// Represented on results board as hearts
 static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints)
 {
     u32 absPointsFixed;
@@ -1504,8 +1521,6 @@ static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints)
     return points;
 }
 
-#define tFinalStanding data[0]
-#define tMonIndex      data[1]
 #define tState         data[10]
 
 static void Task_DrawFinalStandingNumber(u8 taskId)
@@ -1558,7 +1573,7 @@ static void Task_StartHighlightWinnersBox(u8 taskId)
     eContestResults.highlightWinnerTaskId = taskId;
 }
 
-void Task_HighlightWinnersBox(u8 taskId)
+static void Task_HighlightWinnersBox(u8 taskId)
 {
     if (++gTasks[taskId].data[11] == 1)
     {
@@ -1849,7 +1864,7 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
         PlaySE(SE_PIN);
 }
 
-void Task_UpdateContestResultBar(u8 taskId /*r12*/)
+static void Task_UpdateContestResultBar(u8 taskId /*r12*/)
 {
     bool32 minMaxReached = FALSE;
     bool32 targetReached = FALSE;
@@ -1858,6 +1873,7 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
     s16 decreasing = gTasks[taskId].tDecreasing;
     s32 i;
 
+    // Has the results bar reached the limit?
     if (decreasing != FALSE)
     {
         if (eContestResults.barLength[monId] <= 0)
@@ -1873,6 +1889,7 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
 
     if (!targetReached)
     {
+        // Target length has not been reached, update bar length
         if (minMaxReached)
         {
             eContestResults.barLength[monId] = target;
@@ -1886,6 +1903,8 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
             eContestResults.barLength[monId]++;
         }
     }
+
+    // Update the tiles of the results bar if it's still changing
     if (!minMaxReached)
     {
         if (!targetReached)
@@ -1906,6 +1925,9 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
                 {
                     tileOffset = 0;
                 }
+
+                // The first 4 bar segment tiles are not adjacent in the tileset to the
+                // remaining bar segment tiles; choose the base tile number accordingly.
                 if (tileOffset < 4)
                     tileNum = 0x504C + tileOffset;
                 else
@@ -1928,6 +1950,8 @@ void Task_UpdateContestResultBar(u8 taskId /*r12*/)
 void TryEnterContestMon(void)
 {
     u8 eligibility = GetContestEntryEligibility(&gPlayerParty[gContestMonPartyIndex]);
+
+    // Nonzero eligibility can still be non-eligibile, if mon is fainted or egg
     if (eligibility != CANT_ENTER_CONTEST)
     {
         SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
@@ -1966,7 +1990,6 @@ u16 HasMonWonThisContestBefore(void)
 
     return hasRankRibbon;
 }
-
 
 void GiveMonContestRibbon(void)
 {
@@ -2020,14 +2043,14 @@ void GiveMonContestRibbon(void)
     }
 }
 
-void Contest_CopyAndConvertTrainerName_Intl(u8 * dest, const u8 * src)
+void Contest_CopyAndConvertTrainerName_Intl(u8 *dest, const u8 *src)
 {
     StringCopy(dest, src);
     if (dest[0] == EXT_CTRL_CODE_BEGIN && dest[1] == EXT_CTRL_CODE_JPN)
         ConvertInternationalString(dest, LANGUAGE_JAPANESE);
 }
 
-void Contest_CopyAndConvertNicknameByIndex(u8 * dest, u8 monIndex)
+void Contest_CopyAndConvertNicknameByIndex(u8 *dest, u8 monIndex)
 {
     StringCopy(dest, gContestMons[monIndex].nickname);
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
@@ -2058,8 +2081,7 @@ void BufferContestantMonNickname(void)
 
 void GetContestMonConditionRanking(void)
 {
-    u8 i;
-    u8 rank;
+    u8 i, rank;
 
     for (i = 0, rank = 0; i < CONTESTANT_COUNT; i++)
     {
@@ -2078,10 +2100,7 @@ void GetContestMonCondition(void)
 void GetContestWinnerId(void)
 {
     u8 i;
-
-    for (i = 0; i < CONTESTANT_COUNT && gContestFinalStandings[i] != 0; i++)
-        ;
-
+    GET_CONTEST_WINNER_ID(i);
     gSpecialVar_0x8005 = i;
 }
 
@@ -2089,8 +2108,7 @@ void BufferContestWinnerTrainerName(void)
 {
     u8 i;
 
-    for (i = 0; i < CONTESTANT_COUNT && gContestFinalStandings[i] != 0; i++)
-        ;
+    GET_CONTEST_WINNER_ID(i);
 
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
@@ -2106,8 +2124,7 @@ void BufferContestWinnerMonName(void)
 {
     u8 i;
 
-    for (i = 0; i < CONTESTANT_COUNT && gContestFinalStandings[i] != 0; i++)
-        ;
+    GET_CONTEST_WINNER_ID(i);
 
     Contest_CopyAndConvertNicknameByIndex(gStringVar1, i);
 }
@@ -2180,20 +2197,17 @@ static void Task_StartCommunication(u8 taskId)
 
 static void Task_StartCommunicateRngRS(u8 taskId)
 {
-    SetTaskFuncWithFollowupFunc(
-        taskId, Task_LinkContest_CommunicateRngRS, Task_StartCommunicateLeaderIdsRS);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateRngRS, Task_StartCommunicateLeaderIdsRS);
 }
 
 static void Task_StartCommunicateLeaderIdsRS(u8 taskId)
 {
-    SetTaskFuncWithFollowupFunc(
-        taskId, Task_LinkContest_CommunicateLeaderIdsRS, Task_StartCommunicateCategoryRS);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateLeaderIdsRS, Task_StartCommunicateCategoryRS);
 }
 
 static void Task_StartCommunicateCategoryRS(u8 taskId)
 {
-    SetTaskFuncWithFollowupFunc(
-        taskId, Task_LinkContest_CommunicateCategoryRS, Task_LinkContest_SetUpContestRS);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateCategoryRS, Task_LinkContest_SetUpContestRS);
 }
 
 static void Task_LinkContest_SetUpContestRS(u8 taskId)
@@ -2205,6 +2219,7 @@ static void Task_LinkContest_SetUpContestRS(u8 taskId)
     for (i = 0; i < CONTESTANT_COUNT; i++)
         categories[i] = gTasks[taskId].data[i + 1];
 
+    // Ensure all players are doing the same category
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         if (categories[0] != categories[i])
@@ -2228,8 +2243,7 @@ static void Task_LinkContest_SetUpContestRS(u8 taskId)
 static void Task_LinkContest_CalculateTurnOrderRS(u8 taskId)
 {
     SortContestants(FALSE);
-    SetTaskFuncWithFollowupFunc(
-        taskId, Task_LinkContest_CommunicateTurnOrder, Task_LinkContest_FinalizeConnection);
+    SetTaskFuncWithFollowupFunc(taskId, Task_LinkContest_CommunicateTurnOrder, Task_LinkContest_FinalizeConnection);
 }
 
 u8 LinkContest_GetLeaderIndex(u8 *ids)
@@ -2250,6 +2264,7 @@ void Task_LinkContest_FinalizeConnection(u8 taskId)
 {
     if (gSpecialVar_0x8004 == TRUE)
     {
+        // Link partner data doesn't agree, disconnect
         if (IsLinkTaskFinished())
             gTasks[taskId].func = Task_LinkContest_Disconnect;
     }
@@ -2280,8 +2295,6 @@ static void Task_LinkContest_WaitDisconnect(u8 taskId)
 #define CONTEST_ENTRY_PIC_LEFT 10
 #define CONTEST_ENTRY_PIC_TOP 3
 
-static void Task_ShowContestEntryMonPic(u8 taskId);
-
 void SetContestTrainerGfxIds(void)
 {
     gSaveBlock1.vars[VAR_OBJ_GFX_ID_0 - VARS_START] = gContestMons[0].trainerGfxId;
@@ -2293,8 +2306,7 @@ void GetNpcContestantLocalId(void)
 {
     u16 localId;
     u8 contestant = gSpecialVar_0x8005;
-
-    switch(contestant)
+    switch (contestant)
     {
     case 0:
         localId = LOCALID_CONTESTANT_1;
@@ -2309,6 +2321,7 @@ void GetNpcContestantLocalId(void)
         localId = 100;
         break;
     }
+
     gSpecialVar_0x8004 = localId;
 }
 
@@ -2356,9 +2369,9 @@ void SaveMuseumContestPainting(void)
 
 void ShouldReadyContestArtist(void)
 {
-    if(!gContestFinalStandings[gContestPlayerMonIndex]
-    && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
-    && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
+    if (gContestFinalStandings[gContestPlayerMonIndex] == 0
+     && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
+     && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
     {
         gSpecialVar_0x8004 = TRUE;
     }
@@ -2408,7 +2421,7 @@ void GetContestantNamesAtRank(void)
         }
     }
 
-    // Get round1 points at specified rank
+    // Get round 1 points at specified rank
     condition = conditions[gSpecialVar_0x8006];
 
     // Count number of contestants with the same number of points
@@ -2495,7 +2508,7 @@ bool8 GiveMonArtistRibbon(void)
 {
     u8 hasArtistRibbon = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON);
 
-    if(hasArtistRibbon == FALSE
+    if (hasArtistRibbon == FALSE
     && gContestFinalStandings[gContestPlayerMonIndex] == 0
     && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
     && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
@@ -2526,7 +2539,7 @@ void ShowContestEntryMonPic(void)
     u8 spriteId;
     u8 taskId;
 
-    if(FindTaskIdByFunc(Task_ShowContestEntryMonPic) == TASK_NONE)
+    if (FindTaskIdByFunc(Task_ShowContestEntryMonPic) == TASK_NONE)
     {
         u8 left = CONTEST_ENTRY_PIC_LEFT;
         u8 top = CONTEST_ENTRY_PIC_TOP;
@@ -2563,7 +2576,7 @@ void HideContestEntryMonPic(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_ShowContestEntryMonPic);
 
-    if(taskId != TASK_NONE)
+    if (taskId != TASK_NONE)
         gTasks[taskId].data[0]++;
 }
 
@@ -2578,7 +2591,7 @@ static void Task_ShowContestEntryMonPic(u8 taskId)
         sprite = &gSprites[task->data[2]];
         FreeSpritePaletteByTag(GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum));
 
-        if(sprite->oam.affineMode)
+        if (sprite->oam.affineMode)
             FreeOamMatrix(sprite->oam.matrixNum);
 
         DestroySprite(sprite);
@@ -2602,7 +2615,7 @@ static void Task_ShowContestEntryMonPic(u8 taskId)
 
 void GetContestMultiplayerId(void)
 {
-    if(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
         gSpecialVar_Result = GetMultiplayerId();
     else
         gSpecialVar_Result = MAX_LINK_PLAYERS;
@@ -2613,7 +2626,7 @@ void GenerateContestRand(void)
     u16 random;
     u16 *result;
 
-    if(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+    if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
     {
         gContestRngValue = ISO_RANDOMIZE1(gContestRngValue);
         random = gContestRngValue >> 16;
