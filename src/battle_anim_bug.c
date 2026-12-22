@@ -4,19 +4,19 @@
 #include "contest.h"
 #include "trig.h"
 
-static void AnimMegahornHorn(struct Sprite *sprite);
-static void AnimLeechLifeNeedle(struct Sprite *sprite);
-static void AnimTranslateWebThread(struct Sprite *sprite);
-static void AnimTranslateWebThread_Step(struct Sprite *sprite);
-static void AnimStringWrap(struct Sprite *sprite);
-static void AnimStringWrap_Step(struct Sprite *sprite);
-static void AnimSpiderWeb(struct Sprite *sprite);
-static void AnimSpiderWeb_Step(struct Sprite *sprite);
-static void AnimSpiderWeb_End(struct Sprite *sprite);
-static void AnimTranslateStinger(struct Sprite *sprite);
-static void AnimMissileArc(struct Sprite *sprite);
-static void AnimMissileArc_Step(struct Sprite *sprite);
-static void AnimTailGlowOrb(struct Sprite *sprite);
+static void AnimMegahornHorn(struct Sprite *);
+static void AnimLeechLifeNeedle(struct Sprite *);
+static void AnimTranslateWebThread(struct Sprite *);
+static void AnimTranslateWebThread_Step(struct Sprite *);
+static void AnimStringWrap(struct Sprite *);
+static void AnimStringWrap_Step(struct Sprite *);
+static void AnimSpiderWeb(struct Sprite *);
+static void AnimSpiderWeb_Step(struct Sprite *);
+static void AnimSpiderWeb_End(struct Sprite *);
+static void AnimTranslateStinger(struct Sprite *);
+static void AnimMissileArc(struct Sprite *);
+static void AnimMissileArc_Step(struct Sprite *);
+static void AnimTailGlowOrb(struct Sprite *);
 
 static const union AffineAnimCmd sAffineAnim_MegahornHorn_0[] =
 {
@@ -199,6 +199,7 @@ const struct SpriteTemplate gTailGlowOrbSpriteTemplate =
 static void AnimMegahornHorn(struct Sprite *sprite)
 {
     CMD_ARGS(x1, y1, x2, y2, duration);
+
     if (IsContest())
     {
         StartSpriteAffineAnim(sprite, 2);
@@ -229,6 +230,7 @@ static void AnimMegahornHorn(struct Sprite *sprite)
 static void AnimLeechLifeNeedle(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, duration);
+
     if (IsContest())
     {
         cmd->x = -cmd->x;
@@ -251,11 +253,13 @@ static void AnimLeechLifeNeedle(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-// used in 2 moves:
-//         Move_STRING_SHOT, Move_SPIDER_WEB
+// Creates a single web thread that travels from attacker to target.
+// Used by MOVE_STRING_SHOT and MOVE_SPIDER_WEB in their first move phase.
+// arg 2: horizontal speed in 8.8 fixed point, halved in contests
 static void AnimTranslateWebThread(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, speed, amplitude, targetsBoth);
+
     if (IsContest())
         cmd->speed /= 2;
 
@@ -291,10 +295,11 @@ static void AnimTranslateWebThread_Step(struct Sprite *sprite)
     sprite->data[6] = (sprite->data[6] + 13) & 0xFF;
 }
 
-// used in Move_STRING_SHOT
+// Second stage of String Shot
 static void AnimStringWrap(struct Sprite *sprite)
 {
     CMD_ARGS(x, y);
+
     SetAverageBattlerPositions(gBattleAnimTarget, FALSE, &sprite->x, &sprite->y);
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         sprite->x -= cmd->x;
@@ -368,8 +373,9 @@ static void AnimSpiderWeb_End(struct Sprite *sprite)
 // arg 4: duration
 static void AnimTranslateStinger(struct Sprite *sprite)
 {
-    CMD_ARGS(initialX, intialY, targetX, targetY, duration);
-    s16 lVarX, lVarY;
+    CMD_ARGS(initialX, initialY, targetX, targetY, duration);
+
+    s16 targetX, targetY;
     u16 rot;
 
     if (IsContest())
@@ -381,39 +387,32 @@ static void AnimTranslateStinger(struct Sprite *sprite)
         if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         {
             cmd->targetX = -cmd->targetX;
-            cmd->intialY = -cmd->intialY;
+            cmd->initialY = -cmd->initialY;
             cmd->targetY = -cmd->targetY;
         }
     }
 
-    if (!IsContest())
+    if (!IsContest() && GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
     {
-        if (GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
+        if (GetBattlerPosition(gBattleAnimTarget) == B_POSITION_PLAYER_LEFT
+         || GetBattlerPosition(gBattleAnimTarget) == B_POSITION_OPPONENT_LEFT)
         {
-            if (GetBattlerPosition(gBattleAnimTarget) == B_POSITION_PLAYER_LEFT || GetBattlerPosition(gBattleAnimTarget) == B_POSITION_OPPONENT_LEFT)
-            {
-                s16 targetXOffset, initialXOffset;
-
-                targetXOffset = cmd->targetX;
-                cmd->targetX = -targetXOffset;
-
-                initialXOffset = cmd->initialX;
-                cmd->initialX = -initialXOffset;
-            }
+            cmd->targetX *= -1;
+            cmd->initialX *= -1;
         }
     }
 
     InitSpritePosToAnimAttacker(sprite, TRUE);
 
-    lVarX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + cmd->targetX;
-    lVarY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + cmd->targetY;
-    rot = ArcTan2Neg(lVarX - sprite->x, lVarY - sprite->y);
-    rot += 0xC000;
+    targetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + cmd->targetX;
+    targetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + cmd->targetY;
+    rot = ArcTan2Neg(targetX - sprite->x, targetY - sprite->y);
+    rot -= 0x4000;
     TrySetSpriteRotScale(sprite, FALSE, 0x100, 0x100, rot);
 
     sprite->data[0] = cmd->duration;
-    sprite->data[2] = lVarX;
-    sprite->data[4] = lVarY;
+    sprite->data[2] = targetX;
+    sprite->data[4] = targetY;
 
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
@@ -421,7 +420,7 @@ static void AnimTranslateStinger(struct Sprite *sprite)
 
 // used in 2 moves:
 //         Move_PIN_MISSILE, Move_ICICLE_SPEAR
-// Rotates sprite and moves it in an arc, so that it appears like a missle or arrow traveling.
+// Rotates sprite and moves it in an arc, so that it appears like a missile or arrow traveling.
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
 // arg 2: target x pixel offset
@@ -430,7 +429,8 @@ static void AnimTranslateStinger(struct Sprite *sprite)
 // arg 5: wave amplitude
 static void AnimMissileArc(struct Sprite *sprite)
 {
-    CMD_ARGS(initialX, intialY, targetX, targetY, duration, waveAmplitude);
+    CMD_ARGS(initialX, initialY, targetX, targetY, duration, waveAmplitude);
+
     InitSpritePosToAnimAttacker(sprite, TRUE);
 
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
@@ -457,28 +457,23 @@ static void AnimMissileArc_Step(struct Sprite *sprite)
     else
     {
         s16 tempData[8];
-        u16 *spriteData = sprite->data;
-        u16 baseX = sprite->x;
-        s16 x2 = sprite->x2;
-        u16 baseY = sprite->y;
-        s16 y2 = sprite->y2;
+        s16 x2, y2;
         int i;
 
         for (i = 0; i < 8; i++)
-            tempData[i] = spriteData[i];
+            tempData[i] = sprite->data[i];
 
-        x2 += baseX;
-        y2 += baseY;
+        x2 = sprite->x + sprite->x2;
+        y2 = sprite->y + sprite->y2;
 
         if (!TranslateAnimHorizontalArc(sprite))
         {
-            u16 rotation = ArcTan2Neg(sprite->x + sprite->x2 - x2,
-                                  sprite->y + sprite->y2 - y2);
-            rotation += 0xC000;
+            u16 rotation = ArcTan2Neg(sprite->x + sprite->x2 - x2, sprite->y + sprite->y2 - y2);
+            rotation -= 0x4000;
             TrySetSpriteRotScale(sprite, FALSE, 0x100, 0x100, rotation);
 
             for (i = 0; i < 8; i++)
-                spriteData[i] = tempData[i];
+                sprite->data[i] = tempData[i];
         }
     }
 }
@@ -486,6 +481,7 @@ static void AnimMissileArc_Step(struct Sprite *sprite)
 static void AnimTailGlowOrb(struct Sprite *sprite)
 {
     CMD_ARGS(relativeTo);
+
     if (cmd->relativeTo == ANIM_ATTACKER)
     {
         sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);

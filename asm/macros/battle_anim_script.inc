@@ -320,8 +320,8 @@
 	createsprite gLeechLifeNeedleSpriteTemplate, \anim_battler, \subpriority_offset, \x, \y, \duration
 	.endm
 
-	.macro create_web_thread_sprite anim_battler:req, subpriority_offset:req, x:req, y:req, unk2:req, amplitude:req, targets_both:req
-	createsprite gWebThreadSpriteTemplate, \anim_battler, \subpriority_offset, \x, \y, \unk2, \amplitude, \targets_both
+	.macro create_web_thread_sprite anim_battler:req, subpriority_offset:req, x:req, y:req, speed:req, amplitude:req, targets_both:req
+	createsprite gWebThreadSpriteTemplate, \anim_battler, \subpriority_offset, \x, \y, \speed, \amplitude, \targets_both
 	.endm
 
 	.macro create_string_wrap_sprite anim_battler:req, subpriority_offset:req, x:req, y:req

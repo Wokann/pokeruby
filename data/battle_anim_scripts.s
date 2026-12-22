@@ -7445,7 +7445,7 @@ Move_STRING_SHOT: @ 81D1C98
 	simple_palette_blend unused_subpriority_offset=5, selector=F_PAL_BG, delay=2, initial_blend_y=9, target_blend_y=0, color=RGB_BLACK
 	end
 StringShotThread:
-	create_web_thread_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=0, unk2=512, amplitude=20, targets_both=TRUE
+	create_web_thread_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=0, speed=512, amplitude=20, targets_both=TRUE
 	delay 1
 	return
 
@@ -7481,7 +7481,7 @@ Move_SPIDER_WEB: @ 81D1D6A
 	simple_palette_blend unused_subpriority_offset=5, selector=F_PAL_BG, delay=2, initial_blend_y=9, target_blend_y=0, color=RGB_BLACK
 	end
 SpiderWebThread:
-	create_web_thread_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=0, unk2=512, amplitude=20, targets_both=FALSE
+	create_web_thread_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, x=20, y=0, speed=512, amplitude=20, targets_both=FALSE
 	delay 1
 	return
 
