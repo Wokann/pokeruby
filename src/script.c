@@ -5,13 +5,13 @@
 
 #define RAM_SCRIPT_MAGIC 51
 
+extern const u8 *gRamScriptRetAddr;
+
 enum {
     CONTEXT_RUNNING,
     CONTEXT_WAITING,
     CONTEXT_SHUTDOWN,
 };
-
-extern const u8 *gRamScriptRetAddr;
 
 static u8 sGlobalScriptContextStatus;
 static struct ScriptContext sGlobalScriptContext;
@@ -35,6 +35,9 @@ bool8 ArePlayerFieldControlsLocked(void)
 {
     return sLockFieldControls;
 }
+
+// The ScriptContext_* functions work with the primary script context,
+// which yields control back to native code should the script make a wait call.
 
 // Re-initializes the global script context to zero.
 void ScriptContext_Init(void)
@@ -242,7 +245,9 @@ const u8 *GetRamScript(u8 localId, const u8 *script)
         ClearRamScript();
         return script;
     }
-
-    gRamScriptRetAddr = script;
-    return scriptData->script;
+    else
+    {
+        gRamScriptRetAddr = script;
+        return scriptData->script;
+    }
 }
