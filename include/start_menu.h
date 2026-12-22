@@ -11,7 +11,7 @@ void Task_ShowStartMenu(u8 taskId);
 void ShowStartMenu(void);
 void SaveGame(void);
 void CB2_SetUpSaveAfterLinkBattle(void);
-void AppendToList(u8 *list, u8 *pos, u32 newEntry);
+void AppendToList(u8 *list, u8 *pos, u8 newEntry);
 
 #if DEBUG
 void Debug_CreateEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer, const u8 *trainerName, u32 trainerId);

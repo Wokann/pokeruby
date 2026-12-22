@@ -1,18 +1,18 @@
 #include "global.h"
-#include "menu.h"
-#include "international_string_util.h"
-#include "start_menu.h"
-#include "main.h"
 #include "event_object_lock.h"
+#include "international_string_util.h"
+#include "main.h"
+#include "menu.h"
 #include "menu_cursor.h"
 #include "script.h"
-#include "constants/rgb.h"
-#include "constants/songs.h"
 #include "sound.h"
+#include "start_menu.h"
+#include "string_util.h"
 #include "strings.h"
 #include "text.h"
 #include "text_window.h"
-#include "string_util.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 struct Menu
 {
@@ -62,7 +62,7 @@ void CloseMenu(void)
     Menu_DestroyCursor();
 }
 
-void AppendToList(u8 *list, u8 *pos, u32 newEntry)
+void AppendToList(u8 *list, u8 *pos, u8 newEntry)
 {
     list[*pos] = newEntry;
     (*pos)++;
@@ -279,15 +279,13 @@ s8 Menu_ProcessInput(void)
             Menu_DestroyCursor();
         return sMenu.cursorPos;
     }
-
-    if (JOY_NEW(B_BUTTON))
+    else if (JOY_NEW(B_BUTTON))
     {
         if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return MENU_B_PRESSED;
     }
-
-    if (JOY_NEW(DPAD_UP))
+    else if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
         Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
@@ -314,15 +312,13 @@ s8 Menu_ProcessInputNoWrap(void)
             Menu_DestroyCursor();
         return sMenu.cursorPos;
     }
-
-    if (JOY_NEW(B_BUTTON))
+    else if (JOY_NEW(B_BUTTON))
     {
         if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return MENU_B_PRESSED;
     }
-
-    if (JOY_NEW(DPAD_UP))
+    else if (JOY_NEW(DPAD_UP))
     {
         if (oldPos != Menu_MoveCursorNoWrapAround(MENU_CURSOR_DELTA_UP))
             PlaySE(SE_SELECT);
@@ -539,15 +535,13 @@ s8 Menu_ProcessGridInput(void)
         PlaySE(SE_SELECT);
         return Menu_GetCursorPos();
     }
-
-    if (JOY_NEW(B_BUTTON))
+    else if (JOY_NEW(B_BUTTON))
     {
         if (sMenu.destroyCursorOnExit)
             Menu_DestroyCursor();
         return MENU_B_PRESSED;
     }
-
-    if (JOY_NEW(DPAD_UP))
+    else if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
         // Move up one whole row
@@ -557,7 +551,7 @@ s8 Menu_ProcessGridInput(void)
     else if (JOY_NEW(DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
-        // Move down one whole column
+        // Move down one whole row
         MoveMenuCursorGridLayout(sMenu.columns);
         return MENU_NOTHING_CHOSEN;
     }
@@ -582,7 +576,7 @@ u8 Menu_GetColumnXCoord(u8 column)
     return sMenu.columnXCoords[column];
 }
 
-void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void * menuActions)
+void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void *menuActions)
 {
     u8 i;
 
@@ -590,12 +584,12 @@ void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void * menuA
         Menu_PrintText(((const struct MenuAction *)menuActions)[i].text, left, top + 2 * i);
 }
 
-void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const void * menuActions, const u8 *actionIds)
+void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const struct MenuAction *menuActions, const u8 *actionIds)
 {
     u8 i;
 
     for (i = 0; i < itemCount; i++)
-        Menu_PrintText(((const struct MenuAction *)menuActions)[actionIds[i]].text, left, top + 2 * i);
+        Menu_PrintText(menuActions[actionIds[i]].text, left, top + 2 * i);
 }
 
 void InitYesNoMenu(u8 left, u8 top, u8 cursorWidth)
@@ -750,7 +744,7 @@ static void RedrawMenuCursor(u8 x, u8 y)
     SetOutlineCursorPosition((x + 1) * TILE_WIDTH, TILE_HEIGHT * y);
 }
 
-void Menu_HideCursor()
+void Menu_HideCursor(void)
 {
     HideOutlineCursor();
 }
