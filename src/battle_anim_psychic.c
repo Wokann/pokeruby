@@ -1,33 +1,32 @@
 #include "global.h"
-#include "battle.h"
 #include "battle_anim.h"
+#include "battle.h"
 #include "palette.h"
-#include "scanline_effect.h"
 #include "sound.h"
+#include "scanline_effect.h"
 #include "task.h"
 #include "trig.h"
 #include "constants/songs.h"
 
-
-static void AnimDefensiveWall(struct Sprite *sprite);
-static void AnimDefensiveWall_Step2(struct Sprite *sprite);
-static void AnimDefensiveWall_Step3(struct Sprite *sprite);
-static void AnimDefensiveWall_Step4(struct Sprite *sprite);
-static void AnimDefensiveWall_Step5(struct Sprite *sprite);
-static void AnimWallSparkle(struct Sprite *sprite);
-static void AnimBentSpoon(struct Sprite *sprite);
-static void AnimQuestionMark(struct Sprite *sprite);
-static void AnimQuestionMark_Step1(struct Sprite *sprite);
-static void AnimQuestionMark_Step2(struct Sprite *sprite);
-static void AnimRedX(struct Sprite *sprite);
-static void AnimSkillSwapOrb(struct Sprite *sprite);
-static void AnimPsychoBoost(struct Sprite *sprite);
-static void AnimTask_MeditateStretchAttacker_Step(u8 taskId);
-static void AnimTask_Teleport_Step(u8 taskId);
-static void AnimTask_ImprisonOrbs_Step(u8 taskId);
-static void AnimTask_SkillSwap_Step(u8 taskId);
-static void AnimTask_ExtrasensoryDistortion_Step(u8 taskId);
-static void AnimTask_TransparentCloneGrowAndShrink_Step(u8 taskId);
+static void AnimDefensiveWall(struct Sprite *);
+static void AnimDefensiveWall_Step2(struct Sprite *);
+static void AnimDefensiveWall_Step3(struct Sprite *);
+static void AnimDefensiveWall_Step4(struct Sprite *);
+static void AnimDefensiveWall_Step5(struct Sprite *);
+static void AnimWallSparkle(struct Sprite *);
+static void AnimBentSpoon(struct Sprite *);
+static void AnimQuestionMark(struct Sprite *);
+static void AnimQuestionMark_Step1(struct Sprite *);
+static void AnimQuestionMark_Step2(struct Sprite *);
+static void AnimRedX(struct Sprite *);
+static void AnimSkillSwapOrb(struct Sprite *);
+static void AnimPsychoBoost(struct Sprite *);
+static void AnimTask_MeditateStretchAttacker_Step(u8);
+static void AnimTask_Teleport_Step(u8);
+static void AnimTask_ImprisonOrbs_Step(u8);
+static void AnimTask_SkillSwap_Step(u8);
+static void AnimTask_ExtrasensoryDistortion_Step(u8);
+static void AnimTask_TransparentCloneGrowAndShrink_Step(u8);
 
 static const union AffineAnimCmd sAffineAnim_PsychUpSpiral[] =
 {
@@ -419,6 +418,7 @@ const struct SpriteTemplate gPsychoBoostOrbSpriteTemplate =
     .callback = AnimPsychoBoost,
 };
 
+// For the rectangular wall sprite used by Reflect, Mirror Coat, etc
 static void AnimDefensiveWall(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER || IsContest())
@@ -476,7 +476,6 @@ static void AnimDefensiveWall(struct Sprite *sprite)
 static void AnimDefensiveWall_Step2(struct Sprite *sprite)
 {
     REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[3], 16 - sprite->data[3]);
-
     if (sprite->data[3] == 13)
         sprite->callback = AnimDefensiveWall_Step3;
     else
@@ -537,7 +536,7 @@ static void AnimDefensiveWall_Step5(struct Sprite *sprite)
         u8 battler = battlerCopy = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         u8 rank = GetBattlerSpriteBGPriorityRank(battler);
         int bgToggle = 1;
-        u8 toBG2 = (rank ^ bgToggle) != 0;
+        bool8 toBG2 = (rank ^ bgToggle) != 0;
 
         if (IsBattlerSpriteVisible(battler))
             ResetBattleAnimBg(toBG2);
@@ -550,13 +549,14 @@ static void AnimDefensiveWall_Step5(struct Sprite *sprite)
     sprite->callback = DestroyAnimSprite;
 }
 
+// Animates the sparkle that appears during Reflect or Light Screen/Mirror Coat
 static void AnimWallSparkle(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
     {
-        int ignoreOffsets = gBattleAnimArgs[3];
+        bool32 ignoreOffsets = gBattleAnimArgs[3];
         bool8 respectMonPicOffsets = FALSE;
-        if (ignoreOffsets == 0)
+        if (!ignoreOffsets)
             respectMonPicOffsets = TRUE;
 
         if (!IsContest() && IsDoubleBattle())
@@ -612,23 +612,20 @@ static void AnimBentSpoon(struct Sprite *sprite)
     sprite->callback = RunStoredCallbackWhenAnimEnds;
 }
 
+// Used by Amnesia
 static void AnimQuestionMark(struct Sprite *sprite)
 {
     s16 x = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_WIDTH) /  2;
     s16 y = GetBattlerSpriteCoordAttr(gBattleAnimAttacker, BATTLER_COORD_ATTR_HEIGHT) / -2;
 
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
-    {
         x = -x;
-    }
 
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + x;
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + y;
 
     if (sprite->y < 16)
-    {
         sprite->y = 16;
-    }
 
     StoreSpriteCallbackInData6(sprite, AnimQuestionMark_Step1);
     sprite->callback = RunStoredCallbackWhenAnimEnds;
@@ -658,9 +655,7 @@ static void AnimQuestionMark_Step2(struct Sprite *sprite)
         break;
     case 1:
         if (--sprite->data[1] == -1)
-        {
             DestroyAnimSprite(sprite);
-        }
         break;
     }
 }
@@ -677,9 +672,7 @@ void AnimTask_MeditateStretchAttacker(u8 taskId)
 static void AnimTask_MeditateStretchAttacker_Step(u8 taskId)
 {
     if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
-    {
         DestroyAnimVisualTask(taskId);
-    }
 }
 
 void AnimTask_Teleport(u8 taskId)
@@ -758,7 +751,6 @@ static void AnimTask_ImprisonOrbs_Step(u8 taskId)
             task->data[1] = 0;
             spriteId = CreateSprite(&gImprisonOrbSpriteTemplate, task->data[13], task->data[14], 0);
             task->data[task->data[2] + 8] = spriteId;
-
             if (spriteId != MAX_SPRITES)
             {
                 switch (task->data[2])
@@ -793,7 +785,6 @@ static void AnimTask_ImprisonOrbs_Step(u8 taskId)
             task->data[4]++;
 
         REG_BLDALPHA = BLDALPHA_BLEND(task->data[3], task->data[4]);
-
         if (++task->data[1] == 32)
         {
             for (i = 8; i < 13; i++)
@@ -929,13 +920,15 @@ static void AnimSkillSwapOrb(struct Sprite *sprite)
     }
 }
 
+// The scanline effect that distorts the target during Extrasensory by segmenting the mon vertically and shifting the slices
+// arg0: Stages 0 and 1 start half a cycle apart. Stage 2 doubles the base amplitude and phase step.
 void AnimTask_ExtrasensoryDistortion(u8 taskId)
 {
     s16 i;
     u8 yOffset;
     struct ScanlineEffectParams scanlineParams;
     struct Task *task = &gTasks[taskId];
-    
+
     yOffset = GetBattlerYCoordWithElevation(gBattleAnimTarget);
     task->data[14] = yOffset - 32;
 
@@ -975,19 +968,16 @@ void AnimTask_ExtrasensoryDistortion(u8 taskId)
         scanlineParams.dmaDest = &REG_BG2HOFS;
     }
 
-    i = task->data[14];
-    while (i <= task->data[14] + 64)
+    for (i = task->data[14]; i <= task->data[14] + 64; i++)
     {
         gScanlineEffectRegBuffers[0][i] = task->data[10];
         gScanlineEffectRegBuffers[1][i] = task->data[10];
-        i++;
     }
 
     scanlineParams.dmaControl = SCANLINE_EFFECT_DMACNT_16BIT;
     scanlineParams.initState = 1;
     scanlineParams.unused9 = 0;
     ScanlineEffect_SetParams(scanlineParams);
-
     task->func = AnimTask_ExtrasensoryDistortion_Step;
 }
 
@@ -1005,25 +995,18 @@ static void AnimTask_ExtrasensoryDistortion_Step(u8 taskId)
         {
             s16 waveOffset = (gSineTable[sineIndex] >> task->data[12]);
             if (waveOffset > 0)
-            {
                 waveOffset += (task->data[1] & 3);
-            }
             else if (waveOffset < 0)
-            {
                 waveOffset -= (task->data[1] & 3);
-            }
 
             gScanlineEffectRegBuffers[0][i] = task->data[10] + waveOffset;
             gScanlineEffectRegBuffers[1][i] = task->data[10] + waveOffset;
-
             sineIndex += task->data[11];
             i++;
         }
 
         if (++task->data[1] > 23)
-        {
             task->data[0]++;
-        }
         break;
     case 1:
         gScanlineEffect.state = 3;
@@ -1035,12 +1018,14 @@ static void AnimTask_ExtrasensoryDistortion_Step(u8 taskId)
     }
 }
 
+// Creates a cloned transparent sprite of the battler that grows and then shrinks back to original size. Used by Extrasensory
+// arg0: battler
 void AnimTask_TransparentCloneGrowAndShrink(u8 taskId)
 {
     s16 spriteId;
     s16 matrixNum;
     struct Task *task = &gTasks[taskId];
-    
+
     matrixNum = AllocOamMatrix();
     if (matrixNum == 0xFF)
     {
@@ -1063,7 +1048,6 @@ void AnimTask_TransparentCloneGrowAndShrink(u8 taskId)
     gSprites[spriteId].subpriority++;
     SetSpriteRotScale(spriteId, 256, 256, 0);
     CalcCenterToCornerVec(&gSprites[spriteId], gSprites[spriteId].oam.shape, gSprites[spriteId].oam.size, gSprites[spriteId].oam.affineMode);
-
     task->data[13] = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
     task->data[14] = matrixNum;
     task->data[15] = spriteId;
@@ -1086,7 +1070,7 @@ static void AnimTask_TransparentCloneGrowAndShrink_Step(u8 taskId)
         break;
     case 1:
         task->data[1] -= 4;
-        task->data[2] = 256 - (gSineTable[task->data[1]] >> 1);;
+        task->data[2] = 256 - (gSineTable[task->data[1]] >> 1);
         SetSpriteRotScale(task->data[15], task->data[2], task->data[2], 0);
         SetBattlerSpriteYOffsetFromOtherYScale(task->data[15], task->data[13]);
         if (task->data[1] == 0)
@@ -1133,7 +1117,6 @@ static void AnimPsychoBoost(struct Sprite *sprite)
             sprite->data[2] = 0;
             sprite->data[1]--;
             REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[1], 16 - sprite->data[1]);
-
             if (sprite->data[1] == 0)
             {
                 sprite->data[0]++;
@@ -1141,7 +1124,7 @@ static void AnimPsychoBoost(struct Sprite *sprite)
             }
         }
 
-        sprite->data[3] += 896;
+        sprite->data[3] += 0x380;
         sprite->y2 -= sprite->data[3] >> 8;
         sprite->data[3] &= 0xFF;
         break;
