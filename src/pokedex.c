@@ -1,32 +1,32 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "gba/m4a_internal.h"
-#include "pokedex.h"
 #include "battle.h"
-#include "data.h"
 #include "battle_main.h"
+#include "data.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "ewram.h"
 #include "graphics.h"
-#include "m4a.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_cursor.h"
+#include "m4a.h"
+#include "overworld.h"
 #include "palette.h"
+#include "pokedex.h"
 #include "pokedex_area_screen.h"
 #include "pokedex_cry_screen.h"
 #include "pokemon.h"
 #include "random.h"
-#include "overworld.h"
-#include "constants/songs.h"
+#include "scanline_effect.h"
 #include "sound.h"
-#include "constants/species.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
 #include "trig.h"
-#include "scanline_effect.h"
-#include "ewram.h"
+#include "gba/m4a_internal.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
 
 enum
 {
@@ -38,6 +38,15 @@ enum
     PAGE_AREA,
     PAGE_CRY,
     PAGE_SIZE,
+};
+
+enum
+{
+    PAGE_SCREEN,
+    AREA_SCREEN,
+    CRY_SCREEN,
+    SIZE_SCREEN,
+    SCREEN_COUNT
 };
 
 enum
@@ -62,12 +71,12 @@ enum
 
 enum
 {
-    ORDER_NUMERICAL,
-    ORDER_ALPHABETICAL,
-    ORDER_HEAVIEST,
-    ORDER_LIGHTEST,
-    ORDER_TALLEST,
-    ORDER_SMALLEST,
+   ORDER_NUMERICAL,
+   ORDER_ALPHABETICAL,
+   ORDER_HEAVIEST,
+   ORDER_LIGHTEST,
+   ORDER_TALLEST,
+   ORDER_SMALLEST
 };
 
 enum
@@ -83,20 +92,62 @@ enum
     NAME_YZ,
 };
 
-// For scrolling search parameters.
-#define MAX_SEARCH_PARAM_ON_SCREEN 6
-#define MAX_SEARCH_PARAM_CURSOR_POS (MAX_SEARCH_PARAM_ON_SCREEN - 1)
+// For scrolling search parameter
+#define MAX_SEARCH_PARAM_ON_SCREEN   6
+#define MAX_SEARCH_PARAM_CURSOR_POS  (MAX_SEARCH_PARAM_ON_SCREEN - 1)
 
 #define MAX_MONS_ON_SCREEN 4
-#define LIST_SCROLL_STEP 16
-#define POKEBALL_ROTATION_TOP 64
+
+#define LIST_SCROLL_STEP         16
+
+#define POKEBALL_ROTATION_TOP    64
 #define POKEBALL_ROTATION_BOTTOM (POKEBALL_ROTATION_TOP - 16)
 
-// Coordinates of the Pokémon sprite on its info/cry page.
+// Coordinates of the Pokémon sprite on its page (info/cry screens)
 #define MON_PAGE_X 48
 #define MON_PAGE_Y 56
 
-#define TAG_DEX_INTERFACE 4096
+static EWRAM_DATA struct PokedexView *sPokedexView = NULL;
+static EWRAM_DATA u16 sLastSelectedPokemon = 0;
+static EWRAM_DATA u8 sPokeBallRotation = 0;
+static EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
+
+// This is written to, but never read.
+COMMON_DATA u8 gUnusedPokedexU8 = 0;
+COMMON_DATA IntrCallback gPokedexVBlankCB = NULL;
+
+struct SearchOptionText
+{
+    const u8 *description;
+    const u8 *title;
+};
+
+struct SearchOption
+{
+    const struct SearchOptionText *texts;
+    u8 taskDataCursorPos;
+    u8 taskDataScrollOffset;
+    u16 numOptions;
+};
+
+struct SearchMenuTopBarItem
+{
+    const u8 *description;
+    u8 highlightX;
+    u8 highlightY;
+    u8 highlightWidth;
+};
+
+struct SearchMenuItem
+{
+    const u8 *description;
+    u8 titleBgX;
+    u8 titleBgY;
+    u8 titleBgWidth;
+    u8 selectionBgX;
+    u8 selectionBgY;
+    u8 selectionBgWidth;
+};
 
 struct PokedexListItem
 {
@@ -145,56 +196,7 @@ struct PokedexView
     u8 unkArr3[8]; // Cleared, never read
 };
 
-enum
-{
-    PAGE_SCREEN,
-    AREA_SCREEN,
-    CRY_SCREEN,
-    SIZE_SCREEN,
-    SCREEN_COUNT
-};
-
-struct SearchOptionText
-{
-    const u8 *description;
-    const u8 *title;
-};
-
-struct SearchOption
-{
-    const struct SearchOptionText *texts;
-    u8 taskDataCursorPos;
-    u8 taskDataScrollOffset;
-    u16 numOptions;
-};
-
-struct SearchMenuTopBarItem
-{
-    const u8 *description;
-    u8 highlightX;
-    u8 highlightY;
-    u8 highlightWidth;
-};
-
-struct SearchMenuItem
-{
-    const u8 *description;
-    u8 titleBgX;
-    u8 titleBgY;
-    u8 titleBgWidth;
-    u8 selectionBgX;
-    u8 selectionBgY;
-    u8 selectionBgWidth;
-};
-
-static EWRAM_DATA struct PokedexView *sPokedexView = NULL;
-static EWRAM_DATA u16 sLastSelectedPokemon = 0;
-static EWRAM_DATA u8 sPokeBallRotation = 0;
-static EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
-
-COMMON_DATA u8 gUnusedPokedexU8 = 0;
-COMMON_DATA IntrCallback gPokedexVBlankCB = NULL;
-
+// this file's functions
 static u8 LoadSearchMenu(void);
 static void EraseAndPrintSearchTextBox(const u8 *str);
 static void SpriteCB_Scrollbar(struct Sprite *);
@@ -295,6 +297,7 @@ static u8 GetSearchModeSelection(u8 taskId, u8 option);
 static void SetDefaultSearchModeAndOrder(u8 taskId);
 static void CreateSearchParameterScrollArrows(u8 taskId);
 
+// const rom data
 const u16 gPokedexSearchResults_Pal[] = INCGFX_U16("graphics/pokedex/search_results_bg.pal", ".gbapal");
 const u16 gPokedexBgNational_Pal[] = INCGFX_U16("graphics/pokedex/bg_national.pal", ".gbapal");
 const u8 gEmptySpacce_839F7FC[0xA4] = {0};
@@ -544,6 +547,8 @@ static const union AnimCmd *const sSpriteAnimTable_DexListStartMenuCursor[] =
 {
     sSpriteAnim_DexListStartMenuCursor
 };
+#define TAG_DEX_INTERFACE 4096 // Tile and pal tag used for all interface sprites.
+
 static const struct SpriteTemplate sScrollBarSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -624,6 +629,8 @@ static const struct SpritePalette sInterfaceSpritePalette[] =
     {gPokedexBgHoenn_Pal, TAG_DEX_INTERFACE},
     {NULL, 0},
 };
+
+// By scroll speed. Last element of each unused
 static const u8 sScrollMonIncrements[] = {2, 4, 8, 16, 32};
 static const u8 sScrollTimers[] = {16, 8, 4, 2, 1};
 const u8 gEmptySpacce_83A05F6[] = {0, 0};  // Padding, maybe?
@@ -772,7 +779,7 @@ static const struct SpriteTemplate sMonOrTrainerPicSpriteTemplate =
 // First character in range followed by number of characters in range for upper and lowercase
 static const u8 sLetterSearchRanges[][4] =
 {
-    {0, 0, 0, 0},
+    {0, 0, 0, 0}, // Name not specified
     [NAME_ABC] = {CHAR_A, 3, CHAR_a, 3},
     [NAME_DEF] = {CHAR_D, 3, CHAR_d, 3},
     [NAME_GHI] = {CHAR_G, 3, CHAR_g, 3},
@@ -781,7 +788,7 @@ static const u8 sLetterSearchRanges[][4] =
     [NAME_PQR] = {CHAR_P, 3, CHAR_p, 3},
     [NAME_STU] = {CHAR_S, 3, CHAR_s, 3},
     [NAME_VWX] = {CHAR_V, 3, CHAR_v, 3},
-    [NAME_YZ] = {CHAR_Y, 2, CHAR_y, 2},
+    [NAME_YZ]  = {CHAR_Y, 2, CHAR_y, 2},
 };
 
 #define LETTER_IN_RANGE_UPPER(letter, range) \
@@ -889,6 +896,8 @@ static const struct SearchMenuItem sSearchMenuItems[SEARCH_COUNT] =
         .selectionBgWidth = 0,
     },
 };
+
+// Left, Right, Up, Down
 static const u8 sSearchMovementMap_SearchNatDex[SEARCH_COUNT][4] =
 {
     [SEARCH_NAME] =
@@ -940,6 +949,8 @@ static const u8 sSearchMovementMap_SearchNatDex[SEARCH_COUNT][4] =
         0xFF
     },
 };
+
+// Left, Right, Up, Down
 static const u8 sSearchMovementMap_ShiftNatDex[SEARCH_COUNT][4] =
 {
     [SEARCH_NAME] =
@@ -992,6 +1003,8 @@ static const u8 sSearchMovementMap_ShiftNatDex[SEARCH_COUNT][4] =
         0xFF
     },
 };
+
+// Left, Right, Up, Down
 static const u8 sSearchMovementMap_SearchHoennDex[SEARCH_COUNT][4] =
 {
     [SEARCH_NAME] =
@@ -1043,6 +1056,8 @@ static const u8 sSearchMovementMap_SearchHoennDex[SEARCH_COUNT][4] =
         0xFF
     },
 };
+
+// Left, Right, Up, Down
 static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 {
     [SEARCH_NAME] =
@@ -1097,18 +1112,18 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 };
 static const struct SearchOptionText sDexModeOptions[] =
 {
-    [DEX_MODE_HOENN] = {gText_DexHoennDescription, gText_DexHoennTitle},
-    [DEX_MODE_NATIONAL] = {gText_DexNatDescription, gText_DexNatTitle},
+    [DEX_MODE_HOENN]    = {gText_DexHoennDescription, gText_DexHoennTitle},
+    [DEX_MODE_NATIONAL] = {gText_DexNatDescription,   gText_DexNatTitle},
     {NULL, NULL},
 };
 static const struct SearchOptionText sDexOrderOptions[] =
 {
-    [ORDER_NUMERICAL] = {gText_DexSortNumericalDescription, gText_DexSortNumericalTitle},
-    [ORDER_ALPHABETICAL] = {gText_DexSortAtoZDescription, gText_DexSortAtoZTitle},
-    [ORDER_HEAVIEST] = {gText_DexSortHeaviestDescription, gText_DexSortHeaviestTitle},
-    [ORDER_LIGHTEST] = {gText_DexSortLightestDescription, gText_DexSortLightestTitle},
-    [ORDER_TALLEST] = {gText_DexSortTallestDescription, gText_DexSortTallestTitle},
-    [ORDER_SMALLEST] = {gText_DexSortSmallestDescription, gText_DexSortSmallestTitle},
+    [ORDER_NUMERICAL]    = {gText_DexSortNumericalDescription, gText_DexSortNumericalTitle},
+    [ORDER_ALPHABETICAL] = {gText_DexSortAtoZDescription,      gText_DexSortAtoZTitle},
+    [ORDER_HEAVIEST]     = {gText_DexSortHeaviestDescription,  gText_DexSortHeaviestTitle},
+    [ORDER_LIGHTEST]     = {gText_DexSortLightestDescription,  gText_DexSortLightestTitle},
+    [ORDER_TALLEST]      = {gText_DexSortTallestDescription,   gText_DexSortTallestTitle},
+    [ORDER_SMALLEST]     = {gText_DexSortSmallestDescription,  gText_DexSortSmallestTitle},
     {NULL, NULL},
 };
 static const struct SearchOptionText sDexSearchNameOptions[] =
@@ -1122,25 +1137,25 @@ static const struct SearchOptionText sDexSearchNameOptions[] =
     [NAME_PQR] = {gText_DexEmptyString, gText_DexSearchAlphaPQR},
     [NAME_STU] = {gText_DexEmptyString, gText_DexSearchAlphaSTU},
     [NAME_VWX] = {gText_DexEmptyString, gText_DexSearchAlphaVWX},
-    [NAME_YZ] = {gText_DexEmptyString, gText_DexSearchAlphaYZ},
+    [NAME_YZ]  = {gText_DexEmptyString, gText_DexSearchAlphaYZ},
     {NULL, NULL},
 };
 static const struct SearchOptionText sDexSearchColorOptions[] =
 {
     {gText_DexEmptyString, gText_DexSearchDontSpecify},
-    [BODY_COLOR_RED + 1] = {gText_DexEmptyString, gText_DexSearchColorRed},
-    [BODY_COLOR_BLUE + 1] = {gText_DexEmptyString, gText_DexSearchColorBlue},
+    [BODY_COLOR_RED + 1]    = {gText_DexEmptyString, gText_DexSearchColorRed},
+    [BODY_COLOR_BLUE + 1]   = {gText_DexEmptyString, gText_DexSearchColorBlue},
     [BODY_COLOR_YELLOW + 1] = {gText_DexEmptyString, gText_DexSearchColorYellow},
-    [BODY_COLOR_GREEN + 1] = {gText_DexEmptyString, gText_DexSearchColorGreen},
-    [BODY_COLOR_BLACK + 1] = {gText_DexEmptyString, gText_DexSearchColorBlack},
-    [BODY_COLOR_BROWN + 1] = {gText_DexEmptyString, gText_DexSearchColorBrown},
+    [BODY_COLOR_GREEN + 1]  = {gText_DexEmptyString, gText_DexSearchColorGreen},
+    [BODY_COLOR_BLACK + 1]  = {gText_DexEmptyString, gText_DexSearchColorBlack},
+    [BODY_COLOR_BROWN + 1]  = {gText_DexEmptyString, gText_DexSearchColorBrown},
     [BODY_COLOR_PURPLE + 1] = {gText_DexEmptyString, gText_DexSearchColorPurple},
-    [BODY_COLOR_GRAY + 1] = {gText_DexEmptyString, gText_DexSearchColorGray},
-    [BODY_COLOR_WHITE + 1] = {gText_DexEmptyString, gText_DexSearchColorWhite},
-    [BODY_COLOR_PINK + 1] = {gText_DexEmptyString, gText_DexSearchColorPink},
+    [BODY_COLOR_GRAY + 1]   = {gText_DexEmptyString, gText_DexSearchColorGray},
+    [BODY_COLOR_WHITE + 1]  = {gText_DexEmptyString, gText_DexSearchColorWhite},
+    [BODY_COLOR_PINK + 1]   = {gText_DexEmptyString, gText_DexSearchColorPink},
     {NULL, NULL},
 };
-static const struct SearchOptionText sDexSearchTypeOptions[NUMBER_OF_MON_TYPES + 1] =
+static const struct SearchOptionText sDexSearchTypeOptions[NUMBER_OF_MON_TYPES + 1] = // + 2 for "None" and terminator, - 1 for Mystery
 {
     {gText_DexEmptyString, gText_DexSearchTypeNone},
     {gText_DexEmptyString, gTypeNames[TYPE_NORMAL]},
@@ -1193,6 +1208,9 @@ static const u8 sDexSearchTypeIds[NUMBER_OF_MON_TYPES] =
     TYPE_DRAGON,
     TYPE_DARK,
 };
+
+// Number pairs are the task data for tracking the cursor pos and scroll offset of each option list
+// See task data defines above Task_LoadSearchMenu
 static const struct SearchOption sSearchOptions[] =
 {
     [SEARCH_NAME] = { .texts = sDexSearchNameOptions, .taskDataCursorPos = 6, .taskDataScrollOffset = 7, .numOptions = ARRAY_COUNT(sDexSearchNameOptions) - 1 },
@@ -1204,6 +1222,8 @@ static const struct SearchOption sSearchOptions[] =
 };
 static const u8 sText_SearchParameterClearTo43[] = _("{STR_VAR_1}{CLEAR_TO 43}");
 static const u8 sText_SearchParameterClearTo96[] = _("{STR_VAR_1}{CLEAR_TO 96}");
+
+// .text
 
 void ResetPokedex(void)
 {
@@ -1480,9 +1500,7 @@ static void Task_HandlePokedexInput(u8 taskId)
 
 static void Task_WaitForScroll(u8 taskId)
 {
-    if (UpdateDexListScroll(sPokedexView->scrollDirection,
-            sPokedexView->scrollMonIncrement,
-            sPokedexView->maxScrollTimer))
+    if (UpdateDexListScroll(sPokedexView->scrollDirection, sPokedexView->scrollMonIncrement, sPokedexView->maxScrollTimer))
         gTasks[taskId].func = Task_HandlePokedexInput;
 }
 
@@ -1520,7 +1538,7 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
                 CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
                 gMain.newKeys |= START_BUTTON;  //Exit menu
                 break;
-            case 3: //CLOSE POKEDEX
+            case 3: //CLOSE POKéDEX
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gTasks[taskId].func = Task_ClosePokedex;
                 PlaySE(SE_PC_OFF);
@@ -1548,10 +1566,10 @@ static void Task_HandlePokedexStartMenuInput(u8 taskId)
     }
 }
 
+// Opening the info screen from list view. Pokémon sprite is moving to its new position, wait for it to arrive
 static void Task_OpenInfoScreenAfterMonMovement(u8 taskId)
 {
-    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X
-     && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
+    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
     {
         sPokedexView->currentPageBackup = sPokedexView->currentPage;
         gTasks[taskId].tLoadScreenTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
@@ -1563,11 +1581,13 @@ static void Task_WaitForExitInfoScreen(u8 taskId)
 {
     if (gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
     {
+        // While active, handle scroll input
         if (sPokedexView->currentPage == PAGE_INFO && !IsInfoScreenScrolling(gTasks[taskId].tLoadScreenTaskId) && TryDoInfoScreenScroll())
             StartInfoScreenScroll(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], gTasks[taskId].tLoadScreenTaskId);
     }
     else
     {
+        // Exiting, back to list view
         sLastSelectedPokemon = sPokedexView->selectedPokemon;
         sPokeBallRotation = sPokedexView->pokeBallRotation;
         gTasks[taskId].func = Task_OpenPokedexMainPage;
@@ -1578,12 +1598,14 @@ static void Task_WaitForExitSearch(u8 taskId)
 {
     if (!gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
     {
+        // Search produced results
         if (sPokedexView->screenSwitchState != 0)
         {
             sPokedexView->selectedPokemon = 0;
             sPokedexView->pokeBallRotation = POKEBALL_ROTATION_TOP;
             gTasks[taskId].func = Task_OpenSearchResults;
         }
+        // Search didn't produce results
         else
         {
             sPokedexView->pokeBallRotation = sPokedexView->pokeBallRotationBackup;
@@ -1673,9 +1695,7 @@ static void Task_HandleSearchResultsInput(u8 taskId)
 
 static void Task_WaitForSearchResultsScroll(u8 taskId)
 {
-    if (UpdateDexListScroll(sPokedexView->scrollDirection,
-            sPokedexView->scrollMonIncrement,
-            sPokedexView->maxScrollTimer))
+    if (UpdateDexListScroll(sPokedexView->scrollDirection, sPokedexView->scrollMonIncrement, sPokedexView->maxScrollTimer))
         gTasks[taskId].func = Task_HandleSearchResultsInput;
 }
 
@@ -1711,12 +1731,12 @@ static void Task_HandleSearchResultsStartMenuInput(u8 taskId)
                 CreateMonSpritesAtPos(sPokedexView->selectedPokemon, 0xE);
                 gMain.newKeys |= START_BUTTON;
                 break;
-            case 3: //BACK TO POKEDEX
+            case 3: //BACK TO POKéDEX
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gTasks[taskId].func = Task_ReturnToPokedexFromSearchResults;
                 PlaySE(SE_TRUCK_DOOR);
                 break;
-            case 4: //CLOSE POKEDEX
+            case 4: //CLOSE POKéDEX
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gTasks[taskId].func = Task_ClosePokedexFromSearchResultsStartMenu;
                 PlaySE(SE_PC_OFF);
@@ -1759,11 +1779,13 @@ static void Task_WaitForExitSearchResultsInfoScreen(u8 taskId)
 {
     if (gTasks[gTasks[taskId].tLoadScreenTaskId].isActive)
     {
+        // While active, handle scroll input
         if (sPokedexView->currentPage == PAGE_INFO && !IsInfoScreenScrolling(gTasks[taskId].tLoadScreenTaskId) && TryDoInfoScreenScroll())
             StartInfoScreenScroll(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], gTasks[taskId].tLoadScreenTaskId);
     }
     else
     {
+        // Exiting, back to search results
         gTasks[taskId].func = Task_OpenSearchResults;
     }
 }
@@ -1798,6 +1820,7 @@ static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
 
 #undef tLoadScreenTaskId
 
+// For loading main pokedex page or Pokédex search results
 static bool8 LoadPokedexListPage(u8 page)
 {
     switch (gMain.state)
@@ -1895,9 +1918,9 @@ static void CreatePokedexList(u8 dexMode, u8 order)
 {
     u16 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
 
-#define temp_dexCount vars[0]
+#define temp_dexCount   vars[0]
 #define temp_isHoennDex vars[1]
-#define temp_dexNum vars[2]
+#define temp_dexNum     vars[2]
     s16 i;
 
     sPokedexView->pokemonListCount = 0;
@@ -2001,7 +2024,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         break;
     case ORDER_TALLEST:
-        for (i = NATIONAL_DEX_COUNT - 1; i >=0; i--)
+        for (i = NATIONAL_DEX_COUNT - 1; i >= 0; i--)
         {
             temp_dexNum = gPokedexOrder_Height[i];
 
@@ -2050,7 +2073,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
 
     switch (position)
     {
-    case 0:
+    case 0: // Initial
     default:
         entryNum = b - 5;
         for (i = 0; i <= 10; i++)
@@ -2078,7 +2101,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
             entryNum++;
         }
         break;
-    case 1:
+    case 1: // Up
         entryNum = b - 5;
         if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
         {
@@ -2102,7 +2125,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 screenBase)
             }
         }
         break;
-    case 2:
+    case 2: // Down
         entryNum = b + 5;
         vOffset = sPokedexView->listVOffset + 10;
         if (vOffset > LIST_SCROLL_STEP - 1)
@@ -2214,6 +2237,7 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 screenBase)
     CreateMonListEntry(0, selectedMon, screenBase);
     REG_BG2VOFS = sPokedexView->initialVOffset;
 
+    // Create top mon sprite
     dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
     if (dexNum != 0xFFFF)
     {
@@ -2222,6 +2246,7 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 screenBase)
         gSprites[spriteId].data[5] = -32;
     }
 
+    // Create mid mon sprite
     dexNum = GetPokemonSpriteToDisplay(selectedMon);
     if (dexNum != 0xFFFF)
     {
@@ -2230,6 +2255,7 @@ static void CreateMonSpritesAtPos(u16 selectedMon, u16 screenBase)
         gSprites[spriteId].data[5] = 0;
     }
 
+    // Create bottom mon sprite
     dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
     if (dexNum != 0xFFFF)
     {
@@ -2252,7 +2278,7 @@ static bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTim
         sPokedexView->scrollTimer--;
         switch (direction)
         {
-        case 1:
+        case 1: // Up
             for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
             {
                 if (sPokedexView->monSpriteIds[i] != 0xFFFF)
@@ -2262,7 +2288,7 @@ static bool8 UpdateDexListScroll(u8 direction, u8 monMoveIncrement, u8 scrollTim
             REG_BG2VOFS = sPokedexView->initialVOffset + sPokedexView->listMovingVOffset * LIST_SCROLL_STEP - step;
             sPokedexView->pokeBallRotation -= sPokedexView->pokeBallRotationStep;
             break;
-        case 2:
+        case 2: // Down
             for (i = 0; i < MAX_MONS_ON_SCREEN; i++)
             {
                 if (sPokedexView->monSpriteIds[i] != 0xFFFF)
@@ -2290,7 +2316,7 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
     sPokedexView->listMovingVOffset = sPokedexView->listVOffset;
     switch (direction)
     {
-    case 1:
+    case 1: // up
         dexNum = GetPokemonSpriteToDisplay(selectedMon - 1);
         if (dexNum != 0xFFFF)
         {
@@ -2303,7 +2329,7 @@ static void CreateScrollingPokemonSprite(u8 direction, u16 selectedMon)
         else
             sPokedexView->listVOffset = LIST_SCROLL_STEP - 1;
         break;
-    case 2:
+    case 2: // down
         dexNum = GetPokemonSpriteToDisplay(selectedMon + 1);
         if (dexNum != 0xFFFF)
         {
@@ -2334,6 +2360,7 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 screenBase)
         if (!(JOY_HELD(DPAD_DOWN) && (selectedMon < sPokedexView->pokemonListCount - 1)))
         //_0808E4CE
         {
+            // Left/right input just snaps up/down, no scrolling
             if (JOY_NEW(DPAD_LEFT) && (selectedMon > 0))
             {
                 startingPos = selectedMon;
@@ -2523,6 +2550,7 @@ static void CreateInterfaceSprites(u8 page)
     u8 spriteId;
     u16 digitNum;
 
+    // Scroll arrows
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, 4, 0);
     gSprites[spriteId].sIsDownArrow = FALSE;
 
@@ -2531,15 +2559,20 @@ static void CreateInterfaceSprites(u8 page)
     gSprites[spriteId].vFlip = TRUE;
 
     CreateSprite(&sScrollBarSpriteTemplate, 234, 20, 0);
+
+    // Start button
     CreateSprite(&sInterfaceTextSpriteTemplate, 16, 138, 0);
 
+    // Menu text
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, 48, 138, 0);
     StartSpriteAnim(&gSprites[spriteId], 3);
 
+    // Select button
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, 16, 158, 0);
     StartSpriteAnim(&gSprites[spriteId], 2);
     gSprites[spriteId].data[2] = 0x80;
 
+    // Search text
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, LANG_VAL(48, 64, 48, 48, 48), 158, 0);
     StartSpriteAnim(&gSprites[spriteId], 1);
 
@@ -2559,12 +2592,15 @@ static void CreateInterfaceSprites(u8 page)
     {
         bool32 drawNextDigit;
 
+        // Seen text
         CreateSprite(&sSeenOwnTextSpriteTemplate, 32, 40, 1);
 
+        // Own text
         spriteId = CreateSprite(&sSeenOwnTextSpriteTemplate, 32, 72, 1);
         StartSpriteAnim(&gSprites[spriteId], 1);
         drawNextDigit = FALSE;
 
+        // Seen value - 100s
         spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 28, 48, 1);
         digitNum = sPokedexView->seenCount / 100;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
@@ -2573,6 +2609,7 @@ static void CreateInterfaceSprites(u8 page)
         else
             gSprites[spriteId].invisible = TRUE;
 
+        // Seen value - 10s
         spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 34, 48, 1);
         digitNum = (sPokedexView->seenCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit != FALSE)
@@ -2580,11 +2617,13 @@ static void CreateInterfaceSprites(u8 page)
         else
             gSprites[spriteId].invisible = TRUE;
 
+        // Seen value - 1s
         spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 40, 48, 1);
         digitNum = (sPokedexView->seenCount % 100) % 10;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
         drawNextDigit = FALSE;
 
+        // Owned value - 100s
         spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 28, 80, 1);
         digitNum = sPokedexView->ownCount / 100;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
@@ -2593,6 +2632,7 @@ static void CreateInterfaceSprites(u8 page)
         else
             gSprites[spriteId].invisible = TRUE;
 
+        // Owned value - 10s
         spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 34, 80, 1);
         digitNum = (sPokedexView->ownCount % 100) / 10;
         if (digitNum != 0 || drawNextDigit != FALSE)
@@ -2600,6 +2640,7 @@ static void CreateInterfaceSprites(u8 page)
         else
             gSprites[spriteId].invisible = TRUE;
 
+        // Owned value - 1s
         spriteId = CreateSprite(&sDexSeenOwnNumberSpriteTemplate, 40, 80, 1);
         digitNum = (sPokedexView->ownCount % 100) % 10;
         StartSpriteAnim(&gSprites[spriteId], digitNum);
@@ -2607,7 +2648,7 @@ static void CreateInterfaceSprites(u8 page)
         spriteId = CreateSprite(&sDexListStartMenuCursorSpriteTemplate, 140, 96, 1);
         gSprites[spriteId].invisible = TRUE;
     }
-    else
+    else // PAGE_SEARCH_RESULTS
     {
         spriteId = CreateSprite(&sDexListStartMenuCursorSpriteTemplate, 140, 80, 1);
         gSprites[spriteId].invisible = TRUE;
@@ -2616,6 +2657,7 @@ static void CreateInterfaceSprites(u8 page)
 
 static void SpriteCB_EndMoveMonForInfoScreen(struct Sprite *sprite)
 {
+    // Once mon is done moving there's nothing left to do
 }
 
 static void SpriteCB_SeenOwnInfo(struct Sprite *sprite)
@@ -2785,11 +2827,11 @@ static void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite)
     }
 }
 
-#define tScrolling data[0]
-#define tMonSpriteDone data[1]
-#define tBgLoaded data[2]
-#define tSkipCry data[3]
-#define tMonSpriteId data[4]
+#define tScrolling       data[0]
+#define tMonSpriteDone   data[1]
+#define tBgLoaded        data[2]
+#define tSkipCry         data[3]
+#define tMonSpriteId     data[4]
 
 static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
 {
@@ -2798,7 +2840,7 @@ static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
     sPokedexListItem = item;
     taskId = CreateTask(Task_LoadInfoScreen, 0);
     gTasks[taskId].tScrolling = FALSE;
-    gTasks[taskId].tMonSpriteDone = TRUE;
+    gTasks[taskId].tMonSpriteDone = TRUE; // Already has sprite from list view
     gTasks[taskId].tBgLoaded = FALSE;
     gTasks[taskId].tSkipCry = FALSE;
     gTasks[taskId].tMonSpriteId = monSpriteId;
@@ -2912,7 +2954,7 @@ static void Task_LoadInfoScreen(u8 taskId)
             u32 preservedPalettes = 0;
 
             if (gTasks[taskId].tBgLoaded)
-                preservedPalettes = 0x14;
+                preservedPalettes = 0x14; // each bit represents a palette index
             if (gTasks[taskId].tMonSpriteDone)
                 preservedPalettes |= (1 << (gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum + 16));
             BeginNormalPaletteFade(~preservedPalettes, 0, 16, 0, RGB_BLACK);
@@ -2950,7 +2992,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         break;
     case 10:
         gTasks[taskId].tScrolling = FALSE;
-        gTasks[taskId].tMonSpriteDone = FALSE;
+        gTasks[taskId].tMonSpriteDone = FALSE; // Reload next time screen comes up
         gTasks[taskId].tBgLoaded = TRUE;
         gTasks[taskId].tSkipCry = TRUE;
         gTasks[taskId].func = Task_HandleInfoScreenInput;
@@ -2963,6 +3005,7 @@ static void Task_HandleInfoScreenInput(u8 taskId)
 {
     if (gTasks[taskId].tScrolling)
     {
+        // Scroll up/down
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_LoadInfoScreenWaitForFade;
         PlaySE(SE_DEX_SCROLL);
@@ -3072,6 +3115,7 @@ static void Task_LoadAreaScreen(u8 taskId)
     }
 }
 
+// See Task_HandlePokedexAreaScreenInput() in pokedex_area_screen.c
 static void Task_WaitForAreaScreenInput(u8 taskId)
 {
     if (sPokedexView->screenSwitchState != 0)
@@ -3313,7 +3357,7 @@ static void Task_LoadSizeScreen(u8 taskId)
         break;
     case 3:
         {
-            // This only needs to be 25 chars long (31 in German).
+            // The longest label (German), a full player name and EOS need 31 bytes.
             u8 string[40];  //I hope this is the correct size
 
             Text_LoadWindowTemplate(&gPokedexCryAndSizeWindowTemplate);
@@ -3532,13 +3576,13 @@ static void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u16 screenBas
     }
 }
 
-#define tState data[0]
-#define tDexNum data[1]
-#define tPalTimer data[2]
-#define tMonSpriteId data[3]
+#define tState         data[0]
+#define tDexNum        data[1]
+#define tPalTimer      data[2]
+#define tMonSpriteId   data[3]
 #define tHasShownSecondDescriptionPage data[4]
-#define tOtIdLo data[12]
-#define tOtIdHi data[13]
+#define tOtIdLo        data[12]
+#define tOtIdHi        data[13]
 #define tPersonalityLo data[14]
 #define tPersonalityHi data[15]
 
@@ -3668,6 +3712,8 @@ static void Task_HandleCaughtMonPageInput(u8 taskId)
             return;
         }
     }
+
+    // Flicker caught screen color
     gTasks[taskId].tPalTimer++;
     if (gTasks[taskId].tPalTimer & 0x10)
         LoadPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(5) + 1, PLTT_SIZEOF(7));
@@ -3870,6 +3916,7 @@ bool8 HasAllHoennMons(void)
 {
     u16 i;
 
+    // -2 excludes Jirachi and Deoxys
     for (i = 0; i < HOENN_DEX_COUNT - 2; i++)
     {
         if (!GetSetPokedexFlag(HoennToNationalOrder(i + 1), FLAG_GET_CAUGHT))
@@ -3891,16 +3938,22 @@ bool16 HasAllMons(void)
     // Because an earlier Hoenn Dex check prevented Treecko from
     // being skippable, it means that Chikorita is not required
     // to obtain the National Diploma. This was fixed in Emerald.
+
+    // -1 excludes Mew
     for (i = 0; i < (KANTO_DEX_COUNT - 1); i++)
     {
         if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
             return FALSE;
     }
+
+    // -1 excludes Celebi. Lugia and Ho-Oh are still required.
     for (i = KANTO_DEX_COUNT + 1; i < (JOHTO_DEX_COUNT - 1); i++)
     {
         if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
             return FALSE;
     }
+
+    // -2 excludes Jirachi and Deoxys
     for (i = JOHTO_DEX_COUNT + 1; i < (NATIONAL_DEX_COUNT - 2); i++)
     {
         if (!GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
@@ -4230,8 +4283,10 @@ static void PrintMonWeight(u16 weight, u8 left, u8 top)
 #endif
 
 // Ruby uses footprint ink index 1; Emerald uses index 2.
-#define FOOTPRINT_COLOR_IDX 1
-#define NUM_FOOTPRINT_TILES 4
+// The footprint pixels are stored as 1BPP and converted to 4BPP using this color index.
+#define FOOTPRINT_COLOR_IDX  1
+
+#define NUM_FOOTPRINT_TILES  4
 
 void DrawFootprint(u16 dexNum, u16 charBase, u16 tileNum)
 {
@@ -4243,13 +4298,16 @@ void DrawFootprint(u16 dexNum, u16 charBase, u16 tileNum)
     {
         u8 footprint1bpp = footprintGfx[i];
 
+        // Convert the 8 pixels in the above 1BPP byte to 4BPP.
+        // Each iteration creates one 4BPP byte (2 pixels),
+        // so we need 4 iterations to do all 8 pixels.
         for (j = 0; j < 4; j++)
         {
             u8 tile = 0;
             if (footprint1bpp & (1 << (2 * j)))
-                tile |= FOOTPRINT_COLOR_IDX;
+                tile |= FOOTPRINT_COLOR_IDX; // Set pixel
             if (footprint1bpp & (2 << (2 * j)))
-                tile |= FOOTPRINT_COLOR_IDX << 4;
+                tile |= FOOTPRINT_COLOR_IDX << 4; // Set pixel
 
             footprint4bpp[tileIdx] = tile;
             tileIdx++;
@@ -4270,21 +4328,21 @@ static u16 GetNextPosition(u8 direction, u16 position, u16 min, u16 max)
 {
     switch (direction)
     {
-    case 1:
+    case 1: // Up/Left
         if (position > min)
             position--;
         break;
-    case 0:
+    case 0: // Down/Right
         if (position < max)
             position++;
         break;
-    case 3:
+    case 3: // Up/Left with loop (unused)
         if (position > min)
             position--;
         else
             position = max;
         break;
-    case 2:
+    case 2: // Down/Right with loop (unused)
         if (position < max)
             position++;
         else
@@ -4314,6 +4372,7 @@ static void SetSpriteTemplateForSizeComparisonTrainerPic(u16 paletteTag, u8 imag
     gMultiuseSpriteTemplate.anims = gTrainerFrontAnimsPtrTable[0];
 }
 
+// Spinda and Unown use the personality saved when first caught in battle.
 u16 CreateMonSpriteFromNationalDexNumber(u16 nationalNum, s16 x, s16 y, u16 paletteSlot)
 {
     u8 spriteId;
@@ -4405,8 +4464,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 t
 
             species = NationalPokedexNumToSpecies(sPokedexView->pokedexList[i].dexNum);
             firstLetter = gSpeciesNames[species][0];
-            if (LETTER_IN_RANGE_UPPER(firstLetter, abcGroup)
-             || LETTER_IN_RANGE_LOWER(firstLetter, abcGroup))
+            if (LETTER_IN_RANGE_UPPER(firstLetter, abcGroup) || LETTER_IN_RANGE_LOWER(firstLetter, abcGroup))
             {
                 sPokedexView->pokedexList[resultsCount] = sPokedexView->pokedexList[i];
                 resultsCount++;
@@ -4486,7 +4544,6 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, u8 bodyColor, u8 t
             sPokedexView->pokedexList[i].dexNum = 0xFFFF;
             sPokedexView->pokedexList[i].seen = FALSE;
             sPokedexView->pokedexList[i].owned = FALSE;
-
         }
     }
 
@@ -4509,22 +4566,23 @@ static u8 LoadSearchMenu(void)
     return CreateTask(Task_LoadSearchMenu, 0);
 }
 
-#define tTopBarItem data[0]
-#define tMenuItem data[1]
-#define tCursorPos_Mode data[2]
-#define tScrollOffset_Mode data[3]
-#define tCursorPos_Order data[4]
-#define tScrollOffset_Order data[5]
-#define tCursorPos_Name data[6]
-#define tScrollOffset_Name data[7]
-#define tCursorPos_Color data[8]
-#define tScrollOffset_Color data[9]
-#define tCursorPos_TypeLeft data[10]
-#define tScrollOffset_TypeLeft data[11]
-#define tCursorPos_TypeRight data[12]
+// Search task data
+#define tTopBarItem             data[0]
+#define tMenuItem               data[1]
+#define tCursorPos_Mode         data[2]
+#define tScrollOffset_Mode      data[3]
+#define tCursorPos_Order        data[4]
+#define tScrollOffset_Order     data[5]
+#define tCursorPos_Name         data[6]
+#define tScrollOffset_Name      data[7]
+#define tCursorPos_Color        data[8]
+#define tScrollOffset_Color     data[9]
+#define tCursorPos_TypeLeft     data[10]
+#define tScrollOffset_TypeLeft  data[11]
+#define tCursorPos_TypeRight    data[12]
 #define tScrollOffset_TypeRight data[13]
-#define tCursorPos data[14]
-#define tScrollOffset data[15]
+#define tCursorPos              data[14]
+#define tScrollOffset           data[15]
 
 static void Task_LoadSearchMenu(u8 taskId)
 {
@@ -4643,6 +4701,7 @@ static void Task_SwitchToSearchMenu(u8 taskId)
     gTasks[taskId].func = Task_HandleSearchMenuInput;
 }
 
+// Input for main search menu
 static void Task_HandleSearchMenuInput(u8 taskId)
 {
     const u8 (*movementMap)[4];
@@ -4766,6 +4825,7 @@ static void Task_SearchCompleteWaitForInput(u8 taskId)
     {
         if (sPokedexView->pokemonListCount != 0)
         {
+            // Return to dex list and show search results
             sPokedexView->screenSwitchState = 1;
             sPokedexView->dexMode = GetSearchModeSelection(taskId, SEARCH_MODE);
             sPokedexView->dexOrder = GetSearchModeSelection(taskId, SEARCH_ORDER);
@@ -4803,6 +4863,7 @@ static void Task_SelectSearchMenuItem(u8 taskId)
     gTasks[taskId].func = Task_HandleSearchParameterInput;
 }
 
+// Input for scrolling parameter box in right column
 static void Task_HandleSearchParameterInput(u8 taskId)
 {
     u8 menuItem;
@@ -4842,6 +4903,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
     {
         if (*cursorPos != 0)
         {
+            // Move cursor up
             PrintSelectorArrow(*cursorPos, 0);
             (*cursorPos)--;
             PrintSelectorArrow(*cursorPos, 1);
@@ -4849,6 +4911,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
         }
         else if (*scrollOffset != 0)
         {
+            // Scroll up
             (*scrollOffset)--;
             PrintSearchParameterText(taskId);
             PrintSelectorArrow(*cursorPos, 1);
@@ -4865,6 +4928,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
     {
         if (*cursorPos < MAX_SEARCH_PARAM_CURSOR_POS && *cursorPos < maxOption)
         {
+            // Move cursor down
             PrintSelectorArrow(*cursorPos, 0);
             (*cursorPos)++;
             PrintSelectorArrow(*cursorPos, 1);
@@ -4872,6 +4936,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
         }
         else if (maxOption > MAX_SEARCH_PARAM_CURSOR_POS && *scrollOffset < maxOption - MAX_SEARCH_PARAM_CURSOR_POS)
         {
+            // Scroll down
             (*scrollOffset)++;
             PrintSearchParameterText(taskId);
             PrintSelectorArrow(MAX_SEARCH_PARAM_CURSOR_POS, 1);
@@ -4952,7 +5017,7 @@ static void DrawSearchMenuItemBgHighlight(u8 searchBg, bool8 unselected, bool8 d
             sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX,
             sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY,
             sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
-        // fall through
+        // fall through, draw selectionBg for above
     case SEARCH_BG_TYPE_SELECTION_LEFT:
     case SEARCH_BG_TYPE_SELECTION_RIGHT:
         SetSearchRectHighlight(highlightFlags,
@@ -5063,6 +5128,7 @@ static void HighlightSelectedSearchMenuItem(u8 topBarItem, u8 menuItem)
     EraseAndPrintSearchTextBox(sSearchMenuItems[menuItem].description);
 }
 
+// Prints the currently selected search parameters in the search menu selection boxes
 static void PrintSelectedSearchParameters(u8 taskId)
 {
     u16 searchParamId;
