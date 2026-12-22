@@ -1,7 +1,7 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/weather.h"
+#include "constants/rgb.h"
 #include "util.h"
 #include "event_object_movement.h"
 #include "field_weather.h"
@@ -17,6 +17,7 @@
 #include "trig.h"
 #include "ewram.h"
 #include "constants/field_weather.h"
+
 #define DROUGHT_COLOR_INDEX(color) ((((color) >> 1) & 0xF) | (((color) >> 2) & 0xF0) | (((color) >> 3) & 0xF00))
 
 enum
@@ -46,6 +47,25 @@ struct WeatherCallbacks
     bool8 (*finish)(void);
 };
 
+// This file's functions.
+static bool8 LightenSpritePaletteInFog(u8);
+static void BuildColorMaps(void);
+static void UpdateWeatherColorMap(void);
+static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex);
+static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, u8 blendCoeff, u16 blendColor);
+static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u16 blendColor);
+static void ApplyFogBlend(u8 blendCoeff, u16 blendColor);
+static bool8 FadeInScreen_RainShowShade(void);
+static bool8 FadeInScreen_Drought(void);
+static bool8 FadeInScreen_FogHorizontal(void);
+static void FadeInScreenWithWeather(void);
+static void DoNothing(void);
+static void Task_WeatherInit(u8 taskId);
+static void Task_WeatherMain(u8 taskId);
+static void None_Init(void);
+static void None_Main(void);
+static u8 None_Finish(void);
+
 EWRAM_DATA struct Weather gWeather = {0};
 EWRAM_DATA static u8 ALIGNED(2) sFieldEffectPaletteColorMapTypes[32] = {0};
 EWRAM_DATA u16 gDroughtBrightnessStepDelay = 0;
@@ -72,29 +92,9 @@ static const u8 *const sCompressedDroughtWeatherColorDeltas[] =
     (u8*)eDroughtPaletteData.droughtWeatherColors,
 };
 
-// This is a pointer to gWeather. All code in this file accesses gWeather directly,
-// while code in other field weather files accesses gWeather through this pointer.
-// This is likely the result of compiler optimization, since using the pointer in
-// this file produces the same result as accessing gWeather directly.
+// The weather routines use gWeatherPtr, while the debug menu reads gWeather.currWeather directly.
+// The compiler may optimize accesses through this constant pointer to direct accesses.
 struct Weather *const gWeatherPtr = &gWeather;
-
-static bool8 LightenSpritePaletteInFog(u8);
-static void BuildColorMaps(void);
-static void UpdateWeatherColorMap(void);
-static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex);
-static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, u8 blendCoeff, u16 blendColor);
-static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u16 blendColor);
-static void ApplyFogBlend(u8 blendCoeff, u16 blendColor);
-static bool8 FadeInScreen_RainShowShade(void);
-static bool8 FadeInScreen_Drought(void);
-static bool8 FadeInScreen_FogHorizontal(void);
-static void FadeInScreenWithWeather(void);
-static void DoNothing(void);
-static void Task_WeatherInit(u8 taskId);
-static void Task_WeatherMain(u8 taskId);
-static void None_Init(void);
-static void None_Main(void);
-static u8 None_Finish(void);
 
 static const struct WeatherCallbacks sWeatherFuncs[] =
 {
@@ -262,6 +262,7 @@ void SetCurrentAndNextWeatherNoDelay(u8 weather)
     PlayRainStoppingSoundEffect();
     gWeatherPtr->currWeather = weather;
     gWeatherPtr->nextWeather = weather;
+    // Overrides the normal delay during screen fading.
     gWeatherPtr->readyForInit = TRUE;
 }
 
@@ -313,7 +314,10 @@ static u8 None_Finish(void)
     return FALSE;
 }
 
-// Builds two tables that contain gamma shifts for palette colors.
+// Builds two tables that contain color maps, used for directly transforming
+// palette colors in weather effects. The colors maps are a spectrum of
+// brightness + contrast mappings. By transitioning between the maps, weather
+// effects like lightning are created.
 // It's unclear why the two tables aren't declared as const arrays, since
 // this function always builds the same two tables.
 static void BuildColorMaps(void)
@@ -342,15 +346,23 @@ static void BuildColorMaps(void)
                 brightnessDelta = (colorVal << 8) / 16;
             else
                 brightnessDelta = 0;
+
+            // The first three mappings progressively darken the first table.
+            // In the second table brightnessDelta is zero, so these mappings leave colors unchanged.
             for (colorMapIndex = 0; colorMapIndex < 3; colorMapIndex++)
             {
                 curBrightness -= brightnessDelta;
                 colorMaps[colorMapIndex][colorVal] = curBrightness >> 8;
             }
+
             baseBrightness = curBrightness;
             brightnessDelta = (0x1f00 - curBrightness) / (NUM_WEATHER_COLOR_MAPS - 3);
             if (colorVal < 12)
             {
+                // For shadows (color values < 12), the remaining color mappings are
+                // brightness modifiers, which are increased at a significantly lower rate
+                // than the midtones and highlights (color values >= 12). This creates a
+                // high contrast effect, used in the thunderstorm weather.
                 for (; colorMapIndex < NUM_WEATHER_COLOR_MAPS; colorMapIndex++)
                 {
                     curBrightness += brightnessDelta;
@@ -358,18 +370,21 @@ static void BuildColorMaps(void)
                     if (diff > 0)
                         curBrightness -= diff / 2;
                     colorMaps[colorMapIndex][colorVal] = curBrightness >> 8;
-                    if (colorMaps[colorMapIndex][colorVal] > 0x1f)
-                        colorMaps[colorMapIndex][colorVal] = 0x1f;
+                    if (colorMaps[colorMapIndex][colorVal] > 31)
+                        colorMaps[colorMapIndex][colorVal] = 31;
                 }
             }
             else
             {
+                // For midtones and highlights (color values >= 12), the remaining
+                // color mappings are simple brightness modifiers which are
+                // progressively brighter, hitting exactly 31 at the last mapping.
                 for (; colorMapIndex < NUM_WEATHER_COLOR_MAPS; colorMapIndex++)
                 {
                     curBrightness += brightnessDelta;
                     colorMaps[colorMapIndex][colorVal] = curBrightness >> 8;
-                    if (colorMaps[colorMapIndex][colorVal] > 0x1f)
-                        colorMaps[colorMapIndex][colorVal] = 0x1f;
+                    if (colorMaps[colorMapIndex][colorVal] > 31)
+                        colorMaps[colorMapIndex][colorVal] = 31;
                 }
             }
         }
@@ -504,7 +519,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
         numPalettes += startPalIndex;
         curPalIndex = startPalIndex;
 
-        // Loop through the speficied palette range and apply necessary gamma shifts to the colors.
+        // Loop through the specified palette range and apply necessary color maps.
         while (curPalIndex < numPalettes)
         {
             if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE)
@@ -528,12 +543,12 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
                     {
                         if (gPlttBufferUnfaded[palOffset] == RGB(31, 12, 11))
                         {
-                            // Skip gamma shift for this specific color. (Why?)
+                            // Skip the color map for the menu cursor color. (Why only these palettes?)
                             palOffset++;
                         }
                         else
                         {
-                            // Apply gamma shift to the original color.
+                            // Apply color map to the original color.
                             struct RGBColor baseColor = *(struct RGBColor *)&gPlttBufferUnfaded[palOffset];
                             r = colorMap[baseColor.r];
                             g = colorMap[baseColor.g];
@@ -546,7 +561,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
                 {
                     for (i = 0; i < 16; i++)
                     {
-                        // Apply gamma shift to the original color.
+                        // Apply color map to the original color.
                         struct RGBColor baseColor = *(struct RGBColor *)&gPlttBufferUnfaded[palOffset];
                         r = colorMap[baseColor.r];
                         g = colorMap[baseColor.g];
@@ -561,7 +576,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
     }
     else if (colorMapIndex < 0)
     {
-        // A negative gammIndex value means that the blending will come from the special Drought weather's palette tables.
+        // A negative colorMapIndex selects one of the drought color maps.
         colorMapIndex = -colorMapIndex - 1;
         palOffset = PLTT_ID(startPalIndex);
         numPalettes += startPalIndex;
@@ -581,7 +596,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
                 {
                     for (i = 0; i < 16; i++)
                     {
-                        // Skip gamma shift for this specific color. (Why?)
+                        // Skip the color map for the menu cursor color. (Why only these palettes?)
                         if (gPlttBufferUnfaded[palOffset] != RGB(31, 12, 11))
                             gPlttBufferFaded[palOffset] = eDroughtPaletteData.droughtWeatherColors[colorMapIndex][DROUGHT_COLOR_INDEX(gPlttBufferUnfaded[palOffset])];
 
@@ -627,7 +642,7 @@ static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMap
     {
         if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE)
         {
-            // No gamma shift. Simply blend the colors.
+            // No color map. Simply blend the colors.
             BlendPalette(palOffset, 16, blendCoeff, blendColor);
             palOffset += 16;
         }
@@ -647,7 +662,7 @@ static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMap
                 u8 g = colorMap[baseColor.g];
                 u8 b = colorMap[baseColor.b];
 
-                // Apply gamma shift and target blend color to the original color.
+                // Apply color map and target blend color to the original color.
                 r += ((rBlend - r) * blendCoeff) >> 4;
                 g += ((gBlend - g) * blendCoeff) >> 4;
                 b += ((bBlend - b) * blendCoeff) >> 4;
@@ -679,7 +694,7 @@ static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u16 b
     {
         if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE)
         {
-            // No gamma shift. Simply blend the colors.
+            // No color map. Simply blend the colors.
             BlendPalette(palOffset, 16, blendCoeff, blendColor);
             palOffset += 16;
         }
@@ -901,7 +916,7 @@ void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex)
         BlendPalette(paletteIndex, 16, gPaletteFade.y, gPaletteFade.blendColor);
         break;
     // WEATHER_PAL_STATE_CHANGING_WEATHER
-    // WEATHER_PAL_STATE_CHANGING_IDLE
+    // WEATHER_PAL_STATE_IDLE
     default:
         if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL)
         {
@@ -1085,6 +1100,7 @@ bool8 Weather_UpdateBlend(void)
     return FALSE;
 }
 
+// Uses the same numbering scheme as the coord events
 static void UNUSED SetFieldWeather(u8 weather)
 {
     switch (weather)
