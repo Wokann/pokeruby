@@ -1,68 +1,69 @@
 #include "global.h"
-#include "list_menu.h"
-#include "constants/rgb.h"
+#include "item_menu.h"
 #include "battle.h"
 #include "battle_controllers.h"
-#include "event_scripts.h"
-#include "item_menu_icons.h"
 #include "berry.h"
+#include "berry_blender.h"
 #include "berry_tag_screen.h"
 #include "data.h"
 #include "decompress.h"
-#include "field_effect.h"
+#include "event_object_lock.h"
 #include "event_object_movement.h"
+#include "event_scripts.h"
+#include "ewram.h"
+#include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
+#include "field_weather.h"
 #include "graphics.h"
 #include "item.h"
-#include "constants/items.h"
-#include "item_menu.h"
+#include "item_menu_icons.h"
 #include "item_use.h"
+#include "list_menu.h"
 #include "link.h"
 #include "mail.h"
 #include "main.h"
 #include "map_name_popup.h"
 #include "menu.h"
 #include "menu_cursor.h"
-#include "menu_helpers.h"
 #include "money.h"
+#include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "player_pc.h"
-#include "overworld.h"
+#include "pokemon_storage_system.h"
+#include "scanline_effect.h"
 #include "script.h"
-#include "constants/songs.h"
+#include "shop.h"
 #include "sound.h"
 #include "sprite.h"
 #include "strings.h"
-
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
-#include "scanline_effect.h"
-#include "ewram.h"
-#include "berry_blender.h"
-#include "field_screen_effect.h"
-#include "shop.h"
-#include "field_weather.h"
-#include "pokemon_storage_system.h"
-#include "event_object_lock.h"
+#include "menu_helpers.h"
+#include "constants/items.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 // Up to 8 item slots can be visible at a time
 #define MAX_ITEMS_SHOWN 8
-#define WALLY_BAG_DELAY 102 // The number of frames between each action Wally takes in the bag
 
 #define TAG_BAG_GFX 30000
 #define TAG_ROTATING_BALL_GFX 8
 
-#define tItemCount data[1]
-#define tPocketSwitchDir data[5]
-#define tUsingRegisteredKeyItem data[2] // See usage in item_use.c
-
-#define tBagExitCallbackHi         data[8]
-#define tBagExitCallbackLo         data[9]
-#define tBagHighlightedSlotPlusOne data[10] // Absolute item slot plus one, or zero if not highlighted.
-#define tQuantityWindowX           data[2]
-#define tQuantityWindowY           data[3]
+enum {
+    ACTION_USE,
+    ACTION_TOSS,
+    ACTION_CANCEL,
+    ACTION_REGISTER,
+    ACTION_BATTLE_USE,
+    ACTION_BATTLE_CANCEL,
+    ACTION_GIVE,
+    ACTION_CHECK_TAG,
+    ACTION_DUMMY,
+    ACTION_CONFIRM,
+};
 
 struct BagDescriptionPrinter
 {
@@ -100,19 +101,99 @@ struct BagItemListRedrawState
     u8 isPending;
 };
 
-enum
-{
-    ACTION_USE,      // 0
-    ACTION_TOSS,       // 1
-    ACTION_CANCEL,   // 2
-    ACTION_REGISTER,   // 3
-    ACTION_BATTLE_USE,      // 4
-    ACTION_BATTLE_CANCEL,   // 5
-    ACTION_GIVE,       // 6
-    ACTION_CHECK_TAG,  // 7
-    ACTION_DUMMY,       // 8
-    ACTION_CONFIRM,    // 9
-};
+static void BagMenu_InitBGs(void);
+static bool8 LoadBagMenu_Graphics(void);
+static void Task_WallyTutorialBagMenu(u8);
+static void Task_BagMenu_HandleInput(u8);
+static void PrintThereIsNoPokemon(u8);
+static void ItemMenu_Cancel(u8);
+static void DisplayCurrentMoneyWindow(void);
+static void InitSellHowManyInput(u8);
+static void Task_ChooseHowManyToSell(u8);
+static void UpdatePocketItemLists(void);
+static void ItemMenu_UseOutOfBattle(u8);
+static void ItemMenu_Toss(u8);
+static void ItemMenu_Register(u8);
+static void ItemMenu_Give(u8);
+static void ItemMenu_UseInBattle(u8);
+static void ItemMenu_CheckTag(u8);
+static void Task_ItemContext_Normal(u8);
+static void Task_ItemContext_GiveToParty(u8);
+static void Task_ItemContext_Sell(u8);
+static void Task_ItemContext_Deposit(u8);
+static void ConfirmToss(u8);
+static void CancelToss(u8);
+static void ConfirmSell(u8);
+static void CancelSell(u8);
+static void ItemMenu_CancelBattle(u8);
+static void HandlePopupMenuAction_Confirm(u8);
+static void OnBagClose_Field(u8);
+static void OnBagClose_PkmnList(u8);
+static void OnBagClose_Shop(u8);
+static void OnBagClose_BerryTree(u8);
+static void OnItemSelect_BerryTree(u8);
+static void OnBagClose_BerryBlender(u8);
+static void OnBagClose_PC(u8);
+static void OnItemSelect_Battle(u8);
+static void OnBagClose_Battle(u8);
+static void ClampBagScrollPositions(void);
+static void LoadBagMenuTextPaletteColors(void);
+static void FillBagItemListRows(u16 *, u8, u8, u8);
+static void CopyBagPocketNameTilemap(u16 *, u8);
+static void ScrollBagPocketNameTilemap(u16 *, u8, u8, s8);
+static void DrawPocketIndicatorDots(u16 *, u8);
+static void SortBerriesOrTMHMs(struct BagPocket);
+static void UpdateBagPocketCursorMax(u8);
+static void UpdateAllBagPocketCursorMax(void);
+static void RemoveSelectIconFromRegisteredItem(void);
+static void PrintBagItemRows(u16, int, int);
+static void ItemListMenu_InitDescription(s16);
+static void ItemListMenu_ChangeDescription(s16, int);
+static void Task_HandlePocketSwitchWhileAnimating(u8);
+static void BeginBagMenuCloseWithSound(u8);
+static void Task_CallItemUseOnFieldCallback(u8);
+static void CloseSellErrorMessage(u8);
+static void CloseBagSellWindows(u8);
+static void PrintBagSalePrice(u16, u16);
+static void AddBagSaleMoney(u16, u8);
+static void SetBerryBlenderBagContextActions(void);
+static void ItemListMenu_InitMenu(void);
+static void SetBagListCursorPosition(void);
+static void HideBagListCursor(void);
+static void DestroyBagListCursor(void);
+static void UpdateBagMenuPrinters(void);
+static void UpdateBagDescriptionPrinter(void);
+static void ResetBagDescriptionPrinter(void);
+static void StartBagDescriptionPrinter(u8);
+static void ClearBagItemDescription(void);
+static void UpdateBagItemListPrinter(void);
+static void ResetBagItemListPrinter(void);
+static void StartBagItemListPrinter(void);
+static void ClearBagItemList(void);
+static void ResetDeferredBagItemMessage(void);
+static void DisplayOrDeferBagItemMessage(int, const u8 *, TaskFunc, int);
+static void UpdateBagContextMenuPrinter(void);
+static void ResetBagContextMenuPrinter(void);
+static void StartBagContextMenuPrinter(int, int);
+static bool32 IsBagContextMenuPrinterIdle(void);
+static void ResetBagItemListRedrawPause(void);
+static bool32 PrepareBagItemListRedraw(void);
+static void ResumeBagContextMenuAfterItemList(void);
+static int GetBagDescriptionPrintSchedule(void);
+static void DisplayBagItemMessageAfterDescription(void);
+static int PrepareBagItemMessage(void);
+static int PrepareBagContextMenuPrinter(void);
+static void ResumeBagDescriptionAfterContextMenu(void);
+static void RequestBagItemListRedrawPause(void);
+static int ConsumeBagItemListRedrawPause(void);
+static void SpriteCB_BagVisual(struct Sprite *);
+static void UpdateBagVisualPocketSwitch(struct Sprite *);
+static void UpdateBagSpriteShake(struct Sprite *);
+static void ResetBagSpriteShake(struct Sprite *);
+static void CreateBagSprite(void);
+static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *);
+static void CreateBagPokeballSprite(u8);
+static void RemoveSwitchPocketRotatingBallSprite(void);
 
 // ewram
 EWRAM_DATA static struct BagDescriptionPrinter sBagDescriptionPrinter = {0};
@@ -143,7 +224,6 @@ TaskFunc gItemUseOnFieldCB = NULL;
 struct PocketScrollState gBagPocketScrollStates[POCKETS_COUNT];
 struct ItemSlot *gCurrentBagPocketItemSlots;  // selected pocket item slots
 
-
 const struct BagPocket gBagPockets[POCKETS_COUNT] =
 {
     [ITEMS_POCKET]     = {gSaveBlock1.bagPocket_Items, BAG_ITEMS_COUNT},
@@ -159,30 +239,21 @@ const struct BagPocket gBagPockets[POCKETS_COUNT] =
 #define KEY_ITEM_NAME_WIDTH 96
 #endif
 
-static void ItemMenu_UseOutOfBattle(u8);
-static void ItemMenu_Toss(u8);
-static void ItemMenu_Cancel(u8);
-static void ItemMenu_Register(u8);
-static void ItemMenu_UseInBattle(u8);
-static void ItemMenu_CancelBattle(u8);
-static void ItemMenu_Give(u8);
-static void ItemMenu_CheckTag(u8);
-static void HandlePopupMenuAction_Confirm(u8);
-
-static const struct MenuAction sItemMenuActions[] =
-{
-    [ACTION_USE]           = {gMenuText_Use,                   {ItemMenu_UseOutOfBattle}},
-    [ACTION_TOSS]          = {gMenuText_Toss,                  {ItemMenu_Toss}},
-    [ACTION_CANCEL]        = {gText_Cancel2,                   {ItemMenu_Cancel}},
-    [ACTION_REGISTER]      = {gMenuText_Register,              {ItemMenu_Register}},
-    [ACTION_BATTLE_USE]    = {gMenuText_Use,                   {ItemMenu_UseInBattle}},
-    [ACTION_BATTLE_CANCEL] = {gText_Cancel2,                   {ItemMenu_CancelBattle}},
-    [ACTION_GIVE]          = {gMenuText_Give,                  {ItemMenu_Give}},
-    [ACTION_CHECK_TAG]     = {gMenuText_CheckTag,              {ItemMenu_CheckTag}},
-    [ACTION_DUMMY]         = {gText_EmptyString2},
-    [ACTION_CONFIRM]       = {gMenuText_Confirm,               {HandlePopupMenuAction_Confirm}},
+static const struct MenuAction sItemMenuActions[] = {
+    [ACTION_USE]               = {gMenuText_Use,      {ItemMenu_UseOutOfBattle}},
+    [ACTION_TOSS]              = {gMenuText_Toss,     {ItemMenu_Toss}},
+    [ACTION_CANCEL]            = {gText_Cancel2,      {ItemMenu_Cancel}},
+    [ACTION_REGISTER]          = {gMenuText_Register, {ItemMenu_Register}},
+    [ACTION_BATTLE_USE]        = {gMenuText_Use,      {ItemMenu_UseInBattle}},
+    [ACTION_BATTLE_CANCEL]     = {gText_Cancel2,      {ItemMenu_CancelBattle}},
+    [ACTION_GIVE]              = {gMenuText_Give,     {ItemMenu_Give}},
+    [ACTION_CHECK_TAG]         = {gMenuText_CheckTag, {ItemMenu_CheckTag}},
+    [ACTION_DUMMY]             = {gText_EmptyString2, {NULL}},
+    [ACTION_CONFIRM]           = {gMenuText_Confirm,  {HandlePopupMenuAction_Confirm}},
 };
 
+// Each pocket's actions are listed by column, with three rows for Berries and two otherwise.
+// ACTION_DUMMY is used to represent blank spaces
 static const u8 sContextMenuItems_ByPocket[][6] =
 {
     [ITEMS_POCKET] =
@@ -239,108 +310,20 @@ static const u8 sContextMenuItems_LinkByPocket[][2] =
 
 static const u8 sContextMenuItems_BerryBlender[] = {ACTION_CHECK_TAG, ACTION_CONFIRM, ACTION_DUMMY, ACTION_CANCEL};
 
-static void Task_ItemContext_Normal(u8);
-static void OnBagClose_Field(u8);
-static void OnBagClose_PkmnList(u8);
-static void Task_ItemContext_GiveToParty(u8);
-static void OnBagClose_Shop(u8);
-static void Task_ItemContext_Sell(u8);
-static void OnBagClose_BerryTree(u8);
-static void OnItemSelect_BerryTree(u8);
-static void OnBagClose_BerryBlender(u8);
-static void OnBagClose_PC(u8);
-static void Task_ItemContext_Deposit(u8);
-static void OnItemSelect_Battle(u8);
-static void OnBagClose_Battle(u8);
-
 static const struct {TaskFunc onItemSelect; TaskFunc onBagClose;} sItemSelectFuncs[] =
 {
-    [ITEMMENULOCATION_FIELD]   = {Task_ItemContext_Normal, OnBagClose_Field},
-    [ITEMMENULOCATION_BATTLE]    = {OnItemSelect_Battle, OnBagClose_Battle},
-    [ITEMMENULOCATION_PARTY] = {Task_ItemContext_GiveToParty, OnBagClose_PkmnList},
-    [ITEMMENULOCATION_SHOP]      = {Task_ItemContext_Sell, OnBagClose_Shop},
-    [ITEMMENULOCATION_BERRY_TREE]   = {OnItemSelect_BerryTree, OnBagClose_BerryTree},
-    [ITEMMENULOCATION_BERRY_BLENDER]   = {Task_ItemContext_Normal, OnBagClose_BerryBlender},
-    [ITEMMENULOCATION_ITEMPC]        = {Task_ItemContext_Deposit, OnBagClose_PC},
+    [ITEMMENULOCATION_FIELD]         = {Task_ItemContext_Normal,      OnBagClose_Field},
+    [ITEMMENULOCATION_BATTLE]        = {OnItemSelect_Battle,          OnBagClose_Battle},
+    [ITEMMENULOCATION_PARTY]         = {Task_ItemContext_GiveToParty, OnBagClose_PkmnList},
+    [ITEMMENULOCATION_SHOP]          = {Task_ItemContext_Sell,        OnBagClose_Shop},
+    [ITEMMENULOCATION_BERRY_TREE]    = {OnItemSelect_BerryTree,       OnBagClose_BerryTree},
+    [ITEMMENULOCATION_BERRY_BLENDER] = {Task_ItemContext_Normal,      OnBagClose_BerryBlender},
+    [ITEMMENULOCATION_ITEMPC]        = {Task_ItemContext_Deposit,     OnBagClose_PC},
 };
-
-static void ConfirmToss(u8);
-static void CancelToss(u8);
 
 static const struct YesNoFuncTable sYesNoTossFunctions = {ConfirmToss, CancelToss};
 
-static void ConfirmSell(u8);
-static void CancelSell(u8);
-
 static const struct YesNoFuncTable sYesNoSellItemFunctions = {ConfirmSell, CancelSell};
-
-static void BagMenu_InitBGs(void);
-static bool8 LoadBagMenu_Graphics(void);
-static void ClampBagScrollPositions(void);
-static void LoadBagMenuTextPaletteColors(void);
-static void FillBagItemListRows(u16 *, u8, u8, u8);
-static void CopyBagPocketNameTilemap(u16 *, u8);
-static void ScrollBagPocketNameTilemap(u16 *, u8, u8, s8);
-static void DrawPocketIndicatorDots(u16 *, u8);
-static void SortBerriesOrTMHMs(struct BagPocket);
-static void UpdatePocketItemLists(void);
-static void UpdateBagPocketCursorMax(u8);
-static void UpdateAllBagPocketCursorMax(void);
-static void RemoveSelectIconFromRegisteredItem(void);
-static void PrintBagItemRows(u16, int, int);
-static void ItemListMenu_InitDescription(s16);
-static void ItemListMenu_ChangeDescription(s16, int);
-static void Task_HandlePocketSwitchWhileAnimating(u8);
-static void Task_BagMenu_HandleInput(u8);
-static void BeginBagMenuCloseWithSound(u8);
-static void PrintThereIsNoPokemon(u8);
-static void Task_CallItemUseOnFieldCallback(u8);
-static void CloseSellErrorMessage(u8);
-static void InitSellHowManyInput(u8);
-static void Task_ChooseHowManyToSell(u8);
-static void CloseBagSellWindows(u8);
-static void PrintBagSalePrice(u16, u16);
-static void DisplayCurrentMoneyWindow(void);
-static void AddBagSaleMoney(u16, u8);
-static void SetBerryBlenderBagContextActions(void);
-static void Task_WallyTutorialBagMenu(u8);
-static void ItemListMenu_InitMenu(void);
-static void SetBagListCursorPosition(void);
-static void HideBagListCursor(void);
-static void DestroyBagListCursor(void);
-static void UpdateBagMenuPrinters(void);
-static void UpdateBagDescriptionPrinter(void);
-static void ResetBagDescriptionPrinter(void);
-static void StartBagDescriptionPrinter(u8);
-static void ClearBagItemDescription(void);
-static void UpdateBagItemListPrinter(void);
-static void ResetBagItemListPrinter(void);
-static void StartBagItemListPrinter(void);
-static void ClearBagItemList(void);
-static void ResetDeferredBagItemMessage(void);
-static void DisplayOrDeferBagItemMessage(int, const u8 *, TaskFunc, int);
-static void UpdateBagContextMenuPrinter(void);
-static void ResetBagContextMenuPrinter(void);
-static void StartBagContextMenuPrinter(int, int);
-static bool32 IsBagContextMenuPrinterIdle(void);
-static void ResetBagItemListRedrawPause(void);
-static bool32 PrepareBagItemListRedraw(void);
-static void ResumeBagContextMenuAfterItemList(void);
-static int GetBagDescriptionPrintSchedule(void);
-static void DisplayBagItemMessageAfterDescription(void);
-static int PrepareBagItemMessage(void);
-static int PrepareBagContextMenuPrinter(void);
-static void ResumeBagDescriptionAfterContextMenu(void);
-static void RequestBagItemListRedrawPause(void);
-static int ConsumeBagItemListRedrawPause(void);
-static void SpriteCB_BagVisual(struct Sprite *);
-static void UpdateBagVisualPocketSwitch(struct Sprite *);
-static void UpdateBagSpriteShake(struct Sprite *);
-static void ResetBagSpriteShake(struct Sprite *);
-static void CreateBagSprite(void);
-static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *);
-static void CreateBagPokeballSprite(u8);
-static void RemoveSwitchPocketRotatingBallSprite(void);
 
 static void CB2_BagMenuRun(void)
 {
@@ -359,6 +342,17 @@ static void VBlankCB_BagMenuRun(void)
     DmaCopy16Defvars(3, gBGTilemapBuffers[1], BG_SCREEN_ADDR(4), BG_SCREEN_SIZE);
     DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(12), BG_SCREEN_SIZE);
 }
+
+#define tItemCount        data[1]
+#define tPocketSwitchDir  data[5]
+
+#define tUsingRegisteredKeyItem data[2] // See usage in item_use.c
+
+#define tBagExitCallbackHi         data[8]
+#define tBagExitCallbackLo         data[9]
+#define tBagHighlightedSlotPlusOne data[10] // Absolute item slot plus one, or zero if not highlighted.
+#define tQuantityWindowX           data[2]
+#define tQuantityWindowY           data[3]
 
 static bool8 SetupBagMenu(void)
 {
@@ -504,7 +498,6 @@ static bool8 TrySetupBagMenu(void)
     }
     return FALSE;
 }
-
 
 static void BagMenu_InitBGs(void)
 {
@@ -1751,7 +1744,7 @@ static bool8 UpdateBagItemQuantityInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(taskId, gCurrentBagPocketItemSlots[gCurSelectedItemSlotIndex].quantity) == TRUE)
     {
-        // if (sCurrentBagPocket == BAG_POCKET_BERRIES)  Can't get it to match this way
+        // if (sCurrentBagPocket == BERRIES_POCKET)  Can't get it to match this way
         if (sCurrentBagPocket + 1 == BERRIES_POCKET + 1)
             PrintItemQuantityAt(tItemCount, STR_CONV_MODE_RIGHT_ALIGN, tQuantityWindowX, tQuantityWindowY, BERRY_CAPACITY_DIGITS);
         else
@@ -2229,7 +2222,7 @@ static void ItemMenu_Toss(u8 taskId)
     PlaySE(SE_SELECT);
     gTasks[taskId].func = Task_ChooseHowManyToToss;
     StartBagDescriptionPrinter(3);
-    // if (sCurrentBagPocket == BAG_POCKET_BERRIES)  Can't get it to match this way
+    // if (sCurrentBagPocket == BERRIES_POCKET)  Can't get it to match this way
     if (sCurrentBagPocket + 1 == BERRIES_POCKET + 1)
         DrawBagQuantityWindow(taskId, 6, 9, 7, 3, BERRY_CAPACITY_DIGITS);
     else
@@ -2441,7 +2434,7 @@ static void InitSellHowManyInput(u8 taskId)
     gTasks[taskId].tItemCount = 1;
     gTasks[taskId].tQuantityWindowX = 1;
     gTasks[taskId].tQuantityWindowY = 11;
-    // if (sCurrentBagPocket == BAG_POCKET_BERRIES)  Can't get it to match this way
+    // if (sCurrentBagPocket == BERRIES_POCKET)  Can't get it to match this way
     if (sCurrentBagPocket + 1 == BERRIES_POCKET + 1)
         PrintItemQuantityAt(1, STR_CONV_MODE_RIGHT_ALIGN, 1, 11, BERRY_CAPACITY_DIGITS);
     else
@@ -2560,6 +2553,7 @@ static void CB2_InitBerrySelectionBagMenu(void)
         sBagMenuTaskId = CreateTask(Task_BagMenu_HandleInput, 0);
 }
 
+// Choosing berry to plant
 void CB2_ChooseBerry(void)
 {
     sCurrentBagPocket = BERRIES_POCKET;
@@ -2596,6 +2590,7 @@ static void CB2_InitBerryBlenderBagMenu(void)
     }
 }
 
+// Choosing berry for Berry Blender
 void ChooseBerryForMachine(void)
 {
     sCurrentBagPocket = BERRIES_POCKET;
@@ -2673,6 +2668,7 @@ static void TryDepositItem(u8 taskId)
 
     if (GetItemImportance(gSpecialVar_ItemId) == 2)
     {
+        // Only items with importance 2 are blocked here.
         gTasks[taskId].func = WaitDepositErrorMessage;
         StartBagDescriptionPrinter(9);
     }
@@ -2680,10 +2676,12 @@ static void TryDepositItem(u8 taskId)
     {
         if (AddPCItem(gSpecialVar_ItemId, tItemCount) == TRUE)
         {
+            // Successfully deposited
             FinishBagItemDeposit(taskId);
         }
         else
         {
+            // No room to deposit
             gTasks[taskId].func = WaitDepositErrorMessage;
             StartBagDescriptionPrinter(8);
         }
@@ -2720,7 +2718,7 @@ static void Task_ItemContext_Deposit(u8 taskId)
     {
         gTasks[taskId].func = Task_ChooseHowManyToDeposit;
         StartBagDescriptionPrinter(6);
-        // if (sCurrentBagPocket == BAG_POCKET_BERRIES)  Can't get it to match this way
+        // if (sCurrentBagPocket == BERRIES_POCKET)  Can't get it to match this way
         if (sCurrentBagPocket + 1 == BERRIES_POCKET + 1)
             DrawBagQuantityWindow(taskId, 6, 9, 7, 3, BERRY_CAPACITY_DIGITS);
         else
@@ -2934,6 +2932,8 @@ void DoWallyTutorialBagMenu(void)
     SetMainCallback2(CB2_InitWallyTutorialBagMenu);
 }
 
+#define WALLY_BAG_DELAY 102 // The number of frames between each action Wally takes in the bag
+
 static void Task_WallyTutorialBagMenu(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -2974,7 +2974,6 @@ static void Task_WallyTutorialBagMenu(u8 taskId)
 }
 
 #undef tTimer
-
 
 #undef tBagExitCallbackHi
 #undef tBagExitCallbackLo
@@ -3605,7 +3604,6 @@ static void ResetBagSpriteShake(struct Sprite *sprite)
     FreeOamMatrix(sprite->oam.matrixNum);
 }
 
-
 #undef sBagSettlePixels
 #undef sBagSettleStepParity
 #undef sBagShakeTimer
@@ -3746,7 +3744,6 @@ static void CreateBagPokeballSprite(u8 rotation)
     sPokeballSpriteId = CreateSprite(&sRotatingBallSpriteTemplate, 16, 88, 0);
     gSprites[sPokeballSpriteId].sRotationDirection = rotation;
 }
-
 
 #undef sRotationTimer
 #undef sRotationState
