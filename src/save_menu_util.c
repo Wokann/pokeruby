@@ -1,12 +1,12 @@
 #include "global.h"
+#include "event_data.h"
 #include "load_save.h"
 #include "save_menu_util.h"
-#include "event_data.h"
 #include "menu.h"
 #include "pokedex.h"
 #include "region_map.h"
-#include "string_util.h"
 #include "strings.h"
+#include "string_util.h"
 
 EWRAM_DATA struct PokemonStorage gPokemonStorage = {0};
 
@@ -14,28 +14,43 @@ void ShowSaveInfoWindow(s16 left, s16 top)
 {
     u32 width = 12;
 
-    // old handle for setting window width?
     if (IsResizeSaveWindowEnabled())
         width = 13;
 
     if (FlagGet(FLAG_SYS_POKEDEX_GET))
     {
-        // print info + dex information.
         Menu_DrawStdWindowFrame(left, top, left + width, top + 11);
-        PrintSaveMapName(++left, ++top); // MAP NAME
-        PrintSavePlayerName(left, top + 2); // PLAYER
-        PrintSaveBadges(left, top + 4); // BADGES
-        PrintSavePokedexCount(left, top + 6); // POKEDEX
-        PrintSavePlayTime(left, top + 8); // PLAY TIME
+
+        // Print region name
+        PrintSaveMapName(++left, ++top);
+
+        // Print player name
+        PrintSavePlayerName(left, top + 2);
+
+        // Print badge count
+        PrintSaveBadges(left, top + 4);
+
+        // Print Pokédex count
+        PrintSavePokedexCount(left, top + 6);
+
+        // Print play time
+        PrintSavePlayTime(left, top + 8);
     }
     else
     {
-        // print everything besides dex.
         Menu_DrawStdWindowFrame(left, top, left + width, top + 9);
-        PrintSaveMapName(++left, ++top); // MAP NAME
-        PrintSavePlayerName(left, top + 2); // PLAYER
-        PrintSaveBadges(left, top + 4); // BADGES
-        PrintSavePlayTime(left, top + 6); // PLAY TIME
+
+        // Print region name
+        PrintSaveMapName(++left, ++top);
+
+        // Print player name
+        PrintSavePlayerName(left, top + 2);
+
+        // Print badge count
+        PrintSaveBadges(left, top + 4);
+
+        // Print play time
+        PrintSavePlayTime(left, top + 6);
     }
 }
 
@@ -43,7 +58,6 @@ void RemoveSaveInfoWindow(u16 left, u16 top)
 {
     u32 width = 12;
 
-    // old handle for setting window width?
     if (IsResizeSaveWindowEnabled())
         width = 13;
 
@@ -54,6 +68,8 @@ void RemoveSaveInfoWindow(u16 left, u16 top)
 }
 
 /*
+Both the draw and erase paths currently use left + 13 as the right edge.
+
 theory: This function was used to handle the save menu window's width being auto sized from
 either 12 or 13 in an older source. Whatever was here might have either been optimized out by
 GF's compiler or was dummied out to always return a TRUE at some point.
