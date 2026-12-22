@@ -2168,7 +2168,7 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
     u16 species;
     u8 ability;
 
-    for (i = 0; i < TYPE_ICON_SPRITE_COUNT; i++)
+    for (i = SPRITE_ARR_ID_TYPE; i < SPRITE_ARR_ID_TYPE + TYPE_ICON_SPRITE_COUNT; i++)
         SetSpriteInvisibility(i, TRUE);
 
     Menu_EraseWindowRect(11, 9, 28, 12);
@@ -2185,7 +2185,7 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
         Menu_PrintText(gStringVar1, 11, 4);
 
         SummaryScreen_PrintColoredTextPixelCoords(gText_FiveMarks, PSS_TEXT_COLOR_WHITE, 193, 32, 1);
-        SetTypeSpritePosAndPal(TYPE_MYSTERY, 120, 48, 0);
+        SetTypeSpritePosAndPal(TYPE_MYSTERY, 120, 48, SPRITE_ARR_ID_TYPE);
 
         friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
         if (friendship <= 5)
@@ -2224,9 +2224,9 @@ static void SummaryScreen_PrintPokemonInfo(struct Pokemon *mon)
         SummaryScreen_PrintColoredIntPixelCoords(GetMonData(mon, MON_DATA_OT_ID) & 0xFFFF, PSS_TEXT_COLOR_WHITE, 5, STR_CONV_MODE_LEADING_ZEROS, 193, 32, 1);
 
         species = GetMonData(mon, MON_DATA_SPECIES);
-        SetTypeSpritePosAndPal(gSpeciesInfo[species].types[0], 120, 48, 0);
+        SetTypeSpritePosAndPal(gSpeciesInfo[species].types[0], 120, 48, SPRITE_ARR_ID_TYPE);
         if (gSpeciesInfo[species].types[0] != gSpeciesInfo[species].types[1])
-            SetTypeSpritePosAndPal(gSpeciesInfo[species].types[1], 160, 48, 1);
+            SetTypeSpritePosAndPal(gSpeciesInfo[species].types[1], 160, 48, SPRITE_ARR_ID_TYPE + 1);
 
         ability = GetAbilityBySpecies(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_ABILITY_NUM));
         SummaryScreen_PrintColoredText(gAbilityNames[ability], PSS_TEXT_COLOR_WHITE, 11, 9);
@@ -2270,7 +2270,7 @@ static void SummaryScreen_PrintPokemonSkills(struct Pokemon *mon)
     u16 heldItem;
     u8 *buffer;
 
-    for (i = 0; i < TYPE_ICON_SPRITE_COUNT; i++)
+    for (i = SPRITE_ARR_ID_TYPE; i < SPRITE_ARR_ID_TYPE + TYPE_ICON_SPRITE_COUNT; i++)
         SetSpriteInvisibility(i, TRUE);
 
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
@@ -2354,16 +2354,16 @@ static void PrintMoveNamesAndPP(struct Pokemon *mon)
 
         if (move == MOVE_NONE)
         {
-            SetSpriteInvisibility(i, TRUE);
+            SetSpriteInvisibility(i + SPRITE_ARR_ID_TYPE, TRUE);
             SummaryScreen_PrintColoredText(gText_OneDash, PSS_TEXT_COLOR_WHITE, 15, (2 * i) + 4);
             Menu_PrintText(gText_TwoDashes, 26, (2 * i) + 4);
         }
         else
         {
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-                SetTypeSpritePosAndPal(gBattleMoves[move].type, 87, ((2 * i) + 4) * 8, i);
+                SetTypeSpritePosAndPal(gBattleMoves[move].type, 87, ((2 * i) + 4) * 8, i + SPRITE_ARR_ID_TYPE);
             else
-                SetTypeSpritePosAndPal(gContestMoves[move].contestCategory + NUMBER_OF_MON_TYPES, 87, ((2 * i) + 4) * 8, i);
+                SetTypeSpritePosAndPal(gContestMoves[move].contestCategory + NUMBER_OF_MON_TYPES, 87, ((2 * i) + 4) * 8, i + SPRITE_ARR_ID_TYPE);
 
             SummaryScreen_PrintColoredText(gMoveNames[move], PSS_TEXT_COLOR_WHITE, 15, (2 * i) + 4);
             SummaryScreen_PlaceTextTile_White(1, 24, (2 * i) + 4);
@@ -2395,9 +2395,9 @@ static void PrintNewMoveDetailsOrCancelText(struct Pokemon *mon)
     move = sMonSummaryScreen.newMove;
 
     if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-        SetTypeSpritePosAndPal(gBattleMoves[move].type, 87, 96, MAX_MON_MOVES);
+        SetTypeSpritePosAndPal(gBattleMoves[move].type, 87, 96, SPRITE_ARR_ID_TYPE + MAX_MON_MOVES);
     else
-        SetTypeSpritePosAndPal(gContestMoves[move].contestCategory + NUMBER_OF_MON_TYPES, 87, 96, MAX_MON_MOVES);
+        SetTypeSpritePosAndPal(gContestMoves[move].contestCategory + NUMBER_OF_MON_TYPES, 87, 96, SPRITE_ARR_ID_TYPE + MAX_MON_MOVES);
 
     if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
         SummaryScreen_PrintColoredText(gMoveNames[move], PSS_TEXT_COLOR_PINK, 15, 12);
@@ -3482,7 +3482,7 @@ static void CreateMoveTypeIcons(void)
 {
     u8 i;
 
-    for (i = 0; i < TYPE_ICON_SPRITE_COUNT; i++)
+    for (i = SPRITE_ARR_ID_TYPE; i < SPRITE_ARR_ID_TYPE + TYPE_ICON_SPRITE_COUNT; i++)
     {
         if (sSpriteIds[i] == SPRITE_NONE)
             sSpriteIds[i] = CreateSprite(&sSpriteTemplate_MoveTypes, 0, 0, 2);
@@ -3520,7 +3520,7 @@ static void CreateMoveSelectorSprites(u8 idArrayStart)
 
             if (i == 0)
                 StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart]], 4); // left
-            else if (i == 9)
+            else if (i == MOVE_SELECTOR_SPRITES_COUNT - 1)
                 StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart + i]], 5); // right, actually the same as left, but flipped
             else
                 StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart + i]], 6); // middle
@@ -3547,7 +3547,7 @@ static void SetMainMoveSelectorColor(u8 which)
 
     StartSpriteAnim(&gSprites[sSpriteIds[SPRITE_ARR_ID_MOVE_SELECTOR1]], which + 4);
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < MOVE_SELECTOR_SPRITES_COUNT - 2; i++)
         StartSpriteAnim(&gSprites[sSpriteIds[(SPRITE_ARR_ID_MOVE_SELECTOR1 + 1) + i]], which + 6);
 
     StartSpriteAnim(&gSprites[sSpriteIds[SPRITE_ARR_ID_MOVE_SELECTOR1 + MOVE_SELECTOR_SPRITES_COUNT - 1]], which + 5);
@@ -3575,7 +3575,7 @@ static void SpriteCB_MoveSelector(struct Sprite *sprite)
         sprite->y2 = sMonSummaryScreen.secondMoveIndex * 16;
 }
 
-#define sMoveSelectorSpriteIds ((u8 *)(gSharedMem + 0x1A009))
+#define sMoveSelectorSpriteIds (&sSpriteIds[SPRITE_ARR_ID_MOVE_SELECTOR1])
 
 static void KeepMoveSelectorVisible(u8 selectorIndex)
 {
