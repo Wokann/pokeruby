@@ -1089,6 +1089,14 @@
 #else
 #define EC_MAX_WORDS_IN_GROUP 255
 #endif
+
+#define NUM_ALPHABET_ROWS    4
+#define NUM_GROUP_NAME_ROWS  4
+#define NUM_WORD_SELECT_ROWS 4
+#define NUM_BUTTON_ROWS      3
+
+#define NUM_ALPHABET_COLUMNS    7
+#define NUM_GROUP_NAME_COLUMNS  2
 #define NUM_WORD_SELECT_COLUMNS 2
 
 // If the Pokémon or Move group tables have an ID higher than 511, the word will be seen as

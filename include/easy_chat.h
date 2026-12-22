@@ -38,9 +38,9 @@ struct EasyChatScreen
     bool8 inAlphabetMode;
     u8 selectedPhraseWordIndex;
     u16 numUnlockedGroups;
-    u8 unlockedGroupIds[11][2];
-    u8 alphabetGroupIds[4][14];
-    u8 optionalGroupUnlocked[5];
+    u8 unlockedGroupIds[11][NUM_GROUP_NAME_COLUMNS];
+    u8 alphabetGroupIds[NUM_ALPHABET_ROWS][14];
+    u8 optionalGroupUnlocked[EC_NUM_GROUPS - EC_GROUP_EVENTS];
     u8 restrictLongWords;
     u8 longWordCountsByRow[5];
     s8 numColumns;
@@ -87,9 +87,9 @@ struct EasyChatScreen
     u8 wordGroupTilemapBuffer[0x500];
     u8 inputSelectTilemapBuffer[0xB78-0x6C8];
     u16 unlockedAlphabetWords[EC_NUM_ALPHABET_GROUPS][EC_MAX_WORDS_IN_GROUP];
-    u16 numUnlockedAlphabetWords[EC_NUM_ALPHABET_GROUPS];  //0x446C
+    u16 numUnlockedAlphabetWords[EC_NUM_ALPHABET_GROUPS];  // 0x4142 in English, 0x446C otherwise
     u16 numUnlockedWordsByGroup[EC_NUM_GROUPS];
-    const u8 *ecWordStrings[EC_NUM_GROUPS][0x100];  //0x44CE in german
+    const u8 *ecWordStrings[EC_NUM_GROUPS][0x100];  // 0x41A4 in English, 0x44D0 otherwise
     s8 wordSelectRow;
     s8 wordSelectColumn;
     s8 wordSelectRowLengths[130];
@@ -106,8 +106,7 @@ struct EasyChatScreen
     u8 filler9C72[2];
     struct Sprite *modeWindowSprite;
     u8 filler9C78[4];
-    u16 temporaryWord1;  // this is at 0x9FA8 in German
-    s16 temporaryWord2;
+    u16 temporaryPhrase[2];  // 0x9C7C in English, 0x9FA8 otherwise
     u8 instructionsText1[0xC9-0x80];
     u8 instructionsText2[0xD12-0xCC9];
     u8 confirmText1[0x5B-0x12];

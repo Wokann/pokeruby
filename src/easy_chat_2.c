@@ -69,12 +69,6 @@ static u16 GetRandomUnlockedTrendySaying(void);
 static bool8 EasyChatIsNationalPokedexEnabled(void);
 static u16 GetRandomUnlockedEasyChatPokemon(void);
 
-#define NUM_ALPHABET_ROWS    4
-#define NUM_GROUP_NAME_ROWS  4
-#define NUM_WORD_SELECT_ROWS 4
-#define NUM_ALPHABET_COLUMNS    7
-#define NUM_GROUP_NAME_COLUMNS  2
-
 enum {
     GFXTAG_TRIANGLE_CURSOR,
     GFXTAG_RECTANGLE_CURSOR,
@@ -2122,7 +2116,7 @@ bool8 IsEasyChatIndexAndGroupUnlocked(u8 groupId, u16 wordIndex)
     switch (groupId)
     {
     case EC_GROUP_TRENDY_SAYING:
-        if (gEasyChatScreen->alphabetGroupIds[2][11 + groupId] == 0)
+        if (gEasyChatScreen->optionalGroupUnlocked[groupId - EC_GROUP_EVENTS] == 0)
             return FALSE;
         return IsTrendySayingUnlocked(wordIndex);
     case EC_GROUP_POKEMON:
@@ -2130,7 +2124,7 @@ bool8 IsEasyChatIndexAndGroupUnlocked(u8 groupId, u16 wordIndex)
     case EC_GROUP_EVENTS:
     case EC_GROUP_MOVE_1:
     case EC_GROUP_MOVE_2:
-        if (gEasyChatScreen->alphabetGroupIds[2][11 + groupId] == 0)
+        if (gEasyChatScreen->optionalGroupUnlocked[groupId - EC_GROUP_EVENTS] == 0)
             return FALSE;
         return TRUE;
     case EC_GROUP_POKEMON_NATIONAL:
