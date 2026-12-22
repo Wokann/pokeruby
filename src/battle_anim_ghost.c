@@ -1,14 +1,14 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "battle.h"
 #include "battle_anim.h"
-#include "util.h"
 #include "palette.h"
+#include "constants/rgb.h"
+#include "constants/battle.h"
 #include "scanline_effect.h"
+#include "constants/songs.h"
 #include "sound.h"
 #include "trig.h"
-#include "constants/battle.h"
-#include "constants/songs.h"
+#include "util.h"
 
 static void AnimConfuseRayBallBounce(struct Sprite *);
 static void AnimConfuseRayBallBounce_Step1(struct Sprite *);
@@ -263,30 +263,32 @@ static void AnimConfuseRayBallBounce_Step2(struct Sprite *sprite)
     AnimTranslateLinear(sprite);
     sprite->x2 += Sin(sprite->data[5], 10);
     sprite->y2 += Cos(sprite->data[5], 15);
-    
+
     prevAngle = sprite->data[5];
     sprite->data[5] = (sprite->data[5] + 5) & 0xFF;
     angle = sprite->data[5];
-    
+
     if (prevAngle == 0 || prevAngle > 196)
     {
         if (angle > 0)
             PlaySE(SE_M_CONFUSE_RAY);
     }
-    
+
     if (sprite->data[6] == 0)
     {
-        sprite->invisible = TRUE; 
+        sprite->invisible = TRUE;
         sprite->callback = DestroyAnimSpriteAndDisableBlend;
     }
     else
+    {
         UpdateConfuseRayBallBlend(sprite);
+    }
 }
 
 static void UpdateConfuseRayBallBlend(struct Sprite *sprite)
 {
-
     s16 previousBlendState;
+
     if (sprite->data[6] > 0xFF)
     {
         if (++sprite->data[6] == 0x10d)
@@ -317,7 +319,7 @@ static void AnimConfuseRayBallSpiral(struct Sprite *sprite)
 {
     InitSpritePosToAnimTarget(sprite, TRUE);
     sprite->callback = AnimConfuseRayBallSpiral_Step;
-    AnimConfuseRayBallSpiral_Step(sprite);
+    sprite->callback(sprite);
 }
 
 static void AnimConfuseRayBallSpiral_Step(struct Sprite *sprite)
@@ -338,6 +340,7 @@ static void AnimConfuseRayBallSpiral_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
+// Shrink the enlarged, blended attacker sprite over its background copy.
 void AnimTask_NightShadeClone(u8 taskId)
 {
     u8 spriteId;
@@ -394,16 +397,16 @@ static void AnimTask_NightShadeClone_Step2(u8 taskId)
     }
 }
 
-// Spins a sprite towards the target, pausing in the middle. 
-// Used in Shadow Ball. 
+// Spins a sprite towards the target, pausing in the middle.
+// Used in Shadow Ball.
 // arg 0: duration step 1 (attacker -> center)
 // arg 1: duration step 2 (spin center)
 // arg 2: duration step 3 (center -> target)
 static void AnimShadowBall(struct Sprite *sprite)
 {
-    u16 oldPosX, oldPosY;
-    oldPosX = sprite->x;
-    oldPosY = sprite->y;
+    s16 oldPosX = sprite->x;
+    s16 oldPosY = sprite->y;
+
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->data[0] = 0;
@@ -412,8 +415,8 @@ static void AnimShadowBall(struct Sprite *sprite)
     sprite->data[3] = gBattleAnimArgs[2];
     sprite->data[4] = sprite->x << 4;
     sprite->data[5] = sprite->y << 4;
-    sprite->data[6] = (((s16)oldPosX - sprite->x) << 4) / (gBattleAnimArgs[0] << 1);
-    sprite->data[7] = (((s16)oldPosY - sprite->y) << 4) / (gBattleAnimArgs[0] << 1);
+    sprite->data[6] = ((oldPosX - sprite->x) << 4) / (gBattleAnimArgs[0] << 1);
+    sprite->data[7] = ((oldPosY - sprite->y) << 4) / (gBattleAnimArgs[0] << 1);
     sprite->callback = AnimShadowBall_Step;
 }
 
@@ -467,7 +470,6 @@ static void AnimLick(struct Sprite *sprite)
     sprite->callback = AnimLick_Step;
 }
 
-
 static void AnimLick_Step(struct Sprite *sprite)
 {
     bool8 showSprite = FALSE;
@@ -515,10 +517,11 @@ static void AnimLick_Step(struct Sprite *sprite)
     }
 }
 
+// The target clone drifts down-left on the player side and up-right on the opponent side.
 void AnimTask_NightmareClone(u8 taskId)
 {
     struct Task *task;
-    
+
     task = &gTasks[taskId];
     task->data[0] = CloneBattlerSpriteWithBlend(ANIM_TARGET);
     if (task->data[0] < 0)
@@ -583,9 +586,11 @@ static void AnimTask_NightmareClone_Step(u8 taskId)
         break;
     case 2:
         DestroyAnimVisualTask(taskId);
+        break;
     }
 }
 
+// Creates a blended copy of the target that wavers in front of them
 void AnimTask_SpiteTargetShadow(u8 taskId)
 {
     struct Task *task;
@@ -890,7 +895,7 @@ static void AnimTask_DestinyBondWhiteShadow_Step(u8 taskId)
                 }
             }
         }
-        
+
         if (task->data[10])
             task->data[10]--;
         else if (task->data[6])
@@ -1124,7 +1129,7 @@ static void AnimGhostStatusSprite(struct Sprite *sprite)
     sprite->x2 = Sin(sprite->data[0], 12);
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         sprite->x2 = -sprite->x2;
-    
+
     sprite->data[0] = (sprite->data[0] + 6) & 0xFF;
     sprite->data[1] += 0x100;
     sprite->y2 = -(sprite->data[1] >> 8);
