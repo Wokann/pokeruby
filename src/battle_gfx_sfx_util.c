@@ -1,35 +1,44 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_controllers.h"
 #include "battle_main.h"
 #include "battle_anim.h"
 #include "battle_interface.h"
-#include "util.h"
-#include "contest.h"
-#include "data.h"
-#include "decompress.h"
 #include "main.h"
-#include "m4a.h"
-#include "palette.h"
+#include "graphics.h"
+#include "util.h"
 #include "pokemon.h"
-#include "party_menu.h"
 #include "constants/moves.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "constants/species.h"
-#include "sprite.h"
 #include "task.h"
 #include "text.h"
+#include "sprite.h"
+#include "sound.h"
+#include "party_menu.h"
+#include "m4a.h"
 #include "gba/m4a_internal.h"
+#include "decompress.h"
 #include "ewram.h"
-#include "graphics.h"
+#include "data.h"
+#include "palette.h"
+#include "contest.h"
+#include "constants/songs.h"
+#include "constants/species.h"
+#include "constants/rgb.h"
+
 extern const u8 *const gBattleAnims_General[];
 extern const u8 *const gBattleAnims_Special[];
 extern const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow;
 extern const struct SpriteTemplate gSpriteTemplate_EnemyShadow;
 
+// this file's functions
+static bool8 ShouldAnimBeDoneRegardlessOfSubstitute(u8 animId);
+static void Task_ClearBitWhenBattleTableAnimDone(u8 taskId);
+static void Task_ClearBitWhenSpecialAnimDone(u8 taskId);
+static void ClearSpritesBattlerHealthboxAnimData(void);
+void SpriteCB_EnemyShadow(struct Sprite *shadowSprite);
+
+// const rom data
 static const struct CompressedSpriteSheet sSpriteSheet_SinglesPlayerHealthbox =
 {
     gHealthboxSinglesPlayerGfx, 0x1000, TAG_HEALTHBOX_PLAYER1_TILE
@@ -71,21 +80,23 @@ static const struct SpritePalette sSpritePalettes_HealthBoxHealthBar[2] =
     {gBattleInterface_BallDisplayPal, TAG_HEALTHBAR_PAL}
 };
 
-static void Task_ClearBitWhenBattleTableAnimDone(u8 taskId);
-static bool8 ShouldAnimBeDoneRegardlessOfSubstitute(u8 animId);
-static void Task_ClearBitWhenSpecialAnimDone(u8 taskId);
-static void ClearSpritesBattlerHealthboxAnimData(void);
-void SpriteCB_EnemyShadow(struct Sprite *shadowSprite);
-
+// code
 void SpriteCB_WaitForBattlerBallReleaseAnim(struct Sprite *sprite)
 {
     u8 spriteId = sprite->data[1];
 
-    if (gSprites[spriteId].affineAnimEnded && !gSprites[spriteId].invisible)
+    if (!gSprites[spriteId].affineAnimEnded)
+        return;
+    if (gSprites[spriteId].invisible)
+        return;
+
+    if (gSprites[spriteId].animPaused)
     {
-        if (gSprites[spriteId].animPaused)
-            gSprites[spriteId].animPaused = FALSE;
-        else if (gSprites[spriteId].animEnded)
+        gSprites[spriteId].animPaused = FALSE;
+    }
+    else
+    {
+        if (gSprites[spriteId].animEnded)
         {
             gSprites[spriteId].callback = SetIdleSpriteCallback;
             StartSpriteAffineAnim(&gSprites[spriteId], 0);
@@ -98,10 +109,12 @@ static void UNUSED UnusedDoBattleSpriteAffineAnim(struct Sprite *sprite, bool8 p
 {
     sprite->animPaused = TRUE;
     sprite->callback = SpriteCallbackDummy;
+
     if (!pointless)
         StartSpriteAffineAnim(sprite, 1);
     else
         StartSpriteAffineAnim(sprite, 1);
+
     AnimateSprite(sprite);
 }
 
@@ -122,7 +135,7 @@ void SpriteCB_TrainerSlideIn(struct Sprite *sprite)
 void InitAndLaunchChosenStatusAnimation(bool8 isStatus2, u32 status)
 {
     gBattleHealthBoxInfo[gActiveBattler].statusAnimActive = TRUE;
-    if (isStatus2 == FALSE)
+    if (!isStatus2)
     {
         if (status == STATUS1_FREEZE)
             LaunchStatusAnimation(gActiveBattler, B_ANIM_STATUS_FRZ);
@@ -162,17 +175,24 @@ bool8 TryHandleLaunchBattleTableAnimation(u8 activeBattler, u8 atkBattler, u8 de
 
     if (tableId == B_ANIM_CASTFORM_CHANGE && (argument & CASTFORM_SUBSTITUTE))
     {
+        // If Castform is behind substitute, set the new form but skip the animation
         gBattleMonForms[activeBattler] = argument & (u8)~CASTFORM_SUBSTITUTE;
         return TRUE;
     }
-    if (gBattleSpriteInfo[activeBattler].behindSubstitute && ShouldAnimBeDoneRegardlessOfSubstitute(tableId) == FALSE)
+    if (gBattleSpriteInfo[activeBattler].behindSubstitute
+        && !ShouldAnimBeDoneRegardlessOfSubstitute(tableId))
+    {
         return TRUE;
-    if (gBattleSpriteInfo[activeBattler].behindSubstitute && tableId == B_ANIM_SUBSTITUTE_FADE && gSprites[gBattlerSpriteIds[activeBattler]].invisible)
+    }
+    if (gBattleSpriteInfo[activeBattler].behindSubstitute
+        && tableId == B_ANIM_SUBSTITUTE_FADE
+        && gSprites[gBattlerSpriteIds[activeBattler]].invisible)
     {
         LoadBattleMonGfxAndAnimate(activeBattler, TRUE, gBattlerSpriteIds[activeBattler]);
         ClearBehindSubstituteBit(activeBattler);
         return TRUE;
     }
+
     gBattleAnimAttacker = atkBattler;
     gBattleAnimTarget = defBattler;
     gBattleAnimationInfo->animArg = argument;
@@ -465,13 +485,21 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
                     LoadCompressedSpriteSheet(&sSpriteSheet_SinglesPlayerHealthbox);
             }
             else if (state == 3)
+            {
                 LoadCompressedSpriteSheet(&sSpriteSheet_SinglesOpponentHealthbox);
+            }
             else if (state == 4)
+            {
                 LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[gBattlerPositions[B_BATTLER_0]]);
+            }
             else if (state == 5)
+            {
                 LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[gBattlerPositions[B_BATTLER_1]]);
+            }
             else
+            {
                 retVal = TRUE;
+            }
         }
         else
         {
@@ -495,6 +523,7 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
                 retVal = TRUE;
         }
     }
+
     return retVal;
 }
 
@@ -514,7 +543,7 @@ bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
         (*state1)++;
         break;
     case 1:
-        if (BattleLoadAllHealthBoxesGfx(*battler) == FALSE)
+        if (!BattleLoadAllHealthBoxesGfx(*battler))
         {
             (*battler)++;
         }
@@ -707,7 +736,7 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
     u8 *firstFrame;
     s32 i;
 
-    if (loadMonSprite == FALSE)
+    if (!loadMonSprite)
     {
         if (IsContest())
             position = B_POSITION_PLAYER_LEFT;
@@ -743,7 +772,7 @@ void LoadBattleMonGfxAndAnimate(u8 battler, bool8 loadMonSprite, u8 spriteId)
 {
     BattleLoadSubstituteOrMonSpriteGfx(battler, loadMonSprite);
     StartSpriteAnim(&gSprites[spriteId], gBattleMonForms[battler]);
-    if (loadMonSprite == FALSE)
+    if (!loadMonSprite)
         gSprites[spriteId].y = GetSubstituteSpriteDefault_Y(battler);
     else
         gSprites[spriteId].y = GetBattlerSpriteDefault_Y(battler);
@@ -819,11 +848,8 @@ void HandleBattleLowHpMusicChange(void)
 
         if (GetMonData(&gPlayerParty[battler1PartyId], MON_DATA_HP) != 0)
             HandleLowHpMusicChange(&gPlayerParty[battler1PartyId], playerBattler1);
-        if (IsDoubleBattle())
-        {
-            if (GetMonData(&gPlayerParty[battler2PartyId], MON_DATA_HP) != 0)
-                HandleLowHpMusicChange(&gPlayerParty[battler2PartyId], playerBattler2);
-        }
+        if (IsDoubleBattle() && GetMonData(&gPlayerParty[battler2PartyId], MON_DATA_HP) != 0)
+            HandleLowHpMusicChange(&gPlayerParty[battler2PartyId], playerBattler2);
     }
 }
 
@@ -833,7 +859,7 @@ void SetBattlerSpriteAffineMode(u8 affineMode)
 
     for (i = 0; i < gBattlersCount; i++)
     {
-        if (IsBattlerSpritePresent(i) != FALSE)
+        if (IsBattlerSpritePresent(i))
         {
             gSprites[gBattlerSpriteIds[i]].oam.affineMode = affineMode;
             if (affineMode == ST_OAM_AFFINE_OFF)
@@ -873,7 +899,7 @@ void SpriteCB_EnemyShadow(struct Sprite *shadowSprite)
     u8 battler = shadowSprite->tBattlerId;
     struct Sprite *battlerSprite = &gSprites[gBattlerSpriteIds[battler]];
 
-    if (!battlerSprite->inUse || IsBattlerSpritePresent(battler) == FALSE)
+    if (!battlerSprite->inUse || !IsBattlerSpritePresent(battler))
     {
         shadowSprite->callback = SpriteCB_SetInvisible;
         return;
@@ -941,6 +967,6 @@ void ClearTemporarySpeciesSpriteData(u8 battler, bool8 dontClearSubstitute)
 {
     gBattleSpriteInfo[battler].transformSpecies = SPECIES_NONE;
     gBattleMonForms[battler] = 0;
-    if (dontClearSubstitute == FALSE)
+    if (!dontClearSubstitute)
         ClearBehindSubstituteBit(battler);
 }
