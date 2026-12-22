@@ -127,7 +127,7 @@ bool8 MetatileBehavior_IsATile(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsEncounterTile(u8 metatileBehavior)
 {
-    if (sTileBitAttributes[metatileBehavior] & TILE_FLAG_HAS_ENCOUNTERS)
+    if ((sTileBitAttributes[metatileBehavior] & TILE_FLAG_HAS_ENCOUNTERS))
         return TRUE;
     else
         return FALSE;
@@ -272,7 +272,7 @@ bool8 MetatileBehavior_IsDeepSouthWarp(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsSurfableWaterOrUnderwater(u8 metatileBehavior)
 {
-    if ((sTileBitAttributes[metatileBehavior] & TILE_FLAG_SURFABLE) != 0)
+    if ((sTileBitAttributes[metatileBehavior] & TILE_FLAG_SURFABLE))
         return TRUE;
     else
         return FALSE;
@@ -753,6 +753,10 @@ bool8 MetatileBehavior_IsBridgeOverWaterNoEdge(u8 metatileBehavior)
 
 u8 MetatileBehavior_GetBridgeType(u8 metatileBehavior)
 {
+    // MB_BRIDGE_OVER_OCEAN     --> BRIDGE_TYPE_OCEAN     (Routes 110/119)
+    // MB_BRIDGE_OVER_POND_LOW  --> BRIDGE_TYPE_POND_LOW  (Unused)
+    // MB_BRIDGE_OVER_POND_MED  --> BRIDGE_TYPE_POND_MED  (Route 120, south and the lower edge of the north bridge)
+    // MB_BRIDGE_OVER_POND_HIGH --> BRIDGE_TYPE_POND_HIGH (Route 120, north)
     u8 result = metatileBehavior - MB_BRIDGE_OVER_OCEAN;
 
     if (result > BRIDGE_TYPE_POND_HIGH)
@@ -807,6 +811,7 @@ bool8 MetatileBehavior_IsDiveable(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsUnableToEmerge(u8 metatileBehavior)
 {
+    // Water doors do not block surfacing, including the entrance to Sootopolis.
     if (metatileBehavior == MB_NO_SURFACING
      || metatileBehavior == MB_SEAWEED_NO_SURFACING)
         return TRUE;
@@ -1011,7 +1016,7 @@ bool8 MetatileBehavior_IsClosedSootopolisDoor(u8 metatileBehavior)
         return FALSE;
 }
 
-bool8 MetatileBehavior_IsRoulette(u8 metatileBehavior)
+bool8 MetatileBehavior_IsRoulette(u8 metatileBehavior) // unused
 {
     if (metatileBehavior == MB_ROULETTE)
         return TRUE;
@@ -1154,8 +1159,7 @@ bool8 MetatileBehavior_IsHorizontalRail(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsSeaweed(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_SEAWEED
-     || metatileBehavior == MB_SEAWEED_NO_SURFACING)
+    if (metatileBehavior == MB_SEAWEED || metatileBehavior == MB_SEAWEED_NO_SURFACING)
         return TRUE;
     else
         return FALSE;
@@ -1166,7 +1170,7 @@ bool8 MetatileBehavior_IsRunningDisallowed(u8 metatileBehavior)
     if (metatileBehavior == MB_NO_RUNNING
      || metatileBehavior == MB_LONG_GRASS
      || metatileBehavior == MB_HOT_SPRINGS
-     || MetatileBehavior_IsPacifidlogLog(metatileBehavior))
+     || MetatileBehavior_IsPacifidlogLog(metatileBehavior) != FALSE)
         return TRUE;
     else
         return FALSE;
