@@ -195,11 +195,14 @@ static void BuildDoorTiles(u16 *tiles, u16 tileNum, const u8 *paletteNums)
     int i;
     u16 tile;
 
+    // Only the first 4 tiles of each metatile (bottom layer) actually use the door tiles
     for (i = 0; i < 4; i++)
     {
         tile = *(paletteNums++) << 12;
         tiles[i] = tile | (tileNum + i);
     }
+
+    // The remaining layers are left as tile 0 (with the same palette)
     for (; i < NUM_TILES_PER_METATILE; i++)
     {
         tile = *(paletteNums++) << 12;
@@ -246,10 +249,13 @@ enum
     TD_Y
 };
 
+// Draws a single frame of the door animation, or skips drawing to wait between frames.
+// Returns FALSE when the final frame has been reached
 static bool32 AnimateDoorFrame(struct DoorGraphics *gfx, struct DoorAnimFrame *frames, s16 *data)
 {
     if (data[TD_COUNTER] == 0)
         DrawDoor(gfx, &frames[data[TD_FRAME_ID]], data[TD_X], data[TD_Y]);
+
     if (data[TD_COUNTER] == frames[data[TD_FRAME_ID]].time)
     {
         data[TD_COUNTER] = 0;
@@ -265,7 +271,7 @@ static bool32 AnimateDoorFrame(struct DoorGraphics *gfx, struct DoorAnimFrame *f
 
 static void Task_AnimateDoor(u8 taskId)
 {
-    u16 *data = gTasks[taskId].data;
+    u16 *data = (u16*) gTasks[taskId].data;
     struct DoorAnimFrame *frames = (struct DoorAnimFrame *)(data[TD_FRAMES_HI] << 16 | data[TD_FRAMES_LO]);
     struct DoorGraphics *gfx = (struct DoorGraphics *)(data[TD_GFX_HI] << 16 | data[TD_GFX_LO]);
 
@@ -352,6 +358,7 @@ static s8 GetDoorSoundType(const struct DoorGraphics *gfx, u32 x, u32 y)
         return gfx->sound;
 }
 
+// Debug? Same as FieldAnimateDoorOpen but doesnt return or check if metatile is actually a door
 static void UNUSED Debug_FieldAnimateDoorOpen(u32 x, u32 y)
 {
     StartDoorOpenAnimation(sDoorAnimGraphicsTable, x, y);
