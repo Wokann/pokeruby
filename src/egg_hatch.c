@@ -1,32 +1,32 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "pokedex.h"
-#include "field_screen_effect.h"
-#include "graphics.h"
-#include "data.h"
-#include "daycare.h"
-#include "decompress.h"
-#include "event_data.h"
-#include "ewram.h"
-#include "constants/items.h"
-#include "main.h"
-#include "menu.h"
-#include "international_string_util.h"
-#include "naming_screen.h"
-#include "overworld.h"
-#include "palette.h"
 #include "pokemon.h"
 #include "egg_hatch.h"
-#include "random.h"
+#include "pokedex.h"
+#include "constants/items.h"
 #include "script.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "string_util.h"
+#include "decompress.h"
 #include "task.h"
+#include "palette.h"
+#include "main.h"
+#include "event_data.h"
+#include "sound.h"
+#include "constants/songs.h"
 #include "text.h"
 #include "text_window.h"
+#include "string_util.h"
+#include "menu.h"
 #include "trig.h"
+#include "random.h"
+#include "graphics.h"
+#include "daycare.h"
+#include "overworld.h"
+#include "international_string_util.h"
+#include "naming_screen.h"
+#include "field_screen_effect.h"
 #include "trade.h"
+#include "data.h"
+#include "ewram.h"
+#include "constants/rgb.h"
 
 #define GFXTAG_EGG       12345
 #define GFXTAG_EGG_SHARD 23456
@@ -49,28 +49,26 @@ struct EggHatchData
     u8 eggShardVelocityId;
 };
 
-COMMON_DATA struct EggHatchData* gEggHatchData = NULL;
-
 extern const u8 gText_HatchedFromEgg[];
 extern const u8 gText_NicknameHatchPrompt[];
 
 static void Task_EggHatch(u8 taskId);
 static void CB2_LoadEggHatch(void);
 static void CB2_EggHatch(void);
-static void SpriteCB_Egg_Shake1(struct Sprite* sprite);
-static void SpriteCB_Egg_Shake2(struct Sprite* sprite);
-static void SpriteCB_Egg_Shake3(struct Sprite* sprite);
-static void SpriteCB_Egg_WaitHatch(struct Sprite* sprite);
-static void SpriteCB_Egg_Hatch(struct Sprite* sprite);
-static void SpriteCB_Egg_Reveal(struct Sprite* sprite);
-static void SpriteCB_EggShard(struct Sprite* sprite);
-static void EggHatchPrintMessageToEnd(u8* string);
-static void EggHatchStartTextPrinter(u8* string);
+static void SpriteCB_Egg_Shake1(struct Sprite *sprite);
+static void SpriteCB_Egg_Shake2(struct Sprite *sprite);
+static void SpriteCB_Egg_Shake3(struct Sprite *sprite);
+static void SpriteCB_Egg_WaitHatch(struct Sprite *sprite);
+static void SpriteCB_Egg_Hatch(struct Sprite *sprite);
+static void SpriteCB_Egg_Reveal(struct Sprite *sprite);
+static void SpriteCB_EggShard(struct Sprite *sprite);
+static void EggHatchPrintMessageToEnd(u8 *string);
+static void EggHatchStartTextPrinter(u8 *string);
 static bool8 EggHatchUpdateWindowText(void);
 static void CreateRandomEggShardSprite(void);
 static void CreateEggShardSprite(u8 x, u8 y, s16 velocityX, s16 velocityY, s16 acceleration, u8 spriteAnimIndex);
 
-// graphics
+COMMON_DATA struct EggHatchData *gEggHatchData = NULL;
 
 static const u16 sEggPalette[]  = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
 static const u8 sEggHatchTiles[] = INCGFX_U8("graphics/pokemon/egg/hatch.png", ".4bpp");
@@ -313,7 +311,7 @@ static void AddHatchedMonToParty(u8 id)
     u16 ball;
     u16 metLevel;
     metloc_u8_t metLocation;
-    struct Pokemon* mon = &gPlayerParty[id];
+    struct Pokemon *mon = &gPlayerParty[id];
 
     CreateHatchedMon(mon, &gEnemyParty[0]);
     isEgg = FALSE;
@@ -332,6 +330,7 @@ static void AddHatchedMonToParty(u8 id)
     ball = ITEM_POKE_BALL;
     SetMonData(mon, MON_DATA_POKEBALL, &ball);
 
+    // A met level of 0 is interpreted on the summary screen as "hatched at"
     metLevel = 0;
     SetMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
 
@@ -376,7 +375,7 @@ static u8 EggHatchCreateMonSprite(u8 useAlt, u8 state, u8 partyId)
 {
     u8 position = 0;
     u8 spriteId = 0;
-    struct Pokemon* mon = NULL;
+    struct Pokemon *mon = NULL;
 
     if (useAlt == FALSE)
     {
@@ -518,13 +517,15 @@ static void Task_EggHatchPlayBGM(u8 taskId)
 {
     if (gTasks[taskId].tTimer == 0)
         StopMapMusic();
+
     if (gTasks[taskId].tTimer == 1)
         PlayBGM(MUS_EVOLUTION_INTRO);
+
     if (gTasks[taskId].tTimer > 60)
     {
         PlayBGM(MUS_EVOLUTION);
         DestroyTask(taskId);
-        //return; task is destroyed, yet you increment the value?
+        // The final increment writes to an inactive slot. CreateTask clears it before reuse.
     }
     gTasks[taskId].tTimer++;
 }
@@ -627,7 +628,7 @@ static void CB2_EggHatch(void)
 #define sSinIdx     data[1]
 #define sDelayTimer data[2]
 
-static void SpriteCB_Egg_Shake1(struct Sprite* sprite)
+static void SpriteCB_Egg_Shake1(struct Sprite *sprite)
 {
     if (++sprite->sTimer > 20)
     {
@@ -636,10 +637,12 @@ static void SpriteCB_Egg_Shake1(struct Sprite* sprite)
     }
     else
     {
+        // Shake egg
         sprite->sSinIdx = (sprite->sSinIdx + 20) & 0xFF;
         sprite->x2 = Sin(sprite->sSinIdx, 1);
         if (sprite->sTimer == 15)
         {
+            // First egg crack
             PlaySE(SE_BALL);
             StartSpriteAnim(sprite, EGG_ANIM_CRACKED_1);
             CreateRandomEggShardSprite();
@@ -647,7 +650,7 @@ static void SpriteCB_Egg_Shake1(struct Sprite* sprite)
     }
 }
 
-static void SpriteCB_Egg_Shake2(struct Sprite* sprite)
+static void SpriteCB_Egg_Shake2(struct Sprite *sprite)
 {
     if (++sprite->sDelayTimer > 30)
     {
@@ -659,10 +662,12 @@ static void SpriteCB_Egg_Shake2(struct Sprite* sprite)
         }
         else
         {
+            // Shake egg
             sprite->sSinIdx = (sprite->sSinIdx + 20) & 0xFF;
             sprite->x2 = Sin(sprite->sSinIdx, 2);
             if (sprite->sTimer == 15)
             {
+                // Second egg crack
                 PlaySE(SE_BALL);
                 StartSpriteAnim(sprite, EGG_ANIM_CRACKED_2);
             }
@@ -670,14 +675,13 @@ static void SpriteCB_Egg_Shake2(struct Sprite* sprite)
     }
 }
 
-static void SpriteCB_Egg_Shake3(struct Sprite* sprite)
+static void SpriteCB_Egg_Shake3(struct Sprite *sprite)
 {
     if (++sprite->sDelayTimer > 30)
     {
         if (++sprite->sTimer > 38)
         {
             u16 species;
-
             sprite->callback = SpriteCB_Egg_WaitHatch;
             sprite->sTimer = 0;
             species = GetMonData(&gPlayerParty[gEggHatchData->eggPartyId], MON_DATA_SPECIES);
@@ -686,10 +690,14 @@ static void SpriteCB_Egg_Shake3(struct Sprite* sprite)
         }
         else
         {
+            // Shake egg
             sprite->sSinIdx = (sprite->sSinIdx + 20) & 0xFF;
             sprite->x2 = Sin(sprite->sSinIdx, 2);
             if (sprite->sTimer == 15)
             {
+                // Third egg crack
+                // This ineffectually sets the animation to the frame it's already using.
+                // They likely meant to use the 3rd and final cracked frame of the egg, which goes unused as a result.
                 PlaySE(SE_BALL);
                 StartSpriteAnim(sprite, EGG_ANIM_CRACKED_2);
                 CreateRandomEggShardSprite();
@@ -701,7 +709,7 @@ static void SpriteCB_Egg_Shake3(struct Sprite* sprite)
     }
 }
 
-static void SpriteCB_Egg_WaitHatch(struct Sprite* sprite)
+static void SpriteCB_Egg_WaitHatch(struct Sprite *sprite)
 {
     if (++sprite->sTimer > 50)
     {
@@ -710,19 +718,26 @@ static void SpriteCB_Egg_WaitHatch(struct Sprite* sprite)
     }
 }
 
-static void SpriteCB_Egg_Hatch(struct Sprite* sprite)
+static void SpriteCB_Egg_Hatch(struct Sprite *sprite)
 {
     s16 i;
+
+    // Fade to white to hide transition from egg to Pokémon
     if (sprite->sTimer == 0)
         BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_WHITEALPHA);
+
+    // Create a shower of 16 egg shards in 4 groups of 4
     if ((u32)sprite->sTimer < 4)
     {
         for (i = 0; i < 4; i++)
             CreateRandomEggShardSprite();
     }
+
     sprite->sTimer++;
+
     if (!gPaletteFade.active)
     {
+        // Screen is hidden by the fade to white, hide egg
         PlaySE(SE_EGG_HATCH);
         sprite->invisible = TRUE;
         sprite->callback = SpriteCB_Egg_Reveal;
@@ -730,19 +745,25 @@ static void SpriteCB_Egg_Hatch(struct Sprite* sprite)
     }
 }
 
-static void SpriteCB_Egg_Reveal(struct Sprite* sprite)
+static void SpriteCB_Egg_Reveal(struct Sprite *sprite)
 {
     if (sprite->sTimer == 0)
     {
+        // Reveal hatched Pokémon
         gSprites[gEggHatchData->monSpriteId].invisible = FALSE;
         StartSpriteAffineAnim(&gSprites[gEggHatchData->monSpriteId], BATTLER_AFFINE_EMERGE);
     }
+
+    // Fade back from white for reveal
     if (sprite->sTimer == 8)
         BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_WHITEALPHA);
+
     if (sprite->sTimer <= 9)
         gSprites[gEggHatchData->monSpriteId].y -= 1;
+
     if (sprite->sTimer > 40)
-        sprite->callback = SpriteCallbackDummy;
+        sprite->callback = SpriteCallbackDummy; // Finished
+
     sprite->sTimer++;
 }
 
@@ -752,7 +773,7 @@ static void SpriteCB_Egg_Reveal(struct Sprite* sprite)
 #define sDeltaX data[4]
 #define sDeltaY data[5]
 
-static void SpriteCB_EggShard(struct Sprite* sprite)
+static void SpriteCB_EggShard(struct Sprite *sprite)
 {
     sprite->sDeltaX += sprite->sVelocX;
     sprite->sDeltaY += sprite->sVelocY;
@@ -773,7 +794,10 @@ static void CreateRandomEggShardSprite(void)
     s16 velocityX = sEggShardVelocities[gEggHatchData->eggShardVelocityId][0];
     s16 velocityY = sEggShardVelocities[gEggHatchData->eggShardVelocityId][1];
     gEggHatchData->eggShardVelocityId++;
+
+    // Randomly choose one of the 4 shard images
     spriteAnimIndex = Random() % ARRAY_COUNT(sSpriteAnimTable_EggShard);
+
     CreateEggShardSprite(EGG_X, EGG_Y - 15, velocityX, velocityY, Q_8_8(0.390625), spriteAnimIndex);
 }
 
@@ -786,12 +810,12 @@ static void CreateEggShardSprite(u8 x, u8 y, s16 velocityX, s16 velocityY, s16 a
     StartSpriteAnim(&gSprites[spriteId], spriteAnimIndex);
 }
 
-static void EggHatchStartTextPrinter(u8* string)
+static void EggHatchStartTextPrinter(u8 *string)
 {
     Text_StartPrinter(&gEggHatchData->window, string, gEggHatchData->tileDataStartOffset, 3, 15);
 }
 
-static void EggHatchPrintMessageToEnd(u8* string)
+static void EggHatchPrintMessageToEnd(u8 *string)
 {
     Text_InitWindowAndPrintText(&gEggHatchData->window, string, gEggHatchData->tileDataStartOffset, 3, 15);
 }
