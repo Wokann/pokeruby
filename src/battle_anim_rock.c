@@ -9,19 +9,19 @@
 #include "trig.h"
 #include "constants/songs.h"
 
-static void AnimFallingRock(struct Sprite *sprite);
-static void AnimFallingRock_Step(struct Sprite *sprite);
-static void AnimRockFragment(struct Sprite *sprite);
-static void AnimFlyingSandCrescent(struct Sprite *sprite);
-static void AnimRaiseSprite(struct Sprite *sprite);
+static void AnimFallingRock(struct Sprite *);
+static void AnimFallingRock_Step(struct Sprite *);
+static void AnimRockFragment(struct Sprite *);
+static void AnimFlyingSandCrescent(struct Sprite *);
+static void AnimRaiseSprite(struct Sprite *);
 static void AnimTask_Rollout_Step(u8 taskId);
-static void AnimRolloutParticle(struct Sprite *sprite);
-static void AnimRockTomb(struct Sprite *sprite);
+static void AnimRolloutParticle(struct Sprite *);
+static void AnimRockTomb(struct Sprite *);
 static void AnimRockTomb_Step(struct Sprite *sprite);
-static void AnimRockBlastRock(struct Sprite *sprite);
-static void AnimRockScatter(struct Sprite *sprite);
+static void AnimRockBlastRock(struct Sprite *);
+static void AnimRockScatter(struct Sprite *);
 static void AnimRockScatter_Step(struct Sprite *sprite);
-static void AnimParticleInVortex(struct Sprite *sprite);
+static void AnimParticleInVortex(struct Sprite *);
 static void AnimParticleInVortex_Step(struct Sprite *sprite);
 static void AnimTask_LoadSandstormBackground_Step(u8 taskId);
 static void CreateRolloutDirtSprite(struct Task *task);
@@ -332,6 +332,7 @@ static void AnimFallingRock_Step(struct Sprite *sprite)
     sprite->callback(sprite);
 }
 
+// Animates the rock particles that are shown on the impact for Rock Blast / Rock Smash
 static void AnimRockFragment(struct Sprite *sprite)
 {
     StartSpriteAnim(sprite, gBattleAnimArgs[5]);
@@ -358,6 +359,7 @@ static void AnimRockFragment(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
 }
 
+// Swirls particle in vortex. Used for moves like Fire Spin or Sand Tomb
 static void AnimParticleInVortex(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[6] == ANIM_ATTACKER)
@@ -426,7 +428,7 @@ void AnimTask_LoadSandstormBackground(u8 taskId)
 }
 
 static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
-{    
+{
     struct BattleAnimBgData animBg;
 
     if (gTasks[taskId].data[0] == 0)
@@ -498,16 +500,23 @@ static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
 
 // Animates the sprites that fly diagonally across the screen
 // in Sandstorm and Heat Wave.
-// arg 0: initial y pixel offset
-// arg 1: projectile speed
-// arg 2: y pixel drop
+// arg 0: initial y coordinate
+// arg 1: horizontal speed in 256ths of a pixel per frame
+// arg 2: vertical speed in 256ths of a pixel per frame
 // arg 3: mirror x direction for an opponent-side attacker
+
 #define sState       data[0]
 #define sVelocityX   data[1] // 256ths of a pixel // init'd from gBattleAnimArgs[1]
 #define sVelocityY   data[2] // 256ths of a pixel // init'd from gBattleAnimArgs[2]
 #define sFractionalX data[3] // 256ths of a pixel
 #define sFractionalY data[4] // 256ths of a pixel
 #define sMirroredX   data[5] // init'd from gBattleAnimArgs[3]
+
+// The fields named "velocity" are arguably more like "acceleration," 
+// and the fields named "fractional" are arguably more like "velocity."
+//
+// ...is what I WOULD say if the "fractional" fields weren't AND'd with 
+// 0xFF after every frame.
 
 static void AnimFlyingSandCrescent(struct Sprite *sprite)
 {
@@ -584,7 +593,6 @@ void AnimTask_Rollout(u8 taskId)
 {
     u16 startX, startY, targetX, targetY;
     u8 rolloutCounter;
-    int adjustedTravelDuration;
     s16 pan1, pan2;
     struct Task *task;
 
@@ -608,13 +616,7 @@ void AnimTask_Rollout(u8 taskId)
     task->data[11] = 0;
     task->data[9] = 0;
     task->data[12] = 1;
-
-    adjustedTravelDuration = task->data[8];
-    if (adjustedTravelDuration < 0)
-        adjustedTravelDuration += 7;
-
-    task->data[10] = (adjustedTravelDuration >> 3) - 1;
-
+    task->data[10] = (task->data[8] / 8) - 1;
     task->data[2] = startX * 8;
     task->data[3] = startY * 8;
     task->data[4] = ((targetX - startX) * 8) / task->data[8];
@@ -765,9 +767,7 @@ static u8 GetRolloutCounter(void)
     u8 rolloutCount = gAnimDisableStructPtr->rolloutTimerStartValue - gAnimDisableStructPtr->rolloutTimer;
     u8 rolloutIndex = rolloutCount - 1;
     if (rolloutIndex > 4)
-    {
         rolloutCount = 1;
-    }
 
     return rolloutCount;
 }
@@ -801,9 +801,7 @@ static void AnimRockTomb_Step(struct Sprite *sprite)
     else
     {
         if (--sprite->data[1] == 0)
-        {
             DestroyAnimSprite(sprite);
-        }
     }
 }
 
