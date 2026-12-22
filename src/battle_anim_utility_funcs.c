@@ -1,18 +1,16 @@
 #include "global.h"
-#include "constants/rgb.h"
+#include "battle_anim.h"
 #include "contest.h"
 #include "battle.h"
-#include "battle_anim.h"
 #include "graphics.h"
-#include "util.h"
 #include "decompress.h"
 #include "ewram.h"
 #include "palette.h"
-#include "random.h"
 #include "sound.h"
+#include "sprite.h"
 #include "task.h"
-#include "trig.h"
-#include "constants/battle.h"
+#include "util.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 
 static void StartBlendAnimSpriteColor(u8, u32);
@@ -29,17 +27,15 @@ static void AnimTask_UpdateSlidingBg(u8);
 static void UpdateMonScrollingBgMask(u8);
 static void AnimTask_WaitAndRestoreVisibility(u8);
 
-static const u16 sCurseLinesPalette = RGB_WHITE;
+static const u16 sCurseLinesPalette[] = { RGB_WHITE };
 
 void AnimTask_BlendBattleAnimPal(u8 taskId)
 {
     u32 selectedPalettes = UnpackSelectedBattlePalettes(gBattleAnimArgs[0]);
-    selectedPalettes |= GetBattleMonSpritePalettesMask(
-        (gBattleAnimArgs[0] >> 7)  & 1,
-        (gBattleAnimArgs[0] >> 8)  & 1,
-        (gBattleAnimArgs[0] >> 9)  & 1,
-        (gBattleAnimArgs[0] >> 10) & 1);
-
+    selectedPalettes |= GetBattleMonSpritePalettesMask((gBattleAnimArgs[0] >>  7) & 1,
+                                    (gBattleAnimArgs[0] >>  8) & 1,
+                                    (gBattleAnimArgs[0] >>  9) & 1,
+                                    (gBattleAnimArgs[0] >> 10) & 1);
     StartBlendAnimSpriteColor(taskId, selectedPalettes);
 }
 
@@ -85,10 +81,7 @@ void AnimTask_BlendBattleAnimPalExclude(u8 taskId)
     for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
     {
         if (battler != animBattlers[0] && battler != animBattlers[1] && IsBattlerSpriteVisible(battler))
-        {
-            u8 paletteIndex = GetSpritePalIdxByBattler(battler);
-            selectedPalettes |= (0x10000 << paletteIndex);
-        }
+            selectedPalettes |= 0x10000 << GetSpritePalIdxByBattler(battler);
     }
 
     StartBlendAnimSpriteColor(taskId, selectedPalettes);
@@ -97,7 +90,6 @@ void AnimTask_BlendBattleAnimPalExclude(u8 taskId)
 void AnimTask_SetCamouflageBlend(u8 taskId)
 {
     u32 selectedPalettes = UnpackSelectedBattlePalettes(gBattleAnimArgs[0]);
-
     switch (gBattleEnvironment)
     {
     case BATTLE_ENVIRONMENT_GRASS:
@@ -144,7 +136,8 @@ void AnimTask_SetCamouflageBlend(u8 taskId)
 void AnimTask_BlendParticle(u8 taskId)
 {
     u8 paletteIndex = IndexOfSpritePaletteTag(gBattleAnimArgs[0]);
-    StartBlendAnimSpriteColor(taskId, 1 << (paletteIndex + 16));
+    u32 selectedPalettes = 1 << (paletteIndex + 16);
+    StartBlendAnimSpriteColor(taskId, selectedPalettes);
 }
 
 static void StartBlendAnimSpriteColor(u8 taskId, u32 selectedPalettes)
@@ -173,7 +166,7 @@ static void AnimTask_BlendSpriteColor_Step2(u8 taskId)
         {
             if (selectedPalettes & 1)
                 BlendPalette(singlePaletteOffset, 16, gTasks[taskId].data[10], gTasks[taskId].data[5]);
-            singlePaletteOffset += 0x10;
+            singlePaletteOffset += 16;
             selectedPalettes >>= 1;
         }
 
@@ -208,6 +201,7 @@ static void AnimTask_HardwarePaletteFade_Step(u8 taskId)
         DestroyAnimVisualTask(taskId);
 }
 
+// Used to leave blended traces of a mon, usually to imply speed as in Agility or Aerial Ace
 void AnimTask_TraceMonBlended(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -267,6 +261,7 @@ static void AnimMonTrace(struct Sprite *sprite)
     }
 }
 
+// Only used by Curse for non-Ghost mons
 void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
 {
     u16 species;
@@ -326,7 +321,7 @@ void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
         RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
 
     LZDecompressVram(gBattleAnimMaskImage_Curse, animBgData.bgTiles);
-    LoadPalette(&sCurseLinesPalette, BG_PLTT_ID(animBgData.paletteId) + 1, PLTT_SIZEOF(1));
+    LoadPalette(sCurseLinesPalette, BG_PLTT_ID(animBgData.paletteId) + 1, PLTT_SIZEOF(1));
 
     gBattle_BG1_X = -gSprites[spriteId].x + 32;
     gBattle_BG1_Y = -gSprites[spriteId].y + 32;
@@ -379,16 +374,14 @@ static void AnimTask_DrawFallingWhiteLinesOnAttacker_Step(u8 taskId)
     }
 }
 
-void InitStatsChangeAnimation(u8 taskId)
-{
-    u8 i;
+// Arguments copied into taskData in StatsChangeAnimation_Step1
+#define aDecrease          taskData[0]
+#define aAnimStatId        taskData[1]
+#define aIsTarget          taskData[2]
+#define aMultipleBattlers  taskData[3] // The stat change task always sets this to FALSE.
+#define aSharply           taskData[4]
 
-    for (i = 0; i < 8; i++)
-        gTasks[taskId].data[i] = gBattleAnimArgs[i];
-
-    gTasks[taskId].func = StatsChangeAnimation_Step1;
-}
-
+// Task data defines for InitStatsChangeAnimation
 #define tAnimSpriteId1    data[0]
 #define tVelocity         data[1]
 #define tMultipleBattlers data[2]
@@ -402,11 +395,15 @@ void InitStatsChangeAnimation(u8 taskId)
 #define tBlend            data[12]
 #define tState            data[15]
 
-#define aDecrease          taskData[0]
-#define aAnimStatId        taskData[1]
-#define aIsTarget          taskData[2]
-#define aMultipleBattlers  taskData[3]
-#define aSharply           taskData[4]
+void InitStatsChangeAnimation(u8 taskId)
+{
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(gBattleAnimArgs); i++)
+        gTasks[taskId].data[i] = gBattleAnimArgs[i];
+
+    gTasks[taskId].func = StatsChangeAnimation_Step1;
+}
 
 static void StatsChangeAnimation_Step1(u8 taskId)
 {
@@ -416,12 +413,12 @@ static void StatsChangeAnimation_Step1(u8 taskId)
     u8 spriteId, spriteId2;
     u16 hidBattler2;
     struct BattleAnimBgData animBgData;
-    s16 taskData[8];
+    s16 taskData[ANIM_ARGS_COUNT];
 
     spriteId2 = 0;
     hidBattler2 = FALSE;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ANIM_ARGS_COUNT; i++)
     {
         taskData[i] = gTasks[taskId].data[i];
         gTasks[taskId].data[i] = 0;
@@ -458,6 +455,7 @@ static void StatsChangeAnimation_Step1(u8 taskId)
         {
             if (IsBattlerSpriteVisible(battler2) == TRUE)
             {
+                // Keep the partner in front of the stat change background.
                 gSprites[gBattlerSpriteIds[battler2]].oam.priority -= 1;
                 REG_BG1CNT_BITFIELD.priority = 1;
                 hidBattler2 = TRUE;
@@ -546,12 +544,6 @@ static void StatsChangeAnimation_Step1(u8 taskId)
         PlaySE12WithPanning(SE_M_STAT_DECREASE, BattleAnimAdjustPanning2(SOUND_PAN_ATTACKER));
 }
 
-#undef aDecrease
-#undef aAnimStatId
-#undef aIsTarget
-#undef aMultipleBattlers
-#undef aSharply
-
 static void StatsChangeAnimation_Step3(u8 taskId)
 {
     gBattle_BG1_Y += gTasks[taskId].tVelocity;
@@ -559,6 +551,7 @@ static void StatsChangeAnimation_Step3(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case 0:
+        // Fade in
         if (gTasks[taskId].tFadeTimer++ > 0)
         {
             gTasks[taskId].tFadeTimer = 0;
@@ -569,10 +562,12 @@ static void StatsChangeAnimation_Step3(u8 taskId)
         }
         break;
     case 1:
+        // Wait
         if (++gTasks[taskId].tWaitTimer == gTasks[taskId].tWaitTime)
             gTasks[taskId].tState++;
         break;
     case 2:
+        // Fade out
         if (gTasks[taskId].tFadeTimer++ > 0)
         {
             gTasks[taskId].tFadeTimer = 0;
@@ -580,6 +575,7 @@ static void StatsChangeAnimation_Step3(u8 taskId)
             REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].tBlend, 16 - gTasks[taskId].tBlend);
             if (gTasks[taskId].tBlend == 0)
             {
+                // Reset
                 ResetBattleAnimBg(FALSE);
                 gBattle_WIN0H = 0;
                 gBattle_WIN0V = 0;
@@ -598,6 +594,7 @@ static void StatsChangeAnimation_Step3(u8 taskId)
                 if (gTasks[taskId].tMultipleBattlers)
                     DestroySprite(&gSprites[gTasks[taskId].tAnimSpriteId2]);
 
+                // Restore battler 2's priority
                 if (gTasks[taskId].tHidBattler2 == TRUE)
                     gSprites[gTasks[taskId].tBattler2SpriteId].oam.priority++;
 
@@ -609,6 +606,11 @@ static void StatsChangeAnimation_Step3(u8 taskId)
     }
 }
 
+#undef aDecrease
+#undef aAnimStatId
+#undef aIsTarget
+#undef aMultipleBattlers
+#undef aSharply
 #undef tAnimSpriteId1
 #undef tVelocity
 #undef tMultipleBattlers
@@ -661,16 +663,10 @@ static void AnimTask_Flash_Step(u8 taskId)
             for (i = 0; i < 16; i++)
             {
                 if ((task->data[15] >> i) & 1)
-                {
-                    u16 paletteOffset = BG_PLTT_ID(i);
-                    BlendPalette(paletteOffset, 16, task->data[2], RGB_WHITEALPHA);
-                }
+                    BlendPalette(BG_PLTT_ID(i), 16, task->data[2], RGB_WHITEALPHA);
 
                 if ((task->data[14] >> i) & 1)
-                {
-                    u16 paletteOffset = OBJ_PLTT_ID(i);
-                    BlendPalette(paletteOffset, 16, task->data[2], RGB_BLACK);
-                }
+                    BlendPalette(OBJ_PLTT_ID(i), 16, task->data[2], RGB_BLACK);
             }
 
             if (task->data[2] == 0)
@@ -773,10 +769,11 @@ void AnimTask_GetTargetSide(u8 taskId)
 
 void AnimTask_GetTargetIsAttackerPartner(u8 taskId)
 {
-    gBattleAnimArgs[ARG_RET_ID] = (BATTLE_PARTNER(gBattleAnimAttacker)) == gBattleAnimTarget;
+    gBattleAnimArgs[ARG_RET_ID] = BATTLE_PARTNER(gBattleAnimAttacker) == gBattleAnimTarget;
     DestroyAnimVisualTask(taskId);
 }
 
+// For hiding or subsequently revealing all other battlers
 void AnimTask_SetAllNonAttackersInvisiblity(u8 taskId)
 {
     u16 battler;
