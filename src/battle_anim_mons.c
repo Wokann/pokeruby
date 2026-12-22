@@ -1,8 +1,6 @@
 #include "global.h"
-#include "constants/battle_anim.h"
-#include "constants/species.h"
-#include "battle_anim.h"
 #include "battle.h"
+#include "battle_anim.h"
 #include "contest.h"
 #include "data.h"
 #include "decompress.h"
@@ -13,37 +11,39 @@
 #include "trig.h"
 #include "util.h"
 #include "ewram.h"
+#include "constants/battle_anim.h"
+#include "constants/species.h"
 
-static void AnimFastTranslateLinearWaitEnd(struct Sprite *sprite);
-static bool8 ShouldRotScaleSpeciesBeFlipped(void);
-static void AnimThrowProjectile_Step(struct Sprite *sprite);
-static void AnimTask_AlphaFadeIn_Step(u8 taskId);
-static void AnimTask_BlendPalInAndOutSetup(struct Task *task);
-static void AnimTask_BlendMonInAndOut_Step(u8 taskId);
-static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId);
-static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId);
-static void CreateBattlerTrace(struct Task *task, u8 taskId);
-static void AnimBattlerTrace(struct Sprite *sprite);
-static void AnimWeatherBallUp_Step(struct Sprite *sprite);
-
-#define IS_DOUBLE_BATTLE() ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE) ? TRUE : FALSE)
+#define IS_DOUBLE_BATTLE() ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
 
 #define BG1CNT (*(vBgCnt *)REG_ADDR_BG1CNT)
 #define BG2CNT (*(vBgCnt *)REG_ADDR_BG2CNT)
 #define BG3CNT (*(vBgCnt *)REG_ADDR_BG3CNT)
+
+static void AnimFastTranslateLinearWaitEnd(struct Sprite *sprite);
+static void AnimThrowProjectile_Step(struct Sprite *sprite);
+static void AnimBattlerTrace(struct Sprite *sprite);
+static void AnimWeatherBallUp_Step(struct Sprite *sprite);
+static u16 GetBattlerYDeltaFromSpriteId(u8 spriteId);
+static void AnimTask_BlendPalInAndOutSetup(struct Task *task);
+static void AnimTask_AlphaFadeIn_Step(u8 taskId);
+static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId);
+static void AnimTask_BlendMonInAndOut_Step(u8 taskId);
+static bool8 ShouldRotScaleSpeciesBeFlipped(void);
+static void CreateBattlerTrace(struct Task *task, u8 taskId);
 
 EWRAM_DATA static union AffineAnimCmd *sAnimTaskAffineAnim = NULL;
 EWRAM_DATA u32 filler_0202F7D8[3] = {0};
 
 static const struct UCoords8 sBattlerCoords[][MAX_BATTLERS_COUNT] =
 {
-    {
+    { // Single battle
         { 72, 80 },
         { 176, 40 },
         { 48, 40 },
         { 112, 80 },
     },
-    {
+    { // Double battle
         { 32, 80 },
         { 200, 40 },
         { 90, 88 },
@@ -77,6 +77,7 @@ static const u8 sCastformBackSpriteYCoords[NUM_CASTFORM_FORMS] =
     [CASTFORM_ICE]    = 0,
 };
 
+// Placeholders for Pokémon sprites to be created for a move animation effect (e.g. Role Play / Snatch)
 #define TAG_MOVE_EFFECT_MON_1 55125
 #define TAG_MOVE_EFFECT_MON_2 55126
 
@@ -425,14 +426,21 @@ void SetCallbackToStoredInData6(struct Sprite *sprite)
     sprite->callback = (void (*)(struct Sprite *))callback;
 }
 
+// Sprite data for TranslateSpriteInCircle/Ellipse and related
 #define sCirclePos    data[0]
 #define sAmplitude    data[1]
 #define sCircleSpeed  data[2]
 #define sDuration     data[3]
+
+// TranslateSpriteInGrowingCircle
 #define sAmplitudeSpeed  data[4]
 #define sAmplitudeChange data[5]
+
+// TranslateSpriteInEllipse
 #define sAmplitudeX sAmplitude
 #define sAmplitudeY data[4]
+
+// TranslateSpriteInLissajousCurve
 #define sCirclePosX   sCirclePos
 #define sCircleSpeedX sCircleSpeed
 #define sCirclePosY   data[4]
@@ -477,6 +485,7 @@ void TranslateSpriteInGrowingCircle(struct Sprite *sprite)
     }
 }
 
+// Exact shape depends on arguments. Can move in a figure-8-like pattern, or circular, etc.
 static void UNUSED TranslateSpriteInLissajousCurve(struct Sprite *sprite)
 {
     if (sprite->sDuration)
@@ -485,14 +494,17 @@ static void UNUSED TranslateSpriteInLissajousCurve(struct Sprite *sprite)
         sprite->y2 = Cos(sprite->sCirclePosY, sprite->sAmplitude);
         sprite->sCirclePosX += sprite->sCircleSpeedX;
         sprite->sCirclePosY += sprite->sCircleSpeedY;
+
         if (sprite->sCirclePosX >= 0x100)
             sprite->sCirclePosX -= 0x100;
         else if (sprite->sCirclePosX < 0)
             sprite->sCirclePosX += 0x100;
+
         if (sprite->sCirclePosY >= 0x100)
             sprite->sCirclePosY -= 0x100;
         else if (sprite->sCirclePosY < 0)
             sprite->sCirclePosY += 0x100;
+
         sprite->sDuration--;
     }
     else
@@ -544,15 +556,19 @@ void WaitAnimForDuration(struct Sprite *sprite)
         SetCallbackToStoredInData6(sprite);
 }
 
+// Sprite data for ConvertPosDataToTranslateLinearData
 #define sStepsX  data[0]
 #define sStartX  data[1]
 #define sTargetX data[2]
 #define sStartY  data[3]
 #define sTargetY data[4]
+
+// Sprite data for TranslateSpriteLinear
 #define sMoveSteps data[0]
 #define sSpeedX    data[1]
 #define sSpeedY    data[2]
 
+// Functionally unused
 static void AnimPosToTranslateLinear(struct Sprite *sprite)
 {
     ConvertPosDataToTranslateLinearData(sprite);
@@ -618,6 +634,7 @@ static void TranslateSpriteLinearFixedPointIconFrame(struct Sprite *sprite)
     {
         SetCallbackToStoredInData6(sprite);
     }
+
     UpdateMonIconFrame(sprite);
 }
 
@@ -630,6 +647,7 @@ static void UNUSED TranslateSpriteToBattleTargetPos(struct Sprite *sprite)
     sprite->callback = AnimPosToTranslateLinear;
 }
 
+// Same as TranslateSpriteLinear but takes an id to specify which sprite to move
 void TranslateSpriteLinearById(struct Sprite *sprite)
 {
     if (sprite->data[0] > 0)
@@ -745,6 +763,8 @@ void SetSpriteCoordsToAnimAttackerCoords(struct Sprite *sprite)
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
 }
 
+// Sets the initial x offset of the anim sprite depending on the horizontal orientation
+// of the two involved mons.
 void SetAnimSpriteInitialXOffset(struct Sprite *sprite, s16 xOffset)
 {
     u16 attackerX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
@@ -795,6 +815,8 @@ void SetSpritePrimaryCoordsFromSecondaryCoords(struct Sprite *sprite)
 
 void InitSpritePosToAnimTarget(struct Sprite *sprite, bool8 respectMonPicOffsets)
 {
+    // Battle anim sprites are automatically created at the anim target's center, which
+    // is why there is no else clause for the "respectMonPicOffsets" check.
     if (!respectMonPicOffsets)
     {
         sprite->x = GetBattlerSpriteCoord2(gBattleAnimTarget, BATTLER_COORD_X);
@@ -1159,6 +1181,7 @@ void SetSpriteRotScale(u8 spriteId, s16 xScale, s16 yScale, u16 rotation)
     gOamMatrices[i].d = matrix.d;
 }
 
+// Pokémon in Contests (except Unown) should be flipped.
 static bool8 ShouldRotScaleSpeciesBeFlipped(void)
 {
     if (IsContest())
@@ -1193,17 +1216,20 @@ void ResetSpriteRotScale(u8 spriteId)
     CalcCenterToCornerVec(&gSprites[spriteId], gSprites[spriteId].oam.shape, gSprites[spriteId].oam.size, gSprites[spriteId].oam.affineMode);
 }
 
+// Sets the sprite's y offset equal to the y displacement caused by the
+// matrix's rotation.
 void SetBattlerSpriteYOffsetFromRotation(u8 spriteId)
 {
     u16 matrixNum = gSprites[spriteId].oam.matrixNum;
+    // The "c" component of the battler sprite matrix contains the sine of the rotation angle divided by some scale amount.
     s16 c = gOamMatrices[matrixNum].c;
-
     if (c < 0)
         c = -c;
+
     gSprites[spriteId].y2 = c >> 3;
 }
 
-// related to obj_id_set_rotscale
+// Like SetSpriteRotScale, but only for affine sprites.
 void TrySetSpriteRotScale(struct Sprite *sprite, bool8 recalcCenterVector, s16 xScale, s16 yScale, u16 rotation)
 {
     int i;
@@ -1283,7 +1309,7 @@ u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target, 
     if (battleBackground)
     {
         if (!IsContest())
-            selectedPalettes = 0xe;
+            selectedPalettes = 0xe; // Palettes 1, 2, and 3
         else
             selectedPalettes = 1 << GetBattleBgPaletteNum();
     }
@@ -1339,26 +1365,36 @@ u32 GetBattleMonSpritePalettesMask(u8 playerLeft, u8 playerRight, u8 opponentLef
             selectedPalettes |= 1 << 18;
             return selectedPalettes;
         }
-    } else {
-        if (playerLeft) {
-            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT))) {
+    }
+    else
+    {
+        if (playerLeft)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
+            {
                 selectedPalettes |= 1 << (GetBattlerAtPosition(B_POSITION_PLAYER_LEFT) + 16);
             }
         }
-        if (playerRight) {
-            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT))) {
+        if (playerRight)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)))
+            {
                 shift = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT) + 16;
                 selectedPalettes |= 1 << shift;
             }
         }
-        if (opponentLeft) {
-            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))) {
+        if (opponentLeft)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
+            {
                 shift = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT) + 16;
                 selectedPalettes |= 1 << shift;
             }
         }
-        if (opponentRight) {
-            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))) {
+        if (opponentRight)
+        {
+            if (IsBattlerSpriteVisible(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
+            {
                 shift = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT) + 16;
                 selectedPalettes |= 1 << shift;
             }
@@ -1407,7 +1443,7 @@ void AnimSpriteOnMonPos(struct Sprite *sprite)
 // arg 2: target x offset
 // arg 3: target y offset
 // arg 4: duration
-// arg 5: lower 8 bits = location on attacking mon, upper 8 bits = location on target mon pick to target
+// arg 5: low byte = target, high byte = attacker. Zero selects the picture offset for that battler.
 void TranslateAnimSpriteToTargetMonLocation(struct Sprite *sprite)
 {
     bool8 respectMonPicOffsets;
@@ -1515,6 +1551,7 @@ void DestroySpriteWithActiveSheet(struct Sprite *sprite)
     DestroySprite(sprite);
 }
 
+// Only used to fade Moonlight moon sprite in
 void AnimTask_AlphaFadeIn(u8 taskId)
 {
     s16 evbStep = 0;
@@ -1634,6 +1671,7 @@ static void AnimTask_BlendMonInAndOut_Step(u8 taskId)
     }
 }
 
+// See AnimTask_BlendMonInAndOut. Same, but ANIM_TAG_* instead of mon
 void AnimTask_BlendPalInAndOutByTag(u8 task)
 {
     u8 palette = IndexOfSpritePaletteTag(gBattleAnimArgs[0]);
@@ -1731,6 +1769,8 @@ bool8 RunAffineAnimFromTaskData(struct Task *task)
     return TRUE;
 }
 
+// Sets the sprite's y offset equal to the y displacement caused by the
+// matrix's scale in the y dimension.
 void SetBattlerSpriteYOffsetFromYScale(u8 spriteId)
 {
     int height = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(spriteId) * 2;
@@ -1742,6 +1782,7 @@ void SetBattlerSpriteYOffsetFromYScale(u8 spriteId)
     gSprites[spriteId].y2 = (height - scaledHeight) / 2;
 }
 
+// Use the other sprite's height and this sprite's matrix to calculate the y offset.
 void SetBattlerSpriteYOffsetFromOtherYScale(u8 spriteId, u8 otherSpriteId)
 {
     int height = MON_PIC_HEIGHT - GetBattlerYDeltaFromSpriteId(otherSpriteId) * 2;
@@ -1824,7 +1865,7 @@ u8 UpdateEruptAnimTask(struct Task *task)
 {
     if (!task->data[8])
         return 0;
-        
+
     if (--task->data[8] != 0)
     {
         task->data[9] += task->data[11];
@@ -1909,6 +1950,7 @@ u8 GetBattlerSpriteSubpriority(u8 battler)
         else
             subpriority = 50;
     }
+
     return subpriority;
 }
 
@@ -1937,6 +1979,7 @@ u8 GetBattlerSpriteBGPriorityRank(u8 battler)
     return 1;
 }
 
+// Create Pokémon sprite to be used for a move animation effect (e.g. Role Play / Snatch)
 u8 CreateAdditionalMonSpriteForMoveAnim(u16 species, bool8 isBackpic, u8 id, s16 x, s16 y, u8 subpriority, u32 personality, u32 trainerId)
 {
     u8 spriteId;
@@ -2144,6 +2187,7 @@ void SetAverageBattlerPositions(u8 battler, bool8 respectMonPicOffsets, s16 *x, 
         xCoordType = BATTLER_COORD_X_2;
         yCoordType = BATTLER_COORD_Y_PIC_OFFSET;
     }
+
     battlerX = GetBattlerSpriteCoord(battler, xCoordType);
     battlerY = GetBattlerSpriteCoord(battler, yCoordType);
     if (IsDoubleBattle() && !IsContest())
@@ -2156,6 +2200,7 @@ void SetAverageBattlerPositions(u8 battler, bool8 respectMonPicOffsets, s16 *x, 
         partnerX = battlerX;
         partnerY = battlerY;
     }
+
     *x = (battlerX + partnerX) / 2;
     *y = (battlerY + partnerY) / 2;
 }
@@ -2219,6 +2264,7 @@ void AnimTranslateLinearAndFlicker(struct Sprite *sprite)
 
 // file_2
 
+// Used by Detect/Disable
 void AnimSpinningSparkle(struct Sprite *sprite)
 {
     SetSpriteCoordsToAnimAttackerCoords(sprite);
@@ -2231,8 +2277,9 @@ void AnimSpinningSparkle(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-// file_3 (punch effect?)
+// file_3 (Mach Punch and Shadow Punch)
 
+// Task and sprite data for AnimTask_AttackerPunchWithTrace
 #define tBattlerSpriteId data[0]
 #define tMoveSpeed       data[1]
 #define tState           data[2]
@@ -2240,10 +2287,14 @@ void AnimSpinningSparkle(struct Sprite *sprite)
 #define tPaletteNum      data[4]
 #define tNumTracesActive data[5]
 #define tPriority        data[6]
+
 #define sActiveTime data[0]
 #define sTaskId     data[1]
 #define sSpriteId   data[2]
 
+// Slides attacker forward and back with a cloned trace of the specified color
+// arg0: Trace palette blend color
+// arg1: Trace palette blend coeff
 void AnimTask_AttackerPunchWithTrace(u8 taskId)
 {
     u16 src;
@@ -2259,6 +2310,8 @@ void AnimTask_AttackerPunchWithTrace(u8 taskId)
 
     dest = OBJ_PLTT_ID2(task->tPaletteNum);
     src = OBJ_PLTT_ID2(gSprites[task->tBattlerSpriteId].oam.paletteNum);
+
+    // Set trace's priority based on battler's subpriority
     task->tPriority = GetBattlerSpriteSubpriority(gBattleAnimAttacker);
     if (task->tPriority == 20 || task->tPriority == 40)
         task->tPriority = 2;
@@ -2275,6 +2328,7 @@ static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId)
     switch (task->tState)
     {
     case 0:
+        // Move forward
         CreateBattlerTrace(task, taskId);
         gSprites[task->tBattlerSpriteId].x2 += task->tMoveSpeed;
         if (++task->tCounter == 5)
@@ -2284,6 +2338,7 @@ static void AnimTask_AttackerPunchWithTrace_Step(u8 taskId)
         }
         break;
     case 1:
+        // Move back
         CreateBattlerTrace(task, taskId);
         gSprites[task->tBattlerSpriteId].x2 -= task->tMoveSpeed;
         if (--task->tCounter == 0)
@@ -2318,6 +2373,7 @@ static void CreateBattlerTrace(struct Task *task, u8 taskId)
     }
 }
 
+// Destroy the trace when its timer expires and notify the parent task.
 static void AnimBattlerTrace(struct Sprite *sprite)
 {
     if (--sprite->sActiveTime == 0)
