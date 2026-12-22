@@ -1,10 +1,8 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/songs.h"
 #include "battle.h"
-#include "graphics.h"
-#include "gba/m4a_internal.h"
 #include "title_screen.h"
+#include "sprite.h"
+#include "gba/m4a_internal.h"
 #include "clear_save_data_menu.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -16,9 +14,11 @@
 #include "palette.h"
 #include "reset_rtc_screen.h"
 #include "sound.h"
-#include "sprite.h"
 #include "task.h"
 #include "scanline_effect.h"
+#include "graphics.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 enum {
     TAG_VERSION = 1000,
@@ -27,7 +27,6 @@ enum {
 };
 
 #if ENGLISH
-#define NUM_PRESS_START_FRAMES 3
 #define VERSION_BANNER_SHAPE SPRITE_SHAPE(64x32)
 #define VERSION_BANNER_RIGHT_TILEOFFSET 64
 #define VERSION_BANNER_BYTES 0x1000
@@ -37,11 +36,6 @@ enum {
 #define VERSION_BANNER_Y_GOAL 66
 #define START_BANNER_X DISPLAY_WIDTH / 2
 #else
-#if GERMAN || FRENCH
-#define NUM_PRESS_START_FRAMES 5
-#else
-#define NUM_PRESS_START_FRAMES 3
-#endif
 #define VERSION_BANNER_SHAPE SPRITE_SHAPE(64x64)
 #define VERSION_BANNER_RIGHT_TILEOFFSET 128
 #define VERSION_BANNER_BYTES 0x2000
@@ -78,6 +72,23 @@ enum {
 #endif
 #endif
 
+#define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
+#define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
+#define A_B_START_SELECT (A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON)
+
+static void MainCB2(void);
+static void Task_TitleScreenPhase1(u8);
+static void Task_TitleScreenPhase2(u8);
+static void Task_TitleScreenPhase3(u8);
+static void CB2_GoToMainMenu(void);
+#if DEBUG
+static void CB2_GoToTestMenu(void);
+#endif
+static void CB2_GoToClearSaveDataScreen(void);
+static void CB2_GoToResetRtcScreen(void);
+static void CB2_GoToCopyrightScreen(void);
+static void UpdateLegendaryMarkingColor(u8);
+
 static void SpriteCB_VersionBannerLeft(struct Sprite *sprite);
 static void SpriteCB_VersionBannerRight(struct Sprite *sprite);
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
@@ -85,6 +96,7 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite);
 
 static EWRAM_DATA u8 sTitleScreenTaskId = 0;
 
+// const rom data
 #ifdef SAPPHIRE
 static const u16 sLegendaryMonPalettes[][PLTT_ID(1)] =
 {
@@ -105,6 +117,9 @@ static const u8 sLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/groudo
 static const u8 sBackdropTilemap[] = INCGFX_U8("graphics/title_screen/lava_map.bin", ".lz");
 #endif
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.lz");
+
+// Used to fade in the version banner as it moves down.
+// Also used by the intro to blend the Game Freak name/logo in and out as they appear and disappear
 const u16 gTitleScreenAlphaBlend[32] =
 {
     BLDALPHA_BLEND(16, 0),
@@ -140,6 +155,7 @@ const u16 gTitleScreenAlphaBlend[32] =
     BLDALPHA_BLEND(1, 16),
     BLDALPHA_BLEND(0, 16),
 };
+
 static const struct OamData sVersionBannerLeftOamData =
 {
     .y = DISPLAY_HEIGHT,
@@ -156,6 +172,7 @@ static const struct OamData sVersionBannerLeftOamData =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const struct OamData sVersionBannerRightOamData =
 {
     .y = DISPLAY_HEIGHT,
@@ -172,24 +189,29 @@ static const struct OamData sVersionBannerRightOamData =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const union AnimCmd sVersionBannerLeftAnimSequence[] =
 {
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_END,
 };
+
 static const union AnimCmd sVersionBannerRightAnimSequence[] =
 {
     ANIMCMD_FRAME(VERSION_BANNER_RIGHT_TILEOFFSET, 30),
     ANIMCMD_END,
 };
+
 static const union AnimCmd *const sVersionBannerLeftAnimTable[] =
 {
     sVersionBannerLeftAnimSequence,
 };
+
 static const union AnimCmd *const sVersionBannerRightAnimTable[] =
 {
     sVersionBannerRightAnimSequence,
 };
+
 static const struct SpriteTemplate sVersionBannerLeftSpriteTemplate =
 {
     .tileTag = TAG_VERSION,
@@ -200,6 +222,7 @@ static const struct SpriteTemplate sVersionBannerLeftSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_VersionBannerLeft,
 };
+
 static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
 {
     .tileTag = TAG_VERSION,
@@ -219,6 +242,7 @@ static const struct CompressedSpriteSheet sSpriteSheet_Version[] =
     },
     {},
 };
+
 static const struct OamData sOamData_CopyrightBanner =
 {
     .y = DISPLAY_HEIGHT,
@@ -235,6 +259,7 @@ static const struct OamData sOamData_CopyrightBanner =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const union AnimCmd sAnim_PressStart_0[] =
 {
     ANIMCMD_FRAME(0, 4),
@@ -287,9 +312,15 @@ static const union AnimCmd sAnim_PressStart_4[] =
     ANIMCMD_END,
 };
 #endif
+
+// The German and French banners have two extra "Press Start" frames after the copyright frames.
+#if GERMAN || FRENCH
+#define NUM_PRESS_START_FRAMES 5
+#else
+#define NUM_PRESS_START_FRAMES 3
+#endif
 #define NUM_COPYRIGHT_FRAMES 5
 
-// R/S German extra Press Start frames follow the copyright frames.
 static const union AnimCmd *const sStartCopyrightBannerAnimTable[NUM_PRESS_START_FRAMES + NUM_COPYRIGHT_FRAMES] =
 {
     sAnim_PressStart_0,
@@ -305,6 +336,7 @@ static const union AnimCmd *const sStartCopyrightBannerAnimTable[NUM_PRESS_START
     sAnim_PressStart_4,
 #endif
 };
+
 static const struct SpriteTemplate sStartCopyrightBannerSpriteTemplate =
 {
     .tileTag = TAG_PRESS_START_COPYRIGHT,
@@ -315,6 +347,7 @@ static const struct SpriteTemplate sStartCopyrightBannerSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_PressStartCopyrightBanner,
 };
+
 static const struct CompressedSpriteSheet sSpriteSheet_PressStart[] =
 {
     {
@@ -324,6 +357,7 @@ static const struct CompressedSpriteSheet sSpriteSheet_PressStart[] =
     },
     {},
 };
+
 static const struct SpritePalette sSpritePalette_PressStart[] =
 {
     {
@@ -332,6 +366,7 @@ static const struct SpritePalette sSpritePalette_PressStart[] =
     },
     {},
 };
+
 static const struct OamData sPokemonLogoShineOamData =
 {
     .y = DISPLAY_HEIGHT,
@@ -348,15 +383,18 @@ static const struct OamData sPokemonLogoShineOamData =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const union AnimCmd sPokemonLogoShineAnimSequence[] =
 {
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_END,
 };
+
 static const union AnimCmd *const sPokemonLogoShineAnimTable[] =
 {
     sPokemonLogoShineAnimSequence,
 };
+
 static const struct SpriteTemplate sPokemonLogoShineSpriteTemplate =
 {
     .tileTag = TAG_LOGO_SHINE,
@@ -367,6 +405,7 @@ static const struct SpriteTemplate sPokemonLogoShineSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_PokemonLogoShine,
 };
+
 static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 {
     {
@@ -378,10 +417,10 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 };
 
 #ifdef SAPPHIRE
-//Red Kyogre markings
+// Red Kyogre markings
 #define LEGENDARY_MARKING_COLOR(c) RGB((c), 0, 0)
 #else
-//Blue Groundon markings
+// Blue Groudon markings
 #define LEGENDARY_MARKING_COLOR(c) RGB(0, 0, (c))
 #endif
 
@@ -391,30 +430,15 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 #define PLTT_BUFFER_INDEX LANG_VAL(21, 29, 22, 24, 21)
 #endif
 
-#define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
-#define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
-#define A_B_START_SELECT (A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON)
-
-static void MainCB2(void);
-static void Task_TitleScreenPhase1(u8);
-static void Task_TitleScreenPhase2(u8);
-static void Task_TitleScreenPhase3(u8);
-static void CB2_GoToMainMenu(void);
-#if DEBUG
-static void CB2_GoToTestMenu(void);
-#endif
-static void CB2_GoToClearSaveDataScreen(void);
-static void CB2_GoToResetRtcScreen(void);
-static void CB2_GoToCopyrightScreen(void);
-static void UpdateLegendaryMarkingColor(u8);
-
+// Task data for the main title screen tasks (Task_TitleScreenPhase#)
 #define tCounter    data[0]
 #define tSkipToNext data[1]
-#define tPointless  data[2]
+#define tPointless  data[2] // Initialized to -16 but never read by the title screen.
 #define tBg2Y       data[3]
 #define tBg1Y       data[4]
 #define tVersionBannerFadeTimer data[5]
 
+// Sprite data for sVersionBannerLeftSpriteTemplate / sVersionBannerRightSpriteTemplate
 #define sParentTaskId  data[1]
 
 static void SpriteCB_VersionBannerLeft(struct Sprite *sprite)
@@ -462,6 +486,7 @@ static void SpriteCB_VersionBannerRight(struct Sprite *sprite)
     }
 }
 
+// Sprite data for SpriteCB_PressStartCopyrightBanner
 #define sAnimate data[0]
 #define sTimer   data[1]
 
@@ -469,7 +494,7 @@ static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite)
 {
     if (sprite->sAnimate == TRUE)
     {
-        //Alternate between hidden and shown every 16th frame
+        // Alternate between hidden and shown every 16th frame
         if (++sprite->sTimer & 16)
             sprite->invisible = FALSE;
         else
@@ -522,6 +547,7 @@ static void CreateCopyrightBanner(s16 x, s16 y)
 #undef sAnimate
 #undef sTimer
 
+// Defines for SpriteCB_PokemonLogoShine
 #define SHINE_SPEED  4
 
 #define sBgColor  data[1]
@@ -531,13 +557,13 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite)
 {
     if (gTasks[sTitleScreenTaskId].tSkipToNext == FALSE && sprite->x < DISPLAY_WIDTH + 32)
     {
-        if (sprite->sFlashBackground) //Flash background
+        if (sprite->sFlashBackground) // Flash background
         {
             u16 backgroundColor;
 
             if (sprite->x < DISPLAY_WIDTH / 2)
             {
-                //Brighten background color
+                // Brighten background color
                 if (sprite->sBgColor < 31)
                     sprite->sBgColor++;
                 if (sprite->sBgColor < 31)
@@ -545,7 +571,7 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite)
             }
             else
             {
-                //Darken background color
+                // Darken background color
                 if (sprite->sBgColor != 0)
                     sprite->sBgColor--;
                 if (sprite->sBgColor != 0)
@@ -702,10 +728,10 @@ static void MainCB2(void)
     UpdatePaletteFade();
 }
 
-//Shine the Pokemon logo two more times, and fade in the version banner
+// Shine the Pokémon logo two more times, and fade in the version banner
 static void Task_TitleScreenPhase1(u8 taskId)
 {
-    //Skip to next phase when A, B, Start, or Select is pressed
+    // Skip to next phase when A, B, Start, or Select is pressed
     if (JOY_NEW(A_B_START_SELECT) || gTasks[taskId].tSkipToNext != FALSE)
     {
         gTasks[taskId].tSkipToNext = TRUE;
@@ -731,12 +757,12 @@ static void Task_TitleScreenPhase1(u8 taskId)
         REG_BLDALPHA = BLDALPHA_BLEND(31, 0);
         REG_BLDY = 0;
 
-        //Create left side of version banner
+        // Create left side of version banner
         spriteId = CreateSprite(&sVersionBannerLeftSpriteTemplate, VERSION_BANNER_LEFT_X, VERSION_BANNER_Y, 0);
         gSprites[spriteId].invisible = TRUE;
         gSprites[spriteId].sParentTaskId = taskId;
 
-        //Create right side of version banner
+        // Create right side of version banner
         spriteId = CreateSprite(&sVersionBannerRightSpriteTemplate, VERSION_BANNER_RIGHT_X, VERSION_BANNER_Y, 0);
         gSprites[spriteId].invisible = TRUE;
         gSprites[spriteId].sParentTaskId = taskId;
@@ -750,10 +776,10 @@ static void Task_TitleScreenPhase1(u8 taskId)
 #undef sParentTaskId
 #undef tVersionBannerFadeTimer
 
-//Create "Press Start" and copyright banners, and slide Pokemon logo up
+// Create "Press Start" and copyright banners, and slide Pokémon logo up
 static void Task_TitleScreenPhase2(u8 taskId)
 {
-    //Skip to next phase when A, B, Start, or Select is pressed
+    // Skip to next phase when A, B, Start, or Select is pressed
     if (JOY_NEW(A_B_START_SELECT) || gTasks[taskId].tSkipToNext)
     {
         gTasks[taskId].tSkipToNext = TRUE;
@@ -780,11 +806,11 @@ static void Task_TitleScreenPhase2(u8 taskId)
     if (!(gTasks[taskId].tCounter & 1) && gTasks[taskId].tBg2Y != 0)
         gTasks[taskId].tBg2Y++;
 
-    //Slide Pokemon logo up
+    // Slide Pokémon logo up
     REG_BG2Y = gTasks[taskId].tBg2Y * 256;
 }
 
-//Show Kyogre/Groundon silhouette and process main title screen input
+// Show the Kyogre or Groudon silhouette and process main title screen input
 static void Task_TitleScreenPhase3(u8 taskId)
 {
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD;
@@ -870,9 +896,9 @@ static void UpdateLegendaryMarkingColor(u8 frameNum)
 {
     u16 color;
 
-    if ((frameNum % 4) == 0) //Change color every 4th frame
+    if ((frameNum % 4) == 0) // Change color every 4th frame
     {
-        u8 colorIntensity = (frameNum >> 2) & 31; //Take bits 2-6 of frameNum the color intensity
+        u8 colorIntensity = (frameNum >> 2) & 31; // Bits 2-6 of frameNum give the color intensity.
         u8 fadeDarker = (frameNum >> 2) & 32;
 
         if (!fadeDarker)
