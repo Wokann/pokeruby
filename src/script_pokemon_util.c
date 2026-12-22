@@ -1,18 +1,10 @@
 #include "global.h"
-#include "contest_util.h"
-#include "script_pokemon_util.h"
 #include "battle.h"
 #include "berry.h"
-#include "constants/items.h"
-#include "constants/species.h"
-#include "contest.h"
-#include "contest_painting.h"
 #include "data.h"
 #include "daycare.h"
-#include "debug.h"
 #include "decompress.h"
 #include "event_data.h"
-#include "ewram.h"
 #include "link.h"
 #include "load_save.h"
 #include "main.h"
@@ -22,9 +14,10 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "random.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
-#include "task.h"
-#include "constants/event_objects.h"
+#include "constants/items.h"
+#include "constants/species.h"
 
 static void CB2_ReturnFromChooseHalfParty(void);
 static void CB2_ReturnFromChooseBattleTowerParty(void);
@@ -74,6 +67,7 @@ u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 u
     sentToPc = GiveMonToPlayer(&mon);
     nationalDexNum = SpeciesToNationalPokedexNum(species);
 
+    // Don't set Pokédex flag for MON_CANT_GIVE
     switch(sentToPc)
     {
     case MON_GIVEN_TO_PARTY:
@@ -120,7 +114,7 @@ static bool8 CheckPartyMonHasHeldItem(u16 item)
     for(i = 0; i < PARTY_SIZE; i++)
     {
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
-        if(species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == item)
+        if (species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == item)
             return TRUE;
     }
     return FALSE;
@@ -129,8 +123,7 @@ static bool8 CheckPartyMonHasHeldItem(u16 item)
 bool8 DoesPartyHaveEnigmaBerry(void)
 {
     bool8 hasItem = CheckPartyMonHasHeldItem(ITEM_ENIGMA_BERRY);
-
-    if(hasItem == TRUE)
+    if (hasItem == TRUE)
         GetBerryNameByBerryType(ItemIdToBerryType(ITEM_ENIGMA_BERRY), gStringVar1);
 
     return hasItem;
@@ -142,8 +135,7 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
 
     ZeroEnemyPartyMons();
     CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
-
-    if(item)
+    if (item)
     {
         heldItem[0] = item;
         heldItem[1] = item >> 8;
@@ -153,12 +145,19 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
 
 void ScriptSetMonMoveSlot(u8 monIndex, u16 move, u8 slot)
 {
-    if(monIndex > PARTY_SIZE)
+// A party index equal to PARTY_SIZE is one past the end of gPlayerParty.
+#ifdef BUGFIX
+    if (monIndex >= PARTY_SIZE)
+#else
+    if (monIndex > PARTY_SIZE)
+#endif
         monIndex = gPlayerPartyCount - 1;
 
     SetMonMoveSlot(&gPlayerParty[monIndex], move, slot);
 }
 
+// Note: When control returns to the event script, gSpecialVar_Result will be
+// TRUE if the party selection was successful.
 void ChooseHalfPartyForBattle(void)
 {
     gMain.savedCallback = CB2_ReturnFromChooseHalfParty;
@@ -167,9 +166,7 @@ void ChooseHalfPartyForBattle(void)
 
 static void CB2_ReturnFromChooseHalfParty(void)
 {
-    u8 firstSelectedSlot = gSelectedOrderFromParty[0];
-
-    switch(firstSelectedSlot)
+    switch (gSelectedOrderFromParty[0])
     {
     case 0:
         gSpecialVar_Result = FALSE;
@@ -190,15 +187,13 @@ void ChoosePartyForBattleTower(void)
 
 static void CB2_ReturnFromChooseBattleTowerParty(void)
 {
-    u8 firstSelectedSlot = gSelectedOrderFromParty[0];
-
-    switch(firstSelectedSlot)
+    switch (gSelectedOrderFromParty[0])
     {
-    case 0: // player quit battle tower?
+    case 0: // Restore the saved party if selection was canceled.
         LoadPlayerParty();
         gSpecialVar_Result = FALSE;
         break;
-    default: // load battle tower.
+    default:
         ReducePlayerPartyToSelectedMons();
         gSpecialVar_Result = TRUE;
         break;
@@ -209,21 +204,20 @@ static void CB2_ReturnFromChooseBattleTowerParty(void)
 
 void ReducePlayerPartyToSelectedMons(void)
 {
-    struct Pokemon party[3];
+    struct Pokemon party[BATTLE_TOWER_PARTY_SIZE];
     int i;
 
     CpuFill32(0, party, sizeof party);
 
-    // copy the selected pokemon according to the order.
-    for(i = 0; i < 3; i++)
-        if(gSelectedOrderFromParty[i]) // as long as the order keeps going (did the player select 1 mon? 2? 3?), do not stop
-            party[i] = gPlayerParty[gSelectedOrderFromParty[i] - 1]; // index is 0 based, not literal
+    // copy the selected Pokémon according to the order.
+    for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
+        if (gSelectedOrderFromParty[i])
+            party[i] = gPlayerParty[gSelectedOrderFromParty[i] - 1]; // Selected slots are 1-based.
 
-    // delete the last 3 pokemon
     CpuFill32(0, gPlayerParty, sizeof gPlayerParty);
 
-    // overwrite the first 3 with the order copied to.
-    for(i = 0; i < 3; i++)
+    // Restore the selected party in the first three slots.
+    for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
         gPlayerParty[i] = party[i];
 
     CalculatePlayerPartyCount();
