@@ -1,21 +1,21 @@
 #include "global.h"
-#include "wild_encounter.h"
-#include "constants/abilities.h"
-#include "constants/items.h"
 #include "battle_setup.h"
 #include "event_data.h"
-#include "field_player_avatar.h"
 #include "fieldmap.h"
-#include "constants/maps.h"
+#include "field_player_avatar.h"
 #include "metatile_behavior.h"
+#include "overworld.h"
 #include "pokeblock.h"
 #include "random.h"
 #include "roamer.h"
-#include "overworld.h"
 #include "safari_zone.h"
 #include "script.h"
-#include "constants/species.h"
 #include "tv.h"
+#include "wild_encounter.h"
+#include "constants/abilities.h"
+#include "constants/items.h"
+#include "constants/maps.h"
+#include "constants/species.h"
 
 extern const u8 EventScript_RepelWoreOff[];
 
@@ -23,6 +23,8 @@ extern const u8 EventScript_RepelWoreOff[];
 
 #define NUM_FEEBAS_SPOTS 6
 
+// Fishing spots counted for Feebas numbering in each section of Route 119
+// Each section is an area of the route between the y coordinates in sRoute119WaterTileData
 #define NUM_FISHING_SPOTS_1 131
 #define NUM_FISHING_SPOTS_2 167
 #define NUM_FISHING_SPOTS_3 149
@@ -62,6 +64,12 @@ void DisableWildEncounters(bool8 disabled)
     gWildEncountersDisabled = disabled;
 }
 
+// Each fishing spot on Route 119 is given a number between 1 and NUM_FISHING_SPOTS inclusive.
+// The number is determined by counting the valid fishing spots left to right top to bottom.
+// The map is divided into three sections, with each section having a pre-counted number of
+// fishing spots to start from to avoid counting a large number of spots at the bottom of the map.
+// A spot is counted if it is surfable and not a waterfall.
+// This function is given the coordinates and section of a fishing spot and returns which number it is.
 static u16 GetFeebasFishingSpotId(s16 targetX, s16 targetY, u8 section)
 {
     u16 x, y;
@@ -100,6 +108,7 @@ static bool8 CheckFeebas(void)
         x -= MAP_OFFSET;
         y -= MAP_OFFSET;
 
+        // Get which third of the map the fishing spot is in
         if (y >= sRoute119WaterTileData[3 * 0 + 0] && y <= sRoute119WaterTileData[3 * 0 + 1])
             route119Section = 0;
         if (y >= sRoute119WaterTileData[3 * 1 + 0] && y <= sRoute119WaterTileData[3 * 1 + 1])
@@ -107,18 +116,28 @@ static bool8 CheckFeebas(void)
         if (y >= sRoute119WaterTileData[3 * 2 + 0] && y <= sRoute119WaterTileData[3 * 2 + 1])
             route119Section = 2;
 
-        if (Random() % 100 > 49) //50% chance of encountering Feebas
+        // 50% chance of encountering Feebas (assuming this is a Feebas spot)
+        if (Random() % 100 > 49)
             return FALSE;
 
         FeebasSeedRng(gSaveBlock1.dewfordTrends[0].rand);
+
+        // Assign each Feebas spot to a random fishing spot.
+        // Randomness is fixed depending on the seed above.
         for (i = 0; i != NUM_FEEBAS_SPOTS;)
         {
             feebasSpots[i] = FeebasRandom() % NUM_FISHING_SPOTS;
             if (feebasSpots[i] == 0)
                 feebasSpots[i] = NUM_FISHING_SPOTS;
+
+            // < 1 below is a pointless check, it will never be TRUE.
+            // Spots 1-3 at (9,7), (7,13), and (15,16) have collision set.
+            // The first eligible Feebas spot is spot 4 at (18,18).
             if (feebasSpots[i] < 1 || feebasSpots[i] >= 4)
                 i++;
         }
+
+        // Check whether the tile in front of the player is a Feebas spot.
         spotId = GetFeebasFishingSpotId(x, y, route119Section);
         for (i = 0; i < NUM_FEEBAS_SPOTS; i++)
         {
@@ -153,6 +172,7 @@ u16 FeebasDebug_GetTrueNumberOfWaterTilesInMapThird(u8 section)
 }
 #endif
 
+// NUM_LAND_MONS_ENCOUNTER_SLOTS
 static u8 ChooseWildMonIndex_Land(void)
 {
     u8 rand = Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
@@ -183,6 +203,7 @@ static u8 ChooseWildMonIndex_Land(void)
         return 11;
 }
 
+// NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS / NUM_WATER_MONS_ENCOUNTER_SLOTS
 static u8 ChooseWildMonIndex_WaterRock(void)
 {
     u8 rand = Random() % ENCOUNTER_CHANCE_WATER_MONS_TOTAL;
@@ -199,6 +220,7 @@ static u8 ChooseWildMonIndex_WaterRock(void)
         return 4;
 }
 
+// NUM_FISHING_MONS_ENCOUNTER_SLOTS
 static u8 ChooseWildMonIndex_Fishing(u8 rod)
 {
     u8 wildMonIndex = 0;
@@ -244,7 +266,7 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon)
     u8 range;
     u8 rand;
 
-    //Make sure minimum level is less than maximum level
+    // Make sure minimum level does not exceed maximum level
     if (wildPokemon->maxLevel >= wildPokemon->minLevel)
     {
         min = wildPokemon->minLevel;
@@ -267,9 +289,10 @@ static u16 GetCurrentMapWildMonHeaderId(void)
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
     {
         if (gWildMonHeaders[i].mapGroup == gSaveBlock1.location.mapGroup &&
-        gWildMonHeaders[i].mapNum == gSaveBlock1.location.mapNum)
+            gWildMonHeaders[i].mapNum == gSaveBlock1.location.mapNum)
             return i;
     }
+
     return HEADER_NONE;
 }
 
@@ -305,6 +328,8 @@ static u8 PickWildMonNature(void)
             }
         }
     }
+
+    // random nature
     return Random() % NUM_NATURES;
 }
 
@@ -358,6 +383,7 @@ static bool8 SetUpMassOutbreakEncounter(bool8 checkRepel)
     CreateWildMon(gSaveBlock1.outbreakPokemonSpecies, gSaveBlock1.outbreakPokemonLevel);
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(&gEnemyParty[0], gSaveBlock1.outbreakPokemonMoves[i], i);
+
     return TRUE;
 }
 
@@ -399,6 +425,7 @@ u16 Debug_CountWildEncounterOddsHits(u16 attempts)
 }
 #endif
 
+// Returns true if it will try to create a wild encounter.
 static bool8 WildEncounterCheck(u32 encounterRate, bool8 ignoreAbility)
 {
     encounterRate *= 16;
@@ -420,6 +447,8 @@ static bool8 WildEncounterCheck(u32 encounterRate, bool8 ignoreAbility)
     return EncounterOddsCheck(encounterRate);
 }
 
+// When you first step on a different type of metatile, there's a 40% chance it
+// skips the wild encounter check entirely.
 static bool8 AllowWildCheckOnNewMetatile(void)
 {
     if (Random() % 100 >= 60)
@@ -605,9 +634,7 @@ void FishingWildEncounter(u8 rod)
     }
     else
     {
-        species = GenerateFishingWildMon(
-          gWildMonHeaders[GetCurrentMapWildMonHeaderId()].fishingMonsInfo,
-          rod);
+        species = GenerateFishingWildMon(gWildMonHeaders[GetCurrentMapWildMonHeaderId()].fishingMonsInfo, rod);
     }
     IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
     SetPokemonAnglerSpecies(species);
@@ -716,7 +743,7 @@ static void ApplyFluteEncounterRateMod(u32 *encRate)
 
 static void ApplyCleanseTagEncounterRateMod(u32 *encRate)
 {
-    // UB: Too few arguments for function 'GetMonData'
+    // UB: Without UBFIX, the two-argument GetMonData2 aliases the three-argument GetMonData3.
     if (GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM) == ITEM_CLEANSE_TAG)
         *encRate = *encRate * 2 / 3;
 }
