@@ -7,38 +7,38 @@
 #include "trig.h"
 #include "constants/battle.h"
 
-extern const struct SpriteTemplate gBasicHitSplatSpriteTemplate;
-
-static void AnimUnusedHumanoidFoot(struct Sprite *sprite);
-static void AnimSlideHandOrFootToTarget(struct Sprite *sprite);
-static void AnimJumpKick(struct Sprite *sprite);
-static void AnimBasicFistOrFoot(struct Sprite *sprite);
-static void AnimFistOrFootRandomPos(struct Sprite *sprite);
-static void AnimFistOrFootRandomPos_Step(struct Sprite *sprite);
-static void AnimCrossChopHand(struct Sprite *sprite);
-static void AnimCrossChopHand_Step(struct Sprite *sprite);
-static void AnimSlidingKick(struct Sprite *sprite);
-static void AnimSlidingKick_Step(struct Sprite *sprite);
-static void AnimSpinningKickOrPunch(struct Sprite *sprite);
-static void AnimStompFoot(struct Sprite *sprite);
-static void AnimStompFoot_Step(struct Sprite *sprite);
-static void AnimStompFoot_End(struct Sprite *sprite);
-static void AnimDizzyPunchDuck(struct Sprite *sprite);
-static void AnimBrickBreakWall(struct Sprite *sprite);
-static void AnimBrickBreakWall_Step(struct Sprite *sprite);
-static void AnimBrickBreakWallShard(struct Sprite *sprite);
-static void AnimBrickBreakWallShard_Step(struct Sprite *sprite);
-static void AnimSuperpowerOrb(struct Sprite *sprite);
-static void AnimSuperpowerOrb_Step(struct Sprite *sprite);
-static void AnimSuperpowerRock(struct Sprite *sprite);
-static void AnimSuperpowerRock_Step1(struct Sprite *sprite);
-static void AnimSuperpowerRock_Step2(struct Sprite *sprite);
-static void AnimSuperpowerFireball(struct Sprite *sprite);
-static void AnimArmThrustHit(struct Sprite *sprite);
+static void AnimUnusedHumanoidFoot(struct Sprite *);
+static void AnimSlideHandOrFootToTarget(struct Sprite *);
+static void AnimJumpKick(struct Sprite *);
+static void AnimBasicFistOrFoot(struct Sprite *);
+static void AnimFistOrFootRandomPos(struct Sprite *);
+static void AnimFistOrFootRandomPos_Step(struct Sprite *);
+static void AnimCrossChopHand(struct Sprite *);
+static void AnimCrossChopHand_Step(struct Sprite *);
+static void AnimSlidingKick(struct Sprite *);
+static void AnimSlidingKick_Step(struct Sprite *);
+static void AnimSpinningKickOrPunch(struct Sprite *);
+static void AnimStompFoot(struct Sprite *);
+static void AnimStompFoot_Step(struct Sprite *);
+static void AnimStompFoot_End(struct Sprite *);
+static void AnimDizzyPunchDuck(struct Sprite *);
+static void AnimBrickBreakWall(struct Sprite *);
+static void AnimBrickBreakWall_Step(struct Sprite *);
+static void AnimBrickBreakWallShard(struct Sprite *);
+static void AnimBrickBreakWallShard_Step(struct Sprite *);
+static void AnimSuperpowerOrb(struct Sprite *);
+static void AnimSuperpowerOrb_Step(struct Sprite *);
+static void AnimSuperpowerRock(struct Sprite *);
+static void AnimSuperpowerRock_Step1(struct Sprite *);
+static void AnimSuperpowerRock_Step2(struct Sprite *);
+static void AnimSuperpowerFireball(struct Sprite *);
+static void AnimArmThrustHit(struct Sprite *);
 static void AnimArmThrustHit_Step(struct Sprite *sprite);
-static void AnimRevengeScratch(struct Sprite *sprite);
-static void AnimFocusPunchFist(struct Sprite *sprite);
-static void AnimSpinningKickOrPunchFinish(struct Sprite *sprite);
+static void AnimRevengeScratch(struct Sprite *);
+static void AnimFocusPunchFist(struct Sprite *);
+static void AnimSpinningKickOrPunchFinish(struct Sprite *);
+
+extern const struct SpriteTemplate gBasicHitSplatSpriteTemplate;
 
 // Unused
 static const struct SpriteTemplate sUnusedHumanoidFootSpriteTemplate =
@@ -169,6 +169,7 @@ static const union AffineAnimCmd *const sAffineAnims_SpinningHandOrFoot[] =
     sAffineAnim_SpinningHandOrFoot,
 };
 
+// Blaze Kick / Meteor Mash
 const struct SpriteTemplate gSpinningHandOrFootSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HANDS_AND_FEET,
@@ -564,6 +565,7 @@ static void AnimCrossChopHand_Step(struct Sprite *sprite)
     }
 }
 
+// Rolling Kick / Low Kick
 static void AnimSlidingKick(struct Sprite *sprite)
 {
     if (BATTLE_PARTNER(gBattleAnimAttacker) == gBattleAnimTarget && GetBattlerPosition(gBattleAnimTarget) < B_POSITION_PLAYER_RIGHT)
@@ -685,6 +687,7 @@ static void AnimDizzyPunchDuck(struct Sprite *sprite)
     }
 }
 
+// The wall that appears when Brick Break is going to shatter the target's defensive wall
 static void AnimBrickBreakWall(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
@@ -738,6 +741,7 @@ static void AnimBrickBreakWall_Step(struct Sprite *sprite)
     }
 }
 
+// Piece of shattered defensive wall flies off. Used by Brick Break when the target has a defensive wall
 static void AnimBrickBreakWallShard(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
@@ -828,6 +832,7 @@ static void AnimSuperpowerOrb_Step(struct Sprite *sprite)
     }
 }
 
+// Floating rock that flies off to hit the target. Used by Superpower
 static void AnimSuperpowerRock(struct Sprite *sprite)
 {
     sprite->x = gBattleAnimArgs[0];
@@ -977,17 +982,15 @@ static void AnimRevengeScratch(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
+// Fist shrinks toward target and shakes
 static void AnimFocusPunchFist(struct Sprite *sprite)
 {
     if (sprite->affineAnimEnded)
     {
         sprite->data[1] = (sprite->data[1] + 40) & 0xFF;
         sprite->x2 = Sin(sprite->data[1], 2);
-
         if (++sprite->data[0] > 40)
-        {
             DestroyAnimSprite(sprite);
-        }
     }
 }
 
@@ -1020,7 +1023,6 @@ void AnimTask_MoveSkyUppercutBg(u8 taskId)
         gBattle_BG3_X -= task->data[9] >> 8;
 
     gBattle_BG3_Y += task->data[10] >> 8;
-
     task->data[9] &= 0xFF;
     task->data[10] &= 0xFF;
 
