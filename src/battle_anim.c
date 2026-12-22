@@ -1,55 +1,30 @@
 #include "global.h"
-#include "battle_anim.h"
 #include "battle.h"
+#include "battle_anim.h"
 #include "battle_interface.h"
 #include "contest.h"
 #include "decompress.h"
-#include "m4a.h"
+#include "graphics.h"
 #include "main.h"
+#include "m4a.h"
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "ewram.h"
-#include "graphics.h"
 #include "constants/battle_anim.h"
 #include "constants/songs.h"
 
-#include "data/battle_anim.h"
+/*
+    This file handles the commands for the macros defined in
+    battle_anim_script.inc and used in battle_anim_scripts.s
+*/
 
 #define ANIM_SPRITE_INDEX_COUNT 8
-
-// sBattleAnimScriptPtr is a pointer to the next set of battle script commands.
-static EWRAM_DATA const u8 *sBattleAnimScriptPtr = NULL;
-static EWRAM_DATA const u8 *sBattleAnimScriptRetAddr = NULL;
-EWRAM_DATA void (*gAnimScriptCallback)(void) = NULL;
-static EWRAM_DATA s8 sAnimFramesToWait = 0;
-EWRAM_DATA bool8 gAnimScriptActive = FALSE;
-EWRAM_DATA u8 gAnimVisualTaskCount = 0;
-EWRAM_DATA u8 gAnimSoundTaskCount = 0;
-EWRAM_DATA struct DisableStruct *gAnimDisableStructPtr = NULL;
-EWRAM_DATA s32 gAnimMoveDmg = 0;
-EWRAM_DATA u16 gAnimMovePower = 0;
-EWRAM_DATA u8 gAnimFriendship = 0;
-EWRAM_DATA u16 gWeatherMoveAnim = 0;
-static EWRAM_DATA u8 sMonAnimTaskIdArray[2] = {0};
-EWRAM_DATA u8 gAnimMoveTurn = 0;
-static EWRAM_DATA u8 sAnimBackgroundFadeState = 0;
-EWRAM_DATA static u16 sAnimMoveIndex = 0; // set but unused.
-EWRAM_DATA u8 gBattleAnimAttacker = 0;
-EWRAM_DATA u8 gBattleAnimTarget = 0;
-EWRAM_DATA u16 gAnimBattlerSpecies[MAX_BATTLERS_COUNT] = {0};
-EWRAM_DATA u8 gAnimCustomPanning = 0; // some global pan variable
-
-COMMON_DATA u16 gSoundAnimFramesToWait = 0;
-COMMON_DATA s16 gBattleAnimArgs[ANIM_ARGS_COUNT] = {0};
-COMMON_DATA u16 gAnimSpriteIndexArray[ANIM_SPRITE_INDEX_COUNT] = {0};
-
 
 extern const u16 gMovesWithQuietBGM[];
 extern const u8 *const gBattleAnims_Moves[];
 
-static void RunAnimScriptCommand(void);
 static void Cmd_loadspritegfx(void);
 static void Cmd_unloadspritegfx(void);
 static void Cmd_createsprite(void);
@@ -61,15 +36,8 @@ static void Cmd_nop2(void);
 static void Cmd_end(void);
 static void Cmd_playse(void);
 static void Cmd_monbg(void);
-static void FlipBattlerBgTiles(void);
-static void Task_UpdateMonBg(u8 taskId);
 static void Cmd_clearmonbg(void);
-static void Task_ClearMonBg(u8 taskId);
-static void Cmd_monbg_static(void);
-static void Cmd_clearmonbg_static(void);
-static void Task_ClearMonBgStatic(u8 taskId);
 static void Cmd_setalpha(void);
-static void Cmd_setbldcnt(void);
 static void Cmd_blendoff(void);
 static void Cmd_call(void);
 static void Cmd_return(void);
@@ -78,10 +46,6 @@ static void Cmd_choosetwoturnanim(void);
 static void Cmd_jumpifmoveturn(void);
 static void Cmd_goto(void);
 static void Cmd_fadetobg(void);
-static void Cmd_fadetobgfromset(void);
-static void Task_FadeToBg(u8 taskId);
-static void LoadMoveBg(u16 bgId);
-static void LoadDefaultBg(void);
 static void Cmd_restorebg(void);
 static void Cmd_waitbgfadeout(void);
 static void Cmd_waitbgfadein(void);
@@ -89,17 +53,18 @@ static void Cmd_changebg(void);
 static void Cmd_playsewithpan(void);
 static void Cmd_setpan(void);
 static void Cmd_panse(void);
-static void Task_PanFromInitialToTarget(u8 taskId);
-static void Cmd_panse_adjustnone(void);
-static void Cmd_panse_adjustall(void);
 static void Cmd_loopsewithpan(void);
-static void Task_LoopAndPlaySE(u8 taskId);
 static void Cmd_waitplaysewithpan(void);
-static void Task_WaitAndPlaySE(u8 taskId);
+static void Cmd_setbldcnt(void);
 static void Cmd_createsoundtask(void);
 static void Cmd_waitsound(void);
 static void Cmd_jumpargeq(void);
+static void Cmd_monbg_static(void);
+static void Cmd_clearmonbg_static(void);
 static void Cmd_jumpifcontest(void);
+static void Cmd_fadetobgfromset(void);
+static void Cmd_panse_adjustnone(void);
+static void Cmd_panse_adjustall(void);
 static void Cmd_splitbgprio(void);
 static void Cmd_splitbgprio_all(void);
 static void Cmd_splitbgprio_foes(void);
@@ -108,6 +73,45 @@ static void Cmd_visible(void);
 static void Cmd_teamattack_moveback(void);
 static void Cmd_teamattack_movefwd(void);
 static void Cmd_stopsound(void);
+
+static void RunAnimScriptCommand(void);
+static void Task_UpdateMonBg(u8 taskId);
+static void FlipBattlerBgTiles(void);
+static void Task_ClearMonBg(u8 taskId);
+static void Task_ClearMonBgStatic(u8 taskId);
+static void Task_FadeToBg(u8 taskId);
+static void Task_PanFromInitialToTarget(u8 taskId);
+static void Task_LoopAndPlaySE(u8 taskId);
+static void Task_WaitAndPlaySE(u8 taskId);
+static void LoadDefaultBg(void);
+static void LoadMoveBg(u16 bgId);
+
+EWRAM_DATA static const u8 *sBattleAnimScriptPtr = NULL;
+EWRAM_DATA static const u8 *sBattleAnimScriptRetAddr = NULL;
+EWRAM_DATA void (*gAnimScriptCallback)(void) = NULL;
+EWRAM_DATA static s8 sAnimFramesToWait = 0;
+EWRAM_DATA bool8 gAnimScriptActive = FALSE;
+EWRAM_DATA u8 gAnimVisualTaskCount = 0;
+EWRAM_DATA u8 gAnimSoundTaskCount = 0;
+EWRAM_DATA struct DisableStruct *gAnimDisableStructPtr = NULL;
+EWRAM_DATA s32 gAnimMoveDmg = 0;
+EWRAM_DATA u16 gAnimMovePower = 0;
+EWRAM_DATA u8 gAnimFriendship = 0;
+EWRAM_DATA u16 gWeatherMoveAnim = 0;
+EWRAM_DATA static u8 sMonAnimTaskIdArray[2] = {0};
+EWRAM_DATA u8 gAnimMoveTurn = 0;
+EWRAM_DATA static u8 sAnimBackgroundFadeState = 0;
+EWRAM_DATA static u16 sAnimMoveIndex = 0; // Set but unused.
+EWRAM_DATA u8 gBattleAnimAttacker = 0;
+EWRAM_DATA u8 gBattleAnimTarget = 0;
+EWRAM_DATA u16 gAnimBattlerSpecies[MAX_BATTLERS_COUNT] = {0};
+EWRAM_DATA u8 gAnimCustomPanning = 0;
+
+COMMON_DATA u16 gSoundAnimFramesToWait = 0;
+COMMON_DATA s16 gBattleAnimArgs[ANIM_ARGS_COUNT] = {0};
+COMMON_DATA u16 gAnimSpriteIndexArray[ANIM_SPRITE_INDEX_COUNT] = {0};
+
+#include "data/battle_anim.h"
 
 static void (*const sScriptCmdTable[])(void) =
 {
@@ -174,11 +178,11 @@ void ClearBattleAnimationVars(void)
     gAnimMovePower = 0;
     gAnimFriendship = 0;
 
-    // clear index array.
+    // Clear index array.
     for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
         gAnimSpriteIndexArray[i] = 0xFFFF;
 
-    // clear anim args.
+    // Clear anim args.
     for (i = 0; i < ANIM_ARGS_COUNT; i++)
         gBattleAnimArgs[i] = 0;
 
@@ -357,8 +361,8 @@ static void Cmd_unloadspritegfx(void)
 }
 
 // Creates a sprite from the given sprite template.
-// arg0: SpriteTemplate
-// arg1: s16[] gBattleAnimArgs
+// The packed battler and subpriority byte follows the template pointer,
+// then the argument count and the 16-bit values for gBattleAnimArgs.
 static void Cmd_createsprite(void)
 {
     s32 i;
@@ -410,8 +414,7 @@ static void Cmd_createsprite(void)
 }
 
 // Initializes an animation task.
-// arg0: AnimTask function
-// arg1: s16[] arguments
+// The task function is followed by its priority, argument count and 16-bit arguments.
 static void Cmd_createvisualtask(void)
 {
     TaskFunc taskFunc;
@@ -476,14 +479,12 @@ static void Cmd_nop2(void)
 {
 }
 
-// Marks the end of an animation. Finishes the anims, tasks, and sound effects.
-// started during an animaiton.
 static void Cmd_end(void)
 {
     s32 i;
     bool32 continuousAnim = FALSE;
 
-    // keep waiting as long as there is animations to be done.
+    // Keep waiting as long as there are animations to be done.
     if (gAnimVisualTaskCount != 0 || gAnimSoundTaskCount != 0
      || sMonAnimTaskIdArray[0] != TASK_NONE || sMonAnimTaskIdArray[1] != TASK_NONE)
     {
@@ -492,10 +493,10 @@ static void Cmd_end(void)
         return;
     }
 
-    // finish the sound effects.
+    // Finish the sound effects.
     if (IsSEPlaying())
     {
-        if (++gSoundAnimFramesToWait <= 90) // wait 90 frames, then halt the sound effect.
+        if (++gSoundAnimFramesToWait <= 90) // Wait 90 frames, then halt the sound effect.
         {
             sAnimFramesToWait = 1;
             return;
@@ -507,7 +508,7 @@ static void Cmd_end(void)
         }
     }
 
-    // the SE has halted, so set the SE Frame Counter to 0 and continue.
+    // The SE has halted, so set the SE Frame Counter to 0 and continue.
     gSoundAnimFramesToWait = 0;
 
     for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
@@ -520,7 +521,7 @@ static void Cmd_end(void)
         }
     }
 
-    if (!continuousAnim) // may have been used for debug?
+    if (!continuousAnim) // May have been used for debug?
     {
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
         if (!IsContest())
@@ -541,6 +542,7 @@ static void Cmd_playse(void)
     sBattleAnimScriptPtr += 2;
 }
 
+// Task data for Task_UpdateMonBg
 #define t2_SpriteId  data[0]
 #define t2_SpriteX   data[1]
 #define t2_SpriteY   data[2]
@@ -549,8 +551,6 @@ static void Cmd_playse(void)
 #define t2_InBg2     data[5]
 #define t2_BattlerId data[6]
 
-// 
-// arg0: battler
 static void Cmd_monbg(void)
 {
     u8 animBattler;
@@ -572,6 +572,7 @@ static void Cmd_monbg(void)
     else
         battler = gBattleAnimTarget;
 
+    // Move designated battler to background
     if (IsBattlerSpriteVisible(battler))
     {
         position = GetBattlerPosition(battler);
@@ -599,9 +600,9 @@ static void Cmd_monbg(void)
         gTasks[taskId].t2_InBg2 = toBG_2;
         gTasks[taskId].t2_BattlerId = battler;
         sMonAnimTaskIdArray[0] = taskId;
-
     }
 
+    // Move battler's partner to background
     battler ^= BIT_FLANK;
     if (animBattler >= ANIM_ATK_PARTNER && IsBattlerSpriteVisible(battler))
     {
@@ -647,7 +648,7 @@ bool8 IsBattlerSpriteVisible(u8 battler)
     if (!IsBattlerSpritePresent(battler))
         return FALSE;
     if (IsContest())
-        return TRUE; // this line wont ever be reached.
+        return TRUE; // This line won't ever be reached.
     if (!gBattleSpriteInfo[battler].invisible || !gSprites[gBattlerSpriteIds[battler]].invisible)
         return TRUE;
 
@@ -889,6 +890,7 @@ static void Task_ClearMonBg(u8 taskId)
     }
 }
 
+// Keep the sprites visible and do not create Task_UpdateMonBg.
 static void Cmd_monbg_static(void)
 {
     u8 animBattlerId;
@@ -1022,8 +1024,7 @@ static void Cmd_blendoff(void)
     REG_BLDALPHA = 0;
 }
 
-// Calls another animation by resetting sBattleAnimScriptPtr.
-// arg0: Function
+// Save the return address and jump to the animation script.
 static void Cmd_call(void)
 {
     sBattleAnimScriptPtr++;
@@ -1031,13 +1032,13 @@ static void Cmd_call(void)
     sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
 }
 
-// Returns to the function that called this.
+// Resume the calling animation script.
 static void Cmd_return(void)
 {
     sBattleAnimScriptPtr = sBattleAnimScriptRetAddr;
 }
 
-// Sets a value into gBattleAnimArgs[8]
+// Sets gBattleAnimArgs[argId].
 // arg0: index / arg number
 // arg1: value to set
 static void Cmd_setarg(void)
@@ -1094,6 +1095,7 @@ static void Cmd_goto(void)
     sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
 }
 
+// This also returns TRUE in the field. Use it only in a battle or contest context.
 bool8 IsContest(void)
 {
     if (!gMain.inBattle)
@@ -1225,7 +1227,7 @@ static void Cmd_restorebg(void)
 #undef tBackgroundId
 #undef tState
 
-// Wait for background image fade out to compete.
+// Wait for background image fade out to complete.
 static void Cmd_waitbgfadeout(void)
 {
     if (sAnimBackgroundFadeState == 2)
@@ -1239,7 +1241,7 @@ static void Cmd_waitbgfadeout(void)
     }
 }
 
-// Wait for background image fade in to compete.
+// Wait for background image fade in to complete.
 static void Cmd_waitbgfadein(void)
 {
     if (sAnimBackgroundFadeState == 0)
@@ -1385,7 +1387,7 @@ static void Cmd_panse(void)
     sBattleAnimScriptPtr++;
     songNum = T1_READ_16(sBattleAnimScriptPtr);
     currentPanArg = T1_READ_8(sBattleAnimScriptPtr + 2);
-    incrementPan = T1_READ_8(sBattleAnimScriptPtr + 3);
+    incrementPan = T1_READ_8(sBattleAnimScriptPtr + 3); // targetPan, var is re-used
     incrementPanArg = T1_READ_8(sBattleAnimScriptPtr + 4);
     framesToWait = T1_READ_8(sBattleAnimScriptPtr + 5);
 
@@ -1421,18 +1423,18 @@ void Task_PanFromInitialToTarget(u8 taskId)
         pan = currentPan + incrementPan;
         gTasks[taskId].tCurrentPan = pan;
 
-        if (incrementPan == 0) // If we're not incrementing, just cancel the task immediately
+        if (incrementPan == 0) // If we're not incrementing, just cancel the task immediately.
         {
             destroyTask = TRUE;
         }
-        else if (initialPanning < targetPanning) // Panning increasing
+        else if (initialPanning < targetPanning) // Panning increasing.
         {
-            if (pan >= targetPanning) // Target reached
+            if (pan >= targetPanning) // Target reached.
                 destroyTask = TRUE;
         }
-        else // Panning decreasing
+        else // Panning decreasing.
         {
-            if (pan <= targetPanning) // Target reached
+            if (pan <= targetPanning) // Target reached.
                 destroyTask = TRUE;
         }
 
@@ -1612,8 +1614,7 @@ static void Task_WaitAndPlaySE(u8 taskId)
 #undef tFramesToWait
 
 // Creates a sound task.
-// arg0: sound task function
-// arg1: s16[] gBattleAnimArgs
+// The task function is followed by the argument count and 16-bit arguments.
 static void Cmd_createsoundtask(void)
 {
     TaskFunc func;
@@ -1734,6 +1735,8 @@ static void Cmd_splitbgprio_foes(void)
 
     wantedBattler = T1_READ_8(sBattleAnimScriptPtr + 1);
     sBattleAnimScriptPtr += 2;
+
+    // Apply only if attacking the opposing side
     if (GetBattlerSide(gBattleAnimAttacker) != GetBattlerSide(gBattleAnimTarget))
     {
         if (wantedBattler != ANIM_ATTACKER)
@@ -1749,8 +1752,7 @@ static void Cmd_splitbgprio_foes(void)
     }
 }
 
-// Sets sprite to be invisible.
-// arg0: battler sprite ID
+// Hide the selected animation battler.
 static void Cmd_invisible(void)
 {
     u8 spriteId;
@@ -1762,8 +1764,7 @@ static void Cmd_invisible(void)
     sBattleAnimScriptPtr += 2;
 }
 
-// Sets aprite to be visible.
-// arg0: battler sprite ID
+// Show the selected animation battler.
 static void Cmd_visible(void)
 {
     u8 spriteId;
@@ -1783,6 +1784,8 @@ static void Cmd_teamattack_moveback(void)
 
     wantedBattler = T1_READ_8(sBattleAnimScriptPtr + 1);
     sBattleAnimScriptPtr += 2;
+
+    // Apply to double battles when attacking own side
     if (!IsContest() && IsDoubleBattle()
      && GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
     {
@@ -1815,8 +1818,10 @@ static void Cmd_teamattack_movefwd(void)
     u8 priorityRank;
     u8 spriteId;
 
-    wantedBattler = T1_READ_8(sBattleAnimScriptPtr  + 1);
+    wantedBattler = T1_READ_8(sBattleAnimScriptPtr + 1);
     sBattleAnimScriptPtr += 2;
+
+    // Apply to double battles when attacking own side
     if (!IsContest() && IsDoubleBattle()
      && GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
     {
