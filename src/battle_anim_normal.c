@@ -1,20 +1,12 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "contest.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_internal.h"
-#include "graphics.h"
-#include "util.h"
-#include "decompress.h"
-#include "ewram.h"
 #include "palette.h"
 #include "random.h"
-#include "sound.h"
 #include "task.h"
 #include "trig.h"
-#include "constants/battle.h"
-#include "constants/songs.h"
+#include "constants/rgb.h"
 
 static void AnimConfusionDuck(struct Sprite *);
 static void AnimSimplePaletteBlend(struct Sprite *);
@@ -115,6 +107,7 @@ static const union AnimCmd *const sAnims_CirclingSparkle[] =
     sAnim_CirclingSparkle,
 };
 
+// Unused
 static const struct SpriteTemplate sCirclingSparkleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_4,
@@ -260,16 +253,11 @@ const struct SpriteTemplate gPersistHitSplatSpriteTemplate =
     .callback = AnimHitSplatPersistent,
 };
 
-
 // Moves a spinning duck around the mon's head.
-// arg 0: initial x pixel offset
-// arg 1: initial y pixel offset
-// arg 2: initial wave offset
-// arg 3: wave period (higher means faster wave)
-// arg 4: duration
 static void AnimConfusionDuck(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, waveOffset, wavePeriod, duration);
+
     sprite->x += cmd->x;
     sprite->y += cmd->y;
     sprite->data[0] = cmd->waveOffset;
@@ -305,15 +293,11 @@ static void AnimConfusionDuck_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
-// Performs a simple color blend on a specified sprite.
-// arg 0: palette selector
-// arg 1: delay
-// arg 2: start blend amount
-// arg 3: end blend amount
-// arg 4: blend color
+// Blends the selected background and sprite palettes.
 static void AnimSimplePaletteBlend(struct Sprite *sprite)
 {
     CMD_ARGS(selector, delay, initialBlendY, targetBlendY, color);
+
     u32 selectedPalettes = UnpackSelectedBattlePalettes(cmd->selector);
     BeginNormalPaletteFade(selectedPalettes, cmd->delay, cmd->initialBlendY, cmd->targetBlendY, cmd->color);
     sprite->invisible = TRUE;
@@ -322,13 +306,13 @@ static void AnimSimplePaletteBlend(struct Sprite *sprite)
 
 // Unpacks a bitfield and returns a bitmask of its selected palettes.
 // Bits 0-6 of the selector parameter result in the following palettes being selected:
-//   0: F_PAL_BG, battle background palettes (BG palettes 1, 2, and 3)
+//   0: F_PAL_BG, battle background palettes (BG palettes 1, 2, and 3, or only 1 in Contest)
 //   1: F_PAL_ATTACKER, gBattleAnimAttacker OBJ palette
 //   2: F_PAL_TARGET, gBattleAnimTarget OBJ palette
 //   3: F_PAL_ATK_PARTNER, gBattleAnimAttacker partner OBJ palette
 //   4: F_PAL_DEF_PARTNER, gBattleAnimTarget partner OBJ palette
-//   5: F_PAL_ANIM_1, BG palette 8 (14 in contests)
-//   6: F_PAL_ANIM_2, BG palette 9
+//   5: F_PAL_ANIM_1, BG palette 8 (or 14, if in Contest)
+//   6: F_PAL_ANIM_2, BG palette 9 (ignored in Contest)
 u32 UnpackSelectedBattlePalettes(s16 selector)
 {
     bool8 battleBackground = selector & F_PAL_BG;
@@ -359,6 +343,7 @@ static void AnimSimplePaletteBlend_Step(struct Sprite *sprite)
 static void AnimComplexPaletteBlend(struct Sprite *sprite)
 {
     CMD_ARGS(selector, delay, numBlends, color1, blendY1, color2, blendY2);
+
     u32 selectedPalettes;
 
     sprite->sTimer = cmd->delay;
@@ -430,6 +415,7 @@ static void AnimComplexPaletteBlend_Step2(struct Sprite *sprite)
 static void AnimCirclingSparkle(struct Sprite *sprite)
 {
     CMD_ARGS(x, y);
+
     sprite->x += cmd->x;
     sprite->y += cmd->y;
     sprite->data[0] = 0;
@@ -443,6 +429,7 @@ static void AnimCirclingSparkle(struct Sprite *sprite)
     sprite->callback(sprite);
 }
 
+// Task data for AnimTask_BlendColorCycle and AnimTask_BlendColorCycleByTag
 #define tPalSelector   data[0]  // AnimTask_BlendColorCycle
 #define tPalTag        data[0]  // AnimTask_BlendColorCycleByTag
 #define tDelay         data[1]
@@ -452,9 +439,12 @@ static void AnimCirclingSparkle(struct Sprite *sprite)
 #define tBlendColor    data[5]
 #define tRestoreBlend  data[8]
 
+// Blends mon/screen to designated color or back alternately tNumBlends times
+// Many uses of this task only set a tNumBlends of 2, which has the effect of blending to a color and back once
 void AnimTask_BlendColorCycle(u8 taskId)
 {
     CMD_ARGS(selector, delay, numBlends, initialBlendY, targetBlendY, color);
+
     gTasks[taskId].tPalSelector = cmd->selector;
     gTasks[taskId].tDelay = cmd->delay;
     gTasks[taskId].tNumBlends = cmd->numBlends;
@@ -487,13 +477,15 @@ static void AnimTask_BlendColorCycleLoop(u8 taskId)
     {
         if (gTasks[taskId].tNumBlends > 0)
         {
-            if (gTasks[taskId].tRestoreBlend == 0)
+            if (!gTasks[taskId].tRestoreBlend)
             {
+                // Blend to designated color
                 startBlendAmount = gTasks[taskId].tInitialBlendY;
                 targetBlendAmount = gTasks[taskId].tTargetBlendY;
             }
             else
             {
+                // Blend back toward the initial blend amount
                 startBlendAmount = gTasks[taskId].tTargetBlendY;
                 targetBlendAmount = gTasks[taskId].tInitialBlendY;
             }
@@ -510,9 +502,11 @@ static void AnimTask_BlendColorCycleLoop(u8 taskId)
     }
 }
 
+// See AnimTask_BlendColorCycle. Same, but selects palette by ANIM_TAG_*
 void AnimTask_BlendColorCycleByTag(u8 taskId)
 {
     CMD_ARGS(tag, delay, numBlends, initialBlendY, targetBlendY, color);
+
     gTasks[taskId].tPalTag = cmd->tag;
     gTasks[taskId].tDelay = cmd->delay;
     gTasks[taskId].tNumBlends = cmd->numBlends;
@@ -520,6 +514,7 @@ void AnimTask_BlendColorCycleByTag(u8 taskId)
     gTasks[taskId].tTargetBlendY = cmd->targetBlendY;
     gTasks[taskId].tBlendColor = cmd->color;
     gTasks[taskId].tRestoreBlend = FALSE;
+
     BlendColorCycleByTag(taskId, 0, gTasks[taskId].tTargetBlendY);
     gTasks[taskId].func = AnimTask_BlendColorCycleByTagLoop;
 }
@@ -545,13 +540,15 @@ static void AnimTask_BlendColorCycleByTagLoop(u8 taskId)
     {
         if (gTasks[taskId].tNumBlends > 0)
         {
-            if (gTasks[taskId].tRestoreBlend == 0)
+            if (!gTasks[taskId].tRestoreBlend)
             {
+                // Blend to designated color
                 startBlendAmount = gTasks[taskId].tInitialBlendY;
                 targetBlendAmount = gTasks[taskId].tTargetBlendY;
             }
             else
             {
+                // Blend back toward the initial blend amount
                 startBlendAmount = gTasks[taskId].tTargetBlendY;
                 targetBlendAmount = gTasks[taskId].tInitialBlendY;
             }
@@ -577,6 +574,7 @@ static void AnimTask_BlendColorCycleByTagLoop(u8 taskId)
 #undef tBlendColor
 #undef tRestoreBlend
 
+// Flashes the specified anim tag with given color. Used e.g. to flash the particles red in Hyper Beam
 #define tTimer     data[0]
 #define tDelay     data[1]
 #define tNumBlends data[2]
@@ -585,10 +583,10 @@ static void AnimTask_BlendColorCycleByTagLoop(u8 taskId)
 #define tColor2    data[5]
 #define tBlendY2   data[6]
 #define tAnimTag   data[7]
-
 void AnimTask_FlashAnimTagWithColor(u8 taskId)
 {
     CMD_ARGS(tag, delay, numBlends, color1, blendY1, color2, blendY2);
+
     u8 paletteIndex;
 
     gTasks[taskId].tTimer = cmd->delay;
@@ -679,6 +677,7 @@ static void AnimTask_FlashAnimTagWithColor_Step2(u8 taskId)
 void AnimTask_InvertScreenColor(u8 taskId)
 {
     CMD_ARGS(flagsScenery, flagsAttacker, flagsTarget);
+
     u32 selectedPalettes = 0;
     u8 attackerBattler = gBattleAnimAttacker;
     u8 targetBattler = gBattleAnimTarget;
@@ -696,6 +695,7 @@ void AnimTask_InvertScreenColor(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
+// No battle animation script calls tint_palettes.
 #define tTimer         data[0]
 #define tLength        data[1]
 #define tFlagsScenery  data[2]
@@ -704,10 +704,10 @@ void AnimTask_InvertScreenColor(u8 taskId)
 #define tColorR        data[5]
 #define tColorG        data[6]
 #define tColorB        data[7]
-
 void AnimTask_TintPalettes(u8 taskId)
 {
     CMD_ARGS(flagsScenery, flagsAttacker, flagsTarget, duration, r, g, b);
+
     u8 attackerBattler;
     u8 targetBattler;
     u8 paletteIndex;
@@ -731,17 +731,17 @@ void AnimTask_TintPalettes(u8 taskId)
     if (gTasks[taskId].tFlagsScenery & (1 << 8))
         selectedPalettes = PALETTES_BG;
 
-    if (gTasks[taskId].tFlagsScenery & 0x1)
+    if (gTasks[taskId].tFlagsScenery & 1)
     {
         paletteIndex = IndexOfSpritePaletteTag(gSprites[gHealthboxSpriteIds[attackerBattler]].template->paletteTag);
-        selectedPalettes |= ((1 << paletteIndex) << 16);
+        selectedPalettes |= (1 << paletteIndex) << 16;
     }
-    
+
     if (gTasks[taskId].tFlagsAttacker & (1 << 8))
-        selectedPalettes |= ((1 << attackerBattler) << 16);
+        selectedPalettes |= (1 << attackerBattler) << 16;
 
     if (gTasks[taskId].tFlagsTarget & (1 << 8))
-        selectedPalettes |= ((1 << targetBattler) << 16);
+        selectedPalettes |= (1 << targetBattler) << 16;
 
     TintPlttBuffer(selectedPalettes, gTasks[taskId].tColorR, gTasks[taskId].tColorG, gTasks[taskId].tColorB);
     if (gTasks[taskId].tTimer == gTasks[taskId].tLength)
@@ -750,7 +750,6 @@ void AnimTask_TintPalettes(u8 taskId)
         DestroyAnimVisualTask(taskId);
     }
 }
-
 #undef tTimer
 #undef tLength
 #undef tFlagsScenery
@@ -852,7 +851,9 @@ static void AnimShakeMonOrBattlePlatforms_Step(struct Sprite *sprite)
 
 static void AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled(void)
 {
-    CMD_ARGS(velocity, shakeDuration, duration, type, battlerSelector);
+    // Matches AnimShakeMonOrBattlePlatforms.
+    CMD_ARGS(velocity, shakeTimer, shakeDuration, type, battlerSelector);
+
     gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].coordOffsetEnabled = FALSE;
     gSprites[gBattlerSpriteIds[gBattleAnimTarget]].coordOffsetEnabled = FALSE;
 
@@ -879,15 +880,18 @@ static void AnimShakeMonOrBattlePlatforms_UpdateCoordOffsetEnabled(void)
 #undef sShakePtrLo
 #undef sShakePtrHi
 
+// Task data for AnimTask_ShakeBattlePlatforms
 #define tXOffset     data[0]
 #define tYOffset     data[1]
 #define tNumShakes   data[2]
 #define tTimer       data[3]
 #define tShakeDelay  data[8]
 
+// X alternates between opposite offsets. Y starts at yOffset, then alternates between -yOffset and 0.
 void AnimTask_ShakeBattlePlatforms(u8 taskId)
 {
     CMD_ARGS(xOffset, yOffset, shakes, delay);
+
     gTasks[taskId].tXOffset = cmd->xOffset;
     gTasks[taskId].tYOffset = cmd->yOffset;
     gTasks[taskId].tNumShakes = cmd->shakes;
@@ -936,6 +940,7 @@ static void AnimTask_ShakeBattlePlatforms_Step(u8 taskId)
 static void AnimHitSplatBasic(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, relativeTo, animation);
+
     StartSpriteAffineAnim(sprite, cmd->animation);
     if (cmd->relativeTo == ANIM_ATTACKER)
         InitSpritePosToAnimAttacker(sprite, TRUE);
@@ -946,9 +951,11 @@ static void AnimHitSplatBasic(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
+// Same as basic hit splat but takes a length of time to persist for.
 static void AnimHitSplatPersistent(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, relativeTo, animation, duration);
+
     StartSpriteAffineAnim(sprite, cmd->animation);
     if (cmd->relativeTo == ANIM_ATTACKER)
         InitSpritePosToAnimAttacker(sprite, TRUE);
@@ -960,18 +967,23 @@ static void AnimHitSplatPersistent(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSpriteAfterTimer);
 }
 
+// Inverts the vertical offset for opposing attackers outside contests.
+// Used by Twineedle and Spike Cannon
 static void AnimHitSplatHandleInvert(struct Sprite *sprite)
 {
+    // Matches AnimHitSplatBasic.
     CMD_ARGS(x, y, relativeTo, animation);
+
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER && !IsContest())
         cmd->y = -cmd->y;
-    
+
     AnimHitSplatBasic(sprite);
 }
 
 static void AnimHitSplatRandom(struct Sprite *sprite)
 {
     CMD_ARGS(relativeTo, animation);
+
     if (cmd->animation == -1)
         cmd->animation = Random() & 3;
 
@@ -991,6 +1003,7 @@ static void AnimHitSplatRandom(struct Sprite *sprite)
 static void AnimHitSplatOnMonEdge(struct Sprite *sprite)
 {
     CMD_ARGS(relativeTo, x, y, animation);
+
     sprite->data[0] = GetAnimBattlerSpriteId(cmd->relativeTo);
     sprite->x = gSprites[sprite->data[0]].x + gSprites[sprite->data[0]].x2;
     sprite->y = gSprites[sprite->data[0]].y + gSprites[sprite->data[0]].y2;
@@ -1004,6 +1017,7 @@ static void AnimHitSplatOnMonEdge(struct Sprite *sprite)
 static void AnimCrossImpact(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, relativeTo, duration);
+
     if (cmd->relativeTo == ANIM_ATTACKER)
         InitSpritePosToAnimAttacker(sprite, TRUE);
     else
@@ -1017,6 +1031,7 @@ static void AnimCrossImpact(struct Sprite *sprite)
 static void AnimFlashingHitSplat(struct Sprite *sprite)
 {
     CMD_ARGS(x, y, relativeTo, animation);
+
     StartSpriteAffineAnim(sprite, cmd->animation);
     if (cmd->relativeTo == ANIM_ATTACKER)
         InitSpritePosToAnimAttacker(sprite, TRUE);
