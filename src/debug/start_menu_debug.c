@@ -903,6 +903,8 @@ void DebugMenu_OpenMainMenu(void)
 u8 DebugMenu_InitMainMenu(void)
 {
 #if (ENGLISH && REVISION == 0)
+    // Suspend the text mode display while the menu is open.
+    // English Rev1 and Rev2 use the flash error test instead.
     gDebugTextModeDisplaySuspended = TRUE;
 #endif
     InitMenuWindow(&gMenuTextWindowTemplate);
@@ -952,7 +954,6 @@ u8 DebugMenu_HandleMainMenuInput(void)
     {
         PlaySE(SE_SELECT);
         actionRet = gDebugMenuActions[sDebugMenuPageActionOrder[sDebugMenuCursorPos]].func.u8_void();
-// TODO: see if this is in rev1+
 #if (ENGLISH && REVISION == 0)
         if (actionRet == TRUE)
             gDebugTextModeDisplaySuspended = FALSE;
@@ -962,7 +963,6 @@ u8 DebugMenu_HandleMainMenuInput(void)
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
         CloseMenu();
-// TODO: see if this is in rev1+
 #if (ENGLISH && REVISION == 0)
         gDebugTextModeDisplaySuspended = FALSE;
 #endif
