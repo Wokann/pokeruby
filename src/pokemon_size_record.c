@@ -1,13 +1,14 @@
 #include "global.h"
-#include "pokemon_size_record.h"
 #include "data.h"
 #include "event_data.h"
 #include "pokedex.h"
-#include "constants/species.h"
+#include "pokemon.h"
+#include "pokemon_size_record.h"
 #include "string_util.h"
 #include "text.h"
 #include "constants/party_menu.h"
 #include "constants/pokemon_size_record.h"
+#include "constants/species.h"
 
 #define DEFAULT_MAX_SIZE 0x8100
 
@@ -19,8 +20,6 @@ struct MonSizeRange
     u8 divisor;
     u16 minHash;
 };
-
-extern const u8 gText_Marco[];
 
 static const struct MonSizeRange sBigMonSizeTable[] =
 {
@@ -42,11 +41,14 @@ static const struct MonSizeRange sBigMonSizeTable[] =
     { 1700,   1,  65510 },
 };
 
+extern const u8 gText_Marco[];
+
 #define CM_PER_INCH 2.54
 
+// These two-argument GetMonData calls read scalar fields. Without UBFIX,
+// GetMonData2 aliases a function with an incompatible signature (UB).
 static u32 GetMonSizeHash(struct Pokemon *pkmn)
 {
-    // UB: Too few arguments for function 'GetMonData'
     u16 personality = GetMonData(pkmn, MON_DATA_PERSONALITY);
     u16 hpIV = GetMonData(pkmn, MON_DATA_HP_IV) & 0xF;
     u16 attackIV = GetMonData(pkmn, MON_DATA_ATK_IV) & 0xF;
@@ -113,7 +115,6 @@ static u8 CompareMonSize(u16 species, u16 *sizeRecord)
     {
         struct Pokemon *pkmn = &gPlayerParty[gSpecialVar_Result];
 
-        // UB: Too few arguments for function 'GetMonData'
         if (GetMonData(pkmn, MON_DATA_IS_EGG) == TRUE || GetMonData(pkmn, MON_DATA_SPECIES) != species)
         {
             return COMPARE_SIZE_INCORRECT_SPECIES;
@@ -141,7 +142,7 @@ static u8 CompareMonSize(u16 species, u16 *sizeRecord)
     }
 }
 
-//Stores species name in gStringVar1, trainer's name in gStringVar2, and size in gStringVar3
+// Stores species name in gStringVar1, trainer's name in gStringVar2, and size in gStringVar3
 static void GetMonSizeRecordInfo(u16 species, u16 *sizeRecord)
 {
     u32 size = GetMonSize(species, *sizeRecord);
