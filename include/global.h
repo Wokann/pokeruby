@@ -185,6 +185,10 @@ enum
 #define CAT(a, b) CAT_(a, b)
 #define CAT_(a, b) a ## b
 
+// This produces an error at compile-time if expr is zero.
+// It looks like file.c:line: size of array `id' is negative
+#define STATIC_ASSERT(expr, id) typedef char id[(expr) ? 1 : -1];
+
 struct Coords8
 {
     s8 x;

@@ -3,12 +3,12 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
-#include "constants/maps.h"
-#include "constants/vars.h"
-#include "constants/songs.h"
 #include "rotating_gate.h"
 #include "sound.h"
 #include "sprite.h"
+#include "constants/maps.h"
+#include "constants/songs.h"
+#include "constants/vars.h"
 
 #define ROTATING_GATE_TILE_TAG 0x1300
 #define ROTATING_GATE_PUZZLE_MAX ((int)MAX_GATES)
@@ -75,7 +75,7 @@ enum
     GATE_SHAPE_T3,
 
     /*
-     * Used in Ruby's Fortree Gym
+     * Used in the Fortree Gym in Ruby and Sapphire
      * |
      * +--
      * |
@@ -222,6 +222,12 @@ static const struct RotatingGatePuzzle sRotatingGate_TrickHousePuzzleConfig[] =
 
 #define MAX_GATES max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
                       ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig))
+
+// Rotating gate puzzles use the temp vars as a byte array to track the orientation of each gate.
+// The assert below makes sure the existing puzzles don't have too many gates, and aren't quietly
+// using vars outside the temp vars. Aside from potentially reading/writing vars being used for
+// something else, using vars that persist when exiting the map could softlock the puzzle.
+STATIC_ASSERT(MAX_GATES <= (2 * NUM_TEMP_VARS), TooManyRotatingGates)
 
 static const u8 sRotatingGateTiles_2[] = INCGFX_U8("graphics/rotating_gates/l2.png", ".4bpp");
 static const u8 sRotatingGateTiles_3[] = INCGFX_U8("graphics/rotating_gates/l3.png", ".4bpp");
@@ -460,6 +466,7 @@ static const union AffineAnimCmd *const sSpriteAffineAnimTable_RotatingGate[] =
     sSpriteAffineAnim_RotatingClockwise270to360Faster,
 };
 
+
 static const struct SpriteTemplate sSpriteTemplate_RotatingGateLarge =
 {
     .tileTag = ROTATING_GATE_TILE_TAG,
@@ -639,14 +646,10 @@ static s32 GetCurrentMapRotatingGatePuzzleType(void)
 static void RotatingGate_ResetAllGateOrientations(void)
 {
     s32 i;
-    u8 *ptr;
-
-    ptr = (u8 *)GetVarPointer(VAR_TEMP_0);
+    u8 *ptr = (u8 *)GetVarPointer(VAR_TEMP_0);
 
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
-    {
         ptr[i] = sRotatingGate_PuzzleConfig[i].orientation;
-    }
 }
 
 static s32 RotatingGate_GetGateOrientation(u8 gateId)
@@ -666,19 +669,15 @@ static void RotatingGate_RotateInDirection(u8 gateId, u32 rotationDirection)
     if (rotationDirection == ROTATE_ANTICLOCKWISE)
     {
         if (orientation)
-        {
             orientation--;
-        }
         else
-        {
             orientation = GATE_ORIENTATION_270;
-        }
     }
     else
     {
-        orientation = ++orientation % GATE_ORIENTATION_MAX;
+        orientation++;
+        orientation = orientation % GATE_ORIENTATION_MAX;
     }
-
     RotatingGate_SetGateOrientation(gateId, orientation);
 }
 
@@ -691,13 +690,11 @@ static void RotatingGate_LoadPuzzleConfig(void)
     {
     case PUZZLE_FORTREE_CITY_GYM:
         sRotatingGate_PuzzleConfig = sRotatingGate_FortreePuzzleConfig;
-        sRotatingGate_PuzzleCount =
-            ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig);
+        sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig);
         break;
     case PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6:
         sRotatingGate_PuzzleConfig = sRotatingGate_TrickHousePuzzleConfig;
-        sRotatingGate_PuzzleCount =
-            ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
+        sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
         break;
     case PUZZLE_NONE:
     default:
@@ -705,9 +702,7 @@ static void RotatingGate_LoadPuzzleConfig(void)
     }
 
     for (i = 0; i < ROTATING_GATE_PUZZLE_MAX; i++)
-    {
         sRotatingGate_GateSpriteIds[i] = MAX_SPRITES;
-    }
 }
 
 static void RotatingGate_CreateGatesWithinViewport(s16 deltaX, s16 deltaY)
@@ -721,12 +716,10 @@ static void RotatingGate_CreateGatesWithinViewport(s16 deltaX, s16 deltaY)
     s16 y = gSaveBlock1.pos.y - 2;
     s16 y2 = gSaveBlock1.pos.y + MAP_OFFSET_H;
 
-    s16 x3, y3;
-
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
     {
-        x3 = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
-        y3 = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
+        s16 x3 = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
+        s16 y3 = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
 
         if (y <= y3 && y2 >= y3 && x <= x3 && x2 >= x3 &&
             sRotatingGate_GateSpriteIds[i] == MAX_SPRITES)
@@ -740,11 +733,10 @@ static u8 RotatingGate_CreateGate(u8 gateId, s16 deltaX, s16 deltaY)
 {
     struct Sprite *sprite;
     struct SpriteTemplate template;
-    const struct RotatingGatePuzzle *gate;
     u8 spriteId;
     s16 x, y;
 
-    gate = &sRotatingGate_PuzzleConfig[gateId];
+    const struct RotatingGatePuzzle *gate = &sRotatingGate_PuzzleConfig[gateId];
 
     if (gate->shape == GATE_SHAPE_L1 || gate->shape == GATE_SHAPE_T1)
         template = sSpriteTemplate_RotatingGateRegular;
@@ -773,12 +765,9 @@ static u8 RotatingGate_CreateGate(u8 gateId, s16 deltaX, s16 deltaY)
 
 static void SpriteCallback_RotatingGate(struct Sprite *sprite)
 {
-    u8 rotationDirection;
-    u8 orientation;
     u8 affineAnimation;
-
-    rotationDirection = sprite->data[1];
-    orientation = sprite->data[2];
+    u8 rotationDirection = sprite->data[1];
+    u8 orientation = sprite->data[2];
 
     RotatingGate_HideGatesOutsideViewport(sprite);
 
@@ -808,24 +797,22 @@ static void SpriteCallback_RotatingGate(struct Sprite *sprite)
 
 static void RotatingGate_HideGatesOutsideViewport(struct Sprite *sprite)
 {
-    u16 x;
-    s16 x2;
-    u16 y;
-    s16 y2;
+    u16 x, y;
+    s16 x2, y2;
 
     sprite->invisible = FALSE;
     x = sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX;
     y = sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY;
 
-    x2 = x + 0x40; // Dimensions of the rotating gate
-    y2 = y + 0x40;
+    x2 = x + 64; // Use the largest gate size for both sprite sizes
+    y2 = y + 64;
 
-    if ((s16)x > DISPLAY_WIDTH + 0x10 - 1 || x2 < -0x10)
+    if ((s16)x > DISPLAY_WIDTH + 16 - 1 || x2 < -16)
     {
         sprite->invisible = TRUE;
     }
 
-    if ((s16)y > DISPLAY_HEIGHT + 0x10 - 1 || y2 < -0x10)
+    if ((s16)y > DISPLAY_HEIGHT + 16 - 1 || y2 < -16)
     {
         sprite->invisible = TRUE;
     }
@@ -838,32 +825,25 @@ static void LoadRotatingGatePics(void)
 
 static void RotatingGate_DestroyGatesOutsideViewport(void)
 {
-    s16 x;
-    s16 x2;
-    s16 y;
-    s16 y2;
-    s16 xGate;
-    s16 yGate;
     s32 i;
-    struct Sprite *sprite;
 
     // Same as RotatingGate_CreateGatesWithinViewport
-    x = gSaveBlock1.pos.x - 2;
-    x2 = gSaveBlock1.pos.x + MAP_OFFSET_W + 2;
-    y = gSaveBlock1.pos.y - 2;
-    y2 = gSaveBlock1.pos.y + MAP_OFFSET_H;
+    s16 x = gSaveBlock1.pos.x - 2;
+    s16 x2 = gSaveBlock1.pos.x + MAP_OFFSET_W + 2;
+    s16 y = gSaveBlock1.pos.y - 2;
+    s16 y2 = gSaveBlock1.pos.y + MAP_OFFSET_H;
 
     for (i = 0; i < sRotatingGate_PuzzleCount; i++)
     {
-        xGate = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
-        yGate = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
+        s16 xGate = sRotatingGate_PuzzleConfig[i].x + MAP_OFFSET;
+        s16 yGate = sRotatingGate_PuzzleConfig[i].y + MAP_OFFSET;
 
         if (sRotatingGate_GateSpriteIds[i] == MAX_SPRITES)
             continue;
 
         if (xGate < x || xGate > x2 || yGate < y || yGate > y2)
         {
-            sprite = &gSprites[sRotatingGate_GateSpriteIds[i]];
+            struct Sprite *sprite = &gSprites[sRotatingGate_GateSpriteIds[i]];
             FreeSpriteOamMatrix(sprite);
             DestroySprite(sprite);
             sRotatingGate_GateSpriteIds[i] = MAX_SPRITES;
@@ -878,8 +858,6 @@ static s32 RotatingGate_CanRotate(u8 gateId, s32 rotationDirection)
     s16 x, y;
     u8 shape;
     s32 i, j;
-    s32 armOrientation;
-    u8 armIndex;
 
     if (rotationDirection == ROTATE_ANTICLOCKWISE)
         armPos = sRotatingGate_ArmPositionsAntiClockwiseRotation;
@@ -894,18 +872,22 @@ static s32 RotatingGate_CanRotate(u8 gateId, s32 rotationDirection)
     x = sRotatingGate_PuzzleConfig[gateId].x + MAP_OFFSET;
     y = sRotatingGate_PuzzleConfig[gateId].y + MAP_OFFSET;
 
-    // Loop through the gate's "arms" clockwise (north, south, east, west)
+    // Loop through the gate's "arms" clockwise (north, east, south, west)
     for (i = GATE_ARM_NORTH; i <= GATE_ARM_WEST; i++)
     {
         // Ensure that no part of the arm collides with the map
         for (j = 0; j < GATE_ARM_MAX_LENGTH; j++)
         {
-            armOrientation = orientation + i;
-            armIndex = GATE_ARM_MAX_LENGTH * (armOrientation % GATE_ORIENTATION_MAX) + j;
+            u8 armIndex = GATE_ARM_MAX_LENGTH * ((orientation + i) % GATE_ORIENTATION_MAX) + j;
 
             if (sRotatingGate_ArmLayout[shape][i * GATE_ARM_MAX_LENGTH + j])
             {
+            #ifdef BUGFIX
+                // Collision has a range 0-3, any value != 0 is impassable
+                if (MapGridGetCollisionAt(x + armPos[armIndex].x, y + armPos[armIndex].y))
+            #else
                 if (MapGridGetCollisionAt(x + armPos[armIndex].x, y + armPos[armIndex].y) == 1)
+            #endif
                     return FALSE;
             }
         }
@@ -916,26 +898,19 @@ static s32 RotatingGate_CanRotate(u8 gateId, s32 rotationDirection)
 
 static s32 RotatingGate_HasArm(u8 gateId, u8 armInfo)
 {
-    s32 isLongArm;
-    s8 armOrientation;
-    s32 arm;
-    s32 shape;
+    s32 arm = armInfo / GATE_ARM_MAX_LENGTH;
+    s32 isLongArm = armInfo % GATE_ARM_MAX_LENGTH;
 
-    arm = armInfo >> 1;
-    isLongArm = armInfo & 1;
-
-    armOrientation = (arm - RotatingGate_GetGateOrientation(gateId) + GATE_ORIENTATION_MAX) % GATE_ORIENTATION_MAX;
-    shape = sRotatingGate_PuzzleConfig[gateId].shape;
+    s8 armOrientation = (arm - RotatingGate_GetGateOrientation(gateId) + GATE_ORIENTATION_MAX) % GATE_ORIENTATION_MAX;
+    s32 shape = sRotatingGate_PuzzleConfig[gateId].shape;
     return sRotatingGate_ArmLayout[shape][armOrientation * GATE_ARM_MAX_LENGTH + isLongArm];
 }
 
 static void RotatingGate_TriggerRotationAnimation(u8 gateId, s32 rotationDirection)
 {
-    struct Sprite *sprite;
-
     if (sRotatingGate_GateSpriteIds[gateId] != MAX_SPRITES)
     {
-        sprite = &gSprites[sRotatingGate_GateSpriteIds[gateId]];
+        struct Sprite *sprite = &gSprites[sRotatingGate_GateSpriteIds[gateId]];
         sprite->data[1] = rotationDirection;
         sprite->data[2] = RotatingGate_GetGateOrientation(gateId);
     }
