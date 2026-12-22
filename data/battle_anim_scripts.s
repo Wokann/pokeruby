@@ -7576,7 +7576,7 @@ Move_MIMIC: @ 81D1FC9
 	monbg_static ANIM_DEF_PARTNER
 	setalpha 11, 5
 	panse SE_M_MINIMIZE, SOUND_PAN_TARGET, SOUND_PAN_ATTACKER, -3, 0
-	shrink_target_copy unk0=128, unk1=24
+	shrink_target_copy x_velocity=128, duration=24
 	delay 15
 	create_mimic_orb_sprite anim_battler=ANIM_TARGET, subpriority_offset=2, initial_x=-12, initial_y=24
 	delay 10

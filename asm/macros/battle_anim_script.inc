@@ -555,8 +555,8 @@
 	createvisualtask AnimTask_AttackerFadeFromInvisible, \priority, \step_delay
 	.endm
 
-	.macro shrink_target_copy priority=5, unk0:req, unk1:req
-	createvisualtask AnimTask_ShrinkTargetCopy, \priority, \unk0, \unk1
+	.macro shrink_target_copy priority=5, x_velocity:req, duration:req
+	createvisualtask AnimTask_ShrinkTargetCopy, \priority, \x_velocity, \duration
 	.endm
 
 	.macro create_leaf_blade_task priority=5
