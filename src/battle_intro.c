@@ -1,16 +1,13 @@
 #include "global.h"
-#include "constants/battle.h"
-#include "constants/pokemon.h"
 #include "battle.h"
-#include "battle_main.h"
 #include "battle_anim.h"
+#include "battle_main.h"
 #include "data.h"
 #include "ewram.h"
 #include "main.h"
 #include "scanline_effect.h"
 #include "task.h"
 #include "trig.h"
-
 
 static void BattleIntroTask_ScrollScenery(u8);
 static void BattleIntroTask_FadeScenery(u8);
@@ -81,10 +78,9 @@ static void BattleIntroSlideEnd(u8 taskId)
 
 static void BattleIntroTask_ScrollScenery(u8 taskId)
 {
-    s32 i;
+    int i;
 
     gBattle_BG1_X += 6;
-
     switch (gTasks[taskId].tState)
     {
     case 0:
@@ -100,8 +96,7 @@ static void BattleIntroTask_ScrollScenery(u8 taskId)
         }
         break;
     case 1:
-        gTasks[taskId].tBgXOffset--;
-        if (gTasks[taskId].tBgXOffset == 0)
+        if (--gTasks[taskId].tBgXOffset == 0)
         {
             gTasks[taskId].tState++;
             REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
@@ -120,7 +115,7 @@ static void BattleIntroTask_ScrollScenery(u8 taskId)
         }
         break;
     case 3:
-        if (gTasks[taskId].tFramesUntilBg1Slide != 0)
+        if (gTasks[taskId].tFramesUntilBg1Slide)
         {
             gTasks[taskId].tFramesUntilBg1Slide--;
         }
@@ -138,15 +133,17 @@ static void BattleIntroTask_ScrollScenery(u8 taskId)
             }
         }
 
-        if ((gBattle_WIN0V & 0xFF00) != 0)
-            gBattle_WIN0V -= 1020;
+        if (gBattle_WIN0V & 0xFF00)
+            gBattle_WIN0V -= 0x3FC;
 
-        if (gTasks[taskId].tBgXOffset != 0)
+        if (gTasks[taskId].tBgXOffset)
             gTasks[taskId].tBgXOffset -= 2;
 
+        // Scanline settings have already been set in CB2_InitBattleInternal()
         // Slide in the top half of the BG from the left
         for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].tBgXOffset;
+
         // Slide in the bottom half of the BG from the right
         for (; i < DISPLAY_HEIGHT; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].tBgXOffset;
@@ -168,7 +165,7 @@ static void BattleIntroTask_ScrollScenery(u8 taskId)
 
 static void BattleIntroTask_FadeScenery(u8 taskId)
 {
-    s32 i;
+    int i;
 
     switch (gTasks[taskId].tEnvironment)
     {
@@ -188,6 +185,7 @@ static void BattleIntroTask_FadeScenery(u8 taskId)
             gTasks[taskId].data[6] += 4;
         else
             gTasks[taskId].data[6] += 6;
+
         if (gTasks[taskId].data[6] == 360)
             gTasks[taskId].data[6] = 0;
     }
@@ -208,15 +206,14 @@ static void BattleIntroTask_FadeScenery(u8 taskId)
         }
         break;
     case 1:
-        gTasks[taskId].tBgXOffset--;
-        if (gTasks[taskId].tBgXOffset == 0)
+        if (--gTasks[taskId].tBgXOffset == 0)
         {
             gTasks[taskId].tState++;
             REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
         }
         break;
     case 2:
-        // Open up window
+        // Open up the window
         gBattle_WIN0V -= WIN_RANGE(1, 0);  // decrement min Y
         gBattle_WIN0V += WIN_RANGE(0, 1);  // increment max Y
         if ((gBattle_WIN0V & 0xFF00) == 0x3000)
@@ -229,10 +226,9 @@ static void BattleIntroTask_FadeScenery(u8 taskId)
         }
         break;
     case 3:
-        if (gTasks[taskId].tFramesUntilBg1Slide != 0)
+        if (gTasks[taskId].tFramesUntilBg1Slide)
         {
-            gTasks[taskId].tFramesUntilBg1Slide--;
-            if (gTasks[taskId].tFramesUntilBg1Slide == 0)
+            if (--gTasks[taskId].tFramesUntilBg1Slide == 0)
             {
                 REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ;
                 REG_BLDALPHA = BLDALPHA_BLEND(15, 0);
@@ -243,20 +239,22 @@ static void BattleIntroTask_FadeScenery(u8 taskId)
         {
             if ((gTasks[taskId].data[4] & 0x1F) && --gTasks[taskId].data[5] == 0)
             {
-                gTasks[taskId].data[4] += 255;
+                gTasks[taskId].data[4] += 0xFF;
                 gTasks[taskId].data[5] = 4;
             }
         }
 
-        if ((gBattle_WIN0V & 0xFF00) != 0)
-            gBattle_WIN0V -= 1020;
+        if (gBattle_WIN0V & 0xFF00)
+            gBattle_WIN0V -= 0x3FC;
 
-        if (gTasks[taskId].tBgXOffset != 0)
+        if (gTasks[taskId].tBgXOffset)
             gTasks[taskId].tBgXOffset -= 2;
 
+        // Scanline settings have already been set in CB2_InitBattleInternal()
         // Slide in the top half of the BG from the left
         for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].tBgXOffset;
+
         // Slide in the bottom half of the BG from the right
         for (; i < DISPLAY_HEIGHT; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].tBgXOffset;
@@ -276,15 +274,14 @@ static void BattleIntroTask_FadeScenery(u8 taskId)
     }
 
     if (gTasks[taskId].tState != 4)
-        REG_BLDALPHA = gTasks[taskId].data[4];
+        REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].data[4], 0);
 }
 
 static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
 {
-    s32 i;
+    int i;
 
     gBattle_BG1_X += 8;
-
     switch (gTasks[taskId].tState)
     {
     case 0:
@@ -304,15 +301,14 @@ static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
         }
         break;
     case 1:
-        gTasks[taskId].tBgXOffset--;
-        if (gTasks[taskId].tBgXOffset == 0)
+        if (--gTasks[taskId].tBgXOffset == 0)
         {
             gTasks[taskId].tState++;
             REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
         }
         break;
     case 2:
-        // Open up window
+        // Open up the window
         gBattle_WIN0V -= WIN_RANGE(1, 0);  // decrement min Y
         gBattle_WIN0V += WIN_RANGE(0, 1);  // increment max Y
         if ((gBattle_WIN0V & 0xFF00) == 0x3000)
@@ -325,7 +321,7 @@ static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
         }
         break;
     case 3:
-        if (gTasks[taskId].tFramesUntilBg1Slide != 0)
+        if (gTasks[taskId].tFramesUntilBg1Slide)
         {
             gTasks[taskId].tFramesUntilBg1Slide--;
         }
@@ -333,20 +329,22 @@ static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
         {
             if ((gTasks[taskId].data[4] & 0xF) && --gTasks[taskId].data[5] == 0)
             {
-                gTasks[taskId].data[4] += 255;
+                gTasks[taskId].data[4] += 0xFF;
                 gTasks[taskId].data[5] = 6;
             }
         }
 
-        if ((gBattle_WIN0V & 0xFF00) != 0)
-            gBattle_WIN0V -= 1020;
+        if (gBattle_WIN0V & 0xFF00)
+            gBattle_WIN0V -= 0x3FC;
 
-        if (gTasks[taskId].tBgXOffset != 0)
+        if (gTasks[taskId].tBgXOffset)
             gTasks[taskId].tBgXOffset -= 2;
 
+        // Scanline settings have already been set in CB2_InitBattleInternal()
         // Slide in the top half of the BG from the left
         for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].tBgXOffset;
+
         // Slide in the bottom half of the BG from the right
         for (; i < DISPLAY_HEIGHT; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].tBgXOffset;
@@ -366,17 +364,18 @@ static void BattleIntroTask_ScrollAndFadeScenery(u8 taskId)
     }
 
     if (gTasks[taskId].tState != 4)
-        REG_BLDALPHA = gTasks[taskId].data[4];
+        REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].data[4], 0);
 }
 
-// Seems to only be used for link battles.
+// Used only for link battles.
 static void BattleIntroSlideLink(u8 taskId)
 {
-    s32 i;
+    int i;
 
-    if (gTasks[taskId].tState > 1 && gTasks[taskId].data[4] == 0)
+    if (gTasks[taskId].tState > 1 && !gTasks[taskId].data[4])
     {
-        if ((gBattle_BG1_X & 0x8000) || gBattle_BG1_X < 80)  // hmm...
+        // The link battle intro stores negative BG1 offsets in an unsigned halfword.
+        if ((gBattle_BG1_X & 0x8000) || gBattle_BG1_X < 80)
         {
             gBattle_BG1_X += 3;
             gBattle_BG2_X -= 3;
@@ -396,8 +395,7 @@ static void BattleIntroSlideLink(u8 taskId)
         gTasks[taskId].tState++;
         break;
     case 1:
-        gTasks[taskId].tBgXOffset--;
-        if (gTasks[taskId].tBgXOffset == 0)
+        if (--gTasks[taskId].tBgXOffset == 0)
         {
             gTasks[taskId].tState++;
             gSprites[gBattleStruct->linkBattleVsSpriteId_V].oam.objMode = ST_OAM_OBJ_WINDOW;
@@ -405,12 +403,11 @@ static void BattleIntroSlideLink(u8 taskId)
             gSprites[gBattleStruct->linkBattleVsSpriteId_S].oam.objMode = ST_OAM_OBJ_WINDOW;
             gSprites[gBattleStruct->linkBattleVsSpriteId_S].callback = SpriteCB_VsLetterInit;
             REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
-            REG_WINOUT = WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR
-                | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2;
+            REG_WINOUT = WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2;
         }
         break;
     case 2:
-        // Open up window
+        // Open up the window
         gBattle_WIN0V -= WIN_RANGE(1, 0);  // decrement min Y
         gBattle_WIN0V += WIN_RANGE(0, 1);  // increment max Y
         if ((gBattle_WIN0V & 0xFF00) == 0x3000)
@@ -422,15 +419,17 @@ static void BattleIntroSlideLink(u8 taskId)
         }
         break;
     case 3:
-        if ((gBattle_WIN0V & 0xFF00) != 0)
-            gBattle_WIN0V -= 1020;
+        if (gBattle_WIN0V & 0xFF00)
+            gBattle_WIN0V -= 0x3FC;
 
-        if (gTasks[taskId].tBgXOffset != 0)
+        if (gTasks[taskId].tBgXOffset)
             gTasks[taskId].tBgXOffset -= 2;
 
+        // Scanline settings have already been set in CB2_InitBattleInternal()
         // Slide in the top half of the BG from the left
         for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].tBgXOffset;
+
         // Slide in the bottom half of the BG from the right
         for (; i < DISPLAY_HEIGHT; i++)
             gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].tBgXOffset;
@@ -454,7 +453,7 @@ void UnusedDrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId)
     DrawBattlerOnBg(left, top, battlerPosition, paletteId, 0x4000, 30, 1);
 }
 
-// draws some 8x8 tilemap
+// Copy the battler's current form to VRAM and map its 8 by 8 tiles.
 void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock)
 {
     u32 tileNum;
@@ -474,19 +473,19 @@ void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vram
     }
 }
 
-void DrawBattlerOnBgDMA(u8 left, u8 top, u8 battlerPosition, u8 form, u8 paletteId, u16 f, u8 bgMap, u8 h)
+void DrawBattlerOnBgDMA(u8 left, u8 top, u8 battlerPosition, u8 form, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock)
 {
     u32 tileNum;
     s32 x;
     s32 y;
 
-    DmaCopy16(3, gMonSpriteGfxPtrs[battlerPosition] + form * MON_PIC_SIZE, (void *)(VRAM + f), MON_PIC_SIZE);
-    tileNum = f / TILE_SIZE_4BPP - h * 512;
+    DmaCopy16(3, gMonSpriteGfxPtrs[battlerPosition] + form * MON_PIC_SIZE, (void *)(VRAM + vramOffset), MON_PIC_SIZE);
+    tileNum = vramOffset / TILE_SIZE_4BPP - charBaseBlock * 512;
     for (y = top; y < top + MON_PIC_HEIGHT / TILE_HEIGHT; y++)
     {
         for (x = left; x < left + MON_PIC_WIDTH / TILE_WIDTH; x++)
         {
-            *(u16 *)(VRAM + x * 2 + bgMap * BG_SCREEN_SIZE + y * 64) = tileNum | (paletteId << 12);
+            *(u16 *)(VRAM + x * 2 + screenBaseBlock * BG_SCREEN_SIZE + y * 64) = tileNum | (paletteId << 12);
             tileNum++;
         }
     }
