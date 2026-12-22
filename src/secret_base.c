@@ -1,52 +1,66 @@
 #include "global.h"
-#include "list_menu.h"
-#include "secret_base.h"
 #include "decoration.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "field_camera.h"
 #include "field_effect.h"
-#include "field_screen_effect.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "field_specials.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "fldeff_misc.h"
-#include "link.h"
-#include "main.h"
-#include "sound.h"
-#include "constants/songs.h"
-#include "constants/maps.h"
-#include "map_name_popup.h"
-#include "menu.h"
 #include "international_string_util.h"
 #include "item_menu.h"
+#include "link.h"
+#include "list_menu.h"
+#include "main.h"
+#include "map_name_popup.h"
+#include "menu.h"
 #include "menu_helpers.h"
 #include "metatile_behavior.h"
 #include "new_game.h"
+#include "overworld.h"
 #include "palette.h"
 #include "pokemon.h"
-#include "overworld.h"
 #include "script.h"
+#include "secret_base.h"
+#include "sound.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
+#include "constants/characters.h"
 #include "constants/event_bg.h"
-#include "constants/event_objects.h"
 #include "constants/decorations.h"
+#include "constants/event_objects.h"
+#include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/map_types.h"
-#include "constants/moves.h"
-#include "constants/species.h"
-#include "constants/vars.h"
-#include "constants/characters.h"
-#include "constants/field_specials.h"
+#include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_labels.h"
+#include "constants/moves.h"
 #include "constants/secret_bases.h"
+#include "constants/songs.h"
+#include "constants/species.h"
+#include "constants/vars.h"
 
+// Values for registryStatus
+enum {
+    UNREGISTERED,
+    REGISTERED,
+    NEW, // Protect newly mixed bases unless the incoming base is marked for registration.
+};
+
+struct SecretBaseEntranceMetatiles
+{
+    u16 closedMetatileId;
+    u16 openMetatileId;
+};
+
+static EWRAM_DATA u8 sCurSecretBaseId = 0;
 
 static void ClearSecretBase(struct SecretBase *secretBase);
 static void SetCurSecretBaseId(void);
@@ -93,21 +107,6 @@ static void DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords(struct Secr
 static bool8 ClearDuplicateOwnedSecretBase(struct SecretBase *secretBase, struct SecretBase *secretBases, u8 idx);
 static void ClearDuplicateOwnedSecretBases(struct SecretBase *playersBases, struct SecretBase *friendsBasesA, struct SecretBase *friendsBasesB, struct SecretBase *friendsBasesC);
 static void SaveRecordMixBases(struct SecretBase *basesA, struct SecretBase *basesB, struct SecretBase *basesC);
-
-// Values for registryStatus
-enum {
-    UNREGISTERED,
-    REGISTERED,
-    NEW, // Temporary, so new secret bases mixed at the same time don't overwrite each other
-};
-
-static EWRAM_DATA u8 sCurSecretBaseId = 0;
-
-struct SecretBaseEntranceMetatiles
-{
-    u16 closedMetatileId;
-    u16 openMetatileId;
-};
 
 static const struct SecretBaseEntranceMetatiles sSecretBaseEntranceMetatiles[] =
 {
@@ -190,7 +189,6 @@ static const u8 sSecretBaseOwnerGfxIds[] = {
 };
 
 
-
 static void ClearSecretBase(struct SecretBase *secretBase)
 {
     u16 i;
@@ -260,6 +258,7 @@ void TrySetCurSecretBaseIndex(void)
 
 void CheckPlayerHasSecretBase(void)
 {
+    // The player's secret base is always the first in the array.
     if (gSaveBlock1.secretBases[0].secretBaseId)
         gSpecialVar_Result = TRUE;
     else
@@ -270,20 +269,28 @@ static u8 GetSecretBaseTypeInFrontOfPlayer_(void)
 {
     s16 x, y;
     s16 behavior;
+
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y) & 0xFFF;
     if (behavior == MB_SECRET_BASE_SPOT_RED_CAVE || behavior == MB_SECRET_BASE_SPOT_RED_CAVE_OPEN)
         return SECRET_BASE_RED_CAVE;
-    else if (behavior == MB_SECRET_BASE_SPOT_BROWN_CAVE || behavior == MB_SECRET_BASE_SPOT_BROWN_CAVE_OPEN)
+
+    if (behavior == MB_SECRET_BASE_SPOT_BROWN_CAVE || behavior == MB_SECRET_BASE_SPOT_BROWN_CAVE_OPEN)
         return SECRET_BASE_BROWN_CAVE;
-    else if (behavior == MB_SECRET_BASE_SPOT_BLUE_CAVE || behavior == MB_SECRET_BASE_SPOT_BLUE_CAVE_OPEN)
+
+    if (behavior == MB_SECRET_BASE_SPOT_BLUE_CAVE || behavior == MB_SECRET_BASE_SPOT_BLUE_CAVE_OPEN)
         return SECRET_BASE_BLUE_CAVE;
-    else if (behavior == MB_SECRET_BASE_SPOT_YELLOW_CAVE || behavior == MB_SECRET_BASE_SPOT_YELLOW_CAVE_OPEN)
+
+    if (behavior == MB_SECRET_BASE_SPOT_YELLOW_CAVE || behavior == MB_SECRET_BASE_SPOT_YELLOW_CAVE_OPEN)
         return SECRET_BASE_YELLOW_CAVE;
-    else if (behavior == MB_SECRET_BASE_SPOT_TREE_LEFT || behavior == MB_SECRET_BASE_SPOT_TREE_LEFT_OPEN || behavior == MB_SECRET_BASE_SPOT_TREE_RIGHT || behavior == MB_SECRET_BASE_SPOT_TREE_RIGHT_OPEN)
+
+    if (behavior == MB_SECRET_BASE_SPOT_TREE_LEFT  || behavior == MB_SECRET_BASE_SPOT_TREE_LEFT_OPEN
+     || behavior == MB_SECRET_BASE_SPOT_TREE_RIGHT || behavior == MB_SECRET_BASE_SPOT_TREE_RIGHT_OPEN)
         return SECRET_BASE_TREE;
-    else if (behavior == MB_SECRET_BASE_SPOT_SHRUB || behavior == MB_SECRET_BASE_SPOT_SHRUB_OPEN)
+
+    if (behavior == MB_SECRET_BASE_SPOT_SHRUB || behavior == MB_SECRET_BASE_SPOT_SHRUB_OPEN)
         return SECRET_BASE_SHRUB;
+
     return 0;
 }
 
@@ -322,15 +329,18 @@ static void FindMetatileIdMapCoords(s16 *x, s16 *y, u16 metatileId)
     }
 }
 
+// Opens or closes the secret base entrance metatile in front of the player.
 void ToggleSecretBaseEntranceMetatile(void)
 {
+    u16 i;
     s16 x, y;
     s16 metatileId;
-    u16 i;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     metatileId = MapGridGetMetatileIdAt(x, y);
-    for (i = 0; i < (s32)ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
+
+    // Look for entrance metatiles to open
+    for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
     {
         if (sSecretBaseEntranceMetatiles[i].closedMetatileId == metatileId)
         {
@@ -339,7 +349,9 @@ void ToggleSecretBaseEntranceMetatile(void)
             return;
         }
     }
-    for (i = 0; i < (s32)ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
+
+    // Look for entrance metatiles to close
+    for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
     {
         if (sSecretBaseEntranceMetatiles[i].openMetatileId == metatileId)
         {
@@ -353,12 +365,12 @@ void ToggleSecretBaseEntranceMetatile(void)
 static u8 GetNameLength(const u8 *secretBaseOwnerName)
 {
     u8 i;
-
-    for (i=0; i<PLAYER_NAME_LENGTH; i++)
+    for (i = 0; i < PLAYER_NAME_LENGTH; i++)
     {
         if (secretBaseOwnerName[i] == EOS)
             return i;
     }
+
     return PLAYER_NAME_LENGTH;
 }
 
@@ -368,7 +380,7 @@ void SetPlayerSecretBase(void)
     u16 i;
 
     gSaveBlock1.secretBases[0].secretBaseId = sCurSecretBaseId;
-    for (i=0; i<TRAINER_ID_LENGTH; i++)
+    for (i = 0; i < TRAINER_ID_LENGTH; i++)
         gSaveBlock1.secretBases[0].trainerId[i] = gSaveBlock2.playerTrainerId[i];
     VarSet(VAR_CURRENT_SECRET_BASE, 0);
     nameLength = GetNameLength(gSaveBlock2.playerName);
@@ -378,9 +390,11 @@ void SetPlayerSecretBase(void)
     VarSet(VAR_SECRET_BASE_MAP, gMapHeader.regionMapSectionId);
 }
 
+// Set the 'open' entrance metatile for any occupied secret base on this map
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
-    u16 bgId, i, j;
+    u16 bgId;
+    u16 i, j;
     s16 tile_id;
 
     for (bgId = 0; bgId < events->bgEventCount; bgId++)
@@ -392,7 +406,7 @@ void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
                 if (gSaveBlock1.secretBases[j].secretBaseId == events->bgEvents[bgId].bgUnion.secretBaseId)
                 {
                     tile_id = MapGridGetMetatileIdAt(events->bgEvents[bgId].x + MAP_OFFSET, events->bgEvents[bgId].y + MAP_OFFSET);
-                    for (i = 0; i < (s32)ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
+                    for (i = 0; i < ARRAY_COUNT(sSecretBaseEntranceMetatiles); i++)
                     {
                         if (sSecretBaseEntranceMetatiles[i].closedMetatileId == tile_id)
                         {
@@ -429,7 +443,7 @@ static void Task_EnterSecretBase(u8 taskId)
         break;
     case 2:
         secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
-        if (gSaveBlock1.secretBases[secretBaseIdx].numTimesEntered < 0xff)
+        if (gSaveBlock1.secretBases[secretBaseIdx].numTimesEntered < 255)
             gSaveBlock1.secretBases[secretBaseIdx].numTimesEntered++;
         SetSecretBaseWarpDestination();
         WarpIntoMap();
@@ -453,12 +467,13 @@ bool8 SecretBaseMapPopupEnabled(void)
 {
     if (gMapHeader.mapType == MAP_TYPE_SECRET_BASE && VarGet(VAR_INIT_SECRET_BASE) == 0)
         return FALSE;
+
     return TRUE;
 }
 
 static void EnterNewlyCreatedSecretBase_WaitFadeIn(u8 taskId)
 {
-    ObjectEventTurn(&(gObjectEvents[gPlayerAvatar.objectEventId]), DIR_NORTH);
+    ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], DIR_NORTH);
     if (IsWeatherNotFadingIn() == TRUE)
     {
         ScriptContext_Enable();
@@ -481,12 +496,15 @@ static void EnterNewlyCreatedSecretBase_StartFadeIn(void)
 
 static void Task_EnterNewlyCreatedSecretBase(u8 taskId)
 {
-    s8 secretBaseGroup;
-
     if (!gPaletteFade.active)
     {
-        secretBaseGroup = SECRET_BASE_ID_TO_GROUP(sCurSecretBaseId);
-        SetWarpDestination(gSaveBlock1.location.mapGroup, gSaveBlock1.location.mapNum, WARP_ID_NONE, GET_BASE_COMPUTER_X(secretBaseGroup), GET_BASE_COMPUTER_Y(secretBaseGroup));
+        s8 secretBaseGroup = SECRET_BASE_ID_TO_GROUP(sCurSecretBaseId);
+        SetWarpDestination(
+            gSaveBlock1.location.mapGroup,
+            gSaveBlock1.location.mapNum,
+            WARP_ID_NONE,
+            GET_BASE_COMPUTER_X(secretBaseGroup),
+            GET_BASE_COMPUTER_Y(secretBaseGroup));
         WarpIntoMap();
         gFieldCallback = EnterNewlyCreatedSecretBase_StartFadeIn;
         SetMainCallback2(CB2_LoadMap);
@@ -530,11 +548,13 @@ void InitSecretBaseAppearance(bool8 hidePC)
         }
         if (secretBaseIdx != 0)
         {
+            // Another player's secret base. Change PC type to the "Register" PC.
             FindMetatileIdMapCoords(&x, &y, METATILE_SecretBase_PC);
             MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, METATILE_SecretBase_RegisterPC | MAPGRID_IMPASSABLE);
         }
         else if (hidePC == TRUE && VarGet(VAR_SECRET_BASE_INITIALIZED) == 1)
         {
+            // Change PC to regular ground tile.
             FindMetatileIdMapCoords(&x, &y, METATILE_SecretBase_PC);
             MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, METATILE_SecretBase_Ground | MAPGRID_IMPASSABLE);
         }
@@ -607,11 +627,11 @@ void SetSecretBaseOwnerGfxId(void)
 void SetCurSecretBaseIdFromPosition(const struct MapPosition *position, const struct MapEvents *events)
 {
     s16 i;
-
     for (i = 0; i < events->bgEventCount; i++)
     {
-        if (events->bgEvents[i].kind == BG_EVENT_SECRET_BASE && position->x == events->bgEvents[i].x + MAP_OFFSET
-         && position->y == events->bgEvents[i].y + MAP_OFFSET)
+        if (events->bgEvents[i].kind == BG_EVENT_SECRET_BASE
+          && position->x == events->bgEvents[i].x + MAP_OFFSET
+          && position->y == events->bgEvents[i].y + MAP_OFFSET)
         {
             sCurSecretBaseId = events->bgEvents[i].bgUnion.secretBaseId;
             break;
@@ -632,6 +652,7 @@ bool8 TrySetCurSecretBase(void)
     TrySetCurSecretBaseIndex();
     if (gSpecialVar_Result == TRUE)
         return FALSE;
+
     return TRUE;
 }
 
@@ -711,13 +732,14 @@ static bool8 IsSecretBaseRegistered(u8 secretBaseIdx)
 {
     if (gSaveBlock1.secretBases[secretBaseIdx].registryStatus)
         return TRUE;
-    else
-        return FALSE;
+
+    return FALSE;
 }
 
 static u8 GetAverageEVs(struct Pokemon *pokemon)
 {
-    u16 evTotal = GetMonData(pokemon, MON_DATA_HP_EV);
+    u16 evTotal;
+    evTotal  = GetMonData(pokemon, MON_DATA_HP_EV);
     evTotal += GetMonData(pokemon, MON_DATA_ATK_EV);
     evTotal += GetMonData(pokemon, MON_DATA_DEF_EV);
     evTotal += GetMonData(pokemon, MON_DATA_SPEED_EV);
@@ -775,6 +797,8 @@ void MoveOutOfSecretBase(void)
 static void ClosePlayerSecretBaseEntrance(void)
 {
     u16 i;
+    u16 j;
+    s16 metatileId;
     const struct MapEvents *events = gMapHeader.events;
 
     for (i = 0; i < events->bgEventCount; i++)
@@ -782,17 +806,14 @@ static void ClosePlayerSecretBaseEntrance(void)
         if (events->bgEvents[i].kind == BG_EVENT_SECRET_BASE
          && gSaveBlock1.secretBases[0].secretBaseId == events->bgEvents[i].bgUnion.secretBaseId)
         {
-            u16 j;
-            s16 metatileId = MapGridGetMetatileIdAt(events->bgEvents[i].x + MAP_OFFSET, events->bgEvents[i].y + MAP_OFFSET);
-
-            for (j = 0; j < (s32)ARRAY_COUNT(sSecretBaseEntranceMetatiles); j++)
+            metatileId = MapGridGetMetatileIdAt(events->bgEvents[i].x + MAP_OFFSET, events->bgEvents[i].y + MAP_OFFSET);
+            for (j = 0; j < ARRAY_COUNT(sSecretBaseEntranceMetatiles); j++)
             {
                 if (sSecretBaseEntranceMetatiles[j].openMetatileId == metatileId)
                 {
-                    MapGridSetMetatileIdAt(
-                        events->bgEvents[i].x + MAP_OFFSET,
-                        events->bgEvents[i].y + MAP_OFFSET,
-                        sSecretBaseEntranceMetatiles[j].closedMetatileId | MAPGRID_IMPASSABLE);
+                    MapGridSetMetatileIdAt(events->bgEvents[i].x + MAP_OFFSET,
+                                           events->bgEvents[i].y + MAP_OFFSET,
+                                           sSecretBaseEntranceMetatiles[j].closedMetatileId | MAPGRID_IMPASSABLE);
                     break;
                 }
             }
@@ -803,6 +824,8 @@ static void ClosePlayerSecretBaseEntrance(void)
     }
 }
 
+// When the player moves to a new secret base by interacting with a new secret base
+// entrance in the overworld.
 void MoveOutOfSecretBaseFromOutside(void)
 {
     u16 temp;
@@ -818,12 +841,12 @@ static u8 GetNumRegisteredSecretBases(void)
 {
     s16 i;
     u8 count = 0;
-
     for (i = 1; i < SECRET_BASES_COUNT; i++)
     {
         if (IsSecretBaseRegistered(i) == TRUE)
             count++;
     }
+
     return count;
 }
 
@@ -1024,7 +1047,7 @@ u8 GetRegisteredSecretBaseIndex(u8 registryIndex)
             {
                 return secretBaseIndex;
             }
-            
+
             count++;
         }
     }
@@ -1162,7 +1185,7 @@ static void GoToSecretBasePCRegisterMenu(u8 taskId)
 static u8 GetSecretBaseOwnerType(u8 secretBaseIdx)
 {
     return (gSaveBlock1.secretBases[secretBaseIdx].trainerId[0] % 5)
-        + gSaveBlock1.secretBases[secretBaseIdx].gender * 5;
+         + (gSaveBlock1.secretBases[secretBaseIdx].gender * 5);
 }
 
 const u8 *GetSecretBaseTrainerLoseText(void)
@@ -1211,26 +1234,26 @@ void SetBattledOwnerFromResult(void)
 
 void GetSecretBaseOwnerAndState(void)
 {
-    u16 secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
+    u16 secretBaseIdx;
+    u8 i;
 
+    secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
     if (!FlagGet(FLAG_DAILY_SECRET_BASE))
     {
-        u8 i;
-
         for (i = 0; i < SECRET_BASES_COUNT; i++)
             gSaveBlock1.secretBases[i].battledOwnerToday = FALSE;
 
         FlagSet(FLAG_DAILY_SECRET_BASE);
     }
-
     gSpecialVar_0x8004 = GetSecretBaseOwnerType(secretBaseIdx);
     gSpecialVar_Result = gSaveBlock1.secretBases[secretBaseIdx].battledOwnerToday;
 }
 
-#define tState data[1]
+#define tStepCb  data[0] // See Task_RunPerStepCallback
+#define tState   data[1]
 #define tPlayerX data[2]
 #define tPlayerY data[3]
-#define tFldEff data[4]
+#define tFldEff  data[4]
 
 void SecretBasePerStepCallback(u8 taskId)
 {
@@ -1263,12 +1286,14 @@ void SecretBasePerStepCallback(u8 taskId)
         }
         break;
     case 2:
+        // This callback never sets tFldEff or advances to state 2.
         if (!FieldEffectActiveListContains(tFldEff))
             tState = 1;
         break;
     }
 }
 
+#undef tStepCb
 #undef tState
 #undef tPlayerX
 #undef tPlayerY
@@ -1283,7 +1308,6 @@ static void SaveSecretBase(u8 secretBaseIdx, struct SecretBase *secretBase)
 static bool8 SecretBasesHaveSameTrainerId(struct SecretBase *secretBase1, struct SecretBase *secretBase2)
 {
     u8 i;
-
     for (i = 0; i < TRAINER_ID_LENGTH; i++)
     {
         if (secretBase1->trainerId[i] != secretBase2->trainerId[i])
@@ -1296,7 +1320,6 @@ static bool8 SecretBasesHaveSameTrainerId(struct SecretBase *secretBase1, struct
 static bool8 SecretBasesHaveSameTrainerName(struct SecretBase *sbr1, struct SecretBase *sbr2)
 {
     u8 i;
-
     for (i = 0; i < PLAYER_NAME_LENGTH && (sbr1->trainerName[i] != EOS || sbr2->trainerName[i] != EOS); i++)
     {
         if (sbr1->trainerName[i] != sbr2->trainerName[i])
@@ -1308,16 +1331,19 @@ static bool8 SecretBasesHaveSameTrainerName(struct SecretBase *sbr1, struct Secr
 
 static bool8 SecretBasesBelongToSamePlayer(struct SecretBase *secretBase1, struct SecretBase *secretBase2)
 {
-    if (secretBase1->gender == secretBase2->gender && SecretBasesHaveSameTrainerId(secretBase1, secretBase2) && SecretBasesHaveSameTrainerName(secretBase1, secretBase2))
+    if (secretBase1->gender == secretBase2->gender
+     && SecretBasesHaveSameTrainerId(secretBase1, secretBase2)
+     && SecretBasesHaveSameTrainerName(secretBase1, secretBase2))
+    {
         return TRUE;
-    else
-        return FALSE;
+    }
+
+    return FALSE;
 }
 
 static s16 GetSecretBaseIndexFromId(u8 secretBaseId)
 {
     s16 i;
-
     for (i = 0; i < SECRET_BASES_COUNT; i++)
     {
         if (gSaveBlock1.secretBases[i].secretBaseId == secretBaseId)
@@ -1330,7 +1356,6 @@ static s16 GetSecretBaseIndexFromId(u8 secretBaseId)
 static u8 FindAvailableSecretBaseIndex(void)
 {
     s16 i;
-
     for (i = 1; i < SECRET_BASES_COUNT; i++)
     {
         if (gSaveBlock1.secretBases[i].secretBaseId == 0)
@@ -1343,7 +1368,6 @@ static u8 FindAvailableSecretBaseIndex(void)
 static u8 FindUnregisteredSecretBaseIndex(void)
 {
     s16 i;
-
     for (i = 1; i < SECRET_BASES_COUNT; i++)
     {
         if (gSaveBlock1.secretBases[i].registryStatus == UNREGISTERED && gSaveBlock1.secretBases[i].toRegister == FALSE)
@@ -1357,43 +1381,52 @@ static u8 TrySaveFriendsSecretBase(struct SecretBase *secretBase)
 {
     s16 index;
 
-    if (secretBase->secretBaseId == 0)
+    // Secret base has no location
+    if (!secretBase->secretBaseId)
         return 0;
 
     index = GetSecretBaseIndexFromId(secretBase->secretBaseId);
     if (index != 0)
     {
+        // An existing secret base is using this location
         if (index != -1)
         {
             if (gSaveBlock1.secretBases[index].toRegister == TRUE)
                 return 0;
-            if (gSaveBlock1.secretBases[index].registryStatus != NEW
-             || secretBase->toRegister == TRUE)
+
+            if (gSaveBlock1.secretBases[index].registryStatus != NEW || secretBase->toRegister == TRUE)
             {
+                // A base marked for registration can replace a newly mixed base.
                 SaveSecretBase(index, secretBase);
                 return index;
             }
         }
+        // No secret base is using this location, find a spot to save it
         else
         {
             index = FindAvailableSecretBaseIndex();
             if (index != 0)
             {
+                // Save in empty space
                 SaveSecretBase(index, secretBase);
                 return index;
             }
+
             index = FindUnregisteredSecretBaseIndex();
-            if (index)
+            if (index != 0)
             {
+                // Overwrite unregistered base
                 SaveSecretBase(index, secretBase);
                 return index;
             }
         }
     }
 
+    // The location is protected or no eligible slot remains.
     return 0;
 }
 
+// Put registered bases first after the player's base, and newly mixed bases last.
 static void SortSecretBasesByRegistryStatus(void)
 {
     u8 i;
@@ -1431,13 +1464,13 @@ static bool8 SecretBaseBelongsToPlayer(struct SecretBase *secretBase)
 {
     u8 i;
 
-    if (!secretBase->secretBaseId)
+    if (secretBase->secretBaseId == 0)
         return FALSE;
 
     if (secretBase->secretBaseId && secretBase->gender != gSaveBlock2.playerGender)
         return FALSE;
 
-    // Check if the player's trainer Id matches the secret base's id.
+    // Check if the player's trainer ID matches the owner's trainer ID.
     for (i = 0; i < TRAINER_ID_LENGTH; i++)
     {
         if (secretBase->trainerId[i] != gSaveBlock2.playerTrainerId[i])
@@ -1506,7 +1539,7 @@ static bool8 ClearDuplicateOwnedSecretBase(struct SecretBase *secretBase, struct
 
     for (i = 0; i < SECRET_BASES_COUNT; i++)
     {
-        if (secretBases[i].secretBaseId)
+        if (secretBases[i].secretBaseId != 0)
         {
             if (SecretBasesBelongToSamePlayer(secretBase, &secretBases[i]) == TRUE)
             {
@@ -1523,7 +1556,6 @@ static bool8 ClearDuplicateOwnedSecretBase(struct SecretBase *secretBase, struct
                 }
 
                 secretBases[i].toRegister = secretBase->toRegister;
-
                 ClearSecretBase(secretBase);
                 return TRUE;
             }
@@ -1542,27 +1574,30 @@ static void ClearDuplicateOwnedSecretBases(struct SecretBase *playersBases, stru
         if (playersBases[i].secretBaseId)
         {
             if (playersBases[i].registryStatus == REGISTERED)
+            {
+                // Carry the registration over if a duplicate replaces this base.
                 playersBases[i].toRegister = TRUE;
-
+            }
             if (!ClearDuplicateOwnedSecretBase(&playersBases[i], friendsBasesA, i))
             {
                 if (!ClearDuplicateOwnedSecretBase(&playersBases[i], friendsBasesB, i))
+                {
                     ClearDuplicateOwnedSecretBase(&playersBases[i], friendsBasesC, i);
+                }
             }
         }
     }
-
     for (i = 0; i < SECRET_BASES_COUNT; i++)
     {
         if (friendsBasesA[i].secretBaseId)
         {
             friendsBasesA[i].battledOwnerToday = FALSE;
-
             if (!ClearDuplicateOwnedSecretBase(&friendsBasesA[i], friendsBasesB, i))
+            {
                 ClearDuplicateOwnedSecretBase(&friendsBasesA[i], friendsBasesC, i);
+            }
         }
     }
-
     for (i = 0; i < SECRET_BASES_COUNT; i++)
     {
         if (friendsBasesB[i].secretBaseId)
@@ -1570,9 +1605,10 @@ static void ClearDuplicateOwnedSecretBases(struct SecretBase *playersBases, stru
             friendsBasesB[i].battledOwnerToday = FALSE;
             ClearDuplicateOwnedSecretBase(&friendsBasesB[i], friendsBasesC, i);
         }
-
         if (friendsBasesC[i].secretBaseId)
+        {
             friendsBasesC[i].battledOwnerToday = FALSE;
+        }
     }
 }
 
@@ -1581,18 +1617,21 @@ static void SaveRecordMixBases(struct SecretBase *basesA, struct SecretBase *bas
     DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords(basesA, basesB, basesC);
     ClearDuplicateOwnedSecretBases(gSaveBlock1.secretBases, basesA, basesB, basesC);
 
+    // First try to save the record mixing friends' own bases
     TrySaveFriendsSecretBase(basesA);
     TrySaveFriendsSecretBase(basesB);
     TrySaveFriendsSecretBase(basesC);
 
+    // Then try to save as many of their registered bases as possible
     TrySaveFriendsSecretBases(basesA, REGISTERED);
     TrySaveFriendsSecretBases(basesB, REGISTERED);
     TrySaveFriendsSecretBases(basesC, REGISTERED);
 
+    // Lastly save as many of their unregistered bases as possible
     TrySaveFriendsSecretBases(basesA, UNREGISTERED);
     TrySaveFriendsSecretBases(basesB, UNREGISTERED);
     TrySaveFriendsSecretBases(basesC, UNREGISTERED);
-} 
+}
 
 void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 {
@@ -1634,6 +1673,7 @@ void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 
         for (i = 1; i < SECRET_BASES_COUNT; i++)
         {
+            // Restore registration for bases that survived the exchange.
             if (gSaveBlock1.secretBases[i].toRegister == TRUE)
             {
                 gSaveBlock1.secretBases[i].registryStatus = REGISTERED;
@@ -1645,6 +1685,7 @@ void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 
         for (i = 1; i < SECRET_BASES_COUNT; i++)
         {
+            // Unmark "new" bases, they've been saved now and are no longer important
             if (gSaveBlock1.secretBases[i].registryStatus == NEW)
                 gSaveBlock1.secretBases[i].registryStatus = UNREGISTERED;
         }
