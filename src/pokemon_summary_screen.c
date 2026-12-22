@@ -1,5 +1,5 @@
 #include "global.h"
-#include "constants/rgb.h"
+#include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_main.h"
@@ -15,14 +15,13 @@
 #include "item.h"
 #include "link.h"
 #include "m4a.h"
-#include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
 #include "mon_markings.h"
 #include "move_relearner.h"
 #include "overworld.h"
-#include "palette.h"
 #include "party_menu.h"
+#include "palette.h"
 #include "pokeball.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
@@ -33,15 +32,15 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
-
 #include "task.h"
 #include "text.h"
 #include "tv.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/region_map_sections.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
-#include "constants/region_map_sections.h"
 
 enum {
     PSS_PAGE_INFO,
@@ -54,10 +53,11 @@ enum {
 #define MOVE_SELECTOR_SPRITES_COUNT 10
 #define TYPE_ICON_SPRITE_COUNT (MAX_MON_MOVES + 1)
 
+// Indices into sSpriteIds. The Pokémon and caught ball have separate sprite IDs.
 enum
 {
-    SPRITE_ARR_ID_TYPE,
-    // Ruby leaves slots 5-8 unused and stores the Pokemon and ball IDs separately.
+    SPRITE_ARR_ID_TYPE, // Shared by the two Pokémon types and up to five move types.
+    // Slots 5-8 are initialized to SPRITE_NONE and never assigned sprites.
     SPRITE_ARR_ID_MOVE_SELECTOR1 = 9,
     SPRITE_ARR_ID_MOVE_SELECTOR2 = SPRITE_ARR_ID_MOVE_SELECTOR1 + MOVE_SELECTOR_SPRITES_COUNT,
     SPRITE_ARR_ID_STATUS = SPRITE_ARR_ID_MOVE_SELECTOR2 + MOVE_SELECTOR_SPRITES_COUNT,
@@ -69,6 +69,7 @@ enum
 #define TILE_FILLED_JAM_HEART    0x103C
 #define TILE_EMPTY_JAM_HEART     0x103D
 
+// forward declarations
 static void SummaryScreen_PrintPokemonInfoLabels(void);
 static void SummaryScreen_PrintPokemonSkillsLabels(void);
 static void RefreshInfoPage(struct Pokemon *);
@@ -164,6 +165,7 @@ COMMON_DATA TaskFunc gSavedTaskFuncForLinkRecvQueueSpace = NULL;
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
 static EWRAM_DATA struct Sprite *sMarkingsSprite = NULL;
 
+// const rom data
 #include "data/text/move_descriptions.h"
 #include "data/text/nature_names.h"
 
@@ -312,7 +314,6 @@ static const union AnimCmd sSpriteAnim_CategoryTough[] = {
     ANIMCMD_FRAME((CONTEST_CATEGORY_TOUGH + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
-
 static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT] = {
     sSpriteAnim_TypeNormal,
     sSpriteAnim_TypeFighting,
@@ -345,7 +346,6 @@ static const struct CompressedSpriteSheet sSpriteSheet_MoveTypes =
     .size = (NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT) * 0x100,
     .tag = TAG_MOVE_TYPES
 };
-
 static const struct SpriteTemplate sSpriteTemplate_MoveTypes =
 {
     .tileTag = TAG_MOVE_TYPES,
@@ -354,9 +354,8 @@ static const struct SpriteTemplate sSpriteTemplate_MoveTypes =
     .anims = sSpriteAnimTable_MoveTypes,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
-
 static const u8 sMoveTypeToOamPaletteNum[NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT] =
 {
     [TYPE_NORMAL] = 13,
@@ -383,7 +382,8 @@ static const u8 sMoveTypeToOamPaletteNum[NUMBER_OF_MON_TYPES + CONTEST_CATEGORIE
     [NUMBER_OF_MON_TYPES + CONTEST_CATEGORY_SMART] = 15,
     [NUMBER_OF_MON_TYPES + CONTEST_CATEGORY_TOUGH] = 13,
 };
-static const struct OamData sOamData_MoveSelector = {
+static const struct OamData sOamData_MoveSelector =
+{
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -398,18 +398,47 @@ static const struct OamData sOamData_MoveSelector = {
     .paletteNum = 0,
     .affineParam = 0,
 };
-
-static const union AnimCmd sSpriteAnim_MoveSelector0[] = { ANIMCMD_FRAME(0, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelector1[] = { ANIMCMD_FRAME(4, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelector2[] = { ANIMCMD_FRAME(8, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelector3[] = { ANIMCMD_FRAME(12, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelectorLeft[] = { ANIMCMD_FRAME(16, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelectorRight[] = { ANIMCMD_FRAME(16, 0, .hFlip = TRUE), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelectorMiddle[] = { ANIMCMD_FRAME(20, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelector7[] = { ANIMCMD_FRAME(24, 0), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelector8[] = { ANIMCMD_FRAME(24, 0, .hFlip = TRUE), ANIMCMD_END, };
-static const union AnimCmd sSpriteAnim_MoveSelector9[] = { ANIMCMD_FRAME(28, 0), ANIMCMD_END, };
-
+static const union AnimCmd sSpriteAnim_MoveSelector0[] = {
+    ANIMCMD_FRAME(0, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelector1[] = {
+    ANIMCMD_FRAME(4, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelector2[] = {
+    ANIMCMD_FRAME(8, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelector3[] = {
+    ANIMCMD_FRAME(12, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelectorLeft[] = {
+    ANIMCMD_FRAME(16, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelectorRight[] = {
+    ANIMCMD_FRAME(16, 0, .hFlip = TRUE),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelectorMiddle[] = {
+    ANIMCMD_FRAME(20, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelector7[] = {
+    ANIMCMD_FRAME(24, 0),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelector8[] = {
+    ANIMCMD_FRAME(24, 0, .hFlip = TRUE),
+    ANIMCMD_END
+};
+static const union AnimCmd sSpriteAnim_MoveSelector9[] = {
+    ANIMCMD_FRAME(28, 0),
+    ANIMCMD_END
+};
+// The selector uses animations 4-6 normally and 7-9 when switching moves.
 static const union AnimCmd *const sSpriteAnimTable_MoveSelector[] = {
     sSpriteAnim_MoveSelector0,
     sSpriteAnim_MoveSelector1,
@@ -422,7 +451,6 @@ static const union AnimCmd *const sSpriteAnimTable_MoveSelector[] = {
     sSpriteAnim_MoveSelector8,
     sSpriteAnim_MoveSelector9,
 };
-
 static const struct CompressedSpriteSheet sMoveSelectorSpriteSheet =
 {
     .data = gSummaryMoveSelect_Gfx,
@@ -434,17 +462,16 @@ static const struct CompressedSpritePalette sMoveSelectorSpritePal =
     .data = gSummaryMoveSelect_Pal,
     .tag = TAG_MOVE_SELECTOR
 };
-
-static const struct SpriteTemplate sMoveSelectorSpriteTemplate = {
+static const struct SpriteTemplate sMoveSelectorSpriteTemplate =
+{
     .tileTag = TAG_MOVE_SELECTOR,
     .paletteTag = TAG_MOVE_SELECTOR,
     .oam = &sOamData_MoveSelector,
     .anims = sSpriteAnimTable_MoveSelector,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
-
 static const struct OamData sOamData_StatusCondition =
 {
     .y = 0,
@@ -461,7 +488,6 @@ static const struct OamData sOamData_StatusCondition =
     .paletteNum = 0,
     .affineParam = 0,
 };
-
 static const union AnimCmd sSpriteAnim_StatusPoison[] = {
     ANIMCMD_FRAME(0, 0, FALSE, FALSE),
     ANIMCMD_END
@@ -490,9 +516,7 @@ static const union AnimCmd sSpriteAnim_StatusFaint[] = {
     ANIMCMD_FRAME(24, 0, FALSE, FALSE),
     ANIMCMD_END
 };
-
-static const union AnimCmd *const sSpriteAnimTable_StatusCondition[] =
-{
+static const union AnimCmd *const sSpriteAnimTable_StatusCondition[] = {
     sSpriteAnim_StatusPoison,
     sSpriteAnim_StatusParalyzed,
     sSpriteAnim_StatusSleep,
@@ -501,20 +525,17 @@ static const union AnimCmd *const sSpriteAnimTable_StatusCondition[] =
     sSpriteAnim_StatusPokerus,
     sSpriteAnim_StatusFaint,
 };
-
 static const struct CompressedSpriteSheet sStatusIconsSpriteSheet =
 {
     .data = gStatusGfx_Icons,
     .size = 0x380,
     .tag = TAG_MON_STATUS
 };
-
 static const struct CompressedSpritePalette sStatusIconsSpritePalette =
 {
     .data = gStatusPal_Icons,
     .tag = TAG_MON_STATUS
 };
-
 static const struct SpriteTemplate sSpriteTemplate_StatusCondition =
 {
     .tileTag = TAG_MON_STATUS,
@@ -523,9 +544,8 @@ static const struct SpriteTemplate sSpriteTemplate_StatusCondition =
     .anims = sSpriteAnimTable_StatusCondition,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
-
 static const u16 sMarkings_Pal[] = INCGFX_U16("graphics/summary_screen/markings.pal", ".gbapal");
 
 #if ENGLISH
@@ -595,6 +615,7 @@ static const struct TextColors sSummaryScreenTextColors[] = {
     { -1, 15, 0, 10 }, // black
 };
 
+// code
 static void MainCB2(void)
 {
     RunTasks();
@@ -1160,7 +1181,7 @@ static void SwapMonMoves(void)
     u8 move2pp = GetMonData(mon, MON_DATA_PP1 + moveIndex2);
     u8 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
 
-    // Swap PP bonuses
+    // Calculate PP bonuses
     u8 ppUpMask1 = gPPUpGetMask[moveIndex1];
     u8 ppBonusMove1 = (ppBonuses & ppUpMask1) >> (moveIndex1 * 2);
     u8 ppUpMask2 = gPPUpGetMask[moveIndex2];
@@ -1190,7 +1211,7 @@ static void SwapBoxMonMoves(void)
     u8 move2pp = GetBoxMonData(mon, MON_DATA_PP1 + moveIndex2);
     u8 ppBonuses = GetBoxMonData(mon, MON_DATA_PP_BONUSES);
 
-    // Swap PP bonuses
+    // Calculate PP bonuses
     u8 ppUpMask1 = gPPUpGetMask[moveIndex1];
     u8 ppBonusMove1 = (ppBonuses & ppUpMask1) >> (moveIndex1 * 2);
     u8 ppUpMask2 = gPPUpGetMask[moveIndex2];
@@ -2123,6 +2144,8 @@ static void HidePageSpecificSprites(void)
 {
     u8 i;
 
+    // BUG: Unlike Emerald, this passes empty slots through to SetSpriteInvisibility,
+    // which indexes gSprites with SPRITE_NONE (0xFF).
     for (i = 0; i < 28; i++)
         SetSpriteInvisibility(i, TRUE);
 
@@ -3330,6 +3353,7 @@ static void PositionAppealJamSlidingWindow(s8 speed, u8 selectedMoveIndex)
 #undef tFillTile
 #undef tSelectedMoveIndex
 
+// Toggles the "Cancel" window that appears when selecting a move
 static void TilemapFiveMovesDisplay(u8 remove)
 {
     u8 i;
@@ -3491,15 +3515,15 @@ static void CreateMoveSelectorSprites(u8 idArrayStart)
 
         for (i = 0; i < MOVE_SELECTOR_SPRITES_COUNT; i++)
         {
-            x = (i * 16) + 0x58;
+            x = i * 16 + 88;
             sSpriteIds[idArrayStart + i] = CreateSprite(&sMoveSelectorSpriteTemplate, x, 40, subpriority);
 
             if (i == 0)
-                StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart]], 4);
+                StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart]], 4); // left
             else if (i == 9)
-                StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart + i]], 5);
+                StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart + i]], 5); // right, actually the same as left, but flipped
             else
-                StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart + i]], 6);
+                StartSpriteAnim(&gSprites[sSpriteIds[idArrayStart + i]], 6); // middle
 
             gSprites[sSpriteIds[idArrayStart + i]].callback = SpriteCB_MoveSelector;
             gSprites[sSpriteIds[idArrayStart + i]].data[0] = idArrayStart;
@@ -3511,7 +3535,6 @@ static void CreateMoveSelectorSprites(u8 idArrayStart)
 static void DestroyMoveSelectorSprites(u8 firstArrayId)
 {
     u8 i;
-
     for (i = 0; i < MOVE_SELECTOR_SPRITES_COUNT; i++)
         DestroySpriteInArray(firstArrayId + i);
 }
@@ -3519,6 +3542,7 @@ static void DestroyMoveSelectorSprites(u8 firstArrayId)
 static void SetMainMoveSelectorColor(u8 which)
 {
     u8 i;
+
     which *= 3;
 
     StartSpriteAnim(&gSprites[sSpriteIds[SPRITE_ARR_ID_MOVE_SELECTOR1]], which + 4);
@@ -3531,10 +3555,9 @@ static void SetMainMoveSelectorColor(u8 which)
 
 static void SpriteCB_MoveSelector(struct Sprite *sprite)
 {
-    if (sprite->animNum == 4 || sprite->animNum == 5 || sprite->animNum == 6)
+    if (sprite->animNum > 3 && sprite->animNum < 7)
     {
         sprite->data[1] = (sprite->data[1] + 1) & 0x1F;
-
         if (sprite->data[1] > 24)
             sprite->invisible = TRUE;
         else
@@ -3627,16 +3650,12 @@ static void CreateSetStatusSprite(void)
 
 static void CreateMonMarkingsSprite(struct Pokemon *mon)
 {
-    struct Sprite *sprite;
+    struct Sprite *sprite = CreateMonMarkingAllCombosSprite(TAG_MON_MARKINGS, TAG_MON_MARKINGS, sMarkings_Pal);
 
-    sprite = CreateMonMarkingAllCombosSprite(TAG_MON_MARKINGS, TAG_MON_MARKINGS, sMarkings_Pal);
     sMarkingsSprite = sprite;
-
     if (sprite != NULL)
     {
-        u8 markings = GetMonData(mon, MON_DATA_MARKINGS);
-        StartSpriteAnim(sprite, markings);
-
+        StartSpriteAnim(sprite, GetMonData(mon, MON_DATA_MARKINGS));
         sMarkingsSprite->x = 60;
         sMarkingsSprite->y = 26;
     }
