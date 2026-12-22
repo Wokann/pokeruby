@@ -1,6 +1,7 @@
 #include "global.h"
 #include "random.h"
 
+// IWRAM common
 COMMON_DATA u32 gRngValue = 0;
 
 u16 Random(void)
