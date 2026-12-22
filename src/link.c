@@ -1,27 +1,28 @@
 #include "global.h"
-#include "constants/rgb.h"
+#include "save.h"
+#include "random.h"
+#include "string_util.h"
 #include "item_menu.h"
-#include "cable_club.h"
-#include "link.h"
 #include "overworld.h"
+#include "palette.h"
+#include "task.h"
+#include "menu.h"
+#include "text.h"
+#include "strings.h"
+#include "constants/songs.h"
+#include "sound.h"
 #include "battle.h"
+#include "link.h"
+#include "constants/rgb.h"
+#include "cable_club.h"
 #include "berry.h"
 #include "berry_blender.h"
 #include "hall_of_fame.h"
 #include "item_use.h"
 #include "main.h"
-#include "menu.h"
-#include "palette.h"
-#include "random.h"
-#include "save.h"
-#include "constants/songs.h"
-#include "sound.h"
 #include "sprite.h"
-#include "string_util.h"
-#include "strings.h"
-#include "task.h"
-#include "text.h"
 #include "ewram.h"
+
 struct BlockTransfer
 {
     u16 pos;
@@ -39,68 +40,16 @@ struct LinkTestBGInfo
     u32 unused;
 };
 
-static void InitLinkTestBG(u8, u8, u8, u8);
-void LinkTestScreen(void);
-static void InitLocalLinkPlayer(void);
-static void VBlankCB_LinkError(void);
-static void InitLink(void);
-static void Task_TriggerHandshake(u8);
-static void TestBlockTransfer(u32, u32, u32);
-static void LinkTestProcessKeyInput(void);
-static void CB2_LinkTest(void);
-static void HandleReceiveRemoteLinkPlayer(u8);
-static void ProcessRecvCmds(u8);
-static void BuildSendCmd(u16);
-static void LinkCB_SendHeldKeys(void);
-static void ResetBlockSend(void);
-static bool8 InitBlockSend(const void *, u32);
-static void LinkCB_BlockSendBegin(void);
-static void LinkCB_BlockSend(void);
-static void LinkCB_BlockSendEnd(void);
-static void LinkCB_BerryBlenderSendHeldKeys(void);
-u32 GetBerryBlenderKeySendAttempts(void);
-static void SetBlockReceivedFlag(u8);
-static u16 LinkTestCalcBlockChecksum(void *, u16);
-static void LinkTest_PrintNumChar(u8, u8, u8);
-static void LinkCB_RequestPlayerDataExchange(void);
-static void Task_PrintTestData(u8);
-bool8 DoesLinkPlayerCountMatchSaved(void);
-static u8 UNUSED GetDummy2(void);
-static void LinkCB_ReadyCloseLink(void);
-static void LinkCB_WaitCloseLink(void);
-static void LinkCB_WaitCloseLinkWithJP(void);
-static void LinkCB_ReadyCloseLinkWithJP(void);
-static void LinkCB_Standby(void);
-static void LinkCB_StandbyForAll(void);
-
-static void TrySetLinkErrorBuffer(void);
-static void CB2_PrintErrorMessage(void);
-static bool8 IsSioMultiMaster(void);
-static void DisableSerial(void);
-static void EnableSerial(void);
-static void CheckMasterOrSlave(void);
-static void InitTimer(void);
-static void EnqueueSendCmd(u16 *);
-static void DequeueRecvCmds(u16[CMD_LENGTH][MAX_LINK_PLAYERS]);
-static void StartTransfer(void);
-static bool8 DoHandshake(void);
-static void DoRecv(void);
-static void DoSend(void);
-static void StopTimer(void);
-static void SendRecvDone(void);
-void ResetSendBuffer(void);
-void ResetRecvBuffer(void);
-
 static struct BlockTransfer sBlockSend;
 static struct BlockTransfer sBlockRecv[MAX_LINK_PLAYERS];
 static u32 sBlockSendDelayCounter;
-static bool32 sDummy1;
-static bool8 sDummy2;
+static bool32 sDummy1; // Never read
+static bool8 sDummy2; // Never assigned, read in unused function
 static u32 sPlayerDataExchangeStatus;
 static u32 sErrorLinkStatus;
 static u32 sErrorLastRecvQueueCount;
 static u32 sErrorLastSendQueueCount;
-static bool32 sDummy3;
+static bool32 sDummy3; // Never read
 static u8 sLinkTestLastBlockSendPos;
 static u8 sLinkTestLastBlockRecvPos[MAX_LINK_PLAYERS];
 static u8 sNumVBlanksWithoutSerialIntr;
@@ -159,6 +108,58 @@ EWRAM_DATA bool8 sDummyFlag = FALSE;
 EWRAM_DATA u32 gFiller_20238B8 = 0;
 EWRAM_DATA u32 gBerryBlenderKeySendAttempts = 0;
 EWRAM_DATA bool8 gLinkOpen = FALSE;
+
+static void InitLinkTestBG(u8, u8, u8, u8);
+void LinkTestScreen(void);
+static void InitLocalLinkPlayer(void);
+static void VBlankCB_LinkError(void);
+static void InitLink(void);
+static void Task_TriggerHandshake(u8);
+static void TestBlockTransfer(u32, u32, u32);
+static void LinkTestProcessKeyInput(void);
+static void CB2_LinkTest(void);
+static void HandleReceiveRemoteLinkPlayer(u8);
+static void ProcessRecvCmds(u8);
+static void BuildSendCmd(u16);
+static void LinkCB_SendHeldKeys(void);
+static void ResetBlockSend(void);
+static bool8 InitBlockSend(const void *, u32);
+static void LinkCB_BlockSendBegin(void);
+static void LinkCB_BlockSend(void);
+static void LinkCB_BlockSendEnd(void);
+static void LinkCB_BerryBlenderSendHeldKeys(void);
+u32 GetBerryBlenderKeySendAttempts(void);
+static void SetBlockReceivedFlag(u8);
+static u16 LinkTestCalcBlockChecksum(void *, u16);
+static void LinkTest_PrintNumChar(u8, u8, u8);
+static void LinkCB_RequestPlayerDataExchange(void);
+static void Task_PrintTestData(u8);
+bool8 DoesLinkPlayerCountMatchSaved(void);
+static u8 UNUSED GetDummy2(void);
+static void LinkCB_ReadyCloseLink(void);
+static void LinkCB_WaitCloseLink(void);
+static void LinkCB_WaitCloseLinkWithJP(void);
+static void LinkCB_ReadyCloseLinkWithJP(void);
+static void LinkCB_Standby(void);
+static void LinkCB_StandbyForAll(void);
+
+static void TrySetLinkErrorBuffer(void);
+static void CB2_PrintErrorMessage(void);
+static bool8 IsSioMultiMaster(void);
+static void DisableSerial(void);
+static void EnableSerial(void);
+static void CheckMasterOrSlave(void);
+static void InitTimer(void);
+static void EnqueueSendCmd(u16 *);
+static void DequeueRecvCmds(u16[CMD_LENGTH][MAX_LINK_PLAYERS]);
+static void StartTransfer(void);
+static bool8 DoHandshake(void);
+static void DoRecv(void);
+static void DoSend(void);
+static void StopTimer(void);
+static void SendRecvDone(void);
+void ResetSendBuffer(void);
+void ResetRecvBuffer(void);
 
 static const u16 sLinkTestDigitsPal[] = INCGFX_U16("graphics/link/test_digits.png", ".gbapal");
 static const u16 sLinkTestDigitsGfx[] = INCGFX_U16("graphics/link/test_digits.png", ".4bpp");
@@ -310,9 +311,7 @@ static void InitLink(void)
 
 static void Task_TriggerHandshake(u8 taskId)
 {
-    gTasks[taskId].data[0]++;
-
-    if (gTasks[taskId].data[0] == 5)
+    if (++gTasks[taskId].data[0] == 5)
     {
         gShouldAdvanceLinkState = 1;
         DestroyTask(taskId);
@@ -413,7 +412,7 @@ static void LinkTestProcessKeyInput(void)
     {
         u32 vblankCounter1 = gMain.vblankCounter1;
         u8 flags = gLinkVSyncDisabled;
-        if (!gLinkCallback)
+        if (gLinkCallback == NULL)
             flags = gLinkVSyncDisabled | 0x10;
         SetLinkDebugValues(vblankCounter1, flags);
     }
@@ -444,7 +443,7 @@ u16 LinkMain2(const u16 *heldKeys)
     if (gLinkStatus & LINK_STAT_CONN_ESTABLISHED)
     {
         ProcessRecvCmds(SIO_MULTI_CNT->id);
-        if (gLinkCallback)
+        if (gLinkCallback != NULL)
             gLinkCallback();
         TrySetLinkErrorBuffer();
     }
@@ -814,8 +813,7 @@ static bool8 InitBlockSend(const void *src, u32 size)
 
 static void LinkCB_BlockSendBegin(void)
 {
-    sBlockSendDelayCounter++;
-    if (sBlockSendDelayCounter > 2)
+    if (++sBlockSendDelayCounter > 2)
         gLinkCallback = LinkCB_BlockSend;
 }
 
@@ -886,7 +884,7 @@ bool8 SendBlock(u8 unused, const void *src, u16 size)
 
 bool8 SendBlockRequest(u8 blockReqType)
 {
-    if (!gLinkCallback)
+    if (gLinkCallback == NULL)
     {
         gBlockRequestType = blockReqType;
         BuildSendCmd(LINKCMD_SEND_BLOCK_REQ);
@@ -1022,7 +1020,9 @@ static void LinkCB_RequestPlayerDataExchange(void)
 {
     // Only one request needs to be sent, so only the master sends it.
     if (gLinkStatus & LINK_STAT_MASTER)
+    {
         BuildSendCmd(LINKCMD_SEND_LINK_TYPE);
+    }
     gLinkCallback = NULL;
 }
 
@@ -1141,7 +1141,7 @@ static u8 UNUSED GetDummy2(void)
 
 void SetCloseLinkCallback(void)
 {
-    if (!gLinkCallback)
+    if (gLinkCallback == NULL)
     {
         gLinkCallback = LinkCB_ReadyCloseLink;
         gLinkDummy1 = FALSE;
@@ -1212,7 +1212,7 @@ static void LinkCB_ReadyCloseLinkWithJP(void)
 
 void SetCloseLinkCallbackHandleJP(void)
 {
-    if (!gLinkCallback)
+    if (gLinkCallback == NULL)
     {
         gLinkCallback = LinkCB_ReadyCloseLinkWithJP;
         gLinkDummy1 = FALSE;
@@ -1221,7 +1221,7 @@ void SetCloseLinkCallbackHandleJP(void)
 
 void SetLinkStandbyCallback(void)
 {
-    if (!gLinkCallback)
+    if (gLinkCallback == NULL)
         gLinkCallback = LinkCB_Standby;
     gLinkDummy1 = FALSE;
 }
@@ -1514,20 +1514,25 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
 
 static void CheckMasterOrSlave(void)
 {
-    u32 terminals = *(u32 *)REG_ADDR_SIOCNT & (SIO_MULTI_SD | SIO_MULTI_SI);
+    u32 terminals;
 
-    if (terminals == SIO_MULTI_SD && !gLink.localId)
+    terminals = *(vu32 *)REG_ADDR_SIOCNT & (SIO_MULTI_SD | SIO_MULTI_SI);
+    if (terminals == SIO_MULTI_SD && gLink.localId == 0)
+    {
         gLink.isMaster = LINK_MASTER;
+    }
     else
+    {
         gLink.isMaster = LINK_SLAVE;
+    }
 }
 
 static void InitTimer(void)
 {
     if (gLink.isMaster)
     {
-        REG_TM3CNT_L = 65339;
-        REG_TM3CNT_H = TIMER_INTR_ENABLE | TIMER_64CLK;
+        REG_TM3CNT_L = -197;
+        REG_TM3CNT_H = TIMER_64CLK | TIMER_INTR_ENABLE;
 
         gLinkSavedIme = REG_IME;
         REG_IME = 0;
@@ -1803,14 +1808,14 @@ static void DoSend(void)
     if (gLink.sendCmdIndex == CMD_LENGTH)
     {
         REG_SIOMLT_SEND = gLink.checksum;
-
         if (!sSendBufferEmpty)
         {
             gLink.sendQueue.count--;
             gLink.sendQueue.pos++;
-
             if (gLink.sendQueue.pos >= QUEUE_CAPACITY)
+            {
                 gLink.sendQueue.pos = 0;
+            }
         }
         else
         {
@@ -1820,13 +1825,17 @@ static void DoSend(void)
     else
     {
         if (!sSendBufferEmpty && gLink.sendQueue.count == 0)
+        {
             sSendBufferEmpty = TRUE;
-
+        }
         if (sSendBufferEmpty)
+        {
             REG_SIOMLT_SEND = 0;
+        }
         else
+        {
             REG_SIOMLT_SEND = gLink.sendQueue.data[gLink.sendCmdIndex][gLink.sendQueue.pos];
-
+        }
         gLink.sendCmdIndex++;
     }
 }
@@ -1836,7 +1845,7 @@ static void StopTimer(void)
     if (gLink.isMaster)
     {
         REG_TM3CNT_H &= ~TIMER_ENABLE;
-        REG_TM3CNT_L = 65339;
+        REG_TM3CNT_L = -197;
     }
 }
 
@@ -1860,10 +1869,11 @@ void ResetSendBuffer(void)
 
     gLink.sendQueue.count = 0;
     gLink.sendQueue.pos = 0;
-
     for (i = 0; i < CMD_LENGTH; i++)
+    {
         for (j = 0; j < QUEUE_CAPACITY; j++)
             gLink.sendQueue.data[i][j] = LINKCMD_NONE;
+    }
 }
 
 void ResetRecvBuffer(void)
@@ -1874,9 +1884,12 @@ void ResetRecvBuffer(void)
 
     gLink.recvQueue.count = 0;
     gLink.recvQueue.pos = 0;
-
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
+    {
         for (j = 0; j < CMD_LENGTH; j++)
+        {
             for (k = 0; k < QUEUE_CAPACITY; k++)
                 gLink.recvQueue.data[i][j][k] = LINKCMD_NONE;
+        }
+    }
 }
