@@ -15,8 +15,8 @@
 #include "party_menu.h"
 #include "random.h"
 #include "siirtc.h"
-#include "task.h"
 #include "string_util.h"
+#include "task.h"
 #include "text.h"
 #include "constants/berry.h"
 #include "constants/event_object_movement.h"
@@ -32,6 +32,7 @@ static u8 CalcBerryYield(struct BerryTree *tree);
 static u8 GetBerryCountByBerryTreeId(u8 id);
 static u16 GetStageDurationByBerryType(u8 berry);
 
+//.rodata
 #define NAME_CHERI_BERRY   LANGUAGE_STRING("CHERI", "CERIZ", "LIEGIA", "ZREZA", "AMRENA")
 #define NAME_CHESTO_BERRY  LANGUAGE_STRING("CHESTO", "MARON", "STAGNA", "ATANIA", "MARON")
 #define NAME_PECHA_BERRY   LANGUAGE_STRING("PECHA", "PECHA", "PESCA", "MELOC", "PIRSIF")
@@ -107,6 +108,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_CHESTO_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_CHESTO_BERRY,
@@ -124,6 +126,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_PECHA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PECHA_BERRY,
@@ -141,6 +144,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_RAWST_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_RAWST_BERRY,
@@ -158,6 +162,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_ASPEAR_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_ASPEAR_BERRY,
@@ -175,6 +180,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 25,
     },
+
     [ITEM_LEPPA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LEPPA_BERRY,
@@ -192,6 +198,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_ORAN_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_ORAN_BERRY,
@@ -209,6 +216,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_PERSIM_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PERSIM_BERRY,
@@ -226,6 +234,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_LUM_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LUM_BERRY,
@@ -243,6 +252,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_SITRUS_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_SITRUS_BERRY,
@@ -260,6 +270,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_FIGY_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_FIGY_BERRY,
@@ -277,6 +288,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_WIKI_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_WIKI_BERRY,
@@ -294,6 +306,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_MAGO_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_MAGO_BERRY,
@@ -311,6 +324,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_AGUAV_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_AGUAV_BERRY,
@@ -328,6 +342,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 25,
     },
+
     [ITEM_IAPAPA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_IAPAPA_BERRY,
@@ -345,6 +360,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 25,
     },
+
     [ITEM_RAZZ_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_RAZZ_BERRY,
@@ -362,6 +378,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+
     [ITEM_BLUK_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_BLUK_BERRY,
@@ -379,6 +396,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+
     [ITEM_NANAB_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_NANAB_BERRY,
@@ -396,6 +414,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+
     [ITEM_WEPEAR_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_WEPEAR_BERRY,
@@ -413,6 +432,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_PINAP_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PINAP_BERRY,
@@ -430,6 +450,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_POMEG_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_POMEG_BERRY,
@@ -447,6 +468,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+
     [ITEM_KELPSY_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_KELPSY_BERRY,
@@ -464,6 +486,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_QUALOT_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_QUALOT_BERRY,
@@ -481,6 +504,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_HONDEW_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_HONDEW_BERRY,
@@ -498,6 +522,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 20,
     },
+
     [ITEM_GREPA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_GREPA_BERRY,
@@ -515,6 +540,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 20,
     },
+
     [ITEM_TAMATO_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_TAMATO_BERRY,
@@ -532,6 +558,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 30,
     },
+
     [ITEM_CORNN_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_CORNN_BERRY,
@@ -549,6 +576,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 30,
     },
+
     [ITEM_MAGOST_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_MAGOST_BERRY,
@@ -566,6 +594,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 30,
     },
+
     [ITEM_RABUTA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_RABUTA_BERRY,
@@ -583,6 +612,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 30,
     },
+
     [ITEM_NOMEL_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_NOMEL_BERRY,
@@ -600,6 +630,7 @@ const struct Berry gBerries[] =
         .sour = 20,
         .smoothness = 30,
     },
+
     [ITEM_SPELON_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_SPELON_BERRY,
@@ -617,6 +648,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 70,
     },
+
     [ITEM_PAMTRE_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PAMTRE_BERRY,
@@ -634,6 +666,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 70,
     },
+
     [ITEM_WATMEL_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_WATMEL_BERRY,
@@ -651,6 +684,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 70,
     },
+
     [ITEM_DURIN_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_DURIN_BERRY,
@@ -668,6 +702,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 70,
     },
+
     [ITEM_BELUE_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_BELUE_BERRY,
@@ -685,6 +720,7 @@ const struct Berry gBerries[] =
         .sour = 40,
         .smoothness = 70,
     },
+
     [ITEM_LIECHI_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LIECHI_BERRY,
@@ -702,6 +738,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 80,
     },
+
     [ITEM_GANLON_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_GANLON_BERRY,
@@ -719,6 +756,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 80,
     },
+
     [ITEM_SALAC_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_SALAC_BERRY,
@@ -736,6 +774,7 @@ const struct Berry gBerries[] =
         .sour = 40,
         .smoothness = 80,
     },
+
     [ITEM_PETAYA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_PETAYA_BERRY,
@@ -753,6 +792,7 @@ const struct Berry gBerries[] =
         .sour = 0,
         .smoothness = 80,
     },
+
     [ITEM_APICOT_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_APICOT_BERRY,
@@ -770,6 +810,7 @@ const struct Berry gBerries[] =
         .sour = 40,
         .smoothness = 80,
     },
+
     [ITEM_LANSAT_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_LANSAT_BERRY,
@@ -787,6 +828,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 30,
     },
+
     [ITEM_STARF_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_STARF_BERRY,
@@ -804,6 +846,7 @@ const struct Berry gBerries[] =
         .sour = 10,
         .smoothness = 30,
     },
+
     [ITEM_ENIGMA_BERRY - FIRST_BERRY_INDEX] =
     {
         .name = NAME_ENIGMA_BERRY,
@@ -824,17 +867,6 @@ const struct Berry gBerries[] =
 };
 
 const struct BerryTree gBlankBerryTree = {0};
-
-
-/*
-    An enigma berry is a type of berry which functions
-    as though it is a custom berry. Because it behaves
-    like its a custom berry, it doesn't hold an identity
-    represented in its icons or descriptions, leaving its
-    information to be decided by the e-reader cards
-    which were intended to deliver these custom
-    berries.
-*/
 
 #if DEBUG
 
@@ -862,8 +894,7 @@ u8 Debug_StartEscalatorUp(void)
 
 #endif
 
-// unused
-// this could be static, but making it so causes a compile-time warning.
+// The debug Mystery Event menu clears the temporary berry after copying it into the script.
 void ClearEnigmaBerries(void)
 {
     CpuFill16(0, &gSaveBlock1.enigmaBerry, sizeof(gSaveBlock1.enigmaBerry));
@@ -871,16 +902,13 @@ void ClearEnigmaBerries(void)
 
 void SetEnigmaBerry(u8 *src)
 {
-    // initialize the enigma berry by copying the data from the script.
     u32 i;
-    u8 *dest = (u8*)&gSaveBlock1.enigmaBerry;
+    u8 *dest = (u8 *)&gSaveBlock1.enigmaBerry;
 
     for (i = 0; i < sizeof(gSaveBlock1.enigmaBerry); i++)
         dest[i] = src[i];
 
-    // at this point, the description pointer is not yet initialized. we need to initialize it since
-    // we dont know where in memory this is going to be. set the berry desc pointers to the
-    // EnigmaBerry struct's description arrays since these are where the descriptions are stored.
+    // Point the imported berry at the description strings copied into the save block.
     gSaveBlock1.enigmaBerry.berry.description1 = gSaveBlock1.enigmaBerry.description1;
     gSaveBlock1.enigmaBerry.berry.description2 = gSaveBlock1.enigmaBerry.description2;
 }
@@ -893,20 +921,17 @@ static u32 GetEnigmaBerryChecksum(struct EnigmaBerry *enigmaBerry)
     u32 checksum;
     u8 *dest;
 
-    // the description pointers could be pointing to anywhere in memory. we do not want these
-    // pointers to factor into the checksum as it will produce a different result every time: so
-    // back the pointers up and set them to null so the checksum is safe to calculate.
+    // Exclude the addresses of the two description strings from the checksum.
     description1 = gSaveBlock1.enigmaBerry.berry.description1;
     description2 = gSaveBlock1.enigmaBerry.berry.description2;
     gSaveBlock1.enigmaBerry.berry.description1 = NULL;
     gSaveBlock1.enigmaBerry.berry.description2 = NULL;
 
-    dest = (u8*)enigmaBerry;
+    dest = (u8 *)enigmaBerry;
     checksum = 0;
     for (i = 0; i < sizeof(gSaveBlock1.enigmaBerry) - sizeof(gSaveBlock1.enigmaBerry.checksum); i++)
         checksum += dest[i];
 
-    // the checksum is calculated: the descriptions are safe to restore now.
     gSaveBlock1.enigmaBerry.berry.description1 = description1;
     gSaveBlock1.enigmaBerry.berry.description2 = description2;
 
@@ -954,13 +979,11 @@ void Debug_SetEnigmaBerryFlavorsAndSmoothness(u8 spicy, u8 dry, u8 sweet, u8 bit
 
 #endif
 
-// due to e-reader scans being particularly volatile to failure, it is a requirement to check for
-// their integrity here due to scans possibly failing to produce the correct result.
 bool32 IsEnigmaBerryValid(void)
 {
-    if (gSaveBlock1.enigmaBerry.berry.stageDuration == 0)
+    if (!gSaveBlock1.enigmaBerry.berry.stageDuration)
         return FALSE;
-    if (gSaveBlock1.enigmaBerry.berry.maxYield == 0)
+    if (!gSaveBlock1.enigmaBerry.berry.maxYield)
         return FALSE;
     if (GetEnigmaBerryChecksum(&gSaveBlock1.enigmaBerry) != gSaveBlock1.enigmaBerry.checksum)
         return FALSE;
@@ -969,37 +992,29 @@ bool32 IsEnigmaBerryValid(void)
 
 const struct Berry *GetBerryInfo(u8 berry)
 {
-    // when getting the pointer to the berry info, enigma berries are handled differently. if your
-    // berry is an Enigma Berry and its checksum is valid, fetch the pointer to its information in
-    // the save block.
+    // Use the custom Enigma Berry from the save block only if it passes validation.
     if (berry == ITEM_TO_BERRY(ITEM_ENIGMA_BERRY) && IsEnigmaBerryValid())
+    {
         return &gSaveBlock1.enigmaBerry.berry;
+    }
     else
     {
-        // invalid berries will be flattened into a cheri berry. Interestingly, if your berry was
-        // an enigma berry whos checksum failed, the game will use the Enigma Berry information
-        // for this: meaning if you see the Enigma Berry information, its actually because the
-        // checksum failed.
+        // A missing or invalid custom berry falls back to the built-in Enigma Berry.
+        // Only out-of-range berry IDs fall back to the Cheri Berry.
         if (berry == BERRY_NONE || berry > ITEM_TO_BERRY(LAST_BERRY_INDEX))
             berry = ITEM_TO_BERRY(FIRST_BERRY_INDEX);
         return &gBerries[berry - 1];
     }
 }
 
-// the save file can handle up to a number of 128 berry trees as indicated by its definition
-// in global.h. Interestingly, this function does not check that limit of 128.
+// The caller must supply an ID below BERRY_TREES_COUNT.
 struct BerryTree *GetBerryTreeInfo(u8 id)
 {
     return &gSaveBlock1.berryTrees[id];
 }
 
-// this was called because the berry script was successful: meaning the player chose to
-// water the tree. We need to check for the current tree stage and set the appropriate
-// water flag to true.
 bool32 ObjectEventInteractionWaterBerryTree(void)
 {
-    // GetBerryTreeInfo does not sanitize the tree retrieved, but there are no known
-    // instances where this can cause problems.
     struct BerryTree *tree = GetBerryTreeInfo(GetObjectEventBerryTreeId(gSelectedObjectEvent));
 
     switch (tree->stage)
@@ -1047,12 +1062,11 @@ void ClearBerryTrees(void)
         gSaveBlock1.berryTrees[i] = gBlankBerryTree;
 }
 
-// when the player does not interact with the tree for a period of time, this is called
-// to advance the grow state.
 static bool32 BerryTreeGrow(struct BerryTree *tree)
 {
     if (tree->stopGrowth)
         return FALSE;
+
     switch (tree->stage)
     {
     case BERRY_STAGE_NO_BERRY:
@@ -1103,17 +1117,12 @@ void BerryTreeTimeUpdate(s32 minutes)
                 {
                     if (tree->minutesUntilNextStage > time)
                     {
-                        // its been X minutes since the last berry update, so update
-                        // minutesUntilNextStage appropriately to match the time offset
-                        // that has passed since the update.
                         tree->minutesUntilNextStage -= time;
                         break;
                     }
-                    // perform the subtraction the other way around to get the number of minutes since
-                    // the inferred stage update that occured, since minutesUntilNextStage is <= time.
-                    // we may need this variable to simulate multiple berry cycles in the while loop.
+                    // Carry leftover time into the next stage.
                     time -= tree->minutesUntilNextStage;
-                    tree->minutesUntilNextStage = GetStageDurationByBerryType(tree->berry); // since the tree was inferred to update, set the new minutesUntilNextStage.
+                    tree->minutesUntilNextStage = GetStageDurationByBerryType(tree->berry);
                     if (BerryTreeGrow(tree) == FALSE)
                         break;
                     if (tree->stage == BERRY_STAGE_BERRIES)
@@ -1137,12 +1146,11 @@ void PlantBerryTree(u8 id, u8 berry, u8 stage, bool8 allowGrowth)
         tree->berryYield = CalcBerryYield(tree);
         tree->minutesUntilNextStage *= 4;
     }
+
     // Stop growth, to keep tree at this stage until the player has seen it
     // allowGrowth is always true for berry trees the player has planted
     if (!allowGrowth)
-    {
         tree->stopGrowth = TRUE;
-    }
 }
 
 void RemoveBerryTree(u8 id)
@@ -1211,6 +1219,8 @@ static u8 GetNumStagesWateredByBerryTreeId(u8 id)
     return BerryTreeGetNumStagesWatered(GetBerryTreeInfo(id));
 }
 
+// Watering at more stages shifts the range of possible yields upward.
+// An unwatered tree always gives the minimum yield.
 static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
 {
     u32 randMin;
@@ -1218,16 +1228,17 @@ static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
     u32 rand;
     u32 extraYield;
 
-    // depending on if the player gave the tree plenty of water, berry yield will be affected proportionally.
-
     if (water == 0)
+    {
         return min;
+    }
     else
     {
         randMin = (max - min) * (water - 1);
         randMax = (max - min) * (water);
         rand = randMin + Random() % (randMax - randMin + 1);
 
+        // Round to the nearest whole berry, rounding halves up.
         if ((rand % NUM_WATER_STAGES) >= NUM_WATER_STAGES / 2)
             extraYield = rand / NUM_WATER_STAGES + 1;
         else
@@ -1269,13 +1280,9 @@ void ObjectEventInteractionGetBerryTreeData(void)
     localId = gSpecialVar_LastTalked;
     num = gSaveBlock1.location.mapNum;
     group = gSaveBlock1.location.mapGroup;
+    // Let BerryTreeScript handle the sparkle animation separately from the growth stage.
     if (IsBerryTreeSparkling(localId, num, group))
-    {
-        // we cannot allow the player to grow/interact with the tree while the tree
-        // is undergoing the sparkling effect, so set the special var to the sparkling
-        // state and let the event script process the flag.
         gSpecialVar_0x8004 = BERRY_STAGE_SPARKLING;
-    }
     else
         gSpecialVar_0x8004 = GetStageByBerryTreeId(id);
     gSpecialVar_0x8005 = GetNumStagesWateredByBerryTreeId(id);
