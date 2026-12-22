@@ -16,6 +16,7 @@ bool8 IsPlayerStandingStill(void)
         return TRUE;
 }
 
+// Call PlayerFreeze once the player is no longer between tiles.
 static void Task_FreezePlayer(u8 taskId)
 {
     if (IsPlayerStandingStill())
@@ -38,6 +39,7 @@ bool8 IsFreezePlayerFinished(void)
     }
 }
 
+
 void FreezeObjects_WaitForPlayer(void)
 {
     FreezeObjectEvents();
@@ -47,6 +49,7 @@ void FreezeObjects_WaitForPlayer(void)
 #define tPlayerFrozen data[0]
 #define tObjectFrozen data[1]
 
+// Wait separately for the player and the selected object to stop moving.
 static void Task_FreezeSelectedObjectAndPlayer(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -78,6 +81,8 @@ bool8 IsFreezeSelectedObjectAndPlayerFinished(void)
     }
 }
 
+// Try to freeze the other objects immediately. FreezeObjectEvent skips held movements.
+// Wait for the selected object to finish its single movement and the player to finish the tile transition.
 void FreezeObjects_WaitForPlayerAndSelected(void)
 {
     u8 taskId;
