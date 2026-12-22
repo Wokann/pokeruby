@@ -1,10 +1,10 @@
 #include "global.h"
 #include "graphics.h"
 #include "mail.h"
-#include "constants/species.h"
-#include "sprite.h"
 #include "pokemon_icon.h"
+#include "sprite.h"
 #include "constants/pokemon_icon.h"
+#include "constants/species.h"
 
 #define INVALID_ICON_SPECIES SPECIES_OLD_UNOWN_J // Oddly specific, used when an icon should be a ?. Any of the 'old unown' would work
 
@@ -915,8 +915,8 @@ const struct SpritePalette gMonIconPaletteTable[] =
     { gMonIconPalettes[1], POKE_ICON_BASE_PAL_TAG + 1 },
     { gMonIconPalettes[2], POKE_ICON_BASE_PAL_TAG + 2 },
 
-// There are only 3 actual palettes. The following are unused
-// and don't point to valid data.
+    // LoadMonIconPalettes also visits these three entries, but they point
+    // past gMonIconPalettes and no species selects them.
     { gMonIconPalettes[3], POKE_ICON_BASE_PAL_TAG + 3 },
     { gMonIconPalettes[4], POKE_ICON_BASE_PAL_TAG + 4 },
     { gMonIconPalettes[5], POKE_ICON_BASE_PAL_TAG + 5 },
