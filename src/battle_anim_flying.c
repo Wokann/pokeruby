@@ -8,35 +8,35 @@
 
 extern const struct SpriteTemplate gFlashingHitSplatSpriteTemplate;
 
-static void AnimEllipticalGust(struct Sprite *sprite);
-static void AnimEllipticalGust_Step(struct Sprite *sprite);
-static void AnimGustToTarget(struct Sprite *sprite);
-static void AnimGustToTarget_Step(struct Sprite *sprite);
-static void AnimAirWaveCrescent(struct Sprite *sprite);
-static void AnimFlyBallUp(struct Sprite *sprite);
-static void AnimFlyBallUp_Step(struct Sprite *sprite);
-static void AnimFlyBallAttack(struct Sprite *sprite);
-static void AnimFlyBallAttack_Step(struct Sprite *sprite);
-static void AnimFallingFeather(struct Sprite *sprite);
-static void AnimFallingFeather_Step(struct Sprite *sprite);
-static void AnimUnusedFallingFeatherBurst(struct Sprite *sprite);
-static void AnimUnusedFallingFeatherBurst_Step(struct Sprite *sprite);
-static void AnimWhirlwindLine_Step(struct Sprite *sprite);
-static void AnimUnusedBubbleThrow(struct Sprite *sprite);
-static void AnimWhirlwindLine(struct Sprite *sprite);
-static void AnimBounceBallShrink(struct Sprite *sprite);
-static void AnimBounceBallLand(struct Sprite *sprite);
-static void AnimDiveBall(struct Sprite *sprite);
-static void AnimDiveBall_Step1(struct Sprite *sprite);
-static void AnimDiveBall_Step2(struct Sprite *sprite);
-static void AnimDiveWaterSplash(struct Sprite *sprite);
-static void AnimSprayWaterDroplet(struct Sprite *sprite);
-static void AnimSprayWaterDroplet_Step(struct Sprite *sprite);
-static void AnimUnusedFlashingLight(struct Sprite *sprite);
-static void AnimUnusedFlashingLight_Step(struct Sprite *sprite);
-static void AnimSkyAttackBird(struct Sprite *sprite);
-static void AnimSkyAttackBird_Step(struct Sprite *sprite);
-static void AnimTask_AnimateGustTornadoPalette_Step(u8 taskId);
+static void AnimEllipticalGust(struct Sprite *);
+static void AnimEllipticalGust_Step(struct Sprite *);
+static void AnimGustToTarget(struct Sprite *);
+static void AnimGustToTarget_Step(struct Sprite *);
+static void AnimAirWaveCrescent(struct Sprite *);
+static void AnimFlyBallUp(struct Sprite *);
+static void AnimFlyBallUp_Step(struct Sprite *);
+static void AnimFlyBallAttack(struct Sprite *);
+static void AnimFlyBallAttack_Step(struct Sprite *);
+static void AnimFallingFeather(struct Sprite *);
+static void AnimFallingFeather_Step(struct Sprite *);
+static void AnimUnusedFallingFeatherBurst(struct Sprite *);
+static void AnimUnusedFallingFeatherBurst_Step(struct Sprite *);
+static void AnimWhirlwindLine_Step(struct Sprite *);
+static void AnimUnusedBubbleThrow(struct Sprite *);
+static void AnimWhirlwindLine(struct Sprite *);
+static void AnimBounceBallShrink(struct Sprite *);
+static void AnimBounceBallLand(struct Sprite *);
+static void AnimDiveBall(struct Sprite *);
+static void AnimDiveBall_Step1(struct Sprite *);
+static void AnimDiveBall_Step2(struct Sprite *);
+static void AnimDiveWaterSplash(struct Sprite *);
+static void AnimSprayWaterDroplet(struct Sprite *);
+static void AnimSprayWaterDroplet_Step(struct Sprite *);
+static void AnimUnusedFlashingLight(struct Sprite *);
+static void AnimUnusedFlashingLight_Step(struct Sprite *);
+static void AnimSkyAttackBird(struct Sprite *);
+static void AnimSkyAttackBird_Step(struct Sprite *);
+static void AnimTask_AnimateGustTornadoPalette_Step(u8);
 
 const struct SpriteTemplate gEllipticalGustSpriteTemplate =
 {
@@ -368,21 +368,22 @@ static void AnimEllipticalGust(struct Sprite *sprite)
 {
     InitSpritePosToAnimTarget(sprite, FALSE);
     sprite->y += 20;
-    sprite->data[1] = 0xBF;
+    sprite->data[1] = 191;
     sprite->callback = AnimEllipticalGust_Step;
-    AnimEllipticalGust_Step(sprite);
+    sprite->callback(sprite);
 }
 
 static void AnimEllipticalGust_Step(struct Sprite *sprite)
 {
-    sprite->x2 = Sin(sprite->data[1], 0x20);
-    sprite->y2 = Cos(sprite->data[1], 0x8);
-    sprite->data[1] = (sprite->data[1] + 5) & 0xFF;
-    if (++sprite->data[0] == 0x47) {
+    sprite->x2 = Sin(sprite->data[1], 32);
+    sprite->y2 = Cos(sprite->data[1], 8);
+    sprite->data[1] += 5;
+    sprite->data[1] &= 0xFF;
+    if (++sprite->data[0] == 71)
         DestroyAnimSprite(sprite);
-    }
 }
 
+// Animates the palette on the gust tornado to make it look like its spinning
 void AnimTask_AnimateGustTornadoPalette(u8 taskId)
 {
     gTasks[taskId].data[0] = gBattleAnimArgs[1];
@@ -400,10 +401,8 @@ static void AnimTask_AnimateGustTornadoPalette_Step(u8 taskId)
     if (gTasks[taskId].data[10]++ == gTasks[taskId].data[1])
     {
         gTasks[taskId].data[10] = 0;
-
         paletteNum = gTasks[taskId].data[2];
         lastColor = gPlttBufferFaded[OBJ_PLTT_ID(paletteNum) + 8];
-
         i = 7;
         base = PLTT_ID(paletteNum);
 
@@ -411,25 +410,21 @@ static void AnimTask_AnimateGustTornadoPalette_Step(u8 taskId)
         {
             gPlttBufferFaded[base + OBJ_PLTT_OFFSET + 1 + i] = gPlttBufferFaded[base + OBJ_PLTT_OFFSET + i];
             i--;
-        }
-        while (i > 0);
+        } while (i > 0);
 
         gPlttBufferFaded[base + OBJ_PLTT_OFFSET + 1] = lastColor;
     }
 
     if (--gTasks[taskId].data[0] == 0)
-    {
         DestroyAnimVisualTask(taskId);
-    }
 }
 
 static void AnimGustToTarget(struct Sprite *sprite)
 {
     InitSpritePosToAnimAttacker(sprite, TRUE);
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
-    {
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
-    }
+
     sprite->data[0] = gBattleAnimArgs[4];
     sprite->data[1] = sprite->x;
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[2];
@@ -442,10 +437,8 @@ static void AnimGustToTarget(struct Sprite *sprite)
 
 static void AnimGustToTarget_Step(struct Sprite *sprite)
 {
-    if (AnimTranslateLinear(sprite) != 0)
-    {
+    if (AnimTranslateLinear(sprite))
         DestroyAnimSprite(sprite);
-    }
 }
 
 static void AnimAirWaveCrescent(struct Sprite *sprite)
@@ -510,9 +503,7 @@ static void AnimFlyBallUp_Step(struct Sprite *sprite)
     }
 
     if (sprite->y + sprite->y2 < -32)
-    {
         DestroyAnimSprite(sprite);
-    }
 }
 
 static void AnimFlyBallAttack(struct Sprite *sprite)
@@ -543,16 +534,16 @@ static void AnimFlyBallAttack_Step(struct Sprite *sprite)
 {
     sprite->data[0] = 1;
     AnimTranslateLinear(sprite);
-
-    if (((u16) sprite->data[3] >> 8) > 200)
+    if (((u16)sprite->data[3] >> 8) > 200)
     {
         sprite->x += sprite->x2;
         sprite->x2 = 0;
         sprite->data[3] &= 0xFF;
     }
 
-    //The below if statement relies on overflow when cast to unsigned whenever x and x2 add up to less than 32.
-    if ((u32) (sprite->x + sprite->x2 + 32) > DISPLAY_WIDTH + 64 || sprite->y + sprite->y2 > DISPLAY_HEIGHT)
+    if (sprite->x + sprite->x2 < -32
+     || sprite->x + sprite->x2 > DISPLAY_WIDTH + 32
+     || sprite->y + sprite->y2 > DISPLAY_HEIGHT)
     {
         gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].invisible = FALSE;
         DestroyAnimSprite(sprite);
@@ -561,35 +552,35 @@ static void AnimFlyBallAttack_Step(struct Sprite *sprite)
 
 void DestroyAnimSpriteAfterTimer(struct Sprite *sprite)
 {
-    if (sprite->data[0]-- > 0)
-        return;
-    if (sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+    if (sprite->data[0]-- <= 0)
     {
-        FreeOamMatrix(sprite->oam.matrixNum);
-        sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
-    }
+        if (sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+        {
+            FreeOamMatrix(sprite->oam.matrixNum);
+            sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        }
 
-    DestroySprite(sprite);
-    gAnimVisualTaskCount--;
+        DestroySprite(sprite);
+        gAnimVisualTaskCount--;
+    }
 }
 
 struct FeatherDanceData
 {
-    u16 waiting : 1;
-    u16 amplitudeIndex : 1;
-    u16 changePriority : 1;
-    u16 flipPending : 1;
-    u16 prevQuadrant : 4;
-    u16 delay : 8;
+    u16 waiting:1;
+    u16 amplitudeIndex:1;
+    u16 changePriority:1;
+    u16 flipPending:1;
+    u16 prevQuadrant:4;
+    u16 delay:8;
     u16 angle;
     s16 angleStepAndDirection;
     u16 fallSpeed;
     u16 yFixed;
     u16 rotationOffset;
     u8 amplitudes[2];
-
-    u16 inFront : 1;
-    u16 endY : 15;
+    u16 inFront:1;
+    u16 endY:15;
 };
 #define ANIM_SWITCH(sprite)                                                                        \
     {                                                                                              \
@@ -688,7 +679,7 @@ static void AnimFallingFeather(struct Sprite *sprite)
         }
     }
 
-    data->prevQuadrant = data->angle/64;
+    data->prevQuadrant = data->angle / 64;
     
     sprite->x2 = (gSineTable[data->angle] * (s32)data->amplitudes[0]) >> 8;
     matrixNum = sprite->oam.matrixNum;
@@ -714,7 +705,8 @@ static void AnimFallingFeather_Step(struct Sprite *sprite)
 
     if (data->waiting)
     {
-        if (data->delay-- > 0) return;
+        if (data->delay-- > 0)
+            return;
         data->waiting = 0;
         data->delay = 0;
         return;
@@ -722,7 +714,7 @@ static void AnimFallingFeather_Step(struct Sprite *sprite)
     switch (data->angle / 64)
     {
     case 0:
-        if ((u8)data->prevQuadrant == 1) // this must be cast to u8
+        if ((u8)data->prevQuadrant == 1) //casts to u8 here are necessary for matching
         {
             data->flipPending = 1;
             data->waiting = 1;
@@ -777,7 +769,7 @@ static void AnimFallingFeather_Step(struct Sprite *sprite)
         else if (data->flipPending)
         {
             ANIM_SWITCH(sprite);
-            CHANGE_PRIORITY(sprite, data)
+            CHANGE_PRIORITY(sprite, data);
             data->flipPending = 0;
         }
         data->prevQuadrant = 2;
@@ -967,13 +959,9 @@ static void AnimWhirlwindLine(struct Sprite *sprite)
     u8 mult;
 
     if (gBattleAnimArgs[2] == ANIM_ATTACKER)
-    {
         InitSpritePosToAnimAttacker(sprite, FALSE);
-    }
     else
-    {
         InitSpritePosToAnimTarget(sprite, FALSE);
-    }
 
     if ((gBattleAnimArgs[2] == ANIM_ATTACKER && GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         || (gBattleAnimArgs[2] == ANIM_TARGET && GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER))
@@ -1004,10 +992,8 @@ static void AnimWhirlwindLine_Step(struct Sprite *sprite)
         StartSpriteAnim(sprite, 0);
     }
 
-    if (sprite->data[7]-- == 0)
-    {
+    if (--sprite->data[7] == -1)
         DestroyAnimSprite(sprite);
-    }
 }
 
 void AnimTask_DrillPeckHitSplats(u8 task)
@@ -1040,16 +1026,15 @@ static void AnimBounceBallShrink(struct Sprite *sprite)
 {
     switch (sprite->data[0])
     {
-        case 0:
-            InitSpritePosToAnimAttacker(sprite, TRUE);
-            gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].invisible = TRUE;
-            ++sprite->data[0];
-            break;
-        case 1:
-            if (sprite->affineAnimEnded)
-            {
-                DestroyAnimSprite(sprite);
-            }
+    case 0:
+        InitSpritePosToAnimAttacker(sprite, TRUE);
+        gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].invisible = TRUE;
+        ++sprite->data[0];
+        break;
+    case 1:
+        if (sprite->affineAnimEnded)
+            DestroyAnimSprite(sprite);
+        break;
     }
 }
 
@@ -1057,25 +1042,24 @@ static void AnimBounceBallLand(struct Sprite *sprite)
 {
     switch (sprite->data[0])
     {
-        case 0:
-            sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
-            sprite->y2 = -sprite->y - 32;
+    case 0:
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
+        sprite->y2 = -sprite->y - 32;
+        sprite->data[0]++;
+        break;
+    case 1:
+        sprite->y2 += 10;
+        if (sprite->y2 >= 0)
             ++sprite->data[0];
-            break;
-        case 1:
-            sprite->y2 += 10;
-            if (sprite->y2 >= 0)
-            {
-                ++sprite->data[0];
-            }
-            break;
-        case 2:
-            sprite->y2 -= 10;
-            if (sprite->y + sprite->y2 < -32)
-            {
-                gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].invisible = FALSE;
-                DestroyAnimSprite(sprite);
-            }
+        break;
+    case 2:
+        sprite->y2 -= 10;
+        if (sprite->y + sprite->y2 < -32)
+        {
+            gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].invisible = FALSE;
+            DestroyAnimSprite(sprite);
+        }
+        break;
     }
 }
 
@@ -1092,7 +1076,7 @@ static void AnimDiveBall_Step1(struct Sprite *sprite)
 {
     if (sprite->data[0] > 0)
     {
-        --sprite->data[0];
+        sprite->data[0]--;
     }
     else if (sprite->y + sprite->y2 > -32)
     {
@@ -1103,9 +1087,7 @@ static void AnimDiveBall_Step1(struct Sprite *sprite)
     {
         sprite->invisible = TRUE;
         if (sprite->data[3]++ > 20)
-        {
             sprite->callback = AnimDiveBall_Step2;
-        }
     }
 }
 
@@ -1114,14 +1096,10 @@ static void AnimDiveBall_Step2(struct Sprite *sprite)
     sprite->y2 += sprite->data[2] >> 8;
 
     if (sprite->y + sprite->y2 > -32)
-    {
         sprite->invisible = FALSE;
-    }
 
     if (sprite->y2 > 0)
-    {
         DestroyAnimSprite(sprite);
-    }
 }
 
 static void AnimDiveWaterSplash(struct Sprite *sprite)
@@ -1143,9 +1121,9 @@ static void AnimDiveWaterSplash(struct Sprite *sprite)
             sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
         }
 
-        sprite->data[1] = 512;
+        sprite->data[1] = 0x200;
 
-        TrySetSpriteRotScale(sprite, FALSE, 256, sprite->data[1], 0);
+        TrySetSpriteRotScale(sprite, FALSE, 0x100, sprite->data[1], 0);
         sprite->data[0]++;
         break;
     case 1:
@@ -1156,11 +1134,11 @@ static void AnimDiveWaterSplash(struct Sprite *sprite)
 
         sprite->data[2]++;
 
-        TrySetSpriteRotScale(sprite, FALSE, 256, sprite->data[1], 0);
+        TrySetSpriteRotScale(sprite, FALSE, 0x100, sprite->data[1], 0);
 
         matrixNum = sprite->oam.matrixNum;
 
-        t1 = 15616;
+        t1 = 0x3D00;
         t2 = t1 / gOamMatrices[matrixNum].d + 1;
 
         if (t2 > 128)
@@ -1178,37 +1156,26 @@ static void AnimDiveWaterSplash(struct Sprite *sprite)
     }
 }
 
+// Launches a water droplet away from the specified battler. Used by Astonish and Dive
 static void AnimSprayWaterDroplet(struct Sprite *sprite)
 {
-    int xSpeedVariation, ySpeedVariation;
+    int xSpeedVariation = 0x1ff & Random();
+    int ySpeedVariation = 0x7f & Random();
 
-    xSpeedVariation = 0x1ff & Random();
-    ySpeedVariation = 0x7f & Random();
-
-    if (xSpeedVariation & 1)
-    {
+    if (xSpeedVariation % 2)
         sprite->data[0] = 736 + xSpeedVariation;
-    }
     else
-    {
         sprite->data[0] = 736 - xSpeedVariation;
-    }
 
-    if (ySpeedVariation & 1)
-    {
+    if (ySpeedVariation % 2)
         sprite->data[1] = 896 + ySpeedVariation;
-    }
     else
-    {
         sprite->data[1] = 896 - ySpeedVariation;
-    }
 
     sprite->data[2] = gBattleAnimArgs[0];
 
     if (sprite->data[2])
-    {
         sprite->oam.matrixNum = ST_OAM_HFLIP;
-    }
 
     if (gBattleAnimArgs[1] == ANIM_ATTACKER)
     {
@@ -1241,20 +1208,16 @@ static void AnimSprayWaterDroplet_Step(struct Sprite *sprite)
     sprite->data[1] -= 32;
 
     if (sprite->data[0] < 0)
-    {
         sprite->data[0] = 0;
-    }
 
     if (++sprite->data[3] == 31)
-    {
         DestroyAnimSprite(sprite);
-    }
 }
 
 static void AnimUnusedFlashingLight(struct Sprite *sprite)
 {
     sprite->data[6] = 0;
-    sprite->data[7] = 0x40;
+    sprite->data[7] = 64;
     sprite->callback = AnimUnusedFlashingLight_Step;
 }
 
@@ -1262,29 +1225,26 @@ static void AnimUnusedFlashingLight_Step(struct Sprite *sprite)
 {
     switch (sprite->data[0])
     {
-        case 0:
-            if (++sprite->data[1] > 8)
-            {
-                sprite->data[1] = 0;
-                sprite->invisible ^= TRUE;
-                if (++sprite->data[2] > 5 && sprite->invisible)
-                {
-                    sprite->data[0]++;
-                }
-            }
-            break;
-        case 1:
-            DestroyAnimSprite(sprite);
+    case 0:
+        if (++sprite->data[1] > 8)
+        {
+            sprite->data[1] = 0;
+            sprite->invisible ^= TRUE;
+            if (++sprite->data[2] > 5 && sprite->invisible)
+                sprite->data[0]++;
+        }
+        break;
+    case 1:
+        DestroyAnimSprite(sprite);
+        break;
     }
 }
 
 static void AnimSkyAttackBird(struct Sprite *sprite)
 {
-    s16 posx, posy;
     u16 rotation;
-
-    posx = sprite->x;
-    posy = sprite->y;
+    s16 posx = sprite->x;
+    s16 posy = sprite->y;
 
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
@@ -1296,7 +1256,7 @@ static void AnimSkyAttackBird(struct Sprite *sprite)
     sprite->data[7] = ((posy - sprite->y) << 4) / 12;
 
     rotation = ArcTan2Neg(posx - sprite->x, posy - sprite->y);
-    rotation += 0xc000;
+    rotation -= 16384;
 
     TrySetSpriteRotScale(sprite, TRUE, 0x100, 0x100, rotation);
 
@@ -1311,10 +1271,9 @@ static void AnimSkyAttackBird_Step(struct Sprite *sprite)
     sprite->x = sprite->data[4] >> 4;
     sprite->y = sprite->data[5] >> 4;
 
-    if ((u16) (sprite->x + 45) > DISPLAY_WIDTH + 90 || sprite->y > 157 || sprite->y < -45)
-    {
+    if (sprite->x > DISPLAY_WIDTH + 45 || sprite->x < -45
+     || sprite->y > 157 || sprite->y < -45)
         DestroySpriteAndMatrix(sprite);
-    }
 }
 
 static void UNUSED AnimTask_SetAttackerVisibility(u8 taskId)
@@ -1329,6 +1288,5 @@ static void UNUSED AnimTask_SetAttackerVisibility(u8 taskId)
         u8 spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
         gSprites[spriteId].invisible = FALSE;
     }
-
     DestroyAnimVisualTask(taskId);
 }
