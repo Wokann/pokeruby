@@ -1,27 +1,29 @@
 #include "global.h"
-#include "field_poison.h"
 #include "event_data.h"
 #include "field_message_box.h"
+#include "field_poison.h"
 #include "fldeff_misc.h"
-#include "pokemon.h"
 #include "party_menu.h"
+#include "pokemon.h"
 #include "script.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
-#include "constants/species.h"
 #include "constants/battle.h"
 #include "constants/field_poison.h"
+#include "constants/party_menu.h"
+#include "constants/species.h"
 
+// These two-argument GetMonData calls read scalar fields. Without UBFIX,
+// GetMonData2 aliases a function with an incompatible signature (UB).
 static bool32 IsMonValidSpecies(struct Pokemon *pokemon)
 {
-    // UB: Too few arguments for function 'GetMonData'
     u16 species = GetMonData(pokemon, MON_DATA_SPECIES_OR_EGG);
     if (species == SPECIES_NONE || species == SPECIES_EGG)
         return FALSE;
-    else
-        return TRUE;
+
+    return TRUE;
 }
 
 static bool32 AllMonsFainted(void)
@@ -31,11 +33,9 @@ static bool32 AllMonsFainted(void)
 
     for (i = 0; i < PARTY_SIZE; i++, pokemon++)
     {
-        // UB: Too few arguments for function 'GetMonData'
         if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) != 0)
             return FALSE;
     }
-
     return TRUE;
 }
 
@@ -53,13 +53,10 @@ static void FaintFromFieldPoison(u8 partyIdx)
 static bool32 MonFaintedFromPoison(u8 partyIdx)
 {
     struct Pokemon *pokemon = &gPlayerParty[partyIdx];
-
-    // UB: Too few arguments for function 'GetMonData'
-    if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) == 0
-     && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
+    if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) == 0 && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
         return TRUE;
-    else
-        return FALSE;
+
+    return FALSE;
 }
 
 #define tState    data[0]
@@ -68,34 +65,35 @@ static bool32 MonFaintedFromPoison(u8 partyIdx)
 static void Task_TryFieldPoisonWhiteOut(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-
     switch (tState)
     {
     case 0:
-        // Check if any Pokemon have fainted due to poison
-        while (tPartyIdx < PARTY_SIZE)
+        for (; tPartyIdx < PARTY_SIZE; tPartyIdx++)
         {
             if (MonFaintedFromPoison(tPartyIdx))
             {
-                // Show message about fainted mon
                 FaintFromFieldPoison(tPartyIdx);
                 ShowFieldMessage(gText_PkmnFainted_FldPsn);
                 tState++;
                 return;
             }
-            tPartyIdx++;
         }
-        tState = 2;
+        tState = 2; // Finished checking party
         break;
-    case 1:  // Wait for message box to disappear
+    case 1:
+        // Wait for "{mon} fainted" message, then return to party loop
         if (IsFieldMessageBoxHidden())
-            tState--;  // Go to previous step and check next party member
+            tState--;
         break;
-    case 2:  // done checking all mons
+    case 2:
         if (AllMonsFainted())
+        {
             gSpecialVar_Result = FLDPSN_WHITEOUT;
+        }
         else
+        {
             gSpecialVar_Result = FLDPSN_NO_WHITEOUT;
+        }
         ScriptContext_Enable();
         DestroyTask(taskId);
         break;
@@ -107,48 +105,42 @@ static void Task_TryFieldPoisonWhiteOut(u8 taskId)
 
 void TryFieldPoisonWhiteOut(void)
 {
-    CreateTask(Task_TryFieldPoisonWhiteOut, 0x50);
+    CreateTask(Task_TryFieldPoisonWhiteOut, 80);
     ScriptContext_Stop();
 }
 
 s32 DoPoisonFieldEffect(void)
 {
-    struct Pokemon *pokemon = &gPlayerParty[0];
+    int i;
+    u32 hp;
+    struct Pokemon *pokemon = gPlayerParty;
     u32 numPoisoned = 0;
     u32 numFainted = 0;
-    int i;
 
-    // count the number of mons that are poisoned and fainting from poison,
-    // and decrement HP of all poisoned mons
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        u32 hp;
-
-        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) != 0
-         && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
+        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
         {
-            // decrement HP of poisoned mon
+            // Apply poison damage
             hp = GetMonData(pokemon, MON_DATA_HP);
-            if (hp != 0)
-                hp--;
-            if (hp == 0)
+            if (hp == 0 || --hp == 0)
                 numFainted++;
+
             SetMonData(pokemon, MON_DATA_HP, &hp);
             numPoisoned++;
         }
         pokemon++;
     }
+
+    // Play the poison sound and pulse the mosaic effect.
     if (numFainted != 0 || numPoisoned != 0)
-    {
         FldEffPoison_Start();
-    }
+
     if (numFainted != 0)
-    {
         return FLDPSN_FNT;
-    }
+
     if (numPoisoned != 0)
-    {
         return FLDPSN_PSN;
-    }
+
     return FLDPSN_NONE;
 }
