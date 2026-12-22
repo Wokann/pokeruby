@@ -1,27 +1,26 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "item_menu.h"
-#include "dma3.h"
-#include "reshow_battle_screen.h"
 #include "battle.h"
-#include "battle_gfx_sfx_util.h"
-#include "battle_main.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
+#include "battle_main.h"
 #include "battle_message.h"
 #include "data.h"
+#include "dma3.h"
 #include "ewram.h"
 #include "item.h"
+#include "item_menu.h"
 #include "link.h"
 #include "main.h"
 #include "m4a.h"
 #include "menu_cursor.h"
 #include "new_game.h"
 #include "palette.h"
+#include "party_menu.h"
 #include "pokeball.h"
 #include "pokemon.h"
-#include "party_menu.h"
+#include "reshow_battle_screen.h"
 #include "sound.h"
 #include "string_util.h"
 #include "task.h"
@@ -31,6 +30,7 @@
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 #include "constants/songs.h"
+#include "constants/rgb.h"
 
 extern u32 gOamMatrixAllocBitmap;
 
@@ -94,6 +94,8 @@ static void PlayerCmdEnd(void);
 static void PlayerBufferRunCommand(void);
 static void HandleInputChooseTarget(void);
 static void HandleInputChooseMove(void);
+static void MoveSelectionCreateCursorAt(u8, int);
+void MoveSelectionDestroyCursorAtDummy(u8);
 void MoveSelectionDisplayMoveName(s32, const u8 *);
 static void MoveSelectionDisplayPPNumber(void);
 static void MoveSelectionDisplayMoveType(void);
@@ -107,8 +109,6 @@ static void Task_PrepareToGiveExpWithExpBar(u8);
 static void DestroyExpTaskAndCompleteOnInactiveTextPrinter(u8);
 static void Task_GiveExpWithExpBar(u8);
 static void Task_UpdateLvlInHealthbox(u8);
-static void MoveSelectionCreateCursorAt(u8, int);
-void MoveSelectionDestroyCursorAtDummy(u8);
 static void PrintLinkStandbyMsg(void);
 static u32 CopyPlayerMonData(u8, u8 *);
 static void SetPlayerMonData(u8);
@@ -178,7 +178,7 @@ static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
     [CONTROLLER_LINKSTANDBYMSG]           = PlayerHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = PlayerHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = PlayerHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = PlayerCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = PlayerCmdEnd
 };
 
 static const u8 sTargetIdentities[MAX_BATTLERS_COUNT] = {B_POSITION_PLAYER_LEFT, B_POSITION_PLAYER_RIGHT, B_POSITION_OPPONENT_RIGHT, B_POSITION_OPPONENT_LEFT};
@@ -359,7 +359,6 @@ static void HandleInputChooseTarget(void)
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
         PlayerBufferExecCompleted();
     }
-    //_0802C3A8
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -389,6 +388,7 @@ static void HandleInputChooseTarget(void)
                     i = MAX_BATTLERS_COUNT - 1;
                 gMultiUsePlayerCursor = GetBattlerAtPosition(identities[i]);
             } while (gMultiUsePlayerCursor == gBattlersCount);
+
             i = 0;
             switch (GetBattlerPosition(gMultiUsePlayerCursor))
             {
@@ -404,13 +404,12 @@ static void HandleInputChooseTarget(void)
                 i++;
                 break;
             }
-            //_0802C500
+
             if (gAbsentBattlerFlags & gBitTable[gMultiUsePlayerCursor])
                 i = 0;
         } while (i == 0);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
     }
-    //_0802C540
     else if (JOY_NEW(DPAD_RIGHT | DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
@@ -430,6 +429,7 @@ static void HandleInputChooseTarget(void)
                     i = 0;
                 gMultiUsePlayerCursor = GetBattlerAtPosition(identities[i]);
             } while (gMultiUsePlayerCursor == gBattlersCount);
+
             i = 0;
             switch (GetBattlerPosition(gMultiUsePlayerCursor))
             {
@@ -443,7 +443,9 @@ static void HandleInputChooseTarget(void)
             case B_POSITION_OPPONENT_LEFT:
             case B_POSITION_OPPONENT_RIGHT:
                 i++;
+                break;
             }
+
             if (gAbsentBattlerFlags & gBitTable[gMultiUsePlayerCursor])
                 i = 0;
         } while (i == 0);
@@ -1723,7 +1725,7 @@ static u32 CopyPlayerMonData(u8 monId, u8 *dst)
             moveData.pp[size] = GetMonData(&gPlayerParty[monId], MON_DATA_PP1 + size);
         }
         moveData.ppBonuses = GetMonData(&gPlayerParty[monId], MON_DATA_PP_BONUSES);
-        src = (u8 *)&moveData;
+        src = (u8 *)(&moveData);
         for (size = 0; size < sizeof(moveData); size++)
             dst[size] = src[size];
         break;
@@ -2361,7 +2363,7 @@ static void PlayerHandleTrainerSlide(void)
 
 #undef sSpeedX
 
-void PlayerHandleTrainerSlideBack(void)
+static void PlayerHandleTrainerSlideBack(void)
 {
     SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
     gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 50;
@@ -2376,7 +2378,7 @@ void PlayerHandleTrainerSlideBack(void)
 #define sSpeedX data[1]
 #define sSpeedY data[2]
 
-void PlayerHandleFaintAnimation(void)
+static void PlayerHandleFaintAnimation(void)
 {
     if (gBattleHealthBoxInfo[gActiveBattler].animationState == 0)
     {
@@ -2512,9 +2514,12 @@ static void PlayerDoMoveAnimation(void)
 
 static void PlayerHandlePrintString(void)
 {
+    u16 *stringId;
+
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    BufferStringBattle(*(u16 *)&gBattleBufferA[gActiveBattler][2]);
+    stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
+    BufferStringBattle(*stringId);
     Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 0x90, 2, 15);
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter2;
 }
@@ -2527,7 +2532,7 @@ static void PlayerHandlePrintSelectionString(void)
         PlayerBufferExecCompleted();
 }
 
-void PlayerHandleChooseAction(void)
+static void PlayerHandleChooseAction(void)
 {
     s32 i;
 
@@ -2552,11 +2557,11 @@ void PlayerHandleChooseAction(void)
     Text_PrintWindowToEnd(&gSharedTextWindow);
 }
 
-void PlayerHandleYesNoBox(void)
+static void PlayerHandleYesNoBox(void)
 {
 }
 
-void PlayerHandleChooseMove(void)
+static void PlayerHandleChooseMove(void)
 {
     CreateOutlineCursor(0, TAG_NONE, 12, RGB(31, 12, 11), 0);
     InitMoveSelectionsVarsAndStrings();
@@ -2726,7 +2731,7 @@ static void PlayerHandleCmd32(void)
 
 static void PlayerHandleTwoReturnValues(void)
 {
-    BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, 0, 0);
+    BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, 0);
     PlayerBufferExecCompleted();
 }
 
