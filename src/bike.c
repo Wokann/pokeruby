@@ -2,15 +2,12 @@
 #include "bike.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
-#include "field_specials.h"
 #include "fieldmap.h"
-#include "global.fieldmap.h"
+#include "field_specials.h"
 #include "metatile_behavior.h"
 #include "new_game.h"
 #include "overworld.h"
 #include "sound.h"
-#include "constants/event_object_movement.h"
-#include "constants/flags.h"
 #include "constants/map_types.h"
 #include "constants/songs.h"
 
@@ -69,18 +66,18 @@ static void Bike_SetBikeStill(void);
 
 static void (*const sMachBikeTransitions[])(u8) =
 {
-    MachBikeTransition_FaceDirection, // Face vs Turn: Face has no anim while Turn does. Turn checks for collision because if you turn right as opposed to face right, if there is a wall there, turn will make a bonk sound effect while face will not.
+    MachBikeTransition_FaceDirection, // Face holds the pose. Turn uses a walking-in-place animation if the rail allows it.
     MachBikeTransition_TurnDirection,
     MachBikeTransition_TrySpeedUp,
     MachBikeTransition_TrySlowDown,
 };
 
-// bikeFrameCounter is input which is represented by sMachBikeSpeeds in order: 0 is normal speed (1 speed), 1 is fast speed (2 speed), 2 is fastest speed (4 speed)
+// bikeFrameCounter is input which is represented by sMachBikeSpeeds in order
 static void (*const sMachBikeSpeedCallbacks[])(u8) =
 {
-    PlayerWalkNormal, // normal speed (1 speed)
-    PlayerWalkFast, // fast speed (2 speed)
-    PlayerWalkFaster, // fastest speed (4 speed)
+    PlayerWalkNormal,
+    PlayerWalkFast,
+    PlayerWalkFaster,
 };
 
 static void (*const sAcroBikeTransitions[])(u8) =
@@ -120,7 +117,7 @@ static const u8 sAcroBikeJumpTimerList[] = {4, 0};
 // this is a list of history inputs to do in order to do the check to retrieve a jump direction for acro bike. it seems to be an extensible list, so its possible that Game Freak may have intended for the Acro Bike to have more complex tricks at some point. The final list only has the acro jump.
 static const struct BikeHistoryInputInfo sAcroBikeTricksList[] =
 {
-    // the 0xF is a mask performed with each byte of the array in order to perform the check on only the last entry of the history list, otherwise the check wouldn't work as there can be 0xF0 as opposed to 0x0F.
+    // Each mask selects the newest input, stored in the low four bits of its history.
     {DIR_SOUTH, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_SOUTH},
     {DIR_NORTH, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_NORTH},
     {DIR_WEST, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_WEST},
@@ -148,13 +145,13 @@ static void MovePlayerOnMachBike(u8 direction, u16 newKeys, u16 heldKeys)
     sMachBikeTransitions[GetMachBikeTransition(&direction)](direction);
 }
 
-// dirTraveling is a variable that is 0 when the player is standing still.
+// With no directional input, the Mach Bike can still coast in its previous direction.
 static u8 GetMachBikeTransition(u8 *dirTraveling)
 {
     // if the dir updated before this function, get the relevent new direction to check later.
     u8 direction = GetPlayerMovementDirection();
 
-    // is the player standing still?
+    // No directional input?
     if (*dirTraveling == 0)
     {
         *dirTraveling = direction; // update the direction, since below we either faced a direction or we started moving.
@@ -172,7 +169,7 @@ static u8 GetMachBikeTransition(u8 *dirTraveling)
     {
         if (gPlayerAvatar.bikeSpeed != PLAYER_SPEED_STANDING)
         {
-            *dirTraveling = direction; // implement the new direction
+            *dirTraveling = direction; // Keep the previous direction while slowing down.
             gPlayerAvatar.runningState = MOVING;
             return MACH_TRANS_START_MOVING;
         }
@@ -356,7 +353,8 @@ static u8 AcroBikeHandleInputTurning(u8 *newDirection, u16 newKeys, u16 heldKeys
     direction = GetPlayerMovementDirection();
     if (*newDirection == AcroBike_GetJumpDirection())
     {
-        Bike_SetBikeStill(); // Bike_SetBikeStill sets speed to standing, but the next line immediately overrides it. could have just reset acroBikeState to 0 here instead of wasting a jump.
+        // Reset the frame counter even though the speed is immediately overwritten.
+        Bike_SetBikeStill();
         gPlayerAvatar.bikeSpeed = PLAYER_SPEED_NORMAL;
         if (*newDirection == GetOppositeDirection(direction))
         {
@@ -387,7 +385,9 @@ static u8 AcroBikeHandleInputWheelieStanding(u8 *newDirection, u16 newKeys, u16 
     gPlayerAvatar.runningState = NOT_MOVING;
 
     if (heldKeys & B_BUTTON)
+    {
         gPlayerAvatar.bikeFrameCounter++;
+    }
     else
     {
         // B button was released.
@@ -700,12 +700,12 @@ static void AcroBikeTransition_WheelieMoving(u8 direction)
         {
             PlayerIdleWheelie(direction);
         }
-        else if (collision <= (COLLISION_STOP_SURFING - 1))
+        else if (collision < COLLISION_STOP_SURFING)
         {
             if (MetatileBehavior_IsBumpySlope(playerObjEvent->currentMetatileBehavior))
                 PlayerIdleWheelie(direction);
             else
-                PlayerWheelieInPlace(direction);  //hit wall?
+                PlayerWheelieInPlace(direction);  // Blocked by movement limits, terrain, elevation or an object.
         }
         return;
     }
@@ -734,12 +734,12 @@ static void AcroBikeTransition_WheelieRisingMoving(u8 direction)
         {
             PlayerIdleWheelie(direction);
         }
-        else if (collision <= (COLLISION_STOP_SURFING - 1))
+        else if (collision < COLLISION_STOP_SURFING)
         {
             if (MetatileBehavior_IsBumpySlope(playerObjEvent->currentMetatileBehavior))
                 PlayerIdleWheelie(direction);
             else
-                PlayerWheelieInPlace(direction);  //hit wall?
+                PlayerWheelieInPlace(direction);  // Blocked by movement limits, terrain, elevation or an object.
         }
         return;
     }
@@ -876,13 +876,10 @@ static u8 Bike_DPadToDirection(u16 heldKeys)
 
 static u8 GetBikeCollision(u8 direction)
 {
-    s16 x;
-    s16 y;
     u8 metatileBehavior;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-
-    x = playerObjEvent->currentCoords.x;
-    y = playerObjEvent->currentCoords.y;
+    s16 x = playerObjEvent->currentCoords.x;
+    s16 y = playerObjEvent->currentCoords.y;
     MoveCoords(direction, &x, &y);
     metatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
     return GetBikeCollisionAt(playerObjEvent, x, y, direction, metatileBehavior);
@@ -978,7 +975,8 @@ bool8 IsBikingDisallowedByPlayer(void)
 
 bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void)
 {
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE) != FALSE && MetatileBehavior_IsBumpySlope(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) != FALSE)
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE)
+        && MetatileBehavior_IsBumpySlope(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior))
         return FALSE;
     else
         return TRUE;
@@ -1034,7 +1032,7 @@ static void Bike_SetBikeStill(void)
 
 s16 GetPlayerSpeed(void)
 {
-    // because the player pressed a direction, it won't ever return a speed of 0 since this function returns the player's current speed.
+    // This reports the movement speed for the current mode, even when standing still.
     s16 machSpeeds[3];
 
     memcpy(machSpeeds, sMachBikeSpeeds, sizeof(machSpeeds));
