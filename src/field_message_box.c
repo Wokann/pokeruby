@@ -1,18 +1,15 @@
 #include "global.h"
-#include "field_message_box.h"
 #include "menu.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "text_window.h"
+#include "field_message_box.h"
 
 static EWRAM_DATA struct Window sFieldMessageBoxWindow = {0};
 
 static u8 sFieldMessageBoxMode;
 
-static void Task_DrawFieldMessage(u8 taskId);
-static void CreateTask_DrawFieldMessage(void);
-static void DestroyTask_DrawFieldMessage(void);
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str);
 static void PrintFieldMessageFromStringVar4(void);
 
@@ -59,7 +56,7 @@ static void Task_DrawFieldMessage(u8 taskId)
 
 static void CreateTask_DrawFieldMessage(void)
 {
-    CreateTask(Task_DrawFieldMessage, 80);
+    CreateTask(Task_DrawFieldMessage, 0x50);
 }
 
 static void DestroyTask_DrawFieldMessage(void)
@@ -72,50 +69,37 @@ static void DestroyTask_DrawFieldMessage(void)
 bool8 ShowFieldMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
-    {
         return FALSE;
-    }
-    else
-    {
-        ExpandStringAndStartDrawFieldMessage(str);
-        sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
-        return TRUE;
-    }
+    ExpandStringAndStartDrawFieldMessage(str);
+    sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
+    return TRUE;
 }
 
 bool8 ShowFieldAutoScrollMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
-    {
         return FALSE;
-    }
-    else
-    {
-        sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
-        ExpandStringAndStartDrawFieldMessage(str);
-        return TRUE;
-    }
+    sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
+    ExpandStringAndStartDrawFieldMessage(str);
+    return TRUE;
 }
 
-bool8 ForceShowFieldAutoScrollMessage(const u8 *str)
+static bool8 UNUSED ForceShowFieldAutoScrollMessage(const u8 *str)
 {
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_AUTO_SCROLL;
     ExpandStringAndStartDrawFieldMessage(str);
     return TRUE;
 }
 
+// Same as ShowFieldMessage, but instead of accepting a
+// string arg it just prints whats already in gStringVar4
 bool8 ShowFieldMessageFromBuffer(void)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
-    {
         return FALSE;
-    }
-    else
-    {
-        sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
-        PrintFieldMessageFromStringVar4();
-        return TRUE;
-    }
+    sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
+    PrintFieldMessageFromStringVar4();
+    return TRUE;
 }
 
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str)
@@ -147,11 +131,10 @@ bool8 IsFieldMessageBoxHidden(void)
 {
     if (sFieldMessageBoxMode == FIELD_MESSAGE_BOX_HIDDEN)
         return TRUE;
-    else
-        return FALSE;
+    return FALSE;
 }
 
-void ReplaceFieldMessageWithDialogueFrame(void)
+static void UNUSED ReplaceFieldMessageWithDialogueFrame(void)
 {
     DestroyTask_DrawFieldMessage();
     TextWindow_DrawDialogueFrame(&sFieldMessageBoxWindow);
