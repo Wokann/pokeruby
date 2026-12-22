@@ -2,15 +2,15 @@
 #include "battle_anim.h"
 #include "trig.h"
 
-static void AnimSludgeProjectile(struct Sprite *sprite);
-static void AnimSludgeProjectile_Step(struct Sprite *sprite);
-static void AnimAcidPoisonBubble(struct Sprite *sprite);
-static void AnimAcidPoisonBubble_Step(struct Sprite *sprite);
-static void AnimSludgeBombHitParticle(struct Sprite *sprite);
-static void AnimSludgeBombHitParticle_Step(struct Sprite *sprite);
-static void AnimAcidPoisonDroplet(struct Sprite *sprite);
-static void AnimBubbleEffect(struct Sprite *sprite);
-static void AnimBubbleEffect_Step(struct Sprite *sprite);
+static void AnimSludgeProjectile(struct Sprite *);
+static void AnimSludgeProjectile_Step(struct Sprite *);
+static void AnimAcidPoisonBubble(struct Sprite *);
+static void AnimAcidPoisonBubble_Step(struct Sprite *);
+static void AnimSludgeBombHitParticle(struct Sprite *);
+static void AnimSludgeBombHitParticle_Step(struct Sprite *);
+static void AnimAcidPoisonDroplet(struct Sprite *);
+static void AnimBubbleEffect(struct Sprite *);
+static void AnimBubbleEffect_Step(struct Sprite *);
 
 static const union AnimCmd sAnim_ToxicBubble[] =
 {
@@ -274,7 +274,7 @@ static void AnimAcidPoisonDroplet(struct Sprite *sprite)
 
 // Animates a bubble by rising upward, swaying side to side, and
 // enlarging the sprite. This is used as an after-effect by poison-type
-// moves, along with MOVE_BUBBLE, and MOVE_BUBBLEBEAM.
+// moves, along with MOVE_BUBBLE, and MOVE_BUBBLE_BEAM.
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
 // arg 2: 0 = single-target, 1 = multi-target
