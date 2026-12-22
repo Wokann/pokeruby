@@ -1,7 +1,7 @@
 #include "global.h"
 #include "string_util.h"
-#include "strings.h"
 #include "text.h"
+#include "strings.h"
 
 EWRAM_DATA u8 gStringVar1[0x100] = {0};
 EWRAM_DATA u8 gStringVar2[0x100] = {0};
@@ -188,14 +188,13 @@ u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, enum StringConvertMode mode,
 
     for (powerOfTen = largestPowerOfTen; powerOfTen > 0; powerOfTen /= 10)
     {
-        char *out;
         u8 c;
         u16 digit = value / powerOfTen;
         s32 temp = value - (powerOfTen * digit);
 
         if (state == WRITING_DIGITS)
         {
-            out = dest++;
+            u8 *out = dest++;
 
             if (digit <= 9)
                 c = sDigits[digit];
@@ -206,6 +205,7 @@ u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, enum StringConvertMode mode,
         }
         else if (digit != 0 || powerOfTen == 1)
         {
+            u8 *out;
             state = WRITING_DIGITS;
             out = dest++;
 
@@ -248,14 +248,13 @@ u8 *ConvertIntToDecimalStringN_DigitWidth6(u8 *dest, s32 value, enum StringConve
 
     for (powerOfTen = largestPowerOfTen; powerOfTen > 0; powerOfTen /= 10)
     {
-        char *out;
         u8 c;
         u16 digit = value / powerOfTen;
         s32 temp = value - (powerOfTen * digit);
 
         if (state == WRITING_DIGITS)
         {
-            out = dest++;
+            u8 *out = dest++;
 
             if (digit <= 9)
                 c = sDigits[digit];
@@ -266,6 +265,7 @@ u8 *ConvertIntToDecimalStringN_DigitWidth6(u8 *dest, s32 value, enum StringConve
         }
         else if (digit != 0 || powerOfTen == 1)
         {
+            u8 *out;
             state = WRITING_DIGITS;
             out = dest++;
 
@@ -312,14 +312,13 @@ u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 
 
     for (powerOfSixteen = largestPowerOfSixteen; powerOfSixteen > 0; powerOfSixteen /= 16)
     {
-        char *out;
         u8 c;
         u32 digit = value / powerOfSixteen;
         s32 temp = value % powerOfSixteen;
 
         if (state == WRITING_DIGITS)
         {
-            out = dest++;
+            u8 *out = dest++;
 
             if (digit <= 0xF)
                 c = sDigits[digit];
@@ -330,6 +329,7 @@ u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 
         }
         else if (digit != 0 || powerOfSixteen == 1)
         {
+            u8 *out;
             state = WRITING_DIGITS;
             out = dest++;
 
