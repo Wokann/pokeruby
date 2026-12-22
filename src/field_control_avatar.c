@@ -1,5 +1,4 @@
 #include "global.h"
-#include "field_control_avatar.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -8,12 +7,12 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
-#include "field_screen_effect.h"
+#include "fieldmap.h"
+#include "field_control_avatar.h"
 #include "field_player_avatar.h"
 #include "field_poison.h"
+#include "field_screen_effect.h"
 #include "field_specials.h"
-#include "fieldmap.h"
-#include "constants/flags.h"
 #include "item_menu.h"
 #include "link.h"
 #include "metatile_behavior.h"
@@ -22,17 +21,18 @@
 #include "safari_zone.h"
 #include "script.h"
 #include "secret_base.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "start_menu.h"
 #include "trainer_see.h"
-#include "constants/vars.h"
 #include "wild_encounter.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
+#include "constants/flags.h"
 #include "constants/map_types.h"
 #include "constants/maps.h"
+#include "constants/songs.h"
+#include "constants/vars.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
@@ -750,6 +750,7 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, u8 
             WarpIntoSecretBase(position, gMapHeader.events);
             return TRUE;
         }
+
         if (MetatileBehavior_IsWarpDoor(metatileBehavior) == TRUE)
         {
             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
