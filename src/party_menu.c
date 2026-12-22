@@ -1,16 +1,7 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "battle_gfx_sfx_util.h"
-#include "constants/items.h"
-#include "constants/item_effects.h"
-#include "constants/moves.h"
-#include "constants/songs.h"
-#include "constants/species.h"
-#include "constants/trade.h"
-#include "party_menu.h"
-#include "text.h"
-#include "player_pc.h"
 #include "battle.h"
+#include "battle_anim.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
 #include "data.h"
 #include "decompress.h"
@@ -18,8 +9,8 @@
 #include "evolution_scene.h"
 #include "graphics.h"
 #include "item.h"
-#include "item_use.h"
 #include "item_menu.h"
+#include "item_use.h"
 #include "link.h"
 #include "mail.h"
 #include "main.h"
@@ -27,21 +18,31 @@
 #include "menu_helpers.h"
 #include "new_game.h"
 #include "palette.h"
+#include "party_menu.h"
+#include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
-#include "battle_anim.h"
+#include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
 #include "start_menu.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
-#include "scanline_effect.h"
+#include "text.h"
 #include "util.h"
 #include "ewram.h"
+#include "constants/item_effects.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
+#include "constants/trade.h"
 
 #define TAG_HELD_ITEM 55120
+
 #define MENU_DIR_DOWN     1
 #define MENU_DIR_UP      -1
 #define MENU_DIR_RIGHT    2
@@ -120,9 +121,9 @@ void SpriteCB_UpdateHeldItemIconPosition(struct Sprite *sprite);
 static void SetSelectedMoveForPPItem(u8 taskId);
 static void ReturnToUseOnWhichMon(u8 taskId);
 static bool8 SetupDefaultPartyMenu(void);
-/*static*/ void InitPartyMenuGpuRegs(void);
+static void InitPartyMenuGpuRegs(void);
 static void VBlankCB_PartyMenu(void);
-/*static*/ bool8 LoadPartyMenuGraphics(u8 loadStep);
+static bool8 LoadPartyMenuGraphics(u8 loadStep);
 static void DrawPartyMenuMonBackgroundWithStatus(const u8 *coords, u8 monIndex, u8 paletteNum, u8 useAlternatePalette);
 static void DrawBattleTowerOkButton(u8 paletteNum);
 static void DrawPartyMenuCancelButton(u8 paletteNum);
@@ -138,12 +139,6 @@ static EWRAM_DATA u8 sPartyMenuLayout = PARTY_LAYOUT_SINGLE;
 #include "data/party_menu.h"
 
 static void GetMedicineItemEffectMessage(u16);
-
-extern const u8 gPartyMenuMisc_Gfx[];
-extern const u8 gPartyMenuMisc_Tilemap[];
-extern const u8 gPartyMenuMisc_Pal[];
-extern const u8 gPartyMenuHpBar_Gfx[];
-extern const u8 gPartyMenuOrderText_Gfx[];
 
 void CB2_UpdatePartyMenu(void)
 {
@@ -206,8 +201,8 @@ void OpenPartyMenu(u8 menuType, u8 battleFlags)
     DoOpenPartyMenu(menuType, battleFlags, sPartyMenuHandlers[menuType].menuHandler, sPartyMenuHandlers[menuType].initialPromptTextId);
 }
 
-// This is a Task which is repeatedly called until it eventually returns TRUE when finished.
-bool8 SetupDefaultPartyMenu(void)
+// InitPartyMenu calls this setup callback until it returns TRUE.
+static bool8 SetupDefaultPartyMenu(void)
 {
     switch (ePartyMenu2.pmSetupState)
     {
@@ -399,7 +394,7 @@ static void CB2_InitPartyMenu(void)
     SetMainCallback2(CB2_UpdatePartyMenu);
 }
 
-void InitPartyMenuGpuRegs(void)
+static void InitPartyMenuGpuRegs(void)
 {
     SetHBlankCallback(NULL);
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
@@ -817,7 +812,7 @@ void DrawAllPartyMonDescriptorStatuses(u8 descriptorOffset)
         DrawMonDescriptorStatus(i, descriptorOffset);
 }
 
-// This is ultimately unreferenced, since it's caller is unreferenced.
+// Only called by the unused Battle Tower setup in choose_party.c.
 void DrawPartyMonGenderDescriptorStatuses()
 {
     u8 i;
@@ -1517,7 +1512,7 @@ void HandlePartyMenuSwitchPokemonInput(u8 taskId)
     }
 }
 
-void FinishTwoMonAction(u8 taskId)
+static void FinishTwoMonAction(u8 taskId)
 {
     DestroySprite(&gSprites[ePartyMenu.slotId]);
     PrintPartyMenuPromptText(PARTY_MSG_CHOOSE_MON, 0);
@@ -1863,19 +1858,19 @@ void ClearPartyMonDescriptorStatus(u8 monIndex)
     CpuFastFill(0, OBJ_VRAM1 + (24 * TILE_SIZE_4BPP) + monIndex * (32 * TILE_SIZE_4BPP), (8 * TILE_SIZE_4BPP));
 }
 
-bool8 LoadPartyMenuGraphics(u8 loadStep)
+static bool8 LoadPartyMenuGraphics(u8 loadStep)
 {
     u16 palette = RGB_WHITE;
     bool8 retVal = FALSE;
 
     if (loadStep < 2)
-        LZDecompressVram((const u32 *)gPartyMenuMisc_Gfx, (void *)BG_VRAM);
+        LZDecompressVram((const u32 *)gPartyMenuBg_Gfx, (void *)BG_VRAM);
 
     if (loadStep == 2 || loadStep == 0)
-        LZDecompressVram((const u32 *)gPartyMenuMisc_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
+        LZDecompressVram((const u32 *)gPartyMenuBg_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
 
     if (loadStep == 3 || loadStep == 0)
-        LoadCompressedPalette(gPartyMenuMisc_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
+        LoadCompressedPalette(gPartyMenuBg_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
 
     if (loadStep == 4 || loadStep == 0)
     {
@@ -1989,7 +1984,7 @@ static void SpriteCB_UpdatePartyMonIcon(struct Sprite *sprite)
     UpdateMonIconFrame(sprite);
 }
 
-void AnimateSelectedPartyIcon(u8 taskId, u8 monIndex, u8 animNum)
+static void AnimateSelectedPartyIcon(u8 taskId, u8 monIndex, u8 animNum)
 {
     u8 spriteId;
 
@@ -2031,13 +2026,12 @@ static void SpriteCB_HeldItem(struct Sprite *sprite)
 static void CreateHeldItemSpriteForTrade(u8 spriteId, bool8 isMail)
 {
     u8 subpriority = gSprites[spriteId].subpriority;
-    u8 newSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 0xFA, 0xAA, subpriority - 1);
+    u8 newSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 250, 170, subpriority - 1);
 
     gSprites[newSpriteId].x2 = 4;
     gSprites[newSpriteId].y2 = 10;
     gSprites[newSpriteId].callback = SpriteCB_HeldItem;
     gSprites[newSpriteId].data[7] = spriteId;
-
     StartSpriteAnim(&gSprites[newSpriteId], isMail);
     gSprites[newSpriteId].callback(&gSprites[newSpriteId]);
 }
@@ -2053,7 +2047,7 @@ void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichPart
         for (i = 0; i < partyCounts[TRADE_PLAYER]; i++)
         {
             heldItem = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
-            if (heldItem)
+            if (heldItem != ITEM_NONE)
                 CreateHeldItemSpriteForTrade(partySpriteIds[i], ItemIsMail(heldItem));
         }
         break;
@@ -2061,7 +2055,7 @@ void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichPart
         for (i = 0; i < partyCounts[TRADE_PARTNER]; i++)
         {
             heldItem = GetMonData(&gEnemyParty[i], MON_DATA_HELD_ITEM);
-            if (heldItem)
+            if (heldItem != ITEM_NONE)
                 CreateHeldItemSpriteForTrade(partySpriteIds[i + PARTY_SIZE], ItemIsMail(heldItem));
         }
         break;
@@ -2079,7 +2073,7 @@ void CreatePartyMenuHeldItemSprites(u8 taskId)
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES))
         {
             monIconSpriteId = GetMonIconSpriteId(taskId, i);
-            heldItemSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 0xFA, 0xAA, 4);
+            heldItemSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 250, 170, 4);
 
             gSprites[heldItemSpriteId].x2 = 4;
             gSprites[heldItemSpriteId].y2 = 10;
@@ -2100,7 +2094,7 @@ void CreatePartyMonHeldItemSprite(u8 taskId, u8 monIndex, u16 item)
     struct Sprite * heldItemSprite;
 
     monIconSpriteId = GetMonIconSpriteId(taskId, monIndex);
-    heldItemSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 0xFA, 0xAA, 4);
+    heldItemSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 250, 170, 4);
 
     sprites = gSprites;
     heldItemSprite = sprites + heldItemSpriteId;
@@ -2643,7 +2637,7 @@ void Task_UpdateHeldItemSpriteAndResumeParent(u8 taskId)
     }
 }
 
-void Task_HandleSwitchItemsYesNoInput(u8 taskId)
+static void Task_HandleSwitchItemsYesNoInput(u8 taskId)
 {
     s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -2780,7 +2774,7 @@ void DoTakeMail(u8 taskId, TaskFunc func)
     CreateTask(Task_SendMailToPCYesNo, 5);
 }
 
-void Task_HandleLoseMailMessageYesNoInput(u8 taskId)
+static void Task_HandleLoseMailMessageYesNoInput(u8 taskId)
 {
     s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -2810,7 +2804,7 @@ void Task_HandleLoseMailMessageYesNoInput(u8 taskId)
     }
 }
 
-void Task_LoseMailMessageYesNo(u8 taskId)
+static void Task_LoseMailMessageYesNo(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -2819,7 +2813,7 @@ void Task_LoseMailMessageYesNo(u8 taskId)
     }
 }
 
-void Task_HandleSendMailToPCYesNoInput(u8 taskId)
+static void Task_HandleSendMailToPCYesNoInput(u8 taskId)
 {
     s8 selection = Menu_ProcessInputNoWrap_();
 
@@ -2959,7 +2953,7 @@ void Task_LearnNextMoveOrResumeParent(u8 taskId)
     }
 }
 
-void Task_TryLearningNextMoveAfterText(u8 taskId)
+static void Task_TryLearningNextMoveAfterText(u8 taskId)
 {
     if (gPartyMenuMessage_IsPrinting == FALSE)
     {
@@ -3120,7 +3114,6 @@ bool8 IsMoveHm(u16 move)
         if (sTMHMMoves[i + NUM_TECHNICAL_MACHINES] == move)
             return TRUE;
     }
-
     return FALSE;
 }
 
@@ -3512,7 +3505,7 @@ static void Task_SacredAshLoop(u8 taskId)
 #undef tStartHP
 #undef tHPToAdd
 
-void ShowMoveSelectWindow(u8 partyMonIndex)
+static void ShowMoveSelectWindow(u8 partyMonIndex)
 {
     u8 moveCount;
     u8 i;
@@ -3530,7 +3523,7 @@ void ShowMoveSelectWindow(u8 partyMonIndex)
     InitMenu(0, 20, 11, moveCount, 0, 9);
 }
 
-void Task_HandleWhichMoveInput(u8 taskId)
+static void Task_HandleWhichMoveInput(u8 taskId)
 {
     if (JOY_NEW(DPAD_UP))
     {
@@ -3580,7 +3573,7 @@ void ItemUseCB_PPRecovery(u8 taskId, u16 itemId, TaskFunc task)
     }
 }
 
-void SetSelectedMoveForPPItem(u8 taskId)
+static void SetSelectedMoveForPPItem(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(19, 10, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
@@ -3589,7 +3582,7 @@ void SetSelectedMoveForPPItem(u8 taskId)
     TryUsePPItem(taskId);
 }
 
-void ReturnToUseOnWhichMon(u8 taskId)
+static void ReturnToUseOnWhichMon(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(19, 10, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
@@ -3708,20 +3701,17 @@ void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task)
 
 static void Task_DisplayLevelUpStatsPg1(u8 taskId)
 {
-    if (WaitFanfare(0) && gPartyMenuMessage_IsPrinting == FALSE)
+    if (WaitFanfare(FALSE) && gPartyMenuMessage_IsPrinting == FALSE && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
     {
-        if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
-        {
-            PlaySE(SE_SELECT);
-            DisplayLevelUpStatsPg1(taskId);
-            gTasks[taskId].func = Task_DisplayLevelUpStatsPg2;
-        }
+        PlaySE(SE_SELECT);
+        DisplayLevelUpStatsPg1(taskId);
+        gTasks[taskId].func = Task_DisplayLevelUpStatsPg2;
     }
 }
 
 static void Task_DisplayLevelUpStatsPg2(u8 taskId)
 {
-    if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
+    if ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON)))
     {
         PlaySE(SE_SELECT);
         DisplayLevelUpStatsPg2(taskId);
@@ -3968,8 +3958,7 @@ u8 GetItemEffectType(u16 item)
 
 #ifdef UBFIX
     // Enforces that the item ID is within the bounds of gItemEffectTable.
-    // In the retail ROM, the otherwise situation will never arise.
-    // Nevertheless, GameFreak added this sanity check in FireRed.
+    // FireRed checks the item ID here even without UBFIX.
     if (!ITEM_HAS_EFFECT(item))
         return ITEM_EFFECT_NONE;
 #endif

@@ -2761,6 +2761,11 @@ extern const u8 ALIGNED(2) gIntroCopyright_Tilemap[];
 extern const u16 gIntroCopyright_Pal[16];
 
 // party menu graphics
+extern const u8 gPartyMenuBg_Gfx[];
+extern const u8 gPartyMenuBg_Tilemap[];
+extern const u8 gPartyMenuBg_Pal[];
+extern const u8 gPartyMenuHpBar_Gfx[];
+extern const u8 gPartyMenuOrderText_Gfx[];
 extern const u16 gPartyMenuDescriptorStatus_Tilemap[];
 
 // berry pics
