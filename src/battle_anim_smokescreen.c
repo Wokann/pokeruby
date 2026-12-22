@@ -8,15 +8,13 @@
 #include "sprite.h"
 #include "util.h"
 
-
-static void SpriteCB_SmokescreenImpactMain(struct Sprite *);
-
-static void SpriteCB_SmokescreenImpact(struct Sprite *);
-
 #define TAG_SMOKESCREEN 55019
 
 #define PALTAG_SHADOW 55039
 #define GFXTAG_SHADOW 55129
+
+static void SpriteCB_SmokescreenImpactMain(struct Sprite *);
+static void SpriteCB_SmokescreenImpact(struct Sprite *);
 
 static const struct CompressedSpriteSheet sSmokescreenImpactSpriteSheet =
 {
@@ -160,23 +158,27 @@ u8 SmokescreenImpact(s16 x, s16 y, bool8 persist)
     mainSprite = &gSprites[mainSpriteId];
     mainSprite->sPersist = persist;
 
+    // Top left sprite
     spriteId1 = CreateSprite(&sSmokescreenImpactSpriteTemplate, x - 16, y - 16, 2);
     gSprites[spriteId1].sMainSpriteId = mainSpriteId;
     mainSprite->sActiveSprites++;
     AnimateSprite(&gSprites[spriteId1]);
 
+    // Top right sprite
     spriteId2 = CreateSprite(&sSmokescreenImpactSpriteTemplate, x, y - 16, 2);
     gSprites[spriteId2].sMainSpriteId = mainSpriteId;
     mainSprite->sActiveSprites++;
     StartSpriteAnim(&gSprites[spriteId2], 1);
     AnimateSprite(&gSprites[spriteId2]);
 
+    // Bottom left sprite
     spriteId3 = CreateSprite(&sSmokescreenImpactSpriteTemplate, x - 16, y, 2);
     gSprites[spriteId3].sMainSpriteId = mainSpriteId;
     mainSprite->sActiveSprites++;
     StartSpriteAnim(&gSprites[spriteId3], 2);
     AnimateSprite(&gSprites[spriteId3]);
 
+    // Bottom right sprite
     spriteId4 = CreateSprite(&sSmokescreenImpactSpriteTemplate, x, y, 2);
     gSprites[spriteId4].sMainSpriteId = mainSpriteId;
     mainSprite->sActiveSprites++;
@@ -188,7 +190,7 @@ u8 SmokescreenImpact(s16 x, s16 y, bool8 persist)
 
 static void SpriteCB_SmokescreenImpactMain(struct Sprite *sprite)
 {
-    if (!sprite->sActiveSprites)
+    if (sprite->sActiveSprites == 0)
     {
         FreeSpriteTilesByTag(sSmokescreenImpactSpriteSheet.tag);
         FreeSpritePaletteByTag(sSmokescreenImpactSpritePalette.tag);
