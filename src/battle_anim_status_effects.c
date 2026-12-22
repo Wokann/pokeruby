@@ -1,16 +1,25 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
-#include "util.h"
 #include "decompress.h"
 #include "palette.h"
 #include "sprite.h"
 #include "task.h"
 #include "trig.h"
+#include "util.h"
 #include "ewram.h"
 #include "constants/rgb.h"
 
 extern const u8 *const gBattleAnims_StatusConditions[];
+
+static void Task_UpdateFlashingCircleImpacts(u8 taskId);
+static void AnimTask_FrozenIceCube_Step1(u8 taskId);
+static void AnimTask_FrozenIceCube_Step2(u8 taskId);
+static void AnimTask_FrozenIceCube_Step3(u8 taskId);
+static void AnimTask_FrozenIceCube_Step4(u8 taskId);
+static void Task_DoStatusAnimation(u8 taskId);
+static void AnimFlashingCircleImpact(struct Sprite *sprite);
+static void AnimFlashingCircleImpact_Step(struct Sprite *sprite);
 
 static const struct Subsprite sFrozenIceCubeSubsprites[] =
 {
@@ -64,7 +73,6 @@ static const struct SpriteTemplate sFrozenIceCubeSpriteTemplate =
     .callback = SpriteCallbackDummy,
 };
 
-static void AnimFlashingCircleImpact(struct Sprite *sprite);
 static const struct SpriteTemplate sFlashingCircleImpactSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_IMPACT,
@@ -75,14 +83,6 @@ static const struct SpriteTemplate sFlashingCircleImpactSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFlashingCircleImpact,
 };
-
-static void Task_UpdateFlashingCircleImpacts(u8 taskId);
-static void AnimFlashingCircleImpact_Step(struct Sprite *sprite);
-static void AnimTask_FrozenIceCube_Step1(u8 taskId);
-static void AnimTask_FrozenIceCube_Step2(u8 taskId);
-static void AnimTask_FrozenIceCube_Step3(u8 taskId);
-static void AnimTask_FrozenIceCube_Step4(u8 taskId);
-static void Task_DoStatusAnimation(u8 taskId);
 
 static u8 UNUSED Task_FlashingCircleImpacts(u8 battler, bool8 red)
 {
@@ -167,7 +167,7 @@ static void AnimFlashingCircleImpact(struct Sprite *sprite)
     }
     else
     {
-        sprite->data[6] --;
+        sprite->data[6]--;
     }
 }
 
@@ -343,8 +343,8 @@ void AnimTask_StatsChange(u8 taskId)
 
     gBattleAnimArgs[0] = goesDown;
     gBattleAnimArgs[1] = animStatId;
-    gBattleAnimArgs[2] = FALSE;
-    gBattleAnimArgs[3] = FALSE;
+    gBattleAnimArgs[2] = FALSE; // Whether it's the target, rather than attacker
+    gBattleAnimArgs[3] = FALSE; // Whether it hits multiple battlers
     gBattleAnimArgs[4] = sharply;
     gTasks[taskId].func = InitStatsChangeAnimation;
     gTasks[taskId].func(taskId);
