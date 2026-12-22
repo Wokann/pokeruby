@@ -1,16 +1,16 @@
 #include "global.h"
-#include "script.h"
-#include "script_menu.h"
 #include "event_data.h"
 #include "field_effect.h"
 #include "menu.h"
 #include "palette.h"
-#include "constants/songs.h"
+#include "script.h"
+#include "script_menu.h"
 #include "sound.h"
 #include "sprite.h"
 #include "strings.h"
 #include "task.h"
 #include "constants/script_menu.h"
+#include "constants/songs.h"
 
 #include "data/script_menu.h"
 
@@ -54,7 +54,7 @@ bool8 ScriptMenu_MultichoiceWithDefault(u8 left, u8 top, u8 multichoiceId, bool8
 
 static u16 GetStringWidthInTilesForScriptMenu(const u8 *str)
 {
-    // each tile on screen is 8x8, so it needs the number of tiles and not pixels, hence the division by 8.
+    // Round the pixel width up to whole tiles.
     return (Text_GetStringWidthFromWindowTemplate((struct WindowTemplate *)&gMenuTextWindowTemplate, str) + (TILE_WIDTH - 1)) / TILE_WIDTH;
 }
 
@@ -90,12 +90,12 @@ static void DrawMultichoiceMenu(u8 left, u8 top, u8 count, const struct MenuActi
     InitMultichoiceCheckWrap(left, top, right, bottom, ignoreBPress, count);
 }
 
-#define tLeft         data[0]
-#define tTop          data[1]
-#define tRight        data[2]
-#define tBottom       data[3]
-#define tIgnoreBPress data[4]
-#define tDoWrap       data[5]
+#define tLeft           data[0]
+#define tTop            data[1]
+#define tRight          data[2]
+#define tBottom         data[3]
+#define tIgnoreBPress   data[4]
+#define tDoWrap         data[5]
 
 static void InitMultichoiceCheckWrap(u8 left, u8 top, u8 right, u8 bottom, bool8 ignoreBPress, u8 count)
 {
@@ -202,7 +202,7 @@ bool8 ScriptMenu_YesNo(u8 left, u8 top)
     }
 }
 
-// unused
+// Unused
 bool8 IsScriptActive(void)
 {
     if (gSpecialVar_Result == 0xFF)
@@ -313,7 +313,7 @@ static void Task_HandleMultichoiceGridInput(u8 taskId)
 #undef tIgnoreBPress
 #undef tDoWrap
 
-bool8 ScriptMenu_CreatePCMultichoice(void)
+bool16 ScriptMenu_CreatePCMultichoice(void)
 {
     if (FuncIsActiveTask(Task_HandleMultichoiceInput) == TRUE)
     {
@@ -360,7 +360,8 @@ static void CreatePCMultichoice(void)
     }
 #endif
 
-    if (FlagGet(FLAG_SYS_GAME_CLEAR)) // player has cleared game?
+    // Include Hall of Fame option if player is champion
+    if (FlagGet(FLAG_SYS_GAME_CLEAR))
     {
         numChoices = 4;
         Menu_DrawStdWindowFrame(0, 0, width + 2, 9);
@@ -374,7 +375,8 @@ static void CreatePCMultichoice(void)
         Menu_PrintText(gText_LogOff, 1, 5);
     }
 
-    if (FlagGet(FLAG_SYS_PC_LANETTE)) // player met lanette?
+    // Change PC name if player has met Lanette
+    if (FlagGet(FLAG_SYS_PC_LANETTE))
         Menu_PrintText(gText_LanettesPC, 1, 1);
     else
         Menu_PrintText(gText_SomeonesPC, 1, 1);
@@ -406,6 +408,7 @@ static void Task_PokemonPicWindow(u8 taskId)
         task->tState++;
         break;
     case 1:
+        // Wait until state is advanced by ScriptMenu_HidePokemonPic
         break;
     case 2:
         FreeResourcesAndDestroySprite(&gSprites[task->tMonSpriteId]);
@@ -441,7 +444,7 @@ bool8 ScriptMenu_ShowPokemonPic(u16 species, u8 x, u8 y)
         gSprites[spriteId].oam.priority = 0;
         return TRUE;
     }
-}  
+}
 
 bool8 (*ScriptMenu_HidePokemonPic(void))(void)
 {
@@ -461,8 +464,8 @@ static bool8 IsPicboxClosed(void)
         return FALSE;
 }
 
-#undef tState      
-#undef tMonSpecies 
+#undef tState
+#undef tMonSpecies
 #undef tMonSpriteId
-#undef tWindowX    
-#undef tWindowY  
+#undef tWindowX
+#undef tWindowY
