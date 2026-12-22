@@ -2,11 +2,11 @@
 #include "mail.h"
 #include "constants/items.h"
 #include "constants/easy_chat.h"
-#include "international_string_util.h"
+#include "constants/species.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
-#include "constants/species.h"
 #include "text.h"
+#include "international_string_util.h"
 
 #define UNOWN_OFFSET 30000
 
@@ -25,7 +25,7 @@ void ClearMail(struct Mail *mail)
     for (i = 0; i < MAIL_WORDS_COUNT; i++)
         mail->words[i] = EC_EMPTY_WORD;
 
-    for (i = 0; i < (PLAYER_NAME_LENGTH + 1); i++)
+    for (i = 0; i < PLAYER_NAME_LENGTH + 1; i++)
         mail->playerName[i] = EOS;
 
     for (i = 0; i < TRAINER_ID_LENGTH; i++)
@@ -97,7 +97,7 @@ u16 MailSpeciesToSpecies(u16 mailSpecies, u16 *buffer)
 {
     u16 result;
 
-    if (mailSpecies >= UNOWN_OFFSET && mailSpecies < (UNOWN_OFFSET + NUM_UNOWN_FORMS))
+    if (mailSpecies >= UNOWN_OFFSET && mailSpecies < UNOWN_OFFSET + NUM_UNOWN_FORMS)
     {
         result = SPECIES_UNOWN;
         *buffer = mailSpecies - UNOWN_OFFSET;
@@ -180,6 +180,7 @@ u8 TakeMailFromMonAndSave(struct Pokemon *mon)
         }
     }
 
+    // No space to save mail
     return MAIL_NONE;
 }
 
