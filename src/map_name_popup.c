@@ -1,10 +1,25 @@
 #include "global.h"
-#include "map_name_popup.h"
 #include "event_data.h"
 #include "menu.h"
+#include "map_name_popup.h"
 #include "region_map.h"
 #include "task.h"
 
+// static functions
+static void Task_MapNamePopUpWindow(u8 taskId);
+static void ShowMapNamePopUpWindow(void);
+
+// EWRAM
+static EWRAM_DATA u8 sPopupTaskId = 0;
+
+static bool8 UNUSED StartMenu_ShowMapNamePopup(void)
+{
+    CloseMenu();
+    ShowMapNamePopup();
+    return TRUE;
+}
+
+// States and data defines for Task_MapNamePopUpWindow
 enum {
     STATE_SLIDE_IN,
     STATE_WAIT,
@@ -20,24 +35,13 @@ enum {
 #define tYOffset       data[2]
 #define tIncomingPopUp data[3]
 
-static EWRAM_DATA u8 sPopupTaskId = 0;
-
-static void Task_MapNamePopUpWindow(u8 taskId);
-static void ShowMapNamePopUpWindow(void);
-
-static bool8 UNUSED StartMenu_ShowMapNamePopup(void)
-{
-    CloseMenu();
-    ShowMapNamePopup();
-    return TRUE;
-}
-
 void ShowMapNamePopup(void)
 {
     if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE)
     {
         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
         {
+            // New pop up window
             sPopupTaskId = CreateTask(Task_MapNamePopUpWindow, 90);
             REG_BG0VOFS = POPUP_OFFSCREEN_Y;
             ShowMapNamePopUpWindow();
@@ -46,6 +50,8 @@ void ShowMapNamePopup(void)
         }
         else
         {
+            // There's already a pop up window running.
+            // Hurry the old pop up offscreen so the new one can appear.
             if (gTasks[sPopupTaskId].tState != STATE_SLIDE_OUT)
                 gTasks[sPopupTaskId].tState = STATE_SLIDE_OUT;
             gTasks[sPopupTaskId].tIncomingPopUp = TRUE;
@@ -60,6 +66,7 @@ static void Task_MapNamePopUpWindow(u8 taskId)
     switch (task->tState)
     {
     case STATE_SLIDE_IN:
+        // Slide the window onscreen.
         task->tYOffset -= POPUP_SLIDE_SPEED;
         if (task->tYOffset <= 0 )
         {
@@ -68,6 +75,7 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         }
         break;
     case STATE_WAIT:
+        // Wait while the window is fully onscreen.
         if (++task->tOnscreenTimer > 120)
         {
             task->tOnscreenTimer = 0;
@@ -75,11 +83,13 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         }
         break;
     case STATE_SLIDE_OUT:
+        // Slide the window offscreen.
         task->tYOffset += POPUP_SLIDE_SPEED;
         if (task->tYOffset >= POPUP_OFFSCREEN_Y)
         {
             if (task->tIncomingPopUp)
             {
+                // Draw the incoming pop up before sliding it onscreen.
                 ShowMapNamePopUpWindow();
                 task->tState = STATE_SLIDE_IN;
                 task->tIncomingPopUp = FALSE;
