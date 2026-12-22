@@ -12,6 +12,15 @@
 #include "gba/m4a_internal.h"
 #include "constants/rgb.h"
 
+// Task data
+#define tMenuSelection data[0]
+#define tTextSpeed data[1]
+#define tBattleSceneOff data[2]
+#define tBattleStyle data[3]
+#define tSound data[4]
+#define tButtonMode data[5]
+#define tWindowFrameType data[6]
+
 // Menu items
 enum
 {
@@ -24,7 +33,6 @@ enum
     MENUITEM_CANCEL,
 };
 
-// Ruby draws choices in screen coordinates, starting at pixel 40.
 #if SPANISH
 #define OPTION_WINDOW_LEFT 1
 #define OPTION_WINDOW_RIGHT 28
@@ -37,22 +45,14 @@ enum
 #define OPTION_CHOICE_LEFT 120
 #endif
 
-#define YPOS_TEXTSPEED     (MENUITEM_TEXTSPEED * 16 + 40)
-#define YPOS_BATTLESCENE   (MENUITEM_BATTLESCENE * 16 + 40)
-#define YPOS_BATTLESTYLE   (MENUITEM_BATTLESTYLE * 16 + 40)
-#define YPOS_SOUND         (MENUITEM_SOUND * 16 + 40)
-#define YPOS_BUTTONMODE    (MENUITEM_BUTTONMODE * 16 + 40)
-#define YPOS_FRAMETYPE     (MENUITEM_FRAMETYPE * 16 + 40)
-#define YPOS_CANCEL        (MENUITEM_CANCEL * 16 + 40)
-
-// Task data
-#define tMenuSelection data[0]
-#define tTextSpeed data[1]
-#define tBattleSceneOff data[2]
-#define tBattleStyle data[3]
-#define tSound data[4]
-#define tButtonMode data[5]
-#define tWindowFrameType data[6]
+// Ruby draws choices in screen coordinates, starting at pixel 40.
+#define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * 16 + 40)
+#define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * 16 + 40)
+#define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * 16 + 40)
+#define YPOS_SOUND        (MENUITEM_SOUND * 16 + 40)
+#define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * 16 + 40)
+#define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * 16 + 40)
+#define YPOS_CANCEL       (MENUITEM_CANCEL * 16 + 40)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -73,7 +73,7 @@ static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
 
 static const u16 sOptionMenuText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
-// note: this is only used in the Japanese release
+// Ruby copies the equals sign to VRAM during option menu initialization.
 static const u8 ALIGNED(2) sEqualSignGfx[] = INCGFX_U8("graphics/interface/option_menu_equals_sign.png", ".4bpp");
 
 static void MainCB2(void)
@@ -178,8 +178,11 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tButtonMode = gSaveBlock2.optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2.optionsWindowFrameType;
 
-        Menu_DrawStdWindowFrame(OPTION_WINDOW_LEFT, 0, OPTION_WINDOW_RIGHT, 3);   // title box
-        Menu_DrawStdWindowFrame(OPTION_WINDOW_LEFT, 4, OPTION_WINDOW_RIGHT, 19);  // options list box
+        // Draw title window frame
+        Menu_DrawStdWindowFrame(OPTION_WINDOW_LEFT, 0, OPTION_WINDOW_RIGHT, 3);
+
+        // Draw options list window frame
+        Menu_DrawStdWindowFrame(OPTION_WINDOW_LEFT, 4, OPTION_WINDOW_RIGHT, 19);
 
         Menu_PrintText(gText_Option,  OPTION_LABEL_LEFT,  1);
 
@@ -300,7 +303,7 @@ static void Task_OptionMenuFadeOut(u8 taskId)
     }
 }
 
-//This version uses addition '+' instead of OR '|'.
+// This version uses addition '+' instead of OR '|'.
 #define WIN_RANGE_ADD(a, b) (((a) << 8) + (b))
 
 static void HighlightOptionMenuItem(u8 index)
@@ -471,7 +474,7 @@ static void FrameType_DrawChoices(u8 selection)
     for (i = 0; gText_FrameTypeNumber[i] != EOS && i < (int)ARRAY_COUNT(text); i++)
         text[i] = gText_FrameTypeNumber[i];
 
-    //Convert number to decimal string
+    // Convert a number to decimal string
     if (n / 10 != 0)
     {
         text[i] = n / 10 + CHAR_0;
