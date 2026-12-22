@@ -1,28 +1,31 @@
 #include "global.h"
-#include "gba/flash_internal.h"
-#include "agb_flash.h"
 #include "load_save.h"
 #include "main.h"
-#include "pokemon.h"
 #include "overworld.h"
-
-COMMON_DATA bool32 gFlashMemoryPresent = 0;
+#include "pokemon.h"
+#include "gba/flash_internal.h"
+#include "agb_flash.h"
 
 struct LoadedSaveData
 {
-    struct ItemSlot items[BAG_ITEMS_COUNT];
-    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
-    struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
-    struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
-    struct ItemSlot berries[BAG_BERRIES_COUNT];
-    struct Mail mail[MAIL_COUNT];
+ /*0x0000*/ struct ItemSlot items[BAG_ITEMS_COUNT];
+ /*0x0050*/ struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
+ /*0x00A0*/ struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
+ /*0x00E0*/ struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+ /*0x01E0*/ struct ItemSlot berries[BAG_BERRIES_COUNT];
+ /*0x0298*/ struct Mail mail[MAIL_COUNT];
 };
 
+// EWRAM DATA
 EWRAM_DATA struct SaveBlock2 gSaveBlock2 = {0};
 EWRAM_DATA struct SaveBlock1 gSaveBlock1 = {0};
 
 EWRAM_DATA struct LoadedSaveData gLoadedSaveData = {0};
 
+// IWRAM common
+COMMON_DATA bool32 gFlashMemoryPresent = 0;
+
+// code
 void CheckForFlashMemory(void)
 {
     if (!IdentifyFlash())
@@ -31,7 +34,9 @@ void CheckForFlashMemory(void)
         InitFlashTimer();
     }
     else
+    {
         gFlashMemoryPresent = FALSE;
+    }
 }
 
 bool32 UseContinueGameWarp(void)
