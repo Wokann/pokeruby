@@ -4,20 +4,19 @@
 #include "clock.h"
 #include "coins.h"
 #include "contest.h"
-#include "contest_painting.h"
 #include "contest_util.h"
-#include "script_pokemon_util.h"
+#include "contest_painting.h"
 #include "data.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
-#include "event_object_lock.h"
-#include "event_object_movement.h"
 #include "field_door.h"
 #include "field_effect.h"
-#include "field_screen_effect.h"
+#include "event_object_lock.h"
+#include "event_object_movement.h"
 #include "field_message_box.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "field_specials.h"
 #include "field_tasks.h"
 #include "field_weather.h"
@@ -27,22 +26,23 @@
 #include "menu.h"
 #include "money.h"
 #include "mystery_event_script.h"
-#include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "random.h"
+#include "overworld.h"
 #include "rtc.h"
 #include "script.h"
 #include "script_menu.h"
 #include "script_movement.h"
+#include "script_pokemon_util.h"
 #include "shop.h"
 #include "slot_machine.h"
 #include "sound.h"
 #include "string_util.h"
 #include "tv.h"
-#include "constants/comparison_operators.h"
 #include "constants/event_objects.h"
+#include "constants/comparison_operators.h"
 #include "constants/maps.h"
 
 typedef u16 (*SpecialFunc)(void);
@@ -448,6 +448,9 @@ bool8 ScrCmd_compare_var_to_var(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Note: addvar doesn't support adding from a variable in vanilla. If you were to
+// add a VarGet() to the above, make sure you change the `addvar VAR_*, -1`
+// in the contest scripts to `subvar VAR_*, 1`, else contests will break.
 bool8 ScrCmd_addvar(struct ScriptContext *ctx)
 {
     u16 *ptr = GetVarPointer(ScriptReadHalfword(ctx));
@@ -1100,10 +1103,7 @@ bool8 ScrCmd_resetobjectsubpriority(struct ScriptContext *ctx)
 bool8 ScrCmd_faceplayer(struct ScriptContext *ctx)
 {
     if (gObjectEvents[gSelectedObjectEvent].active)
-    {
-        ObjectEventFaceOppositeDirection(&gObjectEvents[gSelectedObjectEvent],
-          GetPlayerFacingDirection());
-    }
+        ObjectEventFaceOppositeDirection(&gObjectEvents[gSelectedObjectEvent], GetPlayerFacingDirection());
     return FALSE;
 }
 
@@ -1147,6 +1147,8 @@ bool8 ScrCmd_turnvobject(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Outside link play, lockall tries to freeze non-player objects immediately.
+// Held movements are skipped. The player waits for the current tile transition to finish.
 bool8 ScrCmd_lockall(struct ScriptContext *ctx)
 {
     if (IsOverworldLinkActive())
@@ -1161,6 +1163,8 @@ bool8 ScrCmd_lockall(struct ScriptContext *ctx)
     }
 }
 
+// Outside link play, lock behaves like lockall if the selected object is inactive.
+// Otherwise it also waits for the selected object to finish its single movement.
 bool8 ScrCmd_lock(struct ScriptContext *ctx)
 {
     if (IsOverworldLinkActive())
@@ -1219,6 +1223,7 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Used by link contests and the Cable Club to advance without button input.
 bool8 ScrCmd_messageautoscroll(struct ScriptContext *ctx)
 {
     const u8 *msg = (const u8 *)ScriptReadWord(ctx);
@@ -1381,6 +1386,8 @@ bool8 ScrCmd_showmonpic(struct ScriptContext *ctx)
 
 bool8 ScrCmd_hidemonpic(struct ScriptContext *ctx)
 {
+    // The hide function returns a pointer to a function
+    // that returns true once the pic is hidden
     bool8 (*func)(void) = ScriptMenu_HidePokemonPic();
 
     if (func == NULL)
@@ -1393,8 +1400,10 @@ bool8 ScrCmd_showcontestpainting(struct ScriptContext *ctx)
 {
     u8 contestWinnerId = ScriptReadByte(ctx);
 
+    // Artist's painting is temporary and already has its data loaded
     if (contestWinnerId != CONTEST_WINNER_ARTIST)
         SetContestWinnerForPainting(contestWinnerId);
+
     ShowContestPainting();
     ScriptContext_Stop();
     return TRUE;
@@ -1570,7 +1579,7 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
         if (!species)
             break;
-        // UB: GetMonData() arguments don't match function definition
+        // UB: Without UBFIX, the two-argument GetMonData2 aliases the three-argument GetMonData3.
         if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && MonKnowsMove(&gPlayerParty[i], moveId) == TRUE)
         {
             gSpecialVar_Result = i;
@@ -1752,6 +1761,7 @@ bool8 ScrCmd_pokemartdecoration(struct ScriptContext *ctx)
     return TRUE;
 }
 
+// Changes clerk dialogue slightly from above. See MART_TYPE_DECOR2
 bool8 ScrCmd_pokemartdecoration2(struct ScriptContext *ctx)
 {
     const void *ptr = (void *)ScriptReadWord(ctx);
