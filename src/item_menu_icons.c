@@ -4,14 +4,378 @@
 #include "decompress.h"
 #include "graphics.h"
 #include "item.h"
+#include "item_menu.h"
 #include "item_menu_icons.h"
 #include "sprite.h"
 #include "ewram.h"
 #include "constants/items.h"
 
+#define TAG_BAG_GFX 30000
 #define TAG_ROTATING_BALL_GFX 8
 #define TAG_BERRY_CHECK_CIRCLE_GFX 10000
 #define TAG_BERRY_PIC_PAL 30020
+
+// this file's functions
+static void SpriteCB_BagVisual(struct Sprite *);
+static void UpdateBagVisualPocketSwitch(struct Sprite *);
+static void UpdateBagSpriteShake(struct Sprite *);
+static void ResetBagSpriteShake(struct Sprite *);
+static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *);
+
+// The original layout leaves three bytes after sContextMenuNumItems.
+// The reason for aligning this sprite ID is unknown.
+EWRAM_DATA static u8 sPokeballSpriteId ALIGNED(4) = 0;
+
+// static const rom data
+static const u16 sRotatingBall_Pal[] = INCGFX_U16("graphics/bag/rotating_ball.pal", ".gbapal");
+static const u8 sRotatingBall_Gfx[] = INCGFX_U8("graphics/bag/rotating_ball.png", ".4bpp");
+
+const u8 gDebugEnigmaBerry_Gfx[] = INCGFX_U8("graphics/unused/cherry.png", ".4bpp");
+const u16 gDebugEnigmaBerry_Pal[] = INCGFX_U16("graphics/unused/cherry.png", ".gbapal");
+
+//------------------------------------------------------------------------------
+// Bag Sprite
+//------------------------------------------------------------------------------
+
+static const struct OamData sBagOamData =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 7,
+    .affineParam = 0,
+};
+
+static const union AnimCmd sSpriteAnim_Bag_Closed[] =
+{
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sSpriteAnim_Bag_Items[] =
+{
+    ANIMCMD_FRAME(64, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sSpriteAnim_Bag_KeyItems[] =
+{
+    ANIMCMD_FRAME(128, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sSpriteAnim_Bag_Pokeballs[] =
+{
+    ANIMCMD_FRAME(192, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sSpriteAnim_Bag_TMsHMs[] =
+{
+    ANIMCMD_FRAME(256, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sSpriteAnim_Bag_Berries[] =
+{
+    ANIMCMD_FRAME(320, 4),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sBagSpriteAnimTable[] =
+{
+    [POCKET_NONE]       = sSpriteAnim_Bag_Closed,
+    [POCKET_ITEMS]      = sSpriteAnim_Bag_Items,
+    [POCKET_POKE_BALLS] = sSpriteAnim_Bag_Pokeballs,
+    [POCKET_TM_HM]      = sSpriteAnim_Bag_TMsHMs,
+    [POCKET_BERRIES]    = sSpriteAnim_Bag_Berries,
+    [POCKET_KEY_ITEMS]  = sSpriteAnim_Bag_KeyItems,
+};
+
+static const union AffineAnimCmd sSpriteAffineAnim_BagShake[] =
+{
+    AFFINEANIMCMD_FRAME(0, 0, -2, 2),
+    AFFINEANIMCMD_FRAME(0, 0, 2, 4),
+    AFFINEANIMCMD_FRAME(0, 0, -2, 4),
+    AFFINEANIMCMD_FRAME(0, 0, 2, 2),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sBagAffineAnimCmds[] =
+{
+    sSpriteAffineAnim_BagShake,
+};
+
+const struct CompressedSpriteSheet gBagMaleSpriteSheet =
+{
+    gBagMaleTiles, (POCKETS_COUNT + 1) * 64 * TILE_SIZE_4BPP, TAG_BAG_GFX
+};
+const struct CompressedSpriteSheet gBagFemaleSpriteSheet =
+{
+    gBagFemaleTiles, (POCKETS_COUNT + 1) * 64 * TILE_SIZE_4BPP, TAG_BAG_GFX
+};
+const struct CompressedSpritePalette gBagPaletteTable =
+{
+    gBagPalette, TAG_BAG_GFX
+};
+
+#define sBagSettlePixels     data[0]
+#define sBagSettleStepParity data[1]
+#define sBagShakeTimer       data[2]
+#define sBagSettleState      data[3]
+#define sBagShakeState       data[4]
+
+static void SpriteCB_InitBagVisual(struct Sprite *sprite)
+{
+    sprite->animNum = POCKET_NONE;
+    sprite->sBagSettlePixels = 0;
+    sprite->sBagSettleStepParity = 0;
+    sprite->sBagShakeTimer = 0;
+    sprite->sBagSettleState = 0;
+    sprite->sBagShakeState = 0;
+    sprite->callback = SpriteCB_BagVisual;
+}
+
+static void SpriteCB_BagVisual(struct Sprite *sprite)
+{
+    if (gBagVisualAnimRequest != -1)
+        UpdateBagVisualPocketSwitch(sprite);
+    if (gBagShakeRequested != 0)
+        UpdateBagSpriteShake(sprite);
+}
+
+static void UpdateBagVisualPocketSwitch(struct Sprite *sprite)
+{
+    switch (sprite->sBagSettleState)
+    {
+    case 0:
+        if (gBagVisualAnimRequest != 6)
+        {
+            sprite->animBeginning = TRUE;
+            sprite->animNum = gBagVisualAnimRequest;
+            gBagVisualAnimRequest = -1;
+        }
+        else
+        {
+            sprite->animBeginning = TRUE;
+            sprite->animNum = POCKET_NONE;
+            sprite->y -= 4;
+            sprite->sBagSettlePixels = 4;
+            sprite->sBagSettleState = 1;
+            ResetBagSpriteShake(sprite);
+        }
+        break;
+    case 1:
+        if (sprite->sBagSettlePixels != 0)
+        {
+            if (sprite->sBagSettleStepParity != 0)
+            {
+                sprite->y++;
+                sprite->sBagSettlePixels--;
+            }
+            sprite->sBagSettleStepParity = (sprite->sBagSettleStepParity + 1) & 1;
+        }
+        else
+        {
+            gBagVisualAnimRequest = -1;
+            sprite->sBagSettleStepParity = 0;
+            sprite->sBagSettleState = 0;
+        }
+        break;
+    }
+}
+
+static void UpdateBagSpriteShake(struct Sprite *sprite)
+{
+    switch (sprite->sBagShakeState)
+    {
+    case 0:
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        sprite->affineAnims = sBagAffineAnimCmds;
+        InitSpriteAffineAnim(sprite);
+        sprite->sBagShakeState = 1;
+        break;
+    case 1:
+        sprite->sBagShakeTimer++;
+        if (sprite->sBagShakeTimer == 12)
+            ResetBagSpriteShake(sprite);
+        break;
+    }
+}
+
+static void ResetBagSpriteShake(struct Sprite *sprite)
+{
+    gBagShakeRequested = 0;
+    sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+    sprite->sBagShakeTimer = 0;
+    sprite->sBagShakeState = 0;
+    FreeOamMatrix(sprite->oam.matrixNum);
+}
+
+#undef sBagSettlePixels
+#undef sBagSettleStepParity
+#undef sBagShakeTimer
+#undef sBagSettleState
+#undef sBagShakeState
+static const struct SpriteTemplate sBagSpriteTemplate =
+{
+    .tileTag = TAG_BAG_GFX,
+    .paletteTag = TAG_BAG_GFX,
+    .oam = &sBagOamData,
+    .anims = sBagSpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sBagAffineAnimCmds,
+    .callback = SpriteCB_InitBagVisual,
+};
+
+void AddBagVisualSprite(void)
+{
+    CreateSprite(&sBagSpriteTemplate, 58, 40, 0);
+}
+
+//------------------------------------------------------------------------------
+// Rotating Ball Sprite
+//------------------------------------------------------------------------------
+
+static const struct OamData sRotatingBallOamData =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .matrixNum = 4,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 8,
+    .affineParam = 0,
+};
+
+static const union AffineAnimCmd sSpriteAffineAnim_RotatingBallRotation1[] =
+{
+    AFFINEANIMCMD_FRAME(0, 0, 8, 32),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sSpriteAffineAnim_RotatingBallRotation2[] =
+{
+    AFFINEANIMCMD_FRAME(0, 0, -8, 32),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sRotatingBallAffineAnimTable[] =
+{
+    sSpriteAffineAnim_RotatingBallRotation1,
+    sSpriteAffineAnim_RotatingBallRotation2,
+};
+
+static const struct SpriteFrameImage sRotatingBallSpriteImageTable[] =
+{
+    {sRotatingBall_Gfx, sizeof(sRotatingBall_Gfx)},
+};
+
+static const struct SpritePalette sRotatingBallPaletteTable =
+{
+    sRotatingBall_Pal, TAG_ROTATING_BALL_GFX
+};
+
+#define sRotationTimer       data[0]
+#define sRotationState       data[3]
+#define sBaseCenterToCornerX data[5]
+#define sBaseCenterToCornerY data[6]
+#define sRotationDirection   data[7]
+
+static void SpriteCB_SwitchPocketRotatingBallInit(struct Sprite *sprite)
+{
+    sprite->sRotationState = 0;
+    sprite->sRotationTimer = 0;
+    SpriteCB_SwitchPocketRotatingBallContinue(sprite);
+    sprite->callback = SpriteCB_SwitchPocketRotatingBallContinue;
+}
+
+static void UpdateSwitchPocketRotatingBallCoords(struct Sprite *sprite)
+{
+    sprite->centerToCornerVecX = sprite->sBaseCenterToCornerX - ((sprite->sRotationTimer + 1) & 1);
+    sprite->centerToCornerVecY = sprite->sBaseCenterToCornerY - ((sprite->sRotationTimer + 1) & 1);
+}
+
+static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *sprite)
+{
+    if (sprite->sRotationDirection != 0)
+    {
+        switch (sprite->sRotationState)
+        {
+        case 0:
+            sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+            if (sprite->sRotationDirection == 1)
+                sprite->affineAnims = sRotatingBallAffineAnimTable;
+            else
+                sprite->affineAnims = sRotatingBallAffineAnimTable + 1;
+            InitSpriteAffineAnim(sprite);
+            sprite->sRotationState = 1;
+            sprite->sBaseCenterToCornerX = sprite->centerToCornerVecX;
+            sprite->sBaseCenterToCornerY = sprite->centerToCornerVecY;
+            UpdateSwitchPocketRotatingBallCoords(sprite);
+            break;
+        case 1:
+            sprite->sRotationTimer++;
+            UpdateSwitchPocketRotatingBallCoords(sprite);
+            if (sprite->sRotationTimer == 32)
+            {
+                sprite->sRotationTimer = 0;
+                sprite->sRotationState = 0;
+                sprite->centerToCornerVecX = sprite->sBaseCenterToCornerX;
+                sprite->centerToCornerVecY = sprite->sBaseCenterToCornerY;
+                FreeOamMatrix(sprite->oam.matrixNum);
+                sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+                sprite->callback = SpriteCallbackDummy;
+            }
+            break;
+        }
+    }
+}
+
+static const struct SpriteTemplate sRotatingBallSpriteTemplate =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_ROTATING_BALL_GFX,
+    .oam = &sRotatingBallOamData,
+    .anims = sBagSpriteAnimTable,
+    .images = sRotatingBallSpriteImageTable,
+    .affineAnims = sRotatingBallAffineAnimTable,
+    .callback = SpriteCB_SwitchPocketRotatingBallInit,
+};
+
+void AddSwitchPocketRotatingBallSprite(u8 rotationDirection)
+{
+    LoadSpritePalette(&sRotatingBallPaletteTable);
+    sPokeballSpriteId = CreateSprite(&sRotatingBallSpriteTemplate, 16, 88, 0);
+    gSprites[sPokeballSpriteId].sRotationDirection = rotationDirection;
+}
+
+#undef sRotationTimer
+#undef sRotationState
+#undef sBaseCenterToCornerX
+#undef sBaseCenterToCornerY
+#undef sRotationDirection
+
+void RemoveSwitchPocketRotatingBallSprite(void)
+{
+    FreeSpritePaletteByTag(TAG_ROTATING_BALL_GFX);
+    FreeOamMatrix(gSprites[sPokeballSpriteId].oam.matrixNum);
+    DestroySprite(&gSprites[sPokeballSpriteId]);
+}
 
 static const struct OamData sBerryPicOamData =
 {

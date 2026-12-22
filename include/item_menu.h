@@ -37,8 +37,8 @@ extern struct ItemSlot *gCurrentBagPocketItemSlots;
 extern u8 gCurSelectedItemSlotIndex;
 extern u8 gPokemonItemUseType;
 extern TaskFunc gItemUseOnFieldCB;
-extern const u8 gDebugEnigmaBerry_Gfx[];
-extern const u16 gDebugEnigmaBerry_Pal[];
+extern s8 gBagVisualAnimRequest;
+extern s8 gBagShakeRequested;
 extern u16 gSpecialVar_ItemId;
 
 void RefreshCurrentBagItemSlot(void);

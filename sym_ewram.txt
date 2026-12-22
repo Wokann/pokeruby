@@ -323,6 +323,7 @@ gBattleMonForms: /* 2024E84 */
 	.include "src/script_movement.o"
 	.include "src/map_name_popup.o"
 	.include "src/item_menu.o"
+	.include "src/item_menu_icons.o"
 	.include "src/contest.o"
 	.include "src/shop.o"
 /* Keep the task byte packed immediately after the shop data. */

@@ -49,9 +49,6 @@
 // Up to 8 item slots can be visible at a time
 #define MAX_ITEMS_SHOWN 8
 
-#define TAG_BAG_GFX 30000
-#define TAG_ROTATING_BALL_GFX 8
-
 enum {
     ACTION_USE,
     ACTION_TOSS,
@@ -186,14 +183,6 @@ static int PrepareBagContextMenuPrinter(void);
 static void ResumeBagDescriptionAfterContextMenu(void);
 static void RequestBagItemListRedrawPause(void);
 static int ConsumeBagItemListRedrawPause(void);
-static void SpriteCB_BagVisual(struct Sprite *);
-static void UpdateBagVisualPocketSwitch(struct Sprite *);
-static void UpdateBagSpriteShake(struct Sprite *);
-static void ResetBagSpriteShake(struct Sprite *);
-static void CreateBagSprite(void);
-static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *);
-static void CreateBagPokeballSprite(u8);
-static void RemoveSwitchPocketRotatingBallSprite(void);
 
 // ewram
 EWRAM_DATA static struct BagDescriptionPrinter sBagDescriptionPrinter = {0};
@@ -204,15 +193,14 @@ EWRAM_DATA static struct BagItemListRedrawState sBagItemListRedrawState = {0};  
 EWRAM_DATA static u8 sDrawRegisteredIconDuringPocketSwitch = 0;
 EWRAM_DATA static s8 sCurrentBagPocket = ITEMS_POCKET;
 EWRAM_DATA static u8 sPocketSwitchTimer = 0;
-EWRAM_DATA static s8 sBagVisualAnimRequest = 0;
-EWRAM_DATA static s8 sBagShakeRequested = 0;
+EWRAM_DATA s8 gBagVisualAnimRequest = 0;
+EWRAM_DATA s8 gBagShakeRequested = 0;
 EWRAM_DATA u16 gSpecialVar_ItemId = ITEM_NONE;
 EWRAM_DATA u8 gCurSelectedItemSlotIndex = 0;
 EWRAM_DATA u8 gPokemonItemUseType = ITEM_USE_SINGLE_MON;
 EWRAM_DATA static u8 sPocketSwitchDescriptionLine = 0;
 EWRAM_DATA static u8 sBagMenuTaskId = 0;
 EWRAM_DATA static u8 sContextMenuNumItems = 0;
-EWRAM_DATA static u8 sPokeballSpriteId ALIGNED(4) = 0;  // HACK: why is there a space before this variable?
 
 // bss
 static u8 sPopupMenuSelection;
@@ -441,13 +429,13 @@ static bool8 SetupBagMenu(void)
         index = gBagPocketScrollStates[sCurrentBagPocket].scrollPosition + gBagPocketScrollStates[sCurrentBagPocket].cursorPosition;
         ItemListMenu_InitDescription(gCurrentBagPocketItemSlots[index].itemId);
         ItemListMenu_InitMenu();
-        sBagVisualAnimRequest = sCurrentBagPocket + 1;
-        sBagShakeRequested = 0;
+        gBagVisualAnimRequest = sCurrentBagPocket + 1;
+        gBagShakeRequested = 0;
         gMain.state++;
         break;
     case 13:
-        CreateBagSprite();
-        CreateBagPokeballSprite(0);
+        AddBagVisualSprite();
+        AddSwitchPocketRotatingBallSprite(0);
         LoadBagMenuTextPaletteColors();
         gMain.state++;
         break;
@@ -710,7 +698,7 @@ static void Task_SwitchBagPocket(u8 taskId)
     if (sPocketSwitchDescriptionLine == 3)
     {
         sPocketSwitchTimer = 16;
-        sBagVisualAnimRequest = sCurrentBagPocket + 1;
+        gBagVisualAnimRequest = sCurrentBagPocket + 1;
         ReturnToItemList(FindTaskIdByFunc(Task_HandlePocketSwitchWhileAnimating));
         DestroyTask(taskId);
         ItemListMenu_InitMenu();
@@ -802,7 +790,7 @@ static void ChangePocket(u16 *tileMapBuffer, s8 delta)
     CopyBagScreenTilemap(tileMapBuffer);
     FillBagItemListRows(tileMapBuffer, 0, 16, 3);
     CopyBagPocketNameTilemap(tileMapBuffer, 0);
-    sBagVisualAnimRequest = 6;
+    gBagVisualAnimRequest = 6;
     sPocketSwitchDescriptionLine = 0;
     taskId = FindTaskIdByFunc(Task_SwitchBagPocket);
     if (taskId == TASK_NONE)
@@ -1406,7 +1394,7 @@ static void OnBagItemCursorMoved(u8 taskId)
     if (gTasks[taskId].tBagHighlightedSlotPlusOne == 0)
         StartBagDescriptionPrinter(0);
     PlaySE(SE_SELECT);
-    sBagShakeRequested = 1;
+    gBagShakeRequested = 1;
 }
 
 static void ScrollBagItemList(s8 delta, u8 taskId)
@@ -1513,7 +1501,7 @@ static void StartBagPocketSwitch(s8 delta, u8 ballRotation)
     DrawPocketIndicatorDots(gBGTilemapBuffers[2], sCurrentBagPocket);
     SetFieldBagContextActions();
     RemoveSwitchPocketRotatingBallSprite();
-    CreateBagPokeballSprite(ballRotation);
+    AddSwitchPocketRotatingBallSprite(ballRotation);
 }
 
 static bool8 HandleBagPocketSwitchInput(void)
@@ -3418,341 +3406,4 @@ static int ConsumeBagItemListRedrawPause(void)
 
     sBagItemListRedrawState.isPending = 0;
     return pause;
-}
-
-static const u16 sRotatingBall_Pal[] = INCGFX_U16("graphics/bag/rotating_ball.pal", ".gbapal");
-static const u8 sRotatingBall_Gfx[] = INCGFX_U8("graphics/bag/rotating_ball.png", ".4bpp");
-
-const u8 gDebugEnigmaBerry_Gfx[] = INCGFX_U8("graphics/unused/cherry.png", ".4bpp");
-const u16 gDebugEnigmaBerry_Pal[] = INCGFX_U16("graphics/unused/cherry.png", ".gbapal");
-
-//------------------------------------------------------------------------------
-// Bag Sprite
-//------------------------------------------------------------------------------
-
-static const struct OamData sBagOamData =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 7,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sSpriteAnim_Bag_Closed[] =
-{
-    ANIMCMD_FRAME(0, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sSpriteAnim_Bag_Items[] =
-{
-    ANIMCMD_FRAME(64, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sSpriteAnim_Bag_KeyItems[] =
-{
-    ANIMCMD_FRAME(128, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sSpriteAnim_Bag_Pokeballs[] =
-{
-    ANIMCMD_FRAME(192, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sSpriteAnim_Bag_TMsHMs[] =
-{
-    ANIMCMD_FRAME(256, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sSpriteAnim_Bag_Berries[] =
-{
-    ANIMCMD_FRAME(320, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd *const sBagSpriteAnimTable[] =
-{
-    [POCKET_NONE]       = sSpriteAnim_Bag_Closed,
-    [POCKET_ITEMS]      = sSpriteAnim_Bag_Items,
-    [POCKET_POKE_BALLS] = sSpriteAnim_Bag_Pokeballs,
-    [POCKET_TM_HM]      = sSpriteAnim_Bag_TMsHMs,
-    [POCKET_BERRIES]    = sSpriteAnim_Bag_Berries,
-    [POCKET_KEY_ITEMS]  = sSpriteAnim_Bag_KeyItems,
-};
-
-static const union AffineAnimCmd sSpriteAffineAnim_BagShake[] =
-{
-    AFFINEANIMCMD_FRAME(0, 0, -2, 2),
-    AFFINEANIMCMD_FRAME(0, 0, 2, 4),
-    AFFINEANIMCMD_FRAME(0, 0, -2, 4),
-    AFFINEANIMCMD_FRAME(0, 0, 2, 2),
-    AFFINEANIMCMD_END,
-};
-
-static const union AffineAnimCmd *const sBagAffineAnimCmds[] =
-{
-    sSpriteAffineAnim_BagShake,
-};
-
-const struct CompressedSpriteSheet gBagMaleSpriteSheet = {gBagMaleTiles, (POCKETS_COUNT + 1) * 64 * TILE_SIZE_4BPP, TAG_BAG_GFX};
-const struct CompressedSpriteSheet gBagFemaleSpriteSheet = {gBagFemaleTiles, (POCKETS_COUNT + 1) * 64 * TILE_SIZE_4BPP, TAG_BAG_GFX};
-const struct CompressedSpritePalette gBagPaletteTable = {gBagPalette, TAG_BAG_GFX};
-
-#define sBagSettlePixels     data[0]
-#define sBagSettleStepParity data[1]
-#define sBagShakeTimer       data[2]
-#define sBagSettleState      data[3]
-#define sBagShakeState       data[4]
-
-static void SpriteCB_InitBagVisual(struct Sprite *sprite)
-{
-    sprite->animNum = POCKET_NONE;
-    sprite->sBagSettlePixels = 0;
-    sprite->sBagSettleStepParity = 0;
-    sprite->sBagShakeTimer = 0;
-    sprite->sBagSettleState = 0;
-    sprite->sBagShakeState = 0;
-    sprite->callback = SpriteCB_BagVisual;
-}
-
-static void SpriteCB_BagVisual(struct Sprite *sprite)
-{
-    if (sBagVisualAnimRequest != -1)
-        UpdateBagVisualPocketSwitch(sprite);
-    if (sBagShakeRequested != 0)
-        UpdateBagSpriteShake(sprite);
-}
-
-static void UpdateBagVisualPocketSwitch(struct Sprite *sprite)
-{
-    switch (sprite->sBagSettleState)
-    {
-    case 0:
-        if (sBagVisualAnimRequest != 6)
-        {
-            sprite->animBeginning = TRUE;
-            sprite->animNum = sBagVisualAnimRequest;
-            sBagVisualAnimRequest = -1;
-        }
-        else
-        {
-            sprite->animBeginning = TRUE;
-            sprite->animNum = POCKET_NONE;
-            sprite->y -= 4;
-            sprite->sBagSettlePixels = 4;
-            sprite->sBagSettleState = 1;
-            ResetBagSpriteShake(sprite);
-        }
-        break;
-    case 1:
-        if (sprite->sBagSettlePixels != 0)
-        {
-            if (sprite->sBagSettleStepParity != 0)
-            {
-                sprite->y++;
-                sprite->sBagSettlePixels--;
-            }
-            sprite->sBagSettleStepParity = (sprite->sBagSettleStepParity + 1) & 1;
-        }
-        else
-        {
-            sBagVisualAnimRequest = -1;
-            sprite->sBagSettleStepParity = 0;
-            sprite->sBagSettleState = 0;
-        }
-        break;
-    }
-}
-
-static void UpdateBagSpriteShake(struct Sprite *sprite)
-{
-    switch (sprite->sBagShakeState)
-    {
-    case 0:
-        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
-        sprite->affineAnims = sBagAffineAnimCmds;
-        InitSpriteAffineAnim(sprite);
-        sprite->sBagShakeState = 1;
-        break;
-    case 1:
-        sprite->sBagShakeTimer++;
-        if (sprite->sBagShakeTimer == 12)
-            ResetBagSpriteShake(sprite);
-        break;
-    }
-}
-
-static void ResetBagSpriteShake(struct Sprite *sprite)
-{
-    sBagShakeRequested = 0;
-    sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
-    sprite->sBagShakeTimer = 0;
-    sprite->sBagShakeState = 0;
-    FreeOamMatrix(sprite->oam.matrixNum);
-}
-
-#undef sBagSettlePixels
-#undef sBagSettleStepParity
-#undef sBagShakeTimer
-#undef sBagSettleState
-#undef sBagShakeState
-static const struct SpriteTemplate sBagSpriteTemplate =
-{
-    .tileTag = TAG_BAG_GFX,
-    .paletteTag = TAG_BAG_GFX,
-    .oam = &sBagOamData,
-    .anims = sBagSpriteAnimTable,
-    .images = NULL,
-    .affineAnims = sBagAffineAnimCmds,
-    .callback = SpriteCB_InitBagVisual,
-};
-
-static void CreateBagSprite(void)
-{
-    CreateSprite(&sBagSpriteTemplate, 58, 40, 0);
-}
-
-//------------------------------------------------------------------------------
-// Pokeball Sprite
-//------------------------------------------------------------------------------
-
-static const struct OamData sRotatingBallOamData =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x16),
-    .x = 0,
-    .matrixNum = 4,
-    .size = SPRITE_SIZE(16x16),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 8,
-    .affineParam = 0,
-};
-
-static const union AffineAnimCmd sSpriteAffineAnim_RotatingBallRotation1[] =
-{
-    AFFINEANIMCMD_FRAME(0, 0, 8, 32),
-    AFFINEANIMCMD_END,
-};
-
-static const union AffineAnimCmd sSpriteAffineAnim_RotatingBallRotation2[] =
-{
-    AFFINEANIMCMD_FRAME(0, 0, -8, 32),
-    AFFINEANIMCMD_END,
-};
-
-static const union AffineAnimCmd *const sRotatingBallAffineAnimTable[] =
-{
-    sSpriteAffineAnim_RotatingBallRotation1,
-    sSpriteAffineAnim_RotatingBallRotation2,
-};
-
-static const struct SpriteFrameImage sRotatingBallSpriteImageTable[] =
-{
-    {sRotatingBall_Gfx, sizeof(sRotatingBall_Gfx)},
-};
-
-static const struct SpritePalette sRotatingBallPaletteTable = {sRotatingBall_Pal, TAG_ROTATING_BALL_GFX};
-
-#define sRotationTimer       data[0]
-#define sRotationState       data[3]
-#define sBaseCenterToCornerX data[5]
-#define sBaseCenterToCornerY data[6]
-#define sRotationDirection   data[7]
-
-static void SpriteCB_SwitchPocketRotatingBallInit(struct Sprite *sprite)
-{
-    sprite->sRotationState = 0;
-    sprite->sRotationTimer = 0;
-    SpriteCB_SwitchPocketRotatingBallContinue(sprite);
-    sprite->callback = SpriteCB_SwitchPocketRotatingBallContinue;
-}
-
-static void UpdateSwitchPocketRotatingBallCoords(struct Sprite *sprite)
-{
-    sprite->centerToCornerVecX = sprite->sBaseCenterToCornerX - ((sprite->sRotationTimer + 1) & 1);
-    sprite->centerToCornerVecY = sprite->sBaseCenterToCornerY - ((sprite->sRotationTimer + 1) & 1);
-}
-
-static void SpriteCB_SwitchPocketRotatingBallContinue(struct Sprite *sprite)
-{
-    if (sprite->sRotationDirection != 0)
-    {
-        switch (sprite->sRotationState)
-        {
-        case 0:
-            sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
-            if (sprite->sRotationDirection == 1)
-                sprite->affineAnims = sRotatingBallAffineAnimTable;
-            else
-                sprite->affineAnims = sRotatingBallAffineAnimTable + 1;
-            InitSpriteAffineAnim(sprite);
-            sprite->sRotationState = 1;
-            sprite->sBaseCenterToCornerX = sprite->centerToCornerVecX;
-            sprite->sBaseCenterToCornerY = sprite->centerToCornerVecY;
-            UpdateSwitchPocketRotatingBallCoords(sprite);
-            break;
-        case 1:
-            sprite->sRotationTimer++;
-            UpdateSwitchPocketRotatingBallCoords(sprite);
-            if (sprite->sRotationTimer == 32)
-            {
-                sprite->sRotationTimer = 0;
-                sprite->sRotationState = 0;
-                sprite->centerToCornerVecX = sprite->sBaseCenterToCornerX;
-                sprite->centerToCornerVecY = sprite->sBaseCenterToCornerY;
-                FreeOamMatrix(sprite->oam.matrixNum);
-                sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
-                sprite->callback = SpriteCallbackDummy;
-            }
-            break;
-        }
-    }
-}
-
-static const struct SpriteTemplate sRotatingBallSpriteTemplate =
-{
-    .tileTag = TAG_NONE,
-    .paletteTag = TAG_ROTATING_BALL_GFX,
-    .oam = &sRotatingBallOamData,
-    .anims = sBagSpriteAnimTable,
-    .images = sRotatingBallSpriteImageTable,
-    .affineAnims = sRotatingBallAffineAnimTable,
-    .callback = SpriteCB_SwitchPocketRotatingBallInit,
-};
-
-static void CreateBagPokeballSprite(u8 rotation)
-{
-    LoadSpritePalette(&sRotatingBallPaletteTable);
-    sPokeballSpriteId = CreateSprite(&sRotatingBallSpriteTemplate, 16, 88, 0);
-    gSprites[sPokeballSpriteId].sRotationDirection = rotation;
-}
-
-#undef sRotationTimer
-#undef sRotationState
-#undef sBaseCenterToCornerX
-#undef sBaseCenterToCornerY
-#undef sRotationDirection
-static void RemoveSwitchPocketRotatingBallSprite(void)
-{
-    FreeSpritePaletteByTag(TAG_ROTATING_BALL_GFX);
-    FreeOamMatrix(gSprites[sPokeballSpriteId].oam.matrixNum);
-    DestroySprite(&gSprites[sPokeballSpriteId]);
 }
