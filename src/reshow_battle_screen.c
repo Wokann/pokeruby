@@ -1,21 +1,20 @@
 #include "global.h"
-#include "sprite.h"
 #include "reshow_battle_screen.h"
-#include "battle_interface.h"
-#include "battle_controllers.h"
-#include "battle_main.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "battle_bg.h"
 #include "battle_gfx_sfx_util.h"
-#include "battle_anim.h"
 #include "palette.h"
 #include "main.h"
 #include "scanline_effect.h"
 #include "text.h"
+#include "battle_controllers.h"
+#include "sprite.h"
+#include "constants/trainers.h"
+#include "battle_interface.h"
+#include "battle_anim.h"
 #include "data.h"
 #include "ewram.h"
-#include "constants/trainers.h"
-
 
 // this file's functions
 static void CB2_ReshowBattleScreenAfterMenu(void);
@@ -82,7 +81,9 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         break;
     case 6:
         if (BattleLoadAllHealthBoxesGfx(gReshowHelperState))
+        {
             gReshowHelperState = 0;
+        }
         else
         {
             gReshowHelperState++;
@@ -90,44 +91,44 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         }
         break;
     case 7:
-        if (!LoadBattlerSpriteGfx(0))
+        if (!LoadBattlerSpriteGfx(B_BATTLER_0))
             gReshowMainState--;
         break;
     case 8:
-        if (!LoadBattlerSpriteGfx(1))
+        if (!LoadBattlerSpriteGfx(B_BATTLER_1))
             gReshowMainState--;
         break;
     case 9:
-        if (!LoadBattlerSpriteGfx(2))
+        if (!LoadBattlerSpriteGfx(B_BATTLER_2))
             gReshowMainState--;
         break;
     case 10:
-        if (!LoadBattlerSpriteGfx(3))
+        if (!LoadBattlerSpriteGfx(B_BATTLER_3))
             gReshowMainState--;
         break;
     case 11:
-        CreateBattlerSprite(0);
+        CreateBattlerSprite(B_BATTLER_0);
         break;
     case 12:
-        CreateBattlerSprite(1);
+        CreateBattlerSprite(B_BATTLER_1);
         break;
     case 13:
-        CreateBattlerSprite(2);
+        CreateBattlerSprite(B_BATTLER_2);
         break;
     case 14:
-        CreateBattlerSprite(3);
+        CreateBattlerSprite(B_BATTLER_3);
         break;
     case 15:
-        CreateHealthboxSprite(0);
+        CreateHealthboxSprite(B_BATTLER_0);
         break;
     case 16:
-        CreateHealthboxSprite(1);
+        CreateHealthboxSprite(B_BATTLER_1);
         break;
     case 17:
-        CreateHealthboxSprite(2);
+        CreateHealthboxSprite(B_BATTLER_2);
         break;
     case 18:
-        CreateHealthboxSprite(3);
+        CreateHealthboxSprite(B_BATTLER_3);
         break;
     case 19:
         {
@@ -146,6 +147,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
                 species = GetMonData(&gEnemyParty[gBattlerPartyIndexes[opponentBattler]], MON_DATA_SPECIES);
                 SetBattlerShadowSpriteCallback(opponentBattler, species);
             }
+
             ActionSelectionCreateCursorAt(gActionSelectionCursor[gBattlerInMenuId], 0);
         }
         break;
@@ -158,6 +160,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         SetMainCallback2(BattleMainCB2);
         break;
     }
+
     gReshowMainState++;
 }
 
@@ -184,10 +187,10 @@ static bool8 LoadBattlerSpriteGfx(u8 battler)
             else
                 BattleLoadSubstituteOrMonSpriteGfx(battler, FALSE);
         }
-        else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == 0)
-            DecompressTrainerBackPic(gSaveBlock2.playerGender, 0);
-        else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL && battler == 0)
-            DecompressTrainerBackPic(TRAINER_BACK_PIC_WALLY, 0);
+        else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == B_BATTLER_0)
+            DecompressTrainerBackPic(gSaveBlock2.playerGender, B_BATTLER_0);
+        else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL && battler == B_BATTLER_0)
+            DecompressTrainerBackPic(TRAINER_BACK_PIC_WALLY, B_BATTLER_0);
         else if (!gBattleSpriteInfo[battler].behindSubstitute)
             BattleLoadPlayerMonSpriteGfx(&gPlayerParty[gBattlerPartyIndexes[battler]], battler);
         else
@@ -208,34 +211,37 @@ static void CreateBattlerSprite(u8 battler)
             posY = GetSubstituteSpriteDefault_Y(battler);
         else
             posY = GetBattlerSpriteDefault_Y(battler);
+
         if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         {
             if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) == 0)
                 return;
+
             SetMultiuseSpriteTemplateToPokemon(GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES), GetBattlerPosition(battler));
             gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2), posY, GetBattlerSpriteSubpriority(battler));
             gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
             gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
             gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
             gSprites[gBattlerSpriteIds[battler]].data[2] = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES);
+
             StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], gBattleMonForms[battler]);
         }
-        else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == 0)
+        else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == B_BATTLER_0)
         {
-            SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2.playerGender, GetBattlerPosition(0));
+            SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2.playerGender, GetBattlerPosition(B_BATTLER_0));
             gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, 0x50,
                                                 (8 - gTrainerBackPicCoords[gSaveBlock2.playerGender].size) * 4 + 80,
-                                                 GetBattlerSpriteSubpriority(0));
+                                                 GetBattlerSpriteSubpriority(B_BATTLER_0));
             gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
             gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
             gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
         }
-        else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL && battler == 0)
+        else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL && battler == B_BATTLER_0)
         {
-            SetMultiuseSpriteTemplateToTrainerBack(TRAINER_BACK_PIC_WALLY, GetBattlerPosition(0));
+            SetMultiuseSpriteTemplateToTrainerBack(TRAINER_BACK_PIC_WALLY, GetBattlerPosition(B_BATTLER_0));
             gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, 0x50,
                                                 (8 - gTrainerBackPicCoords[TRAINER_BACK_PIC_WALLY].size) * 4 + 80,
-                                                 GetBattlerSpriteSubpriority(0));
+                                                 GetBattlerSpriteSubpriority(B_BATTLER_0));
             gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
             gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
             gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
@@ -244,14 +250,17 @@ static void CreateBattlerSprite(u8 battler)
         {
             if (GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) == 0)
                 return;
+
             SetMultiuseSpriteTemplateToPokemon(GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES), GetBattlerPosition(battler));
             gBattlerSpriteIds[battler] = CreateSprite(&gMultiuseSpriteTemplate, GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2), posY, GetBattlerSpriteSubpriority(battler));
             gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
             gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
             gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
             gSprites[gBattlerSpriteIds[battler]].data[2] = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_SPECIES);
+
             StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], gBattleMonForms[battler]);
         }
+
         gSprites[gBattlerSpriteIds[battler]].invisible = gBattleSpriteInfo[battler].invisible;
     }
 }
@@ -261,25 +270,30 @@ static void CreateHealthboxSprite(u8 battler)
     if (battler < gBattlersCount)
     {
         u8 healthboxSpriteId;
-        if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == 0)
+
+        if (gBattleTypeFlags & BATTLE_TYPE_SAFARI && battler == B_BATTLER_0)
             healthboxSpriteId = CreateSafariPlayerHealthboxSprites();
-        else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL && battler == 0)
+        else if (gBattleTypeFlags & BATTLE_TYPE_WALLY_TUTORIAL && battler == B_BATTLER_0)
             return;
         else
             healthboxSpriteId = CreateBattlerHealthboxSprites(battler);
+
         gHealthboxSpriteIds[battler] = healthboxSpriteId;
         InitBattlerHealthboxCoords(battler);
         SetHealthboxSpriteVisible(healthboxSpriteId);
+
         if (GetBattlerSide(battler) != B_SIDE_PLAYER)
             UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], &gEnemyParty[gBattlerPartyIndexes[battler]], HEALTHBOX_ALL);
         else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
             UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], &gPlayerParty[gBattlerPartyIndexes[battler]], HEALTHBOX_SAFARI_ALL_TEXT);
         else
             UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], &gPlayerParty[gBattlerPartyIndexes[battler]], HEALTHBOX_ALL);
+
         if (GetBattlerPosition(battler) == B_POSITION_OPPONENT_RIGHT || GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)
             DummyBattleInterfaceFunc(gHealthboxSpriteIds[battler], TRUE);
         else
             DummyBattleInterfaceFunc(gHealthboxSpriteIds[battler], FALSE);
+
         if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         {
             if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) == 0)
