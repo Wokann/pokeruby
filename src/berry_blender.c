@@ -1,37 +1,37 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "item_menu_icons.h"
-#include "item_menu.h"
-#include "berry.h"
-#include "berry_blender.h"
-#include "decompress.h"
-#include "event_data.h"
-#include "graphics.h"
-#include "ewram.h"
-#include "item.h"
-#include "link.h"
-#include "m4a.h"
-#include "main.h"
-#include "menu.h"
-#include "international_string_util.h"
-#include "menu_cursor.h"
-#include "new_game.h"
 #include "overworld.h"
-#include "palette.h"
-#include "pokeblock.h"
-#include "random.h"
-#include "save.h"
-#include "sound.h"
-#include "string_util.h"
-#include "strings.h"
-
+#include "berry_blender.h"
 #include "task.h"
+#include "sound.h"
+#include "m4a.h"
+#include "palette.h"
+#include "decompress.h"
 #include "text.h"
 #include "text_window.h"
+#include "event_data.h"
+#include "main.h"
+#include "link.h"
+#include "item_menu_icons.h"
+#include "berry.h"
+#include "item.h"
+#include "string_util.h"
+#include "international_string_util.h"
+#include "random.h"
+#include "menu.h"
+#include "menu_cursor.h"
+#include "pokeblock.h"
 #include "trig.h"
-#include "constants/songs.h"
-#include "constants/items.h"
+#include "item_menu.h"
+#include "graphics.h"
+#include "ewram.h"
+#include "new_game.h"
+#include "save.h"
+#include "strings.h"
 #include "constants/berry.h"
+#include "constants/items.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+
 enum {
     SCORE_BEST,
     SCORE_GOOD,
@@ -39,8 +39,7 @@ enum {
     NUM_SCORE_TYPES,
 };
 
-#define BLENDER_MAX_PLAYERS 4
-
+// Redundant with the above. Reversed
 enum {
     PROXIMITY_MISS,
     PROXIMITY_GOOD,
@@ -67,11 +66,15 @@ enum {
     BLENDER_LASSIE,
 };
 
+#define BLENDER_MAX_PLAYERS MAX_LINK_PLAYERS
+
 #define NO_PLAYER 0xFF
+
 #define MAX_PROGRESS_BAR 1000
-#define MAX_ARROW_POS 0x10000
+
+#define MAX_ARROW_POS 0x10000 // By virtue of being u16
 #define MIN_ARROW_SPEED 0x80
-#define ARROW_FALL_ROTATION 0x5800
+#define ARROW_FALL_ROTATION 0x5800 // The amount the arrow spins as it falls in at the start
 
 // Ruby rebases the outer tilemap by 0x100 tiles.
 #define PROGRESS_BAR_FILLED_TOP    (0x80E9 + 0x100)
@@ -184,7 +187,7 @@ static EWRAM_DATA u8 sBlenderDebugRngBit = 0;
 COMMON_DATA u16 gBlenderDebugRngFirstSample = 0;
 COMMON_DATA u8 gInGameOpponentsNo = 0;
 COMMON_DATA u16 gUnknown_03004840[10] = {0};
-COMMON_DATA struct BerryBlender* gBerryBlender = NULL;
+COMMON_DATA struct BerryBlender *gBerryBlender = NULL;
 
 // iwram bss
 static s16 sPokeblockFlavors[8];
@@ -200,40 +203,40 @@ static struct BlenderDebug sBlenderDebug;
 
 static void ApplyBlenderCenterAffine(void);
 static void SetBgPos(void);
-static void CB2_LoadBerryBlender(void);
+static void Task_HandleOpponent1(u8 taskId);
+static void Task_HandleOpponent2(u8 taskId);
+static void Task_HandleOpponent3(u8 taskId);
+static void Task_PlayPokeblockFanfare(u8 taskId);
+static void SpriteCB_PlayerArrow(struct Sprite *sprite);
+static void SpriteCB_ScoreSymbol(struct Sprite *sprite);
+static void SpriteCB_CountdownNumber(struct Sprite *sprite);
+static void SpriteCB_Start(struct Sprite *sprite);
+static void SpriteCB_ScoreSymbolBest(struct Sprite *sprite);
 static void InitLocalPlayers(u8 opponentsNum);
+static void CB2_LoadBerryBlender(void);
 static void UpdateBlenderCenter(void);
 static void CB2_StartBlenderLink(void);
 static void CB2_StartBlenderLocal(void);
-static void DrawBlenderCenter(struct BgAffineDstData *dest);
-static void SetPlayerIdMaps(void);
 static void CB2_PlayBlender(void);
+static void DrawBlenderCenter(struct BgAffineDstData *dest);
 static bool8 UpdateBlenderLandScreenShake(void);
+static void SetPlayerIdMaps(void);
 static void PrintPlayerNames(void);
 static void ResetLinkCmds(void);
 static void CreateParticleSprites(void);
-static void SpriteCB_ScoreSymbolBest(struct Sprite* sprite);
-static void ShakeBgCoordForHit(s16* coord, u16 speed);
+static void ShakeBgCoordForHit(s16 *coord, u16 speed);
 static void TryUpdateProgressBar(u16 current, u16 limit);
 static void UpdateRPM(u16 speed);
 static void RestoreBgCoords(void);
 static void ProcessLinkPlayerCmds(void);
 static void CB2_EndBlenderGame(void);
 static bool8 PrintBlendingRanking(void);
-bool8 PrintBlendingResults(void);
+static bool8 PrintBlendingResults(void);
 static void CB2_CheckPlayAgainLocal(void);
 static void CB2_CheckPlayAgainLink(void);
 static void UpdateProgressBar(u16 value, u16 limit);
-static void PrintMadePokeblockString(struct Pokeblock* pokeblock, u8* dst);
-static void Task_PlayPokeblockFanfare(u8 taskId);
+static void PrintMadePokeblockString(struct Pokeblock *pokeblock, u8 *dst);
 static void CB2_BerryBlenderDebugMenu(void);
-static void Task_HandleOpponent1(u8 taskId);
-static void Task_HandleOpponent2(u8 taskId);
-static void Task_HandleOpponent3(u8 taskId);
-static void SpriteCB_PlayerArrow(struct Sprite* sprite);
-static void SpriteCB_ScoreSymbol(struct Sprite* sprite);
-static void SpriteCB_CountdownNumber(struct Sprite* sprite);
-static void SpriteCB_Start(struct Sprite* sprite);
 
 // const data
 static const u16 sBlenderCenter_Pal[] = INCGFX_U16("graphics/berry_blender/center.png", ".gbapal");
@@ -923,7 +926,7 @@ static void DrawBlenderBg(void)
 
 void DoBerryBlending(void)
 {
-    u8* gameEndState; //this temp value is needed to match
+    u8 *gameEndState; //this temp value is needed to match
 
     gBerryBlender = eBerryBlenderData;
 
@@ -1014,7 +1017,7 @@ static void CB2_LoadBerryBlender(void)
 #define sXSpeed      data[6]
 #define sYDownSpeed  data[7]
 
-static void SpriteCB_Berry(struct Sprite* sprite)
+static void SpriteCB_Berry(struct Sprite *sprite)
 {
     sprite->sX += sprite->sXSpeed;
     sprite->sY -= sprite->sYUpSpeed;
@@ -1025,6 +1028,7 @@ static void SpriteCB_Berry(struct Sprite* sprite)
     if (sprite->sTargetY < sprite->sY)
     {
         sprite->sBounceSpeed = sprite->sYUpSpeed = sprite->sBounceSpeed - 1;
+
         if (++sprite->sBounces > 3)
             DestroySprite(sprite);
         else
@@ -1034,7 +1038,7 @@ static void SpriteCB_Berry(struct Sprite* sprite)
     sprite->y = sprite->sY;
 }
 
-static void SetBerrySpriteData(struct Sprite* sprite, s16 x, s16 y, s16 bounceSpeed, s16 xSpeed, s16 ySpeed)
+static void SetBerrySpriteData(struct Sprite *sprite, s16 x, s16 y, s16 bounceSpeed, s16 xSpeed, s16 ySpeed)
 {
     sprite->sTargetY = y;
     sprite->sX = x;
@@ -1059,10 +1063,15 @@ static void SetBerrySpriteData(struct Sprite* sprite, s16 x, s16 y, s16 bounceSp
 static void CreateBerrySprite(u16 itemId, u8 playerId)
 {
     u8 spriteId = CreateSpinningBerrySprite(ITEM_TO_BERRY(itemId) - 1, 0, 80, playerId & 1);
-    SetBerrySpriteData(&gSprites[spriteId], sBerrySpriteData[playerId][0], sBerrySpriteData[playerId][1], sBerrySpriteData[playerId][2], sBerrySpriteData[playerId][3], sBerrySpriteData[playerId][4]);
+    SetBerrySpriteData(&gSprites[spriteId],
+                        sBerrySpriteData[playerId][0],
+                        sBerrySpriteData[playerId][1],
+                        sBerrySpriteData[playerId][2],
+                        sBerrySpriteData[playerId][3],
+                        sBerrySpriteData[playerId][4]);
 }
 
-static void ConvertItemToBlenderBerry(struct BlenderBerry* berry, u16 itemId)
+static void ConvertItemToBlenderBerry(struct BlenderBerry *berry, u16 itemId)
 {
     const struct Berry *berryInfo = GetBerryInfo(ITEM_TO_BERRY(itemId));
     berry->itemId = itemId;
@@ -1375,7 +1384,7 @@ static u8 GetArrowProximity(u16 arrowPos, u8 playerId)
         return PROXIMITY_MISS;
 }
 
-static void SetOpponentsBerryData(u16 playerBerryItemId, u8 playersNum, struct BlenderBerry* playerBerry)
+static void SetOpponentsBerryData(u16 playerBerryItemId, u8 playersNum, struct BlenderBerry *playerBerry)
 {
     u16 opponentSetId = 0;
     u16 i;
@@ -1403,6 +1412,7 @@ static void SetOpponentsBerryData(u16 playerBerryItemId, u8 playersNum, struct B
 static void SetPlayerIdMaps(void)
 {
     s32 i, j;
+
     for (i = 0; i < BLENDER_MAX_PLAYERS; i++)
     {
         gBerryBlender->playerIdToArrowId[i] = NO_PLAYER;
@@ -1425,7 +1435,7 @@ static void PrintPlayerNames(void)
     {
         if (gBerryBlender->arrowIdToPlayerId[i] != NO_PLAYER)
         {
-            u8* stringPtr = gStringVar1;
+            u8 *stringPtr = gStringVar1;
 
             gBerryBlender->playerArrowSpriteIds[gBerryBlender->arrowIdToPlayerId[i]] = gBerryBlender->playerArrowSpriteIds2[i];
             StartSpriteAnim(&gSprites[gBerryBlender->playerArrowSpriteIds[gBerryBlender->arrowIdToPlayerId[i]]], i);
@@ -1943,7 +1953,7 @@ static void CB2_PlayBlender(void)
     UpdatePaletteFade();
 }
 
-static bool8 AreBlenderBerriesSame(struct BlenderBerry* berries, u8 index1, u8 index2)
+static bool8 AreBlenderBerriesSame(struct BlenderBerry *berries, u8 index1, u8 index2)
 {
     if (berries[index1].itemId != berries[index2].itemId
      || (StringCompare(berries[index1].name, berries[index2].name) == 0
@@ -1958,7 +1968,7 @@ static bool8 AreBlenderBerriesSame(struct BlenderBerry* berries, u8 index1, u8 i
         return FALSE;
 }
 
-u32 CalculatePokeblockColor(struct BlenderBerry* berries, s16* _flavors, u8 numPlayers, u8 negativeFlavors)
+static u32 CalculatePokeblockColor(struct BlenderBerry *berries, s16 *_flavors, u8 numPlayers, u8 negativeFlavors)
 {
     s16 flavors[FLAVOR_COUNT];
     s32 i;
@@ -2072,7 +2082,7 @@ static s16 UNUSED Debug_GetGameTimeStage(void)
     return sDebug_GameTimeStage;
 }
 
-static void CalculatePokeblock(struct BlenderBerry* berries, struct Pokeblock* pokeblock, u8 numPlayers, u8* flavors, u16 maxRPM)
+static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *pokeblock, u8 numPlayers, u8 *flavors, u16 maxRPM)
 {
     s32 i;
     s32 j;
@@ -2170,7 +2180,7 @@ static void CalculatePokeblock(struct BlenderBerry* berries, struct Pokeblock* p
     }
 }
 
-static void Debug_CalculatePokeblock(struct BlenderBerry* berries, struct Pokeblock* pokeblock, u8 numPlayers, u8* flavors, u16 maxRPM)
+static void Debug_CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *pokeblock, u8 numPlayers, u8 *flavors, u16 maxRPM)
 {
     CalculatePokeblock(berries, pokeblock, numPlayers, flavors, maxRPM);
 }
@@ -2191,6 +2201,7 @@ static void Debug_SetStageVars(void)
         stage = 2;
     else if ((u16)(frames - 3300) < 300)
         stage = 1;
+
     Debug_SetGameTimeStage(stage);
 
     stage = 0;
@@ -2217,6 +2228,7 @@ static void Debug_SetStageVars(void)
         else if (maxRPM >= 600)
             stage = -10;
     }
+
     Debug_SetMaxRPMStage(stage);
 }
 
@@ -2400,7 +2412,7 @@ static void CB2_EndBlenderGame(void)
     UpdatePaletteFade();
 }
 
-bool8 LinkPlayAgainHandleSaving(void)
+static bool8 LinkPlayAgainHandleSaving(void)
 {
     switch (gBerryBlender->linkPlayAgainState)
     {
@@ -2739,12 +2751,13 @@ static void SetBgPos(void)
     REG_BG0VOFS = gBerryBlender->bg_Y;
 }
 
-static void SpriteCB_Particle(struct Sprite* sprite)
+static void SpriteCB_Particle(struct Sprite *sprite)
 {
     sprite->data[2] += sprite->data[0];
     sprite->data[3] += sprite->data[1];
     sprite->x2 = sprite->data[2] / 8;
     sprite->y2 = sprite->data[3] / 8;
+
     if (sprite->animEnded)
         DestroySprite(sprite);
 }
@@ -2773,18 +2786,20 @@ static void CreateParticleSprites(void)
     }
 }
 
-static void SpriteCB_ScoreSymbol(struct Sprite* sprite)
+static void SpriteCB_ScoreSymbol(struct Sprite *sprite)
 {
     sprite->data[0]++;
     sprite->y2 = -(sprite->data[0] / 3);
+
     if (sprite->animEnded)
         DestroySprite(sprite);
 }
 
-static void SpriteCB_ScoreSymbolBest(struct Sprite* sprite)
+static void SpriteCB_ScoreSymbolBest(struct Sprite *sprite)
 {
     sprite->data[0]++;
     sprite->y2 = -(sprite->data[0] * 2);
+
     if (sprite->y2 < -12)
         sprite->y2 = -12;
     if (sprite->animEnded)
@@ -2842,7 +2857,7 @@ void Task_WaitForBlenderLinkPlayers(u8 taskID)
 #define sDelay  data[2]
 #define sAnimId data[3]
 
-static void SpriteCB_CountdownNumber(struct Sprite* sprite)
+static void SpriteCB_CountdownNumber(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
@@ -2889,7 +2904,7 @@ static void SpriteCB_CountdownNumber(struct Sprite* sprite)
 #undef sDelay
 #undef sAnimId
 
-static void SpriteCB_Start(struct Sprite* sprite)
+static void SpriteCB_Start(struct Sprite *sprite)
 {
     switch (sprite->data[0])
     {
@@ -2916,6 +2931,7 @@ static void SpriteCB_Start(struct Sprite* sprite)
         }
         break;
     }
+
     sprite->y2 = sprite->data[1];
 }
 
@@ -2980,17 +2996,17 @@ static void UpdateRPM(u16 speed)
     *((u16*)(BG_SCREEN_ADDR(12) + 0x462)) = digits[0] + RPM_DIGIT;
 }
 
-static void ShakeBgCoordForHit(s16* coord, u16 speed)
+static void ShakeBgCoordForHit(s16 *coord, u16 speed)
 {
     if (*coord == 0)
         *coord = (Random() % speed) - (speed / 2);
 }
 
-static void RestoreBgCoord(s16* coord)
+static void RestoreBgCoord(s16 *coord)
 {
-    if (*coord < 0 )
+    if (*coord < 0)
         (*coord)++;
-    if (*coord > 0 )
+    if (*coord > 0)
         (*coord)--;
 }
 
@@ -3000,7 +3016,7 @@ static void RestoreBgCoords(void)
     RestoreBgCoord(&gBerryBlender->bg_Y);
 }
 
-static void BlenderLandShakeBgCoord(s16* coord, u16 timer)
+static void BlenderLandShakeBgCoord(s16 *coord, u16 timer)
 {
     s32 strength;
     if (timer < 10)
@@ -3038,7 +3054,7 @@ static bool8 UpdateBlenderLandScreenShake(void)
         return FALSE;
 }
 
-static void SpriteCB_PlayerArrow(struct Sprite* sprite)
+static void SpriteCB_PlayerArrow(struct Sprite *sprite)
 {
    sprite->x2 = -(gBerryBlender->bg_X);
    sprite->y2 = -(gBerryBlender->bg_Y);
@@ -3050,7 +3066,7 @@ static void TryUpdateBerryBlenderRecord(void)
         gSaveBlock1.berryBlenderRecords[gBerryBlender->numPlayers - 2] = gBerryBlender->maxRPM;
 }
 
-bool8 PrintBlendingResults(void)
+static bool8 PrintBlendingResults(void)
 {
     u16 i;
 
@@ -3084,7 +3100,7 @@ bool8 PrintBlendingResults(void)
         break;
     case 3:
         {
-            u8* txtPtr;
+            u8 *txtPtr;
             u16 secondsPassed, minutes, seconds;
 
             Menu_DrawStdWindowFrame(4, 2, 25, 17);
@@ -3190,7 +3206,7 @@ bool8 PrintBlendingResults(void)
     return FALSE;
 }
 
-static void PrintMadePokeblockString(struct Pokeblock* pokeblock, u8* dst)
+static void PrintMadePokeblockString(struct Pokeblock *pokeblock, u8 *dst)
 {
     u8 text[12];
     u8 flavorLvl, feel;
@@ -3219,9 +3235,10 @@ static void PrintMadePokeblockString(struct Pokeblock* pokeblock, u8* dst)
     StringAppend(dst, sText_NewParagraph);
 }
 
-static void SortBasedOnPoints(u8* places, u8 playersNum, u32* scores)
+static void SortBasedOnPoints(u8 *places, u8 playersNum, u32 *scores)
 {
     s32 i, j;
+
     for (i = 0; i < playersNum; i++)
     {
         for (j = 0; j < playersNum; j++)
@@ -3298,7 +3315,7 @@ static bool8 PrintBlendingRanking(void)
         for (i = 0; i < gBerryBlender->numPlayers; i++)
         {
             u8 place = gBerryBlender->playerPlaces[i];
-            u8* txtPtr = gBerryBlender->stringVar;
+            u8 *txtPtr = gBerryBlender->stringVar;
 
             txtPtr[0] = EXT_CTRL_CODE_BEGIN;
             txtPtr[1] = EXT_CTRL_CODE_CLEAR_TO;
@@ -3602,7 +3619,7 @@ void ShowBerryBlenderRecordWindow(void)
     for (i = 0; i < BLENDER_MAX_PLAYERS - 1; i++)
     {
         u32 record = gSaveBlock1.berryBlenderRecords[i];
-        u8* txtPtr = AlignInt1InMenuWindow(text, record / 100, 18, 1);
+        u8 *txtPtr = AlignInt1InMenuWindow(text, record / 100, 18, 1);
 
 #if ENGLISH
         txtPtr[0] = CHAR_SPACE;
