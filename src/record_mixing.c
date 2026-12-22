@@ -1,33 +1,57 @@
 #include "global.h"
 #include <stddef.h>
-#include "record_mixing.h"
-#include "battle_tower.h"
+#include "random.h"
+#include "constants/items.h"
+#include "item.h"
+#include "task.h"
+#include "save.h"
+#include "load_save.h"
 #include "cable_club.h"
+#include "link.h"
+#include "tv.h"
+#include "battle_tower.h"
+#include "mystery_event_script.h"
+#include "secret_base.h"
+#include "mauville_old_man.h"
+#include "sound.h"
+#include "constants/songs.h"
+#include "menu.h"
+#include "overworld.h"
+#include "fldeff_misc.h"
+#include "script.h"
+#include "event_data.h"
+#include "strings.h"
+#include "string_util.h"
+#include "record_mixing.h"
 #include "daycare.h"
 #include "dewford_trend.h"
-#include "event_data.h"
-#include "fldeff_misc.h"
-#include "item.h"
-#include "constants/items.h"
-#include "load_save.h"
-#include "link.h"
-#include "mauville_old_man.h"
-#include "menu.h"
-#include "mystery_event_script.h"
-#include "random.h"
-#include "overworld.h"
-#include "save.h"
-#include "script.h"
-#include "secret_base.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "string_util.h"
-#include "strings.h"
-#include "task.h"
-#include "tv.h"
 #include "ewram.h"
 
-static EWRAM_DATA struct RecordMixingDaycareMail sRecordMixMail = {0};
+// Number of bytes of the record transferred at a time
+#define BUFFER_CHUNK_SIZE 200
+
+#define NUM_SWAP_COMBOS 3
+
+// Used by several tasks in this file
+#define tState        data[0]
+
+struct PlayerRecordRS
+{
+    struct SecretBase secretBases[SECRET_BASES_COUNT];
+    TVShow tvShows[TV_SHOWS_COUNT];
+    PokeNews pokeNews[POKE_NEWS_COUNT];
+    OldMan oldMan;
+    struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
+    struct RecordMixingDaycareMail daycareMail;
+    struct RSBattleTowerRecord battleTowerRecord;
+    u16 giftItem;
+    u16 filler11CA[0x33];
+};
+
+#define eReceivedRecords                (*(struct PlayerRecordRS *)(gSharedMem + 0x08000))
+#define eSentRecord                     (*(struct PlayerRecordRS *)(gSharedMem + 0x18000))
+
+EWRAM_DATA static struct RecordMixingDaycareMail sRecordMixMail = {0};
 
 COMMON_DATA u32 gRecordStructSize = 0;
 
@@ -41,10 +65,6 @@ static void *sOldManSave = &gSaveBlock1.oldMan;
 static struct DewfordTrend *sDewfordTrendsSave = gSaveBlock1.dewfordTrends;
 static struct RecordMixingDaycareMail *sRecordMixMailSave = &sRecordMixMail;
 static struct RSBattleTowerRecord *sBattleTowerSave = &gSaveBlock2.battleTower.playerRecord;
-
-#define BUFFER_CHUNK_SIZE 200
-
-#define NUM_SWAP_COMBOS 3
 
 static void PrepareExchangePacket(void);
 static void ReceiveExchangePacket(u32 multiplayerId);
@@ -74,22 +94,6 @@ void RecordMixingPlayerSpotTriggered(void)
 {
     CreateTask_EnterCableClubSeat(Task_RecordMixing_Main);
 }
-
-struct PlayerRecordRS
-{
-    struct SecretBase secretBases[SECRET_BASES_COUNT];
-    TVShow tvShows[TV_SHOWS_COUNT];
-    PokeNews pokeNews[POKE_NEWS_COUNT];
-    OldMan oldMan;
-    struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
-    struct RecordMixingDaycareMail daycareMail;
-    struct RSBattleTowerRecord battleTowerRecord;
-    u16 giftItem;
-    u16 filler11CA[0x33];
-};
-
-#define eReceivedRecords                (*(struct PlayerRecordRS *)(gSharedMem + 0x08000))
-#define eSentRecord                     (*(struct PlayerRecordRS *)(gSharedMem + 0x18000))
 
 static void PrepareExchangePacket(void)
 {
@@ -140,18 +144,18 @@ static void Task_RecordMixing_SoundEffect(u8 taskId)
 #undef tCounter
 
 
-#define tState        data[0]
 #define tTimer       data[8]
 #define tLinkTaskId  data[10]
 #define tSoundTaskId  data[15]
 
+// Note: gSpecialVar_0x8005 here contains the player's spot id.
 void Task_RecordMixing_Main(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
     switch (tState)
     {
-    case 0:        // init
+    case 0: // init
         SetLocalLinkPlayerId(gSpecialVar_0x8005);
         VarSet(VAR_TEMP_MIXED_RECORDS, 1);
         sReadyToReceive = FALSE;
@@ -161,7 +165,7 @@ void Task_RecordMixing_Main(u8 taskId)
         tLinkTaskId = CreateTask(Task_MixingRecordsRecv, 0x50);
         tSoundTaskId = CreateTask(Task_RecordMixing_SoundEffect, 0x51);
         break;
-    case 1:        // wait for Task_MixingRecordsRecv
+    case 1: // wait for Task_MixingRecordsRecv
         if (!gTasks[tLinkTaskId].isActive)
         {
             tState = 2;
@@ -175,7 +179,7 @@ void Task_RecordMixing_Main(u8 taskId)
         tState = 3;
         PlaySE(SE_M_BATON_PASS);
         break;
-    case 3:        // wait for Task_DoRecordMixing
+    case 3: // wait for Task_DoRecordMixing
         if (!gTasks[tLinkTaskId].isActive)
         {
             tState = 4;
@@ -185,11 +189,11 @@ void Task_RecordMixing_Main(u8 taskId)
             tTimer = 0;
         }
         break;
-    case 4:        // wait 60 frames
+    case 4: // wait 60 frames
         if (++tTimer > 60)
             tState = 5;
         break;
-    case 5:
+    case 5: // Wait for the task created by CreateTask_ReestablishCableClubLink
         if (!gTasks[tLinkTaskId].isActive)
         {
             SetLinkWaitingForScript();
@@ -206,15 +210,15 @@ void Task_RecordMixing_Main(u8 taskId)
 #undef tSoundTaskId
 
 // Task data for Task_MixingRecordsRecv and subsequent tasks
-#define tSentRecord    data[2] // Pointer spans data[2] and data[3].
+#define tSentRecord    data[2] // Used to store a ptr, so data[2] and data[3]
 #define tNumChunksSent data[4]
 #define tMultiplayerId data[5]
 #define tCopyTaskId    data[10]
 
 // Task data for Task_CopyReceiveBuffer
 #define tParentTaskId     data[0]
-#define tNumChunksRecv(i) data[1 + (i)]
-#define tRecvRecords      data[5] // Pointer spans data[5] and data[6].
+#define tNumChunksRecv(i) data[1 + (i)] // Number of chunks of the record received per player
+#define tRecvRecords      data[5] // Used to store a ptr, so data[5] and data[6]
 
 static void Task_MixingRecordsRecv(u8 taskId)
 {
@@ -230,7 +234,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
         task->tState = 400;
         ClearLinkCallback_2();
         break;
-    case 100:        // wait 20 frames
+    case 100: // wait 20 frames
         if (++task->data[12] > 20)
         {
             task->data[12] = 0;
@@ -258,6 +262,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
         }
         break;
     case 201:
+        // We're the link master. Delay for 30 frames per connected player.
         if (GetSavedPlayerCount() == GetLinkPlayerCount_2() && ++task->data[12] > (GetLinkPlayerCount_2() * 30))
         {
             CheckShouldAdvanceLinkState();
@@ -268,14 +273,14 @@ static void Task_MixingRecordsRecv(u8 taskId)
         if (GetSavedPlayerCount() == GetLinkPlayerCount_2())
             task->tState = 1;
         break;
-    case 400:        // wait 20 frames
+    case 400: // wait 20 frames
         if (++task->data[12] > 20)
         {
             task->tState = 1;
             task->data[12] = 0;
         }
         break;
-    case 1:        // wait for handshake
+    case 1: // wait for handshake
         if (gReceivedRemoteLinkPlayers)
         {
             ConvertIntToDecimalStringN(gStringVar1, GetMultiplayerId_(), STR_CONV_MODE_LEADING_ZEROS, 2);
@@ -297,7 +302,7 @@ static void Task_MixingRecordsRecv(u8 taskId)
             StorePtrInTaskData((u8 *)&eReceivedRecords, &gTasks[subTaskId].tRecvRecords);
         }
         break;
-    case 5:        // wait 60 frames
+    case 5: // wait 60 frames
         if (++task->data[10] > 60)
         {
             task->data[10] = 0;
@@ -310,11 +315,10 @@ static void Task_MixingRecordsRecv(u8 taskId)
 static void Task_SendPacket(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    // does this send the data 24 times?
 
     switch (task->tState)
     {
-    case 0: //Copy record data to send buffer
+    case 0: // Copy record data chunk to send buffer
         {
             void *recordData = (u8 *)LoadPtrFromTaskData(&task->tSentRecord) + BUFFER_CHUNK_SIZE * task->tNumChunksSent;
 
@@ -330,6 +334,7 @@ static void Task_SendPacket(u8 taskId)
     case 2:
         break;
     case 3:
+        // The 4656-byte record takes 24 chunks. Only 56 bytes of the last chunk are copied on receipt.
         task->tNumChunksSent++;
         if ((u16)task->tNumChunksSent == (s32)(sizeof(struct PlayerRecordRS) / BUFFER_CHUNK_SIZE + 1))
             task->tState++;
@@ -381,6 +386,7 @@ static void Task_WaitReceivePacket(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
+    // Wait for Task_CopyReceiveBuffer to finish
     if (!gTasks[task->tCopyTaskId].isActive)
         DestroyTask(taskId);
 }
@@ -477,8 +483,6 @@ static void ShufflePlayerIndices(u8 *data)
         for (i = 0; i < ARRAY_COUNT(sPlayerIdxOrders_4Player[0]); i++)
             data[i] = sPlayerIdxOrders_4Player[linkTrainerId][i];
         break;
-    default:
-        break;
     }
 }
 
@@ -488,7 +492,7 @@ static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
     u8 *oldManSave;
 
     ShufflePlayerIndices(mixIndices);
-    //Probably not how it was originally written, but this matches.
+    // Probably not how it was originally written, but this matches.
     memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(OldMan));
     memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(OldMan));
     ResetMauvilleOldManFlag();
@@ -506,6 +510,8 @@ static u8 GetDaycareMailItemId(struct DaycareMail *mail)
     return mail->message.itemId;
 }
 
+// Indexes for a 2 element array used to store the multiplayer id and daycare
+// slot that correspond to a daycare Pokémon that can hold an item.
 enum {
     MULTIPLAYER_ID,
     DAYCARE_SLOT,
@@ -538,6 +544,7 @@ static u8 CalculateDaycareMailRandSum(const u8 *src)
     return sum;
 }
 
+// When 3 players can swap mail, the TV data selects a pair and the third player is left out.
 static const u8 sDaycareMailSwapIds_3Player[NUM_SWAP_COMBOS][2] =
 {
     {0, 1},
@@ -547,9 +554,9 @@ static const u8 sDaycareMailSwapIds_3Player[NUM_SWAP_COMBOS][2] =
 
 static const u8 sDaycareMailSwapIds_4Player[NUM_SWAP_COMBOS][MAX_LINK_PLAYERS] =
 {
-    {0, 1, 2, 3},
-    {0, 2, 1, 3},
-    {0, 3, 2, 1},
+    {0, 1,   2, 3}, // 0 swaps with 1, 2 swaps with 3
+    {0, 2,   1, 3},
+    {0, 3,   2, 1},
 };
 
 static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size_t recordSize, u8 multiplayerId, TVShow *shows)
@@ -586,7 +593,7 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
             if (mixMail->numDaycareMons == 0)
                 continue;
 
-            for (j = 0; j < mixMail->numDaycareMons; j ++)
+            for (j = 0; j < mixMail->numDaycareMons; j++)
             {
                 if (!mixMail->cantHoldItem[j])
                     canHoldItem[i][j] = TRUE;
