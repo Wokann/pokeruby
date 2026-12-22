@@ -1,14 +1,14 @@
 #include "global.h"
-#include "contest.h"
-#include "text.h"
-#include "fonts.h"
 #include "battle.h"
-#include "io_reg.h"
 #include "main.h"
 #include "palette.h"
-#include "constants/songs.h"
 #include "sound.h"
+#include "constants/songs.h"
 #include "string_util.h"
+#include "text.h"
+#include "fonts.h"
+#include "contest.h"
+#include "io_reg.h"
 #include "start_menu.h"
 
 enum
@@ -426,8 +426,8 @@ static const struct Font sFonts[] =
 static const u8 sTextSpeedFrameDelays[] =
 {
     [OPTIONS_TEXT_SPEED_SLOW] = 6,
-    [OPTIONS_TEXT_SPEED_MID] = 3,
-    [OPTIONS_TEXT_SPEED_FAST] = 1,
+    [OPTIONS_TEXT_SPEED_MID]  = 3,
+    [OPTIONS_TEXT_SPEED_FAST] = 1
 };
 
 static const u8 sExtCtrlCodeLengths[] =
