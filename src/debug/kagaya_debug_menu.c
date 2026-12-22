@@ -1,7 +1,6 @@
 #if DEBUG
 
 #include "global.h"
-#include "constants/rgb.h"
 #include "debug.h"
 #include "field_effect.h"
 #include "field_control_avatar.h"
@@ -17,7 +16,9 @@
 #include "start_menu.h"
 #include "trainer_card.h"
 #include "constants/field_effects.h"
+#include "constants/rgb.h"
 #include "constants/slot_machine.h"
+
 void InitKagayaDebugMenuDisplay(void);
 bool8 KagayaDebugMenu_ProcessInput(void);
 bool8 KagayaDebugMenu_ShowTrainerCard(void);
@@ -34,9 +35,9 @@ const u8 gText_KagayaDebug_SlotMachine[] = _("Slot machine");
 
 const struct MenuAction gMenuActions_KagayaDebug[] =
 {
-	{ gText_KagayaDebug_TrainerCard, {.u8_void = KagayaDebugMenu_ShowTrainerCard}},
-	{ gText_KagayaDebug_LinkTrainerCard, {.u8_void = KagayaDebugMenu_ShowTestLinkTrainerCard}},
-	{ gText_KagayaDebug_SlotMachine, {.u8_void = KagayaDebugMenu_PlaySlotMachine}},
+    {gText_KagayaDebug_TrainerCard,     {.u8_void = KagayaDebugMenu_ShowTrainerCard}},
+    {gText_KagayaDebug_LinkTrainerCard, {.u8_void = KagayaDebugMenu_ShowTestLinkTrainerCard}},
+    {gText_KagayaDebug_SlotMachine,     {.u8_void = KagayaDebugMenu_PlaySlotMachine}},
 };
 
 bool8 InitKagayaDebugMenu(void)
