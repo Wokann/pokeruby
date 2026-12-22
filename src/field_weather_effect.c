@@ -13,47 +13,6 @@
 #include "task.h"
 #include "trig.h"
 
-static void CreateCloudSprites(void);
-static void DestroyCloudSprites(void);
-static void UpdateCloudSprite(struct Sprite *sprite);
-static void UpdateDroughtBlend(u8 taskId);
-static void UpdateRainSprite(struct Sprite *sprite);
-static void LoadRainSpriteSheet(void);
-static bool8 CreateRainSprite(void);
-static bool8 UpdateVisibleRainSprites(void);
-static void DestroyRainSprites(void);
-static bool8 UpdateVisibleSnowflakeSprites(void);
-static bool8 CreateSnowflakeSprite(void);
-static bool8 DestroySnowflakeSprite(void);
-static void InitSnowflakeSpriteMovement(struct Sprite *sprite);
-static void UpdateSnowflakeSprite(struct Sprite *sprite);
-static void EnqueueThunder(u16 waitFrames);
-static void UpdateThunderSound(void);
-static void FogHorizontalSpriteCallback(struct Sprite *sprite);
-static void CreateFogHorizontalSprites(void);
-static void DestroyFogHorizontalSprites(void);
-static void LoadAshSpriteSheet(void);
-static void CreateAshSprites(void);
-static void DestroyAshSprites(void);
-static void UpdateAshSprite(struct Sprite *sprite);
-static void UpdateFogDiagonalMovement(void);
-static void CreateFogDiagonalSprites(void);
-static void DestroyFogDiagonalSprites(void);
-static void UpdateFogDiagonalSprite(struct Sprite *sprite);
-static void UpdateSandstormWaveIndex(void);
-static void UpdateSandstormMovement(void);
-static void DestroySandstormSprites(void);
-static void CreateSandstormSprites(void);
-static void CreateSwirlSandstormSprites(void);
-static void UpdateSandstormSprite(struct Sprite *sprite);
-static void WaitSandSwirlSpriteEntrance(struct Sprite *sprite);
-static void UpdateSandstormSwirlSprite(struct Sprite *sprite);
-static void CreateBubbleSprite(u16 coordsIndex);
-static void DestroyBubbleSprites(void);
-static void UpdateBubbleSprite(struct Sprite *sprite);
-static u8 TranslateWeatherNum(u8 weather);
-static void UpdateRainCounter(u8 newWeather, u8 oldWeather);
-
 const u16 gCloudsWeatherPalette[] = INCGFX_U16("graphics/weather/cloud.pal", ".gbapal");
 const u16 gSandstormWeatherPalette[] = INCGFX_U16("graphics/weather/sandstorm.pal", ".gbapal");
 const u8 gWeatherFogDiagonalTiles[] = INCGFX_U8("graphics/weather/fog_diagonal.png", ".4bpp");
@@ -66,6 +25,16 @@ const u8 gWeatherAshTiles[] = INCGFX_U8("graphics/weather/ash.png", ".4bpp");
 const u8 gWeatherRainTiles[] = INCGFX_U8("graphics/weather/rain.png", ".4bpp");
 const u8 gWeatherSandstormTiles[] = INCGFX_U8("graphics/weather/sandstorm.png", ".4bpp");
 
+//------------------------------------------------------------------------------
+// WEATHER_SUNNY_CLOUDS
+//------------------------------------------------------------------------------
+
+static void CreateCloudSprites(void);
+static void DestroyCloudSprites(void);
+static void UpdateCloudSprite(struct Sprite *sprite);
+
+// The clouds are positioned on the map's grid.
+// These coordinates are for the lower half of Route 120.
 static const struct Coords16 sCloudSpriteMapCoords[] =
 {
     { 0, 66},
@@ -118,10 +87,6 @@ static const struct SpriteTemplate sCloudSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = UpdateCloudSprite,
 };
-
-//------------------------------------------------------------------------------
-// WEATHER_SUNNY_CLOUDS
-//------------------------------------------------------------------------------
 
 void Clouds_InitVars(void)
 {
@@ -208,19 +173,19 @@ bool8 Sunny_Finish(void)
 static void CreateCloudSprites(void)
 {
     u16 i;
+    u8 spriteId;
+    struct Sprite *sprite;
 
     if (gWeatherPtr->cloudSpritesCreated == TRUE)
         return;
+
     LoadSpriteSheet(&sCloudSpriteSheet);
     LoadCustomWeatherSpritePalette(gCloudsWeatherPalette);
     for (i = 0; i < NUM_CLOUD_SPRITES; i++)
     {
-        u8 spriteId = CreateSprite(&sCloudSpriteTemplate, 0, 0, 0xFF);
-
+        spriteId = CreateSprite(&sCloudSpriteTemplate, 0, 0, 0xFF);
         if (spriteId != MAX_SPRITES)
         {
-            struct Sprite *sprite;
-
             gWeatherPtr->sprites.s1.cloudSprites[i] = &gSprites[spriteId];
             sprite = gWeatherPtr->sprites.s1.cloudSprites[i];
             SetSpritePosToMapCoords(sCloudSpriteMapCoords[i].x + MAP_OFFSET, sCloudSpriteMapCoords[i].y + MAP_OFFSET, &sprite->x, &sprite->y);
@@ -231,6 +196,7 @@ static void CreateCloudSprites(void)
             gWeatherPtr->sprites.s1.cloudSprites[i] = NULL;
         }
     }
+
     gWeatherPtr->cloudSpritesCreated = TRUE;
 }
 
@@ -240,17 +206,20 @@ static void DestroyCloudSprites(void)
 
     if (gWeatherPtr->cloudSpritesCreated == FALSE)
         return;
+
     for (i = 0; i < NUM_CLOUD_SPRITES; i++)
     {
         if (gWeatherPtr->sprites.s1.cloudSprites[i] != NULL)
             DestroySprite(gWeatherPtr->sprites.s1.cloudSprites[i]);
     }
+
     FreeSpriteTilesByTag(GFXTAG_CLOUD);
     gWeatherPtr->cloudSpritesCreated = FALSE;
 }
 
 static void UpdateCloudSprite(struct Sprite *sprite)
 {
+    // Move 1 pixel left every 2 frames.
     sprite->data[0] = (sprite->data[0] + 1) & 1;
     if (sprite->data[0] != 0)
         sprite->x--;
@@ -259,6 +228,8 @@ static void UpdateCloudSprite(struct Sprite *sprite)
 //------------------------------------------------------------------------------
 // WEATHER_DROUGHT
 //------------------------------------------------------------------------------
+
+static void UpdateDroughtBlend(u8 taskId);
 
 void Drought_InitVars(void)
 {
@@ -316,7 +287,7 @@ bool8 Drought_Finish(void)
 
 void StartDroughtWeatherBlend(void)
 {
-    CreateTask(UpdateDroughtBlend, 0x50);
+    CreateTask(UpdateDroughtBlend, 80);
 }
 
 #define tState      data[0]
@@ -381,8 +352,14 @@ static void UpdateDroughtBlend(u8 taskId)
 #undef tWinRange
 
 //------------------------------------------------------------------------------
-// Light Rain
+// WEATHER_RAIN
 //------------------------------------------------------------------------------
+
+static void LoadRainSpriteSheet(void);
+static bool8 CreateRainSprite(void);
+static void UpdateRainSprite(struct Sprite *sprite);
+static bool8 UpdateVisibleRainSprites(void);
+static void DestroyRainSprites(void);
 
 static const struct Coords16 sRainSpriteCoords[] =
 {
@@ -469,12 +446,14 @@ static const struct SpriteTemplate sRainSpriteTemplate =
     .callback = UpdateRainSprite,
 };
 
+// Movement per frame, in pixels with four fractional bits.
 static const s16 sRainSpriteMovement[][2] =
 {
-	{-104, 208},
-	{-160, 320},
+    {-0x68,  0xD0},
+    {-0xA0, 0x140},
 };
 
+// Each pair gives the fall duration and the wait interval used to stagger initial drops, in frames.
 static const u16 sRainSpriteFallingDurations[][2] =
 {
     {18, 7},
@@ -577,6 +556,7 @@ static void StartRainSpriteFall(struct Sprite *sprite)
 
     if (sprite->tRandom == 0)
         sprite->tRandom = 361;
+
     rand = ISO_RANDOMIZE2(sprite->tRandom);
     sprite->tRandom = ((rand & 0x7FFF0000) >> 16) % 600;
 
@@ -589,11 +569,12 @@ static void StartRainSpriteFall(struct Sprite *sprite)
     sprite->tPosY = tileY * 8;  // useless assignment
 
     sprite->tPosX = tileX;
-    sprite->tPosX <<= 7;
+    sprite->tPosX <<= 7; // tileX * 8 pixels with four fractional bits.
 
     sprite->tPosY = tileY;
-    sprite->tPosY <<= 7;
+    sprite->tPosY <<= 7; // tileY * 8 pixels with four fractional bits.
 
+    // "Rewind" the rain sprites, from their ending position.
     sprite->tPosX -= sRainSpriteMovement[gWeatherPtr->isDownpour][0] * numFallingFrames;
     sprite->tPosY -= sRainSpriteMovement[gWeatherPtr->isDownpour][1] * numFallingFrames;
 
@@ -607,6 +588,7 @@ static void UpdateRainSprite(struct Sprite *sprite)
 {
     if (sprite->tState == 0)
     {
+        // Raindrop is in its "falling" motion.
         sprite->tPosX += sRainSpriteMovement[gWeatherPtr->isDownpour][0];
         sprite->tPosY += sRainSpriteMovement[gWeatherPtr->isDownpour][1];
         sprite->x = sprite->tPosX >> 4;
@@ -621,6 +603,7 @@ static void UpdateRainSprite(struct Sprite *sprite)
 
         if (--sprite->tCounter == 0)
         {
+            // Make raindrop splash on the ground
             StartSpriteAnim(sprite, gWeatherPtr->isDownpour + 1);
             sprite->tState = 1;
             sprite->x -= gSpriteCoordOffsetX;
@@ -630,6 +613,7 @@ static void UpdateRainSprite(struct Sprite *sprite)
     }
     else if (sprite->animEnded)
     {
+        // The splashing animation ended.
         sprite->invisible = TRUE;
         StartRainSpriteFall(sprite);
     }
@@ -656,10 +640,12 @@ static void InitRainSpriteMovement(struct Sprite *sprite, u16 val)
 
     while (--numAdvanceRng != 0xFFFF)
         StartRainSpriteFall(sprite);
+
     if (frameVal < numFallingFrames)
     {
         while (--frameVal != 0xFFFF)
             UpdateRainSprite(sprite);
+
         sprite->tWaiting = FALSE;
     }
     else
@@ -673,6 +659,178 @@ static void InitRainSpriteMovement(struct Sprite *sprite, u16 val)
 static void LoadRainSpriteSheet(void)
 {
     LoadSpriteSheet(&sRainSpriteSheet);
+}
+
+static bool8 CreateRainSprite(void)
+{
+    u8 spriteIndex;
+    u8 spriteId;
+
+    if (gWeatherPtr->rainSpriteCount == MAX_RAIN_SPRITES)
+        return FALSE;
+
+    spriteIndex = gWeatherPtr->rainSpriteCount;
+    spriteId = CreateSpriteAtEnd(&sRainSpriteTemplate,
+      sRainSpriteCoords[spriteIndex].x, sRainSpriteCoords[spriteIndex].y, 78);
+
+    if (spriteId != MAX_SPRITES)
+    {
+        gSprites[spriteId].tActive = FALSE;
+        gSprites[spriteId].tRandom = spriteIndex * 145;
+        while (gSprites[spriteId].tRandom >= 600)
+            gSprites[spriteId].tRandom -= 600;
+
+        StartRainSpriteFall(&gSprites[spriteId]);
+        InitRainSpriteMovement(&gSprites[spriteId], spriteIndex * 9);
+        gSprites[spriteId].invisible = TRUE;
+        gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = &gSprites[spriteId];
+    }
+    else
+    {
+        gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = NULL;
+    }
+
+    if (++gWeatherPtr->rainSpriteCount == MAX_RAIN_SPRITES)
+    {
+        u16 i;
+        for (i = 0; i < MAX_RAIN_SPRITES; i++)
+        {
+            if (gWeatherPtr->sprites.s1.rainSprites[i] != NULL)
+            {
+                if (gWeatherPtr->sprites.s1.rainSprites[i]->tWaiting == FALSE)
+                    gWeatherPtr->sprites.s1.rainSprites[i]->callback = UpdateRainSprite;
+                else
+                    gWeatherPtr->sprites.s1.rainSprites[i]->callback = WaitRainSprite;
+            }
+        }
+
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+static bool8 UpdateVisibleRainSprites(void)
+{
+    if (gWeatherPtr->curRainSpriteIndex == gWeatherPtr->targetRainSpriteCount)
+        return FALSE;
+
+    if (++gWeatherPtr->rainSpriteVisibleCounter > gWeatherPtr->rainSpriteVisibleDelay)
+    {
+        gWeatherPtr->rainSpriteVisibleCounter = 0;
+        if (gWeatherPtr->curRainSpriteIndex < gWeatherPtr->targetRainSpriteCount)
+        {
+            gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex++]->tActive = TRUE;
+        }
+        else
+        {
+            gWeatherPtr->curRainSpriteIndex--;
+            gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex]->tActive = FALSE;
+            gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex]->invisible = TRUE;
+        }
+    }
+    return TRUE;
+}
+
+static void DestroyRainSprites(void)
+{
+    u16 i;
+
+    for (i = 0; i < gWeatherPtr->rainSpriteCount; i++)
+    {
+        if (gWeatherPtr->sprites.s1.rainSprites[i] != NULL)
+            DestroySprite(gWeatherPtr->sprites.s1.rainSprites[i]);
+    }
+    gWeatherPtr->rainSpriteCount = 0;
+    FreeSpriteTilesByTag(GFXTAG_RAIN);
+}
+
+#undef tCounter
+#undef tRandom
+#undef tPosX
+#undef tPosY
+#undef tState
+#undef tActive
+#undef tWaiting
+
+//------------------------------------------------------------------------------
+// WEATHER_SNOW
+//------------------------------------------------------------------------------
+
+static void UpdateSnowflakeSprite(struct Sprite *sprite);
+static bool8 UpdateVisibleSnowflakeSprites(void);
+static bool8 CreateSnowflakeSprite(void);
+static bool8 DestroySnowflakeSprite(void);
+static void InitSnowflakeSpriteMovement(struct Sprite *sprite);
+
+void Snow_InitVars(void)
+{
+    gWeatherPtr->initStep = 0;
+    gWeatherPtr->weatherGfxLoaded = FALSE;
+    gWeatherPtr->targetColorMapIndex = 3;
+    gWeatherPtr->colorMapStepDelay = 20;
+    gWeatherPtr->targetSnowflakeSpriteCount = NUM_SNOWFLAKE_SPRITES;
+    gWeatherPtr->snowflakeVisibleCounter = 0;
+}
+
+void Snow_InitAll(void)
+{
+    u16 i;
+
+    Snow_InitVars();
+    while (gWeatherPtr->weatherGfxLoaded == FALSE)
+    {
+        Snow_Main();
+        for (i = 0; i < gWeatherPtr->snowflakeSpriteCount; i++)
+            UpdateSnowflakeSprite(gWeatherPtr->sprites.s1.snowflakeSprites[i]);
+    }
+}
+
+void Snow_Main(void)
+{
+    if (gWeatherPtr->initStep == 0 && UpdateVisibleSnowflakeSprites() == FALSE)
+    {
+        gWeatherPtr->weatherGfxLoaded = TRUE;
+        gWeatherPtr->initStep++;
+    }
+}
+
+bool8 Snow_Finish(void)
+{
+    switch (gWeatherPtr->finishStep)
+    {
+    case 0:
+        gWeatherPtr->targetSnowflakeSpriteCount = 0;
+        gWeatherPtr->snowflakeVisibleCounter = 0;
+        gWeatherPtr->finishStep++;
+        // fall through
+    case 1:
+        if (UpdateVisibleSnowflakeSprites() == FALSE)
+        {
+            gWeatherPtr->finishStep++;
+            return FALSE;
+        }
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool8 UpdateVisibleSnowflakeSprites(void)
+{
+    if (gWeatherPtr->snowflakeSpriteCount == gWeatherPtr->targetSnowflakeSpriteCount)
+        return FALSE;
+
+    if (++gWeatherPtr->snowflakeVisibleCounter > 36)
+    {
+        gWeatherPtr->snowflakeVisibleCounter = 0;
+        if (gWeatherPtr->snowflakeSpriteCount < gWeatherPtr->targetSnowflakeSpriteCount)
+            CreateSnowflakeSprite();
+        else
+            DestroySnowflakeSprite();
+    }
+
+    return gWeatherPtr->snowflakeSpriteCount != gWeatherPtr->targetSnowflakeSpriteCount;
 }
 
 static const struct OamData sSnowflakeSpriteOamData =
@@ -727,257 +885,6 @@ static const struct SpriteTemplate sSnowflakeSpriteTemplate =
     .callback = UpdateSnowflakeSprite,
 };
 
-// unused data
-static const u16 sUnusedData[] = {0, 6, 6, 12, 18, 42, 300, 300};
-
-static const struct OamData sOamData_FogH =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_BLEND,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 2,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sAnim_FogH_0[] =
-{
-    ANIMCMD_FRAME(0, 16),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnim_FogH_1[] =
-{
-    ANIMCMD_FRAME(32, 16),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnim_FogH_2[] =
-{
-    ANIMCMD_FRAME(64, 16),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnim_FogH_3[] =
-{
-    ANIMCMD_FRAME(96, 16),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnim_FogH_4[] =
-{
-    ANIMCMD_FRAME(128, 16),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnim_FogH_5[] =
-{
-    ANIMCMD_FRAME(160, 16),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd *const sAnims_FogH[] =
-{
-    sAnim_FogH_0,
-    sAnim_FogH_1,
-    sAnim_FogH_2,
-    sAnim_FogH_3,
-    sAnim_FogH_4,
-    sAnim_FogH_5,
-};
-
-static const union AffineAnimCmd sAffineAnim_FogH[] =
-{
-    AFFINEANIMCMD_FRAME(0x200, 0x200, 0, 0),
-    AFFINEANIMCMD_END,
-};
-
-static const union AffineAnimCmd *const sAffineAnims_FogH[] =
-{
-    sAffineAnim_FogH,
-};
-
-static const struct SpriteTemplate sFogHorizontalSpriteTemplate =
-{
-    .tileTag = GFXTAG_FOG_H,
-    .paletteTag = PALTAG_WEATHER,
-    .oam = &sOamData_FogH,
-    .anims = sAnims_FogH,
-    .images = NULL,
-    .affineAnims = sAffineAnims_FogH,
-    .callback = FogHorizontalSpriteCallback,
-};
-
-static bool8 CreateRainSprite(void)
-{
-    u8 spriteIndex;
-    u8 spriteId;
-
-    if (gWeatherPtr->rainSpriteCount == MAX_RAIN_SPRITES)
-        return FALSE;
-
-    spriteIndex = gWeatherPtr->rainSpriteCount;
-    spriteId = CreateSpriteAtEnd(&sRainSpriteTemplate,
-      sRainSpriteCoords[spriteIndex].x, sRainSpriteCoords[spriteIndex].y, 78);
-    if (spriteId != MAX_SPRITES)
-    {
-        gSprites[spriteId].tActive = FALSE;
-        gSprites[spriteId].tRandom = spriteIndex * 145;
-        while (gSprites[spriteId].tRandom >= 600)
-            gSprites[spriteId].tRandom -= 600;
-        StartRainSpriteFall(&gSprites[spriteId]);
-        InitRainSpriteMovement(&gSprites[spriteId], spriteIndex * 9);
-        gSprites[spriteId].invisible = TRUE;
-        gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = &gSprites[spriteId];
-    }
-    else
-    {
-        gWeatherPtr->sprites.s1.rainSprites[spriteIndex] = NULL;
-    }
-
-    if (++gWeatherPtr->rainSpriteCount == MAX_RAIN_SPRITES)
-    {
-        u16 i;
-
-        for (i = 0; i < MAX_RAIN_SPRITES; i++)
-        {
-            if (gWeatherPtr->sprites.s1.rainSprites[i] != NULL)
-            {
-                if (gWeatherPtr->sprites.s1.rainSprites[i]->tWaiting == FALSE)
-                    gWeatherPtr->sprites.s1.rainSprites[i]->callback = UpdateRainSprite;
-                else
-                    gWeatherPtr->sprites.s1.rainSprites[i]->callback = WaitRainSprite;
-            }
-        }
-        return FALSE;
-    }
-    return TRUE;
-}
-
-static bool8 UpdateVisibleRainSprites(void)
-{
-    if (gWeatherPtr->curRainSpriteIndex == gWeatherPtr->targetRainSpriteCount)
-        return FALSE;
-
-    if (++gWeatherPtr->rainSpriteVisibleCounter > gWeatherPtr->rainSpriteVisibleDelay)
-    {
-        gWeatherPtr->rainSpriteVisibleCounter = 0;
-        if (gWeatherPtr->curRainSpriteIndex < gWeatherPtr->targetRainSpriteCount)
-        {
-            gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex++]->tActive = TRUE;
-        }
-        else
-        {
-            gWeatherPtr->curRainSpriteIndex--;
-            gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex]->tActive = FALSE;
-            gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->curRainSpriteIndex]->invisible = TRUE;
-        }
-    }
-    return TRUE;
-}
-
-static void DestroyRainSprites(void)
-{
-    u16 i;
-
-    for (i = 0; i < gWeatherPtr->rainSpriteCount; i++)
-    {
-        if (gWeatherPtr->sprites.s1.rainSprites[i] != NULL)
-            DestroySprite(gWeatherPtr->sprites.s1.rainSprites[i]);
-    }
-    gWeatherPtr->rainSpriteCount = 0;
-    FreeSpriteTilesByTag(GFXTAG_RAIN);
-}
-
-#undef tCounter
-#undef tRandom
-#undef tPosX
-#undef tPosY
-#undef tState
-#undef tActive
-#undef tWaiting
-
-//------------------------------------------------------------------------------
-// WEATHER_SNOW
-//------------------------------------------------------------------------------
-
-void Snow_InitVars(void)
-{
-    gWeatherPtr->initStep = 0;
-    gWeatherPtr->weatherGfxLoaded = FALSE;
-    gWeatherPtr->targetColorMapIndex = 3;
-    gWeatherPtr->colorMapStepDelay = 20;
-    gWeatherPtr->targetSnowflakeSpriteCount = NUM_SNOWFLAKE_SPRITES;
-    gWeatherPtr->snowflakeVisibleCounter = 0;
-}
-
-void Snow_InitAll(void)
-{
-    Snow_InitVars();
-    while (gWeatherPtr->weatherGfxLoaded == FALSE)
-    {
-        u16 i;
-
-        Snow_Main();
-        for (i = 0; i < gWeatherPtr->snowflakeSpriteCount; i++)
-        {
-            UpdateSnowflakeSprite(gWeatherPtr->sprites.s1.snowflakeSprites[i]);
-        }
-    }
-}
-
-void Snow_Main(void)
-{
-    if (gWeatherPtr->initStep == 0 && UpdateVisibleSnowflakeSprites() == FALSE)
-    {
-        gWeatherPtr->weatherGfxLoaded = TRUE;
-        gWeatherPtr->initStep++;
-    }
-}
-
-bool8 Snow_Finish(void)
-{
-    switch (gWeatherPtr->finishStep)
-    {
-    case 0:
-        gWeatherPtr->targetSnowflakeSpriteCount = 0;
-        gWeatherPtr->snowflakeVisibleCounter = 0;
-        gWeatherPtr->finishStep++;
-        // fall through
-    case 1:
-        if (UpdateVisibleSnowflakeSprites() == FALSE)
-        {
-            gWeatherPtr->finishStep++;
-            return FALSE;
-        }
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static bool8 UpdateVisibleSnowflakeSprites(void)
-{
-    if (gWeatherPtr->snowflakeSpriteCount == gWeatherPtr->targetSnowflakeSpriteCount)
-        return FALSE;
-
-    if (++gWeatherPtr->snowflakeVisibleCounter > 36)
-    {
-        gWeatherPtr->snowflakeVisibleCounter = 0;
-        if (gWeatherPtr->snowflakeSpriteCount < gWeatherPtr->targetSnowflakeSpriteCount)
-            CreateSnowflakeSprite();
-        else
-            DestroySnowflakeSprite();
-    }
-    return (gWeatherPtr->snowflakeSpriteCount != gWeatherPtr->targetSnowflakeSpriteCount);
-}
-
 #define tPosY         data[0]
 #define tDeltaY       data[1]
 #define tWaveDelta    data[2]
@@ -990,9 +897,9 @@ static bool8 UpdateVisibleSnowflakeSprites(void)
 static bool8 CreateSnowflakeSprite(void)
 {
     u8 spriteId = CreateSpriteAtEnd(&sSnowflakeSpriteTemplate, 0, 0, 78);
-
     if (spriteId == MAX_SPRITES)
         return FALSE;
+
     gSprites[spriteId].tSnowflakeId = gWeatherPtr->snowflakeSpriteCount;
     InitSnowflakeSpriteMovement(&gSprites[spriteId]);
     gSprites[spriteId].coordOffsetEnabled = TRUE;
@@ -1007,13 +914,14 @@ static bool8 DestroySnowflakeSprite(void)
         DestroySprite(gWeatherPtr->sprites.s1.snowflakeSprites[--gWeatherPtr->snowflakeSpriteCount]);
         return TRUE;
     }
+
     return FALSE;
 }
 
 static void InitSnowflakeSpriteMovement(struct Sprite *sprite)
 {
-    u16 x = ((sprite->tSnowflakeId * 5) & 7) * 30 + (Random() % 30);
     u16 rand;
+    u16 x = ((sprite->tSnowflakeId * 5) & 7) * 30 + (Random() % 30);
 
     sprite->y = -3 - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
     sprite->x = x - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
@@ -1031,11 +939,12 @@ static void InitSnowflakeSpriteMovement(struct Sprite *sprite)
 
 static void WaitSnowflakeSprite(struct Sprite *sprite)
 {
+    // Timer is never incremented
     if (gWeatherPtr->snowflakeTimer > 18)
     {
         sprite->invisible = FALSE;
         sprite->callback = UpdateSnowflakeSprite;
-        sprite->y = 0xFA - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
+        sprite->y = 250 - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
         sprite->tPosY = sprite->y * 128;
         gWeatherPtr->snowflakeTimer = 0;
     }
@@ -1055,6 +964,7 @@ static void UpdateSnowflakeSprite(struct Sprite *sprite)
     x = (sprite->x + sprite->centerToCornerVecX + gSpriteCoordOffsetX) & 0x1FF;
     if (x & 0x100)
         x |= -0x100;
+
     if (x < -3)
         sprite->x = 242 - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
     else if (x > 242)
@@ -1097,7 +1007,7 @@ static void UpdateSnowflakeSprite(struct Sprite *sprite)
 #undef tDeltaY2
 
 //------------------------------------------------------------------------------
-// Medium Rain
+// WEATHER_RAIN_THUNDERSTORM
 //------------------------------------------------------------------------------
 
 enum {
@@ -1146,8 +1056,11 @@ void Thunderstorm_InitAll(void)
 }
 
 //------------------------------------------------------------------------------
-// Heavy Rain
+// WEATHER_DOWNPOUR
 //------------------------------------------------------------------------------
+
+static void UpdateThunderSound(void);
+static void EnqueueThunder(u16 waitFrames);
 
 void Downpour_InitVars(void)
 {
@@ -1170,6 +1083,11 @@ void Downpour_InitAll(void)
         Thunderstorm_Main();
 }
 
+// In a given cycle, there will be some shorter bolts of lightning, potentially
+// followed by a longer bolt. As a "regex", the pattern is:
+//   (SHORT_BOLT){1,2}(LONG_BOLT)?
+//
+// Only the final bolt of a cycle queues thunder.
 void Thunderstorm_Main(void)
 {
     UpdateThunderSound();
@@ -1319,6 +1237,7 @@ bool8 Thunderstorm_Finish(void)
     return TRUE;
 }
 
+// Choose a delay below waitFrames. Playback waits for any other sound effect to finish.
 static void EnqueueThunder(u16 waitFrames)
 {
     if (gWeatherPtr->thunderEnqueued == FALSE)
@@ -1336,10 +1255,12 @@ static void UpdateThunderSound(void)
         {
             if (IsSEPlaying())
                 return;
+
             if (Random() & 1)
                 PlaySE(SE_THUNDER);
             else
                 PlaySE(SE_THUNDER2);
+
             gWeatherPtr->thunderEnqueued = FALSE;
         }
         else
@@ -1352,6 +1273,98 @@ static void UpdateThunderSound(void)
 //------------------------------------------------------------------------------
 // WEATHER_FOG_HORIZONTAL and WEATHER_UNDERWATER
 //------------------------------------------------------------------------------
+
+// unused data
+static const u16 sUnusedData[] = {0, 6, 6, 12, 18, 42, 300, 300};
+
+static const struct OamData sOamData_FogH =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_BLEND,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 2,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const union AnimCmd sAnim_FogH_0[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_FogH_1[] =
+{
+    ANIMCMD_FRAME(32, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_FogH_2[] =
+{
+    ANIMCMD_FRAME(64, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_FogH_3[] =
+{
+    ANIMCMD_FRAME(96, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_FogH_4[] =
+{
+    ANIMCMD_FRAME(128, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_FogH_5[] =
+{
+    ANIMCMD_FRAME(160, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnims_FogH[] =
+{
+    sAnim_FogH_0,
+    sAnim_FogH_1,
+    sAnim_FogH_2,
+    sAnim_FogH_3,
+    sAnim_FogH_4,
+    sAnim_FogH_5,
+};
+
+static const union AffineAnimCmd sAffineAnim_FogH[] =
+{
+    AFFINEANIMCMD_FRAME(0x200, 0x200, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_FogH[] =
+{
+    sAffineAnim_FogH,
+};
+
+static void FogHorizontalSpriteCallback(struct Sprite *sprite);
+static const struct SpriteTemplate sFogHorizontalSpriteTemplate =
+{
+    .tileTag = GFXTAG_FOG_H,
+    .paletteTag = PALTAG_WEATHER,
+    .oam = &sOamData_FogH,
+    .anims = sAnims_FogH,
+    .images = NULL,
+    .affineAnims = sAffineAnims_FogH,
+    .callback = FogHorizontalSpriteCallback,
+};
+
+static void CreateFogHorizontalSprites(void);
+static void DestroyFogHorizontalSprites(void);
 
 void FogHorizontal_InitVars(void)
 {
@@ -1411,6 +1424,7 @@ bool8 FogHorizontal_Finish(void)
         gWeatherPtr->fogHScrollCounter = 0;
         gWeatherPtr->fogHScrollOffset++;
     }
+
     switch (gWeatherPtr->finishStep)
     {
     case 0:
@@ -1447,6 +1461,8 @@ static void FogHorizontalSpriteCallback(struct Sprite *sprite)
 static void CreateFogHorizontalSprites(void)
 {
     u16 i;
+    u8 spriteId;
+    struct Sprite *sprite;
 
     if (!gWeatherPtr->fogHSpritesCreated)
     {
@@ -1455,16 +1471,13 @@ static void CreateFogHorizontalSprites(void)
             .size = sizeof(gWeatherFogHorizontalTiles),
             .tag = GFXTAG_FOG_H,
         };
-
         LoadSpriteSheet(&fogHorizontalSpriteSheet);
         for (i = 0; i < NUM_FOG_HORIZONTAL_SPRITES; i++)
         {
-            u8 spriteId = CreateSpriteAtEnd(&sFogHorizontalSpriteTemplate, 0, 0, 0xFF);
-
+            spriteId = CreateSpriteAtEnd(&sFogHorizontalSpriteTemplate, 0, 0, 0xFF);
             if (spriteId != MAX_SPRITES)
             {
-                struct Sprite *sprite = &gSprites[spriteId];
-
+                sprite = &gSprites[spriteId];
                 sprite->tSpriteColumn = i % 5;
                 sprite->x = (i % 5) * 64 + 32;
                 sprite->y = (i / 5) * 64 + 32;
@@ -1475,11 +1488,10 @@ static void CreateFogHorizontalSprites(void)
                 gWeatherPtr->sprites.s2.fogHSprites[i] = NULL;
             }
         }
+
         gWeatherPtr->fogHSpritesCreated = TRUE;
     }
 }
-
-#undef tSpriteColumn
 
 static void DestroyFogHorizontalSprites(void)
 {
@@ -1492,14 +1504,22 @@ static void DestroyFogHorizontalSprites(void)
             if (gWeatherPtr->sprites.s2.fogHSprites[i] != NULL)
                 DestroySprite(gWeatherPtr->sprites.s2.fogHSprites[i]);
         }
+
         FreeSpriteTilesByTag(GFXTAG_FOG_H);
         gWeatherPtr->fogHSpritesCreated = FALSE;
     }
 }
 
+#undef tSpriteColumn
+
 //------------------------------------------------------------------------------
 // WEATHER_VOLCANIC_ASH
 //------------------------------------------------------------------------------
+
+static void LoadAshSpriteSheet(void);
+static void CreateAshSprites(void);
+static void DestroyAshSprites(void);
+static void UpdateAshSprite(struct Sprite *sprite);
 
 void Ash_InitVars(void)
 {
@@ -1507,11 +1527,11 @@ void Ash_InitVars(void)
     gWeatherPtr->weatherGfxLoaded = FALSE;
     gWeatherPtr->targetColorMapIndex = 0;
     gWeatherPtr->colorMapStepDelay = 20;
-    gWeatherPtr->ashUnused = 20;
+    gWeatherPtr->ashUnused = 20; // Never read
     if (!gWeatherPtr->ashSpritesCreated)
     {
         Weather_SetBlendCoeffs(0, 16);
-        REG_BLDALPHA = BLDALPHA_BLEND(64, 63);  // Those aren't even valid coefficients!
+        REG_BLDALPHA = BLDALPHA_BLEND(64, 63); // These aren't valid blend coefficients!
     }
 }
 
@@ -1527,6 +1547,7 @@ void Ash_Main(void)
     gWeatherPtr->ashBaseSpritesX = gSpriteCoordOffsetX & 0x1FF;
     while (gWeatherPtr->ashBaseSpritesX >= DISPLAY_WIDTH)
         gWeatherPtr->ashBaseSpritesX -= DISPLAY_WIDTH;
+
     switch (gWeatherPtr->initStep)
     {
     case 0:
@@ -1536,6 +1557,7 @@ void Ash_Main(void)
     case 1:
         if (!gWeatherPtr->ashSpritesCreated)
             CreateAshSprites();
+
         Weather_SetTargetBlendCoeffs(16, 0, 1);
         gWeatherPtr->initStep++;
         break;
@@ -1637,17 +1659,17 @@ static const struct SpriteTemplate sAshSpriteTemplate =
 static void CreateAshSprites(void)
 {
     u8 i;
+    u8 spriteId;
+    struct Sprite *sprite;
 
     if (!gWeatherPtr->ashSpritesCreated)
     {
         for (i = 0; i < NUM_ASH_SPRITES; i++)
         {
-            u8 spriteId = CreateSpriteAtEnd(&sAshSpriteTemplate, 0, 0, 0x4E);
-
+            spriteId = CreateSpriteAtEnd(&sAshSpriteTemplate, 0, 0, 0x4E);
             if (spriteId != MAX_SPRITES)
             {
-                struct Sprite *sprite = &gSprites[spriteId];
-
+                sprite = &gSprites[spriteId];
                 sprite->tCounterY = 0;
                 sprite->tSpriteColumn = (u8)(i % 5);
                 sprite->tSpriteRow = (u8)(i / 5);
@@ -1659,6 +1681,7 @@ static void CreateAshSprites(void)
                 gWeatherPtr->sprites.s2.ashSprites[i] = NULL;
             }
         }
+
         gWeatherPtr->ashSpritesCreated = TRUE;
     }
 }
@@ -1674,6 +1697,7 @@ static void DestroyAshSprites(void)
             if (gWeatherPtr->sprites.s2.ashSprites[i] != NULL)
                 DestroySprite(gWeatherPtr->sprites.s2.ashSprites[i]);
         }
+
         FreeSpriteTilesByTag(GFXTAG_ASH);
         gWeatherPtr->ashSpritesCreated = FALSE;
     }
@@ -1686,6 +1710,7 @@ static void UpdateAshSprite(struct Sprite *sprite)
         sprite->tCounterY = 0;
         sprite->tOffsetY++;
     }
+
     sprite->y = gSpriteCoordOffsetY + sprite->tOffsetY;
     sprite->x = gWeatherPtr->ashBaseSpritesX + 32 + sprite->tSpriteColumn * 64;
     if (sprite->x >= DISPLAY_WIDTH + 32)
@@ -1703,6 +1728,11 @@ static void UpdateAshSprite(struct Sprite *sprite)
 //------------------------------------------------------------------------------
 // WEATHER_FOG_DIAGONAL
 //------------------------------------------------------------------------------
+
+static void UpdateFogDiagonalMovement(void);
+static void CreateFogDiagonalSprites(void);
+static void DestroyFogDiagonalSprites(void);
+static void UpdateFogDiagonalSprite(struct Sprite *sprite);
 
 void FogDiagonal_InitVars(void)
 {
@@ -1795,48 +1825,12 @@ static void UpdateFogDiagonalMovement(void)
     gWeatherPtr->fogDPosY = gSpriteCoordOffsetY + gWeatherPtr->fogDYOffset;
 }
 
-static const struct SpriteTemplate sFogDiagonalSpriteTemplate;  // defined below
-
-#define tSpriteColumn data[0]
-#define tSpriteRow    data[1]
-
 static const struct SpriteSheet sFogDiagonalSpriteSheet =
 {
     .data = gWeatherFogDiagonalTiles,
     .size = sizeof(gWeatherFogDiagonalTiles),
     .tag = GFXTAG_FOG_D,
 };
-
-static void CreateFogDiagonalSprites(void)
-{
-    u16 i;
-    struct SpriteSheet fogDiagonalSpriteSheet;
-
-    if (!gWeatherPtr->fogDSpritesCreated)
-    {
-        fogDiagonalSpriteSheet = sFogDiagonalSpriteSheet;
-
-        LoadSpriteSheet(&fogDiagonalSpriteSheet);
-        for (i = 0; i < NUM_FOG_DIAGONAL_SPRITES; i++)
-        {
-            u8 spriteId = CreateSpriteAtEnd(&sFogDiagonalSpriteTemplate, 0, (i / 5) * 64, 0xFF);
-
-            if (spriteId != MAX_SPRITES)
-            {
-                struct Sprite *sprite = &gSprites[spriteId];
-
-                sprite->tSpriteColumn = i % 5;
-                sprite->tSpriteRow = i / 5;
-                gWeatherPtr->sprites.s2.fogDSprites[i] = sprite;
-            }
-            else
-            {
-                gWeatherPtr->sprites.s2.fogDSprites[i] = NULL;
-            }
-        }
-        gWeatherPtr->fogDSpritesCreated = TRUE;
-    }
-}
 
 static const struct OamData sFogDiagonalSpriteOamData =
 {
@@ -1877,6 +1871,40 @@ static const struct SpriteTemplate sFogDiagonalSpriteTemplate =
     .callback = UpdateFogDiagonalSprite,
 };
 
+#define tSpriteColumn data[0]
+#define tSpriteRow    data[1]
+
+static void CreateFogDiagonalSprites(void)
+{
+    u16 i;
+    struct SpriteSheet fogDiagonalSpriteSheet;
+    u8 spriteId;
+    struct Sprite *sprite;
+
+    if (!gWeatherPtr->fogDSpritesCreated)
+    {
+        fogDiagonalSpriteSheet = sFogDiagonalSpriteSheet;
+        LoadSpriteSheet(&fogDiagonalSpriteSheet);
+        for (i = 0; i < NUM_FOG_DIAGONAL_SPRITES; i++)
+        {
+            spriteId = CreateSpriteAtEnd(&sFogDiagonalSpriteTemplate, 0, (i / 5) * 64, 0xFF);
+            if (spriteId != MAX_SPRITES)
+            {
+                sprite = &gSprites[spriteId];
+                sprite->tSpriteColumn = i % 5;
+                sprite->tSpriteRow = i / 5;
+                gWeatherPtr->sprites.s2.fogDSprites[i] = sprite;
+            }
+            else
+            {
+                gWeatherPtr->sprites.s2.fogDSprites[i] = NULL;
+            }
+        }
+
+        gWeatherPtr->fogDSpritesCreated = TRUE;
+    }
+}
+
 static void DestroyFogDiagonalSprites(void)
 {
     u16 i;
@@ -1888,6 +1916,7 @@ static void DestroyFogDiagonalSprites(void)
             if (gWeatherPtr->sprites.s2.fogDSprites[i] != NULL)
                 DestroySprite(gWeatherPtr->sprites.s2.fogDSprites[i]);
         }
+
         FreeSpriteTilesByTag(GFXTAG_FOG_D);
         gWeatherPtr->fogDSpritesCreated = FALSE;
     }
@@ -1911,6 +1940,15 @@ static void UpdateFogDiagonalSprite(struct Sprite *sprite)
 // WEATHER_SANDSTORM
 //------------------------------------------------------------------------------
 
+static void UpdateSandstormWaveIndex(void);
+static void UpdateSandstormMovement(void);
+static void CreateSandstormSprites(void);
+static void CreateSwirlSandstormSprites(void);
+static void DestroySandstormSprites(void);
+static void UpdateSandstormSprite(struct Sprite *sprite);
+static void WaitSandSwirlSpriteEntrance(struct Sprite *sprite);
+static void UpdateSandstormSwirlSprite(struct Sprite *sprite);
+
 #define MIN_SANDSTORM_WAVE_INDEX 0x20
 
 void Sandstorm_InitVars(void)
@@ -1927,6 +1965,7 @@ void Sandstorm_InitVars(void)
         // Dead code. How does the compiler not optimize this out?
         if (gWeatherPtr->sandstormWaveIndex >= 0x80 - MIN_SANDSTORM_WAVE_INDEX)
             gWeatherPtr->sandstormWaveIndex = 0x80 - gWeatherPtr->sandstormWaveIndex;
+
         Weather_SetBlendCoeffs(0, 16);
     }
 }
@@ -1944,6 +1983,7 @@ void Sandstorm_Main(void)
     UpdateSandstormWaveIndex();
     if (gWeatherPtr->sandstormWaveIndex >= 0x80 - MIN_SANDSTORM_WAVE_INDEX)
         gWeatherPtr->sandstormWaveIndex = MIN_SANDSTORM_WAVE_INDEX;
+
     switch (gWeatherPtr->initStep)
     {
     case 0:
@@ -1986,6 +2026,7 @@ bool8 Sandstorm_Finish(void)
     default:
         return FALSE;
     }
+
     return TRUE;
 }
 
@@ -2017,6 +2058,7 @@ static void DestroySandstormSprites(void)
             if (gWeatherPtr->sprites.s2.sandstormSprites1[i] != NULL)
                 DestroySprite(gWeatherPtr->sprites.s2.sandstormSprites1[i]);
         }
+
         gWeatherPtr->sandstormSpritesCreated = FALSE;
         FreeSpriteTilesByTag(GFXTAG_SANDSTORM);
     }
@@ -2028,6 +2070,7 @@ static void DestroySandstormSprites(void)
             if (gWeatherPtr->sprites.s2.sandstormSprites2[i] != NULL)
                 DestroySprite(gWeatherPtr->sprites.s2.sandstormSprites2[i]);
         }
+
         gWeatherPtr->sandstormSwirlSpritesCreated = FALSE;
     }
 }
@@ -2085,8 +2128,11 @@ static const struct SpriteSheet sSandstormSpriteSheet =
     .tag = GFXTAG_SANDSTORM,
 };
 
+// Regular sandstorm sprites
 #define tSpriteColumn  data[0]
 #define tSpriteRow     data[1]
+
+// Swirly sandstorm sprites
 #define tRadius        data[0]
 #define tWaveIndex     data[1]
 #define tRadiusCounter data[2]
@@ -2095,6 +2141,7 @@ static const struct SpriteSheet sSandstormSpriteSheet =
 static void CreateSandstormSprites(void)
 {
     u16 i;
+    u8 spriteId;
 
     if (!gWeatherPtr->sandstormSpritesCreated)
     {
@@ -2102,8 +2149,7 @@ static void CreateSandstormSprites(void)
         LoadCustomWeatherSpritePalette(gSandstormWeatherPalette);
         for (i = 0; i < NUM_SANDSTORM_SPRITES; i++)
         {
-            u8 spriteId = CreateSpriteAtEnd(&sSandstormSpriteTemplate, 0, (i / 5) * 64, 1);
-
+            spriteId = CreateSpriteAtEnd(&sSandstormSpriteTemplate, 0, (i / 5) * 64, 1);
             if (spriteId != MAX_SPRITES)
             {
                 gWeatherPtr->sprites.s2.sandstormSprites1[i] = &gSprites[spriteId];
@@ -2115,22 +2161,23 @@ static void CreateSandstormSprites(void)
                 gWeatherPtr->sprites.s2.sandstormSprites1[i] = NULL;
             }
         }
+
         gWeatherPtr->sandstormSpritesCreated = TRUE;
     }
 }
 
-static const u16 sSwirlEntranceDelays[] = {0,	120, 80, 160, 40, 0};
+static const u16 sSwirlEntranceDelays[] = {0, 120, 80, 160, 40, 0};
 
 static void CreateSwirlSandstormSprites(void)
 {
     u16 i;
+    u8 spriteId;
 
     if (!gWeatherPtr->sandstormSwirlSpritesCreated)
     {
         for (i = 0; i < NUM_SWIRL_SANDSTORM_SPRITES; i++)
         {
-            u8 spriteId = CreateSpriteAtEnd(&sSandstormSpriteTemplate, i * 48 + 0x18, 0xD0, 1);
-
+            spriteId = CreateSpriteAtEnd(&sSandstormSpriteTemplate, i * 48 + 24, 208, 1);
             if (spriteId != MAX_SPRITES)
             {
                 gWeatherPtr->sprites.s2.sandstormSprites2[i] = &gSprites[spriteId];
@@ -2138,7 +2185,7 @@ static void CreateSwirlSandstormSprites(void)
                 gWeatherPtr->sprites.s2.sandstormSprites2[i]->tWaveIndex = i * 51;
                 gWeatherPtr->sprites.s2.sandstormSprites2[i]->tRadius = 8;
                 gWeatherPtr->sprites.s2.sandstormSprites2[i]->tRadiusCounter = 0;
-                gWeatherPtr->sprites.s2.sandstormSprites2[i]->data[4] = 0x6730;
+                gWeatherPtr->sprites.s2.sandstormSprites2[i]->data[4] = 0x6730; // unused value
                 gWeatherPtr->sprites.s2.sandstormSprites2[i]->tEntranceDelay = sSwirlEntranceDelays[i];
                 StartSpriteAnim(gWeatherPtr->sprites.s2.sandstormSprites2[i], 1);
                 CalcCenterToCornerVec(gWeatherPtr->sprites.s2.sandstormSprites2[i], SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), ST_OAM_AFFINE_OFF);
@@ -2148,6 +2195,7 @@ static void CreateSwirlSandstormSprites(void)
             {
                 gWeatherPtr->sprites.s2.sandstormSprites2[i] = NULL;
             }
+
             gWeatherPtr->sandstormSwirlSpritesCreated = TRUE;
         }
     }
@@ -2172,16 +2220,16 @@ static void WaitSandSwirlSpriteEntrance(struct Sprite *sprite)
 
 static void UpdateSandstormSwirlSprite(struct Sprite *sprite)
 {
-    u32 x;
-    u32 y;
+    u32 x, y;
 
     if (--sprite->y < -48)
     {
         sprite->y = DISPLAY_HEIGHT + 48;
         sprite->tRadius = 4;
     }
+
     x = sprite->tRadius * gSineTable[sprite->tWaveIndex];
-    y = sprite->tRadius * gSineTable[sprite->tWaveIndex + 64];
+    y = sprite->tRadius * gSineTable[sprite->tWaveIndex + 0x40];
     sprite->x2 = x >> 8;
     sprite->y2 = y >> 8;
     sprite->tWaveIndex = (sprite->tWaveIndex + 10) & 0xFF;
@@ -2194,6 +2242,7 @@ static void UpdateSandstormSwirlSprite(struct Sprite *sprite)
 
 #undef tSpriteColumn
 #undef tSpriteRow
+
 #undef tRadius
 #undef tWaveIndex
 #undef tRadiusCounter
@@ -2227,6 +2276,10 @@ bool8 Shade_Finish(void)
 //------------------------------------------------------------------------------
 // WEATHER_UNDERWATER_BUBBLES
 //------------------------------------------------------------------------------
+
+static void CreateBubbleSprite(u16 coordsIndex);
+static void DestroyBubbleSprites(void);
+static void UpdateBubbleSprite(struct Sprite *sprite);
 
 static const u8 sBubbleStartDelays[] = {40, 90, 60, 90, 2, 60, 40, 30};
 
@@ -2282,6 +2335,7 @@ void Bubbles_Main(void)
         gWeatherPtr->bubblesDelayCounter = 0;
         if (++gWeatherPtr->bubblesDelayIndex > ARRAY_COUNT(sBubbleStartDelays) - 1)
             gWeatherPtr->bubblesDelayIndex = 0;
+
         CreateBubbleSprite(gWeatherPtr->bubblesCoordsIndex);
         if (++gWeatherPtr->bubblesCoordsIndex > ARRAY_COUNT(sBubbleStartCoords) - 1)
             gWeatherPtr->bubblesCoordsIndex = 0;
@@ -2295,6 +2349,7 @@ bool8 Bubbles_Finish(void)
         DestroyBubbleSprites();
         return FALSE;
     }
+
     return TRUE;
 }
 
@@ -2329,12 +2384,7 @@ static void CreateBubbleSprite(u16 coordsIndex)
 {
     s16 x = sBubbleStartCoords[coordsIndex][0];
     s16 y = sBubbleStartCoords[coordsIndex][1] - gSpriteCoordOffsetY;
-    u8 spriteId = CreateSpriteAtEnd(
-      &sBubbleSpriteTemplate,
-      x,
-      y,
-      0);
-
+    u8 spriteId = CreateSpriteAtEnd(&sBubbleSpriteTemplate, x, y, 0);
     if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].oam.priority = 1;
@@ -2361,7 +2411,7 @@ static void DestroyBubbleSprites(void)
 static void UpdateBubbleSprite(struct Sprite *sprite)
 {
     ++sprite->tScrollXCounter;
-    if (++sprite->tScrollXCounter > 8)  // double increment
+    if (++sprite->tScrollXCounter > 8) // double increment
     {
         sprite->tScrollXCounter = 0;
         if (sprite->tScrollXDir == 0)
@@ -2375,6 +2425,7 @@ static void UpdateBubbleSprite(struct Sprite *sprite)
                 sprite->tScrollXDir = 0;
         }
     }
+
     sprite->y -= 3;
     if (++sprite->tCounter >= 120)
         DestroySprite(sprite);
@@ -2385,6 +2436,9 @@ static void UpdateBubbleSprite(struct Sprite *sprite)
 #undef tCounter
 
 //------------------------------------------------------------------------------
+
+static u8 TranslateWeatherNum(u8 weather);
+static void UpdateRainCounter(u8 newWeather, u8 oldWeather);
 
 void SetSavedWeather(u32 weather)
 {
@@ -2482,3 +2536,5 @@ static void UpdateRainCounter(u8 newWeather, u8 oldWeather)
      && (newWeather == WEATHER_RAIN || newWeather == WEATHER_RAIN_THUNDERSTORM))
         IncrementGameStat(GAME_STAT_GOT_RAINED_ON);
 }
+
+
