@@ -1,55 +1,26 @@
 #include "global.h"
 #include "battle.h"
-#include "battle_main.h"
-#include "battle_message.h"
-#include "battle_gfx_sfx_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
+#include "battle_main.h"
+#include "battle_message.h"
 #include "data.h"
+#include "ewram.h"
 #include "link.h"
-#include "m4a.h"
 #include "main.h"
+#include "m4a.h"
 #include "palette.h"
 #include "pokeball.h"
 #include "pokemon.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "util.h"
-#include "ewram.h"
-
-static void TryShinyAnimAfterMonAnim(void);
-static void SwitchIn_TryShinyAnim(void);
-static void FreeMonSpriteAfterSwitchOutAnim(void);
-static void CompleteOnBattlerSpriteCallbackDummy(void);
-static void FreeTrainerSpriteAfterSlide(void);
-static void HideHealthboxAfterMonFaint(void);
-static void CompleteOnInactiveTextPrinter(void);
-static void CompleteOnHealthbarDone(void);
-static void CompleteOnFinishedStatusAnimation(void);
-static void DoHitAnimBlinkSpriteEffect(void);
-static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite);
-static void LinkOpponentDummy(void);
-static void Intro_TryShinyAnimShowHealthbox(void);
-static void CompleteOnFinishedBattleAnimation(void);
-extern void LinkOpponentWaitForBattleEndFade(void);
-static void LinkOpponentBufferExecCompleted(void);
-
-// this file's functions
-
-static u32 CopyLinkOpponentMonData(u8 monId, u8 *dst);
-static void LinkOpponentBufferRunCommand(void);
-static void SwitchIn_HandleSoundAndEnd(void);
-static void SetLinkOpponentMonData(u8 monId);
-static void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit);
-static void DoSwitchOutAnimation(void);
-static void LinkOpponentDoMoveAnimation(void);
-static void Task_StartSendOutAnim(u8 taskId);
-static void EndDrawPartyStatusSummary(void);
+#include "constants/songs.h"
 
 static void LinkOpponentHandleGetMonData(void);
 static void LinkOpponentHandleGetRawMonData(void);
@@ -58,7 +29,7 @@ static void LinkOpponentHandleSetRawMonData(void);
 static void LinkOpponentHandleLoadMonSprite(void);
 static void LinkOpponentHandleSwitchInAnim(void);
 static void LinkOpponentHandleReturnMonToBall(void);
-void LinkOpponentHandleDrawTrainerPic(void);
+static void LinkOpponentHandleDrawTrainerPic(void);
 static void LinkOpponentHandleTrainerSlide(void);
 static void LinkOpponentHandleTrainerSlideBack(void);
 static void LinkOpponentHandleFaintAnimation(void);
@@ -95,7 +66,7 @@ static void LinkOpponentHandleToggleUnkFlag(void);
 static void LinkOpponentHandleHitAnimation(void);
 static void LinkOpponentHandleCantSwitch(void);
 static void LinkOpponentHandlePlaySE(void);
-void LinkOpponentHandlePlayFanfare(void);
+static void LinkOpponentHandlePlayFanfare(void);
 static void LinkOpponentHandleFaintingCry(void);
 static void LinkOpponentHandleIntroSlide(void);
 static void LinkOpponentHandleIntroTrainerBallThrow(void);
@@ -106,13 +77,22 @@ static void LinkOpponentHandleSpriteInvisibility(void);
 static void LinkOpponentHandleBattleAnimation(void);
 static void LinkOpponentHandleLinkStandbyMsg(void);
 static void LinkOpponentHandleResetActionMoveSelection(void);
-void LinkOpponentHandleEndLinkBattle(void);
+static void LinkOpponentHandleEndLinkBattle(void);
 static void LinkOpponentCmdEnd(void);
 
-// const data
+static void LinkOpponentBufferRunCommand(void);
+static void LinkOpponentBufferExecCompleted(void);
+static void SwitchIn_HandleSoundAndEnd(void);
+static u32 CopyLinkOpponentMonData(u8 monId, u8 *dst);
+static void SetLinkOpponentMonData(u8 monId);
+static void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit);
+static void DoSwitchOutAnimation(void);
+static void LinkOpponentDoMoveAnimation(void);
+static void Task_StartSendOutAnim(u8 taskId);
+static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite);
+static void EndDrawPartyStatusSummary(void);
 
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void (*const sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = LinkOpponentHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = LinkOpponentHandleGetRawMonData,
@@ -170,10 +150,8 @@ static const BattleBufferCmd sLinkOpponentBufferCommands[CONTROLLER_CMDS_COUNT] 
     [CONTROLLER_LINKSTANDBYMSG]           = LinkOpponentHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = LinkOpponentHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = LinkOpponentHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = LinkOpponentCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = LinkOpponentCmdEnd
 };
-
-// code
 
 static void LinkOpponentDummy(void)
 {
@@ -441,7 +419,7 @@ static void SwitchIn_TryShinyAnim(void)
     }
 }
 
-void LinkOpponentWaitForDisconnect(void)
+static void LinkOpponentWaitForDisconnect(void)
 {
     if (gReceivedRemoteLinkPlayers == FALSE)
     {
@@ -452,7 +430,7 @@ void LinkOpponentWaitForDisconnect(void)
     }
 }
 
-void LinkOpponentWaitForBattleEndFade(void)
+static void LinkOpponentWaitForBattleEndFade(void)
 {
     if (!gPaletteFade.active)
     {
@@ -501,7 +479,7 @@ static void LinkOpponentBufferExecCompleted(void)
 
 static void LinkOpponentHandleGetMonData(void)
 {
-    u8 monData[0x100];
+    u8 monData[sizeof(struct Pokemon) * 2 + 56]; // this allows to get full data of two Pokémon, trying to get more will result in overwriting data
     u32 size = 0;
     u8 monToCheck;
     s32 i;
@@ -1174,7 +1152,7 @@ static void DoSwitchOutAnimation(void)
 
 #define sSpeedX data[0]
 
-void LinkOpponentHandleDrawTrainerPic(void)
+static void LinkOpponentHandleDrawTrainerPic(void)
 {
     s16 xOffset;
     u32 gender;
@@ -1267,24 +1245,16 @@ static void LinkOpponentHandleMoveAnimation(void)
 {
     if (!IsBattleSEPlaying(gActiveBattler))
     {
-        u16 move = gBattleBufferA[gActiveBattler][1]
-               | (gBattleBufferA[gActiveBattler][2] << 8);
+        u16 move = gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8);
 
         gAnimMoveTurn = gBattleBufferA[gActiveBattler][3];
-        gAnimMovePower = gBattleBufferA[gActiveBattler][4]
-                          | (gBattleBufferA[gActiveBattler][5] << 8);
-        gAnimMoveDmg = gBattleBufferA[gActiveBattler][6]
-                          | (gBattleBufferA[gActiveBattler][7] << 8)
-                          | (gBattleBufferA[gActiveBattler][8] << 16)
-                          | (gBattleBufferA[gActiveBattler][9] << 24);
+        gAnimMovePower = gBattleBufferA[gActiveBattler][4] | (gBattleBufferA[gActiveBattler][5] << 8);
+        gAnimMoveDmg = gBattleBufferA[gActiveBattler][6] | (gBattleBufferA[gActiveBattler][7] << 8) | (gBattleBufferA[gActiveBattler][8] << 16) | (gBattleBufferA[gActiveBattler][9] << 24);
         gAnimFriendship = gBattleBufferA[gActiveBattler][10];
-        gWeatherMoveAnim = gBattleBufferA[gActiveBattler][12]
-                          | (gBattleBufferA[gActiveBattler][13] << 8);
+        gWeatherMoveAnim = gBattleBufferA[gActiveBattler][12] | (gBattleBufferA[gActiveBattler][13] << 8);
         gAnimDisableStructPtr = (struct DisableStruct *)&gBattleBufferA[gActiveBattler][16];
         gTransformedPersonalities[gActiveBattler] = gAnimDisableStructPtr->transformedMonPersonality;
-
-        // Dead code. IsMoveWithoutAnimation always returns 0.
-        if (IsMoveWithoutAnimation(move, gAnimMoveTurn) != FALSE)
+        if (IsMoveWithoutAnimation(move, gAnimMoveTurn)) // always returns FALSE
         {
             LinkOpponentBufferExecCompleted();
         }
@@ -1298,8 +1268,7 @@ static void LinkOpponentHandleMoveAnimation(void)
 
 static void LinkOpponentDoMoveAnimation(void)
 {
-    u16 move = gBattleBufferA[gActiveBattler][1]
-           | (gBattleBufferA[gActiveBattler][2] << 8);
+    u16 move = gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8);
     u8 multihit = gBattleBufferA[gActiveBattler][11];
 
     switch (gBattleHealthBoxInfo[gActiveBattler].animationState)
@@ -1337,9 +1306,7 @@ static void LinkOpponentDoMoveAnimation(void)
         if (!gBattleHealthBoxInfo[gActiveBattler].specialAnimActive)
         {
             CopyAllBattleSpritesInvisibilities();
-            TrySetBehindSubstituteSpriteBit(
-              gActiveBattler,
-              gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
+            TrySetBehindSubstituteSpriteBit(gActiveBattler, gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
             gBattleHealthBoxInfo[gActiveBattler].animationState = 0;
             LinkOpponentBufferExecCompleted();
         }
@@ -1423,7 +1390,7 @@ static void LinkOpponentHandleExpUpdate(void)
 
 static void LinkOpponentHandleStatusIconUpdate(void)
 {
-    if (IsBattleSEPlaying(gActiveBattler) == FALSE)
+    if (!IsBattleSEPlaying(gActiveBattler))
     {
         u8 battler;
 
@@ -1436,7 +1403,7 @@ static void LinkOpponentHandleStatusIconUpdate(void)
 
 static void LinkOpponentHandleStatusAnimation(void)
 {
-    if (IsBattleSEPlaying(gActiveBattler) == FALSE)
+    if (!IsBattleSEPlaying(gActiveBattler))
     {
         InitAndLaunchChosenStatusAnimation(
           gBattleBufferA[gActiveBattler][1],
@@ -1549,7 +1516,7 @@ static void LinkOpponentHandlePlaySE(void)
     LinkOpponentBufferExecCompleted();
 }
 
-void LinkOpponentHandlePlayFanfare(void)
+static void LinkOpponentHandlePlayFanfare(void)
 {
     PlayFanfare(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
     LinkOpponentBufferExecCompleted();
@@ -1675,7 +1642,7 @@ static void LinkOpponentHandleEndBounceEffect(void)
 
 static void LinkOpponentHandleSpriteInvisibility(void)
 {
-    if (IsBattlerSpritePresent(gActiveBattler) != FALSE)
+    if (IsBattlerSpritePresent(gActiveBattler))
     {
         gSprites[gBattlerSpriteIds[gActiveBattler]].invisible = gBattleBufferA[gActiveBattler][1];
         CopyBattleSpriteInvisibility(gActiveBattler);
@@ -1685,12 +1652,12 @@ static void LinkOpponentHandleSpriteInvisibility(void)
 
 static void LinkOpponentHandleBattleAnimation(void)
 {
-    if (IsBattleSEPlaying(gActiveBattler) == FALSE)
+    if (!IsBattleSEPlaying(gActiveBattler))
     {
         u8 animationId = gBattleBufferA[gActiveBattler][1];
         u16 argument = gBattleBufferA[gActiveBattler][2] | (gBattleBufferA[gActiveBattler][3] << 8);
 
-        if (TryHandleLaunchBattleTableAnimation(gActiveBattler, gActiveBattler, gActiveBattler, animationId, argument) != FALSE)
+        if (TryHandleLaunchBattleTableAnimation(gActiveBattler, gActiveBattler, gActiveBattler, animationId, argument))
             LinkOpponentBufferExecCompleted();
         else
             gBattlerControllerFuncs[gActiveBattler] = CompleteOnFinishedBattleAnimation;
@@ -1707,7 +1674,7 @@ static void LinkOpponentHandleResetActionMoveSelection(void)
     LinkOpponentBufferExecCompleted();
 }
 
-void LinkOpponentHandleEndLinkBattle(void)
+static void LinkOpponentHandleEndLinkBattle(void)
 {
     if (gBattleBufferA[gActiveBattler][1] == B_OUTCOME_DREW)
         gBattleOutcome = gBattleBufferA[gActiveBattler][1];
