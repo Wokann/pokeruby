@@ -1,32 +1,31 @@
 #include "global.h"
-#include "field_camera.h"
-#include "field_effect.h"
+#include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "ewram.h"
+#include "field_camera.h"
+#include "field_effect.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
-#include "event_object_lock.h"
-#include "metatile_behavior.h"
-#include "party_menu.h"
-#include "overworld.h"
 #include "fldeff.h"
+#include "metatile_behavior.h"
+#include "overworld.h"
+#include "party_menu.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "trig.h"
-#include "ewram.h"
-#include "constants/field_effects.h"
 #include "constants/event_objects.h"
+#include "constants/field_effects.h"
+#include "constants/songs.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_labels.h"
-#include "constants/songs.h"
 
-
+// cut 'square' defines
 #define CUT_NORMAL_SIDE 3
-#define CUT_SPRITE_ARRAY_COUNT 8
 
-#define sCutGrassSpriteArrayPtr (gSharedMem + 0x1FFF0) // 8 sprite IDs
+#define CUT_SPRITE_ARRAY_COUNT 8
 
 // this file's functions
 static void FieldCallback_CutTree(void);
@@ -39,6 +38,9 @@ static void CutGrassSpriteCallback1(struct Sprite *);
 static void CutGrassSpriteCallback2(struct Sprite *);
 static void CutGrassSpriteCallbackEnd(struct Sprite *);
 
+#define sCutGrassSpriteArrayPtr (gSharedMem + 0x1FFF0) // 8 sprite IDs
+
+// const rom data
 static const struct OamData sOamData_CutGrass =
 {
     .y = 0,
@@ -85,6 +87,7 @@ static const struct SpriteTemplate sSpriteTemplate_CutGrass =
     .callback = CutGrassSpriteCallback1,
 };
 
+// code
 #if DEBUG
 
 void Debug_SetUpFieldMove_Cut(void)
@@ -151,10 +154,10 @@ bool8 SetUpFieldMove_Cut(void)
                 if (MapGridGetElevationAt(x, y) == gPlayerFacingPosition.elevation)
                 {
                     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
-                    if(MetatileBehavior_IsPokeGrass(tileBehavior) == TRUE
+                    if (MetatileBehavior_IsPokeGrass(tileBehavior) == TRUE
                     || MetatileBehavior_IsAshGrass(tileBehavior) == TRUE)
                     {
-                        // Standing in front of grass.
+                        // Found grass at the player's elevation in the 3x3 square.
                         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
                         gPostMenuFieldCallback = FieldCallback_CutGrass;
                         return TRUE;
@@ -251,7 +254,7 @@ static void SetCutGrassMetatile(s16 x, s16 y)
 {
     int metatileId = MapGridGetMetatileIdAt(x, y);
 
-    switch(metatileId)
+    switch (metatileId)
     {
     case METATILE_ID(Fortree, LongGrass_Root):
     case METATILE_ID(General, LongGrass):
@@ -300,13 +303,13 @@ static u8 GetLongGrassCaseAt(s16 x, s16 y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
 
-    if(metatileId == METATILE_ID(General, Grass))
+    if (metatileId == METATILE_ID(General, Grass))
         return LONG_GRASS_FIELD;
-    else if(metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopLeft))
+    else if (metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopLeft))
         return LONG_GRASS_BASE_LEFT;
-    else if(metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopMid))
+    else if (metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopMid))
         return LONG_GRASS_BASE_CENTER;
-    else if(metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopRight))
+    else if (metatileId == METATILE_ID(Fortree, SecretBase_LongGrass_TopRight))
         return LONG_GRASS_BASE_RIGHT;
     else
         return LONG_GRASS_NONE;
