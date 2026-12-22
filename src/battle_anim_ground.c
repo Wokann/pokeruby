@@ -1,11 +1,10 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
-#include "scanline_effect.h"
 #include "random.h"
+#include "scanline_effect.h"
 #include "task.h"
 #include "trig.h"
-
 
 static void AnimBonemerangProjectile(struct Sprite *);
 static void AnimBoneHitProjectile(struct Sprite *);
@@ -187,7 +186,7 @@ static void AnimBoneHitProjectile(struct Sprite *sprite)
     InitSpritePosToAnimTarget(sprite, TRUE);
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
-    
+
     sprite->data[0] = gBattleAnimArgs[4];
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[2];
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[3];
@@ -199,8 +198,7 @@ static void AnimBoneHitProjectile(struct Sprite *sprite)
 // arg 0: initial x pixel offset
 // arg 1: initial y pixel offset
 // arg 2: duration
-// arg 3: target x pixel offset
-// arg 4: target y pixel offset
+// args 3 and 4 are ignored. The target offsets are randomized.
 static void AnimDirtScatter(struct Sprite *sprite)
 {
     u8 targetXPos, targetYPos;
@@ -228,8 +226,8 @@ static void AnimDirtScatter(struct Sprite *sprite)
 // Moves a particle of dirt in the Mud Sport animation.
 // The dirt can either be rising upward, or falling down.
 // arg 0: 0 = dirt is rising into the air, 1 = dirt is falling down
-// arg 1: initial x pixel offset
-// arg 2: initial y pixel offset
+// arg 1: x offset from the attacker when rising, screen x when falling
+// arg 2: y offset from the attacker when rising, landing y when falling
 static void AnimMudSportDirt(struct Sprite *sprite)
 {
     sprite->oam.tileNum++;
@@ -429,9 +427,9 @@ static void AnimTask_DigRiseUpFromHole(u8 taskId)
         else
             task->data[12] = gBattle_BG2_X;
 
-        y =  GetBattlerYCoordWithElevation(gBattleAnimAttacker);
-        task->data[14] = y - 32;
-        task->data[15] = y + 32;
+        y = GetBattlerYCoordWithElevation(gBattleAnimAttacker);
+task->data[14] = y - 32;
+task->data[15] = y + 32;
         task->data[0]++;
         break;
     case 1:
@@ -497,10 +495,10 @@ static void SetDigScanlineEffect(u8 useBG1, s16 y, s16 endY)
 
 // Moves a particle of dirt in a plume of dirt. Used in Fissure and Dig.
 // arg 0: which mon (0 = attacker, 1 = target)
-// arg 1: which side of mon (0 = left, 1 = right)
+// arg 1: which side of mon (0 = right, 1 = left)
 // arg 2: target x offset
 // arg 3: target y offset
-// arg 4: wave amplitude
+// arg 4: arc height
 // arg 5: duration
 static void AnimDirtPlumeParticle(struct Sprite *sprite)
 {
@@ -536,7 +534,7 @@ static void AnimDirtPlumeParticle_Step(struct Sprite *sprite)
 }
 
 // Displays the dirt mound seen in the move Dig for set duration.
-// The dirt mound image is too large for a single sprite, so two
+// The dirt mound is drawn in two halves, so two
 // sprites are lined up next to each other.
 // arg 0: which mon (0 = attacker, 1 = target)
 // arg 1: oam tile num (0 = left half of image, 1 = right half of image)
@@ -558,6 +556,7 @@ static void AnimDigDirtMound(struct Sprite *sprite)
     sprite->callback = WaitAnimForDuration;
 }
 
+
 #define tState               data[0]
 #define tDelay               data[1]
 #define tTimer               data[2]
@@ -568,12 +567,16 @@ static void AnimDigDirtMound(struct Sprite *sprite)
 #define tHorizOffset         data[14]
 #define tInitHorizOffset     data[15]
 
+// Shakes battler(s) or the battle platforms back and forth horizontally. Used by e.g. Earthquake, Eruption
+// arg0: What to shake. 0-3 for any specific battler, MAX_BATTLERS_COUNT for all battlers, MAX_BATTLERS_COUNT + 1 for the platforms
+// arg1: Shake intensity, used to calculate horizontal pixel offset (if 0, use move power instead)
+// arg2: Number of shake steps before the intensity starts to decrease
 void AnimTask_HorizontalShake(u8 taskId)
 {
     u16 i;
     struct Task *task = &gTasks[taskId];
 
-    if (gBattleAnimArgs[1])
+    if (gBattleAnimArgs[1] != 0)
         task->tHorizOffset = task->tInitHorizOffset = gBattleAnimArgs[1] + 3;
     else
         task->tHorizOffset = task->tInitHorizOffset = (gAnimMovePower / 10) + 3;
@@ -581,11 +584,11 @@ void AnimTask_HorizontalShake(u8 taskId)
     task->tMaxTime = gBattleAnimArgs[2];
     switch (gBattleAnimArgs[0])
     {
-    case MAX_BATTLERS_COUNT + 1:
+    case MAX_BATTLERS_COUNT + 1: // Shake platforms
         task->tInitialX = gBattle_BG3_X;
         task->func = AnimTask_ShakePlatforms;
         break;
-    case MAX_BATTLERS_COUNT:
+    case MAX_BATTLERS_COUNT: // Shake all battlers
         task->tNumBattlers = 0;
         for (i = 0; i < MAX_BATTLERS_COUNT; i++)
         {
@@ -597,7 +600,7 @@ void AnimTask_HorizontalShake(u8 taskId)
         }
         task->func = AnimTask_ShakeBattlers;
         break;
-    default:
+    default: // Shake specific battler
         task->tbattlerSpriteIds(0) = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
         if (task->tbattlerSpriteIds(0) == SPRITE_NONE)
         {
@@ -608,7 +611,6 @@ void AnimTask_HorizontalShake(u8 taskId)
             task->tNumBattlers = 1;
             task->func = AnimTask_ShakeBattlers;
         }
-
         break;
     }
 }
@@ -705,7 +707,7 @@ static void AnimTask_ShakeBattlers(u8 taskId)
 static void SetBattlersXOffsetForShake(struct Task *task)
 {
     u16 i;
-    u16 xOffset;
+    s16 xOffset;
 
     if ((task->tTimer & 1) == 0)
         xOffset = (task->tHorizOffset / 2) + (task->tHorizOffset & 1);
@@ -730,6 +732,7 @@ static void SetBattlersXOffsetForShake(struct Task *task)
 
 void AnimTask_IsPowerOver99(u8 taskId)
 {
+    // BUG: Magnitude writes and tests index 15, outside the 8 animation arguments.
     gBattleAnimArgs[15] = gAnimMovePower > 99;
     DestroyAnimVisualTask(taskId);
 }
@@ -755,6 +758,8 @@ static void WaitForFissureCompletion(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
+    // Holds the BG3 offsets until gBattleAnimArgs[7]
+    // is set to a special terminator value.
     if (gBattleAnimArgs[7] == task->data[3])
     {
         gBattle_BG3_X = 0;
