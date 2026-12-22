@@ -1,12 +1,11 @@
 #include "global.h"
-#include "constants/item_effects.h"
-#include "constants/rgb.h"
-#include "load_save.h"
-#include "battle_controllers.h"
-#include "reshow_battle_screen.h"
 #include "battle.h"
+#include "battle_anim.h"
+#include "battle_controllers.h"
+#include "ewram.h"
 #include "item_menu.h"
 #include "item_use.h"
+#include "load_save.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
@@ -14,14 +13,16 @@
 #include "party_menu.h"
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
-#include "battle_anim.h"
-#include "constants/songs.h"
+#include "reshow_battle_screen.h"
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
-#include "ewram.h"
+#include "constants/item_effects.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {};
 EWRAM_DATA u8 gBattlePartyMenuAction = PARTY_ACTION_CHOOSE_MON;
 
@@ -93,9 +94,12 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
     u8 partyIds[PARTY_SIZE];
     int i;
     u32 pos;
+
     if (IsLinkDoubleBattle() == TRUE)
     {
-        if (flankId)
+        // Party ids are packed in 4 bits at a time
+        // Even slots use the high nibble, so 0x30, 0x45, 0x12 give 3, 0, 4, 5, 1, 2.
+        if (flankId != 0)
         {
             partyBattleOrder[0] = 0 | (3 << 4);
             partyBattleOrder[1] = 5 | (4 << 4);
@@ -109,7 +113,7 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
         }
         return;
     }
-    else if (!IsDoubleBattle())
+    else if (IsDoubleBattle() == FALSE)
     {
         pos = 1;
         partyIds[0] = gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)];
@@ -136,15 +140,17 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
             }
         }
     }
-    for (i = 0; i < PARTY_SIZE / 2; i++)
-        partyBattleOrder[i] = (partyIds[i * 2] << 4) | partyIds[(i * 2) + 1];
+
+    for (i = 0; i < (int)ARRAY_COUNT(gBattlePartyCurrentOrder); i++)
+        partyBattleOrder[i] = (partyIds[0 + (i * 2)] << 4) | partyIds[1 + (i * 2)];
 }
 
 static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flankId, u32 battler)
 {
     u8 partyIndexes[PARTY_SIZE];
     int i, rightBattler;
-    if (!GetBattlerSide(battler))
+
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
     {
         i = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
         rightBattler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
@@ -156,7 +162,7 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
     }
     if (IsLinkDoubleBattle() == TRUE)
     {
-        if (flankId)
+        if (flankId != 0)
         {
             partyBattleOrder[0] = 0 | (3 << 4);
             partyBattleOrder[1] = 5 | (4 << 4);
@@ -170,7 +176,7 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
         }
         return;
     }
-    else if (!IsDoubleBattle())
+    else if (IsDoubleBattle() == FALSE)
     {
         int pos = 1;
         partyIndexes[0] = gBattlerPartyIndexes[i];
@@ -197,8 +203,9 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
             }
         }
     }
+
     for (i = 0; i < PARTY_SIZE / 2; i++)
-        partyBattleOrder[i] = (partyIndexes[i * 2] << 4) | partyIndexes[(i * 2) + 1];
+        partyBattleOrder[i] = (partyIndexes[0 + (i * 2)] << 4) | partyIndexes[1 + (i * 2)];
 }
 
 void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2)
@@ -245,7 +252,7 @@ u8 GetPartyIdFromBattleSlot(u8 slot)
     u8 retVal;
 
     slot /= 2;
-    if (modResult)
+    if (modResult != 0)
         retVal = gBattlePartyCurrentOrder[slot] & 0xF;
     else
         retVal = gBattlePartyCurrentOrder[slot] >> 4;
@@ -257,7 +264,7 @@ static void SetPartyIdAtBattleSlot(u8 slot, u8 setVal)
     u8 modResult = slot & 1;
 
     slot /= 2;
-    if (modResult)
+    if (modResult != 0)
         gBattlePartyCurrentOrder[slot] = (gBattlePartyCurrentOrder[slot] & 0xF0) | setVal;
     else
         gBattlePartyCurrentOrder[slot] = (gBattlePartyCurrentOrder[slot] & 0xF) | (setVal << 4);
@@ -266,7 +273,6 @@ static void SetPartyIdAtBattleSlot(u8 slot, u8 setVal)
 void SwitchPartyMonSlots(u8 slot, u8 slot2)
 {
     u8 partyId = GetPartyIdFromBattleSlot(slot);
-
     SetPartyIdAtBattleSlot(slot, GetPartyIdFromBattleSlot(slot2));
     SetPartyIdAtBattleSlot(slot2, partyId);
 }
@@ -275,7 +281,7 @@ u8 GetPartyIdFromBattlePartyId(u8 battlePartyId)
 {
     u8 i, j;
 
-    for (j = i = 0; i < PARTY_SIZE / 2; j++, i++)
+    for (j = i = 0; i < (int)ARRAY_COUNT(gBattlePartyCurrentOrder); j++, i++)
     {
         if ((gBattlePartyCurrentOrder[i] >> 4) != battlePartyId)
         {
@@ -352,7 +358,7 @@ bool8 SetUpBattlePartyMenu(void)
     switch (ePartyMenu2.pmSetupState)
     {
     case 0:
-        //TODO: try to get rid of this duplicate code
+        // TODO: try to get rid of this duplicate code. The link check uses != instead of <.
         if (IsLinkDoubleBattle() == TRUE)
         {
             if (ePartyMenu2.pmMonIndex != PARTY_SIZE)
