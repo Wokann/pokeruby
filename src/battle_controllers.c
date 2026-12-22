@@ -1,10 +1,11 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_main.h"
-#include "battle_controllers.h"
 #include "battle_ai_script_commands.h"
 #include "battle_anim.h"
+#include "battle_controllers.h"
 #include "battle_util.h"
+#include "battle_message.h"
 #include "cable_club.h"
 #include "constants/items.h"
 #include "link.h"
@@ -13,12 +14,22 @@
 #include "constants/species.h"
 #include "task.h"
 #include "util.h"
-#include "battle_message.h"
 #include "data.h"
 #include "ewram.h"
 #include "constants/abilities.h"
 
+static EWRAM_DATA u8 sLinkSendTaskId = 0;
+static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
+static EWRAM_DATA u8 sUnused = 0;
+
+COMMON_DATA u8 gBattleBuffersTransferData[0x170] = {0};
+
+static void CreateTasksForSendRecvLinkBuffers(void);
 static void InitLinkBtlControllers(void);
+static void InitSinglePlayerBtlControllers(void);
+static void SetBattlePartyIds(void);
+static void Task_HandleSendLinkBuffersData(u8 taskId);
+static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId);
 static void UNUSED BtlController_EmitGetRawMonData(u8 bufferId, u8 monId, u8 bytes);
 static void UNUSED BtlController_EmitPaletteFade(u8 bufferId);
 static void UNUSED BtlController_EmitSuccessBallThrowAnim(u8 bufferId);
@@ -28,19 +39,6 @@ static void UNUSED BtlController_EmitClearUnkVar(u8 bufferId);
 static void UNUSED BtlController_EmitSetUnkVar(u8 bufferId, u8 b);
 static void UNUSED BtlController_EmitClearUnkFlag(u8 bufferId);
 static void UNUSED BtlController_EmitToggleUnkFlag(u8 bufferId);
-
-static EWRAM_DATA u8 sLinkSendTaskId = 0;
-static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
-static EWRAM_DATA u8 sUnused = 0;
-
-COMMON_DATA u8 gBattleBuffersTransferData[0x170] = {0};
-
-// this file's funcionts
-static void CreateTasksForSendRecvLinkBuffers(void);
-static void InitSinglePlayerBtlControllers(void);
-static void SetBattlePartyIds(void);
-static void Task_HandleSendLinkBuffersData(u8 taskId);
-static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId);
 
 void HandleLinkBattleSetup(void)
 {
@@ -144,7 +142,7 @@ static void InitSinglePlayerBtlControllers(void)
 static void InitLinkBtlControllers(void)
 {
     u8 multiplayerId;
-    int i;
+    s32 i;
 
     if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
     {
@@ -290,7 +288,7 @@ static void SetBattlePartyIds(void)
                         if (GetMonData(&gPlayerParty[j], MON_DATA_HP) != 0
                          && GetMonData(&gPlayerParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE
                          && GetMonData(&gPlayerParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
-                         && GetMonData(&gPlayerParty[j], MON_DATA_IS_EGG) == FALSE)
+                         && !GetMonData(&gPlayerParty[j], MON_DATA_IS_EGG))
                         {
                             gBattlerPartyIndexes[i] = j;
                             break;
@@ -301,7 +299,7 @@ static void SetBattlePartyIds(void)
                         if (GetMonData(&gEnemyParty[j], MON_DATA_HP) != 0
                          && GetMonData(&gEnemyParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE
                          && GetMonData(&gEnemyParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
-                         && GetMonData(&gEnemyParty[j], MON_DATA_IS_EGG) == FALSE)
+                         && !GetMonData(&gEnemyParty[j], MON_DATA_IS_EGG))
                         {
                             gBattlerPartyIndexes[i] = j;
                             break;
@@ -315,7 +313,7 @@ static void SetBattlePartyIds(void)
                         if (GetMonData(&gPlayerParty[j], MON_DATA_HP) != 0
                          && GetMonData(&gPlayerParty[j], MON_DATA_SPECIES) != SPECIES_NONE  // Probably a typo by Game Freak. The rest use SPECIES2
                          && GetMonData(&gPlayerParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
-                         && GetMonData(&gPlayerParty[j], MON_DATA_IS_EGG) == FALSE
+                         && !GetMonData(&gPlayerParty[j], MON_DATA_IS_EGG)
                          && gBattlerPartyIndexes[i - 2] != j)
                         {
                             gBattlerPartyIndexes[i] = j;
@@ -327,7 +325,7 @@ static void SetBattlePartyIds(void)
                         if (GetMonData(&gEnemyParty[j], MON_DATA_HP) != 0
                          && GetMonData(&gEnemyParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE
                          && GetMonData(&gEnemyParty[j], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
-                         && GetMonData(&gEnemyParty[j], MON_DATA_IS_EGG) == FALSE
+                         && !GetMonData(&gEnemyParty[j], MON_DATA_IS_EGG)
                          && gBattlerPartyIndexes[i - 2] != j)
                         {
                             gBattlerPartyIndexes[i] = j;
@@ -353,18 +351,12 @@ static void PrepareBufferDataTransfer(u8 bufferId, u8 *data, u16 size)
         switch (bufferId)
         {
         case B_COMM_TO_CONTROLLER:
-            for (i = 0; i < size; i++)
-            {
+            for (i = 0; i < size; data++, i++)
                 gBattleBufferA[gActiveBattler][i] = *data;
-                data++;
-            }
             break;
         case B_COMM_TO_ENGINE:
-            for (i = 0; i < size; i++)
-            {
+            for (i = 0; i < size; data++, i++)
                 gBattleBufferB[gActiveBattler][i] = *data;
-                data++;
-            }
             break;
         }
     }
@@ -391,17 +383,17 @@ enum {
 static void CreateTasksForSendRecvLinkBuffers(void)
 {
     sLinkSendTaskId = CreateTask(Task_HandleSendLinkBuffersData, 0);
-    gTasks[sLinkSendTaskId].tState = SENDTASK_STATE_INITIALIZE;
+    gTasks[sLinkSendTaskId].tState                 = SENDTASK_STATE_INITIALIZE;
     gTasks[sLinkSendTaskId].tCurrentBlock_WrapFrom = 0;
-    gTasks[sLinkSendTaskId].tBlockSendDelayTimer = 0;
-    gTasks[sLinkSendTaskId].tCurrentBlock_End = 0;
-    gTasks[sLinkSendTaskId].tCurrentBlock_Start = 0;
+    gTasks[sLinkSendTaskId].tBlockSendDelayTimer   = 0;
+    gTasks[sLinkSendTaskId].tCurrentBlock_End      = 0;
+    gTasks[sLinkSendTaskId].tCurrentBlock_Start    = 0;
 
     sLinkReceiveTaskId = CreateTask(Task_HandleCopyReceivedLinkBuffersData, 0);
     gTasks[sLinkReceiveTaskId].tCurrentBlock_WrapFrom = 0;
-    gTasks[sLinkReceiveTaskId].tBlockSendDelayTimer = 0;
-    gTasks[sLinkReceiveTaskId].tCurrentBlock_End = 0;
-    gTasks[sLinkReceiveTaskId].tCurrentBlock_Start = 0;
+    gTasks[sLinkReceiveTaskId].tBlockSendDelayTimer   = 0; // not used by "receive" task
+    gTasks[sLinkReceiveTaskId].tCurrentBlock_End      = 0;
+    gTasks[sLinkReceiveTaskId].tCurrentBlock_Start    = 0;
 
     sUnused = 0;
     CpuFill16(0, &gSharedMem[BSTRUCT_OFF(linkSend)], sizeof(gBattleStruct->linkSend) + sizeof(gBattleStruct->linkRecv));
@@ -410,13 +402,13 @@ static void CreateTasksForSendRecvLinkBuffers(void)
 void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data)
 {
     s32 alignedSize;
-    int i;
+    s32 i;
 
     alignedSize = size - size % 4 + 4;
     if (gTasks[sLinkSendTaskId].tCurrentBlock_End + alignedSize + LINK_BUFF_DATA + 1 > BATTLE_BUFFER_LINK_SIZE)
     {
         gTasks[sLinkSendTaskId].tCurrentBlock_WrapFrom = gTasks[sLinkSendTaskId].tCurrentBlock_End;
-        gTasks[sLinkSendTaskId].tCurrentBlock_End = 0;
+        gTasks[sLinkSendTaskId].tCurrentBlock_End      = 0;
     }
 
     BCOMM(linkSend, bufferId, gTasks[sLinkSendTaskId].tCurrentBlock_End, 0) = bufferId;
@@ -433,7 +425,7 @@ void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data)
     gTasks[sLinkSendTaskId].tCurrentBlock_End = gTasks[sLinkSendTaskId].tCurrentBlock_End + alignedSize + LINK_BUFF_DATA;
 }
 
-void Task_HandleSendLinkBuffersData(u8 taskId)
+static void Task_HandleSendLinkBuffersData(u8 taskId)
 {
     u16 blockSize;
 
@@ -502,14 +494,14 @@ void Task_HandleSendLinkBuffersData(u8 taskId)
 
 void TryReceiveLinkBattleData(void)
 {
-    u8 i;  //r4
-    s32 j;  //r2
-    u16 dataSize;  //r6
-    u16 *recvBuffer;  //r3
-    u8 *dest;  //r5
-    u8 *src;  //r4
+    u8 i;
+    s32 j;
+    u16 dataSize;
+    u16 *recvBuffer;
+    u8 *dest;
+    u8 *src;
 
-    if (gReceivedRemoteLinkPlayers != FALSE && (gBattleTypeFlags & BATTLE_TYPE_LINK_IN_BATTLE) && gLinkPlayers[0].linkType == LINKTYPE_BATTLE)
+    if (gReceivedRemoteLinkPlayers && (gBattleTypeFlags & BATTLE_TYPE_LINK_IN_BATTLE) && gLinkPlayers[0].linkType == LINKTYPE_BATTLE)
     {
         for (i = 0; i < GetLinkPlayerCount(); i++)
         {
@@ -540,7 +532,7 @@ void TryReceiveLinkBattleData(void)
 static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
 {
     u16 blockSize;
-    u8 battlerId;
+    u8 battler;
     u8 playerId;
 
     if (gTasks[taskId].tCurrentBlock_Start != gTasks[taskId].tCurrentBlock_End)
@@ -551,16 +543,16 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
             gTasks[taskId].tCurrentBlock_WrapFrom = 0;
             gTasks[taskId].tCurrentBlock_Start = 0;
         }
-        battlerId = BCOMM(linkRecv, activeBattler, gTasks[taskId].tCurrentBlock_Start, 0);
+        battler = BCOMM(linkRecv, activeBattler, gTasks[taskId].tCurrentBlock_Start, 0);
         blockSize = BCOMM(linkRecv, size, gTasks[taskId].tCurrentBlock_Start, 0)
                  | (BCOMM(linkRecv, size, gTasks[taskId].tCurrentBlock_Start, 1) << 8);
         switch (BCOMM(linkRecv, bufferId, gTasks[taskId].tCurrentBlock_Start, 0))
         {
         case B_COMM_TO_CONTROLLER:
-            if (IS_BATTLE_CONTROLLER_ACTIVE_ON_LOCAL(battlerId))
+            if (IS_BATTLE_CONTROLLER_ACTIVE_ON_LOCAL(battler))
                 return;
-            memcpy(gBattleBufferA[battlerId], &BCOMM(linkRecv, data, gTasks[taskId].tCurrentBlock_Start, 0), blockSize);
-            MarkBattlerReceivedLinkData(battlerId);
+            memcpy(gBattleBufferA[battler], &BCOMM(linkRecv, data, gTasks[taskId].tCurrentBlock_Start, 0), blockSize);
+            MarkBattlerReceivedLinkData(battler);
             if (!(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER))
             {
                 gBattlerAttacker    = BCOMM(linkRecv, battlerAttacker, gTasks[taskId].tCurrentBlock_Start, 0);
@@ -570,11 +562,11 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
             }
             break;
         case B_COMM_TO_ENGINE:
-            memcpy(gBattleBufferB[battlerId], &BCOMM(linkRecv, data, gTasks[taskId].tCurrentBlock_Start, 0), blockSize);
+            memcpy(gBattleBufferB[battler], &BCOMM(linkRecv, data, gTasks[taskId].tCurrentBlock_Start, 0), blockSize);
             break;
         case B_COMM_CONTROLLER_IS_DONE:
             playerId = BCOMM(linkRecv, data, gTasks[taskId].tCurrentBlock_Start, 0);
-            MARK_BATTLE_CONTROLLER_IDLE_FOR_PLAYER(battlerId, playerId);
+            MARK_BATTLE_CONTROLLER_IDLE_FOR_PLAYER(battler, playerId);
             break;
         }
 
@@ -615,7 +607,7 @@ void BtlController_EmitSetMonData(u8 bufferId, u8 requestId, u8 monToCheck, u8 b
     gBattleBuffersTransferData[1] = requestId;
     gBattleBuffersTransferData[2] = monToCheck;
     for (i = 0; i < bytes; i++)
-        gBattleBuffersTransferData[3 + i] = *(u8*)(data++);
+        gBattleBuffersTransferData[3 + i] = *(u8 *)(data++);
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 3 + bytes);
 }
 
@@ -627,7 +619,7 @@ static void UNUSED BtlController_EmitSetRawMonData(u8 bufferId, u8 monId, u8 byt
     gBattleBuffersTransferData[1] = monId;
     gBattleBuffersTransferData[2] = bytes;
     for (i = 0; i < bytes; i++)
-        gBattleBuffersTransferData[3 + i] = *(u8*)(data++);
+        gBattleBuffersTransferData[3 + i] = *(u8 *)(data++);
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, bytes + 3);
 }
 
@@ -724,7 +716,7 @@ static void UNUSED BtlController_EmitPause(u8 bufferId, u8 toWait, void *data)
     gBattleBuffersTransferData[0] = CONTROLLER_PAUSE;
     gBattleBuffersTransferData[1] = toWait;
     for (i = 0; i < toWait * 3; i++)
-        gBattleBuffersTransferData[2 + i] = *(u8*)(data++);
+        gBattleBuffersTransferData[2 + i] = *(u8 *)(data++);
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, toWait * 3 + 2);
 }
 
@@ -761,14 +753,14 @@ void BtlController_EmitMoveAnimation(u8 bufferId, u16 move, u8 turnOfMove, u16 m
 void BtlController_EmitPrintString(u8 bufferId, u16 stringId)
 {
     s32 i;
-    struct BattleMsgData* stringInfo;
+    struct BattleMsgData *stringInfo;
 
     gBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRING;
     gBattleBuffersTransferData[1] = gBattleOutcome;
     gBattleBuffersTransferData[2] = stringId;
     gBattleBuffersTransferData[3] = (stringId & 0xFF00) >> 8;
 
-    stringInfo = (struct BattleMsgData*)(&gBattleBuffersTransferData[4]);
+    stringInfo = (struct BattleMsgData *)(&gBattleBuffersTransferData[4]);
     stringInfo->currentMove = gCurrentMove;
     stringInfo->originallyUsedMove = gChosenMove;
     stringInfo->lastItem = gLastUsedItem;
@@ -793,14 +785,14 @@ void BtlController_EmitPrintString(u8 bufferId, u16 stringId)
 void BtlController_EmitPrintSelectionString(u8 bufferId, u16 stringId)
 {
     s32 i;
-    struct BattleMsgData* stringInfo;
+    struct BattleMsgData *stringInfo;
 
     gBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRINGPLAYERONLY;
     gBattleBuffersTransferData[1] = CONTROLLER_PRINTSTRINGPLAYERONLY;
     gBattleBuffersTransferData[2] = stringId;
     gBattleBuffersTransferData[3] = (stringId & 0xFF00) >> 8;
 
-    stringInfo = (struct BattleMsgData*)(&gBattleBuffersTransferData[4]);
+    stringInfo = (struct BattleMsgData *)(&gBattleBuffersTransferData[4]);
     stringInfo->currentMove = gCurrentMove;
     stringInfo->originallyUsedMove = gChosenMove;
     stringInfo->lastItem = gLastUsedItem;
@@ -850,7 +842,7 @@ void BtlController_EmitChooseMove(u8 bufferId, bool8 isDoubleBattle, bool8 noPPN
 
 void BtlController_EmitChooseItem(u8 bufferId, u8 *battlePartyOrder)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_OPENBAG;
     for (i = 0; i < PARTY_SIZE / 2; i++)
@@ -860,7 +852,7 @@ void BtlController_EmitChooseItem(u8 bufferId, u8 *battlePartyOrder)
 
 void BtlController_EmitChoosePokemon(u8 bufferId, u8 caseId, u8 slotId, u8 abilityId, u8 *data)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_CHOOSEPOKEMON;
     gBattleBuffersTransferData[1] = caseId;
@@ -868,7 +860,7 @@ void BtlController_EmitChoosePokemon(u8 bufferId, u8 caseId, u8 slotId, u8 abili
     gBattleBuffersTransferData[3] = abilityId;
     for (i = 0; i < 3; i++)
         gBattleBuffersTransferData[4 + i] = data[i];
-    PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 8);  //but only 7 bytes were written
+    PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, 8);  // Only 7 bytes were written.
 }
 
 static void UNUSED BtlController_EmitStopLowHpSoundAndFade(u8 bufferId)
@@ -934,7 +926,7 @@ static void UNUSED BtlController_EmitStatusXor(u8 bufferId, u8 statusMask)
 
 void BtlController_EmitDataTransfer(u8 bufferId, u16 size, u8 *data)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_DATATRANSFER;
     gBattleBuffersTransferData[1] = CONTROLLER_DATATRANSFER;
@@ -947,7 +939,7 @@ void BtlController_EmitDataTransfer(u8 bufferId, u16 size, u8 *data)
 
 static void UNUSED BtlController_EmitDMA3Transfer(u8 bufferId, u32 dst, u16 size, u8 *data)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_DMA3TRANSFER;
     gBattleBuffersTransferData[1] = dst;
@@ -963,11 +955,14 @@ static void UNUSED BtlController_EmitDMA3Transfer(u8 bufferId, u32 dst, u16 size
 
 static void UNUSED BtlController_EmitPlayBGM(u8 bufferId, u16 songId, u8 *data)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_PLAYBGM;
     gBattleBuffersTransferData[1] = songId;
     gBattleBuffersTransferData[2] = (songId & 0xFF00) >> 8;
+
+    // Nonsense loop using songId as a size
+    // The 0x170-byte transfer buffer only fits 0x16D bytes after the header.
     for (i = 0; i < songId; i++)
         gBattleBuffersTransferData[3 + i] = *(data++);
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, songId + 3);
@@ -975,7 +970,7 @@ static void UNUSED BtlController_EmitPlayBGM(u8 bufferId, u16 songId, u8 *data)
 
 static void UNUSED BtlController_EmitCmd32(u8 bufferId, u16 size, u8 *data)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_32;
     gBattleBuffersTransferData[1] = size;
@@ -996,7 +991,7 @@ void BtlController_EmitTwoReturnValues(u8 bufferId, u8 ret8, u16 ret16)
 
 void BtlController_EmitChosenMonReturnValue(u8 bufferId, u8 partyId, u8 *battlePartyOrder)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_CHOSENMONRETURNVALUE;
     gBattleBuffersTransferData[1] = partyId;
@@ -1120,14 +1115,14 @@ void BtlController_EmitIntroTrainerBallThrow(u8 bufferId)
 
 void BtlController_EmitDrawPartyStatusSummary(u8 bufferId, struct HpAndStatus *hpAndStatus, u8 flags)
 {
-    int i;
+    s32 i;
 
     gBattleBuffersTransferData[0] = CONTROLLER_DRAWPARTYSTATUSSUMMARY;
     gBattleBuffersTransferData[1] = flags & (u8)~PARTY_SUMM_SKIP_DRAW_DELAY;
     gBattleBuffersTransferData[2] = (flags & PARTY_SUMM_SKIP_DRAW_DELAY) >> 7;
     gBattleBuffersTransferData[3] = CONTROLLER_DRAWPARTYSTATUSSUMMARY;
     for (i = 0; i < (s32)(sizeof(struct HpAndStatus) * PARTY_SIZE); i++)
-        gBattleBuffersTransferData[4 + i] = *(i + (u8*)(hpAndStatus));
+        gBattleBuffersTransferData[4 + i] = *(i + (u8 *)(hpAndStatus));
     PrepareBufferDataTransfer(bufferId, gBattleBuffersTransferData, sizeof(struct HpAndStatus) * PARTY_SIZE + 4);
 }
 
