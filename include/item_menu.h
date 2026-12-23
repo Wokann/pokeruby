@@ -46,7 +46,7 @@ void FillTilemapRectFixedWidth(u16 *tilemap, u8 left, u8 top, u8 width, u8 heigh
 void ConvertIntToItemQuantityString(u8 *dest, u16 quantity, enum StringConvertMode mode, u8 digits);
 void PrintItemQuantityAt(u16 quantity, enum StringConvertMode mode, u8 left, u8 top, u8 digits);
 void CleanUpOverworldMessage(u8 taskId);
-void ExecuteItemUseFromBlackPalette(void);
+void FieldCB_UseItemOnField(void);
 void CB2_ReturnToBagMenuAfterMail(void);
 void CloseBagMenuForBattle(u8 taskId);
 void Task_CloseBagMenu(u8 taskId);

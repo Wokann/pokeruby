@@ -2104,7 +2104,7 @@ void CleanUpOverworldMessage(u8 taskId)
     UnlockPlayerFieldControls();
 }
 
-void ExecuteItemUseFromBlackPalette(void)
+void FieldCB_UseItemOnField(void)
 {
     FadeInFromBlack();
     CreateTask(Task_CallItemUseOnFieldCallback, 8);

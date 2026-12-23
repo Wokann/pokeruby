@@ -138,7 +138,7 @@ static void SetUpItemUseOnFieldCallback(u8 taskId)
 {
     if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
     {
-        gFieldCallback = ExecuteItemUseFromBlackPalette;
+        gFieldCallback = FieldCB_UseItemOnField;
         ItemMenu_ConfirmNormalFade(taskId);
     }
     else
@@ -679,7 +679,7 @@ void ItemUseOutOfBattle_Berry(u8 taskId)
     if (IsPlayerFacingEmptyBerryTreePatch() == TRUE)
     {
         gItemUseOnFieldCB = ItemUseOnFieldCB_Berry;
-        gFieldCallback = ExecuteItemUseFromBlackPalette;
+        gFieldCallback = FieldCB_UseItemOnField;
         gTasks[taskId].tBagExitCallbackHi = (u32)CB2_ReturnToField >> 16;
         gTasks[taskId].tBagExitCallbackLo = (u32)CB2_ReturnToField;
         gTasks[taskId].func = Task_CloseBagMenu;
