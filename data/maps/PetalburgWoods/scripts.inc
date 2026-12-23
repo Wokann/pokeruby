@@ -1,12 +1,12 @@
-PetalburgWoods_MapScripts:: @ 815CC9C
+PetalburgWoods_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgWoods_OnTransition
 	.byte 0
 
-PetalburgWoods_OnTransition:: @ 815CCA2
+PetalburgWoods_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-PetalburgWoods_EventScript_DevonResearcherLeft:: @ 815CCA8
+PetalburgWoods_EventScript_DevonResearcherLeft::
 	lockall
 	call PetalburgWoods_EventScript_DevonResearcherIntro
 	applywaitmovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherApproachPlayerLeft
@@ -31,7 +31,7 @@ PetalburgWoods_EventScript_DevonResearcherLeft:: @ 815CCA8
 	goto PetalburgWoods_EventScript_RemoveDevonResearcher
 	end
 
-PetalburgWoods_EventScript_DevonResearcherRight:: @ 815CD42
+PetalburgWoods_EventScript_DevonResearcherRight::
 	lockall
 	call PetalburgWoods_EventScript_DevonResearcherIntro
 	applywaitmovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherApproachPlayerRight
@@ -57,13 +57,13 @@ PetalburgWoods_EventScript_DevonResearcherRight:: @ 815CD42
 	goto PetalburgWoods_EventScript_RemoveDevonResearcher
 	end
 
-PetalburgWoods_EventScript_DevonResearcherIntro:: @ 815CDE6
+PetalburgWoods_EventScript_DevonResearcherIntro::
 	applywaitmovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherLookAround
 	msgbox PetalburgWoods_Text_NotAOneToBeFound, MSGBOX_DEFAULT
 	closemessage
 	return
 
-PetalburgWoods_EventScript_DevonResearcherPostBattle:: @ 815CDFA
+PetalburgWoods_EventScript_DevonResearcherPostBattle::
 	msgbox PetalburgWoods_Text_YouveGotSomeNerve, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement LOCALID_PETALBURG_WOODS_GRUNT, PetalburgWoods_Movement_GruntRunAway
@@ -75,25 +75,25 @@ PetalburgWoods_EventScript_DevonResearcherPostBattle:: @ 815CDFA
 	goto PetalburgWoods_EventScript_DevonResearcherFinish
 	end
 
-PetalburgWoods_EventScript_BagFull:: @ 815CE3F
+PetalburgWoods_EventScript_BagFull::
 	msgbox PetalburgWoods_Text_YoureLoadedWithItems, MSGBOX_DEFAULT
 	goto PetalburgWoods_EventScript_DevonResearcherFinish
 	end
 
-PetalburgWoods_EventScript_DevonResearcherFinish:: @ 815CE4D
+PetalburgWoods_EventScript_DevonResearcherFinish::
 	msgbox PetalburgWoods_Text_EvilTeamAfterSomethingInRustboro, MSGBOX_DEFAULT
 	applywaitmovement LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, PetalburgWoods_Movement_DevonResearcherStartExit
 	msgbox PetalburgWoods_Text_ICantBeWastingTime, MSGBOX_DEFAULT
 	closemessage
 	return
 
-PetalburgWoods_EventScript_RemoveDevonResearcher:: @ 815CE69
+PetalburgWoods_EventScript_RemoveDevonResearcher::
 	removeobject LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE
 	setvar VAR_PETALBURG_WOODS_STATE, 1
 	releaseall
 	end
 
-PetalburgWoods_Movement_DevonResearcherLookAround:: @ 815CE73
+PetalburgWoods_Movement_DevonResearcherLookAround:
 	face_up
 	delay_16
 	face_right
@@ -108,7 +108,7 @@ PetalburgWoods_Movement_DevonResearcherLookAround:: @ 815CE73
 	delay_16
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherExitLeft:: @ 815CE80
+PetalburgWoods_Movement_DevonResearcherExitLeft:
 	walk_fast_right
 	walk_fast_up
 	walk_fast_up
@@ -119,14 +119,14 @@ PetalburgWoods_Movement_DevonResearcherExitLeft:: @ 815CE80
 	walk_fast_up
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherApproachPlayerLeft:: @ 815CE89
+PetalburgWoods_Movement_DevonResearcherApproachPlayerLeft:
 	delay_16
 	face_player
 	walk_down
 	walk_down
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherApproachPlayerRight:: @ 815CE8E
+PetalburgWoods_Movement_DevonResearcherApproachPlayerRight:
 	delay_16
 	face_player
 	walk_down
@@ -135,7 +135,7 @@ PetalburgWoods_Movement_DevonResearcherApproachPlayerRight:: @ 815CE8E
 	walk_in_place_faster_right
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherExitRight:: @ 815CE95
+PetalburgWoods_Movement_DevonResearcherExitRight:
 	walk_fast_left
 	walk_fast_up
 	walk_fast_up
@@ -146,7 +146,7 @@ PetalburgWoods_Movement_DevonResearcherExitRight:: @ 815CE95
 	walk_fast_up
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherFleeToPlayerLeft:: @ 815CE9E
+PetalburgWoods_Movement_DevonResearcherFleeToPlayerLeft:
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
@@ -154,13 +154,13 @@ PetalburgWoods_Movement_DevonResearcherFleeToPlayerLeft:: @ 815CE9E
 	walk_in_place_faster_up
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherFleeToPlayerRight:: @ 815CEA4
+PetalburgWoods_Movement_DevonResearcherFleeToPlayerRight:
 	walk_fast_down
 	walk_fast_right
 	walk_in_place_faster_up
 	step_end
 
-PetalburgWoods_Movement_DevonResearcherStartExit:: @ 815CEA8
+PetalburgWoods_Movement_DevonResearcherStartExit:
 	walk_in_place_faster_down
 	delay_16
 	delay_16
@@ -170,18 +170,18 @@ PetalburgWoods_Movement_DevonResearcherStartExit:: @ 815CEA8
 	face_up
 	step_end
 
-PetalburgWoods_Movement_GruntApproachResearcherLeft:: @ 815CEB0
+PetalburgWoods_Movement_GruntApproachResearcherLeft:
 	walk_fast_down
 	walk_fast_down
 	step_end
 
-PetalburgWoods_Movement_GruntBackOff:: @ 815CEB3
+PetalburgWoods_Movement_GruntBackOff:
 	lock_facing_direction
 	walk_up
 	unlock_facing_direction
 	step_end
 
-PetalburgWoods_Movement_GruntRunAway:: @ 815CEB7
+PetalburgWoods_Movement_GruntRunAway:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -191,32 +191,32 @@ PetalburgWoods_Movement_GruntRunAway:: @ 815CEB7
 	delay_16
 	step_end
 
-PetalburgWoods_Movement_GruntApproachResearcherRight:: @ 815CEBF
+PetalburgWoods_Movement_GruntApproachResearcherRight:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	step_end
 
-PetalburgWoods_Movement_GruntEntrance:: @ 815CEC3
+PetalburgWoods_Movement_GruntEntrance:
 	walk_down
 	walk_down
 	delay_16
 	delay_16
 	step_end
 
-PetalburgWoods_Movement_GruntApproachPlayer:: @ 815CEC8
+PetalburgWoods_Movement_GruntApproachPlayer:
 	walk_down
 	step_end
 
-PetalburgWoods_EventScript_Boy1:: @ 815CECA
+PetalburgWoods_EventScript_Boy1::
 	msgbox PetalburgWoods_Text_StayOutOfTallGrass, MSGBOX_NPC
 	end
 
-PetalburgWoods_EventScript_Boy2:: @ 815CED3
+PetalburgWoods_EventScript_Boy2::
 	msgbox PetalburgWoods_Text_HiddenItemsExplanation, MSGBOX_NPC
 	end
 
-PetalburgWoods_EventScript_Girl:: @ 815CEDC
+PetalburgWoods_EventScript_Girl::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_MIRACLE_SEED, PetalburgWoods_EventScript_ExplainMiracleSeed
@@ -227,32 +227,32 @@ PetalburgWoods_EventScript_Girl:: @ 815CEDC
 	release
 	end
 
-PetalburgWoods_EventScript_ExplainMiracleSeed:: @ 815CF0B
+PetalburgWoods_EventScript_ExplainMiracleSeed::
 	msgbox PetalburgWoods_Text_MiracleSeedExplanation, MSGBOX_DEFAULT
 	release
 	end
 
-PetalburgWoods_EventScript_Sign1:: @ 815CF15
+PetalburgWoods_EventScript_Sign1::
 	msgbox PetalburgWoods_Text_TrainerTipsExperience, MSGBOX_SIGN
 	end
 
-PetalburgWoods_EventScript_Sign2:: @ 815CF1E
+PetalburgWoods_EventScript_Sign2::
 	msgbox PetalburgWoods_Text_TrainerTipsPP, MSGBOX_SIGN
 	end
 
-PetalburgWoods_EventScript_Lyle:: @ 815CF27
+PetalburgWoods_EventScript_Lyle::
 	trainerbattle_single TRAINER_LYLE, PetalburgWoods_Text_GoBugPokemonTeam, PetalburgWoods_Text_ICouldntWin
 	msgbox PetalburgWoods_Text_ImOutOfPokeBalls, MSGBOX_AUTOCLOSE
 	end
 
-PetalburgWoods_EventScript_James:: @ 815CF3E
+PetalburgWoods_EventScript_James::
 	trainerbattle_single TRAINER_JAMES_1, PetalburgWoods_Text_InstantlyPopularWithBugPokemon, PetalburgWoods_Text_CantBePopularIfILose
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, PetalburgWoods_EventScript_JamesRematch
 	msgbox PetalburgWoods_Text_PeopleRespectYou, MSGBOX_AUTOCLOSE
 	end
 
-PetalburgWoods_EventScript_JamesRematch:: @ 815CF65
+PetalburgWoods_EventScript_JamesRematch::
 	trainerbattle_rematch TRAINER_JAMES_1, PetalburgWoods_Text_MyPokemonHaveGrown, PetalburgWoods_Text_CantBePopularIfLose
 	msgbox PetalburgWoods_Text_IveBeenTrainingHard, MSGBOX_AUTOCLOSE
 	end
