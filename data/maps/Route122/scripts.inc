@@ -1,2 +1,3 @@
-Route122_MapScripts:: @ 8151C52
+Route122_MapScripts::
 	.byte 0
+
