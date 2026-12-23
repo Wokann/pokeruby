@@ -2938,7 +2938,7 @@ extern const u16 gBattleInterface_BallStatusBarPal[];
 extern const u16 gBattleInterface_BallDisplayPal[];
 extern const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP];
 
-extern const u16 gNamingScreenMenu_Pal[][PLTT_SIZE_4BPP / sizeof(u16)];
+extern const u16 gNamingScreenMenu_Pal[6][PLTT_SIZE_4BPP / sizeof(u16)];
 extern const u8 gNamingScreenMenu_Gfx[];
 extern const u8 gNamingScreenBackground_Tilemap[];
 extern const u16 gNamingScreenKeyboardUpper_Tilemap[];

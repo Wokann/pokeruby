@@ -1497,7 +1497,7 @@ const u8 gNamingScreenMenu_Gfx[]                 = INCGFX_U8("graphics/naming_sc
 const u8 gNamingScreenMenu_Gfx[]                 = INCGFX_U8("graphics/naming_screen/menu.png", ".4bpp");
 #endif
 
-const u16 gNamingScreenMenu_Pal[][PLTT_SIZE_4BPP / sizeof(u16)] =
+const u16 gNamingScreenMenu_Pal[6][PLTT_SIZE_4BPP / sizeof(u16)] =
 {
     INCGFX_U16("graphics/naming_screen/menu.pal", ".gbapal"),
     INCGFX_U16("graphics/naming_screen/page_swap_lower.pal", ".gbapal"),
