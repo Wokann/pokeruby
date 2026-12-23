@@ -1,48 +1,48 @@
 #include "global.h"
+#include "battle.h"
+#include "battle_tower.h"
+#include "diploma.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "field_camera.h"
+#include "field_message_box.h"
+#include "field_player_avatar.h"
+#include "field_specials.h"
+#include "field_weather.h"
+#include "link.h"
 #include "list_menu.h"
 #include "load_save.h"
-#include "field_specials.h"
-#include "battle.h"
-#include "diploma.h"
-#include "fieldmap.h"
-#include "event_data.h"
-#include "battle_tower.h"
-#include "event_object_movement.h"
-#include "region_map.h"
-#include "field_message_box.h"
-#include "field_camera.h"
-#include "field_player_avatar.h"
 #include "main.h"
-#include "constants/maps.h"
-#include "overworld.h"
-#include "script.h"
-#include "constants/songs.h"
-#include "string_util.h"
-#include "strings.h"
-#include "pokeblock.h"
-#include "text.h"
-#include "wallclock.h"
-#include "tv.h"
-#include "rtc.h"
-#include "link.h"
-#include "sound.h"
 #include "menu.h"
-#include "starter_choose.h"
 #include "menu_helpers.h"
-#include "field_weather.h"
+#include "overworld.h"
+#include "pokeblock.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
 #include "random.h"
+#include "region_map.h"
+#include "rtc.h"
+#include "script.h"
+#include "sound.h"
+#include "starter_choose.h"
+#include "string_util.h"
+#include "strings.h"
+#include "text.h"
+#include "tv.h"
+#include "wallclock.h"
 #include "constants/abilities.h"
-#include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
-#include "constants/metatile_labels.h"
+#include "constants/event_object_movement.h"
+#include "constants/field_specials.h"
+#include "constants/maps.h"
+#include "constants/script_menu.h"
+#include "constants/slot_machine.h"
+#include "constants/songs.h"
 #include "constants/moves.h"
 #include "constants/species.h"
 #include "constants/weather.h"
-#include "constants/field_specials.h"
-#include "constants/script_menu.h"
-#include "constants/slot_machine.h"
+#include "constants/metatile_labels.h"
 #include "constants/tv.h"
 
 struct ElevatorMenu
@@ -53,6 +53,21 @@ struct ElevatorMenu
     u8 unused;
 };
 
+EWRAM_DATA bool8 gBikeCyclingChallenge = FALSE;
+EWRAM_DATA u8 gBikeCollisions = 0;
+static EWRAM_DATA u32 sBikeCyclingTimer = 0;
+static EWRAM_DATA u8 sSlidingDoorNextFrameCounter = 0;
+static EWRAM_DATA u8 sSlidingDoorFrame = 0;
+static EWRAM_DATA u8 sScrollableMultichoice_NumItems = 0;
+static EWRAM_DATA u8 sScrollableMultichoice_ItemIndex = 0;
+static EWRAM_DATA u8 sScrollableMultichoice_ScrollArrowFlags = 0;
+
+static struct ElevatorMenu sElevatorMenuItems[20];
+
+void TryLoseFansFromPlayTime(void);
+void SetPlayerGotFirstFans(void);
+u16 GetNumFansOfPlayerInTrainerFanClub(void);
+
 static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions);
 static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId);
 static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId);
@@ -62,6 +77,8 @@ static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy);
 static void PCTurnOffEffect(void);
 static void Task_LotteryCornerComputerEffect(u8 taskId);
 static void LotteryCornerComputerEffect(struct Task *task);
+static void Task_ShakeCamera(u8 taskId);
+static void StopCameraShake(u8 taskId);
 static void ShowElevatorMenu(void);
 void ShowDeptStoreElevatorFloorSelect(void);
 void Task_HandleElevatorMenuInput(u8 taskId);
@@ -80,25 +97,9 @@ void Task_HandleGlassWorkshopMenuInput(u8 taskId);
 bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput);
 void CreateGlassWorkshopBottomArrow(void);
 void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems);
-static void Task_ShakeCamera(u8 taskId);
-static void StopCameraShake(u8 taskId);
 static bool8 DidPlayerGetFirstFans(void);
-void TryLoseFansFromPlayTime(void);
-void SetPlayerGotFirstFans(void);
 static void SetInitialFansOfPlayer(void);
-u16 GetNumFansOfPlayerInTrainerFanClub(void);
 void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
-
-EWRAM_DATA bool8 gBikeCyclingChallenge = FALSE;
-EWRAM_DATA u8 gBikeCollisions = 0;
-static EWRAM_DATA u32 sBikeCyclingTimer = 0;
-static EWRAM_DATA u8 sSlidingDoorNextFrameCounter = 0;
-static EWRAM_DATA u8 sSlidingDoorFrame = 0;
-static EWRAM_DATA u8 sScrollableMultichoice_NumItems = 0;
-static EWRAM_DATA u8 sScrollableMultichoice_ItemIndex = 0;
-static EWRAM_DATA u8 sScrollableMultichoice_ScrollArrowFlags = 0;
-
-static struct ElevatorMenu sElevatorMenuItems[20];
 
 void Special_ShowDiploma(void)
 {
@@ -140,7 +141,7 @@ static void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
 {
     u8 result;
 
-    if (numBikeCollisions <= 99)
+    if (numBikeCollisions < 100)
     {
         ConvertIntToDecimalStringN(gStringVar1, numBikeCollisions, STR_CONV_MODE_LEFT_ALIGN, 2);
         StringAppend(gStringVar1, gText_SpaceTimes);
@@ -164,59 +165,40 @@ static void DetermineCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
 
     result = 0;
     if (numBikeCollisions == 0)
-    {
         result = 5;
-    }
     else if (numBikeCollisions < 4)
-    {
         result = 4;
-    }
     else if (numBikeCollisions < 10)
-    {
         result = 3;
-    }
     else if (numBikeCollisions < 20)
-    {
         result = 2;
-    }
     else if (numBikeCollisions < 100)
-    {
         result = 1;
-    }
 
     if (numFrames / 60 <= 10)
-    {
         result += 5;
-    }
     else if (numFrames / 60 <= 15)
-    {
         result += 4;
-    }
     else if (numFrames / 60 <= 20)
-    {
         result += 3;
-    }
     else if (numFrames / 60 <= 40)
-    {
         result += 2;
-    }
     else if (numFrames / 60 < 60)
-    {
         result += 1;
-    }
-
 
     gSpecialVar_Result = result;
 }
 
-void FinishCyclingRoadChallenge(void) {
+void FinishCyclingRoadChallenge(void)
+{
     const u32 numFrames = gMain.vblankCounter1 - sBikeCyclingTimer;
 
     DetermineCyclingRoadResults(numFrames, gBikeCollisions);
     RecordCyclingRoadResults(numFrames, gBikeCollisions);
 }
 
-static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions) {
+static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)
+{
     u16 low = VarGet(VAR_CYCLING_ROAD_RECORD_TIME_L);
     u16 high = VarGet(VAR_CYCLING_ROAD_RECORD_TIME_H);
     u32 framesRecord = low + (high << 16);
@@ -229,25 +211,23 @@ static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions) {
     }
 }
 
-u16 GetRecordedCyclingRoadResults(void) {
+u16 GetRecordedCyclingRoadResults(void)
+{
     u16 low = VarGet(VAR_CYCLING_ROAD_RECORD_TIME_L);
     u16 high = VarGet(VAR_CYCLING_ROAD_RECORD_TIME_H);
     u32 framesRecord = low + (high << 16);
 
     if (framesRecord == 0)
-    {
         return FALSE;
-    }
 
     DetermineCyclingRoadResults(framesRecord, VarGet(VAR_CYCLING_ROAD_RECORD_COLLISIONS));
     return TRUE;
 }
 
-void UpdateCyclingRoadState(void) {
+void UpdateCyclingRoadState(void)
+{
     if (gLastUsedWarp.mapNum == MAP_NUM(MAP_ROUTE110_SEASIDE_CYCLING_ROAD_NORTH_ENTRANCE) && gLastUsedWarp.mapGroup == MAP_GROUP(MAP_ROUTE110_SEASIDE_CYCLING_ROAD_NORTH_ENTRANCE))
-    {
         return;
-    }
 
     if (VarGet(VAR_CYCLING_CHALLENGE_STATE) == 2 || VarGet(VAR_CYCLING_CHALLENGE_STATE) == 3)
     {
@@ -267,12 +247,12 @@ void ResetSSTidalFlag(void)
     FlagClear(FLAG_SYS_CRUISE_MODE);
 }
 
+// Returns TRUE if the Cruise is over
 bool32 CountSSTidalStep(u16 delta)
 {
-    if (!FlagGet(FLAG_SYS_CRUISE_MODE) || (*GetVarPointer(VAR_CRUISE_STEP_COUNT) += delta) <= SS_TIDAL_MAX_STEPS - 1)
-    {
+    if (!FlagGet(FLAG_SYS_CRUISE_MODE) || (*GetVarPointer(VAR_CRUISE_STEP_COUNT) += delta) < SS_TIDAL_MAX_STEPS)
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -281,51 +261,52 @@ u8 GetSSTidalLocation(s8 *mapGroup, s8 *mapNum, s16 *x, s16 *y)
     u16 *varCruiseStepCount = GetVarPointer(VAR_CRUISE_STEP_COUNT);
     switch (*GetVarPointer(VAR_SS_TIDAL_STATE))
     {
-        case SS_TIDAL_BOARD_SLATEPORT:
-        case SS_TIDAL_LAND_SLATEPORT:
-            return SS_TIDAL_LOCATION_SLATEPORT;
-        case SS_TIDAL_HALFWAY_LILYCOVE:
-        case SS_TIDAL_EXIT_CURRENTS_RIGHT:
-            return SS_TIDAL_LOCATION_ROUTE131;
-        case SS_TIDAL_LAND_LILYCOVE:
-        case SS_TIDAL_BOARD_LILYCOVE:
-            return SS_TIDAL_LOCATION_LILYCOVE;
-        case SS_TIDAL_DEPART_LILYCOVE:
-        case SS_TIDAL_EXIT_CURRENTS_LEFT:
-            return SS_TIDAL_LOCATION_ROUTE124;
-        case SS_TIDAL_DEPART_SLATEPORT:
-            if (*varCruiseStepCount < 60)
-            {
-                *mapNum = MAP_NUM(MAP_ROUTE134);
-                *x = *varCruiseStepCount + 19;
-            }
-            else if (*varCruiseStepCount < 140)
-            {
-                *mapNum = MAP_NUM(MAP_ROUTE133);
-                *x = *varCruiseStepCount - 60;
-            }
-            else
-            {
-                *mapNum = MAP_NUM(MAP_ROUTE132);
-                *x = *varCruiseStepCount - 140;
-            }
-            break;
-        case SS_TIDAL_HALFWAY_SLATEPORT:
-            if (*varCruiseStepCount < 66)
-            {
-                *mapNum = MAP_NUM(MAP_ROUTE132);
-                *x = 65 - *varCruiseStepCount;
-            }
-            else if (*varCruiseStepCount < 146) {
-                *mapNum = MAP_NUM(MAP_ROUTE133);
-                *x = 145 - *varCruiseStepCount;
-            }
-            else
-            {
-                *mapNum = MAP_NUM(MAP_ROUTE134);
-                *x = 224 - *varCruiseStepCount;
-            }
-            break;
+    case SS_TIDAL_BOARD_SLATEPORT:
+    case SS_TIDAL_LAND_SLATEPORT:
+        return SS_TIDAL_LOCATION_SLATEPORT;
+    case SS_TIDAL_HALFWAY_LILYCOVE:
+    case SS_TIDAL_EXIT_CURRENTS_RIGHT:
+        return SS_TIDAL_LOCATION_ROUTE131;
+    case SS_TIDAL_LAND_LILYCOVE:
+    case SS_TIDAL_BOARD_LILYCOVE:
+        return SS_TIDAL_LOCATION_LILYCOVE;
+    case SS_TIDAL_DEPART_LILYCOVE:
+    case SS_TIDAL_EXIT_CURRENTS_LEFT:
+        return SS_TIDAL_LOCATION_ROUTE124;
+    case SS_TIDAL_DEPART_SLATEPORT:
+        if (*varCruiseStepCount < 60)
+        {
+            *mapNum = MAP_NUM(MAP_ROUTE134);
+            *x = *varCruiseStepCount + 19;
+        }
+        else if (*varCruiseStepCount < 140)
+        {
+            *mapNum = MAP_NUM(MAP_ROUTE133);
+            *x = *varCruiseStepCount - 60;
+        }
+        else
+        {
+            *mapNum = MAP_NUM(MAP_ROUTE132);
+            *x = *varCruiseStepCount - 140;
+        }
+        break;
+    case SS_TIDAL_HALFWAY_SLATEPORT:
+        if (*varCruiseStepCount < 66)
+        {
+            *mapNum = MAP_NUM(MAP_ROUTE132);
+            *x = 65 - *varCruiseStepCount;
+        }
+        else if (*varCruiseStepCount < 146)
+        {
+            *mapNum = MAP_NUM(MAP_ROUTE133);
+            *x = 145 - *varCruiseStepCount;
+        }
+        else
+        {
+            *mapNum = MAP_NUM(MAP_ROUTE134);
+            *x = 224 - *varCruiseStepCount;
+        }
+        break;
     }
     *mapGroup = MAP_GROUP(MAP_ROUTE132);
     *y = 20;
@@ -338,7 +319,7 @@ u8 GetLinkPartnerNames(void)
     u8 j = 0;
     u8 myLinkPlayerNumber = GetSavedMultiplayerId();
     u8 nLinkPlayers = GetSavedPlayerCount();
-    for (i=0; i<nLinkPlayers; i++)
+    for (i = 0; i < nLinkPlayers; i++)
     {
         if (myLinkPlayerNumber != i)
         {
@@ -358,7 +339,7 @@ void SpawnLinkPartnerObjectEvent(void)
         MOVEMENT_TYPE_FACE_UP,
         MOVEMENT_TYPE_FACE_LEFT,
         MOVEMENT_TYPE_FACE_DOWN,
-        MOVEMENT_TYPE_FACE_RIGHT,
+        MOVEMENT_TYPE_FACE_RIGHT
     };
     s8 coordOffsets[][2] = {
         { 0,  1},
@@ -375,26 +356,26 @@ void SpawnLinkPartnerObjectEvent(void)
     playerFacingDirection = GetPlayerFacingDirection();
     switch (playerFacingDirection)
     {
-        case DIR_WEST:
-            j = 2;
-            x = gSaveBlock1.pos.x - 1;
-            y = gSaveBlock1.pos.y;
-            break;
-        case DIR_NORTH:
-            j = 1;
-            x = gSaveBlock1.pos.x;
-            y = gSaveBlock1.pos.y - 1;
-            break;
-        case DIR_EAST:
-            x = gSaveBlock1.pos.x + 1;
-            y = gSaveBlock1.pos.y;
-            break;
-        case DIR_SOUTH:
-            j = 3;
-            x = gSaveBlock1.pos.x;
-            y = gSaveBlock1.pos.y + 1;
+    case DIR_WEST:
+        j = 2;
+        x = gSaveBlock1.pos.x - 1;
+        y = gSaveBlock1.pos.y;
+        break;
+    case DIR_NORTH:
+        j = 1;
+        x = gSaveBlock1.pos.x;
+        y = gSaveBlock1.pos.y - 1;
+        break;
+    case DIR_EAST:
+        x = gSaveBlock1.pos.x + 1;
+        y = gSaveBlock1.pos.y;
+        break;
+    case DIR_SOUTH:
+        j = 3;
+        x = gSaveBlock1.pos.x;
+        y = gSaveBlock1.pos.y + 1;
     }
-    for (i=0; i<gSpecialVar_0x8004; i++)
+    for (i = 0; i < gSpecialVar_0x8004; i++)
     {
         if (myLinkPlayerNumber != i)
         {
@@ -402,131 +383,126 @@ void SpawnLinkPartnerObjectEvent(void)
             SpawnSpecialObjectEventParameterized(rivalAvatarGraphicsId, facingDirectionMovementTypes[j], LOCALID_BERRY_BLENDER_PLAYER_END - i, coordOffsets[j][0] + x + MAP_OFFSET, coordOffsets[j][1] + y + MAP_OFFSET, 0);
             j++;
             if (j == MAX_LINK_PLAYERS)
-            {
                 j = 0;
-            }
         }
     }
 }
 
-static const struct UCoords8 sMauvilleGymSwitchCoords[3] = {
-    {0 + MAP_OFFSET,  9 + MAP_OFFSET},
-    {8 + MAP_OFFSET, 11 + MAP_OFFSET},
-    {4 + MAP_OFFSET, 15 + MAP_OFFSET}
+static const struct UCoords8 sMauvilleGymSwitchCoords[3] =
+{
+    { 0 + MAP_OFFSET,  9 + MAP_OFFSET},
+    { 8 + MAP_OFFSET, 11 + MAP_OFFSET},
+    { 4 + MAP_OFFSET, 15 + MAP_OFFSET}
 };
 
+// Presses the stepped-on switch and raises the rest
 void MauvilleGymPressSwitch(void)
 {
     u8 i;
     for (i = 0; i < ARRAY_COUNT(sMauvilleGymSwitchCoords); i++)
     {
         if (i == gSpecialVar_0x8004)
-        {
             MapGridSetMetatileIdAt(sMauvilleGymSwitchCoords[i].x, sMauvilleGymSwitchCoords[i].y, METATILE_ID(MauvilleGym, PressedSwitch));
-        }
         else
-        {
             MapGridSetMetatileIdAt(sMauvilleGymSwitchCoords[i].x, sMauvilleGymSwitchCoords[i].y, METATILE_ID(MauvilleGym, RaisedSwitch));
-        }
     }
 }
 
+// Sets the gym barriers back to the default state; their alt state is handled by MauvilleCity_Gym_EventScript_SetAltBarriers
 void MauvilleGymSetDefaultBarriers(void)
 {
     int x, y;
+    // All switches/barriers are within these coord ranges
     for (y = 5 + MAP_OFFSET; y < 17 + MAP_OFFSET; y++)
     {
         for (x = 0 + MAP_OFFSET; x < 9 + MAP_OFFSET; x++)
         {
             switch (MapGridGetMetatileIdAt(x, y))
             {
-                case METATILE_ID(MauvilleGym, GreenBeamH1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH1_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH2_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH3_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH3_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH4_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH4_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH1_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH1_On));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH2_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH2_On));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH3_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH3_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH4_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH4_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH1_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH2_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH3_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH3_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH4_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH4_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH1_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH1_On));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH2_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH2_On));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH3_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH3_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH4_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH4_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamV1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamV2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, FloorTile));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamV1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_Off) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamV2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, FloorTile));
-                    break;
-                case METATILE_ID(MauvilleGym, PoleBottom_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamV1_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, FloorTile):
-                    if (MapGridGetMetatileIdAt(x, y - 1) == METATILE_ID(MauvilleGym, GreenBeamV1_On))
-                    {
-                        MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamV2_On) | MAPGRID_COLLISION_MASK);
-                    }
-                    else
-                    {
-                        MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamV2_On) | MAPGRID_COLLISION_MASK);
-                    }
-                    break;
-                case METATILE_ID(MauvilleGym, PoleBottom_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamV1_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, PoleTop_Off):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleTop_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, PoleTop_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleTop_Off));
-                    break;
+            case METATILE_ID(MauvilleGym, GreenBeamH1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH1_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH2_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH3_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH3_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH4_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH4_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH1_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH1_On));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH2_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH2_On));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH3_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH3_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH4_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH4_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH1_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH2_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH3_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH3_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH4_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH4_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH1_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH1_On));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH2_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH2_On));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH3_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH3_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH4_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH4_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamV1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamV2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, FloorTile));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamV1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_Off) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamV2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, FloorTile));
+                break;
+            case METATILE_ID(MauvilleGym, PoleBottom_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamV1_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, FloorTile):
+                if (MapGridGetMetatileIdAt(x, y - 1) == METATILE_ID(MauvilleGym, GreenBeamV1_On))
+                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamV2_On) | MAPGRID_IMPASSABLE);
+                else
+                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamV2_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, PoleBottom_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamV1_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, PoleTop_Off):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleTop_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, PoleTop_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleTop_Off));
+                break;
             }
         }
     }
 }
 
+// Presses all switches and deactivates all beams.
 void MauvilleGymDeactivatePuzzle(void)
 {
     int i, x, y;
@@ -542,43 +518,43 @@ void MauvilleGymDeactivatePuzzle(void)
         {
             switch (MapGridGetMetatileIdAt(x, y))
             {
-                case METATILE_ID(MauvilleGym, GreenBeamH1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH1_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH2_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH3_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH3_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamH4_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH4_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH1_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH2_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH3_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH3_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamH4_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH4_Off));
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamV1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_On) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, RedBeamV1_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_Off) | MAPGRID_COLLISION_MASK);
-                    break;
-                case METATILE_ID(MauvilleGym, GreenBeamV2_On):
-                case METATILE_ID(MauvilleGym, RedBeamV2_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, FloorTile));
-                    break;
-                case METATILE_ID(MauvilleGym, PoleTop_On):
-                    MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleTop_Off));
-                    break;
+            case METATILE_ID(MauvilleGym, GreenBeamH1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH1_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH2_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH3_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH3_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamH4_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, GreenBeamH4_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH1_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH2_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH3_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH3_Off));
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamH4_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, RedBeamH4_Off));
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamV1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_On) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, RedBeamV1_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleBottom_Off) | MAPGRID_IMPASSABLE);
+                break;
+            case METATILE_ID(MauvilleGym, GreenBeamV2_On):
+            case METATILE_ID(MauvilleGym, RedBeamV2_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, FloorTile));
+                break;
+            case METATILE_ID(MauvilleGym, PoleTop_On):
+                MapGridSetMetatileIdAt(x, y, METATILE_ID(MauvilleGym, PoleTop_Off));
+                break;
             }
         }
     }
@@ -628,62 +604,60 @@ static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
     u8 nDoors = 0;
     switch (roomNumber)
     {
-        case 1:
-            nDoors = 2;
-            doorCoordsX[0] = 1;
-            doorCoordsX[1] = 7;
-            doorCoordsY[0] = 0x68;
-            doorCoordsY[1] = 0x68;
-            break;
-        case 2:
-            nDoors = 2;
-            doorCoordsX[0] = 1;
-            doorCoordsX[1] = 7;
-            doorCoordsY[0] = 0x4e;
-            doorCoordsY[1] = 0x4e;
-            break;
-        case 3:
-            nDoors = 2;
-            doorCoordsX[0] = 1;
-            doorCoordsX[1] = 7;
-            doorCoordsY[0] = 0x5b;
-            doorCoordsY[1] = 0x5b;
-            break;
-        case 4:
-            nDoors = 1;
-            doorCoordsX[0] = 7;
-            doorCoordsY[0] = 0x27;
-            break;
-        case 5:
-            nDoors = 2;
-            doorCoordsX[0] = 1;
-            doorCoordsX[1] = 7;
-            doorCoordsY[0] = 0x34;
-            doorCoordsY[1] = 0x34;
-            break;
-        case 6:
-            nDoors = 1;
-            doorCoordsX[0] = 1;
-            doorCoordsY[0] = 0x41;
-            break;
-        case 7:
-            nDoors = 1;
-            doorCoordsX[0] = 7;
-            doorCoordsY[0] = 0xd;
-            break;
-        case 8:
-            nDoors = 1;
-            doorCoordsX[0] = 1;
-            doorCoordsY[0] = 0x1a;
-            break;
+    case 1:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 104;
+        doorCoordsY[1] = 104;
+        break;
+    case 2:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 78;
+        doorCoordsY[1] = 78;
+        break;
+    case 3:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 91;
+        doorCoordsY[1] = 91;
+        break;
+    case 4:
+        nDoors = 1;
+        doorCoordsX[0] = 7;
+        doorCoordsY[0] = 39;
+        break;
+    case 5:
+        nDoors = 2;
+        doorCoordsX[0] = 1;
+        doorCoordsX[1] = 7;
+        doorCoordsY[0] = 52;
+        doorCoordsY[1] = 52;
+        break;
+    case 6:
+        nDoors = 1;
+        doorCoordsX[0] = 1;
+        doorCoordsY[0] = 65;
+        break;
+    case 7:
+        nDoors = 1;
+        doorCoordsX[0] = 7;
+        doorCoordsY[0] = 13;
+        break;
+    case 8:
+        nDoors = 1;
+        doorCoordsX[0] = 1;
+        doorCoordsY[0] = 26;
+        break;
     }
-
     for (i = 0; i < nDoors; i++)
     {
-        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET, metatileId | MAPGRID_COLLISION_MASK);
-        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET + 1, (metatileId + METATILE_ROW_WIDTH) | MAPGRID_COLLISION_MASK);
+        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
+        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET + 1, (metatileId + METATILE_ROW_WIDTH) | MAPGRID_IMPASSABLE);
     }
-
     DrawWholeMapView();
 }
 
@@ -711,25 +685,17 @@ u8 GetPlayerTrainerIdOnesDigit(void)
 void GetPlayerBigGuyGirlString(void)
 {
     if (gSaveBlock2.playerGender == MALE)
-    {
         StringCopy(gStringVar1, gText_BigGuy);
-    }
     else
-    {
         StringCopy(gStringVar1, gText_BigGirl);
-    }
 }
 
 void GetRivalSonDaughterString(void)
 {
     if (gSaveBlock2.playerGender == MALE)
-    {
         StringCopy(gStringVar1, gText_Daughter);
-    }
     else
-    {
         StringCopy(gStringVar1, gText_Son);
-    }
 }
 
 u8 GetBattleOutcome(void)
@@ -740,13 +706,9 @@ u8 GetBattleOutcome(void)
 void CableCarWarp(void)
 {
     if (gSpecialVar_0x8004 != 0)
-    {
         SetWarpDestination(MAP_GROUP(MAP_ROUTE112_CABLE_CAR_STATION), MAP_NUM(MAP_ROUTE112_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
-    }
     else
-    {
         SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY_CABLE_CAR_STATION), MAP_NUM(MAP_MT_CHIMNEY_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
-    }
 }
 
 void SetHiddenItemFlag(void)
@@ -758,9 +720,8 @@ u16 GetWeekCount(void)
 {
     u16 weekCount = gLocalTime.days / 7;
     if (weekCount > 9999)
-    {
         weekCount = 9999;
-    }
+
     return weekCount;
 }
 
@@ -768,29 +729,18 @@ u8 GetLeadMonFriendshipScore(void)
 {
     struct Pokemon *pokemon = &gPlayerParty[GetLeadMonIndex()];
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) == MAX_FRIENDSHIP)
-    {
         return FRIENDSHIP_MAX;
-    }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 200)
-    {
         return FRIENDSHIP_200_TO_254;
-    }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 150)
-    {
         return FRIENDSHIP_150_TO_199;
-    }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 100)
-    {
         return FRIENDSHIP_100_TO_149;
-    }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 50)
-    {
         return FRIENDSHIP_50_TO_99;
-    }
     if (GetMonData(pokemon, MON_DATA_FRIENDSHIP) >= 1)
-    {
         return FRIENDSHIP_1_TO_49;
-    }
+
     return FRIENDSHIP_NONE;
 }
 
@@ -804,12 +754,13 @@ void FieldShowRegionMap(void)
     SetMainCallback2(CB2_FieldShowRegionMap);
 }
 
-#define tPaused data[0]
-#define tTaskId data[1]
+#define tPaused       data[0]
+#define tTaskId       data[1]
 #define tFlickerCount data[2]
-#define tTimer data[3]
-#define tIsScreenOn data[4]
+#define tTimer        data[3]
+#define tIsScreenOn   data[4]
 
+// For this special, gSpecialVar_0x8004 is expected to be some PC_LOCATION_* value.
 void DoPCTurnOnEffect(void)
 {
     if (FuncIsActiveTask(Task_PCTurnOnEffect) != TRUE)
@@ -826,10 +777,8 @@ void DoPCTurnOnEffect(void)
 static void Task_PCTurnOnEffect(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    if (task->tPaused == FALSE)
-    {
+    if (!task->tPaused)
         PCTurnOnEffect(task);
-    }
 }
 
 static void PCTurnOnEffect(struct Task *task)
@@ -840,82 +789,11 @@ static void PCTurnOnEffect(struct Task *task)
     if (task->tTimer == 6)
     {
         task->tTimer = 0;
+
+        // Get where the PC should be, depending on where the player is looking.
         playerDirection = GetPlayerFacingDirection();
         switch (playerDirection)
         {
-            case DIR_NORTH:
-                dx = 0;
-                dy = -1;
-                break;
-            case DIR_WEST:
-                dx = -1;
-                dy = -1;
-                break;
-            case DIR_EAST:
-                dx = 1;
-                dy = -1;
-                break;
-        }
-        PCTurnOnEffect_SetMetatile(task->tIsScreenOn, dx, dy);
-        DrawWholeMapView();
-        task->tIsScreenOn ^= 1;
-        if ((++task->tFlickerCount) == 5)
-        {
-            DestroyTask(task->tTaskId);
-        }
-    }
-    task->tTimer++;
-}
-
-static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy)
-{
-    u16 metatileId = 0;
-    if (isScreenOn != 0)
-    {
-        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-        {
-            metatileId = METATILE_ID(Building, PC_Off);
-        }
-        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-        {
-            metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_Off);
-        }
-        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-        {
-            metatileId = METATILE_ID(BrendansMaysHouse, MayPC_Off);
-        }
-    }
-    else
-    {
-        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-        {
-            metatileId = METATILE_ID(Building, PC_On);
-        }
-        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-        {
-            metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_On);
-        }
-        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-        {
-            metatileId = METATILE_ID(BrendansMaysHouse, MayPC_On);
-        }
-    }
-    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + MAP_OFFSET, gSaveBlock1.pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_COLLISION_MASK);
-}
-
-void DoPCTurnOffEffect(void)
-{
-    PCTurnOffEffect();
-}
-
-static void PCTurnOffEffect(void)
-{
-    s8 dx = 0;
-    s8 dy = 0;
-    u16 metatileId = 0;
-    u8 playerDirection = GetPlayerFacingDirection();
-    switch (playerDirection)
-    {
         case DIR_NORTH:
             dx = 0;
             dy = -1;
@@ -928,20 +806,85 @@ static void PCTurnOffEffect(void)
             dx = 1;
             dy = -1;
             break;
+        }
+
+        // Update map
+        PCTurnOnEffect_SetMetatile(task->tIsScreenOn, dx, dy);
+        DrawWholeMapView();
+
+        // Screen flickers 5 times. Odd number and starting with the
+        // screen off means the animation ends with the screen on.
+        task->tIsScreenOn ^= 1;
+        if (++task->tFlickerCount == 5)
+            DestroyTask(task->tTaskId);
     }
+    task->tTimer++;
+}
+
+static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy)
+{
+    u16 metatileId = 0;
+    if (isScreenOn)
+    {
+        // Screen is on, set it off
+        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
+            metatileId = METATILE_ID(Building, PC_Off);
+        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
+            metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_Off);
+        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
+            metatileId = METATILE_ID(BrendansMaysHouse, MayPC_Off);
+    }
+    else
+    {
+        // Screen is off, set it on
+        if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
+            metatileId = METATILE_ID(Building, PC_On);
+        else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
+            metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_On);
+        else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
+            metatileId = METATILE_ID(BrendansMaysHouse, MayPC_On);
+    }
+    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + MAP_OFFSET, gSaveBlock1.pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
+}
+
+// For this special, gSpecialVar_0x8004 is expected to be some PC_LOCATION_* value.
+void DoPCTurnOffEffect(void)
+{
+    PCTurnOffEffect();
+}
+
+static void PCTurnOffEffect(void)
+{
+    s8 dx = 0;
+    s8 dy = 0;
+    u16 metatileId = 0;
+
+    // Get where the PC should be, depending on where the player is looking.
+    u8 playerDirection = GetPlayerFacingDirection();
+    switch (playerDirection)
+    {
+    case DIR_NORTH:
+        dx = 0;
+        dy = -1;
+        break;
+    case DIR_WEST:
+        dx = -1;
+        dy = -1;
+        break;
+    case DIR_EAST:
+        dx = 1;
+        dy = -1;
+        break;
+    }
+
     if (gSpecialVar_0x8004 == PC_LOCATION_OTHER)
-    {
         metatileId = METATILE_ID(Building, PC_Off);
-    }
     else if (gSpecialVar_0x8004 == PC_LOCATION_BRENDANS_HOUSE)
-    {
         metatileId = METATILE_ID(BrendansMaysHouse, BrendanPC_Off);
-    }
     else if (gSpecialVar_0x8004 == PC_LOCATION_MAYS_HOUSE)
-    {
         metatileId = METATILE_ID(BrendansMaysHouse, MayPC_Off);
-    }
-    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + MAP_OFFSET, gSaveBlock1.pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_COLLISION_MASK);
+
+    MapGridSetMetatileIdAt(gSaveBlock1.pos.x + dx + MAP_OFFSET, gSaveBlock1.pos.y + dy + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
     DrawWholeMapView();
 }
 
@@ -961,10 +904,8 @@ void DoLotteryCornerComputerEffect(void)
 static void Task_LotteryCornerComputerEffect(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    if (task->tPaused == FALSE)
-    {
+    if (!task->tPaused)
         LotteryCornerComputerEffect(task);
-    }
 }
 
 static void LotteryCornerComputerEffect(struct Task *task)
@@ -972,30 +913,33 @@ static void LotteryCornerComputerEffect(struct Task *task)
     if (task->tTimer == 6)
     {
         task->tTimer = 0;
-        if (task->tIsScreenOn != 0)
+        if (task->tIsScreenOn)
         {
-            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_COLLISION_MASK);
+            // Screen is on, set it off
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_IMPASSABLE);
         }
         else
         {
-            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Flash) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Flash) | MAPGRID_COLLISION_MASK);
+            // Screen is off, set it on
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Flash) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Flash) | MAPGRID_IMPASSABLE);
         }
         DrawWholeMapView();
+
+        // Screen flickers 5 times. Odd number and starting with the
+        // screen off means the animation ends with the screen on.
         task->tIsScreenOn ^= 1;
-        if ((++task->tFlickerCount) == 5)
-        {
+        if (++task->tFlickerCount == 5)
             DestroyTask(task->tTaskId);
-        }
     }
     task->tTimer++;
 }
 
 void EndLotteryCornerComputerEffect(void)
 {
-    MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_COLLISION_MASK);
-    MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_COLLISION_MASK);
+    MapGridSetMetatileIdAt(11 + MAP_OFFSET, 1 + MAP_OFFSET, METATILE_ID(Shop, Laptop1_Normal) | MAPGRID_IMPASSABLE);
+    MapGridSetMetatileIdAt(11 + MAP_OFFSET, 2 + MAP_OFFSET, METATILE_ID(Shop, Laptop2_Normal) | MAPGRID_IMPASSABLE);
     DrawWholeMapView();
 }
 
@@ -1030,27 +974,27 @@ void SetDeptStoreFloor(void)
     u8 deptStoreFloor;
     switch (gSaveBlock1.dynamicWarp.mapNum)
     {
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F):
-            deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
-            break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_2F):
-            deptStoreFloor = DEPT_STORE_FLOORNUM_2F;
-            break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_3F):
-            deptStoreFloor = DEPT_STORE_FLOORNUM_3F;
-            break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F):
-            deptStoreFloor = DEPT_STORE_FLOORNUM_4F;
-            break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_5F):
-            deptStoreFloor = DEPT_STORE_FLOORNUM_5F;
-            break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP):
-            deptStoreFloor = DEPT_STORE_FLOORNUM_ROOFTOP;
-            break;
-        default:
-            deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
-            break;
+    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F):
+        deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
+        break;
+    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_2F):
+        deptStoreFloor = DEPT_STORE_FLOORNUM_2F;
+        break;
+    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_3F):
+        deptStoreFloor = DEPT_STORE_FLOORNUM_3F;
+        break;
+    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F):
+        deptStoreFloor = DEPT_STORE_FLOORNUM_4F;
+        break;
+    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_5F):
+        deptStoreFloor = DEPT_STORE_FLOORNUM_5F;
+        break;
+    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP):
+        deptStoreFloor = DEPT_STORE_FLOORNUM_ROOFTOP;
+        break;
+    default:
+        deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
+        break;
     }
     VarSet(VAR_DEPT_STORE_FLOOR, deptStoreFloor);
 }
@@ -1257,11 +1201,11 @@ void MoveElevator(void)
 void Task_MoveElevator(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    task->tTimer ++;
+    task->tTimer++;
     if (task->tTimer % task->tDelay == 0)
     {
         task->tTimer = 0;
-        task->tMoveCounter ++;
+        task->tMoveCounter++;
         if (task->tPanPaused == FALSE)
         {
             task->tVerticalPan = -task->tVerticalPan;
@@ -1337,33 +1281,33 @@ void UpdateElevatorWindowLights(struct Task *task)
         task->tTimer = 0;
         if (task->tLightFrame != 0)
         {
-            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, METATILE_BattleTower_Elevator_Top0 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET, METATILE_BattleTower_Elevator_Top2 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid0 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid2 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom0 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom2 | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, METATILE_BattleTower_Elevator_Top0 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET, METATILE_BattleTower_Elevator_Top1 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET, METATILE_BattleTower_Elevator_Top2 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid0 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid1 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 1, METATILE_BattleTower_Elevator_Mid2 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom0 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom1 | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, METATILE_BattleTower_Elevator_Bottom2 | MAPGRID_IMPASSABLE);
         }
         else
         {
-            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top0 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top2 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid0 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid2 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom0 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_COLLISION_MASK);
-            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom2 + 3) | MAPGRID_COLLISION_MASK);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top0 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top1 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET, (METATILE_BattleTower_Elevator_Top2 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid0 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid1 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 1, (METATILE_BattleTower_Elevator_Mid2 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom0 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 1, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 2, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom1 + 3) | MAPGRID_IMPASSABLE);
+            MapGridSetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 2, (METATILE_BattleTower_Elevator_Bottom2 + 3) | MAPGRID_IMPASSABLE);
         }
         DrawWholeMapView();
         task->tLightFrame ^= 1;
@@ -1413,45 +1357,40 @@ void ResetTrickHouseNuggetFlag(void)
 bool8 CheckLeadMonCool(void)
 {
     if (GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_COOL) < 200)
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
 bool8 CheckLeadMonBeauty(void)
 {
     if (GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_BEAUTY) < 200)
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
 bool8 CheckLeadMonCute(void)
 {
     if (GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_CUTE) < 200)
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
 bool8 CheckLeadMonSmart(void)
 {
     if (GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_SMART) < 200)
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
 bool8 CheckLeadMonTough(void)
 {
     if (GetMonData(&gPlayerParty[GetLeadMonIndex()], MON_DATA_TOUGH) < 200)
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -1460,7 +1399,7 @@ void IsGrassTypeInParty(void)
     u8 i;
     u16 species;
     struct Pokemon *pokemon;
-    for (i=0; i<PARTY_SIZE; i++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         pokemon = &gPlayerParty[i];
         if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(pokemon, MON_DATA_IS_EGG))
@@ -1625,7 +1564,12 @@ void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems)
 
 void SpawnCameraObject(void)
 {
-    u8 objectEventId = SpawnSpecialObjectEventParameterized(OBJ_EVENT_GFX_BOY_1, MOVEMENT_TYPE_FACE_DOWN, LOCALID_CAMERA, gSaveBlock1.pos.x + MAP_OFFSET, gSaveBlock1.pos.y + MAP_OFFSET, ELEVATION_DEFAULT);
+    u8 objectEventId = SpawnSpecialObjectEventParameterized(OBJ_EVENT_GFX_BOY_1,
+                                                            MOVEMENT_TYPE_FACE_DOWN,
+                                                            LOCALID_CAMERA,
+                                                            gSaveBlock1.pos.x + MAP_OFFSET,
+                                                            gSaveBlock1.pos.y + MAP_OFFSET,
+                                                            ELEVATION_DEFAULT);
     gObjectEvents[objectEventId].invisible = TRUE;
     CameraObjectSetFollowedSpriteId(gObjectEvents[objectEventId].spriteId);
 }
@@ -1687,11 +1631,11 @@ u16 GetSlotMachineId(void)
         SLOT_MACHINE_LUCKIEST,
         SLOT_MACHINE_LUCKIEST
     };
+
     u32 rnd = gSaveBlock1.dewfordTrends[0].trendiness + gSaveBlock1.dewfordTrends[0].rand + sSlotMachineRandomSeeds[gSpecialVar_0x8004];
     if (IsPokeNewsActive(POKENEWS_GAME_CORNER))
-    {
         return sSlotMachineServiceDayIds[rnd % SLOT_MACHINE_COUNT];
-    }
+
     return sSlotMachineIds[rnd % SLOT_MACHINE_COUNT];
 }
 
@@ -1701,9 +1645,8 @@ bool8 FoundAbandonedShipRoom1Key(void)
     u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY;
     *specVar = flag;
     if (!FlagGet(flag))
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -1713,9 +1656,8 @@ bool8 FoundAbandonedShipRoom2Key(void)
     u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY;
     *specVar = flag;
     if (!FlagGet(flag))
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -1725,9 +1667,8 @@ bool8 FoundAbandonedShipRoom4Key(void)
     u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY;
     *specVar = flag;
     if (!FlagGet(flag))
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -1737,9 +1678,8 @@ bool8 FoundAbandonedShipRoom6Key(void)
     u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_6_KEY;
     *specVar = flag;
     if (!FlagGet(flag))
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -1762,15 +1702,16 @@ void GiveLeadMonEffortRibbon(void)
 bool8 Special_AreLeadMonEVsMaxedOut(void)
 {
     if (GetMonEVCount(&gPlayerParty[GetLeadMonIndex()]) >= MAX_TOTAL_EVS)
-    {
         return TRUE;
-    }
+
     return FALSE;
 }
 
 u8 TryUpdateRusturfTunnelState(void)
 {
-    if (!FlagGet(FLAG_RUSTURF_TUNNEL_OPENED) && gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_RUSTURF_TUNNEL) && gSaveBlock1.location.mapNum == MAP_NUM(MAP_RUSTURF_TUNNEL))
+    if (!FlagGet(FLAG_RUSTURF_TUNNEL_OPENED)
+        && gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_RUSTURF_TUNNEL)
+        && gSaveBlock1.location.mapNum == MAP_NUM(MAP_RUSTURF_TUNNEL))
     {
         if (FlagGet(FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1))
         {
@@ -1813,9 +1754,7 @@ bool8 IsStarterInParty(void)
     for (i = 0; i < partyCount; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) == starter)
-        {
             return TRUE;
-        }
     }
     return FALSE;
 }
@@ -1823,9 +1762,9 @@ bool8 IsStarterInParty(void)
 bool8 CheckFreePokemonStorageSpace(void)
 {
     u16 i, j;
-    for (i=0; i<TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
     {
-        for (j=0; j<IN_BOX_COUNT; j++)
+        for (j = 0; j < IN_BOX_COUNT; j++)
         {
             if (GetBoxMonData(&gPokemonStorage.boxes[i][j], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
             {
@@ -1839,9 +1778,8 @@ bool8 CheckFreePokemonStorageSpace(void)
 bool8 IsPokerusInParty(void)
 {
     if (!CheckPartyPokerus(gPlayerParty, (1 << PARTY_SIZE) - 1))
-    {
         return FALSE;
-    }
+
     return TRUE;
 }
 
@@ -1909,17 +1847,13 @@ bool8 FoundBlackGlasses(void)
 void SetRoute119Weather(void)
 {
     if (IsMapTypeOutdoors(GetLastUsedWarpMapType()) != TRUE)
-    {
         SetSavedWeather(WEATHER_ROUTE119_CYCLE);
-    }
 }
 
 void SetRoute123Weather(void)
 {
     if (IsMapTypeOutdoors(GetLastUsedWarpMapType()) != TRUE)
-    {
         SetSavedWeather(WEATHER_ROUTE123_CYCLE);
-    }
 }
 
 u8 GetLeadMonIndex(void)
@@ -1928,10 +1862,10 @@ u8 GetLeadMonIndex(void)
     u8 partyCount = CalculatePlayerPartyCount();
     for (i = 0; i < partyCount; i++)
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_EGG && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_NONE)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_EGG
+         && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL) != SPECIES_NONE)
             return i;
     }
-
     return 0;
 }
 
@@ -1949,13 +1883,10 @@ u16 GetDaysUntilPacifidlogTMAvailable(void)
 {
     u16 tmReceivedDay = VarGet(VAR_PACIFIDLOG_TM_RECEIVED_DAY);
     if (gLocalTime.days - tmReceivedDay >= 7)
-    {
         return 0;
-    }
     else if (gLocalTime.days < 0)
-    {
         return 8;
-    }
+
     return 7 - (gLocalTime.days - tmReceivedDay);
 }
 
@@ -1969,9 +1900,7 @@ bool8 MonOTNameNotPlayer(void)
 {
     GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_OT_NAME, gStringVar1);
     if (!StringCompareWithoutExtCtrlCodes(gSaveBlock2.playerName, gStringVar1))
-    {
         return FALSE;
-    }
     return TRUE;
 }
 
@@ -2010,7 +1939,7 @@ void BufferLottoTicketNumber(void)
 }
 
 #define FANCLUB_BITFIELD (gSaveBlock1.vars[VAR_FANCLUB_FAN_COUNTER - VARS_START])
-#define FANCLUB_COUNTER 0x007F
+#define FANCLUB_COUNTER    0x007F
 
 #define GET_TRAINER_FAN_CLUB_FLAG(flag)  (FANCLUB_BITFIELD >> (flag) & 1)
 #define SET_TRAINER_FAN_CLUB_FLAG(flag)  (FANCLUB_BITFIELD |= 1 << (flag))
@@ -2023,13 +1952,35 @@ void BufferLottoTicketNumber(void)
 
 static const u8 sCounterIncrements[] =
 {
-    [FANCOUNTER_DEFEATED_DRAKE] = 2,
-    [FANCOUNTER_BATTLED_AT_BASE] = 1,
-    [FANCOUNTER_FINISHED_CONTEST] = 2,
-    [FANCOUNTER_USED_BATTLE_TOWER] = 1,
+    [FANCOUNTER_DEFEATED_DRAKE]    = 2,
+    [FANCOUNTER_BATTLED_AT_BASE]   = 1,
+    [FANCOUNTER_FINISHED_CONTEST]  = 2,
+    [FANCOUNTER_USED_BATTLE_TOWER] = 1
 };
-const u8 gFanClubMemberIds_Gain[NUM_TRAINER_FAN_CLUB_MEMBERS] = {FANCLUB_MEMBER1, FANCLUB_MEMBER2, FANCLUB_MEMBER3, FANCLUB_MEMBER4, FANCLUB_MEMBER5, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER8};
-const u8 gFanClubMemberIds_Lose[NUM_TRAINER_FAN_CLUB_MEMBERS] = {FANCLUB_MEMBER1, FANCLUB_MEMBER6, FANCLUB_MEMBER7, FANCLUB_MEMBER4, FANCLUB_MEMBER3, FANCLUB_MEMBER5, FANCLUB_MEMBER8, FANCLUB_MEMBER2};
+
+const u8 gFanClubMemberIds_Gain[NUM_TRAINER_FAN_CLUB_MEMBERS] =
+{
+    FANCLUB_MEMBER1,
+    FANCLUB_MEMBER2,
+    FANCLUB_MEMBER3,
+    FANCLUB_MEMBER4,
+    FANCLUB_MEMBER5,
+    FANCLUB_MEMBER6,
+    FANCLUB_MEMBER7,
+    FANCLUB_MEMBER8
+};
+
+const u8 gFanClubMemberIds_Lose[NUM_TRAINER_FAN_CLUB_MEMBERS] =
+{
+    FANCLUB_MEMBER1,
+    FANCLUB_MEMBER6,
+    FANCLUB_MEMBER7,
+    FANCLUB_MEMBER4,
+    FANCLUB_MEMBER3,
+    FANCLUB_MEMBER5,
+    FANCLUB_MEMBER8,
+    FANCLUB_MEMBER2
+};
 
 void ResetFanClub(void)
 {
@@ -2061,11 +2012,14 @@ void UpdateTrainerFanClubGameClear(void)
     }
 }
 
+// If the player has < 3 fans, gain a new fan whenever the counter reaches 20+
+// Defeating Drake or participating in a Contest increments the counter by 2
+// Participating at Battle Tower or in a Secret Base battle increments the counter by 1
 u8 TryGainNewFanFromCounter(u8 incrementId)
 {
     if (VarGet(VAR_LILYCOVE_FAN_CLUB_STATE) == 2)
     {
-        if (GET_TRAINER_FAN_CLUB_COUNTER + sCounterIncrements[incrementId] >= 20)
+        if (GET_TRAINER_FAN_CLUB_COUNTER + sCounterIncrements[incrementId] > 19)
         {
             if (GetNumFansOfPlayerInTrainerFanClub() < 3)
             {
@@ -2082,21 +2036,27 @@ u8 TryGainNewFanFromCounter(u8 incrementId)
             INCR_TRAINER_FAN_CLUB_COUNTER(sCounterIncrements[incrementId]);
         }
     }
+
     return GET_TRAINER_FAN_CLUB_COUNTER;
 }
 
+// Loop through the fan club members, and if theyre not a fan of the player there is a 50% chance for them to become a fan
+// Stops when a fan is gained
+// If no new fan was gained while looping, the last non-fan in the list becomes a fan
+// If all the members are already fans of the player then this redundantly sets the first fan in the list to be a fan
 int PlayerGainRandomTrainerFan(void)
 {
     u8 i;
     int idx = 0;
-    for (i=0; i<NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
+
+    for (i = 0; i < ARRAY_COUNT(gFanClubMemberIds_Gain); i++)
     {
         if (!GET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Gain[i]))
         {
             idx = i;
             if (Random() & 1)
             {
-                SET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Gain[i]);
+                SET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Gain[idx]);
                 return idx;
             }
         }
@@ -2105,30 +2065,33 @@ int PlayerGainRandomTrainerFan(void)
     return idx;
 }
 
+// Loops through the fan club members, and if theyre a fan of the player there is a 50% chance for them to stop being a fan
+// Stops if a fan is removed, or if the player has only one fan left
+// If no fan was lost while looping, the last current fan in the list will stop being a fan
 int PlayerLoseRandomTrainerFan(void)
 {
     u8 i;
     int idx = 0;
+
     if (GetNumFansOfPlayerInTrainerFanClub() == 1)
-    {
         return 0;
-    }
-    for (i=0; i<NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
+
+    for (i = 0; i < ARRAY_COUNT(gFanClubMemberIds_Lose); i++)
     {
         if (GET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[i]))
         {
             idx = i;
             if (Random() & 1)
             {
-                FLIP_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[i]);
+                FLIP_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[idx]);
                 return idx;
             }
         }
     }
+
     if (GET_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[idx]))
-    {
         FLIP_TRAINER_FAN_CLUB_FLAG(gFanClubMemberIds_Lose[idx]);
-    }
+
     return idx;
 }
 
@@ -2136,17 +2099,17 @@ u16 GetNumFansOfPlayerInTrainerFanClub(void)
 {
     u8 i;
     u8 numFans = 0;
+
     for (i = 0; i < NUM_TRAINER_FAN_CLUB_MEMBERS; i++)
     {
         if (GET_TRAINER_FAN_CLUB_FLAG(i + FANCLUB_MEMBER1))
-        {
             numFans++;
-        }
     }
 
     return numFans;
 }
 
+// Below 999 hours of play time, lose 1 fan per 12 hours while the player has at least 5 fans.
 void TryLoseFansFromPlayTime(void)
 {
     u8 i = 0;
@@ -2192,32 +2155,32 @@ void BufferFanClubTrainerName(void)
     u8 whichNPCTrainer = 0;
     switch (gSpecialVar_0x8004)
     {
-        case FANCLUB_MEMBER1:
-            break;
-        case FANCLUB_MEMBER2:
-            break;
-        case FANCLUB_MEMBER3:
-            whichLinkTrainer = 0;
-            whichNPCTrainer = 3;
-            break;
-        case FANCLUB_MEMBER4:
-            whichLinkTrainer = 0;
-            whichNPCTrainer = 1;
-            break;
-        case FANCLUB_MEMBER5:
-            whichLinkTrainer = 1;
-            whichNPCTrainer = 0;
-            break;
-        case FANCLUB_MEMBER6:
-            whichLinkTrainer = 0;
-            whichNPCTrainer = 4;
-            break;
-        case FANCLUB_MEMBER7:
-            whichLinkTrainer = 1;
-            whichNPCTrainer = 5;
-            break;
-        case FANCLUB_MEMBER8:
-            break;
+    case FANCLUB_MEMBER1:
+        break;
+    case FANCLUB_MEMBER2:
+        break;
+    case FANCLUB_MEMBER3:
+        whichLinkTrainer = 0;
+        whichNPCTrainer = 3;
+        break;
+    case FANCLUB_MEMBER4:
+        whichLinkTrainer = 0;
+        whichNPCTrainer = 1;
+        break;
+    case FANCLUB_MEMBER5:
+        whichLinkTrainer = 1;
+        whichNPCTrainer = 0;
+        break;
+    case FANCLUB_MEMBER6:
+        whichLinkTrainer = 0;
+        whichNPCTrainer = 4;
+        break;
+    case FANCLUB_MEMBER7:
+        whichLinkTrainer = 1;
+        whichNPCTrainer = 5;
+        break;
+    case FANCLUB_MEMBER8:
+        break;
     }
     BufferFanClubTrainerName_(gSaveBlock1.linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
 }
@@ -2229,27 +2192,27 @@ void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLin
     {
         switch (whichNPCTrainer)
         {
-            case 0:
-                StringCopy(gStringVar1, gText_Wallace);
-                break;
-            case 1:
-                StringCopy(gStringVar1, gText_Steven);
-                break;
-            case 2:
-                StringCopy(gStringVar1, gText_Brawly);
-                break;
-            case 3:
-                StringCopy(gStringVar1, gText_Winona);
-                break;
-            case 4:
-                StringCopy(gStringVar1, gText_Phoebe);
-                break;
-            case 5:
-                StringCopy(gStringVar1, gText_Glacia);
-                break;
-            default:
-                StringCopy(gStringVar1, gText_Wallace);
-                break;
+        case 0:
+            StringCopy(gStringVar1, gText_Wallace);
+            break;
+        case 1:
+            StringCopy(gStringVar1, gText_Steven);
+            break;
+        case 2:
+            StringCopy(gStringVar1, gText_Brawly);
+            break;
+        case 3:
+            StringCopy(gStringVar1, gText_Winona);
+            break;
+        case 4:
+            StringCopy(gStringVar1, gText_Phoebe);
+            break;
+        case 5:
+            StringCopy(gStringVar1, gText_Glacia);
+            break;
+        default:
+            StringCopy(gStringVar1, gText_Wallace);
+            break;
         }
     }
     else
@@ -2269,13 +2232,9 @@ void UpdateTrainerFansAfterLinkBattle(void)
     {
         TryLoseFansFromPlayTimeAfterLinkBattle();
         if (gBattleOutcome == B_OUTCOME_WON)
-        {
             PlayerGainRandomTrainerFan();
-        }
         else
-        {
             PlayerLoseRandomTrainerFan();
-        }
     }
 }
 
@@ -2289,6 +2248,7 @@ void SetPlayerGotFirstFans(void)
     SET_TRAINER_FAN_CLUB_FLAG(FANCLUB_GOT_FIRST_FANS);
 }
 
+// return value is always ignored
 u8 Script_TryGainNewFanFromCounter(void)
 {
     return TryGainNewFanFromCounter(gSpecialVar_0x8004);
