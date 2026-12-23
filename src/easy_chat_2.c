@@ -156,6 +156,9 @@ static const struct SpriteTemplate sSpriteTemplate_TriangleCursor =
     .callback = SpriteCB_Cursor,
 };
 
+#define sDelayTimer   data[0]
+#define sCursorPaused data[1]
+
 static void CreateMainCursorSprite(void)
 {
     u8 spriteId;
@@ -163,14 +166,14 @@ static void CreateMainCursorSprite(void)
     spriteId = CreateSprite(&sSpriteTemplate_TriangleCursor, 0, 0, 0);
     gSprites[spriteId].y = gEasyChatScreen->phraseFrameTop * 8 + 8;
     gSprites[spriteId].x = gEasyChatScreen->phraseFrameLeft * 8 + 4;
-    gSprites[spriteId].data[0] = 0;
-    gSprites[spriteId].data[1] = 0;
+    gSprites[spriteId].sDelayTimer = 0;
+    gSprites[spriteId].sCursorPaused = 0;
     gEasyChatScreen->mainCursorSprite = &gSprites[spriteId];
 }
 
 void SpriteCB_Cursor(struct Sprite *sprite)
 {
-    if (sprite->data[1] == 0)
+    if (sprite->sCursorPaused == 0)
     {
         if (gEasyChatScreen->mainCursorMoved)
         {
@@ -198,13 +201,13 @@ void SpriteCB_Cursor(struct Sprite *sprite)
             }
 
             sprite->x2 = -6;
-            sprite->data[0] = 0;
+            sprite->sDelayTimer = 0;
         }
         else
         {
-            if (++sprite->data[0] > 2)
+            if (++sprite->sDelayTimer > 2)
             {
-                sprite->data[0] = 0;
+                sprite->sDelayTimer = 0;
                 if (++sprite->x2 > 0)
                     sprite->x2 = -6;
             }
@@ -217,17 +220,17 @@ void SetMainCursorState(u8 state)
     switch (state)
     {
     case 0:
-        gEasyChatScreen->mainCursorSprite->data[1] = state;
+        gEasyChatScreen->mainCursorSprite->sCursorPaused = state;
         gEasyChatScreen->mainCursorSprite->x2 = state;
         gEasyChatScreen->mainCursorSprite->invisible = FALSE;
         break;
     case 1:
-        gEasyChatScreen->mainCursorSprite->data[1] = state;
+        gEasyChatScreen->mainCursorSprite->sCursorPaused = state;
         gEasyChatScreen->mainCursorSprite->x2 = 0;
         gEasyChatScreen->mainCursorSprite->invisible = FALSE;
         break;
     case 2:
-        gEasyChatScreen->mainCursorSprite->data[1] = 1;
+        gEasyChatScreen->mainCursorSprite->sCursorPaused = 1;
         gEasyChatScreen->mainCursorSprite->x2 = 0;
         gEasyChatScreen->mainCursorSprite->invisible = TRUE;
         break;
@@ -331,6 +334,13 @@ static const union AnimCmd *const sAnims_RectangleCursorEnd[] = {
     [RECTCURSOR_ANIM_ON_LETTER] = sAnim_RectangleCursorEnd_OnLetter,
 };
 
+#define sFrame         data[0]
+#define sBlendPhase    data[1]
+#define sCursorAnim    data[2]
+#define sPaletteOffset data[3]
+#define sEva           data[5]
+#define sEvb           data[6]
+
 void CreateRectangleCursorSprites(void)
 {
     struct SpriteTemplate spriteTemplate =
@@ -358,11 +368,11 @@ void CreateRectangleCursorSprites(void)
     spriteId = CreateSprite(&spriteTemplate, 0, 0, 5);
     gEasyChatScreen->rectangleCursorEndSprite = &gSprites[spriteId];
 
-    gEasyChatScreen->rectangleCursorPrimarySprite->data[0] = 0;
-    gEasyChatScreen->rectangleCursorMiddleSprite->data[0] = 0;
-    gEasyChatScreen->rectangleCursorEndSprite->data[0] = 0;
+    gEasyChatScreen->rectangleCursorPrimarySprite->sFrame = 0;
+    gEasyChatScreen->rectangleCursorMiddleSprite->sFrame = 0;
+    gEasyChatScreen->rectangleCursorEndSprite->sFrame = 0;
 
-    gEasyChatScreen->rectangleCursorPrimarySprite->data[3] = 0x0101 + IndexOfSpritePaletteTag(PALTAG_RECTANGLE_CURSOR) * 16;
+    gEasyChatScreen->rectangleCursorPrimarySprite->sPaletteOffset = OBJ_PLTT_ID(IndexOfSpritePaletteTag(PALTAG_RECTANGLE_CURSOR)) + 1;
     UpdateRectangleCursorAnim();
     gEasyChatScreen->keyboardCursorMoved = 1;
     REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL;
@@ -386,17 +396,17 @@ void UpdateRectangleCursorAnim(void)
     else
         gEasyChatRectangleCursorAnim = RECTCURSOR_ANIM_ON_LETTER;
 
-    gEasyChatScreen->rectangleCursorPrimarySprite->data[2] = gEasyChatRectangleCursorAnim;
-    gEasyChatScreen->rectangleCursorMiddleSprite->data[2] = gEasyChatRectangleCursorAnim;
-    gEasyChatScreen->rectangleCursorEndSprite->data[2] = gEasyChatRectangleCursorAnim;
+    gEasyChatScreen->rectangleCursorPrimarySprite->sCursorAnim = gEasyChatRectangleCursorAnim;
+    gEasyChatScreen->rectangleCursorMiddleSprite->sCursorAnim = gEasyChatRectangleCursorAnim;
+    gEasyChatScreen->rectangleCursorEndSprite->sCursorAnim = gEasyChatRectangleCursorAnim;
 
     StartSpriteAnim(gEasyChatScreen->rectangleCursorPrimarySprite, gEasyChatRectangleCursorAnim);
     StartSpriteAnim(gEasyChatScreen->rectangleCursorMiddleSprite, gEasyChatRectangleCursorAnim);
     StartSpriteAnim(gEasyChatScreen->rectangleCursorEndSprite, gEasyChatRectangleCursorAnim);
 
-    gEasyChatScreen->rectangleCursorPrimarySprite->data[5] = 8;
-    gEasyChatScreen->rectangleCursorPrimarySprite->data[6] = 8;
-    gEasyChatScreen->rectangleCursorPrimarySprite->data[1] = 0;
+    gEasyChatScreen->rectangleCursorPrimarySprite->sEva = 8;
+    gEasyChatScreen->rectangleCursorPrimarySprite->sEvb = 8;
+    gEasyChatScreen->rectangleCursorPrimarySprite->sBlendPhase = 0;
 }
 
 static const s8 sEasyChatAlphabetCursorColumnOffsets[][NUM_ALPHABET_COLUMNS] =
@@ -409,25 +419,25 @@ static const s8 sEasyChatAlphabetCursorColumnOffsets[][NUM_ALPHABET_COLUMNS] =
 
 void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
 {
-    sprite->data[0]++;
-    if (sprite->data[0] & 1)
-        sprite->data[5] = 8 + (gSineTable[sprite->data[1]] >> 5);
+    sprite->sFrame++;
+    if (sprite->sFrame & 1)
+        sprite->sEva = 8 + (gSineTable[sprite->sBlendPhase] >> 5);
     else
-        sprite->data[6] = 8 - (gSineTable[sprite->data[1]] >> 5);
+        sprite->sEvb = 8 - (gSineTable[sprite->sBlendPhase] >> 5);
 
-    sprite->data[1] = (sprite->data[1] + 5) & 0xFF;
+    sprite->sBlendPhase = (sprite->sBlendPhase + 5) & 0xFF;
 
-    REG_BLDALPHA = BLDALPHA_BLEND(sprite->data[5], sprite->data[6]);
+    REG_BLDALPHA = BLDALPHA_BLEND(sprite->sEva, sprite->sEvb);
 
     if (gEasyChatScreen->keyboardCursorMoved != 0)
     {
         UpdateRectangleCursorAnim();
 
-        gEasyChatScreen->rectangleCursorPrimarySprite->data[5] = 8;
-        gEasyChatScreen->rectangleCursorPrimarySprite->data[6] = 8;
-        gEasyChatScreen->rectangleCursorPrimarySprite->data[1] = 0;
+        gEasyChatScreen->rectangleCursorPrimarySprite->sEva = 8;
+        gEasyChatScreen->rectangleCursorPrimarySprite->sEvb = 8;
+        gEasyChatScreen->rectangleCursorPrimarySprite->sBlendPhase = 0;
 
-        switch (sprite->data[2])
+        switch (sprite->sCursorAnim)
         {
         case RECTCURSOR_ANIM_ON_GROUP:
             sprite->x = gEasyChatScreen->keyboardColumn * 88 + 32;
@@ -452,7 +462,7 @@ void SpriteCB_RectangleCursorPrimary(struct Sprite *sprite)
 
 void SpriteCB_RectangleCursorMiddle(struct Sprite *sprite)
 {
-    if (gEasyChatScreen->keyboardCursorMoved != 0 && sprite->data[2] == RECTCURSOR_ANIM_ON_GROUP)
+    if (gEasyChatScreen->keyboardCursorMoved != 0 && sprite->sCursorAnim == RECTCURSOR_ANIM_ON_GROUP)
     {
         sprite->x = gEasyChatScreen->rectangleCursorPrimarySprite->x + 32;
         sprite->y = gEasyChatScreen->rectangleCursorPrimarySprite->y;
@@ -463,7 +473,7 @@ void SpriteCB_RectangleCursorEnd(struct Sprite *sprite)
 {
     if (gEasyChatScreen->keyboardCursorMoved != 0)
     {
-        switch (sprite->data[2])
+        switch (sprite->sCursorAnim)
         {
         case RECTCURSOR_ANIM_ON_GROUP:
             sprite->x = gEasyChatScreen->rectangleCursorPrimarySprite->x + 64;
@@ -483,9 +493,16 @@ void SpriteCB_RectangleCursorEnd(struct Sprite *sprite)
     }
 }
 
+#undef sFrame
+#undef sBlendPhase
+#undef sCursorAnim
+#undef sPaletteOffset
+#undef sEva
+#undef sEvb
+
 void SetWordSelectCursorAnimEnabled(u8 visible)
 {
-    gEasyChatScreen->wordSelectCursorSprite->data[1] = (visible == 0);
+    gEasyChatScreen->wordSelectCursorSprite->sCursorPaused = (visible == 0);
     gEasyChatScreen->wordSelectCursorSprite->x2 = 0;
 }
 
@@ -497,12 +514,14 @@ void SetWordSelectCursorVisibility(u8 visible)
         gEasyChatScreen->wordSelectCursorMoved = 1;
 }
 
+// Cursor for selecting a new word
+// Identical in appearance to the 'main' cursor
 static void CreateWordSelectCursorSprite(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_TriangleCursor, 0, 0, 0);
 
-    gSprites[spriteId].data[0] = 0;
-    gSprites[spriteId].data[1] = 0;
+    gSprites[spriteId].sDelayTimer = 0;
+    gSprites[spriteId].sCursorPaused = 0;
     gEasyChatScreen->wordSelectCursorSprite = &gSprites[spriteId];
     gEasyChatScreen->wordSelectCursorSprite->callback = SpriteCB_WordSelectCursor;
     SetWordSelectCursorVisibility(0);
@@ -510,21 +529,21 @@ static void CreateWordSelectCursorSprite(void)
 
 static void SpriteCB_WordSelectCursor(struct Sprite *sprite)
 {
-    if (sprite->data[1] == 0)
+    if (sprite->sCursorPaused == 0)
     {
         if (gEasyChatScreen->wordSelectCursorMoved != 0)
         {
             sprite->x = gEasyChatScreen->wordSelectColumn * 88 + 44;
             sprite->y = (gEasyChatScreen->wordSelectRow - gEasyChatScreen->wordSelectScrollOffset) * 16 + 96;
             sprite->x2 = -6;
-            sprite->data[0] = 0;
+            sprite->sDelayTimer = 0;
         }
         else
         {
-            sprite->data[0]++;
-            if (sprite->data[0] > 2)
+            sprite->sDelayTimer++;
+            if (sprite->sDelayTimer > 2)
             {
-                sprite->data[0] = 0;
+                sprite->sDelayTimer = 0;
                 sprite->x2++;
                 if (sprite->x2 > 0)
                     sprite->x2 = -6;
@@ -533,6 +552,12 @@ static void SpriteCB_WordSelectCursor(struct Sprite *sprite)
     }
 }
 
+#undef sDelayTimer
+#undef sCursorPaused
+
+#define sIndicatorId data[0]
+#define sEnabled     data[1]
+
 void HideScrollAndPageIndicators(void)
 {
     u16 i;
@@ -540,9 +565,9 @@ void HideScrollAndPageIndicators(void)
     for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->scrollIndicatorSprites); i++)
     {
         gEasyChatScreen->scrollIndicatorSprites[i]->invisible = TRUE;
-        gEasyChatScreen->scrollIndicatorSprites[i]->data[1] = 0;
+        gEasyChatScreen->scrollIndicatorSprites[i]->sEnabled = 0;
         gEasyChatScreen->startSelectButtonSprites[i]->invisible = TRUE;
-        gEasyChatScreen->startSelectButtonSprites[i]->data[1] = 0;
+        gEasyChatScreen->startSelectButtonSprites[i]->sEnabled = 0;
     }
     gEasyChatScreen->scrollIndicatorsActive = 0;
 }
@@ -569,7 +594,7 @@ void SetScrollAndPageIndicatorMode(u8 animNum)
         for (i = 0; i < ARRAY_COUNT(gEasyChatScreen->startSelectButtonSprites); i++)
         {
             gEasyChatScreen->startSelectButtonSprites[i]->invisible = FALSE;
-            gEasyChatScreen->startSelectButtonSprites[i]->data[1] = 1;
+            gEasyChatScreen->startSelectButtonSprites[i]->sEnabled = 1;
         }
     }
 
@@ -580,7 +605,7 @@ void SetScrollAndPageIndicatorMode(u8 animNum)
     {
         gEasyChatScreen->scrollIndicatorSprites[i]->x = indicatorX;
         gEasyChatScreen->scrollIndicatorSprites[i]->invisible = FALSE;
-        gEasyChatScreen->scrollIndicatorSprites[i]->data[1] = 1;
+        gEasyChatScreen->scrollIndicatorSprites[i]->sEnabled = 1;
         StartSpriteAnim(gEasyChatScreen->scrollIndicatorSprites[i], animNum);
     }
 
@@ -654,7 +679,7 @@ void CreateScrollAndPageIndicatorSprites(void)
     {
         spriteId = CreateSprite(&spriteTemplate, 0, 84 + i * 72 , 0);
         gEasyChatScreen->scrollIndicatorSprites[i] = &gSprites[spriteId];
-        gEasyChatScreen->scrollIndicatorSprites[i]->data[0] = i;
+        gEasyChatScreen->scrollIndicatorSprites[i]->sIndicatorId = i;
         gEasyChatScreen->scrollIndicatorSprites[i]->vFlip = i;
     }
 
@@ -665,7 +690,7 @@ void CreateScrollAndPageIndicatorSprites(void)
     {
         spriteId = CreateSprite(&spriteTemplate, 142 + i * 40, 88, 0);
         gEasyChatScreen->startSelectButtonSprites[i] = &gSprites[spriteId];
-        gEasyChatScreen->startSelectButtonSprites[i]->data[0] = i;
+        gEasyChatScreen->startSelectButtonSprites[i]->sIndicatorId = i;
         gEasyChatScreen->startSelectButtonSprites[i]->oam.shape = SPRITE_SHAPE(32x8);
         gEasyChatScreen->startSelectButtonSprites[i]->oam.size = SPRITE_SIZE(32x8);
         StartSpriteAnim(gEasyChatScreen->startSelectButtonSprites[i], i);
@@ -679,9 +704,9 @@ void SpriteCB_ScrollAndPageIndicator(struct Sprite *sprite)
 {
     bool8 invisible;
 
-    if (gEasyChatScreen->scrollIndicatorsActive != 0 && sprite->data[1] != 0)
+    if (gEasyChatScreen->scrollIndicatorsActive != 0 && sprite->sEnabled != 0)
     {
-        if (sprite->data[0] == 0)
+        if (sprite->sIndicatorId == 0)
         {
             invisible = FALSE;
             if (*gEasyChatScreen->indicatorScrollOffsetPtr == 0)
@@ -697,6 +722,9 @@ void SpriteCB_ScrollAndPageIndicator(struct Sprite *sprite)
         }
     }
 }
+
+#undef sIndicatorId
+#undef sEnabled
 
 // defined below
 static const struct SpriteTemplate sSpriteTemplate_InterviewFrame;
