@@ -1245,7 +1245,7 @@ static void VBlankCB_Pokenav(void)
     UpdateMenuOptionBlendRegisters();
 }
 
-void VBlankCB_RegionMap(void)
+static void VBlankCB_RegionMap(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1254,7 +1254,7 @@ void VBlankCB_RegionMap(void)
     UpdateRegionMapCityBanner();
 }
 
-void VBlankCB_PokenavConditionGraph(void)
+static void VBlankCB_PokenavConditionGraph(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -1463,7 +1463,7 @@ void OpenPokenavMenuNotInitial(void)
     }
 }
 
-void ReturnToMainMenu(void)
+static void ReturnToMainMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {
@@ -1822,7 +1822,7 @@ void OpenPokenavConditionSearchMenu(void)
     }
 }
 
-void ReturnToConditionMenu(void)
+static void ReturnToConditionMenu(void)
 {
     switch (gPokenavState->callbackStep)
     {

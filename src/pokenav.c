@@ -484,7 +484,7 @@ void UpdatePokenavBg3Scroll(void)
     REG_BG3HOFS = gPokenavState->bg3ScrollOffset;
 }
 
-void Task_MoveBgDots(u8 taskId)
+static void Task_MoveBgDots(u8 taskId)
 {
     if (gTasks[taskId].data[0] == 0 || (gPokenavState->bg3ScrollOffset & 0x7) != 0)
     {
@@ -3201,7 +3201,7 @@ bool8 LoadRibbonIconSpriteSheetStep(void)
     return TRUE;
 }
 
-struct Sprite *CreateBigRibbonSprite(u16 col, u16 row)
+static struct Sprite *CreateBigRibbonSprite(u16 col, u16 row)
 {
     struct SpriteTemplate spriteTemplate;
     u16 ribbonIndex;
@@ -3372,7 +3372,7 @@ void DestroyConditionSparkleSprites(void)
     }
 }
 
-void SpriteCB_ConditionSparkle_DoNextAfterDelay(struct Sprite *sprite)
+static void SpriteCB_ConditionSparkle_DoNextAfterDelay(struct Sprite *sprite)
 {
     if (++sprite->sDelayTimer > 60)
     {
@@ -3381,7 +3381,7 @@ void SpriteCB_ConditionSparkle_DoNextAfterDelay(struct Sprite *sprite)
     }
 }
 
-void SpriteCB_ConditionSparkle_WaitForAllAnim(struct Sprite *sprite)
+static void SpriteCB_ConditionSparkle_WaitForAllAnim(struct Sprite *sprite)
 {
     if (sprite->animEnded)
     {
@@ -3390,7 +3390,7 @@ void SpriteCB_ConditionSparkle_WaitForAllAnim(struct Sprite *sprite)
     }
 }
 
-void SetConditionSparklePosition(struct Sprite *sprite)
+static void SetConditionSparklePosition(struct Sprite *sprite)
 {
     if (gPokenavState->portraitSprite)
     {
@@ -3723,7 +3723,7 @@ void SetMonMarkings(u16 box, u16 monIndex, u8 markings)
         SetBoxMonData(&gPokemonStorage.boxes[box][monIndex], MON_DATA_MARKINGS, &markings);
 }
 
-void CopyMonNameGenderLocation(s16 listId, u8 loadId)
+static void CopyMonNameGenderLocation(s16 listId, u8 loadId)
 {
     u8 boxId;
     u8 hasMon = gPokenavState->monData[listId].hasMon;
@@ -3746,7 +3746,7 @@ void CopyMonNameGenderLocation(s16 listId, u8 loadId)
     }
 }
 
-void GetMonConditionGraphData(s16 listId, u8 loadId)
+static void GetMonConditionGraphData(s16 listId, u8 loadId)
 {
     u16 i;
     u16 boxId;
@@ -3778,7 +3778,7 @@ void GetMonConditionGraphData(s16 listId, u8 loadId)
     }
 }
 
-void ConditionGraphDrawMonPic(s16 listId, u8 loadId)
+static void ConditionGraphDrawMonPic(s16 listId, u8 loadId)
 {
     u16 species;
     u32 otId;
@@ -3808,7 +3808,7 @@ void ConditionGraphDrawMonPic(s16 listId, u8 loadId)
     }
 }
 
-void LoadMonInfo(s16 listId, u8 loadId)
+static void LoadMonInfo(s16 listId, u8 loadId)
 {
     CopyMonNameGenderLocation(listId, loadId);
     GetMonConditionGraphData(listId, loadId);
@@ -3820,7 +3820,7 @@ void ResetPokenavMonList(void)
     gPokenavState->listCount = 0;
 }
 
-void InsertMonListItem(struct PokenavMonListItem *item)
+static void InsertMonListItem(struct PokenavMonListItem *item)
 {
     u16 left, right, insertionIdx;
 
@@ -3866,7 +3866,7 @@ void FinalizePokenavMonListRanks(void)
     gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex >= POKENAV_LIST_ROWS;
 }
 
-void LoadInitialMonInfo(void)
+static void LoadInitialMonInfo(void)
 {
     s16 nextSelection;
     s16 prevSelection;

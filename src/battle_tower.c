@@ -875,7 +875,7 @@ u32 CountBattleTowerBanlistCaught(void)
     return numCaught;
 }
 
-u8 AppendCaughtBannedMonSpeciesName(u16 species, u8 curIndexToAppend, s32 numBannedMonsCaught)
+static u8 AppendCaughtBannedMonSpeciesName(u16 species, u8 curIndexToAppend, s32 numBannedMonsCaught)
 {
     if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
     {
