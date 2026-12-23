@@ -1,22 +1,23 @@
 #include "global.h"
+#include "ewram.h"
 #include "fldeff.h"
 #include "menu.h"
 #include "party_menu.h"
 #include "pokemon.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
 #include "strings.h"
 #include "task.h"
-#include "ewram.h"
+#include "constants/party_menu.h"
+#include "constants/songs.h"
 
-// Static
 static void Task_TryUseSoftboiledOnPartyMon(u8 taskId);
 static void Task_ChooseNewMonForSoftboiled(u8 taskId);
-static void CantUseSoftboiledOnMon(u8 taskId);
 static void Task_FinishSoftboiled(u8 taskId);
+static void CantUseSoftboiledOnMon(u8 taskId);
 
-bool8 SetUpFieldMove_SoftBoiled(void) {
+bool8 SetUpFieldMove_SoftBoiled(void)
+{
     u16 maxHp;
     u16 hp;
     u16 minHp;
@@ -25,15 +26,14 @@ bool8 SetUpFieldMove_SoftBoiled(void) {
     hp = GetMonData(&gPlayerParty[gMonMenuSelection], MON_DATA_HP);
 
     minHp = (maxHp / 5);
+    // At exactly the HP cost, the transfer can leave the user with 0 HP.
     if (hp >= minHp)
-    {
         return TRUE;
-    }
-
     return FALSE;
 }
 
-void ChooseMonForSoftboiled(u8 taskId) {
+void ChooseMonForSoftboiled(u8 taskId)
+{
     ePartyMenu.twoMonActionCallback = Task_TryUseSoftboiledOnPartyMon;
     ePartyMenu2.pmTwoMonActionPromptTextId = PARTY_MSG_USE_ON_WHICH_MON;
     DoPokemonMenu_Switch(taskId);
@@ -43,12 +43,11 @@ void ChooseMonForSoftboiled(u8 taskId) {
 #define tStartHP data[11]
 #define tHPToAdd data[12]
 
-static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
+static void Task_TryUseSoftboiledOnPartyMon(u8 taskId)
+{
     u8 userPartyId, recipientPartyId;
     u16 hp;
     struct Pokemon *pokemon;
-    //struct Task *task;
-
     struct Sprite *sprites = gSprites;
 
     userPartyId = sprites[ePartyMenu.slotId].data[0];
@@ -69,8 +68,8 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
         return;
     }
 
+    // Deduct HP from the user before restoring the recipient's HP.
     PlaySE(SE_USE_ITEM);
-
     gPartyMenu.primarySelectedMonIndex = gSprites[ePartyMenu.slotId].data[0];
 
     pokemon = &gPlayerParty[gPartyMenu.primarySelectedMonIndex];
@@ -78,7 +77,6 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
     gPartyMenu.secondarySelectedIndex = 0;
     gPartyMenu.hpBarAnimationState = -0x8000;
     gPartyMenu.followupCallback = Task_FinishSoftboiled;
-
 
     gTasks[taskId].tMaxHP = GetMonData(gPartyMenu.pokemon, MON_DATA_MAX_HP);
     gTasks[taskId].tStartHP = GetMonData(gPartyMenu.pokemon, MON_DATA_HP);
@@ -93,18 +91,17 @@ static void Task_TryUseSoftboiledOnPartyMon(u8 taskId) {
 #undef tStartHP
 #undef tHPToAdd
 
-static void Task_ChooseNewMonForSoftboiled(u8 taskId) {
+static void Task_ChooseNewMonForSoftboiled(u8 taskId)
+{
     if (gPartyMenuMessage_IsPrinting)
-    {
         return;
-    }
-
     Menu_EraseWindowRect(PARTY_MSG_WINDOW_LEFT, 14, PARTY_MSG_WINDOW_RIGHT, DISPLAY_TILE_HEIGHT - 1);
     PrintPartyMenuPromptText(PARTY_MSG_USE_ON_WHICH_MON, 0);
     gTasks[taskId].func = HandlePartyMenuSwitchPokemonInput;
 }
 
-static void CantUseSoftboiledOnMon(u8 taskId) {
+static void CantUseSoftboiledOnMon(u8 taskId)
+{
     gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
     PartyMenuEraseMsgBoxAndFrame();
     DisplayPartyMenuMessage(gText_CantBeUsedOnPkmn, TRUE);
