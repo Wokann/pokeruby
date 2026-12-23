@@ -579,7 +579,7 @@ static void (*const sTextPrinterFunctions[])(struct Pokemon *) = {
     PrintMoveNamesAndPP,
 };
 
-static const u8 sMultiBattleOrder[] = { 0, 2, 3, 1, 4, 5 };
+static const u8 sMultiBattleOrder[] = {0, 2, 3, 1, 4, 5};
 
 static const u8 sText_RibbonCountWithClear[] = _("{STR_VAR_1}{CLEAR_TO 64}");
 static const u8 sText_HeldItemNameWithClear[] = _("{STR_VAR_1}{CLEAR_TO 72}");
