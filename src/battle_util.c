@@ -3485,23 +3485,25 @@ u8 IsMonDisobedient(void)
     if (gBattleTypeFlags & BATTLE_TYPE_LINK
      || GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT
      || !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
-	return DISOBEDIENCE_OBEDIENT;
+        return DISOBEDIENCE_OBEDIENT;
 
     if (DEBUG && (gDebugBattleFlags & BATTLE_DEBUG_OBEDIENCE_LEVEL_10))
     {
-	obedienceLevel = 10;
+        obedienceLevel = 10;
     }
     else
     {
-	if (FlagGet(FLAG_BADGE08_GET))
-	    return DISOBEDIENCE_OBEDIENT;
-	obedienceLevel = 10;
-	if (FlagGet(FLAG_BADGE02_GET))
-	    obedienceLevel = 30;
-	if (FlagGet(FLAG_BADGE04_GET))
-	    obedienceLevel = 50;
-	if (FlagGet(FLAG_BADGE06_GET))
-	    obedienceLevel = 70;
+        if (FlagGet(FLAG_BADGE08_GET))
+            return DISOBEDIENCE_OBEDIENT;
+
+        obedienceLevel = 10;
+
+        if (FlagGet(FLAG_BADGE02_GET))
+            obedienceLevel = 30;
+        if (FlagGet(FLAG_BADGE04_GET))
+            obedienceLevel = 50;
+        if (FlagGet(FLAG_BADGE06_GET))
+            obedienceLevel = 70;
     }
 
     if (gBattleMons[gBattlerAttacker].level <= obedienceLevel)
