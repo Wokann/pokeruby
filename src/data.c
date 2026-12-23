@@ -55,6 +55,10 @@ static const union AnimCmd sAnim_GeneralFrame3[] =
     ANIMCMD_END,
 };
 
+// SetSpriteRotScale is also used to manipulate
+// the battler sprites directly (for instance, in AnimTask_SwitchOutShrinkMon).
+// The affine anims with explicit indexes are referenced elsewhere.
+
 static const union AffineAnimCmd sAffineAnim_Battler_Normal[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
