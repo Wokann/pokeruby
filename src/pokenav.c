@@ -29,7 +29,7 @@
 #include "graphics.h"
 #include "constants/rgb.h"
 
-static u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4);
+static u8 *CopyConditionMonNameGender(u8 *str, u16 listId, u8 displayMode);
 static void CreateMovingBgDotsTask(void);
 static void InitConditionSparkles(u8 count, bool8 allowFirstShowAll);
 static void InitListItems(void);
@@ -4846,9 +4846,9 @@ bool8 BuildRibbonsMonListStep(void)
     return TRUE;
 }
 
-static u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
+static u8 *CopyConditionMonNameGender(u8 *str, u16 listId, u8 displayMode)
 {
-    u8 * dest = str;
+    u8 *dest = str;
     u8 boxId = gPokenavState->monData[listId].boxId;
     u8 monId = gPokenavState->monData[listId].monId;
     u16 species;
@@ -4931,7 +4931,7 @@ static u8 * CopyConditionMonNameGender(u8 * str, u16 listId, u8 sp4)
 #endif
 
         dest = ConvertIntToDecimalStringSimple(dest, level);
-        if (sp4 == 1)
+        if (displayMode == 1)
         {
             dest = AlignInt1InMenuWindow(dest, gPokenavState->monData[listId].data, 0x80, 0x01);
         }
