@@ -1357,6 +1357,7 @@ static const u16 sPageSwapPalTags[] = {
     [KBPAGE_LETTERS_LOWER]  = PALTAG_PAGE_SWAP_OTHERS,
     [KBPAGE_SYMBOLS] = PALTAG_PAGE_SWAP_UPPER
 };
+
 static const u16 sPageSwapGfxTags[] = {
     [KBPAGE_LETTERS_UPPER]  = GFXTAG_PAGE_SWAP_LOWER,
     [KBPAGE_LETTERS_LOWER]  = GFXTAG_PAGE_SWAP_OTHERS,
@@ -2202,6 +2203,12 @@ static const struct OamData sOam_32x16 =
 };
 
 
+/*
+[0_____][] <-1   40x32
+[2_____][] <-3
+[4___+_][] <-5/Origin
+[6     ][] <-7
+*/
 static const struct Subsprite sSubsprites_PageSwapFrame[] =
 {
     {
@@ -2213,7 +2220,7 @@ static const struct Subsprite sSubsprites_PageSwapFrame[] =
         .priority = 1
     },
     {
-        .x = 12,
+        .x =  12,
         .y = -16,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
@@ -2229,7 +2236,7 @@ static const struct Subsprite sSubsprites_PageSwapFrame[] =
         .priority = 1
     },
     {
-        .x = 12,
+        .x =  12,
         .y = -8,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
@@ -2238,15 +2245,15 @@ static const struct Subsprite sSubsprites_PageSwapFrame[] =
     },
     {
         .x = -20,
-        .y = 0,
+        .y =  0,
         .shape = SPRITE_SHAPE(32x8),
         .size = SPRITE_SIZE(32x8),
         .tileOffset = 10,
         .priority = 1
     },
     {
-        .x = 12,
-        .y = 0,
+        .x =  12,
+        .y =  0,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
         .tileOffset = 14,
@@ -2254,15 +2261,15 @@ static const struct Subsprite sSubsprites_PageSwapFrame[] =
     },
     {
         .x = -20,
-        .y = 8,
+        .y =  8,
         .shape = SPRITE_SHAPE(32x8),
         .size = SPRITE_SIZE(32x8),
         .tileOffset = 15,
         .priority = 1
     },
     {
-        .x = 12,
-        .y = 8,
+        .x =  12,
+        .y =  8,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
         .tileOffset = 19,
@@ -2290,6 +2297,10 @@ const struct Subsprite gSubspriteTable_83CE4F0[] =
     }
 };
 
+/*
+[0_][] <-1    24x8
+   ^-- Origin
+*/
 static const struct Subsprite sSubsprites_PageSwapText[] =
 {
     {
@@ -2301,7 +2312,7 @@ static const struct Subsprite sSubsprites_PageSwapText[] =
         .priority = 1
     },
     {
-        .x = 4,
+        .x =   4,
         .y = -4,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
@@ -2310,6 +2321,11 @@ static const struct Subsprite sSubsprites_PageSwapText[] =
     }
 };
 
+/*
+[0_____][] <-1   40x24
+[2_____][] <-3
+[4___+_][] <-5/Origin
+*/
 static const struct Subsprite sSubsprites_Button[] =
 {
     {
@@ -2321,7 +2337,7 @@ static const struct Subsprite sSubsprites_Button[] =
         .priority = 1
     },
     {
-        .x = 12,
+        .x =  12,
         .y = -12,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
@@ -2337,7 +2353,7 @@ static const struct Subsprite sSubsprites_Button[] =
         .priority = 1
     },
     {
-        .x = 12,
+        .x =  12,
         .y = -4,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
@@ -2346,15 +2362,15 @@ static const struct Subsprite sSubsprites_Button[] =
     },
     {
         .x = -20,
-        .y = 4,
+        .y =  4,
         .shape = SPRITE_SHAPE(32x8),
         .size = SPRITE_SIZE(32x8),
         .tileOffset = 10,
         .priority = 1
     },
     {
-        .x = 12,
-        .y = 4,
+        .x =  12,
+        .y =  4,
         .shape = SPRITE_SHAPE(8x8),
         .size = SPRITE_SIZE(8x8),
         .tileOffset = 14,
@@ -2362,6 +2378,11 @@ static const struct Subsprite sSubsprites_Button[] =
     }
 };
 
+/*
+[0_]    16x24
+[1+] <--Origin
+[2_]
+*/
 static const struct Subsprite sSubsprites_PCIcon[] =
 {
     {
@@ -2382,7 +2403,7 @@ static const struct Subsprite sSubsprites_PCIcon[] =
     },
     {
         .x = -8,
-        .y = 4,
+        .y =  4,
         .shape = SPRITE_SHAPE(16x8),
         .size = SPRITE_SIZE(16x8),
         .tileOffset = 4,
@@ -2390,56 +2411,67 @@ static const struct Subsprite sSubsprites_PCIcon[] =
     }
 };
 
-static const struct SubspriteTable sSubspriteTable_PageSwapFrame[] = {
-    { ARRAY_COUNT(sSubsprites_PageSwapFrame), sSubsprites_PageSwapFrame }
+static const struct SubspriteTable sSubspriteTable_PageSwapFrame[] =
+{
+    {ARRAY_COUNT(sSubsprites_PageSwapFrame), sSubsprites_PageSwapFrame}
 };
 
-static const struct SubspriteTable sSubspriteTable_PageSwapText[] = {
-    { ARRAY_COUNT(sSubsprites_PageSwapText), sSubsprites_PageSwapText },
-    { ARRAY_COUNT(sSubsprites_PageSwapText), sSubsprites_PageSwapText },
-    { ARRAY_COUNT(sSubsprites_PageSwapText), sSubsprites_PageSwapText }
+static const struct SubspriteTable sSubspriteTable_PageSwapText[] =
+{
+    {ARRAY_COUNT(sSubsprites_PageSwapText), sSubsprites_PageSwapText},
+    {ARRAY_COUNT(sSubsprites_PageSwapText), sSubsprites_PageSwapText},
+    {ARRAY_COUNT(sSubsprites_PageSwapText), sSubsprites_PageSwapText}
 };
 
-static const struct SubspriteTable sSubspriteTable_Button[] = {
-    { ARRAY_COUNT(sSubsprites_Button), sSubsprites_Button }
+static const struct SubspriteTable sSubspriteTable_Button[] =
+{
+    {ARRAY_COUNT(sSubsprites_Button), sSubsprites_Button}
 };
 
-static const struct SubspriteTable sSubspriteTable_PCIcon[] = {
-    { ARRAY_COUNT(sSubsprites_PCIcon), sSubsprites_PCIcon }
+static const struct SubspriteTable sSubspriteTable_PCIcon[] =
+{
+    {ARRAY_COUNT(sSubsprites_PCIcon), sSubsprites_PCIcon}
 };
 
-static const struct SpriteFrameImage sImageTable_PCIcon[] = {
-    { sPCIconOff_Gfx, sizeof(sPCIconOff_Gfx) },
-    { sPCIconOn_Gfx, sizeof(sPCIconOn_Gfx) }
+static const struct SpriteFrameImage sImageTable_PCIcon[] =
+{
+    {sPCIconOff_Gfx, sizeof(sPCIconOff_Gfx)},
+    {sPCIconOn_Gfx, sizeof(sPCIconOn_Gfx)},
 };
 
-static const union AnimCmd sAnim_Loop[] = {
+static const union AnimCmd sAnim_Loop[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_CursorSquish[] = {
+static const union AnimCmd sAnim_CursorSquish[] =
+{
     ANIMCMD_FRAME(4, 8),
     ANIMCMD_FRAME(8, 8),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_PCIcon[] = {
+static const union AnimCmd sAnim_PCIcon[] =
+{
     ANIMCMD_FRAME(0, 2),
     ANIMCMD_FRAME(1, 2),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_Loop[] = {
+static const union AnimCmd *const sAnims_Loop[] =
+{
     sAnim_Loop
 };
 
-static const union AnimCmd *const sAnims_Cursor[] = {
+static const union AnimCmd *const sAnims_Cursor[] =
+{
     sAnim_Loop,
     sAnim_CursorSquish
 };
 
-static const union AnimCmd *const sAnims_PCIcon[] = {
+static const union AnimCmd *const sAnims_PCIcon[] =
+{
     sAnim_PCIcon
 };
 
@@ -2542,23 +2574,25 @@ static const struct SpriteTemplate sSpriteTemplate_PCIcon =
     .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteSheet sSpriteSheets[] = {
-    { gNamingScreenBackButton_Gfx, 15 * TILE_SIZE_4BPP, GFXTAG_BACK_BUTTON },
-    { gNamingScreenOKButton_Gfx, 15 * TILE_SIZE_4BPP, GFXTAG_OK_BUTTON },
-    { gNamingScreenPageSwapFrame_Gfx, 20 * TILE_SIZE_4BPP, GFXTAG_PAGE_SWAP_FRAME },
-    { gNamingScreenPageSwapButton_Gfx, 8 * TILE_SIZE_4BPP, GFXTAG_PAGE_SWAP_BUTTON },
-    { gNamingScreenPageSwapLower_Gfx, 3 * TILE_SIZE_4BPP, GFXTAG_PAGE_SWAP_LOWER },
-    { gNamingScreenPageSwapUpper_Gfx, 3 * TILE_SIZE_4BPP, GFXTAG_PAGE_SWAP_UPPER },
-    { gNamingScreenPageSwapOthers_Gfx, 3 * TILE_SIZE_4BPP, GFXTAG_PAGE_SWAP_OTHERS },
-    { gNamingScreenCursor_Gfx, 4 * TILE_SIZE_4BPP, GFXTAG_CURSOR },
-    { gNamingScreenCursorSquished_Gfx, 4 * TILE_SIZE_4BPP, GFXTAG_CURSOR_SQUISHED },
-    { gNamingScreenCursorFilled_Gfx, 4 * TILE_SIZE_4BPP, GFXTAG_CURSOR_FILLED },
-    { gNamingScreenInputArrow_Gfx, TILE_SIZE_4BPP, GFXTAG_INPUT_ARROW },
-    { gNamingScreenUnderscore_Gfx, TILE_SIZE_4BPP, GFXTAG_UNDERSCORE },
+static const struct SpriteSheet sSpriteSheets[] =
+{
+    {gNamingScreenBackButton_Gfx,     15 * TILE_SIZE_4BPP, GFXTAG_BACK_BUTTON},
+    {gNamingScreenOKButton_Gfx,       15 * TILE_SIZE_4BPP, GFXTAG_OK_BUTTON},
+    {gNamingScreenPageSwapFrame_Gfx,  20 * TILE_SIZE_4BPP, GFXTAG_PAGE_SWAP_FRAME},
+    {gNamingScreenPageSwapButton_Gfx, 8 * TILE_SIZE_4BPP,  GFXTAG_PAGE_SWAP_BUTTON},
+    {gNamingScreenPageSwapLower_Gfx,  3 * TILE_SIZE_4BPP,  GFXTAG_PAGE_SWAP_LOWER},
+    {gNamingScreenPageSwapUpper_Gfx,  3 * TILE_SIZE_4BPP,  GFXTAG_PAGE_SWAP_UPPER},
+    {gNamingScreenPageSwapOthers_Gfx, 3 * TILE_SIZE_4BPP,  GFXTAG_PAGE_SWAP_OTHERS},
+    {gNamingScreenCursor_Gfx,         4 * TILE_SIZE_4BPP,  GFXTAG_CURSOR},
+    {gNamingScreenCursorSquished_Gfx, 4 * TILE_SIZE_4BPP,  GFXTAG_CURSOR_SQUISHED},
+    {gNamingScreenCursorFilled_Gfx,   4 * TILE_SIZE_4BPP,  GFXTAG_CURSOR_FILLED},
+    {gNamingScreenInputArrow_Gfx,     TILE_SIZE_4BPP,      GFXTAG_INPUT_ARROW},
+    {gNamingScreenUnderscore_Gfx,     TILE_SIZE_4BPP,      GFXTAG_UNDERSCORE},
     {}
 };
 
-static const struct SpritePalette sSpritePalettes[] = {
+static const struct SpritePalette sSpritePalettes[] =
+{
     {gNamingScreenMenu_Pal[0], PALTAG_MENU},
     {gNamingScreenMenu_Pal[1], PALTAG_PAGE_SWAP_LOWER},
     {gNamingScreenMenu_Pal[2], PALTAG_PAGE_SWAP_UPPER},
