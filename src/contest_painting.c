@@ -113,7 +113,7 @@ static const struct OamData sContestPaintingMonOamData =
 
 static const u16 sBgPalette[] = {RGB_BLACK, RGB_BLACK};
 
-void SetContestWinnerForPainting(u32 contestWinnerId)
+void SetContestWinnerForPainting(int contestWinnerId)
 {
     // Possibly a fakematch. Assigning to gCurContestWinner directly as in Emerald changes the generated code.
     struct ContestWinner *curWinner = &gCurContestWinner;
