@@ -90,7 +90,7 @@ static void CycleBoxTitleSprites(void);
 static void SpriteCB_IncomingBoxTitle(struct Sprite *sprite);
 static void SpriteCB_OutgoingBoxTitle(struct Sprite *sprite);
 static void CycleBoxTitleColor(void);
-s16 GetBoxTitleBaseX(u8 width);
+static s16 GetBoxTitleBaseX(u8 width);
 
 // Wallpaper
 static void LoadWallpaperGfx(u8 boxId, s8 direction);
@@ -1390,7 +1390,7 @@ static void CycleBoxTitleColor(void)
         CpuCopy16(sBoxTitleColors[wallpaperId], &gPlttBufferUnfaded[gPokemonStorageSystemPtr->boxTitleAltPalOffset], PLTT_SIZEOF(2));
 }
 
-s16 GetBoxTitleBaseX(u8 width)
+static s16 GetBoxTitleBaseX(u8 width)
 {
     return (DISPLAY_WIDTH - 64) - width / 2;
 }
@@ -2601,7 +2601,7 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
 //------------------------------------------------------------------------------
 
 
-u8 InBoxInput_Normal(void)
+static u8 InBoxInput_Normal(void)
 {
     u8 retVal;
     s8 cursorArea = sCursorArea;
@@ -2717,7 +2717,7 @@ u8 InBoxInput_Normal(void)
     return retVal;
 }
 
-u8 HandleInput_InParty(void)
+static u8 HandleInput_InParty(void)
 {
     u8 retVal;
     bool8 gotoBox;
@@ -2838,7 +2838,7 @@ u8 HandleInput_InParty(void)
     return retVal;
 }
 
-u8 HandleInput_OnBox(void)
+static u8 HandleInput_OnBox(void)
 {
     u8 retVal;
     s8 cursorArea;
@@ -2909,7 +2909,7 @@ u8 HandleInput_OnBox(void)
     return retVal;
 }
 
-u8 HandleInput_OnButtons(void)
+static u8 HandleInput_OnButtons(void)
 {
     u8 retVal;
     s8 cursorArea;
@@ -3100,7 +3100,7 @@ static bool8 SetMenuTexts_Mon(void)
 //------------------------------------------------------------------------------
 
 
-void SpriteCB_CursorShadow(struct Sprite *sprite)
+static void SpriteCB_CursorShadow(struct Sprite *sprite)
 {
     sprite->x = gPokemonStorageSystemPtr->cursorSprite->x;
     sprite->y = gPokemonStorageSystemPtr->cursorSprite->y + 20;

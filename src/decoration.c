@@ -258,7 +258,7 @@ const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[] =
     {DecorationItemsMenuAction_Trade, DecorationItemsMenuAction_Cancel}
 };
 
-void AddDecorationActionsWindow(void)
+static void AddDecorationActionsWindow(void)
 {
     LoadDecorationMenuPalette();
     Menu_DrawStdWindowFrame(0, 0, 10, 9);
@@ -517,19 +517,19 @@ static void DecorationMenuAction_Cancel(u8 taskId)
     }
 }
 
-void ReturnToDecorationCategoriesAfterInvalidSelection(u8 taskId)
+static void ReturnToDecorationCategoriesAfterInvalidSelection(u8 taskId)
 {
     InitDecorationCategoriesWindow(taskId);
 }
 
-void ReturnToDecorationActionsAfterInvalidSelection(u8 taskId)
+static void ReturnToDecorationActionsAfterInvalidSelection(u8 taskId)
 {
     InitMenu(0, 1, 1, 4, sDecorationActionsCursorPos, 9);
     PrintCurMainMenuDescription();
     gTasks[taskId].func = HandleDecorationActionsMenuInput;
 }
 
-void PrintDecorationCategoryMenuItem(u8 category, u8 left, u8 top, u8 palIdx)
+static void PrintDecorationCategoryMenuItem(u8 category, u8 left, u8 top, u8 palIdx)
 {
     u8 *strptr;
     u8 textWindowPaletteNum;
@@ -551,7 +551,7 @@ void PrintDecorationCategoryMenuItem(u8 category, u8 left, u8 top, u8 palIdx)
     Menu_PrintText(gStringVar4, left, top);
 }
 
-void PrintDecorationCategoryMenuItems(u8 taskId)
+static void PrintDecorationCategoryMenuItems(u8 taskId)
 {
     u8 category;
     Menu_DrawStdWindowFrame(0, 0, 14, 19);
@@ -667,7 +667,7 @@ void CopyDecorationCategoryName(u8 *dest, u8 category)
     StringCopy(dest, sDecorationCategoryNames[category]);
 }
 
-void InitDecorationItemsWindow(u8 taskId)
+static void InitDecorationItemsWindow(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 29, 19);
@@ -861,7 +861,7 @@ static int PrintDecorationItemDescription(u8 itemIndex)
 }
 #endif
 
-void RemoveDecorationItemsOtherWindows(void)
+static void RemoveDecorationItemsOtherWindows(void)
 {
     Menu_EraseWindowRect(15, 0, 29, 3);
     Menu_EraseWindowRect(15, 12, 29, 19);
@@ -943,7 +943,7 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
     }
 }
 
-void InitDecorationItemsMenuLimits(void)
+static void InitDecorationItemsMenuLimits(void)
 {
     if (sNumOwnedDecorationsInCurCategory <= DECOR_MAX_SHOWN_ITEMS - 1)
     {
@@ -988,7 +988,7 @@ bool8 IsSelectedDecorInThePC(void)
     return TRUE;
 }
 
-void ReturnToDecorationItemsAfterInvalidSelection(u8 taskId)
+static void ReturnToDecorationItemsAfterInvalidSelection(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
@@ -997,7 +997,7 @@ void ReturnToDecorationItemsAfterInvalidSelection(u8 taskId)
     }
 }
 
-void ReinitDecorationCategoriesWindow(u8 taskId)
+static void ReinitDecorationCategoriesWindow(u8 taskId)
 {
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 14, 19);
@@ -1640,7 +1640,7 @@ static void c1_overworld_prev_quest(u8 taskId)
     }
 }
 
-void Task_InitDecorationItemsWindow(u8 taskId)
+static void Task_InitDecorationItemsWindow(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
         gTasks[taskId].func = HandleDecorationItemsMenuInput;
@@ -1799,7 +1799,7 @@ static void CopyPalette(u16 *dest, u16 pal)
     }
 }
 
-void CopyTile(u8 *dest, u16 tile)
+static void CopyTile(u8 *dest, u16 tile)
 {
     u8 buffer[TILE_SIZE_4BPP];
     u16 mode;
@@ -1856,7 +1856,7 @@ static void SetDecorSelectionBoxTiles(struct PlaceDecorationGraphicsDataBuffer *
         CopyTile(&data->image[i * TILE_SIZE_4BPP], data->tiles[i]);
 }
 
-u16 GetMetatile(u16 tile)
+static u16 GetMetatile(u16 tile)
 {
     return ((u16 *)gMapHeader.mapLayout->secondaryTileset->metatiles)[tile] & 0xfff;
 }
@@ -1986,7 +1986,7 @@ void GetObjectEventLocalIdByFlag(void)
     }
 }
 
-void ClearRearrangementNonSprites(void)
+static void ClearRearrangementNonSprites(void)
 {
     u8 i;
     u8 y;
@@ -2018,7 +2018,7 @@ void ClearRearrangementNonSprites(void)
     }
 }
 
-void Task_PutAwayDecoration(u8 taskId)
+static void Task_PutAwayDecoration(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
@@ -2066,7 +2066,7 @@ static bool8 HasDecorationsInUse(u8 taskId)
     return FALSE;
 }
 
-void SetUpPuttingAwayDecorationPlayerAvatar(void)
+static void SetUpPuttingAwayDecorationPlayerAvatar(void)
 {
     GetPlayerFacingDirection();
     Menu_EraseWindowRect(0, 0, 29, 19);
@@ -2242,7 +2242,7 @@ static void SetCameraSpritePosition(u8 x, u8 y)
     gSprites[sDecor_CameraSpriteObjectIdx2].y = y * 16 + 72;
 }
 
-bool8 DecorationIsUnderCursor(u8 taskId, u8 idx, struct DecorRearrangementDataBuffer *data)
+static bool8 DecorationIsUnderCursor(u8 taskId, u8 idx, struct DecorRearrangementDataBuffer *data)
 {
     u8 x;
     u8 y;
@@ -2418,7 +2418,7 @@ static void Task_StopPuttingAwayDecorations(u8 taskId)
     }
 }
 
-void Task_ReinitializeDecorationMenuHandler(u8 taskId)
+static void Task_ReinitializeDecorationMenuHandler(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
         gTasks[taskId].func = HandleDecorationActionsMenuInput;

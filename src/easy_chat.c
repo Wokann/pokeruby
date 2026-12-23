@@ -155,13 +155,13 @@ static const u8 sEasyChatPromptPairsByType[][2] =
 
 void InitEasyChatScreen(void);
 void InitEasyChatScreenStruct(void);
-void SetUnlockedEasyChatGroups(void);
+static void SetUnlockedEasyChatGroups(void);
 void InitAlphabetKeyboardGroupIds(void);
 void InitEasyChatPromptText(void);
 void StartEasyChatFunction(void (*)(void));
 void ShowEasyChatTitleAndPortrait(void);
-void VBlankCB_EasyChatScreen(void);
-void CB2_EasyChatScreen(void);
+static void VBlankCB_EasyChatScreen(void);
+static void CB2_EasyChatScreen(void);
 void WaitForEasyChatFadeIn(void);
 void RestoreEasyChatPhraseInput(void);
 void HandleEasyChatInput_Phrase(void);
@@ -177,24 +177,24 @@ void HandleEasyChatInput_WordSelect(void);
 void CloseWordSelect(void);
 void ReturnToKeyboard(void);
 void ScrollEasyChatList(void);
-void ExitEasyChatScreen(void);
+static void ExitEasyChatScreen(void);
 void ResetLongWordRestriction(void);
 bool8 MoveMainCursor(void);
 bool8 MoveKeyboardCursor(void);
-void ReduceToValidKeyboardColumn(void);
+static void ReduceToValidKeyboardColumn(void);
 void SelectKeyboardGroup(void);
 bool8 MoveWordSelectCursor(void);
-void ReduceToValidWordSelectColumn(void);
-void ResetCurrentPhrase(void);
+static void ReduceToValidWordSelectColumn(void);
+static void ResetCurrentPhrase(void);
 static void SaveCurrentPhrase(void);
 bool8 SelectNewWord(void);
-void ResetCurrentPhraseToSaved(void);
+static void ResetCurrentPhraseToSaved(void);
 void SetCurrentPhraseWord(u16, u16);
 u8 DidPhraseChange(void);
 static bool8 IsCurrentPhraseEmpty(void);
 bool8 DidPlayerInputMysteryEventPhrase(void);
 u8 DidPlayerInputABerryMasterWifePhrase(void);
-void BufferCurrentPhraseToStringVar2(void);
+static void BufferCurrentPhraseToStringVar2(void);
 void ClosePrompt(void);
 void LoadEasyChatGfx(void);
 
@@ -439,7 +439,7 @@ void InitEasyChatScreenStruct(void)
     InitEasyChatPromptText();
 }
 
-void SetUnlockedEasyChatGroups(void)
+static void SetUnlockedEasyChatGroups(void)
 {
     u16 i = 0;
     u16 row;
@@ -725,7 +725,7 @@ void ShowEasyChatTitleAndPortrait(void)
     }
 }
 
-void VBlankCB_EasyChatScreen(void)
+static void VBlankCB_EasyChatScreen(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -734,7 +734,7 @@ void VBlankCB_EasyChatScreen(void)
     ScanlineEffect_InitHBlankDmaTransfer();
 }
 
-void CB2_EasyChatScreen(void)
+static void CB2_EasyChatScreen(void)
 {
     gEasyChatScreen->screenCallback();
     AnimateSprites();
@@ -1299,7 +1299,7 @@ void ScrollEasyChatList(void)
     }
 }
 
-void ExitEasyChatScreen(void)
+static void ExitEasyChatScreen(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1547,7 +1547,7 @@ bool8 MoveKeyboardCursor(void)
     return FALSE;
 }
 
-void ReduceToValidKeyboardColumn(void)
+static void ReduceToValidKeyboardColumn(void)
 {
     if (gEasyChatScreen->keyboardColumn >= gEasyChatScreen->keyboardRowLengths[gEasyChatScreen->keyboardRow])
         gEasyChatScreen->keyboardColumn = gEasyChatScreen->keyboardRowLengths[gEasyChatScreen->keyboardRow] - 1;
@@ -1638,13 +1638,13 @@ bool8 MoveWordSelectCursor(void)
     return FALSE;
 }
 
-void ReduceToValidWordSelectColumn(void)
+static void ReduceToValidWordSelectColumn(void)
 {
     if (gEasyChatScreen->wordSelectColumn >= gEasyChatScreen->wordSelectRowLengths[gEasyChatScreen->wordSelectRow])
         gEasyChatScreen->wordSelectColumn = gEasyChatScreen->wordSelectRowLengths[gEasyChatScreen->wordSelectRow] - 1;
 }
 
-void ResetCurrentPhrase(void)
+static void ResetCurrentPhrase(void)
 {
     u16 i;
 
@@ -1673,7 +1673,7 @@ bool8 SelectNewWord(void)
     return TRUE;
 }
 
-void ResetCurrentPhraseToSaved(void)
+static void ResetCurrentPhraseToSaved(void)
 {
     u16 wordIndex = 0;
     u16 i, j;
@@ -1805,7 +1805,7 @@ u8 DidPlayerInputABerryMasterWifePhrase(void)
     return 0;
 }
 
-void BufferCurrentPhraseToStringVar2(void)
+static void BufferCurrentPhraseToStringVar2(void)
 {
     u8 *str;
 

@@ -21,14 +21,14 @@
 #include "constants/rgb.h"
 
 
-void CreateMainCursorSprite(void);
+static void CreateMainCursorSprite(void);
 void SpriteCB_Cursor(struct Sprite *);
 void UpdateRectangleCursorAnim(void);
 void SpriteCB_RectangleCursorPrimary(struct Sprite *);
 void SpriteCB_RectangleCursorMiddle(struct Sprite *);
 void SpriteCB_RectangleCursorEnd(struct Sprite *);
-void CreateWordSelectCursorSprite(void);
-void SpriteCB_WordSelectCursor(struct Sprite *);
+static void CreateWordSelectCursorSprite(void);
+static void SpriteCB_WordSelectCursor(struct Sprite *);
 void CreateScrollAndPageIndicatorSprites(void);
 void SpriteCB_ScrollAndPageIndicator(struct Sprite *);
 void InitEasyChatFramePaletteBlend(void);
@@ -42,8 +42,8 @@ void ResetLowerWindowScroll(void);
 void PrintEasyChatTextAt(const u8 *, u16, u16);
 void BufferEasyChatGroupNamesRow(u8 *, u16);
 void ClearWordSelectWindow(void);
-void EraseWordSelectRows(u16);
-u8 UpdateLowerWindowAnim(void);
+static void EraseWordSelectRows(u16);
+static u8 UpdateLowerWindowAnim(void);
 void InitLowerWindowExpandHorizontalAnim(void);
 void InitLowerWindowCollapseHorizontalAnim(void);
 void InitKeyboardExpandVerticalAnim(void);
@@ -156,7 +156,7 @@ static const struct SpriteTemplate sSpriteTemplate_TriangleCursor =
     .callback = SpriteCB_Cursor,
 };
 
-void CreateMainCursorSprite(void)
+static void CreateMainCursorSprite(void)
 {
     u8 spriteId;
 
@@ -497,7 +497,7 @@ void SetWordSelectCursorVisibility(u8 visible)
         gEasyChatScreen->wordSelectCursorMoved = 1;
 }
 
-void CreateWordSelectCursorSprite(void)
+static void CreateWordSelectCursorSprite(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_TriangleCursor, 0, 0, 0);
 
@@ -508,7 +508,7 @@ void CreateWordSelectCursorSprite(void)
     SetWordSelectCursorVisibility(0);
 }
 
-void SpriteCB_WordSelectCursor(struct Sprite *sprite)
+static void SpriteCB_WordSelectCursor(struct Sprite *sprite)
 {
     if (sprite->data[1] == 0)
     {
@@ -1053,7 +1053,7 @@ u8 GetEasyChatMessageId(void)
     return sEasyChatMessageId;
 }
 
-void PrintEasyChatText(const u8 *str, u8 x, u8 y, u8 heightInTiles)
+static void PrintEasyChatText(const u8 *str, u8 x, u8 y, u8 heightInTiles)
 {
     Menu_PrintTextAndClearRemainingRows(str, x * 8, y * 8, 176, heightInTiles * 8, 1);
 }
@@ -1376,7 +1376,7 @@ void ClearPhraseWindow(void)
     BasicInitMenuWindow(&gEasyChatMessageWindowTemplate);
 }
 
-void PrintKeyboardGroupNames(u8 *text, u8 row)
+static void PrintKeyboardGroupNames(u8 *text, u8 row)
 {
     u8 visibleRow = (row & 7);
 
@@ -1486,7 +1486,7 @@ void ClearWordSelectWindow(void)
         EraseWordSelectRows(i);
 }
 
-void PrintWordSelectText(u16 scrollOffset)
+static void PrintWordSelectText(u16 scrollOffset)
 {
     u8 *wordText;
     u16 i;
@@ -1522,7 +1522,7 @@ void PrintWordSelectText(u16 scrollOffset)
     }
 }
 
-void EraseWordSelectRows(u16 scrollOffset)
+static void EraseWordSelectRows(u16 scrollOffset)
 {
     scrollOffset &= 7;
     Menu_BlankWindowRect(0, scrollOffset * 2, 29, scrollOffset * 2 + 1);
@@ -1794,7 +1794,7 @@ bool8 RunWordSelectCloseAnimation(void)
     return FALSE;
 }
 
-bool8 UpdateLowerWindowAnim(void)
+static bool8 UpdateLowerWindowAnim(void)
 {
     u16 i;
 
@@ -2116,7 +2116,7 @@ bool8 IsEasyChatGroupUnlocked(u8 groupId)
     }
 }
 
-bool8 IsEasyChatIndexAndGroupUnlocked(u8 groupId, u16 wordIndex)
+static bool8 IsEasyChatIndexAndGroupUnlocked(u8 groupId, u16 wordIndex)
 {
     switch (groupId)
     {

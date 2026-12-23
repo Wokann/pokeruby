@@ -85,21 +85,21 @@ void Task_HandleElevatorMenuInput(u8 taskId);
 bool8 ScrollElevatorMenu(u8 prevMenuPos, u8 dpadInput);
 void UpdateElevatorMenuScrollIndicators(u8 newPos, u8 maxItems);
 void MoveElevator(void);
-void Task_MoveElevator(u8 taskId);
+static void Task_MoveElevator(u8 taskId);
 void FinishScrollableMultichoiceTask(u8 taskId);
 void CreateElevatorMenuTopArrow(void);
 void CreateElevatorMenuBottomArrow(void);
-void MoveElevatorWindowLights(void);
-void Task_MoveElevatorWindowLights(u8 taskId);
+static void MoveElevatorWindowLights(void);
+static void Task_MoveElevatorWindowLights(u8 taskId);
 void UpdateElevatorWindowLights(struct Task *task);
-void ScrollableMultichoice_RemoveScrollArrows(void);
+static void ScrollableMultichoice_RemoveScrollArrows(void);
 void Task_HandleGlassWorkshopMenuInput(u8 taskId);
 bool8 ScrollGlassWorkshopMenu(u8 prevCursorPos, u8 dpadInput);
 void CreateGlassWorkshopBottomArrow(void);
 void GlassWorkshopUpdateScrollIndicators(u8 newPos, u8 maxItems);
 static bool8 DidPlayerGetFirstFans(void);
 static void SetInitialFansOfPlayer(void);
-void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
+static void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer);
 
 void Special_ShowDiploma(void)
 {
@@ -1198,7 +1198,7 @@ void MoveElevator(void)
     PlaySE(SE_ELEVATOR);
 }
 
-void Task_MoveElevator(u8 taskId)
+static void Task_MoveElevator(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     task->tTimer++;
@@ -1256,7 +1256,7 @@ void CreateElevatorMenuBottomArrow(void)
 #define tTimer         data[3]
 #define tLightFrame    data[4]
 
-void MoveElevatorWindowLights(void)
+static void MoveElevatorWindowLights(void)
 {
     if (FuncIsActiveTask(Task_MoveElevatorWindowLights) != TRUE)
     {
@@ -1269,7 +1269,7 @@ void MoveElevatorWindowLights(void)
     }
 }
 
-void Task_MoveElevatorWindowLights(u8 taskId)
+static void Task_MoveElevatorWindowLights(u8 taskId)
 {
     UpdateElevatorWindowLights(&gTasks[taskId]);
 }
@@ -1325,7 +1325,7 @@ void UpdateElevatorWindowLights(struct Task *task)
 #undef tTimer
 #undef tLightFrame
 
-void ScrollableMultichoice_RemoveScrollArrows(void)
+static void ScrollableMultichoice_RemoveScrollArrows(void)
 {
     if ((sScrollableMultichoice_ScrollArrowFlags & SCROLL_ARROW_FLAG_DOWN) != 0)
     {
@@ -2187,7 +2187,7 @@ void BufferFanClubTrainerName(void)
     BufferFanClubTrainerName_(gSaveBlock1.linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
 }
 
-void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
+static void BufferFanClubTrainerName_(struct LinkBattleRecord *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
 {
     struct LinkBattleRecord *record = &linkRecords[whichLinkTrainer];
     if (record->name[0] == EOS)

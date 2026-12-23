@@ -381,7 +381,7 @@ bool8 ShouldBattleEReaderTrainer(u8 levelType, u16 winStreak)
 
 // Tries to choose an E-Reader or record-mixing trainer for the next Battle
 // Tower trainer opponent.
-bool8 ChooseSpecialBattleTowerTrainer(void)
+static bool8 ChooseSpecialBattleTowerTrainer(void)
 {
     s32 recordIndex, j;
     u8 battleTowerLevelType;

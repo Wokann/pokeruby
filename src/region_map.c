@@ -71,14 +71,14 @@ static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static void GetPositionOfCursorWithinMapSec(void);
 static bool8 RegionMap_IsMapSecIdInNextRow(u16 y);
 static void SpriteCB_CursorMapFull(struct Sprite *sprite);
-void FreeRegionMapCursorSprite(void);
+static void FreeRegionMapCursorSprite(void);
 static void HideRegionMapPlayerIcon(void);
 static void UnhideRegionMapPlayerIcon(void);
 static void SpriteCB_PlayerIconMapZoomed(struct Sprite *sprite);
 static void SpriteCB_PlayerIconMapFull(struct Sprite *sprite);
 static void SpriteCB_PlayerIcon(struct Sprite *sprite);
 static void VBlankCB_FlyMap(void);
-void CB2_FlyMap(void);
+static void CB2_FlyMap(void);
 void SetFlyMapCallback(void callback(void));
 static void DrawFlyDestTextWindow(void);
 static void LoadFlyDestIcons(void);
@@ -87,7 +87,7 @@ static void TryCreateRedOutlineFlyDestIcons(void);
 static void SpriteCB_FlyDestIcon(struct Sprite *sprite);
 static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
-void CB_ExitFlyMap(void);
+static void CB_ExitFlyMap(void);
 
 static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map/cursor.pal", ".gbapal");
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.lz");
@@ -1182,7 +1182,7 @@ void CreateRegionMapCursor(u16 tileTag, u16 paletteTag)
     }
 }
 
-void FreeRegionMapCursorSprite(void)
+static void FreeRegionMapCursorSprite(void)
 {
     if (sRegionMap->cursorSprite != NULL)
     {
@@ -1458,7 +1458,7 @@ static void VBlankCB_FlyMap(void)
     TransferPlttBuffer();
 }
 
-void CB2_FlyMap(void)
+static void CB2_FlyMap(void)
 {
     gRegionMapState->callback();
     AnimateSprites();
@@ -1667,7 +1667,7 @@ static void CB_HandleFlyMapInput(void)
     }
 }
 
-void CB_ExitFlyMap(void)
+static void CB_ExitFlyMap(void)
 {
     switch (gRegionMapState->state)
     {
