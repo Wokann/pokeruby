@@ -237,43 +237,40 @@ static void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame 
     }
 }
 
-enum
-{
-    TD_FRAMES_HI = 0,
-    TD_FRAMES_LO,
-    TD_GFX_HI = 2,
-    TD_GFX_LO,
-    TD_FRAME_ID = 4,
-    TD_COUNTER,
-    TD_X,
-    TD_Y
-};
+#define tFramesHi data[0]
+#define tFramesLo data[1]
+#define tGfxHi data[2]
+#define tGfxLo data[3]
+#define tFrameId data[4]
+#define tCounter data[5]
+#define tX data[6]
+#define tY data[7]
 
 // Draws a single frame of the door animation, or skips drawing to wait between frames.
 // Returns FALSE when the final frame has been reached
 static bool32 AnimateDoorFrame(struct DoorGraphics *gfx, struct DoorAnimFrame *frames, s16 *data)
 {
-    if (data[TD_COUNTER] == 0)
-        DrawDoor(gfx, &frames[data[TD_FRAME_ID]], data[TD_X], data[TD_Y]);
+    if (tCounter == 0)
+        DrawDoor(gfx, &frames[tFrameId], tX, tY);
 
-    if (data[TD_COUNTER] == frames[data[TD_FRAME_ID]].time)
+    if (tCounter == frames[tFrameId].time)
     {
-        data[TD_COUNTER] = 0;
-        data[TD_FRAME_ID]++;
-        if (frames[data[TD_FRAME_ID]].time == 0)
+        tCounter = 0;
+        tFrameId++;
+        if (frames[tFrameId].time == 0)
             return FALSE;
         else
             return TRUE;
     }
-    data[TD_COUNTER]++;
+    tCounter++;
     return TRUE;
 }
 
 static void Task_AnimateDoor(u8 taskId)
 {
     u16 *data = (u16*) gTasks[taskId].data;
-    struct DoorAnimFrame *frames = (struct DoorAnimFrame *)(data[TD_FRAMES_HI] << 16 | data[TD_FRAMES_LO]);
-    struct DoorGraphics *gfx = (struct DoorGraphics *)(data[TD_GFX_HI] << 16 | data[TD_GFX_LO]);
+    struct DoorAnimFrame *frames = (struct DoorAnimFrame *)(tFramesHi << 16 | tFramesLo);
+    struct DoorGraphics *gfx = (struct DoorGraphics *)(tGfxHi << 16 | tGfxLo);
 
     if (AnimateDoorFrame(gfx, frames, data) == FALSE)
         DestroyTask(taskId);
@@ -300,20 +297,22 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
 static s8 StartDoorAnimationTask(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frames, u32 x, u32 y)
 {
     if (FuncIsActiveTask(Task_AnimateDoor) == TRUE)
+    {
         return (s8)TASK_NONE;
+    }
     else
     {
         u8 taskId = CreateTask(Task_AnimateDoor, 0x50);
         s16 *data = gTasks[taskId].data;
 
-        data[TD_X] = x;
-        data[TD_Y] = y;
+        tX = x;
+        tY = y;
 
-        data[TD_FRAMES_LO] = (u32)frames;
-        data[TD_FRAMES_HI] = (u32)frames >> 16;
+        tFramesLo = (u32)frames;
+        tFramesHi = (u32)frames >> 16;
 
-        data[TD_GFX_LO] = (u32)gfx;
-        data[TD_GFX_HI] = (u32)gfx >> 16;
+        tGfxLo = (u32)gfx;
+        tGfxHi = (u32)gfx >> 16;
 
         return taskId;
     }
