@@ -525,12 +525,12 @@ void Task_WatanabeDebugInitSizeComparison(u8 taskId)
     gTasks[taskId].tSizeComparisonIsTrainerSelected = isTrainerSelected;
     gTasks[taskId].data[9] = 0;
 
-    REG_WININ = 0x3F1F;
-    REG_WINOUT = 0x001F;
-    REG_WIN0H = ((gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 0x38) << 8) + (gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 0x78);
-    REG_WIN0V = 0x0848;
-    REG_WIN1H = 0x31BF;
-    REG_WIN1V = 0x014F;
+    REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_ALL;
+    REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
+    REG_WIN0H = WIN_RANGE_ADD(gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 56, gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 120);
+    REG_WIN0V = WIN_RANGE(8, 72);
+    REG_WIN1H = WIN_RANGE(49, 191);
+    REG_WIN1V = WIN_RANGE(1, 79);
     REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDALPHA = 0;
     REG_BLDY = 7;
@@ -652,7 +652,7 @@ void Task_WatanabeDebugHandleSizeComparisonInput(u8 taskId)
         WatanabeDebug_PrintHexValue(offset, 25, 7, 4);
         gSprites[gTasks[taskId].tSizeComparisonTrainerSpriteId].y2 = offset;
 
-        REG_WIN0H = ((gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 0x38) << 8) + (gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 0x78);
+        REG_WIN0H = WIN_RANGE_ADD(gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 56, gTasks[taskId].tSizeComparisonIsTrainerSelected * 64 + 120);
     }
 }
 #undef tSizeComparisonNationalDexNum
@@ -2358,7 +2358,7 @@ void InitSeePokemonGraphics(void)
     REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ;
     REG_BLDCNT = BLDCNT_TGT1_BG0 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN;
     REG_BLDALPHA = 0;
-    REG_BLDY = 0x07;
+    REG_BLDY = 7;
     {
         u16 savedIme = REG_IME;
         REG_IME = 0;
@@ -2549,8 +2549,8 @@ void Task_WatanabeDebugHandlePokemonGraphicsInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         gWatanabeGraphicsBrowserState->isColorPickerActive = 1;
-        REG_WIN0H = 0x51EF;
-        REG_WIN0V = 0x4167;
+        REG_WIN0H = WIN_RANGE(81, 239);
+        REG_WIN0V = WIN_RANGE(65, 103);
         gTasks[taskId].func = Task_WatanabeDebugHandlePokemonColorInput;
     }
     else if (JOY_REPEAT(DPAD_RIGHT) && gWatanabeGraphicsBrowserState->editableColorIndex < 14)
@@ -2859,8 +2859,8 @@ void Task_WatanabeDebugHandleTrainerGraphicsInput(u8 taskId)
     else if (JOY_NEW(A_BUTTON))
     {
         gWatanabeGraphicsBrowserState->isColorPickerActive = 1;
-        REG_WIN0H = 0x51EF;
-        REG_WIN0V = 0x4167;
+        REG_WIN0H = WIN_RANGE(81, 239);
+        REG_WIN0V = WIN_RANGE(65, 103);
         gTasks[taskId].func = Task_WatanabeDebugHandleTrainerColorInput;
     }
     else if (JOY_REPEAT(DPAD_RIGHT) && gWatanabeGraphicsBrowserState->editableColorIndex < 14)

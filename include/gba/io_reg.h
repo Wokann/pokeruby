@@ -584,6 +584,9 @@
 #define WIN_RANGE(a, b) (((a) << 8) | (b))
 #define WIN_RANGE2(a, b) ((b) | ((a) << 8))
 
+// This version uses addition '+' instead of OR '|'.
+#define WIN_RANGE_ADD(a, b) (((a) << 8) + (b))
+
 // BLDCNT
 // Bits 0-5 select layers for the 1st target
 #define BLDCNT_TGT1_BG0      (1 << 0)

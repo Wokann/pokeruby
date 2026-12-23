@@ -303,9 +303,6 @@ static void Task_OptionMenuFadeOut(u8 taskId)
     }
 }
 
-// This version uses addition '+' instead of OR '|'.
-#define WIN_RANGE_ADD(a, b) (((a) << 8) + (b))
-
 static void HighlightOptionMenuItem(u8 index)
 {
     REG_WIN1H = WIN_RANGE(LANG_VAL(24, 24, 24, 15, 24), LANG_VAL(215, 215, 215, 225, 215));
