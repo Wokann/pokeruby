@@ -1,40 +1,26 @@
 #include "global.h"
 #include "battle.h"
-#include "battle_main.h"
-#include "battle_gfx_sfx_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
+#include "battle_main.h"
 #include "battle_message.h"
 #include "data.h"
+#include "ewram.h"
 #include "link.h"
-#include "m4a.h"
 #include "main.h"
+#include "m4a.h"
 #include "palette.h"
 #include "pokeball.h"
 #include "pokemon.h"
 #include "sound.h"
-#include "constants/songs.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "util.h"
-#include "ewram.h"
-
-
-// this file's functions
-
-static void LinkPartnerBufferRunCommand(void);
-static void SwitchIn_WaitAndEnd(void);
-static void LinkPartnerBufferExecCompleted(void);
-static u32 CopyLinkPartnerMonData(u8 monId, u8 *dst);
-static void SetLinkPartnerMonData(u8 monId);
-static void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit);
-static void DoSwitchOutAnimation(void);
-static void LinkPartnerDoMoveAnimation(void);
-static void Task_StartSendOutAnim(u8 taskId);
-static void EndDrawPartyStatusSummary(void);
+#include "constants/songs.h"
 
 static void LinkPartnerHandleGetMonData(void);
 static void LinkPartnerHandleGetRawMonData(void);
@@ -94,9 +80,18 @@ static void LinkPartnerHandleResetActionMoveSelection(void);
 static void LinkPartnerHandleEndLinkBattle(void);
 static void LinkPartnerCmdEnd(void);
 
-// const data
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void LinkPartnerBufferRunCommand(void);
+static void LinkPartnerBufferExecCompleted(void);
+static void SwitchIn_WaitAndEnd(void);
+static u32 CopyLinkPartnerMonData(u8 monId, u8 *dst);
+static void SetLinkPartnerMonData(u8 monId);
+static void StartSendOutAnim(u8 battler, bool8 dontClearSubstituteBit);
+static void DoSwitchOutAnimation(void);
+static void LinkPartnerDoMoveAnimation(void);
+static void Task_StartSendOutAnim(u8 taskId);
+static void EndDrawPartyStatusSummary(void);
+
+static void (*const sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = LinkPartnerHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = LinkPartnerHandleGetRawMonData,
@@ -154,9 +149,8 @@ static const BattleBufferCmd sLinkPartnerBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = LinkPartnerHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = LinkPartnerHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = LinkPartnerHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = LinkPartnerCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = LinkPartnerCmdEnd
 };
-// code starts here
 
 static void SpriteCB_Null2(void)
 {
@@ -257,17 +251,16 @@ static void Intro_ShowHealthbox(void)
 
 static void WaitForMonAnimAfterLoad(void)
 {
-    if (gSprites[gBattlerSpriteIds[gActiveBattler]].animEnded
-     && gSprites[gBattlerSpriteIds[gActiveBattler]].x2 == 0)
+    if (gSprites[gBattlerSpriteIds[gActiveBattler]].animEnded && gSprites[gBattlerSpriteIds[gActiveBattler]].x2 == 0)
         LinkPartnerBufferExecCompleted();
 }
 
 static void CompleteOnHealthbarDone(void)
 {
-    s16 hpValue;
+    s16 hpValue = MoveBattleBar(gActiveBattler, gHealthboxSpriteIds[gActiveBattler], HEALTH_BAR, 0);
 
-    hpValue = MoveBattleBar(gActiveBattler, gHealthboxSpriteIds[gActiveBattler], HEALTH_BAR, 0);
     SetHealthboxSpriteVisible(gHealthboxSpriteIds[gActiveBattler]);
+
     if (hpValue != -1)
     {
         UpdateHpTextInHealthbox(gHealthboxSpriteIds[gActiveBattler], hpValue, HP_CURRENT);
@@ -313,6 +306,7 @@ static void CompleteOnInactiveTextPrinter(void)
 static void DoHitAnimBlinkSpriteEffect(void)
 {
     u8 spriteId = gBattlerSpriteIds[gActiveBattler];
+
     if (gSprites[spriteId].data[1] == 32)
     {
         gSprites[spriteId].data[1] = 0;
@@ -323,9 +317,7 @@ static void DoHitAnimBlinkSpriteEffect(void)
     else
     {
         if ((gSprites[spriteId].data[1] % 4) == 0)
-        {
             gSprites[spriteId].invisible ^= 1;
-        }
         gSprites[spriteId].data[1]++;
     }
 }
@@ -409,12 +401,11 @@ static void SetBattleEndCallbacks(void)
 
 static void LinkPartnerBufferExecCompleted(void)
 {
-    u8 playerId;
-
     gBattlerControllerFuncs[gActiveBattler] = LinkPartnerBufferRunCommand;
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
-        playerId = GetMultiplayerId();
+        u8 playerId = GetMultiplayerId();
+
         PrepareBufferDataTransferLink(B_COMM_CONTROLLER_IS_DONE, 4, &playerId);
         gBattleBufferA[gActiveBattler][0] = CONTROLLER_TERMINATOR_NOP;
     }
@@ -438,8 +429,9 @@ static void CompleteOnFinishedBattleAnimation(void)
 
 static void LinkPartnerHandleGetMonData(void)
 {
-    u8 monData[sizeof(struct Pokemon) * 2 + 56];
+    u8 monData[sizeof(struct Pokemon) * 2 + 56]; // this allows to get full data of two Pokémon, trying to get more will result in overwriting data
     u32 size = 0;
+    u8 monToCheck;
     s32 i;
 
     if (gBattleBufferA[gActiveBattler][2] == 0)
@@ -448,8 +440,7 @@ static void LinkPartnerHandleGetMonData(void)
     }
     else
     {
-        u8 monToCheck = gBattleBufferA[gActiveBattler][2];
-
+        monToCheck = gBattleBufferA[gActiveBattler][2];
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (monToCheck & 1)
@@ -763,6 +754,7 @@ static u32 CopyLinkPartnerMonData(u8 monId, u8 *dst)
         size = 1;
         break;
     }
+
     return size;
 }
 
@@ -773,8 +765,8 @@ static void LinkPartnerHandleGetRawMonData(void)
 
 static void LinkPartnerHandleSetMonData(void)
 {
-    u8 i;
     u8 monToCheck;
+    u8 i;
 
     if (gBattleBufferA[gActiveBattler][2] == 0)
     {
@@ -1007,6 +999,7 @@ static void SetLinkPartnerMonData(u8 monId)
         SetMonData(&gPlayerParty[monId], MON_DATA_TOUGH_RIBBON, &gBattleBufferA[gActiveBattler][3]);
         break;
     }
+
     HandleLowHpMusicChange(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], gActiveBattler);
 }
 
@@ -1096,6 +1089,7 @@ static void DoSwitchOutAnimation(void)
     case 0:
         if (gBattleSpriteInfo[gActiveBattler].behindSubstitute)
             InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_SUBSTITUTE_TO_MON);
+
         gBattleHealthBoxInfo[gActiveBattler].animationState = 1;
         break;
     case 1:
@@ -1118,9 +1112,9 @@ static void LinkPartnerHandleDrawTrainerPic(void)
 
     if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
-        if (GetBattlerPosition(gActiveBattler) & BIT_FLANK)
+        if (GetBattlerPosition(gActiveBattler) & BIT_FLANK) // second mon
             xOffset = 16;
-        else
+        else // first mon
             xOffset = -16;
         gender = gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].gender;
     }
@@ -1171,15 +1165,18 @@ static void LinkPartnerHandleFaintAnimation(void)
             InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_SUBSTITUTE_TO_MON);
         gBattleHealthBoxInfo[gActiveBattler].animationState++;
     }
-    else if (!gBattleHealthBoxInfo[gActiveBattler].specialAnimActive)
+    else
     {
-        gBattleHealthBoxInfo[gActiveBattler].animationState = 0;
-        HandleLowHpMusicChange(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], gActiveBattler);
-        PlaySE12WithPanning(SE_FAINT, SOUND_PAN_ATTACKER);
-        gSprites[gBattlerSpriteIds[gActiveBattler]].sSpeedX = 0;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].sSpeedY = 5;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_FaintSlideAnim;
-        gBattlerControllerFuncs[gActiveBattler] = FreeMonSpriteAfterFaintAnim;
+        if (!gBattleHealthBoxInfo[gActiveBattler].specialAnimActive)
+        {
+            gBattleHealthBoxInfo[gActiveBattler].animationState = 0;
+            HandleLowHpMusicChange(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], gActiveBattler);
+            PlaySE12WithPanning(SE_FAINT, SOUND_PAN_ATTACKER);
+            gSprites[gBattlerSpriteIds[gActiveBattler]].sSpeedX = 0;
+            gSprites[gBattlerSpriteIds[gActiveBattler]].sSpeedY = 5;
+            gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_FaintSlideAnim;
+            gBattlerControllerFuncs[gActiveBattler] = FreeMonSpriteAfterFaintAnim;
+        }
     }
 }
 
@@ -1210,24 +1207,19 @@ static void LinkPartnerHandleMoveAnimation(void)
 {
     if (!IsBattleSEPlaying(gActiveBattler))
     {
-        u16 move = gBattleBufferA[gActiveBattler][1]
-               | (gBattleBufferA[gActiveBattler][2] << 8);
+        u16 move = gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8);
 
         gAnimMoveTurn = gBattleBufferA[gActiveBattler][3];
-        gAnimMovePower = gBattleBufferA[gActiveBattler][4]
-                          | (gBattleBufferA[gActiveBattler][5] << 8);
-        gAnimMoveDmg = gBattleBufferA[gActiveBattler][6]
-                          | (gBattleBufferA[gActiveBattler][7] << 8)
-                          | (gBattleBufferA[gActiveBattler][8] << 16)
-                          | (gBattleBufferA[gActiveBattler][9] << 24);
+        gAnimMovePower = gBattleBufferA[gActiveBattler][4] | (gBattleBufferA[gActiveBattler][5] << 8);
+        gAnimMoveDmg = gBattleBufferA[gActiveBattler][6] | (gBattleBufferA[gActiveBattler][7] << 8) | (gBattleBufferA[gActiveBattler][8] << 16) | (gBattleBufferA[gActiveBattler][9] << 24);
         gAnimFriendship = gBattleBufferA[gActiveBattler][10];
-        gWeatherMoveAnim = gBattleBufferA[gActiveBattler][12]
-                          | (gBattleBufferA[gActiveBattler][13] << 8);
+        gWeatherMoveAnim = gBattleBufferA[gActiveBattler][12] | (gBattleBufferA[gActiveBattler][13] << 8);
         gAnimDisableStructPtr = (struct DisableStruct *)&gBattleBufferA[gActiveBattler][16];
         gTransformedPersonalities[gActiveBattler] = gAnimDisableStructPtr->transformedMonPersonality;
-
-        if (IsMoveWithoutAnimation(move, gAnimMoveTurn) != FALSE)
+        if (IsMoveWithoutAnimation(move, gAnimMoveTurn)) // always returns FALSE
+        {
             LinkPartnerBufferExecCompleted();
+        }
         else
         {
             gBattleHealthBoxInfo[gActiveBattler].animationState = 0;
@@ -1277,9 +1269,7 @@ static void LinkPartnerDoMoveAnimation(void)
         if (!gBattleHealthBoxInfo[gActiveBattler].specialAnimActive)
         {
             CopyAllBattleSpritesInvisibilities();
-            TrySetBehindSubstituteSpriteBit(
-              gActiveBattler,
-              gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
+            TrySetBehindSubstituteSpriteBit(gActiveBattler, gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8));
             gBattleHealthBoxInfo[gActiveBattler].animationState = 0;
             LinkPartnerBufferExecCompleted();
         }
@@ -1340,6 +1330,7 @@ static void LinkPartnerHandleHealthBarUpdate(void)
 
     LoadBattleBarGfx(0);
     hpVal = gBattleBufferA[gActiveBattler][2] | (gBattleBufferA[gActiveBattler][3] << 8);
+
     if (hpVal != INSTANT_HP_BAR_DROP)
     {
         u32 maxHP = GetMonData(&gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], MON_DATA_MAX_HP);
@@ -1353,6 +1344,7 @@ static void LinkPartnerHandleHealthBarUpdate(void)
 
         SetBattleBarStruct(gActiveBattler, gHealthboxSpriteIds[gActiveBattler], maxHP, 0, hpVal);
     }
+
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnHealthbarDone;
 }
 
@@ -1363,7 +1355,7 @@ static void LinkPartnerHandleExpUpdate(void)
 
 static void LinkPartnerHandleStatusIconUpdate(void)
 {
-    if (IsBattleSEPlaying(gActiveBattler) == FALSE)
+    if (!IsBattleSEPlaying(gActiveBattler))
     {
         UpdateHealthboxAttribute(gHealthboxSpriteIds[gActiveBattler], &gPlayerParty[gBattlerPartyIndexes[gActiveBattler]], HEALTHBOX_STATUS_ICON);
         gBattleHealthBoxInfo[gActiveBattler].statusAnimActive = FALSE;
@@ -1373,14 +1365,10 @@ static void LinkPartnerHandleStatusIconUpdate(void)
 
 static void LinkPartnerHandleStatusAnimation(void)
 {
-    if (IsBattleSEPlaying(gActiveBattler) == FALSE)
+    if (!IsBattleSEPlaying(gActiveBattler))
     {
-        InitAndLaunchChosenStatusAnimation(
-          gBattleBufferA[gActiveBattler][1],
-          gBattleBufferA[gActiveBattler][2]
-          | (gBattleBufferA[gActiveBattler][3] << 8)
-          | (gBattleBufferA[gActiveBattler][4] << 16)
-          | (gBattleBufferA[gActiveBattler][5] << 24));
+        InitAndLaunchChosenStatusAnimation(gBattleBufferA[gActiveBattler][1],
+                        gBattleBufferA[gActiveBattler][2] | (gBattleBufferA[gActiveBattler][3] << 8) | (gBattleBufferA[gActiveBattler][4] << 16) | (gBattleBufferA[gActiveBattler][5] << 24));
         gBattlerControllerFuncs[gActiveBattler] = CompleteOnFinishedStatusAnimation;
     }
 }
@@ -1482,6 +1470,7 @@ static void LinkPartnerHandlePlaySE(void)
         pan = SOUND_PAN_ATTACKER;
     else
         pan = SOUND_PAN_TARGET;
+
     PlaySE12WithPanning(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8), pan);
     LinkPartnerBufferExecCompleted();
 }
@@ -1608,7 +1597,7 @@ static void LinkPartnerHandleEndBounceEffect(void)
 
 static void LinkPartnerHandleSpriteInvisibility(void)
 {
-    if (IsBattlerSpritePresent(gActiveBattler) != FALSE)
+    if (IsBattlerSpritePresent(gActiveBattler))
     {
         gSprites[gBattlerSpriteIds[gActiveBattler]].invisible = gBattleBufferA[gActiveBattler][1];
         CopyBattleSpriteInvisibility(gActiveBattler);
@@ -1618,12 +1607,12 @@ static void LinkPartnerHandleSpriteInvisibility(void)
 
 static void LinkPartnerHandleBattleAnimation(void)
 {
-    if (IsBattleSEPlaying(gActiveBattler) == FALSE)
+    if (!IsBattleSEPlaying(gActiveBattler))
     {
         u8 animationId = gBattleBufferA[gActiveBattler][1];
         u16 argument = gBattleBufferA[gActiveBattler][2] | (gBattleBufferA[gActiveBattler][3] << 8);
 
-        if (TryHandleLaunchBattleTableAnimation(gActiveBattler, gActiveBattler, gActiveBattler, animationId, argument) != FALSE)
+        if (TryHandleLaunchBattleTableAnimation(gActiveBattler, gActiveBattler, gActiveBattler, animationId, argument))
             LinkPartnerBufferExecCompleted();
         else
             gBattlerControllerFuncs[gActiveBattler] = CompleteOnFinishedBattleAnimation;
