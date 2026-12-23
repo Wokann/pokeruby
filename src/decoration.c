@@ -1626,21 +1626,21 @@ static void c1_overworld_prev_quest(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
-        case 0:
-            LockPlayerFieldControls();
-            if (!gPaletteFade.active)
-            {
-                WarpToInitialPosition(taskId);
-                gTasks[taskId].tState = 1;
-            }
-            break;
-        case 1:
-            FreePlayerSpritePalette();
-            FreeSpritePaletteByTag(PLACE_DECORATION_SELECTOR_TAG);
-            gFieldCallback = &FieldCB_InitDecorationItemsWindow;
-            SetMainCallback2(CB2_ReturnToField);
-            DestroyTask(taskId);
-            break;
+    case 0:
+        LockPlayerFieldControls();
+        if (!gPaletteFade.active)
+        {
+            WarpToInitialPosition(taskId);
+            gTasks[taskId].tState = 1;
+        }
+        break;
+    case 1:
+        FreePlayerSpritePalette();
+        FreeSpritePaletteByTag(PLACE_DECORATION_SELECTOR_TAG);
+        gFieldCallback = &FieldCB_InitDecorationItemsWindow;
+        SetMainCallback2(CB2_ReturnToField);
+        DestroyTask(taskId);
+        break;
     }
 }
 
@@ -1824,36 +1824,36 @@ void CopyTile(u8 *dest, u16 tile)
     }
     switch (mode)
     {
-        case 0:
-            for (i = 0; i < TILE_SIZE_4BPP; i++)
-            {
-                dest[i] = buffer[i];
-            }
-            break;
-        case BG_TILE_H_FLIP(0) >> 10:
-            for (i = 0; i < TILE_HEIGHT; i++)
-            {
-                dest[4*i] = (buffer[4*(i+1) - 1] >> 4) + ((buffer[4*(i+1) - 1] & 0xf) << 4);
-                dest[4*i + 1] = (buffer[4*(i+1) - 2] >> 4) + ((buffer[4*(i+1) - 2] & 0xf) << 4);
-                dest[4*i + 2] = (buffer[4*(i+1) - 3] >> 4) + ((buffer[4*(i+1) - 3] & 0xf) << 4);
-                dest[4*i + 3] = (buffer[4*(i+1) - 4] >> 4) + ((buffer[4*(i+1) - 4] & 0xf) << 4);
-            }
-            break;
-        case BG_TILE_V_FLIP(0) >> 10:
-            for (i = 0; i < TILE_HEIGHT; i++)
-            {
-                dest[4*i] = buffer[4*(7-i)];
-                dest[4*i + 1] = buffer[4*(7-i) + 1];
-                dest[4*i + 2] = buffer[4*(7-i) + 2];
-                dest[4*i + 3] = buffer[4*(7-i) + 3];
-            }
-            break;
-        case BG_TILE_H_FLIP(BG_TILE_V_FLIP(0)) >> 10:
-            for (i = 0; i < TILE_SIZE_4BPP; i++)
-            {
-                dest[i] = (buffer[31-i] >> 4) + ((buffer[31-i] & 0xf) << 4);
-            }
-            break;
+    case 0:
+        for (i = 0; i < TILE_SIZE_4BPP; i++)
+        {
+            dest[i] = buffer[i];
+        }
+        break;
+    case BG_TILE_H_FLIP(0) >> 10:
+        for (i = 0; i < TILE_HEIGHT; i++)
+        {
+            dest[4*i] = (buffer[4*(i+1) - 1] >> 4) + ((buffer[4*(i+1) - 1] & 0xf) << 4);
+            dest[4*i + 1] = (buffer[4*(i+1) - 2] >> 4) + ((buffer[4*(i+1) - 2] & 0xf) << 4);
+            dest[4*i + 2] = (buffer[4*(i+1) - 3] >> 4) + ((buffer[4*(i+1) - 3] & 0xf) << 4);
+            dest[4*i + 3] = (buffer[4*(i+1) - 4] >> 4) + ((buffer[4*(i+1) - 4] & 0xf) << 4);
+        }
+        break;
+    case BG_TILE_V_FLIP(0) >> 10:
+        for (i = 0; i < TILE_HEIGHT; i++)
+        {
+            dest[4*i] = buffer[4*(7-i)];
+            dest[4*i + 1] = buffer[4*(7-i) + 1];
+            dest[4*i + 2] = buffer[4*(7-i) + 2];
+            dest[4*i + 3] = buffer[4*(7-i) + 3];
+        }
+        break;
+    case BG_TILE_H_FLIP(BG_TILE_V_FLIP(0)) >> 10:
+        for (i = 0; i < TILE_SIZE_4BPP; i++)
+        {
+            dest[i] = (buffer[31-i] >> 4) + ((buffer[31-i] & 0xf) << 4);
+        }
+        break;
     }
 }
 
@@ -2030,32 +2030,32 @@ void Task_PutAwayDecoration(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
-        case 0:
-            ClearRearrangementNonSprites();
-            gTasks[taskId].tState = 1;
-            break;
-        case 1:
-            if (!gPaletteFade.active)
-            {
-                DrawWholeMapView();
-                ScriptContext_SetupScript(SecretBase_EventScript_PutAwayDecoration);
-                Menu_EraseWindowRect(0, 0, 29, 19);
-                gTasks[taskId].tState = 2;
-            }
-            break;
-        case 2:
-            LockPlayerFieldControls();
-            IdentifyOwnedDecorationsCurrentlyInUseInternal(taskId);
-            FadeInFromBlack();
-            gTasks[taskId].tState = 3;
-            break;
-        case 3:
-            if (IsWeatherNotFadingIn() == TRUE)
-            {
-                gTasks[taskId].data[13] = -1;
-                DisplayItemMessageOnField(taskId, gText_DecorationReturnedToPC, ContinuePuttingAwayDecorationsPrompt, 0);
-            }
-            break;
+    case 0:
+        ClearRearrangementNonSprites();
+        gTasks[taskId].tState = 1;
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            DrawWholeMapView();
+            ScriptContext_SetupScript(SecretBase_EventScript_PutAwayDecoration);
+            Menu_EraseWindowRect(0, 0, 29, 19);
+            gTasks[taskId].tState = 2;
+        }
+        break;
+    case 2:
+        LockPlayerFieldControls();
+        IdentifyOwnedDecorationsCurrentlyInUseInternal(taskId);
+        FadeInFromBlack();
+        gTasks[taskId].tState = 3;
+        break;
+    case 3:
+        if (IsWeatherNotFadingIn() == TRUE)
+        {
+            gTasks[taskId].data[13] = -1;
+            DisplayItemMessageOnField(taskId, gText_DecorationReturnedToPC, ContinuePuttingAwayDecorationsPrompt, 0);
+        }
+        break;
     }
 }
 
@@ -2102,28 +2102,28 @@ static void Task_ContinuePuttingAwayDecorations(u8 taskId)
     data = gTasks[taskId].data;
     switch (tState)
     {
-        case 0:
-            if (!gPaletteFade.active)
-            {
-                SetInitialPositions(taskId);
-                tState = 1;
-                tDecorHeight = 1;
-                tDecorWidth = 1;
-                Menu_DestroyCursor();
-            }
-            break;
-        case 1:
-            SetUpPuttingAwayDecorationPlayerAvatar();
-            FadeInFromBlack();
-            tState = 2;
-            break;
-        case 2:
-            if (IsWeatherNotFadingIn() == TRUE)
-            {
-                tDecorationItemsMenuCommand = DECOR_ITEMS_MENU_PUT_AWAY;
-                ContinuePuttingAwayDecorations(taskId);
-            }
-            break;
+    case 0:
+        if (!gPaletteFade.active)
+        {
+            SetInitialPositions(taskId);
+            tState = 1;
+            tDecorHeight = 1;
+            tDecorWidth = 1;
+            Menu_DestroyCursor();
+        }
+        break;
+    case 1:
+        SetUpPuttingAwayDecorationPlayerAvatar();
+        FadeInFromBlack();
+        tState = 2;
+        break;
+    case 2:
+        if (IsWeatherNotFadingIn() == TRUE)
+        {
+            tDecorationItemsMenuCommand = DECOR_ITEMS_MENU_PUT_AWAY;
+            ContinuePuttingAwayDecorations(taskId);
+        }
+        break;
     }
 }
 
