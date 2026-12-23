@@ -14,7 +14,7 @@ Route102_Text_LetsGoBack::
 	.string "Merci, {PLAYER}!\n"
 	.string "Retournons à l'ARENE!$"
 
-Route102_Text_ImNotVeryTall::
+Route102_Text_ImNotVeryTall:
 	.string "Je... ne suis pas très grand, alors je\n"
 	.string "m'enfonce dans les hautes herbes.\p"
 	.string "L'herbe chatouille mes narines...\n"
@@ -30,14 +30,14 @@ Route102_Text_CanJumpDownLedges:
 	.string "Il y a certaines parois que tu ne peux\n"
 	.string "pas gravir, mais que tu peux descendre.$"
 
-Route102_Text_CatchWholeBunchOfPokemon::
+Route102_Text_CatchWholeBunchOfPokemon:
 	.string "Je vais attraper tout un tas de\n"
 	.string "POKéMON!$"
 
-Route102_Text_RouteSignOldale::
+Route102_Text_RouteSignOldale:
 	.string "ROUTE 102\n"
 	.string "{RIGHT_ARROW} ROSYERES$"
 
-Route102_Text_RouteSignPetalburg::
+Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} CLEMENTI-VILLE$"

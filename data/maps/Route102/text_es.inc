@@ -14,7 +14,7 @@ Route102_Text_LetsGoBack::
 	.string "¡{PLAYER}, muchas gracias!\n"
 	.string "¡Volvamos al GIMNASIO!$"
 
-Route102_Text_ImNotVeryTall::
+Route102_Text_ImNotVeryTall:
 	.string "Soy chiquitito, por eso me hundo\n"
 	.string "en las zonas de hierba alta.\p"
 	.string "La hierba se me mete por la nariz y...\n"
@@ -30,14 +30,14 @@ Route102_Text_CanJumpDownLedges:
 	.string "Hay desniveles que no puedes subir,\n"
 	.string "¡pero puedes bajarlos de un salto!$"
 
-Route102_Text_CatchWholeBunchOfPokemon::
+Route102_Text_CatchWholeBunchOfPokemon:
 	.string "¡Voy a cazar un montón de\n"
 	.string "POKéMON!$"
 
-Route102_Text_RouteSignOldale::
+Route102_Text_RouteSignOldale:
 	.string "RUTA 102\n"
 	.string "{RIGHT_ARROW} PUEBLO ESCASO$"
 
-Route102_Text_RouteSignPetalburg::
+Route102_Text_RouteSignPetalburg:
 	.string "RUTA 102\n"
 	.string "{LEFT_ARROW} CIUDAD PETALIA$"

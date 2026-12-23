@@ -1,4 +1,4 @@
-Route102_Text_WatchMeCatchPokemon:: @ 816D361
+Route102_Text_WatchMeCatchPokemon::
 	.string "WALLY: {PLAYER}...\n"
 	.string "POKéMON hide in tall grass like this,\l"
 	.string "don't they?\p"
@@ -6,38 +6,38 @@ Route102_Text_WatchMeCatchPokemon:: @ 816D361
 	.string "catch one properly.\p"
 	.string "...Whoa!$"
 
-Route102_Text_WallyIDidIt:: @ 816D3DE
+Route102_Text_WallyIDidIt::
 	.string "WALLY: I did it... It's my...\n"
 	.string "My POKéMON!$"
 
-Route102_Text_LetsGoBack:: @ 816D408
+Route102_Text_LetsGoBack::
 	.string "{PLAYER}, thank you!\n"
 	.string "Let's go back to the GYM!$"
 
-Route102_Text_ImNotVeryTall:: @ 816D431
+Route102_Text_ImNotVeryTall:
 	.string "I'm...not very tall, so I sink right\n"
 	.string "into tall grass.\p"
 	.string "The grass goes up my nose and...\n"
 	.string "Fwafwafwafwafwa...\p"
 	.string "Fwatchoo!$"
 
-Route102_Text_WatchMe: @ 816D4A5
+Route102_Text_WatchMe:
 	.string "Fufufufu...\n"
 	.string "Watch me.$"
 
-Route102_Text_CanJumpDownLedges: @ 816D4BB
+Route102_Text_CanJumpDownLedges:
 	.string "Ta-daaaah! Awesome, huh?\p"
 	.string "There are some ledges that you can't\n"
 	.string "climb up, but you can jump down.$"
 
-Route102_Text_CatchWholeBunchOfPokemon:: @ 816D51A
+Route102_Text_CatchWholeBunchOfPokemon:
 	.string "I'm going to catch a whole bunch of\n"
 	.string "POKéMON!$"
 
-Route102_Text_RouteSignOldale:: @ 816D547
+Route102_Text_RouteSignOldale:
 	.string "ROUTE 102\n"
 	.string "{RIGHT_ARROW} OLDALE TOWN$"
 
-Route102_Text_RouteSignPetalburg:: @ 816D55F
+Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} PETALBURG CITY$"
