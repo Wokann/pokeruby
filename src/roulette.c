@@ -2621,10 +2621,10 @@ const u16 gWynaut_Pal[] = INCGFX_U16("graphics/roulette/wynaut.png", ".gbapal");
 const u16 gAzurill_Pal[] = INCGFX_U16("graphics/roulette/azurill.png", ".gbapal");
 const u16 gSkitty_Pal[] = INCGFX_U16("graphics/roulette/skitty.png", ".gbapal");
 const u16 gMakuhita_Pal[] = INCGFX_U16("graphics/roulette/makuhita.png", ".gbapal");
-const u16 gRouletteExtra1_Pal[] = INCGFX_U16("graphics/roulette/unused_1.pal", ".gbapal");
-const u16 gRouletteExtra2_Pal[] = INCGFX_U16("graphics/roulette/unused_2.pal", ".gbapal");
-const u16 gRouletteExtra3_Pal[] = INCGFX_U16("graphics/roulette/unused_3.pal", ".gbapal");
-const u16 gRouletteExtra4_Pal[] = INCGFX_U16("graphics/roulette/unused_4.pal", ".gbapal");
+const u16 gRouletteExtra1_Pal[] = INCGFX_U16("graphics/roulette/extra_1.pal", ".gbapal");
+const u16 gRouletteExtra2_Pal[] = INCGFX_U16("graphics/roulette/extra_2.pal", ".gbapal");
+const u16 gRouletteExtra3_Pal[] = INCGFX_U16("graphics/roulette/extra_3.pal", ".gbapal");
+const u16 gRouletteExtra4_Pal[] = INCGFX_U16("graphics/roulette/extra_4.pal", ".gbapal");
 #else
 extern const u16 gShadow_Pal[];
 extern const u16 gBall_Pal[];
