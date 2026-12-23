@@ -32,7 +32,7 @@ extern u8 gSharedMem[];
 
 // gBattleResources
 #define BATTLE_HISTORY                    ((struct BattleHistory *) (gSharedMem + 0x16A00))
-#define AI_STACK                          ((struct AI_Stack *)         (gSharedMem + 0x16C00))
+#define AI_STACK                          ((struct BattleScriptsStack *)(gSharedMem + 0x16C00))
 #define eSecretBaseRecord                 ((struct SecretBase *)(gSharedMem + 0x17000))
 #define eBattleFlagsArr                   (*(struct ResourceFlags *)(gSharedMem + 0x17100))
 #define B_BATTLESCRIPTS_STACK             ((struct BattleScriptsStack *)     (gSharedMem + 0x17110))

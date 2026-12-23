@@ -234,12 +234,6 @@ struct BattleResults
     u8 catchAttempts[POKEBALL_COUNT - 1];     // 0x36 Doesn't include Master ball
 };
 
-struct AI_Stack
-{
-    const u8 *ptr[8];
-    u8 size;
-};
-
 struct LinkBattlerHeader
 {
     u8 versionSignatureLo;
