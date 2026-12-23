@@ -4,7 +4,18 @@
 #include "constants/easy_chat.h"
 #include "constants/songs.h"
 
+// Indicates that the previous sound should be held.
+#define PREV_BARD_SOUND { .songId = NUM_PHONEME_SONGS }
+
+// Invalid sound, indicates the end of the sounds for the word.
+#define NULL_BARD_SOUND { .songId = PHONEME_ID_NONE }
+
+// The pitch tables below will be indexed using the number of BardSoundTemplates per word, so a table is selected
+// that has at least MAX_BARD_SOUNDS_PER_WORD pitch values. Curiously they select pitch tables whose size is +1
+// of the maximum number of sounds per word, so the final pitch value (before PITCH_END) isn't used.
+// (i.e., 'NUM_BARD_PITCH_TABLES_PER_SIZE * (MAX_BARD_SOUNDS_PER_WORD-1)' would select a sufficiently large table).
 #define BASE_PITCH_TABLE_INDEX (NUM_BARD_PITCH_TABLES_PER_SIZE * MAX_BARD_SOUNDS_PER_WORD)
+
 #define PITCH_END 0x1800
 
 static const s16 sPitch1_0[] = { -0x300, PITCH_END };
@@ -60,6 +71,10 @@ static const s16 *const sPitchTables[NUM_BARD_PITCH_TABLES_PER_SIZE * 7] = {
     sPitch6_0, sPitch6_1, sPitch6_2, sPitch6_3, sPitch6_4,
     sPitch7_0, sPitch7_1, sPitch7_2, sPitch7_3, sPitch7_4
 };
+
+// If this fails, CalcWordSounds will likely read out of bounds for sPitchTables.
+STATIC_ASSERT(BASE_PITCH_TABLE_INDEX + (NUM_BARD_PITCH_TABLES_PER_SIZE-1) < ARRAY_COUNT(sPitchTables), NotEnoughPitchTablesForBardSounds)
+
 #define PHONEME_LENGTH_OFFSET LANG_VAL(0, 0, 9, 7, 0)
 
 static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
@@ -116,11 +131,6 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
     [PHONEME_ID(PH_NURSE_SOLO)] = 18 + PHONEME_LENGTH_OFFSET,
     [NUM_PHONEME_SONGS] = 15 + PHONEME_LENGTH_OFFSET, // This is the length that will be used by PREV_BARD_SOUND to hold the previous phoneme sound.
 };
-// Indicates that the previous sound should be held.
-#define PREV_BARD_SOUND { .songId = NUM_PHONEME_SONGS }
-
-// Invalid sound, indicates the end of the sounds for the word.
-#define NULL_BARD_SOUND { .songId = PHONEME_ID_NONE }
 
 #if GERMAN
 #include "data/bard_music/german/pokemon.h"
@@ -235,27 +245,27 @@ static const int sPhonemeLengths[NUM_PHONEME_SONGS + 1] = {
 #endif
 
 static const struct BardSoundTemplate (*const sBardSoundTemplatesTable[EC_NUM_GROUPS])[MAX_BARD_SOUNDS_PER_WORD] = {
-    [EC_GROUP_POKEMON] = sBardSoundTemplates_Pokemon,
-    [EC_GROUP_TRAINER] = sBardSoundTemplates_Trainer,
-    [EC_GROUP_STATUS] = sBardSoundTemplates_Status,
-    [EC_GROUP_BATTLE] = sBardSoundTemplates_Battle,
-    [EC_GROUP_GREETINGS] = sBardSoundTemplates_Greetings,
-    [EC_GROUP_PEOPLE] = sBardSoundTemplates_People,
-    [EC_GROUP_VOICES] = sBardSoundTemplates_Voices,
-    [EC_GROUP_SPEECH] = sBardSoundTemplates_Speech,
-    [EC_GROUP_ENDINGS] = sBardSoundTemplates_Endings,
-    [EC_GROUP_FEELINGS] = sBardSoundTemplates_Feelings,
-    [EC_GROUP_CONDITIONS] = sBardSoundTemplates_Conditions,
-    [EC_GROUP_ACTIONS] = sBardSoundTemplates_Actions,
-    [EC_GROUP_LIFESTYLE] = sBardSoundTemplates_Lifestyle,
-    [EC_GROUP_HOBBIES] = sBardSoundTemplates_Hobbies,
-    [EC_GROUP_TIME] = sBardSoundTemplates_Time,
-    [EC_GROUP_MISC] = sBardSoundTemplates_Misc,
-    [EC_GROUP_ADJECTIVES] = sBardSoundTemplates_Adjectives,
-    [EC_GROUP_EVENTS] = sBardSoundTemplates_Events,
-    [EC_GROUP_MOVE_1] = sBardSoundTemplates_Moves1,
-    [EC_GROUP_MOVE_2] = sBardSoundTemplates_Moves2,
-    [EC_GROUP_TRENDY_SAYING] = sBardSoundTemplates_TrendySaying,
+    [EC_GROUP_POKEMON]          = sBardSoundTemplates_Pokemon,
+    [EC_GROUP_TRAINER]          = sBardSoundTemplates_Trainer,
+    [EC_GROUP_STATUS]           = sBardSoundTemplates_Status,
+    [EC_GROUP_BATTLE]           = sBardSoundTemplates_Battle,
+    [EC_GROUP_GREETINGS]        = sBardSoundTemplates_Greetings,
+    [EC_GROUP_PEOPLE]           = sBardSoundTemplates_People,
+    [EC_GROUP_VOICES]           = sBardSoundTemplates_Voices,
+    [EC_GROUP_SPEECH]           = sBardSoundTemplates_Speech,
+    [EC_GROUP_ENDINGS]          = sBardSoundTemplates_Endings,
+    [EC_GROUP_FEELINGS]         = sBardSoundTemplates_Feelings,
+    [EC_GROUP_CONDITIONS]       = sBardSoundTemplates_Conditions,
+    [EC_GROUP_ACTIONS]          = sBardSoundTemplates_Actions,
+    [EC_GROUP_LIFESTYLE]        = sBardSoundTemplates_Lifestyle,
+    [EC_GROUP_HOBBIES]          = sBardSoundTemplates_Hobbies,
+    [EC_GROUP_TIME]             = sBardSoundTemplates_Time,
+    [EC_GROUP_MISC]             = sBardSoundTemplates_Misc,
+    [EC_GROUP_ADJECTIVES]       = sBardSoundTemplates_Adjectives,
+    [EC_GROUP_EVENTS]           = sBardSoundTemplates_Events,
+    [EC_GROUP_MOVE_1]           = sBardSoundTemplates_Moves1,
+    [EC_GROUP_MOVE_2]           = sBardSoundTemplates_Moves2,
+    [EC_GROUP_TRENDY_SAYING]    = sBardSoundTemplates_TrendySaying,
     [EC_GROUP_POKEMON_NATIONAL] = sBardSoundTemplates_PokemonNational,
 };
 
@@ -276,6 +286,8 @@ const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 #endif
 }
 
+// The caller resets the word length and supplies its sound templates.
+// 'pitchTableIndex' is chosen depending on the easy chat word, but is essentially an arbitrary value 0-4.
 s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundTemplates, u16 pitchTableIndex)
 {
     s32 i;
@@ -287,14 +299,18 @@ s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundT
         song->sounds[i].songId = soundTemplates[i].songId;
         if (soundTemplates[i].songId != PHONEME_ID_NONE)
         {
+            // Calculate the length of each phoneme from its song and template adjustment.
             s32 length = soundTemplates[i].lengthAdjustment + sPhonemeLengths[soundTemplates[i].songId];
 
             song->sounds[i].length = length;
             song->sounds[i].volume = soundTemplates[i].volume;
+
+            // Add this phoneme's length to the total sound length for this word.
             song->length += length;
         }
     }
 
+    // Pitch depends on the easy chat word and the position of the phoneme.
     for (j = 0, basePitchTableIndex = BASE_PITCH_TABLE_INDEX; j < i; j++)
         song->sounds[j].pitch = GetWordPitch(basePitchTableIndex + pitchTableIndex, j);
 
@@ -304,5 +320,5 @@ s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundT
     song->state = SOUND_STATE_START_OR_PLAY;
     song->voiceInflection = 0;
 
-    //warning: no return statement in function returning non-void
+    // No value is returned or used. Changing the return type to void changes AGBCC output.
 }
