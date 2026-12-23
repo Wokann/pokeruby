@@ -1,10 +1,10 @@
-SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails::
+SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:
 	.string "Hum... Si ceci va ici et si cela va là...\p"
 	.string "Mais, où va cette chose?\n"
 	.string "Et ça, alors?\p"
 	.string "Aaargh! Ça n'a ni queue ni tête!$"
 
-SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern::
+SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:
 	.string "Hum?\n"
 	.string "Salut, je suis ARCHIBALD.\p"
 	.string "Le CAPT. POUPE m'a chargé\n"
@@ -18,13 +18,13 @@ SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern::
 	.string "Pourrais-tu trouver le CAPT. POUPE\n"
 	.string "et le lui remettre?$"
 
-SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern::
+SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern:
 	.string "ARCHIBALD: Où le CAPT. POUPE peut-il\n"
 	.string "bien être allé?\p"
 	.string "Pourrais-tu trouver le CAPT. POUPE\n"
 	.string "et lui remettre ce paquet?$"
 
-SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran::
+SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:
 	.string "ARCHIBALD: Construire des bateaux est\n"
 	.string "un art.\p"
 	.string "Bien des choses ne peuvent être\n"
@@ -32,13 +32,13 @@ SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran::
 	.string "Il me faudrait les conseils d'un vieux\n"
 	.string "loup de mer...$"
 
-SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs::
+SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs:
 	.string "ARCHIBALD: Salut! M. MARCO nous\n"
 	.string "a rejoints pour nous proposer son aide.\p"
 	.string "Grâce à l'expérience du navigateur,\n"
 	.string "l'assemblage du ferry suit son cours.$"
 
-SlateportCity_SternsShipyard_1F_Text_FerryIsReady::
+SlateportCity_SternsShipyard_1F_Text_FerryIsReady:
 	.string "ARCHIBALD: Le ferry est enfin terminé!\p"
 	.string "Le nouveau LE MARINA est une\n"
 	.string "merveille de technologie. Aucun doute!\p"
@@ -47,7 +47,7 @@ SlateportCity_SternsShipyard_1F_Text_FerryIsReady::
 	.string "Tu sais, la technologie est\n"
 	.string "en perpétuelle évolution.$"
 
-SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock::
+SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock:
 	.string "M. MARCO: Ah, {PLAYER}{KUN}!\n"
 	.string "Ça faisait longtemps!\p"
 	.string "Hé, depuis notre dernière rencontre, le\n"
@@ -65,7 +65,7 @@ SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock::
 SlateportCity_SternsShipyard_1F_Text_Peeko:
 	.string "PIKO: Pii piiiko!$"
 
-SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing::
+SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing:
 	.string "Les saisons, le temps, le coefficient\n"
 	.string "de marée...\p"
 	.string "Ces conditions, parmi d'autres, influent\n"
@@ -73,6 +73,6 @@ SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing::
 	.string "C'est vrai!\n"
 	.string "La mer est comme un être humain!$"
 
-SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily::
+SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily:
 	.string "J'ai facilement le mal de mer.\n"
 	.string "Alors à la place, je viens aider ici.$"

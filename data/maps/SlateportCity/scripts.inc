@@ -1,8 +1,8 @@
-SlateportCity_MapScripts:: @ 814BA36
+SlateportCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_OnTransition
 	.byte 0
 
-SlateportCity_OnTransition:: @ 814BA3C
+SlateportCity_OnTransition:
 	.ifdef SAPPHIRE
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_AQUA_MEMBER_F
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_AQUA_MEMBER_M
@@ -15,13 +15,13 @@ SlateportCity_OnTransition:: @ 814BA3C
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
 	end
 
-SlateportCity_EventScript_EnterSlateport:: @ 814BA5C
+SlateportCity_EventScript_EnterSlateport::
 	setflag FLAG_VISITED_SLATEPORT_CITY
 	setvar VAR_CONTEST_HALL_STATE, 0
 	setflag FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER
 	return
 
-SlateportCity_EventScript_MovePeopleForSternInterview:: @ 814BA68
+SlateportCity_EventScript_MovePeopleForSternInterview::
 	setobjectxyperm LOCALID_SLATEPORT_CAPT_STERN, 28, 13
 	setobjectxyperm LOCALID_SLATEPORT_OLD_WOMAN, 25, 13
 	setobjectxyperm LOCALID_SLATEPORT_RICH_BOY, 25, 14
@@ -38,7 +38,7 @@ SlateportCity_EventScript_MovePeopleForSternInterview:: @ 814BA68
 	setobjectmovementtype LOCALID_SLATEPORT_MAN_1, MOVEMENT_TYPE_FACE_LEFT
 	return
 
-SlateportCity_EventScript_EnergyGuru:: @ 814BAB6
+SlateportCity_EventScript_EnergyGuru::
 	lock
 	faceplayer
 	message SlateportCity_Text_EnergyGuruSellWhatYouNeed
@@ -49,7 +49,7 @@ SlateportCity_EventScript_EnergyGuru:: @ 814BAB6
 	end
 
 	.align 2
-SlateportCity_Pokemart_EnergyGuru:: @ 814BAD0
+SlateportCity_Pokemart_EnergyGuru:
 	.2byte ITEM_PROTEIN
 	.2byte ITEM_IRON
 	.2byte ITEM_CARBOS
@@ -58,7 +58,7 @@ SlateportCity_Pokemart_EnergyGuru:: @ 814BAD0
 	.2byte ITEM_HP_UP
 	pokemartlistend
 
-SlateportCity_EventScript_EffortRibbonWoman:: @ 814BAE0
+SlateportCity_EventScript_EffortRibbonWoman::
 	lock
 	faceplayer
 	bufferleadmonspeciesname STR_VAR_1
@@ -77,17 +77,17 @@ SlateportCity_EventScript_EffortRibbonWoman:: @ 814BAE0
 	release
 	end
 
-SlateportCity_EventScript_MonEVsNotMaxed:: @ 814BB2B
+SlateportCity_EventScript_MonEVsNotMaxed::
 	msgbox SlateportCity_Text_GoForItLittleHarder, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_MonHasEffortRibbon:: @ 814BB35
+SlateportCity_EventScript_MonHasEffortRibbon::
 	msgbox SlateportCity_Text_EffortRibbonLooksGoodOnIt, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_Cook:: @ 814BB3F
+SlateportCity_EventScript_Cook::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_CookSternInterview
@@ -95,12 +95,12 @@ SlateportCity_EventScript_Cook:: @ 814BB3F
 	release
 	end
 
-SlateportCity_EventScript_CookSternInterview:: @ 814BB56
+SlateportCity_EventScript_CookSternInterview::
 	msgbox SlateportCity_Text_CaptainComeBackWithBigFish, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_OldWoman:: @ 814BB60
+SlateportCity_EventScript_OldWoman::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_OldWomanSternInterview
@@ -108,12 +108,12 @@ SlateportCity_EventScript_OldWoman:: @ 814BB60
 	release
 	end
 
-SlateportCity_EventScript_OldWomanSternInterview:: @ 814BB77
+SlateportCity_EventScript_OldWomanSternInterview::
 	msgbox SlateportCity_Text_CaptSternBeingInterviewed, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_Girl:: @ 814BB81
+SlateportCity_EventScript_Girl::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_GirlSternInterview
@@ -122,17 +122,17 @@ SlateportCity_EventScript_Girl:: @ 814BB81
 	release
 	end
 
-SlateportCity_EventScript_GirlSternInterview:: @ 814BBA1
+SlateportCity_EventScript_GirlSternInterview::
 	msgbox SlateportCity_Text_InterviewerSoCool, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_GirlSecretBase:: @ 814BBAB
+SlateportCity_EventScript_GirlSecretBase::
 	msgbox SlateportCity_Text_BuyBricksSoDecorWontGetDirty, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_RichBoy:: @ 814BBB5
+SlateportCity_EventScript_RichBoy::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_RichBoySternInterview
@@ -140,21 +140,21 @@ SlateportCity_EventScript_RichBoy:: @ 814BBB5
 	release
 	end
 
-SlateportCity_EventScript_RichBoySternInterview:: @ 814BBCC
+SlateportCity_EventScript_RichBoySternInterview::
 	msgbox SlateportCity_Text_SternSaysDiscoveredSomething, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_FatMan:: @ 814BBD6
+SlateportCity_EventScript_FatMan::
 	goto_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_FatManSternInterview
 	msgbox SlateportCity_Text_BushedHikingFromMauville, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_FatManSternInterview:: @ 814BBEA
+SlateportCity_EventScript_FatManSternInterview::
 	msgbox SlateportCity_Text_AmIOnTV, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_Man1:: @ 814BBF3
+SlateportCity_EventScript_Man1::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_Man1SternInterview
@@ -162,12 +162,12 @@ SlateportCity_EventScript_Man1:: @ 814BBF3
 	release
 	end
 
-SlateportCity_EventScript_Man1SternInterview:: @ 814BC0A
+SlateportCity_EventScript_Man1SternInterview::
 	msgbox SlateportCity_Text_CaptainsACelebrity, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_Woman1:: @ 814BC14
+SlateportCity_EventScript_Woman1::
 	lock
 	faceplayer
 	goto_if_set FLAG_DOCK_REJECTED_DEVON_GOODS, SlateportCity_EventScript_Woman1EvilTeamGone
@@ -175,16 +175,16 @@ SlateportCity_EventScript_Woman1:: @ 814BC14
 	release
 	end
 
-SlateportCity_EventScript_Woman1EvilTeamGone:: @ 814BC29
+SlateportCity_EventScript_Woman1EvilTeamGone::
 	msgbox SlateportCity_Text_VisitedMuseumOften, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_ContestHallSign:: @ 814BC33
+SlateportCity_EventScript_ContestHallSign::
 	msgbox SlateportCity_Text_ContestHallSign, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_SternsShipyardSign:: @ 814BC3C
+SlateportCity_EventScript_SternsShipyardSign::
 	lockall
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_EventScript_SternsShipyardFerryComplete
 	goto_if_set FLAG_BADGE07_GET, SlateportCity_EventScript_SternsShipyardNearsCompletion
@@ -192,49 +192,49 @@ SlateportCity_EventScript_SternsShipyardSign:: @ 814BC3C
 	releaseall
 	end
 
-SlateportCity_EventScript_SternsShipyardNearsCompletion:: @ 814BC59
+SlateportCity_EventScript_SternsShipyardNearsCompletion::
 	msgbox SlateportCity_Text_SternsShipyardNearsCompletion, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_EventScript_SternsShipyardFerryComplete:: @ 814BC63
+SlateportCity_EventScript_SternsShipyardFerryComplete::
 	msgbox SlateportCity_Text_SternsShipyardFerryComplete, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_EventScript_PokemonFanClubSign:: @ 814BC6D
+SlateportCity_EventScript_PokemonFanClubSign::
 	msgbox SlateportCity_Text_PokemonFanClubSign, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_OceanicMuseumSign:: @ 814BC76
+SlateportCity_EventScript_OceanicMuseumSign::
 	msgbox SlateportCity_Text_OceanicMuseumSign, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_CitySign:: @ 814BC7F
+SlateportCity_EventScript_CitySign::
 	msgbox SlateportCity_Text_CitySign, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_MarketSign:: @ 814BC88
+SlateportCity_EventScript_MarketSign::
 	msgbox SlateportCity_Text_MarketSign, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_HarborSign:: @ 814BC91
+SlateportCity_EventScript_HarborSign::
 	lockall
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_EventScript_HarborSignFerryComplete
 	msgbox SlateportCity_Text_HarborFerryUnderConstruction, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_EventScript_HarborSignFerryComplete:: @ 814BCA5
+SlateportCity_EventScript_HarborSignFerryComplete::
 	msgbox SlateportCity_Text_HarborSign, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_EventScript_NameRatersHouseSign:: @ 814BCAF
+SlateportCity_EventScript_NameRatersHouseSign::
 	msgbox SlateportCity_Text_NameRatersHouseSign, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_Maniac:: @ 814BCB8
+SlateportCity_EventScript_Maniac::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_ManiacSternInterview
@@ -242,32 +242,33 @@ SlateportCity_EventScript_Maniac:: @ 814BCB8
 	release
 	end
 
-SlateportCity_EventScript_ManiacSternInterview:: @ 814BCCF
+@ Unclear if the text here was meant to be different, but its not
+SlateportCity_EventScript_ManiacSternInterview::
 	msgbox SlateportCity_Text_GetNameRaterToHelpYou, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_Woman2:: @ 814BCD9
+SlateportCity_EventScript_Woman2::
 	msgbox SlateportCity_Text_CantChangeTradeMonName, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_Sailor1:: @ 814BCE2
+SlateportCity_EventScript_Sailor1::
 	msgbox SlateportCity_Text_SeaIsSoWet, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_Sailor2:: @ 814BCEB
+SlateportCity_EventScript_Sailor2::
 	msgbox SlateportCity_Text_SinkOldBoats, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_PokefanF:: @ 814BCF4
+SlateportCity_EventScript_PokefanF::
 	msgbox SlateportCity_Text_BuyTooMuch, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_Man2:: @ 814BCFD
+SlateportCity_EventScript_Man2::
 	msgbox SlateportCity_Text_ContestHallBuiltRecently, MSGBOX_NPC
 	end
 
-SlateportCity_EventScript_SchoolKidM:: @ 814BD06
+SlateportCity_EventScript_SchoolKidM::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_DoYouKnowAboutBerryBlender, MSGBOX_YESNO
@@ -276,15 +277,15 @@ SlateportCity_EventScript_SchoolKidM:: @ 814BD06
 	release
 	end
 
-SlateportCity_EventScript_KnowAboutBerryBlender:: @ 814BD28
+SlateportCity_EventScript_KnowAboutBerryBlender::
 	msgbox SlateportCity_Text_FasterSpinBetterPokeblocks, MSGBOX_DEFAULT
 	return
 
-SlateportCity_EventScript_DontKnowAboutBerryBlender:: @ 814BD31
+SlateportCity_EventScript_DontKnowAboutBerryBlender::
 	msgbox SlateportCity_Text_ExplainBerryBlender, MSGBOX_DEFAULT
 	return
 
-SlateportCity_EventScript_EvilTeamGrunt1:: @ 814BD3A
+SlateportCity_EventScript_EvilTeamGrunt1::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_QuitPushing, MSGBOX_DEFAULT
@@ -293,7 +294,7 @@ SlateportCity_EventScript_EvilTeamGrunt1:: @ 814BD3A
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt2:: @ 814BD51
+SlateportCity_EventScript_EvilTeamGrunt2::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_EvilTeamHasPolicy, MSGBOX_DEFAULT
@@ -302,7 +303,7 @@ SlateportCity_EventScript_EvilTeamGrunt2:: @ 814BD51
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt3:: @ 814BD68
+SlateportCity_EventScript_EvilTeamGrunt3::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_BossIsBrilliant, MSGBOX_DEFAULT
@@ -311,7 +312,7 @@ SlateportCity_EventScript_EvilTeamGrunt3:: @ 814BD68
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt4:: @ 814BD7F
+SlateportCity_EventScript_EvilTeamGrunt4::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_WhatsNewSchemeIWonder, MSGBOX_DEFAULT
@@ -320,7 +321,7 @@ SlateportCity_EventScript_EvilTeamGrunt4:: @ 814BD7F
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt5:: @ 814BD96
+SlateportCity_EventScript_EvilTeamGrunt5::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_ShouldTakeItAll, MSGBOX_DEFAULT
@@ -329,7 +330,7 @@ SlateportCity_EventScript_EvilTeamGrunt5:: @ 814BD96
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt6:: @ 814BDAD
+SlateportCity_EventScript_EvilTeamGrunt6::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_DontButtIn, MSGBOX_DEFAULT
@@ -338,7 +339,7 @@ SlateportCity_EventScript_EvilTeamGrunt6:: @ 814BDAD
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt7:: @ 814BDC4
+SlateportCity_EventScript_EvilTeamGrunt7::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_RemindsMeOfLongLineForGames, MSGBOX_DEFAULT
@@ -347,7 +348,7 @@ SlateportCity_EventScript_EvilTeamGrunt7:: @ 814BDC4
 	release
 	end
 
-SlateportCity_EventScript_EvilTeamGrunt8:: @ 814BDDB
+SlateportCity_EventScript_EvilTeamGrunt8::
 	lock
 	faceplayer
 	msgbox SlateportCity_Text_WhyAreWeLiningUp, MSGBOX_DEFAULT
@@ -356,7 +357,7 @@ SlateportCity_EventScript_EvilTeamGrunt8:: @ 814BDDB
 	release
 	end
 
-SlateportCity_EventScript_DollClerk:: @ 814BDF2
+SlateportCity_EventScript_DollClerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -367,18 +368,18 @@ SlateportCity_EventScript_DollClerk:: @ 814BDF2
 	end
 
 	.align 2
-SlateportCity_PokemartDecor_Dolls:: @ 814BE0C
+SlateportCity_PokemartDecor_Dolls:
 	.2byte DECOR_AZURILL_DOLL
 	.2byte DECOR_MARILL_DOLL
 	.2byte DECOR_SKITTY_DOLL
 	pokemartlistend
 
-SlateportCity_EventScript_ComeBackWithSecretPower:: @ 814BE16
+SlateportCity_EventScript_ComeBackWithSecretPower::
 	msgbox gText_ComeBackWithSecretPower, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_EventScript_DecorClerk:: @ 814BE20
+SlateportCity_EventScript_DecorClerk::
 	lock
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_SECRET_POWER, SlateportCity_EventScript_ComeBackWithSecretPower
@@ -390,7 +391,7 @@ SlateportCity_EventScript_DecorClerk:: @ 814BE20
 	end
 
 	.align 2
-SlateportCity_PokemartDecor:: @ 814BE40
+SlateportCity_PokemartDecor:
 	.2byte DECOR_RED_BRICK
 	.2byte DECOR_BLUE_BRICK
 	.2byte DECOR_YELLOW_BRICK
@@ -407,7 +408,7 @@ SlateportCity_PokemartDecor:: @ 814BE40
 	.2byte DECOR_C_HIGH_NOTE_MAT
 	pokemartlistend
 
-SlateportCity_EventScript_OrnamentClerk:: @ 814BE60
+SlateportCity_EventScript_OrnamentClerk::
 	lock
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_SECRET_POWER, SlateportCity_EventScript_ComeBackWithSecretPower
@@ -419,7 +420,7 @@ SlateportCity_EventScript_OrnamentClerk:: @ 814BE60
 	end
 
 	.align 2
-SlateportCity_PokemartDecor_Ornaments:: @ 814BE80
+SlateportCity_PokemartDecor_Ornaments::
 	.2byte DECOR_MUD_BALL
 	.2byte DECOR_SLIDE
 	.2byte DECOR_FENCE_LENGTH
@@ -433,7 +434,7 @@ SlateportCity_PokemartDecor_Ornaments:: @ 814BE80
 	.2byte DECOR_CUTE_TV
 	pokemartlistend
 
-SlateportCity_EventScript_PowerTMClerk:: @ 814BE9A
+SlateportCity_EventScript_PowerTMClerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -444,12 +445,13 @@ SlateportCity_EventScript_PowerTMClerk:: @ 814BE9A
 	end
 
 	.align 2
-SlateportCity_Pokemart_PowerTMs:: @ 814BEB4
+SlateportCity_Pokemart_PowerTMs:
 	.2byte ITEM_TM_HIDDEN_POWER
 	.2byte ITEM_TM_SECRET_POWER
 	pokemartlistend
 
-SlateportCity_EventScript_CaptStern:: @ 814BEBC
+@ Scene with Capt Sterns interview and the villainous team announcing plans to steal the submarine
+SlateportCity_EventScript_CaptStern::
 	lockall
 	msgbox SlateportCity_Text_SternMoveAheadWithExploration, MSGBOX_DEFAULT
 	msgbox SlateportCity_Text_GabbyWonderfulThanksForInterview, MSGBOX_DEFAULT
@@ -499,7 +501,7 @@ SlateportCity_EventScript_CaptStern:: @ 814BEBC
 	releaseall
 	end
 
-SlateportCity_Movement_OldWomanConcern:: @ 814BFCD
+SlateportCity_Movement_OldWomanConcern:
 	delay_16
 	delay_16
 	emote_question_mark
@@ -509,7 +511,7 @@ SlateportCity_Movement_OldWomanConcern:: @ 814BFCD
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_Movement_ManConcern:: @ 814BFD5
+SlateportCity_Movement_ManConcern:
 	emote_question_mark
 	walk_in_place_faster_up
 	delay_16
@@ -519,7 +521,7 @@ SlateportCity_Movement_ManConcern:: @ 814BFD5
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_Movement_GabbyExit:: @ 814BFDD
+SlateportCity_Movement_GabbyExit:
 	delay_16
 	walk_left
 	walk_left
@@ -534,7 +536,7 @@ SlateportCity_Movement_GabbyExit:: @ 814BFDD
 	walk_left
 	step_end
 
-SlateportCity_Movement_TyExit:: @ 814BFEA
+SlateportCity_Movement_TyExit:
 	walk_down
 	walk_left
 	walk_left
@@ -550,19 +552,19 @@ SlateportCity_Movement_TyExit:: @ 814BFEA
 	walk_left
 	step_end
 
-SlateportCity_Movement_Unused:: @ 814BFF8
+SlateportCity_Movement_Unused:
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-SlateportCity_Movement_SternEnterHarbor:: @ 814BFFB
+SlateportCity_Movement_SternEnterHarbor:
 	walk_right
 	walk_up
 	walk_up
 	set_invisible
 	step_end
 
-SlateportCity_Movement_SternWatchGabbyAndTyExit:: @ 814C000
+SlateportCity_Movement_SternWatchGabbyAndTyExit:
 	delay_16
 	delay_16
 	delay_16
@@ -572,7 +574,7 @@ SlateportCity_Movement_SternWatchGabbyAndTyExit:: @ 814C000
 	walk_left
 	step_end
 
-SlateportCity_Movement_PlayerEnterHarbor:: @ 814C008
+SlateportCity_Movement_PlayerEnterHarbor:
 	walk_in_place_faster_right
 	delay_16
 	delay_16
@@ -580,7 +582,7 @@ SlateportCity_Movement_PlayerEnterHarbor:: @ 814C008
 	walk_up
 	step_end
 
-SlateportCity_Movement_PlayerFaceStern:: @ 814C00E
+SlateportCity_Movement_PlayerFaceStern:
 	delay_16
 	delay_16
 	delay_16
@@ -591,14 +593,14 @@ SlateportCity_Movement_PlayerFaceStern:: @ 814C00E
 	walk_in_place_faster_down
 	step_end
 
-SlateportCity_EventScript_Ty:: @ 814C017
+SlateportCity_EventScript_Ty::
 	msgbox SlateportCity_Text_BigSmileForCamera, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_Gabby:: @ 814C020
+SlateportCity_EventScript_Gabby::
 	msgbox SlateportCity_Text_MostInvaluableExperience, MSGBOX_SIGN
 	end
 
-SlateportCity_EventScript_Man3:: @ 814C029
+SlateportCity_EventScript_Man3::
 	msgbox SlateportCity_Text_WonderIfLighthouseStartlesPokemon, MSGBOX_NPC
 	end

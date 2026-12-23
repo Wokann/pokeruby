@@ -1,7 +1,7 @@
-SlateportCity_NameRatersHouse_MapScripts:: @ 815567A
+SlateportCity_NameRatersHouse_MapScripts::
 	.byte 0
 
-SlateportCity_NameRatersHouse_EventScript_NameRater:: @ 815567B
+SlateportCity_NameRatersHouse_EventScript_NameRater::
 	lock
 	faceplayer
 	msgbox SlateportCity_NameRatersHouse_Text_PleasedToRateMonNickname, MSGBOX_YESNO
@@ -9,19 +9,19 @@ SlateportCity_NameRatersHouse_EventScript_NameRater:: @ 815567B
 	goto_if_eq VAR_RESULT, NO, SlateportCity_NameRatersHouse_EventScript_DeclineNameRate
 	end
 
-SlateportCity_NameRatersHouse_EventScript_ChooseMonToRate:: @ 815569C
+SlateportCity_NameRatersHouse_EventScript_ChooseMonToRate::
 	msgbox SlateportCity_NameRatersHouse_Text_CritiqueWhichMonNickname, MSGBOX_DEFAULT
 	special ChoosePartyMon
 	goto_if_ne VAR_0x8004, PARTY_NOTHING_CHOSEN, SlateportCity_NameRatersHouse_EventScript_RateMonNickname
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, SlateportCity_NameRatersHouse_EventScript_DeclineNameRate
 	end
 
-SlateportCity_NameRatersHouse_EventScript_DeclineNameRate:: @ 81556BF
+SlateportCity_NameRatersHouse_EventScript_DeclineNameRate::
 	msgbox SlateportCity_NameRatersHouse_Text_DoVisitAgain, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_NameRatersHouse_EventScript_RateMonNickname:: @ 81556C9
+SlateportCity_NameRatersHouse_EventScript_RateMonNickname::
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, SlateportCity_NameRatersHouse_EventScript_CantRateEgg
 	special BufferMonNickname
@@ -35,17 +35,17 @@ SlateportCity_NameRatersHouse_EventScript_RateMonNickname:: @ 81556C9
 	goto_if_eq VAR_RESULT, NO, SlateportCity_NameRatersHouse_EventScript_DeclineNameRate
 	end
 
-SlateportCity_NameRatersHouse_EventScript_CantRateEgg:: @ 815571C
+SlateportCity_NameRatersHouse_EventScript_CantRateEgg::
 	msgbox SlateportCity_NameRatersHouse_Text_ThatIsMerelyAnEgg, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT:: @ 8155726
+SlateportCity_NameRatersHouse_EventScript_PlayerNotMonsOT::
 	msgbox SlateportCity_NameRatersHouse_Text_MagnificentName, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_NameRatersHouse_EventScript_ChangeNickname:: @ 8155730
+SlateportCity_NameRatersHouse_EventScript_ChangeNickname::
 	msgbox SlateportCity_NameRatersHouse_Text_WhatShallNewNameBe, MSGBOX_DEFAULT
 	call Common_EventScript_NameReceivedPartyMon
 	specialvar VAR_RESULT, TryPutNameRaterShowOnTheAir
@@ -55,7 +55,7 @@ SlateportCity_NameRatersHouse_EventScript_ChangeNickname:: @ 8155730
 	release
 	end
 
-SlateportCity_NameRatersHouse_EventScript_NewNameDifferent:: @ 815575A
+SlateportCity_NameRatersHouse_EventScript_NewNameDifferent::
 	msgbox SlateportCity_NameRatersHouse_Text_MonShallBeKnownAsName, MSGBOX_DEFAULT
 	release
 	end

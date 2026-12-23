@@ -1,16 +1,16 @@
-SlateportCity_OceanicMuseum_1F_Text_WouldYouLikeToEnter::
+SlateportCity_OceanicMuseum_1F_Text_WouldYouLikeToEnter:
 	.string "Bienvenue au MUSEE OCEANOGRAPHIQUE.\p"
 	.string "L'entrée coûte 50¥.\n"
 	.string "Voulez-vous entrer?$"
 
-SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself::
+SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself:
 	.string "Bonne visite!$"
 
-SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney::
+SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney:
 	.string "Oh, désolée, mais vous ne semblez pas\n"
 	.string "avoir suffisamment d'argent.$"
 
-SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup::
+SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup:
 	.string "Oh, vous faites partie du groupe qui\n"
 	.string "est entré tout à l'heure?\p"
 	.string "Il n'y a que vous qui êtes en retard.\n"
@@ -23,48 +23,48 @@ SlateportCity_OceanicMuseum_1F_Text_EvilTeamExistForGoodOfAll::
 	.string "Nous, la TEAM {EVIL_TEAM}, nous existons \n"
 	.string "pour le bien de tous!$"
 
-SlateportCity_OceanicMuseum_1F_Text_OurBossIsntHere::
+SlateportCity_OceanicMuseum_1F_Text_OurBossIsntHere:
 	.string "On nous a dit de nous regrouper ici,\n"
 	.string "alors on l'a fait, mais...\p"
 	.string "Notre CHEF, le pivot du groupe,\n"
 	.string "n'est pas là.$"
 
-SlateportCity_OceanicMuseum_1F_Text_WouldStuffHereMakeMeRich::
+SlateportCity_OceanicMuseum_1F_Text_WouldStuffHereMakeMeRich:
 	.string "Si je piquais tout ce qu'il y a ici,\n"
 	.string "je serais riche?$"
 
-SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds::
+SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds:
 	.string "Ce que j'apprends ici, je peux m'en\n"
 	.string "servir pour agir de façon infâme...$"
 
-SlateportCity_OceanicMuseum_1F_Text_RustboroBungled::
+SlateportCity_OceanicMuseum_1F_Text_RustboroBungled:
 	.string "Si cet imbécile n'avait pas échoué\n"
 	.string "à MEROUVILLE, on n'en serait pas là.$"
 
-SlateportCity_OceanicMuseum_1F_Text_DidntHaveMoney::
+SlateportCity_OceanicMuseum_1F_Text_DidntHaveMoney:
 	.string "Je n'avais pas les 50¥, alors j'ai dû\n"
 	.string "parlementer avec la réceptionniste.$"
 
-SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling::
+SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling:
 	.string "Je veux tirer des enseignements de la\n"
 	.string "mer et m'en servir pour combattre.$"
 
-SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel::
+SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel:
 	.string "Je suis tout excité quand je vois la mer!\p"
 	.string "Le CAPT. POUPE est un exemple pour moi!$"
 
-SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow::
+SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow:
 	.string "La mer est sans limite et d'une\n"
 	.string "infinie profondeur...\p"
 	.string "Il doit y avoir de nombreux POKéMON\n"
 	.string "dont on ignore tout.$"
 
-SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon::
+SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon:
 	.string "Je veux un POKéMON de la mer.\p"
 	.string "Je crois que ce serait sympa de le tenir\n"
 	.string "contre moi.$"
 
-SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis::
+SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis:
 	.string "Héééé!\n"
 	.string "Qu'est-ce que tu fais là?\p"
 	.string "Moi? Je suis le membre de la TEAM {EVIL_TEAM}\n"
@@ -80,24 +80,24 @@ SlateportCity_OceanicMuseum_1F_Text_YouScrewedUpOurPlans::
 	.string "Attends un peu!\n"
 	.string "Un jour, tu l'paieras!$"
 
-SlateportCity_OceanicMuseum_1F_Text_YouHaveToTakeThis::
+SlateportCity_OceanicMuseum_1F_Text_YouHaveToTakeThis:
 	.string "Allez, viens!\n"
 	.string "Prends ça et laisse-moi partir!$"
 
-SlateportCity_OceanicMuseum_1F_Text_WhirlpoolExperiment::
+SlateportCity_OceanicMuseum_1F_Text_WhirlpoolExperiment:
 	.string "Un liquide bleu forme une spirale à\n"
 	.string "l'intérieur d'un récipient en verre.\p"
 	.string "“C'est un test pour créer de façon\n"
 	.string "artificielle un SIPHON avec le vent.”$"
 
-SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment::
+SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment:
 	.string "Une balle rouge monte et descend à\n"
 	.string "l'intérieur d'un récipient en verre.\p"
 	.string "“C'est une expérience simulant\n"
 	.string "une CASCADE avec la flottabilité\l"
 	.string "de la balle.”$"
 
-SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay::
+SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay:
 	.string "C'est un échantillon provenant du fond\n"
 	.string "de l'océan.\p"
 	.string "“Les débris de toutes formes de vie\n"
@@ -107,7 +107,7 @@ SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay::
 	.string "“L'analyse de ces sédiments \n"
 	.string "fait renaître le temps passé.”$"
 
-SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay::
+SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay:
 	.string "C'est un échantillon de sable de plage.\p"
 	.string "“Les roches des montagnes sont\n"
 	.string "détrempées par les rivières, ce qui les\l"
@@ -115,7 +115,7 @@ SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay::
 	.string "“Elles sont réduites en poussière\n"
 	.string "et deviennent le sable des plages.”$"
 
-SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact1::
+SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact1:
 	.string "DEVINETTE SUR LA MER 1\n"
 	.string "Pourquoi l'eau de mer est-elle bleue?\p"
 	.string "Les rayons de lumière sont composés\n"
@@ -125,7 +125,7 @@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact1::
 	.string "Mais les rayons bleus, eux, sont\n"
 	.string "réfléchis, rendant la mer bleue.$"
 
-SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact2::
+SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact2:
 	.string "DEVINETTE SUR LA MER 2\n"
 	.string "Pourquoi l'eau de mer est-elle salée?\p"
 	.string "L'eau de mer contient du sel dissous\n"
@@ -135,7 +135,7 @@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact2::
 	.string "La concentration en sel dissous\n"
 	.string "rend la mer salée.$"
 
-SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3::
+SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3:
 	.string "DEVINETTE SUR LA MER 3\n"
 	.string "Quelle est la plus vaste? La mer\l"
 	.string "ou la terre?\p"
@@ -144,7 +144,7 @@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3::
 	.string "La mer est donc au moins deux fois\n"
 	.string "plus vaste que la terre.$"
 
-SlateportCity_OceanicMuseum_1F_Text_FossilDisplay::
+SlateportCity_OceanicMuseum_1F_Text_FossilDisplay:
 	.string "C'est un fossile à stries ondulées.\p"
 	.string "“Le fond de l'océan est drainé\n"
 	.string "par la marée.”\p"
@@ -153,7 +153,7 @@ SlateportCity_OceanicMuseum_1F_Text_FossilDisplay::
 	.string "“Si ce sol se fossilise, on parle\n"
 	.string "d'ondulation.”$"
 
-SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine::
+SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine:
 	.string "Un engin étrange pivote sous un\n"
 	.string "dôme en verre.\p"
 	.string "Peut-être est-ce pour mesurer la\n"

@@ -1,12 +1,15 @@
-SlateportCity_ContestLobby_MapScripts:: @ 8155411
+SlateportCity_ContestLobby_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_ContestLobby_OnTransition
 	.byte 0
 
-SlateportCity_ContestLobby_OnTransition:: @ 8155417
+@ Some scripts for this room are split into data/scripts/contest_hall and data/scripts/berry_blender
+
+SlateportCity_ContestLobby_OnTransition:
 	call SlateportCity_ContestLobby_EventScript_TryShowContestReporter
 	end
 
-SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
+@ EventScript_SpeakToContestReceptionist either ends or returns after a contest entry is submitted
+SlateportCity_ContestLobby_EventScript_ContestReceptionist::
 	setvar VAR_0x800B, STDSTRING_HYPER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_HYPER
 	call SlateportCity_ContestLobby_EventScript_SpeakToContestReceptionist
@@ -18,7 +21,7 @@ SlateportCity_ContestLobby_EventScript_ContestReceptionist:: @ 815541D
 	waitstate
 	end
 
-SlateportCity_ContestLobby_EventScript_LeadToContestHall:: @ 8155448
+SlateportCity_ContestLobby_EventScript_LeadToContestHall::
 	lockall
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, SlateportCity_ContestLobby_Movement_ReceptionistApproachCounter
 	playse SE_BRIDGE_WALK
@@ -41,7 +44,7 @@ SlateportCity_ContestLobby_EventScript_LeadToContestHall:: @ 8155448
 	releaseall
 	return
 
-SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall:: @ 81554C0
+SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -53,22 +56,22 @@ SlateportCity_ContestLobby_Movement_PlayerWalkToContestHall:: @ 81554C0
 	set_invisible
 	step_end
 
-SlateportCity_ContestLobby_Movement_PlayerApproachReceptionist:: @ 81554CA
+SlateportCity_ContestLobby_Movement_PlayerApproachReceptionist:
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_ContestLobby_Movement_ReceptionistApproachCounter:: @ 81554CC
+SlateportCity_ContestLobby_Movement_ReceptionistApproachCounter:
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-SlateportCity_ContestLobby_Movement_ReceptionistExitCounter:: @ 81554CF
+SlateportCity_ContestLobby_Movement_ReceptionistExitCounter:
 	walk_down
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 81554D3
+SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -79,23 +82,23 @@ SlateportCity_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 81554D3
 	set_invisible
 	step_end
 
-SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer:: @ 81554DC
+SlateportCity_ContestLobby_Movement_ReceptionistFacePlayer:
 	walk_in_place_faster_right
 	step_end
 
-SlateportCity_ContestLobby_EventScript_Man:: @ 81554DE
+SlateportCity_ContestLobby_EventScript_Man::
 	msgbox SlateportCity_ContestLobby_Text_WantToRaiseUltimateMon, MSGBOX_NPC
 	end
 
-SlateportCity_ContestLobby_EventScript_Girl:: @ 81554E7
+SlateportCity_ContestLobby_EventScript_Girl::
 	msgbox SlateportCity_ContestLobby_Text_DoYourFriendsHaveBerries, MSGBOX_NPC
 	end
 
-SlateportCity_ContestLobby_EventScript_Woman:: @ 81554F0
+SlateportCity_ContestLobby_EventScript_Woman::
 	msgbox SlateportCity_ContestLobby_Text_ContestWinnerPostersOnWall, MSGBOX_NPC
 	end
 
-SlateportCity_ContestLobby_EventScript_LittleGirl:: @ 81554F9
+SlateportCity_ContestLobby_EventScript_LittleGirl::
 	lockall
 	goto_if_set FLAG_RECEIVED_POKEBLOCK_CASE, SlateportCity_ContestLobby_EventScript_HavePokeblockCase
 	applywaitmovement LOCALID_CONTEST_LOBBY_LITTLE_GIRL, Common_Movement_FacePlayer
@@ -105,22 +108,22 @@ SlateportCity_ContestLobby_EventScript_LittleGirl:: @ 81554F9
 	releaseall
 	end
 
-SlateportCity_ContestLobby_EventScript_HavePokeblockCase:: @ 8155526
+SlateportCity_ContestLobby_EventScript_HavePokeblockCase::
 	msgbox SlateportCity_ContestLobby_Text_MakePokeblocksDifferentBerries, MSGBOX_NPC
 	end
 
-SlateportCity_ContestLobby_EventScript_ContestWinner:: @ 815552F
+SlateportCity_ContestLobby_EventScript_ContestWinner::
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_HYPER_1
 	releaseall
 	end
 
-SlateportCity_ContestLobby_EventScript_Boy:: @ 8155536
+SlateportCity_ContestLobby_EventScript_Boy::
 	msgbox BerryBlender_Text_LetsGetBlendingAlready, MSGBOX_NPC
 	end
 
-SlateportCity_ContestLobby_EventScript_BerryBlenderSpeedRecordsLocal: @ 815553F
+SlateportCity_ContestLobby_EventScript_BerryBlenderSpeedRecordsLocal:
 	lockall
 	special ShowBerryBlenderRecordWindow
 	waitbuttonpress

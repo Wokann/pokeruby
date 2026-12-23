@@ -1,4 +1,4 @@
-SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:: @ 817C14B
+SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:
 	.string "Ähmm... Wenn das hierhin gehört und das\n"
 	.string "dahin...\p"
 	.string "Wo gehört dieses dann hin?\n"
@@ -6,7 +6,7 @@ SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:: @ 817C14B
 	.string "Aaargh! Ich werde daraus einfach nicht\n"
 	.string "schlau!$"
 
-SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:: @ 817C1EC
+SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:
 	.string "Hm?\n"
 	.string "Hallo, ich bin BOOTMAR.\p"
 	.string "KAPT. BRIGG hat mich damit\n"
@@ -21,26 +21,26 @@ SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:: @ 817C1EC
 	.string "Kann ich dich bitten, KAPT. BRIGG zu\n"
 	.string "suchen und ihm das Paket zu bringen?$"
 
-SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern:: @ 817C2F2
+SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern:
 	.string "BOOTMAR: Wo könnte KAPT. BRIGG wohl\n"
 	.string "hingegangen sein?\p"
 	.string "Kannst du bitte KAPT. BRIGG suchen und\n"
 	.string "ihm die Waren übergeben?$"
 
-SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:: @ 817C360
+SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:
 	.string "BOOTMAR: Der Schiffsbau ist eine Kunst.\p"
 	.string "Manche Dinge lassen sich auch durch\n"
 	.string "Berechnungen nicht vorhersehen.\p"
 	.string "Jemand, der das Meer kennt wie seine\n"
 	.string "Westentasche, müsste mir helfen...$"
 
-SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs:: @ 817C3F7
+SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs:
 	.string "BOOTMAR: Hallo! MR. BRACK hat sich bereit\n"
 	.string "erklärt, uns zu helfen.\p"
 	.string "Dank dieses erfahrenen Seemannes\n"
 	.string "kommen wir zügig voran.$"
 
-SlateportCity_SternsShipyard_1F_Text_FerryIsReady:: @ 817C472
+SlateportCity_SternsShipyard_1F_Text_FerryIsReady:
 	.string "BOOTMAR: Die Fähre ist bald fertig!\p"
 	.string "Die neue MS TIDE ist ein wahres\n"
 	.string "Technikwunder!\p"
@@ -49,7 +49,7 @@ SlateportCity_SternsShipyard_1F_Text_FerryIsReady:: @ 817C472
 	.string "Weißt du, die technische Entwicklung\n"
 	.string "wird niemals abgeschlossen sein.$"
 
-SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock:: @ 817C53D
+SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock:
 	.string "MR. BRACK: Ah, {PLAYER}{KUN}!\n"
 	.string "Es ist schon lange her!\p"
 	.string "Aye, seit ich dich kennen gelernt habe,\n"
@@ -64,10 +64,10 @@ SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock:: @ 817C53D
 	.string "meiner Erfahrung auf See werden wir\l"
 	.string "ein ganz besonderes Schiff bauen, aye.$"
 
-SlateportCity_SternsShipyard_1F_Text_Peeko: @ 817C6A6
+SlateportCity_SternsShipyard_1F_Text_Peeko:
 	.string "PECKO: Pii piihyoro!$"
 
-SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing:: @ 817C6BB
+SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing:
 	.string "Die Jahreszeit, das Wetter, der Mond,\n"
 	.string "der vom Himmel herabstrahlt...\p"
 	.string "Das sind die Bedingungen, die die See\n"
@@ -75,6 +75,6 @@ SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing:: @ 817C6BB
 	.string "Ganz genau!\n"
 	.string "Die See ist wie ein lebendiges Wesen!$"
 
-SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily:: @ 817C764
+SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily:
 	.string "Ich werde sehr schnell seekrank.\n"
 	.string "Deshalb helfe ich lieber hier aus.$"

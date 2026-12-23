@@ -1,11 +1,11 @@
-SlateportCity_House_MapScripts:: @ 815638F
+SlateportCity_House_MapScripts::
 	.byte 0
 
-SlateportCity_House_EventScript_PokefanM:: @ 8156390
+SlateportCity_House_EventScript_PokefanM::
 	msgbox SlateportCity_House_Text_NatureToDoWithStatGains, MSGBOX_NPC
 	end
 
-SlateportCity_House_EventScript_Girl:: @ 8156399
+SlateportCity_House_EventScript_Girl::
 	lock
 	faceplayer
 	checkitem ITEM_CONTEST_PASS, 1
@@ -14,7 +14,7 @@ SlateportCity_House_EventScript_Girl:: @ 8156399
 	release
 	end
 
-SlateportCity_House_EventScript_HaveContestPass:: @ 81563B5
+SlateportCity_House_EventScript_HaveContestPass::
 	msgbox SlateportCity_House_Text_HaveContestPass, MSGBOX_DEFAULT
 	release
 	end

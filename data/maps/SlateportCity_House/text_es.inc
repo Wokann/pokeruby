@@ -1,4 +1,4 @@
-SlateportCity_House_Text_NatureToDoWithStatGains::
+SlateportCity_House_Text_NatureToDoWithStatGains:
 	.string "Mi POKéMON tiene una naturaleza\n"
 	.string "ACTIVA.\p"
 	.string "Comparado con otros POKéMON,\n"

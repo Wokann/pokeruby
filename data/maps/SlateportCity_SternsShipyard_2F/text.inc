@@ -1,15 +1,15 @@
-SlateportCity_SternsShipyard_2F_Text_ShipDesignMoreLikeBuilding:: @ 817C7A2
+SlateportCity_SternsShipyard_2F_Text_ShipDesignMoreLikeBuilding:
 	.string "Designing a large ship is more like\n"
 	.string "making a big building than putting\l"
 	.string "together a transportation vehicle.$"
 
-SlateportCity_SternsShipyard_2F_Text_FloatsBecauseBuoyancy:: @ 817C80C
+SlateportCity_SternsShipyard_2F_Text_FloatsBecauseBuoyancy:
 	.string "Don't you think it's strange that a\n"
 	.string "ship made of heavy iron floats?\p"
 	.string "It floats because of a principle\n"
 	.string "called buoyancy.$"
 
-SlateportCity_SternsShipyard_2F_Text_NeedPropulsionForFastCurrent: @ 817C882
+SlateportCity_SternsShipyard_2F_Text_NeedPropulsionForFastCurrent:
 	.string "The sea between SLATEPORT and\n"
 	.string "PACIFIDLOG has a fast-running tide.\p"
 	.string "Ordinary ships can't make headway\n"

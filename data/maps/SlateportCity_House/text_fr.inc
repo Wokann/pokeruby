@@ -1,4 +1,4 @@
-SlateportCity_House_Text_NatureToDoWithStatGains::
+SlateportCity_House_Text_NatureToDoWithStatGains:
 	.string "Mon POKéMON est PRESSE.\n"
 	.string "C'est sa nature.\p"
 	.string "Sa VITESSE est plus élevée que celle de\n"

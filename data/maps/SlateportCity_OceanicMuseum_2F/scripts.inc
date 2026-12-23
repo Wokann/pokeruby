@@ -1,12 +1,12 @@
-SlateportCity_OceanicMuseum_2F_MapScripts:: @ 8155CDA
+SlateportCity_OceanicMuseum_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_OceanicMuseum_2F_OnTransition
 	.byte 0
 
-SlateportCity_OceanicMuseum_2F_OnTransition:: @ 8155CE0
+SlateportCity_OceanicMuseum_2F_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
+SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	lock
 	faceplayer
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts, MSGBOX_DEFAULT
@@ -79,29 +79,29 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern:: @ 8155CE6
 	release
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts:: @ 8155E62
+SlateportCity_OceanicMuseum_2F_EventScript_PlayerFaceGrunts::
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	return
 
-SlateportCity_OceanicMuseum_2F_EventScript_SternFaceGrunts:: @ 8155E6D
+SlateportCity_OceanicMuseum_2F_EventScript_SternFaceGrunts::
 	applywaitmovement LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN, Common_Movement_WalkInPlaceFasterLeft
 	return
 
-SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntSouth:: @ 8155E78
+SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntSouth::
 	applywaitmovement LOCALID_PLAYER, SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntSouth
 	return
 
-SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntWest:: @ 8155E83
+SlateportCity_OceanicMuseum_2F_EventScript_PlayerApproachGruntWest::
 	applywaitmovement LOCALID_PLAYER, SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest
 	return
 
-SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntSouth:: @ 8155E8E
+SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntSouth:
 	walk_left
 	walk_down
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest:: @ 8155E92
+SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest:
 	walk_up
 	walk_left
 	walk_left
@@ -109,7 +109,7 @@ SlateportCity_OceanicMuseum_2F_Movement_PlayerApproachGruntWest:: @ 8155E92
 	walk_in_place_faster_left
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_SternLeave:: @ 8155E98
+SlateportCity_OceanicMuseum_2F_Movement_SternLeave::
 	walk_up
 	walk_left
 	walk_left
@@ -125,11 +125,11 @@ SlateportCity_OceanicMuseum_2F_Movement_SternLeave:: @ 8155E98
 	delay_8
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderApproachPlayer:: @ 8155EA6
+SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderApproachPlayer::
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderEnter:: @ 8155EA8
+SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderEnter::
 	walk_down
 	walk_down
 	walk_down
@@ -141,17 +141,17 @@ SlateportCity_OceanicMuseum_2F_Movement_EvilLeaderEnter:: @ 8155EA8
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle:: @ 8155EB2
+SlateportCity_OceanicMuseum_2F_Movement_GruntApproachToBattle:
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_FirstGruntEnter:: @ 8155EB4
+SlateportCity_OceanicMuseum_2F_Movement_FirstGruntEnter:
 	walk_down
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_FirstGruntApproach:: @ 8155EB8
+SlateportCity_OceanicMuseum_2F_Movement_FirstGruntApproach:
 	walk_down
 	walk_down
 	walk_down
@@ -160,17 +160,17 @@ SlateportCity_OceanicMuseum_2F_Movement_FirstGruntApproach:: @ 8155EB8
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated:: @ 8155EBF
+SlateportCity_OceanicMuseum_2F_Movement_GruntDefeated:
 	lock_facing_direction
 	walk_left
 	unlock_facing_direction
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_SecondGruntEnter:: @ 8155EC3
+SlateportCity_OceanicMuseum_2F_Movement_SecondGruntEnter:
 	walk_down
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_SecondGruntApproach:: @ 8155EC5
+SlateportCity_OceanicMuseum_2F_Movement_SecondGruntApproach:
 	walk_down
 	walk_down
 	walk_down
@@ -181,7 +181,7 @@ SlateportCity_OceanicMuseum_2F_Movement_SecondGruntApproach:: @ 8155EC5
 	walk_right
 	step_end
 
-SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForEvilLeader:: @ 8155ECE
+SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForEvilLeader::
 	delay_16
 	delay_16
 	delay_16
@@ -195,55 +195,55 @@ SlateportCity_OceanicMuseum_2F_Movement_GruntMoveForEvilLeader:: @ 8155ECE
 	walk_in_place_faster_up
 	step_end
 
-SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1:: @ 8155EDA
+SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample1::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2:: @ 8155EE3
+SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment:: @ 8155EEC
+SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_PressureExperiment, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_HoennModel:: @ 8155EF5
+SlateportCity_OceanicMuseum_2F_EventScript_HoennModel::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_HoennModel, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay:: @ 8155EFE
+SlateportCity_OceanicMuseum_2F_EventScript_DeepSeawaterDisplay::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay:: @ 8155F07
+SlateportCity_OceanicMuseum_2F_EventScript_SurfaceSeawaterDisplay::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SurfaceSeawaterDisplay, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica:: @ 8155F10
+SlateportCity_OceanicMuseum_2F_EventScript_SSTidalReplica::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica:: @ 8155F19
+SlateportCity_OceanicMuseum_2F_EventScript_SubmarineReplica::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SubmarineReplica, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica:: @ 8155F22
+SlateportCity_OceanicMuseum_2F_EventScript_SubmersibleReplica::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SumbersibleReplica, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica:: @ 8155F2B
+SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SSAnneReplica, MSGBOX_SIGN
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1:: @ 8155F34
+SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip, MSGBOX_NPC
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2:: @ 8155F3D
+SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron2::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_DontRunInMuseum, MSGBOX_NPC
 	end
 
-SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3:: @ 8155F46
+SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron3::
 	lock
 	faceplayer
 	msgbox SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine, MSGBOX_DEFAULT

@@ -1,7 +1,7 @@
-SlateportCity_SternsShipyard_1F_MapScripts:: @ 8155335
+SlateportCity_SternsShipyard_1F_MapScripts::
 	.byte 0
 
-SlateportCity_SternsShipyard_1F_EventScript_Dock:: @ 8155336
+SlateportCity_SternsShipyard_1F_EventScript_Dock::
 	lockall
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_SternsShipyard_1F_EventScript_FerryReady
 	goto_if_set FLAG_BADGE07_GET, SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined
@@ -17,19 +17,19 @@ SlateportCity_SternsShipyard_1F_EventScript_Dock:: @ 8155336
 	releaseall
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_FerryReady:: @ 8155388
+SlateportCity_SternsShipyard_1F_EventScript_FerryReady::
 	applywaitmovement LOCALID_DOCK, Common_Movement_FacePlayer
 	msgbox SlateportCity_SternsShipyard_1F_Text_FerryIsReady, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined:: @ 815539C
+SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined::
 	applywaitmovement LOCALID_DOCK, Common_Movement_FacePlayer
 	msgbox SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_GoFindStern:: @ 81553B0
+SlateportCity_SternsShipyard_1F_EventScript_GoFindStern::
 	applywaitmovement LOCALID_DOCK, Common_Movement_FacePlayer
 	msgbox SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern, MSGBOX_DEFAULT
 	closemessage
@@ -37,20 +37,20 @@ SlateportCity_SternsShipyard_1F_EventScript_GoFindStern:: @ 81553B0
 	releaseall
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran:: @ 81553CF
+SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran::
 	applywaitmovement LOCALID_DOCK, Common_Movement_FacePlayer
 	msgbox SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_Scientist1:: @ 81553E3
+SlateportCity_SternsShipyard_1F_EventScript_Scientist1::
 	msgbox SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing, MSGBOX_NPC
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_Scientist2:: @ 81553EC
+SlateportCity_SternsShipyard_1F_EventScript_Scientist2::
 	msgbox SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily, MSGBOX_NPC
 	end
 
-SlateportCity_SternsShipyard_1F_EventScript_Briney:: @ 81553F5
+SlateportCity_SternsShipyard_1F_EventScript_Briney::
 	msgbox SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock, MSGBOX_NPC
 	end

@@ -1,51 +1,51 @@
-SlateportCity_Harbor_MapScripts:: @ 8155F5D
+SlateportCity_Harbor_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_Harbor_OnTransition
 	.byte 0
 
-SlateportCity_Harbor_OnTransition:: @ 8155F63
+SlateportCity_Harbor_OnTransition:
 	setescapewarp MAP_SLATEPORT_CITY, WARP_ID_NONE, 28, 13
 	setvar VAR_TEMP_1, 0
 	call_if_eq VAR_SLATEPORT_HARBOR_STATE, 1, SlateportCity_Harbor_EventScript_ReadyEvilTeamEscapeScene
 	call_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_ShowSSTidal
 	end
 
-SlateportCity_Harbor_EventScript_ShowSSTidal:: @ 8155F85
+SlateportCity_Harbor_EventScript_ShowSSTidal::
 	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_SS_TIDAL
 	return
 
-SlateportCity_Harbor_EventScript_ReadyEvilTeamEscapeScene:: @ 8155F89
+SlateportCity_Harbor_EventScript_ReadyEvilTeamEscapeScene::
 	savebgm MUS_EVIL_TEAM
 	setobjectxyperm LOCALID_SLATEPORT_HARBOR_CAPT_STERN, 12, 13
 	setobjectmovementtype LOCALID_SLATEPORT_HARBOR_CAPT_STERN, MOVEMENT_TYPE_FACE_LEFT
 	setflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS
 	return
 
-SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger0:: @ 8155F9B
+SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger0::
 	lockall
 	setvar VAR_0x8008, 0
 	goto SlateportCity_Harbor_EventScript_EvilTeamEscapeScene
 	end
 
-SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger1:: @ 8155FA7
+SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger1::
 	lockall
 	setvar VAR_0x8008, 1
 	goto SlateportCity_Harbor_EventScript_EvilTeamEscapeScene
 	end
 
-SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger2:: @ 8155FB3
+SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger2::
 	lockall
 	setvar VAR_0x8008, 2
 	goto SlateportCity_Harbor_EventScript_EvilTeamEscapeScene
 	end
 
-SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger3:: @ 8155FBF
+SlateportCity_Harbor_EventScript_EvilTeamEscapeTrigger3::
 	lockall
 	setvar VAR_0x8008, 3
 	applywaitmovement LOCALID_PLAYER, SlateportCity_Harbor_Movement_PlayerWalkUp
 	goto SlateportCity_Harbor_EventScript_EvilTeamEscapeScene
 	end
 
-SlateportCity_Harbor_EventScript_EvilTeamEscapeScene:: @ 8155FD5
+SlateportCity_Harbor_EventScript_EvilTeamEscapeScene::
 	applywaitmovement LOCALID_SLATEPORT_HARBOR_EVIL_LEADER, Common_Movement_WalkInPlaceFasterDown
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	msgbox SlateportCity_Harbor_Text_YouAgainHideoutInLilycove, MSGBOX_DEFAULT
@@ -71,36 +71,37 @@ SlateportCity_Harbor_EventScript_EvilTeamEscapeScene:: @ 8155FD5
 	releaseall
 	end
 
-SlateportCity_Harbor_EventScript_SternApproachPlayer0:: @ 815605C
+SlateportCity_Harbor_EventScript_SternApproachPlayer0::
 	applywaitmovement LOCALID_SLATEPORT_HARBOR_CAPT_STERN, SlateportCity_Harbor_Movement_SternApproachPlayer0
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	return
 
-SlateportCity_Harbor_EventScript_SternApproachPlayer1:: @ 8156071
+SlateportCity_Harbor_EventScript_SternApproachPlayer1::
 	applywaitmovement LOCALID_SLATEPORT_HARBOR_CAPT_STERN, SlateportCity_Harbor_Movement_SternApproachPlayer1
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	return
 
-SlateportCity_Harbor_EventScript_SternApproachPlayer:: @ 8156086
+SlateportCity_Harbor_EventScript_SternApproachPlayer::
 	applywaitmovement LOCALID_SLATEPORT_HARBOR_CAPT_STERN, SlateportCity_Harbor_Movement_SternApproachPlayer
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	return
 
-SlateportCity_Harbor_Movement_EvilTeamBoardSub:: @ 815609B
+SlateportCity_Harbor_Movement_EvilTeamBoardSub::
 	delay_16
 	delay_16
 	jump_up
 	set_invisible
 	step_end
 
-SlateportCity_Harbor_Movement_EvilLeaderBoardSub: @ 81560A0
+@ Unused, the team leader instead shares above identical movement script with Grunt
+SlateportCity_Harbor_Movement_EvilLeaderBoardSub:
 	delay_16
 	delay_16
 	jump_up
 	set_invisible
 	step_end
 
-SlateportCity_Harbor_Movement_SubmarineExit:: @ 81560A5
+SlateportCity_Harbor_Movement_SubmarineExit:
 	delay_16
 	delay_16
 	delay_16
@@ -116,7 +117,7 @@ SlateportCity_Harbor_Movement_SubmarineExit:: @ 81560A5
 	walk_fast_right
 	step_end
 
-SlateportCity_Harbor_Movement_SternApproachPlayer0:: @ 81560B3
+SlateportCity_Harbor_Movement_SternApproachPlayer0:
 	walk_left
 	walk_left
 	walk_left
@@ -124,24 +125,24 @@ SlateportCity_Harbor_Movement_SternApproachPlayer0:: @ 81560B3
 	walk_up
 	step_end
 
-SlateportCity_Harbor_Movement_SternApproachPlayer1:: @ 81560B9
+SlateportCity_Harbor_Movement_SternApproachPlayer1:
 	walk_left
 	walk_left
 	walk_up
 	walk_left
 	step_end
 
-SlateportCity_Harbor_Movement_SternApproachPlayer:: @ 81560BE
+SlateportCity_Harbor_Movement_SternApproachPlayer:
 	walk_left
 	walk_left
 	walk_left
 	step_end
 
-SlateportCity_Harbor_Movement_PlayerWalkUp:: @ 81560C2
+SlateportCity_Harbor_Movement_PlayerWalkUp:
 	walk_up
 	step_end
 
-SlateportCity_Harbor_EventScript_FerryAttendant:: @ 81560C4
+SlateportCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_AskForTicket
@@ -149,7 +150,7 @@ SlateportCity_Harbor_EventScript_FerryAttendant:: @ 81560C4
 	release
 	end
 
-SlateportCity_Harbor_EventScript_AskForTicket:: @ 81560D9
+SlateportCity_Harbor_EventScript_AskForTicket::
 	msgbox SlateportCity_Harbor_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET, 1
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_Harbor_EventScript_NoTicket
@@ -158,7 +159,7 @@ SlateportCity_Harbor_EventScript_AskForTicket:: @ 81560D9
 	goto SlateportCity_Harbor_EventScript_ChooseDestination
 	end
 
-SlateportCity_Harbor_EventScript_ChooseDestination:: @ 81560FD
+SlateportCity_Harbor_EventScript_ChooseDestination::
 	multichoicedefault 18, 6, MULTI_SSTIDAL_SLATEPORT_WITH_BATTLE_TOWER, 2, FALSE
 	switch VAR_RESULT
 	case 0, SlateportCity_Harbor_EventScript_Lilycove
@@ -167,12 +168,12 @@ SlateportCity_Harbor_EventScript_ChooseDestination:: @ 81560FD
 	case MULTI_B_PRESSED, SlateportCity_Harbor_EventScript_CancelDestinationSelect
 	end
 
-SlateportCity_Harbor_EventScript_NoTicket:: @ 8156135
+SlateportCity_Harbor_EventScript_NoTicket::
 	msgbox SlateportCity_Harbor_Text_YouMustHaveTicket, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_Lilycove:: @ 815613F
+SlateportCity_Harbor_EventScript_Lilycove::
 	msgbox SlateportCity_Harbor_Text_LilycoveItIs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseNewDestination
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_SLATEPORT
@@ -182,7 +183,7 @@ SlateportCity_Harbor_EventScript_Lilycove:: @ 815613F
 	release
 	end
 
-SlateportCity_Harbor_EventScript_BattleTower:: @ 8156167
+SlateportCity_Harbor_EventScript_BattleTower::
 	msgbox SlateportCity_Harbor_Text_BattleTowerItIs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseNewDestination
 	call SlateportCity_Harbor_EventScript_BoardFerry
@@ -191,13 +192,13 @@ SlateportCity_Harbor_EventScript_BattleTower:: @ 8156167
 	release
 	end
 
-SlateportCity_Harbor_EventScript_ChooseNewDestination:: @ 815618A
+SlateportCity_Harbor_EventScript_ChooseNewDestination::
 	message SlateportCity_Harbor_Text_WhereWouldYouLikeToGo
 	waitmessage
 	goto SlateportCity_Harbor_EventScript_ChooseDestination
 	end
 
-SlateportCity_Harbor_EventScript_BoardFerry:: @ 8156196
+SlateportCity_Harbor_EventScript_BoardFerry::
 	msgbox SlateportCity_Harbor_Text_PleaseBoardFerry, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
@@ -211,37 +212,37 @@ SlateportCity_Harbor_EventScript_BoardFerry:: @ 8156196
 	call Common_EventScript_FerryDepart
 	return
 
-SlateportCity_Harbor_EventScript_CancelDestinationSelect:: @ 81561DA
+SlateportCity_Harbor_EventScript_CancelDestinationSelect::
 	msgbox SlateportCity_Harbor_Text_SailAnotherTime, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_BoardFerryEast:: @ 81561E4
+SlateportCity_Harbor_EventScript_BoardFerryEast::
 	applywaitmovement LOCALID_PLAYER, SlateportCity_Harbor_Movement_BoardFerryEast
 	return
 
-SlateportCity_Harbor_EventScript_BoardFerryNorth:: @ 81561EF
+SlateportCity_Harbor_EventScript_BoardFerryNorth::
 	applywaitmovement LOCALID_PLAYER, SlateportCity_Harbor_Movement_BoardFerryNorth
 	return
 
-SlateportCity_Harbor_Movement_BoardFerryEast:: @ 81561FA
+SlateportCity_Harbor_Movement_BoardFerryEast:
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-SlateportCity_Harbor_Movement_BoardFerryNorth:: @ 81561FD
+SlateportCity_Harbor_Movement_BoardFerryNorth:
 	walk_up
 	step_end
 
-SlateportCity_Harbor_EventScript_Sailor:: @ 81561FF
+SlateportCity_Harbor_EventScript_Sailor::
 	msgbox SlateportCity_Harbor_Text_LoveToGoDeepUnderwaterSomeday, MSGBOX_NPC
 	end
 
-SlateportCity_Harbor_EventScript_FatMan:: @ 8156208
+SlateportCity_Harbor_EventScript_FatMan::
 	msgbox SlateportCity_Harbor_Text_SubTooSmallForMe, MSGBOX_NPC
 	end
 
-SlateportCity_Harbor_EventScript_CaptStern:: @ 8156211
+SlateportCity_Harbor_EventScript_CaptStern::
 	lock
 	faceplayer
 	goto_if_set FLAG_BADGE07_GET, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
@@ -254,43 +255,43 @@ SlateportCity_Harbor_EventScript_CaptStern:: @ 8156211
 	release
 	end
 
-SlateportCity_Harbor_EventScript_WhyStealSubmarine:: @ 815624E
+SlateportCity_Harbor_EventScript_WhyStealSubmarine::
 	msgbox SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_EvilTeamLeftNeedDive:: @ 8156258
+SlateportCity_Harbor_EventScript_EvilTeamLeftNeedDive::
 	setflag FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE
 	msgbox SlateportCity_Harbor_Text_EvilTeamLeftNeedDive, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_NeedDive:: @ 8156265
+SlateportCity_Harbor_EventScript_NeedDive::
 	msgbox SlateportCity_Harbor_Text_NeedDiveToCatchSub, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment:: @ 815626F
+SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment::
 	goto_if_eq VAR_TEMP_1, 1, SlateportCity_Harbor_EventScript_TradedScanner
-	checkitem ITEM_SCANNER, 1
+	checkitem ITEM_SCANNER
 	goto_if_eq VAR_RESULT, TRUE, SlateportCity_Harbor_EventScript_AskToTradeScanner
 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_Harbor_EventScript_FerryFinished
 	msgbox SlateportCity_Harbor_Text_WontBeLongBeforeWeFinishFerry, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_FerryFinished:: @ 815629D
+SlateportCity_Harbor_EventScript_FerryFinished::
 	msgbox SlateportCity_Harbor_Text_FinishedMakingFerry, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_AskToTradeScanner:: @ 81562A7
+SlateportCity_Harbor_EventScript_AskToTradeScanner::
 	message SlateportCity_Harbor_Text_WouldYouTradeScanner
 	waitmessage
 	goto SlateportCity_Harbor_EventScript_ChooseScannerTrade
 	end
 
-SlateportCity_Harbor_EventScript_ChooseScannerTrade:: @ 81562B3
+SlateportCity_Harbor_EventScript_ChooseScannerTrade::
 	multichoice 0, 0, MULTI_STERN_DEEPSEA, FALSE
 	switch VAR_RESULT
 	case 0, SlateportCity_Harbor_EventScript_DeepSeaTooth
@@ -299,7 +300,7 @@ SlateportCity_Harbor_EventScript_ChooseScannerTrade:: @ 81562B3
 	case MULTI_B_PRESSED, SlateportCity_Harbor_EventScript_DeclineTrade
 	end
 
-SlateportCity_Harbor_EventScript_DeepSeaTooth:: @ 81562EA
+SlateportCity_Harbor_EventScript_DeepSeaTooth::
 	msgbox SlateportCity_Harbor_Text_TradeForDeepSeaTooth, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseDifferentTrade
 	giveitem ITEM_DEEP_SEA_TOOTH
@@ -310,7 +311,7 @@ SlateportCity_Harbor_EventScript_DeepSeaTooth:: @ 81562EA
 	goto SlateportCity_Harbor_EventScript_TradedScanner
 	end
 
-SlateportCity_Harbor_EventScript_DeepSeaScale:: @ 815632A
+SlateportCity_Harbor_EventScript_DeepSeaScale::
 	msgbox SlateportCity_Harbor_Text_TradeForDeepSeaScale, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SlateportCity_Harbor_EventScript_ChooseDifferentTrade
 	giveitem ITEM_DEEP_SEA_SCALE
@@ -321,18 +322,18 @@ SlateportCity_Harbor_EventScript_DeepSeaScale:: @ 815632A
 	goto SlateportCity_Harbor_EventScript_TradedScanner
 	end
 
-SlateportCity_Harbor_EventScript_DeclineTrade:: @ 815636A
+SlateportCity_Harbor_EventScript_DeclineTrade::
 	msgbox SlateportCity_Harbor_Text_IfYouWantToTradeLetMeKnow, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_Harbor_EventScript_ChooseDifferentTrade:: @ 8156374
+SlateportCity_Harbor_EventScript_ChooseDifferentTrade::
 	message SlateportCity_Harbor_Text_WhichOneDoYouWant
 	waitmessage
 	goto SlateportCity_Harbor_EventScript_ChooseScannerTrade
 	end
 
-SlateportCity_Harbor_EventScript_TradedScanner:: @ 8156380
+SlateportCity_Harbor_EventScript_TradedScanner::
 	setvar VAR_TEMP_1, 1
 	msgbox SlateportCity_Harbor_Text_ThisWillHelpResearch, MSGBOX_DEFAULT
 	release

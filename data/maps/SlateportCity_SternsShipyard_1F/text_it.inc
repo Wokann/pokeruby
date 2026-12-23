@@ -1,11 +1,11 @@
-SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails::
+SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:
 	.string "Ehm... se questa cosa va qui e quella\n"
 	.string "va là...\p"
 	.string "Dove va allora questo?\n"
 	.string "E quell'aggeggio lì?\p"
 	.string "Aaargh! Non ne vengo a capo!$"
 
-SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern::
+SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:
 	.string "Uhm?\n"
 	.string "Ciao, sono TIMON.\p"
 	.string "Il CAP. REMO mi ha dato l'incarico\n"
@@ -19,25 +19,25 @@ SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern::
 	.string "Ti va di cercare il CAP. REMO e di\n"
 	.string "consegnargli direttamente la merce?$"
 
-SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern::
+SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern:
 	.string "TIMON: Dove sarà andato il CAP. REMO?\p"
 	.string "Puoi cercare il CAP. REMO e consegnargli\n"
 	.string "quel pacchetto?$"
 
-SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran::
+SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:
 	.string "TIMON: Costruire navi è un'arte.\p"
 	.string "Molti fattori non si possono prevedere\n"
 	.string "con semplici calcoli matematici.\p"
 	.string "Potrei chiedere consiglio a\n"
 	.string "un vecchio lupo di mare...$"
 
-SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs::
+SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs:
 	.string "TIMON: Ciao! Il SIG. MARINO è venuto a\n"
 	.string "darci una mano.\p"
 	.string "Grazie al suo aiuto, il traghetto\n"
 	.string "sta venendo molto bene.$"
 
-SlateportCity_SternsShipyard_1F_Text_FerryIsReady::
+SlateportCity_SternsShipyard_1F_Text_FerryIsReady:
 	.string "TIMON: Il traghetto è pronto!\p"
 	.string "Il nuovo M/N MAREA è davvero una\n"
 	.string "meraviglia della tecnologia!\p"
@@ -46,7 +46,7 @@ SlateportCity_SternsShipyard_1F_Text_FerryIsReady::
 	.string "Sai, non si può porre un freno alla\n"
 	.string "tecnologia.$"
 
-SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock::
+SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock:
 	.string "SIG. MARINO: Ah, {PLAYER}{KUN}!\n"
 	.string "Da quanto tempo!\p"
 	.string "Ehi, da quando ci siamo visti, questo \n"
@@ -64,7 +64,7 @@ SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock::
 SlateportCity_SternsShipyard_1F_Text_Peeko:
 	.string "PEEKO: Pee peekkooo!$"
 
-SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing::
+SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing:
 	.string "Le stagioni, il tempo, la posizione\n"
 	.string "della luna nel cielo...\p"
 	.string "È l'insieme di questi fattori a far\n"
@@ -72,6 +72,6 @@ SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing::
 	.string "È proprio vero!\n"
 	.string "Il mare è dotato di vita propria!$"
 
-SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily::
+SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily:
 	.string "Soffrendo di mal di mare, preferisco\n"
 	.string "dare una mano qui sulla terraferma.$"

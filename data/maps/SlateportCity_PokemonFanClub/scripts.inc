@@ -1,11 +1,11 @@
-SlateportCity_PokemonFanClub_MapScripts:: @ 8155764
+SlateportCity_PokemonFanClub_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SlateportCity_PokemonFanClub_OnTransition
 	.byte 0
 
-SlateportCity_PokemonFanClub_OnTransition:: @ 815576A
+SlateportCity_PokemonFanClub_OnTransition::
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Chairman:: @ 815576B
+SlateportCity_PokemonFanClub_EventScript_Chairman::
 	lock
 	faceplayer
 	switch VAR_SLATEPORT_FAN_CLUB_STATE
@@ -15,13 +15,13 @@ SlateportCity_PokemonFanClub_EventScript_Chairman:: @ 815576B
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ChairmanFirstAssessment:: @ 8155795
+SlateportCity_PokemonFanClub_EventScript_ChairmanFirstAssessment::
 	setvar VAR_SLATEPORT_FAN_CLUB_STATE, 1
 	msgbox SlateportCity_PokemonFanClub_Text_MeetChairman, MSGBOX_DEFAULT
 	goto SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon:: @ 81557A8
+SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon::
 	setvar VAR_TEMP_2, 0
 	call_if_set FLAG_RECEIVED_YELLOW_SCARF, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
 	call_if_set FLAG_RECEIVED_GREEN_SCARF, SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf
@@ -34,12 +34,12 @@ SlateportCity_PokemonFanClub_EventScript_ChairmanTryAssessPokemon:: @ 81557A8
 	goto SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon
 	end
 
-SlateportCity_PokemonFanClub_EventScript_NoMoreScarves:: @ 81557FE
+SlateportCity_PokemonFanClub_EventScript_NoMoreScarves::
 	msgbox SlateportCity_PokemonFanClub_Text_NothingElseToGiveYou, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon:: @ 8155808
+SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon::
 	msgbox SlateportCity_PokemonFanClub_Text_HmHmISee, MSGBOX_DEFAULT
 	setvar VAR_TEMP_1, 0
 	call_if_unset FLAG_RECEIVED_YELLOW_SCARF, SlateportCity_PokemonFanClub_EventScript_CheckMonTough
@@ -58,21 +58,21 @@ SlateportCity_PokemonFanClub_EventScript_ChairmanAssessLeadMon:: @ 8155808
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ReceivedAllScarves:: @ 815588D
+SlateportCity_PokemonFanClub_EventScript_ReceivedAllScarves::
 	setvar VAR_SLATEPORT_FAN_CLUB_STATE, 2
 	return
 
-SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf:: @ 8155893
+SlateportCity_PokemonFanClub_EventScript_CountReceivedScarf::
 	addvar VAR_TEMP_2, 1
 	return
 
-SlateportCity_PokemonFanClub_EventScript_NoHighConditions:: @ 8155899
+SlateportCity_PokemonFanClub_EventScript_NoHighConditions::
 	msgbox SlateportCity_PokemonFanClub_Text_GiveMonMorePokeblocks, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_GiveRedScarf:: @ 81558A3
-	checkitemspace ITEM_RED_SCARF, 1
+SlateportCity_PokemonFanClub_EventScript_GiveRedScarf::
+	checkitemspace ITEM_RED_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_RED_SCARF
@@ -81,8 +81,8 @@ SlateportCity_PokemonFanClub_EventScript_GiveRedScarf:: @ 81558A3
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf:: @ 81558D4
-	checkitemspace ITEM_BLUE_SCARF, 1
+SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf::
+	checkitemspace ITEM_BLUE_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_BLUE_SCARF
@@ -91,8 +91,8 @@ SlateportCity_PokemonFanClub_EventScript_GiveBlueScarf:: @ 81558D4
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_GivePinkScarf:: @ 8155905
-	checkitemspace ITEM_PINK_SCARF, 1
+SlateportCity_PokemonFanClub_EventScript_GivePinkScarf::
+	checkitemspace ITEM_PINK_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_PINK_SCARF
@@ -101,8 +101,8 @@ SlateportCity_PokemonFanClub_EventScript_GivePinkScarf:: @ 8155905
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf:: @ 8155936
-	checkitemspace ITEM_GREEN_SCARF, 1
+SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf::
+	checkitemspace ITEM_GREEN_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_GREEN_SCARF
@@ -111,8 +111,8 @@ SlateportCity_PokemonFanClub_EventScript_GiveGreenScarf:: @ 8155936
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf:: @ 8155967
-	checkitemspace ITEM_YELLOW_SCARF, 1
+SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf::
+	checkitemspace ITEM_YELLOW_SCARF
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf
 	msgbox SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_YELLOW_SCARF
@@ -121,57 +121,57 @@ SlateportCity_PokemonFanClub_EventScript_GiveYellowScarf:: @ 8155967
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf:: @ 8155998
+SlateportCity_PokemonFanClub_EventScript_NoRoomForScarf::
 	msgbox SlateportCity_PokemonFanClub_Text_NoSpaceForReward, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_CheckMonCool:: @ 81559A2
+SlateportCity_PokemonFanClub_EventScript_CheckMonCool::
 	specialvar VAR_RESULT, CheckLeadMonCool
 	call_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_SetMonCool
 	return
 
-SlateportCity_PokemonFanClub_EventScript_SetMonCool:: @ 81559B3
+SlateportCity_PokemonFanClub_EventScript_SetMonCool::
 	setvar VAR_TEMP_1, 1
 	return
 
-SlateportCity_PokemonFanClub_EventScript_CheckMonBeauty:: @ 81559B9
+SlateportCity_PokemonFanClub_EventScript_CheckMonBeauty::
 	specialvar VAR_RESULT, CheckLeadMonBeauty
 	call_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_SetMonBeauty
 	return
 
-SlateportCity_PokemonFanClub_EventScript_SetMonBeauty:: @ 81559CA
+SlateportCity_PokemonFanClub_EventScript_SetMonBeauty::
 	setvar VAR_TEMP_1, 2
 	return
 
-SlateportCity_PokemonFanClub_EventScript_CheckMonCute:: @ 81559D0
+SlateportCity_PokemonFanClub_EventScript_CheckMonCute::
 	specialvar VAR_RESULT, CheckLeadMonCute
 	call_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_SetMonCute
 	return
 
-SlateportCity_PokemonFanClub_EventScript_SetMonCute:: @ 81559E1
+SlateportCity_PokemonFanClub_EventScript_SetMonCute::
 	setvar VAR_TEMP_1, 3
 	return
 
-SlateportCity_PokemonFanClub_EventScript_CheckMonSmart:: @ 81559E7
+SlateportCity_PokemonFanClub_EventScript_CheckMonSmart::
 	specialvar VAR_RESULT, CheckLeadMonSmart
 	call_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_SetMonSmart
 	return
 
-SlateportCity_PokemonFanClub_EventScript_SetMonSmart:: @ 81559F8
+SlateportCity_PokemonFanClub_EventScript_SetMonSmart::
 	setvar VAR_TEMP_1, 4
 	return
 
-SlateportCity_PokemonFanClub_EventScript_CheckMonTough:: @ 81559FE
+SlateportCity_PokemonFanClub_EventScript_CheckMonTough::
 	specialvar VAR_RESULT, CheckLeadMonTough
 	call_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_SetMonTough
 	return
 
-SlateportCity_PokemonFanClub_EventScript_SetMonTough:: @ 8155A0F
+SlateportCity_PokemonFanClub_EventScript_SetMonTough::
 	setvar VAR_TEMP_1, 5
 	return
 
-SlateportCity_PokemonFanClub_EventScript_SootheBellWoman:: @ 8155A15
+SlateportCity_PokemonFanClub_EventScript_SootheBellWoman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SOOTHE_BELL, SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell
@@ -181,7 +181,7 @@ SlateportCity_PokemonFanClub_EventScript_SootheBellWoman:: @ 8155A15
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_GiveSootheBell:: @ 8155A3A
+SlateportCity_PokemonFanClub_EventScript_GiveSootheBell::
 	playse SE_PIN
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_Delay48
@@ -192,20 +192,20 @@ SlateportCity_PokemonFanClub_EventScript_GiveSootheBell:: @ 8155A3A
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell:: @ 8155A75
+SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell::
 	msgbox SlateportCity_PokemonFanClub_Text_TreatPokemonWithLove, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Man:: @ 8155A7F
+SlateportCity_PokemonFanClub_EventScript_Man::
 	msgbox SlateportCity_PokemonFanClub_Text_PokemonDontLikeFainting, MSGBOX_NPC
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Twin:: @ 8155A88
+SlateportCity_PokemonFanClub_EventScript_Twin::
 	msgbox SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein, MSGBOX_NPC
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Skitty:: @ 8155A91
+SlateportCity_PokemonFanClub_EventScript_Skitty::
 	lock
 	faceplayer
 	waitse
@@ -215,7 +215,7 @@ SlateportCity_PokemonFanClub_EventScript_Skitty:: @ 8155A91
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Zigzagoon:: @ 8155AA4
+SlateportCity_PokemonFanClub_EventScript_Zigzagoon::
 	lock
 	faceplayer
 	waitse
@@ -225,7 +225,7 @@ SlateportCity_PokemonFanClub_EventScript_Zigzagoon:: @ 8155AA4
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Azumarill:: @ 8155AB7
+SlateportCity_PokemonFanClub_EventScript_Azumarill::
 	lock
 	faceplayer
 	waitse

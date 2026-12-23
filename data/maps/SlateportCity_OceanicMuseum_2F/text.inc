@@ -1,4 +1,4 @@
-SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts:: @ 817ECFD
+SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts:
 	.string "Yes? If you're looking for STERN,\n"
 	.string "that would be me.\p"
 	.string "Ah! That must be the part I\n"
@@ -6,47 +6,47 @@ SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts:: @ 817ECFD
 	.string "Thank you! That's great!\n"
 	.string "We can prepare for our expedition now.$"
 
-SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts:: @ 817EDAE
+SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts:
 	.string "Hehehe, hold it!\n"
 	.string "We'll take those parts!$"
 
-SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:: @ 817EDD7
+SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:
 	.string "CAPT. STERN: Wh-what?\n"
 	.string "Who are you people?$"
 
-SlateportCity_OceanicMuseum_2F_Text_WereEvilTeam:: @ 817EE01
+SlateportCity_OceanicMuseum_2F_Text_WereEvilTeam::
 	.string "We're TEAM {EVIL_TEAM}!\p"
 	.string "Our BOSS wants those parts!\n"
 	.string "Shut your yap and fork them over!$"
 
-SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat:: @ 817EE4E
+SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat:
 	.string "Awaaaah!\n"
 	.string "A kid beat me!$"
 
-SlateportCity_OceanicMuseum_2F_Text_BossGoingToBeFurious:: @ 817EE66
+SlateportCity_OceanicMuseum_2F_Text_BossGoingToBeFurious:
 	.string "Oh, man, what a disaster...\n"
 	.string "The BOSS is going to be furious...$"
 
-SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis:: @ 817EEA5
+SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis:
 	.string "Humph, sniveling wimp!\n"
 	.string "Let me take care of this!$"
 
-SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat:: @ 817EED6
+SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat:
 	.string "What?!\n"
 	.string "I lost, too!$"
 
-SlateportCity_OceanicMuseum_2F_Text_MeddlingKid:: @ 817EEEA
+SlateportCity_OceanicMuseum_2F_Text_MeddlingKid:
 	.string "Now what? If we don't get the parts,\n"
 	.string "we're in for it!\p"
 	.string "Arrgh, I didn't count on being meddled\n"
 	.string "with by some meddling kid!$"
 
-SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong:: @ 817EF62
+SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong:
 	.string "I came to see what was taking so\n"
 	.string "long to snatch some parts, and you\l"
 	.string "simps are held up by a mere child?$"
 
-SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:: @ 817EFC9
+SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
 	.string "I am TEAM AQUA's ARCHIE.\p"
 	.string "Tell me, why do you meddle in the\n"
 	.string "noble affairs of TEAM AQUA?\p"
@@ -65,7 +65,7 @@ SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:: @ 817EFC9
 	.string "Heed my warning!\n"
 	.string "Farewell!$"
 
-SlateportCity_OceanicMuseum_2F_Text_MaxieWarning:: @ 817F17E
+SlateportCity_OceanicMuseum_2F_Text_MaxieWarning::
 	.string "I am TEAM MAGMA's MAXIE.\p"
 	.string "Why on earth do you feel compelled\n"
 	.string "to mess up TEAM MAGMA's plans?\p"
@@ -83,7 +83,7 @@ SlateportCity_OceanicMuseum_2F_Text_MaxieWarning:: @ 817F17E
 	.string "Keep that firmly in mind!\n"
 	.string "Farewell!$"
 
-SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:: @ 817F352
+SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
 	.string "CAPT. STERN: You're...\n"
 	.string "Ah, okay, you're {PLAYER}{KUN}...\p"
 	.string "Anyway, that was a tense situation!\n"
@@ -91,43 +91,43 @@ SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:: @ 817F352
 	.string "Oh, yes, I almost forgot that you\n"
 	.string "even brought the parts from DEVON!$"
 
-SlateportCity_OceanicMuseum_2F_Text_HandedDevonGoodsToStern: @ 817F404
+SlateportCity_OceanicMuseum_2F_Text_HandedDevonGoodsToStern:
 	.string "{PLAYER} handed over the DEVON GOODS\n"
 	.string "to CAPT. STERN.$"
 
-SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:: @ 817F433
+SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:
 	.string "CAPT. STERN: Whoops!\n"
 	.string "There's no time to lose!\p"
 	.string "We have to set out on our ocean floor\n"
 	.string "expedition really soon.\p"
 	.string "Thanks, and excuse me!$"
 
-SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip:: @ 817F4B6
+SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip:
 	.string "I saw a model of a ship here.\p"
 	.string "It reminded me of the ABANDONED SHIP\n"
 	.string "near DEWFORD TOWN...$"
 
-SlateportCity_OceanicMuseum_2F_Text_DontRunInMuseum:: @ 817F50E
+SlateportCity_OceanicMuseum_2F_Text_DontRunInMuseum:
 	.string "Don't you dare run around inside\n"
 	.string "the MUSEUM!$"
 
-SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine:: @ 817F53B
+SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine:
 	.string "Wow, the submarine's awesome!\n"
 	.string "I want to go for a ride!$"
 
-SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1:: @ 817F572
+SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1:
 	.string "“KANTO WATER QUALITY SAMPLE,” the\n"
 	.string "label says.\p"
 	.string "The sea is all connected, but the\n"
 	.string "water seems to differ by region.$"
 
-SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2:: @ 817F5E3
+SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2:
 	.string "“JOHTO WATER QUALITY SAMPLE,” the\n"
 	.string "label says.\p"
 	.string "Maybe the water's saltiness differs\n"
 	.string "from one region to another...$"
 
-SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:: @ 817F653
+SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 	.string "A rubber ball is expanding and shrinking.\p"
 	.string "“In the sea, the weight of water itself\n"
 	.string "exerts pressure.\p"
@@ -137,40 +137,41 @@ SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:: @ 817F653
 	.string "the pressure can reach even tens of\l"
 	.string "thousands of tons on a small area.”$"
 
-SlateportCity_OceanicMuseum_2F_Text_HoennModel:: @ 817F754
+SlateportCity_OceanicMuseum_2F_Text_HoennModel:
 	.string "“MODEL OF HOENN REGION”\p"
 	.string "It's a miniature diorama of the\n"
 	.string "HOENN region.\p"
 	.string "Where is LITTLEROOT TOWN on this?$"
 
-SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:: @ 817F7BC
+SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:
 	.string "It's a display on the flow of seawater.\p"
 	.string "“Near the bottom of the sea, water\n"
 	.string "flows due to differences in such\l"
 	.string "factors as temperature and salinity.”$"
 
-SlateportCity_OceanicMuseum_2F_Text_SurfaceSeawaterDisplay:: @ 817F84E
+SlateportCity_OceanicMuseum_2F_Text_SurfaceSeawaterDisplay:
 	.string "It's a display on the flow of\n"
 	.string "seawater.\p"
 	.string "“Toward the surface, seawater flows\n"
 	.string "as currents driven by the winds.”$"
 
-SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica:: @ 817F8BC
+SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica:
 	.string "“THE FERRY S.S. TIDAL\p"
 	.string "“A scale replica of the ship under\n"
 	.string "construction at STERN'S SHIPYARD.”$"
 
-SlateportCity_OceanicMuseum_2F_Text_SubmarineReplica:: @ 817F918
+SlateportCity_OceanicMuseum_2F_Text_SubmarineReplica:
 	.string "“SUBMARINE EXPLORER 1\p"
 	.string "“A replica of the high-performance\n"
 	.string "ocean floor exploration submarine.”$"
 
-SlateportCity_OceanicMuseum_2F_Text_SumbersibleReplica:: @ 817F975
+SlateportCity_OceanicMuseum_2F_Text_SumbersibleReplica:
 	.string "“SUBMERSIBLE POD\p"
 	.string "“A replica of a compact, unmanned\n"
 	.string "pod for seafloor exploration.”$"
 
-SlateportCity_OceanicMuseum_2F_Text_SSAnneReplica:: @ 817F9C7
+SlateportCity_OceanicMuseum_2F_Text_SSAnneReplica:
 	.string "“S.S. ANNE\p"
 	.string "“A replica of the luxury liner that\n"
 	.string "circles the globe.”$"
+

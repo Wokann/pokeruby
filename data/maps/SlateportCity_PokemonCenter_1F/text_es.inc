@@ -1,4 +1,4 @@
-SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon::
+SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon:
 	.string "¿Quieres un consejo?\p"
 	.string "Debes entrenar POKéMON\n"
 	.string "de distintos tipos de manera\l"
@@ -9,7 +9,7 @@ SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon::
 	.string "en un combate, no tendrá\l"
 	.string "ninguna oportunidad.$"
 
-SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend::
+SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend:
 	.string "Intercambio POKéMON con\n"
 	.string "mis amigos.\p"
 	.string "Si resulta que el POKéMON que\n"

@@ -1,9 +1,9 @@
-SlateportCity_SternsShipyard_2F_Text_ShipDesignMoreLikeBuilding::
+SlateportCity_SternsShipyard_2F_Text_ShipDesignMoreLikeBuilding:
 	.string "Diseñar un gran barco se parece\n"
 	.string "más a construir un edificio que a\l"
 	.string "crear un medio de transporte.$"
 
-SlateportCity_SternsShipyard_2F_Text_FloatsBecauseBuoyancy::
+SlateportCity_SternsShipyard_2F_Text_FloatsBecauseBuoyancy:
 	.string "¿No te parece extraño que un barco\n"
 	.string "construido con hierro pueda flotar?\p"
 	.string "Pues bien, flota gracias al principio\n"
