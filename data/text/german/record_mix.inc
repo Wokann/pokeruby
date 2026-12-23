@@ -1,6 +1,6 @@
-Text_WouldYouLikeToMixRecords: @ 81A099F
+Text_WouldYouLikeToMixRecords:
     .string "Möchtest du deine Rekorde mit\n"
     .string "anderen TRAINERN austauschen?$"
 
-Text_WeHopeToSeeYouAgain: @ 81A09D2
+Text_WeHopeToSeeYouAgain:
     .string "Komm bald wieder!$"

@@ -1,27 +1,27 @@
-gText_ObtainedTheItem:: @ 81A0C68
+gText_ObtainedTheItem::
 	.string "{STR_VAR_2} erhalten!$"
 
-gText_TheBagIsFull:: @ 81A0C79
+gText_TheBagIsFull::
 	.string "Der BEUTEL ist voll...$"
 
-gText_PutItemInPocket:: @ 81A0C8C
+gText_PutItemInPocket::
 	.string "{PLAYER} packt {STR_VAR_2} in die\n"
 	.string "{STR_VAR_3}-TASCHE.$"
 
-gText_PlayerFoundOneItem:: @ 81A0CB1
+gText_PlayerFoundOneItem::
 	.string "{PLAYER} hat {STR_VAR_2} gefunden!$"
 
 gText_TooBadBagIsFull::
 	.string "Zu schade!\n"
 	.string "Der BEUTEL ist voll...$"
 
-gText_ObtainedTheDecor:: @ 81A0CDE
+gText_ObtainedTheDecor::
 	.string "{STR_VAR_2} erhalten.$"
 
-gText_NoRoomLeftForAnother:: @ 81A0CEF
+gText_NoRoomLeftForAnother::
 	.string "Zu schade! Es ist kein Platz für\n"
 	.string "{STR_VAR_2}...$"
 
-gText_TheDecorWasTransferredToThePC:: @ 81A0D1F
+gText_TheDecorWasTransferredToThePC::
 	.string "{STR_VAR_2} wurde auf den PC\n"
 	.string "übertragen.$"

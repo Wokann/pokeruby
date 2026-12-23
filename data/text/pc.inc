@@ -1,17 +1,17 @@
-Text_BootUpPC: @ 81A09EC
+Text_BootUpPC:
 	.string "{PLAYER} booted up the PC.$"
 
-gText_WhichPCShouldBeAccessed:: @ 81A0A01
+gText_WhichPCShouldBeAccessed::
 	.string "Which PC should be accessed?$"
 
-gText_AccessedSomeonesPC:: @ 81A0A1E
+gText_AccessedSomeonesPC::
 	.string "Accessed someone's PC.$"
 
-gText_StorageSystemOpened:: @ 81A0A35
+gText_StorageSystemOpened::
 	.string "POKéMON Storage System opened.$"
 
-gText_AccessedPlayersPC:: @ 81A0A54
+gText_AccessedPlayersPC::
 	.string "Accessed {PLAYER}'s PC.$"
 
-gText_AccessedLanettesPC:: @ 81A0A66
+gText_AccessedLanettesPC::
 	.string "Accessed LANETTE's PC.$"

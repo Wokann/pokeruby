@@ -1,73 +1,73 @@
-gText_PokemartSign:: @ 81A0D41
+gText_PokemartSign::
 	.string "“Selected items for your convenience!”\n"
 	.string "POKéMON MART$"
 
-gText_PokemonCenterSign:: @ 81A0D75
+gText_PokemonCenterSign::
 	.string "“Rejuvenate your tired partners!”\n"
 	.string "POKéMON CENTER$"
 
-Text_Fufufu: @ 81A0DA6
+Text_Fufufu:
 	.string "Fufufu...$"
 
-Text_MumbleMumble: @ 81A0DB0
+Text_MumbleMumble:
 	.string "Mumble, mumble...$"
 
-Text_Oh: @ 81A0DC2
+Text_Oh:
 	.string "Oh!$"
 
-Text_ClosedToday: @ 81A0DC6
+Text_ClosedToday:
 	.string "Closed today!$"
 
-Text_AskIfLikesTypePokemon: @ 81A0DD4
+Text_AskIfLikesTypePokemon:
 	.string "You like the {STR_VAR_3}-type POKéMON\n"
 	.string "{STR_VAR_1}?$"
 
-Text_ItContainsAPokemon: @ 81A0DF5
+Text_ItContainsAPokemon:
 	.string "It contains a POKéMON!$"
 
-Text_MakingPreparations: @ 81A0E0C
+Text_MakingPreparations:
 	.string "We're making preparations.$"
 
-Text_PseudoGymLeaderForInterviews: @ 81A0E27
+Text_PseudoGymLeaderForInterviews:
 	.string "I'm a pseudo-GYM LEADER for\n"
 	.string "interviews.$"
 
-Text_ReadyForTestBattle: @ 81A0E4F
+Text_ReadyForTestBattle:
 	.string "Ready for a test battle.$"
 
-gText_MomOrDadMightLikeThisProgram:: @ 81A0E68
+gText_MomOrDadMightLikeThisProgram::
 	.string "{STR_VAR_1} might like this program.\n"
 	.string "... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ...\p"
 	.string "Better get going!$"
 
-Text_WhatToDoForFun: @ 81A0ED6
+Text_WhatToDoForFun:
 	.string "What should I do for fun today?$"
 
-gText_WhichFloorWouldYouLike:: @ 81A0EF6
+gText_WhichFloorWouldYouLike::
 	.string "Welcome to LILYCOVE DEPARTMENT STORE.\p"
 	.string "Which floor would you like?$"
 
-Text_WarpToBattleTower: @ 81A0F38
+Text_WarpToBattleTower:
 	.string "Warp to BATTLE TOWER.$"
 
-Text_WarpToLilycove: @ 81A0F4E
+Text_WarpToLilycove:
 	.string "Warp to LILYCOVE.$"
 
-Text_AnnounceCurrentTime: @ 81A0F60
+Text_AnnounceCurrentTime:
 	.string "The time is {STR_VAR_1}!$"
 
-Text_HallOfFameWillBeAccessed: @ 81A0F70
+Text_HallOfFameWillBeAccessed:
 	.string "The HALL OF FAME will be accessed.$"
 
-gText_SandstormIsVicious:: @ 81A0F93
+gText_SandstormIsVicious::
 	.string "The sandstorm is vicious.\n"
 	.string "It's impossible to keep going.$"
 
-gText_SelectWithoutRegisteredItem:: @ 81A0FCC
+gText_SelectWithoutRegisteredItem::
 	.string "An item in the BAG can be registered\n"
 	.string "on SELECT for convenience.$"
 
-gText_PokemonTrainerSchoolEmail:: @ 81A100C
+gText_PokemonTrainerSchoolEmail::
 	.string "There's an e-mail from POKéMON TRAINER\n"
 	.string "SCHOOL.\p"
 	.string "... ... ... ... ... ...\p"
@@ -76,24 +76,24 @@ gText_PokemonTrainerSchoolEmail:: @ 81A100C
 	.string "move sets chosen for POKéMON.\p"
 	.string "... ... ... ... ... ...$"
 
-gText_PlayerHouseBootPC:: @ 81A10D6
+gText_PlayerHouseBootPC::
 	.string "{PLAYER} booted up the PC.$"
 
-gText_PokeblockLinkCanceled:: @ 81A10EB
+gText_PokeblockLinkCanceled::
 	.string "The link was canceled.$"
 
-gText_NicknameReceivedPokemon:: @ 81A1102
+gText_NicknameReceivedPokemon::
 	.string "Want to give a nickname to the\n"
 	.string "{STR_VAR_2} you received?$"
 
-gText_PkmnFainted_FldPsn:: @ 81A1132
+gText_PkmnFainted_FldPsn::
 	.string "{STR_VAR_1} fainted...\p$"
 
-gText_PlayerWhitedOut:: @ 81A1141
+gText_PlayerWhitedOut::
 	.string "{PLAYER} is out of useable POKéMON!\p"
 	.string "{PLAYER} whited out!$"
 
-gText_ComeBackWithSecretPower:: @ 81A116E
+gText_ComeBackWithSecretPower::
 	.string "Do you know the TM SECRET POWER?\p"
 	.string "Our group, we love the TM SECRET\n"
 	.string "POWER.\p"
@@ -102,11 +102,11 @@ gText_ComeBackWithSecretPower:: @ 81A116E
 	.string "We'll accept you as a member and sell\n"
 	.string "you good stuff in secrecy.$"
 
-gText_IllTakeYourPkmn:: @ 81A1245
+gText_IllTakeYourPkmn::
 	.string "Okay, I'll take your POKéMON for a\n"
 	.string "few seconds.$"
 
-gText_PokerusExplanation:: @ 81A1275
+gText_PokerusExplanation::
 	.string "Your POKéMON may be infected with\n"
 	.string "POKéRUS.\p"
 	.string "Little is known about the POKéRUS\n"
@@ -117,25 +117,25 @@ gText_PokerusExplanation:: @ 81A1275
 
 	.include "data/text/surf.inc"
 
-gText_DoorOpenedFarAway:: @ 81A138B
+gText_DoorOpenedFarAway::
 	.string "It sounded as if a door opened\n"
 	.string "somewhere far away.$"
 
-gText_BigHoleInTheWall:: @ 81A13BE
+gText_BigHoleInTheWall::
 	.string "There is a big hole in the wall.$"
 
-gText_SorryColosseumAdjustments:: @ 81A13DF
+gText_SorryColosseumAdjustments::
 	.string "I'm terribly sorry. The COLOSSEUM\n"
 	.string "is undergoing adjustments.$"
 
-gText_SorryTradeCenterInspections:: @ 81A141C
+gText_SorryTradeCenterInspections::
 	.string "I'm terribly sorry. The TRADE CENTER\n"
 	.string "is undergoing inspections.$"
 
-gText_SorryRecordCornerPreparation:: @ 81A145C
+gText_SorryRecordCornerPreparation::
 	.string "I'm terribly sorry. The RECORD CORNER\n"
 	.string "is under preparation.$"
 
-gText_PlayerHandedOverTheItem:: @ 81A1498
+gText_PlayerHandedOverTheItem::
 	.string "{PLAYER} handed over the\n"
 	.string "{STR_VAR_1}.$"

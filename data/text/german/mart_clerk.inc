@@ -1,15 +1,15 @@
-gText_HowMayIServeYou:: @ 81A0BE4
+gText_HowMayIServeYou::
 	.string "Willkommen!\p"
 	.string "Kann ich dir helfen?$"
 
-gText_PleaseComeAgain:: @ 81A0C02
+gText_PleaseComeAgain::
 	.string "Bitte komm bald wieder!$"
 
 @ Unused
-Text_DiscountSaleToday: @ 81A0C15
+Text_DiscountSaleToday:
 	.string "Willkommen!\p"
 	.string "Wir bieten heute Sonderangebote an!$"
 
-gText_PlayerWhatCanIDoForYou:: @ 81A0C42
+gText_PlayerWhatCanIDoForYou::
 	.string "{PLAYER}{KUN}, willkommen!\p"
 	.string "Wie kann ich dir behilflich sein?$"
