@@ -475,6 +475,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Groudon,               OBJ_EVENT_PAL_TAG_GROUDON},
     {gObjectEventPal_GroudonReflection,     OBJ_EVENT_PAL_TAG_GROUDON_REFLECTION},
     {gObjectEventPal_SubmarineShadow,       OBJ_EVENT_PAL_TAG_SUBMARINE_SHADOW},
+    // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
+    // A missing nonzero tag causes the search to read past the table.
     {NULL,                                  0x0000},
 };
 
@@ -656,7 +658,7 @@ static const u16 *const sObjectPaletteTagSets[] = {
 #include "data/field_effects/field_effect_objects.h"
 
 static const s16 sMovementDelaysMedium[] = {32, 64,  96, 128};
-static const s16 sMovementDelaysLong[] =   {32, 64, 128, 192};
+static const s16 sMovementDelaysLong[] =   {32, 64, 128, 192}; // Unused
 static const s16 sMovementDelaysShort[] =  {32, 48,  64,  80};
 
 enum {
@@ -1074,6 +1076,8 @@ static const u8 sOppositeDirections[] = {
     DIR_SOUTHWEST,
 };
 
+// The NPC records the player's facing direction when it starts copying.
+// Use that and the player's current movement direction to get the direction to copy.
 static const u8 sPlayerDirectionsForCopy[][4] = {
     [DIR_SOUTH - 1] = {
         [DIR_SOUTH - 1] = DIR_NORTH,
@@ -1101,6 +1105,8 @@ static const u8 sPlayerDirectionsForCopy[][4] = {
     }
 };
 
+// Indexed first with the NPC's initial facing direction based on movement type, and secondly with the player direction to copy.
+// Returns the direction the copy NPC should travel in.
 static const u8 sPlayerDirectionToCopyDirection[][4] = {
     [DIR_SOUTH - 1] = { // MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE(_IN_GRASS)
         [DIR_SOUTH - 1] = DIR_NORTH,
