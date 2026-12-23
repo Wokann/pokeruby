@@ -99,7 +99,7 @@ typedef union // size = 0x24
         /*0x13*/ u8 contestCategory:3;
                  u8 contestRank:2;
                  u8 contestResult:2;
-                 u8 padding:1;
+                 //u8 padding:1;
         /*0x14*/ u16 move;
         /*0x16*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
         /*0x1E*/ u8 language;

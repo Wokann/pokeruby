@@ -606,7 +606,7 @@ struct ExternalEventFlags
 {
     u8 usedBoxRS:1; // Set by Pokémon Box: Ruby & Sapphire; denotes whether this save has connected to it and triggered the free False Swipe Swablu Egg giveaway.
     u8 boxRSEggsUnlocked:2; // Set by Pokémon Box: Ruby & Sapphire; denotes the number of Eggs unlocked from deposits; 1 for ExtremeSpeed Zigzagoon (at 100 deposited), 2 for Pay Day Skitty (at 500 deposited), 3 for Surf Pichu (at 1500 deposited)
-    u8 padding:5;
+    //u8 padding:5;
     u8 unknownFlag1;
     u8 receivedGCNJirachi; // Both the US Colosseum Bonus Disc and PAL/AUS Pokémon Channel use this field. One cannot receive a WISHMKR Jirachi and CHANNEL Jirachi with the same savefile.
     u8 unknownFlag3;
@@ -681,7 +681,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x26FA*/ u8 decorationPosters[10];
     /*0x2704*/ u8 decorationDolls[40];
     /*0x272C*/ u8 decorationCushions[10];
-    /*0x2736*/ u8 padding_2736[2];
+    /*0x2736*/ //u8 padding4[2];
     /*0x2738*/ TVShow tvShows[TV_SHOWS_COUNT];
     /*0x2ABC*/ PokeNews pokeNews[POKE_NEWS_COUNT];
     /*0x2AFC*/ u16 outbreakPokemonSpecies;
@@ -701,7 +701,7 @@ struct SaveBlock1 /* 0x02025734 */
     /*0x2B40*/ u16 easyChatBattleLost[EASY_CHAT_BATTLE_WORDS_COUNT];
     /*0x2B4C*/ struct Mail mail[MAIL_COUNT];
     /*0x2D8C*/ u8 unlockedTrendySayings[NUM_TRENDY_SAYING_BYTES]; // Bitfield for unlockable Easy Chat words in EC_GROUP_TRENDY_SAYING
-    /*0x2D91*/ u8 filler_2D91[3];
+    /*0x2D91*/ //u8 padding5[3];
     /*0x2D94*/ OldMan oldMan;
     /*0x2DD4*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT]; //Dewford trend [0] and some other stuff
     /*0x2DFC*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
