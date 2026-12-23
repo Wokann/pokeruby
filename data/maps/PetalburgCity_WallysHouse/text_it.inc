@@ -1,4 +1,4 @@
-PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally::
+PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally:
 	.string "Tu sei...\n"
 	.string "Ah, devi essere {PLAYER}{KUN}, giusto?\p"
 	.string "Grazie per aver aiutato LINO\n"
@@ -12,7 +12,7 @@ PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally::
 	.string "Già partito?! Il nostro LINO?\p"
 	.string "Mi chiedo se abbia fatto molta strada...$"
 
-PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing::
+PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing:
 	.string "Come starà il nostro LINO?$"
 
 PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy::
@@ -30,22 +30,22 @@ PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy::
 	.string "sul tuo valido aiuto.\p"
 	.string "Ecco un segno del mio apprezzamento.$"
 
-PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces::
+PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces:
 	.string "Se il tuo POKéMON può fare SURF,\n"
 	.string "potrai visitare tanti posti diversi.$"
 
-PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon::
+PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon:
 	.string "LINO tornerà a casa presto.\n"
 	.string "Non sto nella pelle!$"
 
-PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity::
+PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity:
 	.string "Oh? Hai incontrato LINO a IRIDOPOLI?\p"
 	.string "Oh, {PLAYER}{KUN}, non è possibile.\p"
 	.string "Godrà anche di migliore salute,\n"
 	.string "ma non può essersi spinto così\l"
 	.string "lontano da solo.$"
 
-PetalburgCity_WallysHouse_Text_WallyWasReallyHappy::
+PetalburgCity_WallysHouse_Text_WallyWasReallyHappy:
 	.string "Mentre ci descriveva la cattura del\n"
 	.string "POKéMON, LINO sprizzava gioia.\p"
 	.string "Era da tanto tempo che non lo\n"
@@ -56,7 +56,7 @@ PetalburgCity_WallysHouse_Text_HusbandHasSomethingForYou::
 	.string "Parla con mio marito, tesoro, e vedrai\n"
 	.string "che ti darà qualcosa in dono.$"
 
-PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling::
+PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling:
 	.string "Mi raccomando, non lo dire a mio marito...\p"
 	.string "LINO ha lasciato MENTANIA senza dire\n"
 	.string "nulla a nessuno.\p"

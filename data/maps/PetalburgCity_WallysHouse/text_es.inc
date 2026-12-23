@@ -1,4 +1,4 @@
-PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally::
+PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally:
 	.string "Tú eres...\n"
 	.string "Sí, tú eres {PLAYER}{KUN}, ¿verdad?\p"
 	.string "Gracias por jugar con BLASCO\n"
@@ -14,7 +14,7 @@ PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally::
 	.string "Me pregunto dónde estará\n"
 	.string "en estos momentos...$"
 
-PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing::
+PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing:
 	.string "Me pregunto cómo le irá a BLASCO...$"
 
 PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy::
@@ -33,15 +33,15 @@ PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy::
 	.string "Estoy tan contento que quiero\n"
 	.string "darte esto como agradecimiento.$"
 
-PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces::
+PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces:
 	.string "Si tu POKéMON puede hacer SURF,\n"
 	.string "podrás ir a cantidad de sitios.$"
 
-PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon::
+PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon:
 	.string "BLASCO pronto volverá a casa.\n"
 	.string "Qué ganas tengo...$"
 
-PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity::
+PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity:
 	.string "¿Ah, sí? ¿Te has encontrado con\n"
 	.string "BLASCO en CIUDAD COLOSALIA?\p"
 	.string "Venga, {PLAYER}{KUN}, no digas\n"
@@ -50,7 +50,7 @@ PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity::
 	.string "antes, pero no puede haber ido\l"
 	.string "tan lejos él solo...$"
 
-PetalburgCity_WallysHouse_Text_WallyWasReallyHappy::
+PetalburgCity_WallysHouse_Text_WallyWasReallyHappy:
 	.string "BLASCO estaba contentísimo cuando\n"
 	.string "nos dijo que había atrapado un\l"
 	.string "POKéMON.\p"
@@ -63,7 +63,7 @@ PetalburgCity_WallysHouse_Text_HusbandHasSomethingForYou::
 	.string "Lo guarda mi marido, así que\n"
 	.string "ve a hablar con él.$"
 
-PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling::
+PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling:
 	.string "Quiero contarte algo, pero no\n"
 	.string "se lo digas a mi marido...\p"
 	.string "BLASCO se fue de PUEBLO VERDEGAL\n"

@@ -1,7 +1,7 @@
-PetalburgCity_WallysHouse_MapScripts:: @ 81543C3
+PetalburgCity_WallysHouse_MapScripts::
 	.byte 0
 
-PetalburgCity_WallysHouse_EventScript_WallysDad:: @ 81543C4
+PetalburgCity_WallysHouse_EventScript_WallysDad::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_WALLY_VICTORY_ROAD, PetalburgCity_WallysHouse_EventScript_GiveHMSurfAfterVictoryRoad
@@ -13,12 +13,12 @@ PetalburgCity_WallysHouse_EventScript_WallysDad:: @ 81543C4
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_GiveHMSurfAfterVictoryRoad:: @ 81543F7
+PetalburgCity_WallysHouse_EventScript_GiveHMSurfAfterVictoryRoad::
 	goto_if_set FLAG_RECEIVED_HM_SURF, PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad
 	goto PetalburgCity_WallysHouse_EventScript_GiveHMSurf
 	end
 
-PetalburgCity_WallysHouse_EventScript_GiveHMSurf:: @ 8154406
+PetalburgCity_WallysHouse_EventScript_GiveHMSurf::
 	msgbox PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy, MSGBOX_DEFAULT
 	giveitem ITEM_HM_SURF
 	setflag FLAG_RECEIVED_HM_SURF
@@ -26,22 +26,22 @@ PetalburgCity_WallysHouse_EventScript_GiveHMSurf:: @ 8154406
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_ReceievedHMSurf:: @ 8154427
+PetalburgCity_WallysHouse_EventScript_ReceievedHMSurf::
 	msgbox PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon, MSGBOX_DEFAULT
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad:: @ 8154431
+PetalburgCity_WallysHouse_EventScript_DefeatedWallyInVictoryRoad::
 	msgbox PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity, MSGBOX_DEFAULT
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_PlayedWithWally:: @ 815443B
+PetalburgCity_WallysHouse_EventScript_PlayedWithWally::
 	msgbox PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing, MSGBOX_DEFAULT
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_WallysMom:: @ 8154445
+PetalburgCity_WallysHouse_EventScript_WallysMom::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_HM_SURF, PetalburgCity_WallysHouse_EventScript_ReceivedHMSurf
@@ -50,12 +50,12 @@ PetalburgCity_WallysHouse_EventScript_WallysMom:: @ 8154445
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_HusbandHasGiftForYou:: @ 8154463
+PetalburgCity_WallysHouse_EventScript_HusbandHasGiftForYou::
 	msgbox PetalburgCity_WallysHouse_Text_HusbandHasSomethingForYou, MSGBOX_DEFAULT
 	release
 	end
 
-PetalburgCity_WallysHouse_EventScript_ReceivedHMSurf:: @ 815446D
+PetalburgCity_WallysHouse_EventScript_ReceivedHMSurf::
 	msgbox PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling, MSGBOX_DEFAULT
 	release
 	end

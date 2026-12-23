@@ -1,4 +1,4 @@
-PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally::
+PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally:
 	.string "Tu es...\n"
 	.string "Ah, tu dois être {PLAYER}{KUN}, n'est-ce pas?\p"
 	.string "Merci d'avoir joué avec TIMMY.\p"
@@ -13,7 +13,7 @@ PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally::
 	.string "Je me demande où il peut bien\n"
 	.string "être en ce moment.$"
 
-PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing::
+PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing:
 	.string "Comment va notre TIMMY?$"
 
 PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy::
@@ -31,21 +31,21 @@ PetalburgCity_WallysHouse_Text_WallyHasBecomeHealthy::
 	.string "Ce n'est pas pour te flatter, mais\n"
 	.string "j'aimerais que tu acceptes ça.$"
 
-PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces::
+PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces:
 	.string "Si ton POKéMON peut utiliser SURF,\n"
 	.string "tu découvriras toutes sortes de lieux.$"
 
-PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon::
+PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon:
 	.string "TIMMY va bientôt rentrer.\n"
 	.string "Je l'attends avec impatience.$"
 
-PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity::
+PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity:
 	.string "Ah? Tu as vu TIMMY à ETERNARA?\p"
 	.string "Oh, {PLAYER}{KUN}, ne dis pas n'importe quoi!\p"
 	.string "Même s'il va mieux, il n'a pas\n"
 	.string "pu aller aussi loin tout seul.$"
 
-PetalburgCity_WallysHouse_Text_WallyWasReallyHappy::
+PetalburgCity_WallysHouse_Text_WallyWasReallyHappy:
 	.string "TIMMY était très content de nous\n"
 	.string "dire qu'il avait attrapé un POKéMON.\p"
 	.string "Ça faisait une éternité que je ne\n"
@@ -57,7 +57,7 @@ PetalburgCity_WallysHouse_Text_HusbandHasSomethingForYou::
 	.string "C'est mon mari qui l'a. Tu devrais\n"
 	.string "aller lui parler.$"
 
-PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling::
+PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling:
 	.string "N'en parle pas à mon mari...\p"
 	.string "Mais notre TIMMY a quitté VERGAZON\n"
 	.string "sans rien dire à personne.\p"

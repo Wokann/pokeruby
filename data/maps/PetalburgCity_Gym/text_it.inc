@@ -1,4 +1,4 @@
-PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon::
+PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
 	.string "PAPÀ: Uhm?\p"
 	.string "Sei proprio tu, {PLAYER}!\n"
 	.string "Ne hai fatta di strada!\p"
@@ -11,15 +11,15 @@ PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon::
 	.string "Che bella notizia!\n"
 	.string "Non vedo l'ora!$"
 
-PetalburgCity_Gym_Text_WallyIdLikeAPokemon::
+PetalburgCity_Gym_Text_WallyIdLikeAPokemon:
 	.string "Uhm... vorrei... vorrei un POKéMON,\n"
 	.string "per favore...$"
 
-PetalburgCity_Gym_Text_DadOhYoureWallyRight::
+PetalburgCity_Gym_Text_DadOhYoureWallyRight:
 	.string "PAPÀ: Uhm... tu devi essere...\n"
 	.string "LINO, vero?$"
 
-PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon::
+PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon:
 	.string "LINO: Andrò a trovare i miei parenti\n"
 	.string "a MENTANIA.\p"
 	.string "Temo di sentirmi solo, quindi\n"
@@ -27,37 +27,37 @@ PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon::
 	.string "Però non ho mai catturato un POKéMON\n"
 	.string "in vita mia. Non so come fare...$"
 
-PetalburgCity_Gym_Text_DadHmISee::
+PetalburgCity_Gym_Text_DadHmISee:
 	.string "PAPÀ: Uhm... capisco.$"
 
-PetalburgCity_Gym_Text_DadPlayerGoWithWally::
+PetalburgCity_Gym_Text_DadPlayerGoWithWally:
 	.string "PAPÀ: {PLAYER}, hai sentito?\p"
 	.string "Accompagna LINO a catturare\n"
 	.string "un POKéMON!$"
 
-PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon::
+PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon:
 	.string "Ecco, LINO, ti presto il mio POKéMON.\p"
 	.string "LINO riceve ZIGZAGOON!$"
 
-PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall::
+PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall:
 	.string "LINO: Oh, wow!\n"
 	.string "Un POKéMON!\p"
 	.string "PAPÀ: Ti do anche una POKé BALL.\n"
 	.string "Prendila!\p"
 	.string "LINO riceve una POKé BALL!$"
 
-PetalburgCity_Gym_Text_WallyOhWowThankYou::
+PetalburgCity_Gym_Text_WallyOhWowThankYou:
 	.string "LINO: Oh, wow!\n"
 	.string "Grazie!$"
 
-PetalburgCity_Gym_Text_WouldYouReallyComeWithMe::
+PetalburgCity_Gym_Text_WouldYouReallyComeWithMe:
 	.string "Davvero?!\n"
 	.string "Verresti con me {PLAYER}?$"
 
-PetalburgCity_Gym_Text_DadSoDidItWorkOut::
+PetalburgCity_Gym_Text_DadSoDidItWorkOut:
 	.string "PAPÀ: Quindi ha funzionato?$"
 
-PetalburgCity_Gym_Text_WallyThankYouBye::
+PetalburgCity_Gym_Text_WallyThankYouBye:
 	.string "LINO: Grazie... Sì, ce l'abbiamo fatta!\n"
 	.string "Le restituisco il suo POKéMON.\p"
 	.string "{PLAYER}, ti ringrazio per avermi\n"
@@ -69,7 +69,7 @@ PetalburgCity_Gym_Text_WallyThankYouBye::
 	.string "Devo andare!\p"
 	.string "Ciao, {PLAYER}!$"
 
-PetalburgCity_Gym_Text_DadGoCollectBadges::
+PetalburgCity_Gym_Text_DadGoCollectBadges:
 	.string "PAPÀ: Bene...\p"
 	.string "{PLAYER}, se vuoi diventare un bravo\n"
 	.string "ALLENATORE, ecco il mio consiglio...\p"
@@ -85,7 +85,7 @@ PetalburgCity_Gym_Text_DadGoCollectBadges::
 	.string "Un giorno ci sfideremo, {PLAYER}.\p"
 	.string "Ma solo quando diventerai più forte!$"
 
-PetalburgCity_Gym_Text_NormanGoToRustboro::
+PetalburgCity_Gym_Text_NormanGoToRustboro:
 	.string "PAPÀ: Uhm? Non vai alla PALESTRA\n"
 	.string "POKéMON di FERRUGIPOLI?\p"
 	.string "Sfidare un ALLENATORE alle\n"
@@ -95,7 +95,7 @@ PetalburgCity_Gym_Text_NormanGoToRustboro::
 	.string "Ti sfiderò solo quando avrai vinto\n"
 	.string "quattro MEDAGLIE, è chiaro?$"
 
-PetalburgCity_Gym_Text_NormanGoToDewford::
+PetalburgCity_Gym_Text_NormanGoToDewford:
 	.string "PAPÀ: Bene, vedo che hai vinto\n"
 	.string "la sfida con il CAPOPALESTRA \l"
 	.string "di FERRUGIPOLI.\p"
@@ -106,13 +106,13 @@ PetalburgCity_Gym_Text_NormanGoToDewford::
 	.string "Si chiama RUDI.\p"
 	.string "Devi sfidarlo.$"
 
-PetalburgCity_Gym_Text_YouHaveGottenStronger::
+PetalburgCity_Gym_Text_YouHaveGottenStronger:
 	.string "PAPÀ: Uhm... ne hai fatti di progressi,\n"
 	.string "{PLAYER}.\p"
 	.string "Lo si vede dal numero di MEDAGLIE\n"
 	.string "che hai vinto.$"
 
-PetalburgCity_Gym_Text_NormanIntro::
+PetalburgCity_Gym_Text_NormanIntro:
 	.string "PAPÀ: Uhm...\n"
 	.string "Allora hai vinto quattro MEDAGLIE.\p"
 	.string "Bene, come promesso ci sfideremo\n"
@@ -126,7 +126,7 @@ PetalburgCity_Gym_Text_NormanIntro::
 	.string "{PLAYER}, cerca di fare anche tu\n"
 	.string "del tuo meglio!$"
 
-PetalburgCity_Gym_Text_NormanDefeat::
+PetalburgCity_Gym_Text_NormanDefeat:
 	.string "...\p"
 	.string "Stento...\p"
 	.string "stento a crederci, {PLAYER}...\p"
@@ -134,11 +134,11 @@ PetalburgCity_Gym_Text_NormanDefeat::
 	.string "Ma le regole sono regole!\n"
 	.string "Prendi questo!$"
 
-PetalburgCity_Gym_Text_ReceivedBalanceBadge::
+PetalburgCity_Gym_Text_ReceivedBalanceBadge:
 	.string "{PLAYER} riceve la MEDAGLIA ARMONIA\n"
 	.string "da PAPÀ!$"
 
-PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis::
+PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "PAPÀ: Questa MEDAGLIA migliora\n"
 	.string "la DIFESA di tutti i tuoi POKéMON.\p"
 	.string "I POKéMON che conoscono la mossa MN\n"
@@ -146,7 +146,7 @@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis::
 	.string "Eccoti un regalo. {PLAYER}, sono sicuro\n"
 	.string "che lo saprai usare correttamente.$"
 
-PetalburgCity_Gym_Text_ExplainFacade::
+PetalburgCity_Gym_Text_ExplainFacade:
 	.string "PAPÀ: La MT42 contiene FACCIATA.\p"
 	.string "Raddoppia il potere delle mosse se\n"
 	.string "un POKéMON è avvelenato, paralizzato\l"
@@ -154,7 +154,7 @@ PetalburgCity_Gym_Text_ExplainFacade::
 	.string "Può rovesciare la situazione\n"
 	.string "in circostanze difficili.$"
 
-PetalburgCity_Gym_Text_DadHappyAndSad::
+PetalburgCity_Gym_Text_DadHappyAndSad:
 	.string "PAPÀ: In veste di CAPOPALESTRA,\n"
 	.string "provo disappunto...\p"
 	.string "In qualità di padre, provo gioia e un po'\n"
@@ -167,7 +167,7 @@ PetalburgCity_Gym_Text_WallysParentsHaveGiftForYou::
 	.string "Hanno detto che avevano qualcosa\n"
 	.string "da darti, {PLAYER}.$"
 
-PetalburgCity_Gym_Text_DadGoingToKeepTraining::
+PetalburgCity_Gym_Text_DadGoingToKeepTraining:
 	.string "PAPÀ: {PLAYER}, ogni tanto dovresti\n"
 	.string "andare a trovare la mamma.\p"
 	.string "Io rimango qui per migliorare\n"
@@ -175,13 +175,13 @@ PetalburgCity_Gym_Text_DadGoingToKeepTraining::
 	.string "Come ALLENATORE voglio prendermi\n"
 	.string "la rivincita con te, {PLAYER}!$"
 
-PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough::
+PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
 	.string "PAPÀ: {PLAYER}, come ti vanno le cose?\p"
 	.string "Il mondo dei POKéMON è immenso.\p"
 	.string "Sono fermamente convinto che non\n"
 	.string "si sia mai allenati a sufficienza.$"
 
-PetalburgCity_Gym_Text_GymGuideAdvice::
+PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "Ehi, {PLAYER}, la strada per diventare\n"
 	.string "CAMPIONE è ancora lunga!\p"
 	.string "Le porte di questa PALESTRA si aprono\n"
@@ -200,21 +200,21 @@ PetalburgCity_Gym_Text_GymGuideAdvice::
 	.string "Una volta scelta la porta...\n"
 	.string "beh, lanciati nella sfida!$"
 
-PetalburgCity_Gym_Text_GymGuidePostVictory::
+PetalburgCity_Gym_Text_GymGuidePostVictory:
 	.string "{PLAYER}! Wow! Hai battuto persino\n"
 	.string "tuo padre!\p"
 	.string "Il destino a volte è davvero bizzarro!$"
 
-PetalburgCity_Gym_Text_RandallIntro::
+PetalburgCity_Gym_Text_RandallIntro:
 	.string "La capacità di colpire prima\n"
 	.string "dell'avversario...\p"
 	.string "già questo mi dà un bel vantaggio,\n"
 	.string "non credi?$"
 
-PetalburgCity_Gym_Text_RandallDefeat::
+PetalburgCity_Gym_Text_RandallDefeat:
 	.string "È stata una lotta superba!$"
 
-PetalburgCity_Gym_Text_RandallPostBattle::
+PetalburgCity_Gym_Text_RandallPostBattle:
 	.string "Procedi verso la prossima sala\n"
 	.string "dove ti aspetta una nuova sfida.\p"
 	.string "Sulla sinistra si trova la SALA\n"
@@ -222,41 +222,41 @@ PetalburgCity_Gym_Text_RandallPostBattle::
 	.string "Dalla porta di destra si accede alla\n"
 	.string "SALA DIFESA.$"
 
-PetalburgCity_Gym_Text_RandallPostBadge::
+PetalburgCity_Gym_Text_RandallPostBadge:
 	.string "A prescindere dal numero di vittorie\n"
 	.string "e sconfitte collezionate, non smettere\l"
 	.string "mai di allenarti insieme ai tuoi POKéMON.\p"
 	.string "Credo che questo sia il vero\n"
 	.string "spirito del CAPOPALESTRA.$"
 
-PetalburgCity_Gym_Text_ParkerIntro::
+PetalburgCity_Gym_Text_ParkerIntro:
 	.string "Non sprecare tempo cercando di\n"
 	.string "ridurre le abilità del mio POKéMON!$"
 
-PetalburgCity_Gym_Text_ParkerDefeat::
+PetalburgCity_Gym_Text_ParkerDefeat:
 	.string "Le abilità del mio POKéMON non sono\n"
 	.string "diminuite, ma ho perso lo stesso...$"
 
-PetalburgCity_Gym_Text_ParkerPostBattle::
+PetalburgCity_Gym_Text_ParkerPostBattle:
 	.string "Adesso ti aspetta la SALA FORZA.\n"
 	.string "Riuscirai ad affrontare tanta potenza?$"
 
-PetalburgCity_Gym_Text_ParkerPostBadge::
+PetalburgCity_Gym_Text_ParkerPostBadge:
 	.string "L'allenamento è diventato molto più\n"
 	.string "duro da quando hai battuto il nostro\l"
 	.string "CAPOPALESTRA.$"
 
-PetalburgCity_Gym_Text_GeorgeIntro::
+PetalburgCity_Gym_Text_GeorgeIntro:
 	.string "Proprio mentre pensi di averla\n"
 	.string "spuntata, l'avversario recupera PS...\p"
 	.string "Ti immagini come ci si può sentire?\p"
 	.string "Beh, ti faccio vedere io!$"
 
-PetalburgCity_Gym_Text_GeorgeDefeat::
+PetalburgCity_Gym_Text_GeorgeDefeat:
 	.string "Non ho recuperato PS sufficienti...\n"
 	.string "Che potenza di ATTACCO...!$"
 
-PetalburgCity_Gym_Text_GeorgePostBattle::
+PetalburgCity_Gym_Text_GeorgePostBattle:
 	.string "Buon sangue non mente!\p"
 	.string "No, aspetta! Solo lavorando sodo\n"
 	.string "si diventa bravi ALLENATORI.\p"
@@ -264,42 +264,42 @@ PetalburgCity_Gym_Text_GeorgePostBattle::
 	.string "Forza! Ti aspetta la SALA KO IN 1\n"
 	.string "ATTACCO.$"
 
-PetalburgCity_Gym_Text_GeorgePostBadge::
+PetalburgCity_Gym_Text_GeorgePostBadge:
 	.string "Continuerò ad allenarmi nelle PALESTRE.\n"
 	.string "Un giorno anch'io sarò un CAPOPALESTRA.$"
 
-PetalburgCity_Gym_Text_BerkeIntro::
+PetalburgCity_Gym_Text_BerkeIntro:
 	.string "Il tuo legame di parentela con il nostro\n"
 	.string "CAPOPALESTRA non mi intenerisce!\p"
 	.string "Vedrai come ci si sente quando un\n"
 	.string "POKéMON subisce un brutto colpo!$"
 
-PetalburgCity_Gym_Text_BerkeDefeat::
+PetalburgCity_Gym_Text_BerkeDefeat:
 	.string "La tua potenza...\n"
 	.string "Sei proprio un osso duro!$"
 
-PetalburgCity_Gym_Text_BerkePostBattle::
+PetalburgCity_Gym_Text_BerkePostBattle:
 	.string "Tuo padre è davvero forte e nutro\n"
 	.string "un profondo rispetto per lui.\p"
 	.string "Scorgo in te lo stesso talento.\p"
 	.string "Spero che la sfida con tuo padre\n"
 	.string "sia davvero avvincente!$"
 
-PetalburgCity_Gym_Text_BerkePostBadge::
+PetalburgCity_Gym_Text_BerkePostBadge:
 	.string "Da quando tuo padre è CAPOPALESTRA,\n"
 	.string "gli ALLENATORI di PETALIPOLI\l"
 	.string "sono diventati molto più forti.$"
 
-PetalburgCity_Gym_Text_MaryIntro::
+PetalburgCity_Gym_Text_MaryIntro:
 	.string "Scherzetto...\n"
 	.string "Questa è la SALA PRECISIONE.\p"
 	.string "È dura quando tutti gli attacchi\n"
 	.string "vanno a segno!$"
 
-PetalburgCity_Gym_Text_MaryDefeat::
+PetalburgCity_Gym_Text_MaryDefeat:
 	.string "Sei una spanna sopra di me...$"
 
-PetalburgCity_Gym_Text_MaryPostBattle::
+PetalburgCity_Gym_Text_MaryPostBattle:
 	.string "Ti aspettano ALLENATORI sempre\n"
 	.string "più forti.\p"
 	.string "A sinistra si trova la SALA DIFESA.\p"
@@ -307,7 +307,7 @@ PetalburgCity_Gym_Text_MaryPostBattle::
 	.string "La potenza di ATTACCO dei tuoi POKéMON\n"
 	.string "verrà comunque messa alla prova!$"
 
-PetalburgCity_Gym_Text_MaryPostBadge::
+PetalburgCity_Gym_Text_MaryPostBadge:
 	.string "Sai quale obiettivo perseguiamo noi\n"
 	.string "ALLENATORI?\p"
 	.string "Diventare amici per la pelle dei nostri\n"
@@ -332,41 +332,42 @@ PetalburgCity_Gym_Text_LoriPostBattle::
 PetalburgCity_Gym_Text_LoriPostBadge::
 	.string "Ciao! Hai provato ad usare SURF?$"
 
-PetalburgCity_Gym_Text_JodyIntro::
+PetalburgCity_Gym_Text_JodyIntro:
 	.string "Il nostro CAPOPALESTRA ha chiesto\n"
 	.string "di dare il massimo nella sfida con te.\p"
 	.string "Anche se, dopotutto, si tratta\n"
 	.string "di tuo padre!$"
 
-PetalburgCity_Gym_Text_JodyDefeat::
+PetalburgCity_Gym_Text_JodyDefeat:
 	.string "Ma... ho dato il massimo!$"
 
-PetalburgCity_Gym_Text_JodyPostBattle::
+PetalburgCity_Gym_Text_JodyPostBattle:
 	.string "Usi i tuoi POKéMON con lo\n"
 	.string "stesso stile di tuo padre.\p"
 	.string "Fatti forza! Il CAPOPALESTRA,\n"
 	.string "tuo padre, ti attende!$"
 
-PetalburgCity_Gym_Text_JodyPostBadge::
+PetalburgCity_Gym_Text_JodyPostBadge:
 	.string "Di sicuro è importante rafforzare\n"
 	.string "i propri POKéMON.\p"
 	.string "Ma come si ottiene la vittoria?\p"
 	.string "Con l'affetto che gli ALLENATORI\n"
 	.string "provano per i loro POKéMON.$"
 
-PetalburgCity_Gym_Text_DoorAppearsLocked::
+PetalburgCity_Gym_Text_DoorAppearsLocked:
 	.string "Per il momento la porta sembra\n"
 	.string "essere chiusa...$"
 
-PetalburgCity_Gym_Text_EnterSpeedRoom::
+PetalburgCity_Gym_Text_EnterSpeedRoom:
 	.string "C'è scritto “SALA VELOCITÀ”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
+@ Unused
 PetalburgCity_Gym_Text_DoorAppearsLocked2:
 	.string "Per il momento la porta sembra\n"
 	.string "essere chiusa...$"
 
-PetalburgCity_Gym_Text_EnterAccuracyRoom::
+PetalburgCity_Gym_Text_EnterAccuracyRoom:
 	.string "C'è scritto “SALA PRECISIONE”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
@@ -374,32 +375,32 @@ PetalburgCity_Gym_Text_EnterZeroReductionRoom::
 	.string "C'è scritto “SALA ZERO SCONTI”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
-PetalburgCity_Gym_Text_EnterDefenseRoom::
+PetalburgCity_Gym_Text_EnterDefenseRoom:
 	.string "C'è scritto “SALA DIFESA”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
-PetalburgCity_Gym_Text_EnterRecoveryRoom::
+PetalburgCity_Gym_Text_EnterRecoveryRoom:
 	.string "C'è scritto “SALA RECUPERO”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
-PetalburgCity_Gym_Text_EnterStrengthRoom::
+PetalburgCity_Gym_Text_EnterStrengthRoom:
 	.string "C'è scritto “SALA FORZA”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
-PetalburgCity_Gym_Text_EnterOHKORoom::
+PetalburgCity_Gym_Text_EnterOHKORoom:
 	.string "C'è scritto “SALA KO IN 1 ATTACCO”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
-PetalburgCity_Gym_Text_EnterGymLeadersRoom::
+PetalburgCity_Gym_Text_EnterGymLeadersRoom:
 	.string "“SALA CAPOPALESTRA”\p"
 	.string "C'è scritto “Vai a vedere quali POKéMON\n"
 	.string "ti aspettano!”.\p"
 	.string "Vuoi oltrepassare la porta?$"
 
-PetalburgCity_Gym_Text_GymStatue::
+PetalburgCity_Gym_Text_GymStatue:
 	.string "PALESTRA POKéMON di PETALIPOLI$"
 
-PetalburgCity_Gym_Text_GymStatueCertified::
+PetalburgCity_Gym_Text_GymStatueCertified:
 	.string "PALESTRA POKéMON di PETALIPOLI\p"
 	.string "ALLENATORE CERTIFICATO da NORMAN:\n"
 	.string "{PLAYER}$"

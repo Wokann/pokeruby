@@ -1,9 +1,9 @@
-PetalburgCity_House1_Text_TravelingIsWonderful::
+PetalburgCity_House1_Text_TravelingIsWonderful:
 	.string "Viaggiare è magnifico!\p"
 	.string "Quando ero giovane, ho navigato\n"
 	.string "mari e scalato montagne!$"
 
-PetalburgCity_House1_Text_GoOnAdventure::
+PetalburgCity_House1_Text_GoOnAdventure:
 	.string "Sigh...\p"
 	.string "Mi piacerebbe partire all'avventura\n"
 	.string "con alcuni POKéMON...\p"
