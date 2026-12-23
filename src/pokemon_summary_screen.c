@@ -3595,7 +3595,7 @@ static void KeepMoveSelectorVisible(u8 selectorIndex)
 
 u8 GetAilmentFromStatus(u32 status)
 {
-    if (status & (STATUS1_POISON | STATUS1_TOXIC_POISON))
+    if (status & STATUS1_PSN_ANY)
         return AILMENT_PSN;
     if (status & STATUS1_PARALYSIS)
         return AILMENT_PRZ;
@@ -3605,7 +3605,6 @@ u8 GetAilmentFromStatus(u32 status)
         return AILMENT_FRZ;
     if (status & STATUS1_BURN)
         return AILMENT_BRN;
-
     return AILMENT_NONE;
 }
 
@@ -3615,17 +3614,12 @@ u8 GetMonAilment(struct Pokemon *mon)
 
     if (GetMonData(mon, MON_DATA_HP) == 0)
         return AILMENT_FNT;
-
     statusAilment = GetAilmentFromStatus(GetMonData(mon, MON_DATA_STATUS));
-    if (statusAilment == AILMENT_NONE)
-    {
-        if (!CheckPartyPokerus(mon, 0))
-            return AILMENT_NONE;
-        else
-            return AILMENT_PKRS;
-    }
-
-    return statusAilment;
+    if (statusAilment != AILMENT_NONE)
+        return statusAilment;
+    if (CheckPartyPokerus(mon, 0))
+        return AILMENT_PKRS;
+    return AILMENT_NONE;
 }
 
 static void CreateSetStatusSprite(void)
