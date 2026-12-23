@@ -1,4 +1,4 @@
-VerdanturfTown_Mart_Text_XSpecialIsCrucial::
+VerdanturfTown_Mart_Text_XSpecialIsCrucial:
 	.string "En cualquier combate POKéMON, un\n"
 	.string "ESPECIAL X es crucial.\p"
 	.string "Potencia la fuerza de algunos\n"
@@ -11,7 +11,7 @@ VerdanturfTown_Mart_Text_NoItemsToWinContests::
 	.string "Por eso debes entrenar a tus POKéMON\n"
 	.string "con constancia y dedicación.$"
 
-VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon::
+VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon:
 	.string "La NIDO BALL funciona mejor con\n"
 	.string "los POKéMON de menor nivel.\p"
 	.string "VERDEGAL es el único lugar\n"

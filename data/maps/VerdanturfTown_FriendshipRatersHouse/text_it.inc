@@ -1,38 +1,38 @@
-VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou::
+VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou:
 	.string "Mostrami il tuo POKéMON. Voglio vedere\n"
 	.string "quanto ti è affezionato.\p"
 	.string "Ohooo...\n"
 	.string "Il tuo POKéMON...$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou::
+VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou:
 	.string "ti adora... non potrebbe esserti più\n"
 	.string "affezionato di così. Fa piacere vederlo!$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy::
+VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy:
 	.string "sembra molto felice.\n"
 	.string "Evidentemente ti è affezionatissimo.$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot::
+VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot:
 	.string "ti è molto affezionato.\n"
 	.string "Vuole un po' di coccole.$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou::
+VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou:
 	.string "si sta abituando a te.\n"
 	.string "Pare che abbia fiducia in te.$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou::
+VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou:
 	.string "non è molto abituato a te.\n"
 	.string "Non ti adora, ma nemmeno ti detesta.$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_VeryWary::
+VerdanturfTown_FriendshipRatersHouse_Text_VeryWary:
 	.string "è molto cauto. Ti guarda con occhi\n"
 	.string "minacciosi.\l"
 	.string "Non gli piaci proprio!$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou::
+VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou:
 	.string "È un po' difficile... come dire...\p"
 	.string "Il tuo POKéMON ti detesta e basta!\n"
 	.string "Non è imbarazzante?$"
 
-VerdanturfTown_FriendshipRatersHouse_Text_Pikachu::
+VerdanturfTown_FriendshipRatersHouse_Text_Pikachu:
 	.string "PIKACHU: Pika pika!$"

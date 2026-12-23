@@ -1,4 +1,4 @@
-VerdanturfTown_Text_ManTryingToDigTunnel::
+VerdanturfTown_Text_ManTryingToDigTunnel:
 	.string "Mon papa m'a tout raconté.\p"
 	.string "Il dit que ce tunnel est rempli de\n"
 	.string "POKéMON craintifs.\p"
@@ -9,13 +9,13 @@ VerdanturfTown_Text_ManTryingToDigTunnel::
 	.string "Mais il y a encore un homme.\n"
 	.string "Il essaie de creuser le tunnel tout seul!$"
 
-VerdanturfTown_Text_ManDugTunnelForLove::
+VerdanturfTown_Text_ManDugTunnelForLove:
 	.string "Il y a un type qui a creusé un\n"
 	.string "tunnel pour la fille qu'il aime.\p"
 	.string "Moi, je n'le ferais pas, mais bon,\n"
 	.string "après tout...$"
 
-VerdanturfTown_Text_AirCleanHere::
+VerdanturfTown_Text_AirCleanHere:
 	.string "Le vent n'amène jamais les cendres\n"
 	.string "volcaniques par là.\p"
 	.string "L'air est sain et délicieux ici.\n"
@@ -28,7 +28,7 @@ VerdanturfTown_Text_MakeContestDebut::
 	.string "J'aimerais qu'il fasse ses débuts dans\n"
 	.string "les CONCOURS. Je suis là pour ça.$"
 
-VerdanturfTown_Text_GuyTryingToBustThroughCave::
+VerdanturfTown_Text_GuyTryingToBustThroughCave:
 	.string "As-tu vu la caverne près de la\n"
 	.string "BOUTIQUE POKéMON?\p"
 	.string "Il y a un type là-bas qui essaie de\n"
@@ -37,19 +37,19 @@ VerdanturfTown_Text_GuyTryingToBustThroughCave::
 	.string "Ce serait super de pouvoir passer...\n"
 	.string "Ça serait facile d'aller à MEROUVILLE.$"
 
-VerdanturfTown_Text_EasyToGetToRustboroNow::
+VerdanturfTown_Text_EasyToGetToRustboroNow:
 	.string "Tu sais, cette caverne près de la\n"
 	.string "BOUTIQUE POKéMON, elle relie\l"
 	.string "désormais les deux côtés.\p"
 	.string "C'est super! Plus de problème pour faire\n"
 	.string "des courses chez DEVON à MEROUVILLE.$"
 
-VerdanturfTown_Text_TownSign::
+VerdanturfTown_Text_TownSign:
 	.string "VERGAZON\p"
 	.string "“Les montagnes où le vent souffle et où\n"
 	.string "le doux parfum de l'herbe se dégage.”$"
 
-VerdanturfTown_Text_WandasHouse::
+VerdanturfTown_Text_WandasHouse:
 	.string "MAISON DE SYLVIE$"
 
 VerdanturfTown_Text_ContestHallSign::
@@ -58,7 +58,7 @@ VerdanturfTown_Text_ContestHallSign::
 	.string "“Retrouvez-vous ici, vous les\n"
 	.string "DRESSEURS de POKéMON!”$"
 
-VerdanturfTown_Text_RusturfTunnelSign::
+VerdanturfTown_Text_RusturfTunnelSign:
 	.string "TUNNEL MERAZON\n"
 	.string "“Passage entre MEROUVILLE\l"
 	.string "et VERGAZON”.\p"

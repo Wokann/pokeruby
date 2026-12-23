@@ -1,7 +1,7 @@
-VerdanturfTown_Mart_MapScripts:: @ 8153EBB
+VerdanturfTown_Mart_MapScripts::
 	.byte 0
 
-VerdanturfTown_Mart_EventScript_Clerk:: @ 8153EBC
+VerdanturfTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -12,7 +12,7 @@ VerdanturfTown_Mart_EventScript_Clerk:: @ 8153EBC
 	end
 
 	.align 2
-VerdanturfTown_Mart_Pokemart:: @ 8153ED4
+VerdanturfTown_Mart_Pokemart:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_NEST_BALL
 	.2byte ITEM_SUPER_POTION
@@ -26,14 +26,14 @@ VerdanturfTown_Mart_Pokemart:: @ 8153ED4
 	.2byte ITEM_FLUFFY_TAIL
 	pokemartlistend
 
-VerdanturfTown_Mart_EventScript_Boy:: @ 8153EEE
+VerdanturfTown_Mart_EventScript_Boy::
 	msgbox VerdanturfTown_Mart_Text_XSpecialIsCrucial, MSGBOX_NPC
 	end
 
-VerdanturfTown_Mart_EventScript_ExpertF:: @ 8153EF7
+VerdanturfTown_Mart_EventScript_ExpertF::
 	msgbox VerdanturfTown_Mart_Text_NoItemsToWinContests, MSGBOX_NPC
 	end
 
-VerdanturfTown_Mart_EventScript_Lass:: @ 8153F00
+VerdanturfTown_Mart_EventScript_Lass::
 	msgbox VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon, MSGBOX_NPC
 	end

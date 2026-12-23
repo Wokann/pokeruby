@@ -1,10 +1,10 @@
-VerdanturfTown_House_MapScripts:: @ 81540EC
+VerdanturfTown_House_MapScripts::
 	.byte 0
 
-VerdanturfTown_House_EventScript_Woman1:: @ 81540ED
+VerdanturfTown_House_EventScript_Woman1::
 	msgbox VerdanturfTown_House_Text_TrainersGatherAtPokemonLeague, MSGBOX_NPC
 	end
 
-VerdanturfTown_House_EventScript_Woman2:: @ 81540F6
+VerdanturfTown_House_EventScript_Woman2::
 	msgbox VerdanturfTown_House_Text_DefeatEliteFourInARow, MSGBOX_NPC
 	end

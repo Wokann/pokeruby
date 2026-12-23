@@ -1,12 +1,15 @@
-VerdanturfTown_ContestLobby_MapScripts:: @ 8153D6A
+VerdanturfTown_ContestLobby_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, VerdanturfTown_ContestLobby_OnTransition
 	.byte 0
 
-VerdanturfTown_ContestLobby_OnTransition:: @ 8153D70
+@ Some scripts for this room are split into data/scripts/contest_hall and data/scripts/berry_blender
+
+VerdanturfTown_ContestLobby_OnTransition:
 	call VerdanturfTown_ContestLobby_EventScript_TryShowContestReporter
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
+@ EventScript_SpeakToContestReceptionist either ends or returns after a contest entry is submitted
+VerdanturfTown_ContestLobby_EventScript_ContestReceptionist::
 	setvar VAR_0x800B, STDSTRING_NORMAL
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_NORMAL
 	call VerdanturfTown_ContestLobby_EventScript_SpeakToContestReceptionist
@@ -18,7 +21,7 @@ VerdanturfTown_ContestLobby_EventScript_ContestReceptionist:: @ 8153D76
 	waitstate
 	end
 
-VerdanturfTown_ContestLobby_EventScript_LeadToContestHall:: @ 8153DA1
+VerdanturfTown_ContestLobby_EventScript_LeadToContestHall::
 	lockall
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter
 	playse SE_BRIDGE_WALK
@@ -41,7 +44,7 @@ VerdanturfTown_ContestLobby_EventScript_LeadToContestHall:: @ 8153DA1
 	releaseall
 	return
 
-VerdanturfTown_ContestLobby_Movement_PlayerWalkToContestHall:: @ 8153E19
+VerdanturfTown_ContestLobby_Movement_PlayerWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -53,22 +56,22 @@ VerdanturfTown_ContestLobby_Movement_PlayerWalkToContestHall:: @ 8153E19
 	set_invisible
 	step_end
 
-VerdanturfTown_ContestLobby_Movement_PlayerApproachReceptionist:: @ 8153E23
+VerdanturfTown_ContestLobby_Movement_PlayerApproachReceptionist:
 	walk_in_place_faster_left
 	step_end
 
-VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter:: @ 8153E25
+VerdanturfTown_ContestLobby_Movement_ReceptionistApproachCounter:
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-VerdanturfTown_ContestLobby_Movement_ReceptionistExitCounter:: @ 8153E28
+VerdanturfTown_ContestLobby_Movement_ReceptionistExitCounter:
 	walk_down
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-VerdanturfTown_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 8153E2C
+VerdanturfTown_ContestLobby_Movement_ReceptionistWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -79,22 +82,22 @@ VerdanturfTown_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 8153E2C
 	set_invisible
 	step_end
 
-VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer:: @ 8153E35
+VerdanturfTown_ContestLobby_Movement_ReceptionistFacePlayer:
 	walk_in_place_faster_right
 	step_end
 
-VerdanturfTown_ContestLobby_EventScript_ContestWinner1:: @ 8153E37
+VerdanturfTown_ContestLobby_EventScript_ContestWinner1::
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_NORMAL
 	releaseall
 	end
 
-VerdanturfTown_ContestLobby_EventScript_NervousAboutContestStage:: @ 8153E3E
+VerdanturfTown_ContestLobby_EventScript_NervousAboutContestStage::
 	msgbox VerdanturfTown_ContestLobby_Text_NervousAboutContestStage, MSGBOX_NPC
 	end
 
-VerdanturfTown_ContestLobby_EventScript_AttractGiver:: @ 8153E47
+VerdanturfTown_ContestLobby_EventScript_AttractGiver::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_TM_ATTRACT, VerdanturfTown_ContestLobby_EventScript_ReceivedAttract
@@ -105,16 +108,16 @@ VerdanturfTown_ContestLobby_EventScript_AttractGiver:: @ 8153E47
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ReceivedAttract:: @ 8153E76
+VerdanturfTown_ContestLobby_EventScript_ReceivedAttract::
 	msgbox VerdanturfTown_ContestLobby_Text_PokemonAttractMe, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ChooseMonToMatchContestTheme:: @ 8153E80
+VerdanturfTown_ContestLobby_EventScript_ChooseMonToMatchContestTheme::
 	msgbox VerdanturfTown_ContestLobby_Text_ChooseMonToMatchContestTheme, MSGBOX_NPC
 	end
 
-VerdanturfTown_ContestLobby_EventScript_BerryBlenderSpeedRecords:: @ 8153E89
+VerdanturfTown_ContestLobby_EventScript_BerryBlenderSpeedRecords::
 	lockall
 	special ShowBerryBlenderRecordWindow
 	waitbuttonpress

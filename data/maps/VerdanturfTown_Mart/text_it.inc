@@ -1,4 +1,4 @@
-VerdanturfTown_Mart_Text_XSpecialIsCrucial::
+VerdanturfTown_Mart_Text_XSpecialIsCrucial:
 	.string "SPECIAL X è fondamentale per ogni lotta\n"
 	.string "di POKéMON.\p"
 	.string "Aumenta la potenza di alcune mosse\n"
@@ -10,7 +10,7 @@ VerdanturfTown_Mart_Text_NoItemsToWinContests::
 	.string "Ciò significa che bisogna allevare i\n"
 	.string "POKéMON con pazienza e perseveranza.$"
 
-VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon::
+VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon:
 	.string "La MINOR BALL funziona meglio sui\n"
 	.string "POKéMON di livello molto inferiore.\p"
 	.string "MENTANIA è l'unica città dove puoi\n"

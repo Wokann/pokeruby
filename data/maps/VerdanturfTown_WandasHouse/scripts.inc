@@ -1,7 +1,7 @@
-VerdanturfTown_WandasHouse_MapScripts:: @ 8153F5A
+VerdanturfTown_WandasHouse_MapScripts::
 	.byte 0
 
-VerdanturfTown_WandasHouse_EventScript_Wally:: @ 8153F5B
+VerdanturfTown_WandasHouse_EventScript_Wally::
 	lock
 	faceplayer
 	goto_if_set FLAG_WALLY_SPEECH, VerdanturfTown_WandasHouse_EventScript_WallyShortSpeech
@@ -10,12 +10,12 @@ VerdanturfTown_WandasHouse_EventScript_Wally:: @ 8153F5B
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallyShortSpeech:: @ 8153F73
+VerdanturfTown_WandasHouse_EventScript_WallyShortSpeech::
 	msgbox VerdanturfTown_WandasHouse_Text_StrongerSpeechShort, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysUncle:: @ 8153F7D
+VerdanturfTown_WandasHouse_EventScript_WallysUncle::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_WALLY_VICTORY_ROAD, VerdanturfTown_WandasHouse_EventScript_WallysUncleEverGrande
@@ -24,21 +24,21 @@ VerdanturfTown_WandasHouse_EventScript_WallysUncle:: @ 8153F7D
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysUncleSlippedOff:: @ 8153F9B
+VerdanturfTown_WandasHouse_EventScript_WallysUncleSlippedOff::
 	msgbox VerdanturfTown_WandasHouse_Text_WallySlippedOff, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysUncleEverGrande:: @ 8153FA5
+VerdanturfTown_WandasHouse_EventScript_WallysUncleEverGrande::
 	msgbox VerdanturfTown_WandasHouse_Text_WallyGoneThatFar, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend:: @ 8153FAF
+VerdanturfTown_WandasHouse_EventScript_WandasBoyfriend::
 	msgbox VerdanturfTown_WandasHouse_Text_CanSeeGirlfriendEveryDay, MSGBOX_NPC
 	end
 
-VerdanturfTown_WandasHouse_EventScript_Wanda:: @ 8153FB8
+VerdanturfTown_WandasHouse_EventScript_Wanda::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, VerdanturfTown_WandasHouse_EventScript_WandaDontWorry
@@ -47,17 +47,17 @@ VerdanturfTown_WandasHouse_EventScript_Wanda:: @ 8153FB8
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_MeetWanda:: @ 8153FD6
+VerdanturfTown_WandasHouse_EventScript_MeetWanda::
 	msgbox VerdanturfTown_WandasHouse_Text_MeetWanda, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WandaDontWorry:: @ 8153FE0
+VerdanturfTown_WandasHouse_EventScript_WandaDontWorry::
 	msgbox VerdanturfTown_WandasHouse_Text_DontWorryAboutWally, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysAunt:: @ 8153FEA
+VerdanturfTown_WandasHouse_EventScript_WallysAunt::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_WALLY_VICTORY_ROAD, VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande
@@ -67,17 +67,17 @@ VerdanturfTown_WandasHouse_EventScript_WallysAunt:: @ 8153FEA
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysAuntTunnelOpen:: @ 8154011
+VerdanturfTown_WandasHouse_EventScript_WallysAuntTunnelOpen::
 	msgbox VerdanturfTown_WandasHouse_Text_DaughtersBoyfriendWasDigging, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysAuntAnythingHappened:: @ 815401B
+VerdanturfTown_WandasHouse_EventScript_WallysAuntAnythingHappened::
 	msgbox VerdanturfTown_WandasHouse_Text_IfAnythingHappenedToWally, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande:: @ 8154025
+VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande::
 	msgbox VerdanturfTown_WandasHouse_Text_WallyWasInEverGrande, MSGBOX_DEFAULT
 	release
 	end

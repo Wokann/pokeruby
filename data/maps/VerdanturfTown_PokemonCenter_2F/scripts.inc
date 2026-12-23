@@ -1,19 +1,20 @@
-VerdanturfTown_PokemonCenter_2F_MapScripts:: @ 8153F38
+VerdanturfTown_PokemonCenter_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, CableClub_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, CableClub_OnWarp
 	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad
 	.byte 0
 
-PacifidlogTown_PokemonCenter_2F_EventScript_Colosseum:: @ 8153F48
-VerdanturfTown_PokemonCenter_2F_EventScript_Colosseum:: @ 8153F48
+PacifidlogTown_PokemonCenter_2F_EventScript_Colosseum::
+VerdanturfTown_PokemonCenter_2F_EventScript_Colosseum::
 	call CableClub_EventScript_Colosseum
 	end
 
-PacifidlogTown_PokemonCenter_2F_EventScript_TradeCenter:: @ 8153F4E
-VerdanturfTown_PokemonCenter_2F_EventScript_TradeCenter:: @ 8153F4E
+PacifidlogTown_PokemonCenter_2F_EventScript_TradeCenter::
+VerdanturfTown_PokemonCenter_2F_EventScript_TradeCenter::
 	call CableClub_EventScript_TradeCenter
 	end
 
-VerdanturfTown_PokemonCenter_2F_EventScript_RecordCorner:: @ 8153F54
+VerdanturfTown_PokemonCenter_2F_EventScript_RecordCorner::
 	call CableClub_EventScript_RecordCorner
 	end
+

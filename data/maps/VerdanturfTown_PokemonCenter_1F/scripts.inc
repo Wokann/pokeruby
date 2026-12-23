@@ -1,14 +1,14 @@
-VerdanturfTown_PokemonCenter_1F_MapScripts:: @ 8153F09
+VerdanturfTown_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, VerdanturfTown_PokemonCenter_1F_OnTransition
 	.byte 0
 
-VerdanturfTown_PokemonCenter_1F_OnTransition:: @ 8153F0F
+VerdanturfTown_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_VERDANTURF_TOWN
 	call Common_EventScript_UpdateBrineyLocation
 	end
 
-VerdanturfTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153F18
-PacifidlogTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153F18
+VerdanturfTown_PokemonCenter_1F_EventScript_Nurse::
+PacifidlogTown_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_VERDANTURF_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -16,10 +16,10 @@ PacifidlogTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153F18
 	release
 	end
 
-VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman:: @ 8153F26
+VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman::
 	msgbox VerdanturfTown_PokemonCenter_1F_Text_TrainerIsntQualifiedIf, MSGBOX_NPC
 	end
 
-VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM:: @ 8153F2F
+VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM::
 	msgbox VerdanturfTown_PokemonCenter_1F_Text_AllContestsOriginateHere, MSGBOX_NPC
 	end

@@ -1,4 +1,4 @@
-VerdanturfTown_Text_ManTryingToDigTunnel::
+VerdanturfTown_Text_ManTryingToDigTunnel:
 	.string "Me lo ha dicho mi papá.\p"
 	.string "Dice que este túnel está lleno\n"
 	.string "de POKéMON asustadizos.\p"
@@ -9,13 +9,13 @@ VerdanturfTown_Text_ManTryingToDigTunnel::
 	.string "¡Pero hay un hombre empeñado en\n"
 	.string "terminar el túnel él solito!$"
 
-VerdanturfTown_Text_ManDugTunnelForLove::
+VerdanturfTown_Text_ManDugTunnelForLove:
 	.string "Un hombre excavó un túnel para\n"
 	.string "la mujer que amaba...\p"
 	.string "Es decir, para poder ir a verla más\n"
 	.string "fácilmente. ¡Eso es amor, señores!$"
 
-VerdanturfTown_Text_AirCleanHere::
+VerdanturfTown_Text_AirCleanHere:
 	.string "Por cómo sopla el viento, aquí nunca\n"
 	.string "llega la ceniza volcánica.\p"
 	.string "Al contrario, el aire de aquí es puro\n"
@@ -28,7 +28,7 @@ VerdanturfTown_Text_MakeContestDebut::
 	.string "Ya va siendo hora de que debuten en\n"
 	.string "los CONCURSOS, por eso he venido...$"
 
-VerdanturfTown_Text_GuyTryingToBustThroughCave::
+VerdanturfTown_Text_GuyTryingToBustThroughCave:
 	.string "¿Has visto la cueva que hay cerca de\n"
 	.string "la TIENDA POKéMON?\p"
 	.string "Dentro hay un tipo que intenta romper\n"
@@ -37,7 +37,7 @@ VerdanturfTown_Text_GuyTryingToBustThroughCave::
 	.string "Visitar CIUDAD FÉRRICA sería\l"
 	.string "más sencillo.$"
 
-VerdanturfTown_Text_EasyToGetToRustboroNow::
+VerdanturfTown_Text_EasyToGetToRustboroNow:
 	.string "La cueva que hay cerca de la TIENDA\n"
 	.string "POKéMON es ahora un túnel que\l"
 	.string "conecta dos ciudades.\p"
@@ -45,12 +45,12 @@ VerdanturfTown_Text_EasyToGetToRustboroNow::
 	.string "a comprar productos DEVON a\l"
 	.string "CIUDAD FÉRRICA.$"
 
-VerdanturfTown_Text_TownSign::
+VerdanturfTown_Text_TownSign:
 	.string "PUEBLO VERDEGAL\p"
 	.string "“Las ventosas tierras altas que\n"
 	.string "siempre huelen a hierba fresca”.$"
 
-VerdanturfTown_Text_WandasHouse::
+VerdanturfTown_Text_WandasHouse:
 	.string "CASA de CLARA$"
 
 VerdanturfTown_Text_ContestHallSign::
@@ -58,7 +58,7 @@ VerdanturfTown_Text_ContestHallSign::
 	.string "INSCRIPCIONES para el NIVEL NORMAL\p"
 	.string "“¡ENTRENADORES POKéMON, venid!”.$"
 
-VerdanturfTown_Text_RusturfTunnelSign::
+VerdanturfTown_Text_RusturfTunnelSign:
 	.string "TÚNEL FERVERGAL\n"
 	.string "“Conecta CIUDAD FÉRRICA y VERDEGAL.\p"
 	.string "El proyecto de construcción del\n"

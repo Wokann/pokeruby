@@ -1,10 +1,10 @@
-VerdanturfTown_ContestLobby_Text_NervousAboutContestStage:: @ 8177D6C
+VerdanturfTown_ContestLobby_Text_NervousAboutContestStage::
 	.string "I went in through the entrance and\n"
 	.string "took a look around the CONTEST hall.\p"
 	.string "Getting up on that big stage...\n"
 	.string "It's going to be tense!$"
 
-VerdanturfTown_ContestLobby_Text_AttractionRunsDeep:: @ 8177DEC
+VerdanturfTown_ContestLobby_Text_AttractionRunsDeep::
 	.string "Oh, my love for POKéMON...\n"
 	.string "The attraction they evoke in me...\p"
 	.string "Whoops!\n"
@@ -13,11 +13,11 @@ VerdanturfTown_ContestLobby_Text_AttractionRunsDeep:: @ 8177DEC
 	.string "If you're entering a CONTEST, try this\n"
 	.string "move on for size.$"
 
-VerdanturfTown_ContestLobby_Text_PokemonAttractMe:: @ 8177E98
+VerdanturfTown_ContestLobby_Text_PokemonAttractMe::
 	.string "My feelings for POKéMON...\n"
 	.string "Oh, they attract me so...$"
 
-VerdanturfTown_ContestLobby_Text_ChooseMonToMatchContestTheme:: @ 8177ECD
+VerdanturfTown_ContestLobby_Text_ChooseMonToMatchContestTheme::
 	.string "Which CONTEST are you planning on\n"
 	.string "entering?\p"
 	.string "If you're entering a COOL CONTEST,\n"
