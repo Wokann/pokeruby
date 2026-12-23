@@ -394,7 +394,7 @@ void CB2_StartCreditsSequence(void)
     InitMenuWindow(&gCreditsWindowTemplate);
     LoadPalette(&sCredits_Pal, BG_PLTT_ID(8), sizeof(sCredits_Pal));
 
-    CpuCopy16(&gCreditsAmpersand_Gfx, (void *)(VRAM + 0xBEE0), sizeof(gCreditsAmpersand_Gfx));
+    CpuCopy16(&gCreditsAmpersand_Gfx, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x1F7), sizeof(gCreditsAmpersand_Gfx));
 
     REG_BG0VOFS = 0xFFFC;
 

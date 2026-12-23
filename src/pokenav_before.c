@@ -1378,7 +1378,7 @@ void OpenPokenavMenuInitial(void)
             SetPokenavCallback(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
         }
         break;
@@ -1456,7 +1456,7 @@ void OpenPokenavMenuNotInitial(void)
 			SetPokenavCallback(&HandleMainMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
 		}
 		break;
@@ -1661,7 +1661,7 @@ void OpenPokenavRegionMap(void)
         SetPokenavDisplayForScreen(POKENAV_SCREEN_REGION_MAP);
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x75E0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3AF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
         gPokenavState->callbackStep++;
         break;
@@ -1910,7 +1910,7 @@ void RestorePokenavConditionMenu(void)
 			SetPokenavCallback(&HandleConditionMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
 		}
 		break;
@@ -2075,7 +2075,7 @@ void ReturnToConditionSearchMenu(void)
 			SetPokenavCallback(&HandleConditionSearchMenuInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
 		}
 		break;
@@ -2190,7 +2190,7 @@ void OpenConditionSearchResults(void)
 			SetPokenavCallback(&HandleConditionSearchInput);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+				InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
 		}
         break;
@@ -2287,7 +2287,7 @@ void OpenConditionSearchListFromGraph(void)
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
         break;
     case 8:
@@ -2342,7 +2342,7 @@ void PokenavCallback_Init_ConditionGraph_Search(void)
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(30), 4);
 #endif
         break;
     case 8:
@@ -2441,7 +2441,7 @@ void PokenavCallback_Init_ConditionGraph_Party(void)
 			SetPokenavCallback(&HandlePokenavConditionGraph);
 #if DEBUG
 			if (gLinkOpen == TRUE)
-				InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
+				InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(30), 4);
 #endif
 		}
         break;
@@ -2678,7 +2678,7 @@ void OpenRibbonsMonList(void)
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
         break;
     case 17:
@@ -2809,7 +2809,7 @@ void OpenRibbonsSummaryMenu(void)
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF000), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(30), 4);
 #endif
         break;
     case 9:
@@ -2958,7 +2958,7 @@ void OpenRibbonsMonListFromRibbonsSummary(void)
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
         break;
     case 8:
@@ -3038,7 +3038,7 @@ void OpenTrainerEyesList(void)
         gPokenavState->callbackStep++;
 #if DEBUG
 		if (gLinkOpen == TRUE)
-			InitDebugHexPrinter((void *)(VRAM + 0x7DE0), 0, (void *)(VRAM + 0xF800), 4);
+			InitDebugHexPrinter(BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(0x3EF), 0, BG_SCREEN_ADDR(31), 4);
 #endif
         break;
     case 13:

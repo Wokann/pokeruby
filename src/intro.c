@@ -1383,15 +1383,15 @@ static void Task_Scene3_LoadBattleStreaks(u8 taskId)
         ewram0arr[1][i] = 17;
         ewram0arr[2][i] = 34;
     }
-    DmaCopy16Defvars(3, ewram0arr, (void *)(VRAM + 0x0), 0x60);
+    DmaCopy16Defvars(3, ewram0arr, BG_CHAR_ADDR(0), 0x60);
     for (i = 0; i < 0x280; i++)
-        ((u16 *)(VRAM + 0x3000))[i] = 0xF001;
+        ((u16 *)BG_SCREEN_ADDR(6))[i] = 0xF001;
     for (i = 0; i < 0x80; i++)
-        ((u16 *)(VRAM + 0x3800))[i] = 0xF002;
+        ((u16 *)BG_SCREEN_ADDR(7))[i] = 0xF002;
     for (i = 0; i < 0x180; i++)
-        ((u16 *)(VRAM + 0x3900))[i] = 0xF000;
+        ((u16 *)(BG_SCREEN_ADDR(7) + 0x100))[i] = 0xF000;
     for (i = 0; i < 0x80; i++)
-        ((u16 *)(VRAM + 0x3C00))[i] = 0xF002;
+        ((u16 *)(BG_SCREEN_ADDR(7) + 0x400))[i] = 0xF002;
     gPlttBufferUnfaded[BG_PLTT_ID(15)] = RGB_WHITE;
     gPlttBufferFaded[BG_PLTT_ID(15)] = RGB_WHITE;
     SetIntroBattleBackgroundColor(1);

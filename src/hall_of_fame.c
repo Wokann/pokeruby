@@ -867,7 +867,7 @@ static void Task_HofPC_LoadSaveData(u8 taskId)
 
         gTasks[taskId].tCurrPageNo = GetGameStat(GAME_STAT_ENTERED_HOF);
 
-        for (i = 0, vram1 = (u16 *)(VRAM + 0x381A), vram2 = (u16 *)(VRAM + 0x385A); i <= 16; i++)
+        for (i = 0, vram1 = (u16 *)(BG_SCREEN_ADDR(7) + 0x1A), vram2 = (u16 *)(BG_SCREEN_ADDR(7) + 0x5A); i <= 16; i++)
         {
             *(vram1 + i) = i + 3;
             *(vram2 + i) = i + 20;
@@ -1238,15 +1238,15 @@ static void ClearVramOamPltt_LoadHofPal(void)
 
     for (i = 0; i < 64; i++)
     {
-        *((u16 *)(VRAM + 0x3800) + i) = 1;
+        *((u16 *)BG_SCREEN_ADDR(7) + i) = 1;
     }
     for (i = 0; i < 192; i++)
     {
-        *((u16 *)(VRAM + 0x3B80) + i) = 1;
+        *((u16 *)(BG_SCREEN_ADDR(7) + 0x380) + i) = 1;
     }
     for (i = 0; i < BG_SCREEN_SIZE / sizeof(u16); i++)
     {
-        *((u16 *)(VRAM + 0x3000) + i) = 2;
+        *((u16 *)BG_SCREEN_ADDR(6) + i) = 2;
     }
 
     DmaFillLarge16(3, 0, gSharedMem, 0x4000, 0x1000);
