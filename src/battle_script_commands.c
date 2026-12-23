@@ -1348,7 +1348,8 @@ static void CheckWonderGuardAndLevitate(void)
     }
 }
 
-static void ModulateDmgByType2(u8 multiplier, u16 move, u8 *flags) // same as ModulateDmgByType except different arguments
+// Same as ModulateDmgByType except different arguments
+static void ModulateDmgByType2(u8 multiplier, u16 move, u8 *flags)
 {
     gBattleMoveDamage = gBattleMoveDamage * multiplier / 10;
     if (gBattleMoveDamage == 0 && multiplier != TYPE_MUL_NO_EFFECT)
@@ -3055,7 +3056,8 @@ static void Cmd_jumpifstatus3condition(void)
     }
 }
 
-static void Cmd_jumpiftype(void) //u8 battler, u8 type, *ptr
+// u8 battler, u8 type, *ptr
+static void Cmd_jumpiftype(void)
 {
     u8 battler = GetBattlerForBattleScript(T2_READ_8(gBattlescriptCurrInstr + 1));
     u8 type = T2_READ_8(gBattlescriptCurrInstr + 2);
@@ -3740,7 +3742,8 @@ static void Cmd_end2(void)
     gCurrentActionFuncId = B_ACTION_TRY_FINISH;
 }
 
-static void Cmd_end3(void) //pops the main function stack
+// Pops the main function stack
+static void Cmd_end3(void)
 {
     BattleScriptPop();
     if (B_FUNCTION_STACK->size)
@@ -3754,7 +3757,8 @@ static void Cmd_call(void)
     gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 }
 
-static void Cmd_jumpiftype2(void) //u8 battler, u8 type, *ptr
+// u8 battler, u8 type, *ptr
+static void Cmd_jumpiftype2(void)
 {
     u8 battler = GetBattlerForBattleScript(T1_READ_8(gBattlescriptCurrInstr + 1));
 
@@ -5842,7 +5846,8 @@ static void Cmd_various(void)
     gBattlescriptCurrInstr += 3;
 }
 
-static void Cmd_setprotectlike(void) //protect and endure
+ // Protect and Endure
+static void Cmd_setprotectlike(void)
 {
     bool8 notLastTurn = TRUE;
     u16 lastMove = gLastResultingMoves[gBattlerAttacker];
@@ -8014,7 +8019,8 @@ static void Cmd_copyfoestats(void)
     gBattlescriptCurrInstr += 5; // Has an unused jump ptr(possibly for a failed attempt) parameter.
 }
 
-static void Cmd_rapidspinfree(void) //rapid spin
+// Rapid Spin
+static void Cmd_rapidspinfree(void)
 {
     if (gBattleMons[gBattlerAttacker].status2 & STATUS2_WRAPPED)
     {
@@ -8297,7 +8303,8 @@ static void Cmd_setcharge(void)
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_callenvironmentattack(void) //nature power
+// Nature Power
+static void Cmd_callenvironmentattack(void)
 {
     gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
     gCurrentMove = sNaturePowerMoves[gBattleEnvironment];
@@ -8306,7 +8313,8 @@ static void Cmd_callenvironmentattack(void) //nature power
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_cureifburnedparalyzedorpoisoned(void) //refresh
+// Refresh
+static void Cmd_cureifburnedparalyzedorpoisoned(void)
 {
     if (gBattleMons[gBattlerAttacker].status1 & (STATUS1_POISON | STATUS1_BURN | STATUS1_PARALYSIS | STATUS1_TOXIC_POISON))
     {
@@ -8976,7 +8984,8 @@ static void Cmd_snatchsetbattlers(void)
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_removelightscreenreflect(void) //brick break
+// Brick Break
+static void Cmd_removelightscreenreflect(void)
 {
     u8 opposingSide = BATTLE_OPPOSITE(GetBattlerSide(gBattlerAttacker));
     if (gSideTimers[opposingSide].reflectTimer || gSideTimers[opposingSide].lightscreenTimer)
