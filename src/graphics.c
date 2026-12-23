@@ -1536,7 +1536,6 @@ const u32 gPokedexMenu_Gfx[] = INCGFX_U32("graphics/pokedex/menu.png", ".4bpp.lz
 const u32 gPokedexInterface_Gfx[] = INCGFX_U32("graphics/pokedex/interface.png", ".4bpp.lz");
 #endif
 const u16 gPokedexBgHoenn_Pal[] = INCGFX_U16("graphics/pokedex/bg_hoenn.pal", ".gbapal");
-const u16 gPokedexMenu2_Pal[] = INCGFX_U16("graphics/pokedex/menu2.pal", ".gbapal");
 
 #if GERMAN
 const u32 gPokedexAreaScreenAreaUnknown_Gfx[] = INCGFX_U32("graphics/pokedex/german/area_unknown.png", ".4bpp.lz");

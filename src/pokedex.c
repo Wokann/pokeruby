@@ -3765,7 +3765,7 @@ static void Task_HandleCaughtMonPageInput(u8 taskId)
     if (gTasks[taskId].tPalTimer & 0x10)
         LoadPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(5) + 1, PLTT_SIZEOF(7));
     else
-        LoadPalette(gPokedexMenu2_Pal + 1, BG_PLTT_ID(5) + 1, PLTT_SIZEOF(7));
+        LoadPalette(gPokedexBgHoenn_Pal + 49, BG_PLTT_ID(5) + 1, PLTT_SIZEOF(7));
 }
 
 static void Task_ExitCaughtMonPage(u8 taskId)

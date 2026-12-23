@@ -2720,7 +2720,6 @@ extern const u32 gBattleEnvironmentPalette_StadiumSteven[];
 extern const u32 gPokedexInterface_Gfx[];
 extern const u16 gPokedexBgHoenn_Pal[];
 extern const u32 gPokedexMenu_Gfx[];
-extern const u16 gPokedexMenu2_Pal[];
 extern const u32 gPokedexList_Tilemap[];
 extern const u32 gPokedexListUnderlay_Tilemap[];
 extern const u32 gPokedexStartMenuMain_Tilemap[];
