@@ -1656,7 +1656,7 @@ static void Task_HandleOpponent1(u8 taskId)
 {
     if (GetArrowProximity(gBerryBlender->arrowPos, 1) == PROXIMITY_BEST)
     {
-        if (gTasks[taskId].tDidInput == 0)
+        if (!gTasks[taskId].tDidInput)
         {
             if (gBerryBlender->perfectOpponents == 0)
             {
@@ -1696,11 +1696,11 @@ static void Task_HandleOpponent1(u8 taskId)
             else
                 gRecvCmds[BLENDER_COMM_SCORE][1] = LINKCMD_BLENDER_SCORE_BEST;
 
-            gTasks[taskId].tDidInput = 1;
+            gTasks[taskId].tDidInput = TRUE;
         }
     }
     else
-        gTasks[taskId].tDidInput = 0;
+        gTasks[taskId].tDidInput = FALSE;
 }
 
 static void Task_HandleOpponent2(u8 taskId)
@@ -1709,7 +1709,7 @@ static void Task_HandleOpponent2(u8 taskId)
     u32 arrowId = gBerryBlender->playerIdToArrowId[2] & 0xFF;
     if ((adjustedArrowPos >> 8) > sArrowHitRangeStart[arrowId] + 20 && (adjustedArrowPos >> 8) < sArrowHitRangeStart[arrowId] + 40)
     {
-        if (gTasks[taskId].tDidInput == 0)
+        if (!gTasks[taskId].tDidInput)
         {
             if (gBerryBlender->perfectOpponents == 0)
             {
@@ -1731,17 +1731,17 @@ static void Task_HandleOpponent2(u8 taskId)
                         CreateOpponentMissTask(2, 5);
                 }
 
-                gTasks[taskId].tDidInput = 1;
+                gTasks[taskId].tDidInput = TRUE;
             }
             else
             {
                 gRecvCmds[BLENDER_COMM_SCORE][2] = LINKCMD_BLENDER_SCORE_BEST;
-                gTasks[taskId].tDidInput = 1;
+                gTasks[taskId].tDidInput = TRUE;
             }
         }
     }
     else
-        gTasks[taskId].tDidInput = 0;
+        gTasks[taskId].tDidInput = FALSE;
 }
 
 static void Task_HandleOpponent3(u8 taskId)
@@ -1752,7 +1752,7 @@ static void Task_HandleOpponent3(u8 taskId)
     arrowId = gBerryBlender->playerIdToArrowId[3] & 0xFF;
     if ((adjustedArrowPos >> 8) > sArrowHitRangeStart[arrowId] + 20 && (adjustedArrowPos >> 8) < sArrowHitRangeStart[arrowId] + 40)
     {
-        if (gTasks[taskId].tDidInput == 0)
+        if (!gTasks[taskId].tDidInput)
         {
             if (gBerryBlender->perfectOpponents == 0)
             {
@@ -1778,17 +1778,17 @@ static void Task_HandleOpponent3(u8 taskId)
                     if (rand < 5)
                         CreateOpponentMissTask(3, 5);
                 }
-                gTasks[taskId].tDidInput = 1;
+                gTasks[taskId].tDidInput = TRUE;
             }
             else
             {
                 gRecvCmds[BLENDER_COMM_SCORE][3] = LINKCMD_BLENDER_SCORE_BEST;
-                gTasks[taskId].tDidInput = 1;
+                gTasks[taskId].tDidInput = TRUE;
             }
         }
     }
     else
-        gTasks[taskId].tDidInput = 0;
+        gTasks[taskId].tDidInput = FALSE;
 }
 
 #undef tDidInput
