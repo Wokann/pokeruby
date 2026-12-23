@@ -3393,6 +3393,8 @@ static u16 GetMoveEffectSymbolTileOffset(u16 move, u8 contestant)
     return offset;
 }
 
+#define CONTEST_BG0_TILE(x, y) (*(u16 *)(BG_SCREEN_ADDR(24) + (y) * 64 + (x) * 2))
+
 static void PrintContestMoveDescription(u16 move)
 {
     u8 category;
@@ -3417,8 +3419,8 @@ static void PrintContestMoveDescription(u16 move)
     // The contest category icon is implemented as a 5x2 group of tiles.
     for (i = 0; i < 5; i++)
     {
-        *(u16 *)(VRAM + 0xC7D6 + i * 2) = categoryTile;
-        *(u16 *)(VRAM + 0xC816 + i * 2) = categoryTile + 16;
+        CONTEST_BG0_TILE(11 + i, 31) = categoryTile;
+        CONTEST_BG0_TILE(11 + i, 32) = categoryTile + 16;
         categoryTile++;
     }
 
@@ -3432,9 +3434,9 @@ static void PrintContestMoveDescription(u16 move)
     for (i = 0; i < MAX_CONTEST_MOVE_HEARTS; i++)
     {
         if (i < numHearts) // Filled hearts
-            *(u16 *)(VRAM + 0xC7EA + i * 2) = TILE_FILLED_APPEAL_HEART;
+            CONTEST_BG0_TILE(21 + i, 31) = TILE_FILLED_APPEAL_HEART;
         else               // Empty hearts
-            *(u16 *)(VRAM + 0xC7EA + i * 2) = TILE_EMPTY_APPEAL_HEART;
+            CONTEST_BG0_TILE(21 + i, 31) = TILE_EMPTY_APPEAL_HEART;
     }
 
     // Jam hearts
@@ -3447,9 +3449,9 @@ static void PrintContestMoveDescription(u16 move)
     for (i = 0; i < MAX_CONTEST_MOVE_HEARTS; i++)
     {
         if (i < numHearts) // Filled hearts
-            *(u16 *)(VRAM + 0xC82A + i * 2) = TILE_FILLED_JAM_HEART;
+            CONTEST_BG0_TILE(21 + i, 32) = TILE_FILLED_JAM_HEART;
         else               // Empty hearts
-            *(u16 *)(VRAM + 0xC82A + i * 2) = TILE_EMPTY_JAM_HEART;
+            CONTEST_BG0_TILE(21 + i, 32) = TILE_EMPTY_JAM_HEART;
     }
 
     Text_InitWindowAndPrintText(&gSharedTextWindow, gContestEffectDescriptionPointers[gContestMoves[move].effect], 868, 11, 35);
@@ -3469,20 +3471,20 @@ static void DrawMoveEffectSymbol(u16 move, u8 contestant)
     {
         u16 tile = GetMoveEffectSymbolTileOffset(move, contestant);
 
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64) = tile;
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64 + 2) = tile + 1;
+        CONTEST_BG0_TILE(20, contestantOffset) = tile;
+        CONTEST_BG0_TILE(21, contestantOffset) = tile + 1;
 
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64) = tile + 16;
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64 + 2) = tile + 17;
+        CONTEST_BG0_TILE(20, contestantOffset + 1) = tile + 16;
+        CONTEST_BG0_TILE(21, contestantOffset + 1) = tile + 17;
 
     }
     else
     {
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64) = 0;
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64 + 2) = 0;
+        CONTEST_BG0_TILE(20, contestantOffset) = 0;
+        CONTEST_BG0_TILE(21, contestantOffset) = 0;
 
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64) = 0;
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64 + 2) = 0;
+        CONTEST_BG0_TILE(20, contestantOffset + 1) = 0;
+        CONTEST_BG0_TILE(21, contestantOffset + 1) = 0;
     }
 }
 
@@ -3514,7 +3516,7 @@ static bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
         starIndex = 0;
         while (eContestantStatus[contestantIdx].condition / 10 > starIndex)
         {
-            *(u16 *)(VRAM + 0xC026 + (contestantOffset + starIndex) * 64) = starTile;
+            CONTEST_BG0_TILE(19, contestantOffset + starIndex) = starTile;
             starIndex++;
         }
         if (resetMod != FALSE)
@@ -3529,7 +3531,7 @@ static bool8 UpdateConditionStars(u8 contestantIdx, bool8 resetMod)
         starIndex = 3;
         while (eContestantStatus[contestantIdx].condition / 10 < starIndex)
         {
-            *(u16 *)(VRAM + 0xBFE6 + (contestantOffset + starIndex) * 64) = starTile;
+            CONTEST_BG0_TILE(19, contestantOffset + starIndex - 1) = starTile;
             starIndex--;
         }
         if (resetMod != FALSE)
@@ -3554,13 +3556,13 @@ static void DrawConditionStars(void)
         starIndex = 0;
         while (starIndex < eContestantStatus[i].condition / 10)
         {
-            *(u16 *)(VRAM + 0xC026 + (contestantOffset + starIndex) * 64) = starOffset;
+            CONTEST_BG0_TILE(19, contestantOffset + starIndex) = starOffset;
             starIndex++;
         }
         starOffset = 0;
         while (starIndex < 3)
         {
-            *(u16 *)(VRAM + 0xC026 + (contestantOffset + starIndex) * 64) = starOffset;
+            CONTEST_BG0_TILE(19, contestantOffset + starIndex) = starOffset;
             starIndex++;
         }
     }
@@ -3609,17 +3611,17 @@ static bool8 DrawStatusSymbol(u8 contestant)
 
     if (statused)
     {
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64) = symbolOffset;
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64 + 2) = symbolOffset + 1;
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64) = symbolOffset + 16;
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64 + 2) = symbolOffset + 17;
+        CONTEST_BG0_TILE(20, contestantOffset) = symbolOffset;
+        CONTEST_BG0_TILE(21, contestantOffset) = symbolOffset + 1;
+        CONTEST_BG0_TILE(20, contestantOffset + 1) = symbolOffset + 16;
+        CONTEST_BG0_TILE(21, contestantOffset + 1) = symbolOffset + 17;
     }
     else
     {
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64) = 0;
-        *(u16 *)(VRAM + 0xC028 + contestantOffset * 64 + 2) = 0;
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64) = 0;
-        *(u16 *)(VRAM + 0xC068 + contestantOffset * 64 + 2) = 0;
+        CONTEST_BG0_TILE(20, contestantOffset) = 0;
+        CONTEST_BG0_TILE(21, contestantOffset) = 0;
+        CONTEST_BG0_TILE(20, contestantOffset + 1) = 0;
+        CONTEST_BG0_TILE(21, contestantOffset + 1) = 0;
     }
     return statused;
 }
@@ -4058,7 +4060,7 @@ void Task_UpdateUnusedAppealHearts(u8 taskId)
         {
             RequestSpriteCopy(
                 &gTasks[taskId].tUnusedHeartTile,
-                (void *)(VRAM + 0xC000 + (147 + numHearts + contestant * 160) * 2),
+                BG_SCREEN_ADDR(24) + (147 + numHearts + contestant * 160) * 2,
                 2);
         }
         else
@@ -4071,7 +4073,7 @@ void Task_UpdateUnusedAppealHearts(u8 taskId)
                 {
                     RequestSpriteCopy(
                         &gTasks[taskId].data[i + 7],
-                        (void *)(VRAM + 0xC000 + (147 + numHearts + contestant * 160) * 2),
+                        BG_SCREEN_ADDR(24) + (147 + numHearts + contestant * 160) * 2,
                         2);
                     gTasks[taskId].data[i + 4]++;
                     break;
@@ -4093,8 +4095,8 @@ static void FillContestantWindowBgs(void)
 
     for(i = 0; i < CONTESTANT_COUNT; i++)
     {
-        DmaClear16(3, (void *)(VRAM + 0xC000 + (86 + i * 160) * 2), 16);
-        DmaClear16(3, (void *)(VRAM + 0xC000 + (118 + i * 160) * 2), 16);
+        DmaClear16(3, BG_SCREEN_ADDR(24) + (86 + i * 160) * 2, 16);
+        DmaClear16(3, BG_SCREEN_ADDR(24) + (118 + i * 160) * 2, 16);
     }
 }
 
@@ -4123,7 +4125,7 @@ void DrawUnusedAppealHearts(s16 appeal, u8 contestant)
             tiles[i] = 0;
     }
 
-    DmaCopy16Defvars(3, tiles, (void *)(VRAM + 0xC000 + (148 + contestant * 160) * 2), sizeof(tiles));
+    DmaCopy16Defvars(3, tiles, BG_SCREEN_ADDR(24) + (148 + contestant * 160) * 2, sizeof(tiles));
 }
 
 static u16 GetAppealHeartTileOffset(u8 contestant)
@@ -4252,7 +4254,7 @@ static void Task_UpdateAppealHearts(u8 taskId)
         if (newNumHearts >= 8)
             newNumHearts += 32 - 8; // jump to second line
         // Seriously, a 2-byte CpuFill? Why?
-        CpuFill16(heartOffset, (void *)(VRAM + 0xC000 + (0x56 + newNumHearts + gContestantTurnOrder[contestant] * 160) * 2), 2);
+        CpuFill16(heartOffset, BG_SCREEN_ADDR(24) + (0x56 + newNumHearts + gContestantTurnOrder[contestant] * 160) * 2, 2);
         if (heartsDelta > 0) // Appeal
         {
             PlaySE(SE_CONTEST_HEART);
@@ -4789,8 +4791,8 @@ static u8 CreateContestantBoxBlinkSprites(u8 contestant)
     spriteId2 = CreateSprite(&sSpriteTemplates_ContestantsTurnBlinkEffect[contestant], 248, y, 29);
     gSprites[spriteId2].oam.tileNum += 64;
 
-    CopySpriteTiles(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), (void *)VRAM, (u16 *)(VRAM + 0xE000 + gContestantTurnOrder[contestant] * 5 * 64 + 0x26), (u8 *)(OBJ_VRAM0 + gSprites[spriteId1].oam.tileNum * TILE_SIZE_4BPP));
-    CopySpriteTiles(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), (void *)VRAM, (u16 *)(VRAM + 0xE000 + gContestantTurnOrder[contestant] * 5 * 64 + 0x36), (u8 *)(OBJ_VRAM0 + gSprites[spriteId2].oam.tileNum * TILE_SIZE_4BPP));
+    CopySpriteTiles(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), (void *)VRAM, (u16 *)(BG_SCREEN_ADDR(28) + gContestantTurnOrder[contestant] * 5 * 64 + 0x26), (u8 *)(OBJ_VRAM0 + gSprites[spriteId1].oam.tileNum * TILE_SIZE_4BPP));
+    CopySpriteTiles(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), (void *)VRAM, (u16 *)(BG_SCREEN_ADDR(28) + gContestantTurnOrder[contestant] * 5 * 64 + 0x36), (u8 *)(OBJ_VRAM0 + gSprites[spriteId2].oam.tileNum * TILE_SIZE_4BPP));
 
     DmaFill32Defvars(3, 0, (void *)(OBJ_VRAM0 + (0x28 + gSprites[spriteId1].oam.tileNum) * TILE_SIZE_4BPP), 0x300);
 
@@ -5737,10 +5739,10 @@ static void DrawUnnervedSymbols(void)
             u8 contestantOffset = gContestantTurnOrder[i] * 5 + 2;
             u16 symbolOffset = GetStatusSymbolTileOffset(i, STAT_SYMBOL_SWIRL);
 
-            *(u16 *)(VRAM + 0xC000 + contestantOffset * 64 + 0x28) = symbolOffset;
-            *(u16 *)(VRAM + 0xC000 + contestantOffset * 64 + 0x2A) = symbolOffset + 1;
-            *(u16 *)(VRAM + 0xC000 + (contestantOffset + 1) * 64 + 0x28) = symbolOffset + 16;
-            *(u16 *)(VRAM + 0xC000 + (contestantOffset + 1) * 64 + 0x2A) = symbolOffset + 17;
+            CONTEST_BG0_TILE(20, contestantOffset) = symbolOffset;
+            CONTEST_BG0_TILE(21, contestantOffset) = symbolOffset + 1;
+            CONTEST_BG0_TILE(20, contestantOffset + 1) = symbolOffset + 16;
+            CONTEST_BG0_TILE(21, contestantOffset + 1) = symbolOffset + 17;
             PlaySE(SE_CONTEST_ICON_CHANGE);
         }
     }
