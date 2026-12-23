@@ -2069,15 +2069,15 @@ void SetMoveEffect(bool8 primary, u8 certain)
     }
 
     if (gSideStatuses[GET_BATTLER_SIDE(gEffectBattler)] & SIDE_STATUS_SAFEGUARD && !(gHitMarker & HITMARKER_STATUS_ABILITY_EFFECT)
-    && !primary && gBattleCommunication[MOVE_EFFECT_BYTE] <= MOVE_EFFECT_CONFUSION)
+        && !primary && gBattleCommunication[MOVE_EFFECT_BYTE] <= MOVE_EFFECT_CONFUSION)
     {
         gBattlescriptCurrInstr++;
         return;
     }
 
     if (gBattleMons[gEffectBattler].hp == 0
-    && gBattleCommunication[MOVE_EFFECT_BYTE] != MOVE_EFFECT_PAYDAY
-    && gBattleCommunication[MOVE_EFFECT_BYTE] != MOVE_EFFECT_STEAL_ITEM)
+        && gBattleCommunication[MOVE_EFFECT_BYTE] != MOVE_EFFECT_PAYDAY
+        && gBattleCommunication[MOVE_EFFECT_BYTE] != MOVE_EFFECT_STEAL_ITEM)
     {
         gBattlescriptCurrInstr++;
         return;
@@ -2320,10 +2320,10 @@ void SetMoveEffect(bool8 primary, u8 certain)
             // for synchronize
 
             if (gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_POISON
-                || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_TOXIC
-                || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_PARALYSIS
-                || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_BURN)
-            {
+             || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_TOXIC
+             || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_PARALYSIS
+             || gBattleCommunication[MOVE_EFFECT_BYTE] == MOVE_EFFECT_BURN)
+             {
                 gBattleStruct->synchronizeMoveEffect = gBattleCommunication[MOVE_EFFECT_BYTE];
                 gHitMarker |= HITMARKER_SYNCHRONIZE_EFFECT;
              }
@@ -2558,24 +2558,24 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 side = GetBattlerSide(gBattlerAttacker);
                 if (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT
                     && !(gBattleTypeFlags &
-                         (BATTLE_TYPE_EREADER_TRAINER
-                          | BATTLE_TYPE_BATTLE_TOWER
-                          | BATTLE_TYPE_LINK)
+                        (BATTLE_TYPE_EREADER_TRAINER
+                        | BATTLE_TYPE_BATTLE_TOWER
+                        | BATTLE_TYPE_LINK)
                         || gTrainerBattleOpponent_A == TRAINER_SECRET_BASE))
                 {
                     gBattlescriptCurrInstr++;
                 }
                 else if (!(gBattleTypeFlags &
-                           (BATTLE_TYPE_EREADER_TRAINER
-                            | BATTLE_TYPE_BATTLE_TOWER
-                            | BATTLE_TYPE_LINK)
-                           || gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
-                         && (gWishFutureKnock.knockedOffMons[side] & gBitTable[gBattlerPartyIndexes[gBattlerAttacker]]))
+                        (BATTLE_TYPE_EREADER_TRAINER
+                        | BATTLE_TYPE_BATTLE_TOWER
+                        | BATTLE_TYPE_LINK)
+                        || gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
+                    && (gWishFutureKnock.knockedOffMons[side] & gBitTable[gBattlerPartyIndexes[gBattlerAttacker]]))
                 {
                     gBattlescriptCurrInstr++;
                 }
                 else if (gBattleMons[gBattlerTarget].item
-                         && gBattleMons[gBattlerTarget].ability == ABILITY_STICKY_HOLD)
+                    && gBattleMons[gBattlerTarget].ability == ABILITY_STICKY_HOLD)
                 {
                     gBattlescriptCurrInstr = BattleScript_StickyHoldActivates;
 
@@ -2583,8 +2583,8 @@ void SetMoveEffect(bool8 primary, u8 certain)
                     RecordAbilityBattle(gBattlerTarget, gLastUsedAbility);
                 }
                 else if (gBattleMons[gBattlerAttacker].item == ITEM_NONE
-                         && gBattleMons[gBattlerTarget].item != ITEM_ENIGMA_BERRY
-                         && gBattleMons[gBattlerTarget].item != ITEM_NONE)
+                    && gBattleMons[gBattlerTarget].item != ITEM_ENIGMA_BERRY
+                    && gBattleMons[gBattlerTarget].item != ITEM_NONE)
                 {
                     u16 *changedItem = &gBattleStruct->changedItems[gBattlerAttacker];
                     gLastUsedItem = *changedItem = gBattleMons[gBattlerTarget].item;
@@ -4010,8 +4010,10 @@ static void Cmd_moveend(void)
                 && gBattleMons[gBattlerTarget].hp != 0
                 && gBattlerAttacker != gBattlerTarget
                 && GetBattlerSide(gBattlerAttacker) != GetBattlerSide(gBattlerTarget)
-                && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT) && (gProtectStructs[gBattlerTarget].physicalDmg != 0 || gProtectStructs[gBattlerTarget].specialDmg != 0)
-                && gBattleMoves[gCurrentMove].power && gBattleMons[gBattlerTarget].statStages[STAT_ATK] <= (MAX_STAT_STAGE - 1))
+                && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+                && (gProtectStructs[gBattlerTarget].physicalDmg != 0 || gProtectStructs[gBattlerTarget].specialDmg != 0)
+                && gBattleMoves[gCurrentMove].power
+                && gBattleMons[gBattlerTarget].statStages[STAT_ATK] <= (MAX_STAT_STAGE - 1))
             {
                 gBattleMons[gBattlerTarget].statStages[STAT_ATK]++;
                 BattleScriptPushCursor();

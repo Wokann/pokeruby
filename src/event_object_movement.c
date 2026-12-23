@@ -1623,7 +1623,7 @@ void TrySpawnObjectEvents(s16 cameraDeltaX, s16 cameraDeltaY)
             s16 npcY = template->y + MAP_OFFSET;
 
             if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX
-             && !FlagGet(template->flagId))
+                && !FlagGet(template->flagId))
                 TrySpawnObjectEventTemplate(template, gSaveBlock1.location.mapNum, gSaveBlock1.location.mapGroup, cameraDeltaX, cameraDeltaY);
         }
     }

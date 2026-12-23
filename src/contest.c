@@ -1500,10 +1500,9 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
         u8 *moveNameBuffer = moveName;
 
         if (eContestantStatus[gContestPlayerMonIndex].prevMove != MOVE_NONE
-         &&
-            IsContestantAllowedToCombo(gContestPlayerMonIndex)
-         && AreMovesContestCombo(eContestantStatus[gContestPlayerMonIndex].prevMove, move) != 0
-         && eContestantStatus[gContestPlayerMonIndex].hasJudgesAttention)
+            && IsContestantAllowedToCombo(gContestPlayerMonIndex)
+            && AreMovesContestCombo(eContestantStatus[gContestPlayerMonIndex].prevMove, move) != 0
+            && eContestantStatus[gContestPlayerMonIndex].hasJudgesAttention)
         {
             // Highlight the text because it's a combo move
             moveNameBuffer = StringCopy(moveName, gText_ContestComboMoveColor);
@@ -1949,9 +1948,9 @@ static void Task_DoAppeals(u8 taskId)
         memset(&gContestResources__moveAnim, 0, sizeof(gContestResources__moveAnim));
         SetMoveAnimAttackerData(eContest.currentContestant);
         spriteId = CreateContestantSprite(
-          gContestMons[eContest.currentContestant].species,
-          gContestMons[eContest.currentContestant].otId,
-          gContestMons[eContest.currentContestant].personality);
+            gContestMons[eContest.currentContestant].species,
+            gContestMons[eContest.currentContestant].otId,
+            gContestMons[eContest.currentContestant].personality);
         gSprites[spriteId].x2 = 120;
         gSprites[spriteId].callback = SpriteCB_MonSlideIn;
         gTasks[taskId].tMonSpriteId = spriteId;
@@ -3053,7 +3052,7 @@ void SetContestants(u8 contestType, u8 rank)
         uselessVar = 0;
         if (rank != gContestOpponents[i].whichRank)
             continue;
-        if (contestType == CONTEST_CATEGORY_COOL && gContestOpponents[i].aiPool_Cool)
+        if      (contestType == CONTEST_CATEGORY_COOL && gContestOpponents[i].aiPool_Cool)
             uselessVar++;
         else if (contestType == CONTEST_CATEGORY_BEAUTY && gContestOpponents[i].aiPool_Beauty)
             uselessVar++;

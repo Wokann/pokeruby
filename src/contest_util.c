@@ -2510,9 +2510,9 @@ bool8 GiveMonArtistRibbon(void)
     u8 hasArtistRibbon = GetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON);
 
     if (hasArtistRibbon == FALSE
-    && gContestFinalStandings[gContestPlayerMonIndex] == 0
-    && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
-    && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
+        && gContestFinalStandings[gContestPlayerMonIndex] == 0
+        && gSpecialVar_ContestRank == CONTEST_RANK_MASTER
+        && gContestMonTotalPoints[gContestPlayerMonIndex] >= 800)
     {
         hasArtistRibbon = TRUE;
         SetMonData(&gPlayerParty[gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON, &hasArtistRibbon);
