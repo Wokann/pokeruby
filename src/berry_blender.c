@@ -1398,8 +1398,8 @@ static u8 GetArrowProximity(u16 arrowPos, u8 playerId)
         else
             return PROXIMITY_GOOD;
     }
-    else
-        return PROXIMITY_MISS;
+
+    return PROXIMITY_MISS;
 }
 
 static void SetOpponentsBerryData(u16 playerBerryItemId, u8 playersNum, struct BlenderBerry *playerBerry)
