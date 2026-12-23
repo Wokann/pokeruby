@@ -797,7 +797,7 @@ static void TrainerBattleLoadArgs(const struct TrainerBattleParameter *specs, co
     }
 }
 
-static void SetMapVarsToTrainer(void)
+void SetMapVarsToTrainer(void)
 {
     if (sTrainerObjectEventLocalId != LOCALID_NONE)
     {

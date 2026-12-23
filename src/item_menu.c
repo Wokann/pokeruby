@@ -839,7 +839,7 @@ static void SortBerriesOrTMHMs(struct BagPocket bagPocket)
     }
 }
 
-static void UpdatePocketItemList(u8 pocketId)
+void UpdatePocketItemList(u8 pocketId)
 {
     u16 i;
 
@@ -2013,7 +2013,7 @@ static void Task_ItemContext_Normal(u8 taskId)
     }
 }
 
-static void Task_FadeAndCloseBagMenu(u8 taskId)
+void Task_FadeAndCloseBagMenu(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_CloseBagMenu;

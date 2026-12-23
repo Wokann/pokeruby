@@ -27,6 +27,7 @@ void StartRegiBattle(void);
 u8 BattleSetup_GetEnvironmentId(void);
 u8 GetSpecialBattleTransition(void);
 void ChooseStarter(void);
+void SetMapVarsToTrainer(void);
 const u8 *BattleSetup_ConfigureTrainerBattle(const u8 *data);
 void ConfigureAndSetUpOneTrainerBattle(u8 trainerObjEventId, const u8 *trainerScript);
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data);

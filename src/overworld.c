@@ -159,7 +159,6 @@ static u16 KeyInterCB_ExitingSeat(u32 key);
 static u16 KeyInterCB_Ready(u32 linkPlayerId);
 static u16 KeyInterCB_WaitForPlayersToExit(u32 unused);
 static void HandleLinkPlayerKeyInput(u32 playerId, u16 key, struct CableClubPlayer *trainer, u16 *forceFacing);
-static void CB2_Overworld(void);
 
 COMMON_DATA u16 gHeldKeyCodeToSend = LINK_KEY_CODE_NULL;
 COMMON_DATA void (*gFieldCallback)(void) = NULL;
@@ -293,7 +292,7 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 };
 
 
-static void DoWhiteOut(void)
+void DoWhiteOut(void)
 {
     RunScriptImmediately(EventScript_WhiteOut);
     gSaveBlock1.money /= 2;
@@ -397,7 +396,7 @@ void LoadObjEventTemplatesFromHeader(void)
               gMapHeader.events->objectEventCount * sizeof(struct ObjectEventTemplate));
 }
 
-static void LoadSaveblockObjEventScripts(void)
+void LoadSaveblockObjEventScripts(void)
 {
     struct ObjectEventTemplate *savObjTemplates = gSaveBlock1.objectEventTemplates;
     s32 i;
@@ -448,7 +447,7 @@ static void InitMapView(void)
     InitTilesetAnimations();
 }
 
-static const struct MapLayout *GetMapLayout(void)
+const struct MapLayout *GetMapLayout(void)
 {
     u16 mapLayoutId = gSaveBlock1.mapLayoutId;
     if (mapLayoutId)
@@ -456,7 +455,7 @@ static const struct MapLayout *GetMapLayout(void)
     return NULL;
 }
 
-static void ApplyCurrentWarp(void)
+void ApplyCurrentWarp(void)
 {
     gLastUsedWarp = gSaveBlock1.location;
     gSaveBlock1.location = sWarpDestination;
@@ -931,7 +930,7 @@ static bool16 IsInfiltratedWeatherInstitute(struct WarpData *warp)
         return FALSE;
 }
 
-static u16 GetLocationMusic(struct WarpData *warp)
+u16 GetLocationMusic(struct WarpData *warp)
 {
     if (ShouldLegendaryMusicPlayAtLocation(warp) == TRUE)
         return LEGENDARY_MUSIC;
@@ -1316,7 +1315,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     }
 }
 
-static void CB1_Overworld(void)
+void CB1_Overworld(void)
 {
     if (gMain.callback2 == CB2_Overworld)
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
@@ -1340,7 +1339,7 @@ void CB2_OverworldBasic(void)
     OverworldBasic();
 }
 
-static void CB2_Overworld(void)
+void CB2_Overworld(void)
 {
     int fading = (gPaletteFade.active != FALSE);
     if (fading)

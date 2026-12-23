@@ -19,6 +19,7 @@ void ColosseumPlayerSpotTriggered(void);
 void Script_ShowLinkTrainerCard(void);
 void CreateTask_EnterCableClubSeat(TaskFunc followupFunc);
 u8 CreateTask_ReestablishCableClubLink(void);
+void CB2_ReturnFromCableClubBattle(void);
 void Task_WaitForLinkPlayerConnection(u8 taskId);
 bool32 GetLinkTrainerCardColor(u8 linkPlayerIndex);
 #if DEBUG

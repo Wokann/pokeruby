@@ -196,7 +196,7 @@ void TryRunOnWarpIntoMapScript(void)
         RunScriptImmediately(ptr);
 }
 
-static u32 CalculateRamScriptChecksum(void)
+u32 CalculateRamScriptChecksum(void)
 {
     u32 i;
     u32 sum = 0;

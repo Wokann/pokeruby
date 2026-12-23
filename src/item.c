@@ -9,8 +9,6 @@
 #include "constants/hold_effects.h"
 #include "constants/characters.h"
 
-static void CompactPCItems(void);
-
 extern struct BagPocket gBagPockets[POCKETS_COUNT];
 
 #if GERMAN
@@ -382,7 +380,7 @@ void RemovePCItem(u8 index, u16 count)
     }
 }
 
-static void CompactPCItems(void)
+void CompactPCItems(void)
 {
     u16 i;
     u16 j;

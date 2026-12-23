@@ -60,6 +60,8 @@ void DoWallyTutorialBagMenu(void);
 void ResetBagScrollPositions(void);
 void ChooseBerryForMachine(void);
 void CB2_ChooseBerry(void);
+void Task_FadeAndCloseBagMenu(u8 taskId);
+void UpdatePocketItemList(u8 pocketId);
 void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc taskFunc, u16 tile);
 void CloseItemMessage(u8 taskId);
 

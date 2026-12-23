@@ -177,14 +177,12 @@ static void FadeScreenBlack(void);
 static void CreateIntroTask(s16 fadeToGrayDelay, s16 fadeFromGrayDelay, s16 numFades, s16 fadeToGrayIncrement, s16 fadeFromGrayIncrement);
 static void SetCircularMask(u16 *buffer, s16 centerX, s16 centerY, s16 radius);
 static void SetSinWave(s16 *array, s16 sinAdd, s16 index, s16 indexIncrementer, s16 amplitude, s16 arrSize);
-static void GetBg0TilesDst(u16 **tilemap, u16 **tileset);
 static void GetBg0TilemapDst(u16 **tileset);
 static void InitBlackWipe(s16 *data, s16 startX, s16 startY, s16 endX, s16 endY, s16 xMove, s16 yMove);
 static bool8 UpdateBlackWipe(s16 *data, bool8 xExact, bool8 yExact);
 static void SetTrainerPicSlideDirection(s16 spriteId, s16 dirId);
 static void IncrementTrainerPicState(s16 spriteId);
 static s16 IsTrainerPicSlideDone(s16 spriteId);
-static void Task_BattleTransition_Intro(u8 taskId);
 static bool8 TransitionIntro_FadeToGray(struct Task *task);
 static bool8 TransitionIntro_FadeFromGray(struct Task *task);
 static bool8 IsIntroTaskDone(void);
@@ -2548,7 +2546,7 @@ static bool8 IsIntroTaskDone(void)
         return FALSE;
 }
 
-static void Task_BattleTransition_Intro(u8 taskId)
+void Task_BattleTransition_Intro(u8 taskId)
 {
     while (sTransitionIntroFuncs[gTasks[taskId].tState](&gTasks[taskId]));
 }
@@ -2633,7 +2631,7 @@ static void GetBg0TilemapDst(u16 **tileset)
     *tileset = (u16 *)(BG_VRAM + charBase);
 }
 
-static void GetBg0TilesDst(u16 **tilemap, u16 **tileset)
+void GetBg0TilesDst(u16 **tilemap, u16 **tileset)
 {
     u16 screenBase = REG_BG0CNT >> 8;
     u16 charBase = REG_BG0CNT >> 2;

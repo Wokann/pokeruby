@@ -81,7 +81,6 @@ static void Task_ReestablishLink(u8 taskId);
 static void Task_ReestablishLinkAwaitConnection(u8 taskId);
 static void Task_ReestablishLinkLeader(u8 taskId);
 static void Task_ReestablishLinkAwaitConfirmation(u8 taskId);
-static void CB2_ReturnFromCableClubBattle(void);
 static void CreateTask_StartWiredTrade(void);
 #if DEBUG
 static u8 Debug_GetLinkBlockReceivedFlags(void);
@@ -815,7 +814,7 @@ static void Task_StartWiredCableClubBattle(u8 taskId)
 
 #undef tTimer
 
-static void CB2_ReturnFromCableClubBattle(void)
+void CB2_ReturnFromCableClubBattle(void)
 {
     Overworld_ResetMapMusic();
     LoadPlayerParty();

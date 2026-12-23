@@ -11,7 +11,6 @@
 #include "constants/party_menu.h"
 #include "constants/songs.h"
 
-static void Task_TryUseSoftboiledOnPartyMon(u8 taskId);
 static void Task_ChooseNewMonForSoftboiled(u8 taskId);
 static void Task_FinishSoftboiled(u8 taskId);
 static void CantUseSoftboiledOnMon(u8 taskId);
@@ -43,7 +42,7 @@ void ChooseMonForSoftboiled(u8 taskId)
 #define tStartHP data[11]
 #define tHPToAdd data[12]
 
-static void Task_TryUseSoftboiledOnPartyMon(u8 taskId)
+void Task_TryUseSoftboiledOnPartyMon(u8 taskId)
 {
     u8 userPartyId, recipientPartyId;
     u16 hp;

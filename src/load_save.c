@@ -87,7 +87,7 @@ void LoadPlayerParty(void)
         gPlayerParty[i] = gSaveBlock1.playerParty[i];
 }
 
-static void SaveObjectEvents(void)
+void SaveObjectEvents(void)
 {
     int i;
 
@@ -95,7 +95,7 @@ static void SaveObjectEvents(void)
         gSaveBlock1.objectEvents[i] = gObjectEvents[i];
 }
 
-static void LoadObjectEvents(void)
+void LoadObjectEvents(void)
 {
     int i;
 
