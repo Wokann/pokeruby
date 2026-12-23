@@ -1,2 +1,3 @@
-RecordCorner_MapScripts:: @ 815F57E
+RecordCorner_MapScripts::
 	.byte 0
+
