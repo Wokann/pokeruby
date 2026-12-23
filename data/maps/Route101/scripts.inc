@@ -1,22 +1,22 @@
-Route101_MapScripts:: @ 814E924
+Route101_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route101_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route101_OnFrame
 	.byte 0
 
-Route101_OnTransition:: @ 814E92F
+Route101_OnTransition:
 	call ProfBirch_EventScript_UpdateLocation
 	end
 
-Route101_OnFrame:: @ 814E935
+Route101_OnFrame:
 	map_script_2 VAR_ROUTE101_STATE, 0, Route101_EventScript_HideMapNamePopup
 	.2byte 0
 
-Route101_EventScript_HideMapNamePopup:: @ 814E93F
+Route101_EventScript_HideMapNamePopup::
 	setflag FLAG_HIDE_MAP_NAME_POPUP
 	setvar VAR_ROUTE101_STATE, 1
 	end
 
-Route101_EventScript_StartBirchRescue:: @ 814E948
+Route101_EventScript_StartBirchRescue::
 	lockall
 	playbgm MUS_HELP, TRUE
 	msgbox Route101_Text_HelpMe, MSGBOX_DEFAULT
@@ -40,7 +40,7 @@ Route101_EventScript_StartBirchRescue:: @ 814E948
 	releaseall
 	end
 
-Route101_EventScript_PreventExitSouth:: @ 814E9B8
+Route101_EventScript_PreventExitSouth::
 	lockall
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
@@ -48,7 +48,7 @@ Route101_EventScript_PreventExitSouth:: @ 814E9B8
 	releaseall
 	end
 
-Route101_EventScript_PreventExitWest:: @ 814E9CE
+Route101_EventScript_PreventExitWest::
 	lockall
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
@@ -56,7 +56,7 @@ Route101_EventScript_PreventExitWest:: @ 814E9CE
 	releaseall
 	end
 
-Route101_EventScript_PreventExitNorth:: @ 814E9E4
+Route101_EventScript_PreventExitNorth::
 	lockall
 	msgbox Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
@@ -64,19 +64,19 @@ Route101_EventScript_PreventExitNorth:: @ 814E9E4
 	releaseall
 	end
 
-Route101_Movement_PreventExitSouth:: @ 814E9FA
+Route101_Movement_PreventExitSouth:
 	walk_up
 	step_end
 
-Route101_Movement_PreventExitWest:: @ 814E9FC
+Route101_Movement_PreventExitWest:
 	walk_right
 	step_end
 
-Route101_Movement_PreventExitNorth:: @ 814E9FE
+Route101_Movement_PreventExitNorth:
 	walk_down
 	step_end
 
-Route101_Movement_PoochyenaChaseInCircles:: @ 814EA00
+Route101_Movement_PoochyenaChaseInCircles:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -109,7 +109,7 @@ Route101_Movement_PoochyenaChaseInCircles:: @ 814EA00
 	walk_fast_left
 	step_end
 
-Route101_Movement_PoochyenaChase1:: @ 814EA1F
+Route101_Movement_PoochyenaChase1:
 	walk_fast_up
 	walk_fast_right
 	walk_fast_right
@@ -118,24 +118,24 @@ Route101_Movement_PoochyenaChase1:: @ 814EA1F
 	walk_fast_up
 	step_end
 
-@ 814EA26
+@ Leftover data? This command is unused.
 	step_end
 
-Route101_Movement_PoochyenaFaceBirch:: @ 814EA27
+Route101_Movement_PoochyenaFaceBirch:
 	walk_in_place_fast_left
 	walk_in_place_fast_left
 	walk_in_place_fast_left
 	walk_in_place_fast_left
 	step_end
 
-Route101_Movement_EnterScene:: @ 814EA2C
+Route101_Movement_EnterScene:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	step_end
 
-Route101_Movement_BirchRunInCircles:: @ 814EA31
+Route101_Movement_BirchRunInCircles:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_right
@@ -168,7 +168,7 @@ Route101_Movement_BirchRunInCircles:: @ 814EA31
 	walk_fast_left
 	step_end
 
-Route101_Movement_BirchRunAway1:: @ 814EA50
+Route101_Movement_BirchRunAway1:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -177,40 +177,40 @@ Route101_Movement_BirchRunAway1:: @ 814EA50
 	walk_fast_up
 	step_end
 
-@ 814EA57
+@ Leftover data? This command is unused.
 	step_end
 
-Route101_Movement_BirchFacePoochyena:: @ 814EA58
+Route101_Movement_BirchFacePoochyena:
 	walk_in_place_fast_right
 	walk_in_place_fast_right
 	walk_in_place_fast_right
 	walk_in_place_fast_right
 	step_end
 
-Route101_Movement_Unused1: @ 814EA5D
+Route101_Movement_Unused1:
 	walk_up
 	walk_up
 	step_end
 
-Route101_Movement_Unused2: @ 814EA60
+Route101_Movement_Unused2:
 	walk_up
 	walk_left
 	walk_up
 	step_end
 
-Route101_EventScript_Youngster:: @ 814EA64
+Route101_EventScript_Youngster::
 	msgbox Route101_Text_TakeTiredPokemonToPokeCenter, MSGBOX_NPC
 	end
 
-Route101_EventScript_Boy:: @ 814EA6D
+Route101_EventScript_Boy::
 	msgbox Route101_Text_WildPokemonInTallGrass, MSGBOX_NPC
 	end
 
-Route101_EventScript_RouteSign:: @ 814EA76
+Route101_EventScript_RouteSign::
 	msgbox Route101_Text_RouteSign, MSGBOX_SIGN
 	end
 
-Route101_EventScript_BirchsBag:: @ 814EA7F
+Route101_EventScript_BirchsBag::
 	lock
 	faceplayer
 	setflag FLAG_SYS_POKEMON_GET
@@ -234,6 +234,6 @@ Route101_EventScript_BirchsBag:: @ 814EA7F
 	release
 	end
 
-Route101_Movement_BirchApproachPlayer:: @ 814EAD7
+Route101_Movement_BirchApproachPlayer:
 	walk_right
 	step_end

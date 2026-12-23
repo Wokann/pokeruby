@@ -1,17 +1,17 @@
-Route101_Text_HelpMe:: @ 816D10E
+Route101_Text_HelpMe:
 	.string "HI... HIIIILFE!!!$"
 
-Route101_Text_PleaseHelp:: @ 816D119
+Route101_Text_PleaseHelp:
 	.string "HILFE!!! Du dort drüben!\n"
 	.string "Bitte! HILFE!!!\p"
 	.string "In meinem BEUTEL...\n"
 	.string "Da findest du einen POKéBALL!$"
 
-Route101_Text_DontLeaveMe:: @ 816D15E
+Route101_Text_DontLeaveMe:
 	.string "Wo-Wo wi-willst du hin?\n"
 	.string "Lass mich nicht im Stich!!!$"
 
-Route101_Text_YouSavedMe:: @ 816D191
+Route101_Text_YouSavedMe:
 	.string "PROF. BIRK: Puuuh...\p"
 	.string "Ich habe im hohen Gras POKéMON\n"
 	.string "studiert, als ich angesprungen wurde.\p"
@@ -23,18 +23,18 @@ Route101_Text_YouSavedMe:: @ 816D191
 	.string "Schwätzchen, komm doch mit \l"
 	.string "in mein POKéMON-LABOR, okay?$"
 
-Route101_Text_TakeTiredPokemonToPokeCenter:: @ 816D25E
+Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "Sind deine POKéMON müde, bring sie in\n"
 	.string "ein POKéMON-CENTER.\p"
 	.string "In ROSALTSTADT, gleich hier um die\n"
 	.string "Ecke, gibt es ein POKéMON-CENTER.$"
 
-Route101_Text_WildPokemonInTallGrass:: @ 816D2CB
+Route101_Text_WildPokemonInTallGrass:
 	.string "Wilde POKéMON springen dich in hohem\n"
 	.string "Gras gerne an.\p"
 	.string "Wenn du POKéMON fangen willst, musst\n"
 	.string "du ins hohe Gras gehen und sie suchen.$"
 
-Route101_Text_RouteSign:: @ 816D349
+Route101_Text_RouteSign:
 	.string "ROUTE 101\n"
 	.string "{UP_ARROW} ROSALTSTADT$"
