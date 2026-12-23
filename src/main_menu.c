@@ -281,47 +281,47 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
 
     switch (gSaveFileStatus)
     {
-    case SAVE_STATUS_OK:
-        if (IsMysteryEventEnabled() == TRUE)
-            gTasks[taskId].tMenuType = HAS_MYSTERY_EVENTS;
-        else
+        case SAVE_STATUS_OK:
+            if (IsMysteryEventEnabled() == TRUE)
+                gTasks[taskId].tMenuType = HAS_MYSTERY_EVENTS;
+            else
+                gTasks[taskId].tMenuType = HAS_SAVED_GAME;
+            gTasks[taskId].func = Task_MainMenuCheckBattery;
+            break;
+        case SAVE_STATUS_CORRUPT:
+            Menu_DrawStdWindowFrame(2, 14, 27, 19);
+            MenuPrintMessage(gText_SaveFileErased, 3, 15);
+            REG_WIN0H = WIN_RANGE(17, 223);
+            REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
+            gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
+            gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
+            break;
+        case SAVE_STATUS_ERROR:
+            Menu_DrawStdWindowFrame(2, 14, 27, 19);
+            MenuPrintMessage(gText_SaveFileCorrupted, 3, 15);
+            REG_WIN0H = WIN_RANGE(17, 223);
+            REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
             gTasks[taskId].tMenuType = HAS_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuCheckBattery;
-        break;
-    case SAVE_STATUS_CORRUPT:
-        Menu_DrawStdWindowFrame(2, 14, 27, 19);
-        MenuPrintMessage(gText_SaveFileErased, 3, 15);
-        REG_WIN0H = WIN_RANGE(17, 223);
-        REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
-        gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
-        break;
-    case SAVE_STATUS_ERROR:
-        Menu_DrawStdWindowFrame(2, 14, 27, 19);
-        MenuPrintMessage(gText_SaveFileCorrupted, 3, 15);
-        REG_WIN0H = WIN_RANGE(17, 223);
-        REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
-        gTasks[taskId].tMenuType = HAS_SAVED_GAME;
-        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
+            gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
 
-        if (IsMysteryEventEnabled() == TRUE)
-            gTasks[taskId].tMenuType = HAS_MYSTERY_EVENTS;
-        else
-            gTasks[taskId].tMenuType = HAS_SAVED_GAME;
-        break;
-    case SAVE_STATUS_EMPTY:
-    default:
-        gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-        gTasks[taskId].func = Task_MainMenuCheckBattery;
-        break;
-    case SAVE_STATUS_NO_FLASH:
-        Menu_DrawStdWindowFrame(2, 14, 27, 19);
-        MenuPrintMessage(gBoardNotInstalledMessage, 3, 15);
-        REG_WIN0H = WIN_RANGE(17, 223);
-        REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
-        gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-        gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
-        return;
+            if (IsMysteryEventEnabled() == TRUE)
+                gTasks[taskId].tMenuType = HAS_MYSTERY_EVENTS;
+            else
+                gTasks[taskId].tMenuType = HAS_SAVED_GAME;
+            break;
+        case SAVE_STATUS_EMPTY:
+        default:
+            gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
+            gTasks[taskId].func = Task_MainMenuCheckBattery;
+            break;
+        case SAVE_STATUS_NO_FLASH:
+            Menu_DrawStdWindowFrame(2, 14, 27, 19);
+            MenuPrintMessage(gBoardNotInstalledMessage, 3, 15);
+            REG_WIN0H = WIN_RANGE(17, 223);
+            REG_WIN0V = WIN_RANGE(113, DISPLAY_HEIGHT - 1);
+            gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
+            gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
+            return;
     }
 }
 
@@ -406,33 +406,33 @@ static void Task_DisplayMainMenu(u8 taskId)
 
         switch (gTasks[taskId].tMenuType)
         {
-        case HAS_NO_SAVED_GAME:
-        default:
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN0 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN0 + MENU_HEIGHT_WIN0);
-            PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN0);
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN1 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN1 + MENU_HEIGHT_WIN1);
-            PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN1);
-            break;
-        case HAS_SAVED_GAME:
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN2 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN2 + MENU_HEIGHT_WIN2);
-            PrintMainMenuItem(gText_MainMenuContinue, MENU_LEFT, MENU_TOP_WIN2);
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN3 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN3 + MENU_HEIGHT_WIN3);
-            PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN3);
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN4 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN4 + MENU_HEIGHT_WIN4);
-            PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN4);
-            MainMenu_FormatSavegameText();
-            break;
-        case HAS_MYSTERY_EVENTS:
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN2 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN2 + MENU_HEIGHT_WIN2);
-            PrintMainMenuItem(gText_MainMenuContinue, MENU_LEFT, MENU_TOP_WIN2);
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN3 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN3 + MENU_HEIGHT_WIN3);
-            PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN3);
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN4 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN4 + MENU_HEIGHT_WIN4);
-            PrintMainMenuItem(gText_MainMenuMysteryEvents, MENU_LEFT, MENU_TOP_WIN4);
-            Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN5 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN5 + MENU_HEIGHT_WIN5);
-            PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN5);
-            MainMenu_FormatSavegameText();
-            break;
+            case HAS_NO_SAVED_GAME:
+            default:
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN0 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN0 + MENU_HEIGHT_WIN0);
+                PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN0);
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN1 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN1 + MENU_HEIGHT_WIN1);
+                PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN1);
+                break;
+            case HAS_SAVED_GAME:
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN2 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN2 + MENU_HEIGHT_WIN2);
+                PrintMainMenuItem(gText_MainMenuContinue, MENU_LEFT, MENU_TOP_WIN2);
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN3 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN3 + MENU_HEIGHT_WIN3);
+                PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN3);
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN4 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN4 + MENU_HEIGHT_WIN4);
+                PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN4);
+                MainMenu_FormatSavegameText();
+                break;
+            case HAS_MYSTERY_EVENTS:
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN2 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN2 + MENU_HEIGHT_WIN2);
+                PrintMainMenuItem(gText_MainMenuContinue, MENU_LEFT, MENU_TOP_WIN2);
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN3 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN3 + MENU_HEIGHT_WIN3);
+                PrintMainMenuItem(gText_MainMenuNewGame, MENU_LEFT, MENU_TOP_WIN3);
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN4 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN4 + MENU_HEIGHT_WIN4);
+                PrintMainMenuItem(gText_MainMenuMysteryEvents, MENU_LEFT, MENU_TOP_WIN4);
+                Menu_DrawStdWindowFrame(MENU_LEFT - 1, MENU_TOP_WIN5 - 1, MENU_LEFT + MENU_WIDTH, MENU_TOP_WIN5 + MENU_HEIGHT_WIN5);
+                PrintMainMenuItem(gText_MainMenuOption, MENU_LEFT, MENU_TOP_WIN5);
+                MainMenu_FormatSavegameText();
+                break;
         }
         gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
     }
@@ -466,16 +466,16 @@ static bool8 HandleMainMenuInput(u8 taskId)
 
         switch (gTasks[taskId].tMenuType)
         {
-        case HAS_NO_SAVED_GAME:
-        default:
-            menuItemCount = 2;
-            break;
-        case HAS_SAVED_GAME:
-            menuItemCount = 3;
-            break;
-        case HAS_MYSTERY_EVENTS:
-            menuItemCount = 4;
-            break;
+            case HAS_NO_SAVED_GAME:
+            default:
+                menuItemCount = 2;
+                break;
+            case HAS_SAVED_GAME:
+                menuItemCount = 3;
+                break;
+            case HAS_MYSTERY_EVENTS:
+                menuItemCount = 4;
+                break;
         }
 
         if (JOY_NEW(DPAD_UP))
@@ -520,77 +520,77 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
 
     switch (gTasks[taskId].tMenuType)
     {
-    case HAS_NO_SAVED_GAME:
-    default:
-        switch (gTasks[taskId].tCurrItem)
-        {
-        case 0:
+        case HAS_NO_SAVED_GAME:
         default:
-            action = ACTION_NEW_GAME;
+            switch (gTasks[taskId].tCurrItem)
+            {
+                case 0:
+                default:
+                    action = ACTION_NEW_GAME;
+                    break;
+                case 1:
+                    action = ACTION_OPTION;
+                    break;
+            }
             break;
-        case 1:
-            action = ACTION_OPTION;
+        case HAS_SAVED_GAME:
+            switch (gTasks[taskId].tCurrItem)
+            {
+                case 0:
+                default:
+                    action = ACTION_CONTINUE;
+                    break;
+                case 1:
+                    action = ACTION_NEW_GAME;
+                    break;
+                case 2:
+                    action = ACTION_OPTION;
+                    break;
+            }
             break;
-        }
-        break;
-    case HAS_SAVED_GAME:
-        switch (gTasks[taskId].tCurrItem)
-        {
-        case 0:
-        default:
-            action = ACTION_CONTINUE;
+        case HAS_MYSTERY_EVENTS:
+            switch (gTasks[taskId].tCurrItem)
+            {
+                case 0:
+                default:
+                    action = ACTION_CONTINUE;
+                    break;
+                case 1:
+                    action = ACTION_NEW_GAME;
+                    break;
+                case 2:
+                    action = ACTION_MYSTERY_EVENTS;
+                    break;
+                case 3:
+                    action = ACTION_OPTION;
+                    break;
+            }
             break;
-        case 1:
-            action = ACTION_NEW_GAME;
-            break;
-        case 2:
-            action = ACTION_OPTION;
-            break;
-        }
-        break;
-    case HAS_MYSTERY_EVENTS:
-        switch (gTasks[taskId].tCurrItem)
-        {
-        case 0:
-        default:
-            action = ACTION_CONTINUE;
-            break;
-        case 1:
-            action = ACTION_NEW_GAME;
-            break;
-        case 2:
-            action = ACTION_MYSTERY_EVENTS;
-            break;
-        case 3:
-            action = ACTION_OPTION;
-            break;
-        }
-        break;
     }
 
     switch ((int)action)
     {
-    case ACTION_NEW_GAME:
-    default:
-        gPlttBufferUnfaded[0] = RGB_BLACK;
-        gPlttBufferFaded[0] = RGB_BLACK;
-        gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
-        break;
-    case ACTION_CONTINUE:
-        gPlttBufferUnfaded[0] = RGB_BLACK;
-        gPlttBufferFaded[0] = RGB_BLACK;
-        SetMainCallback2(CB2_ContinueSavedGame);
-        DestroyTask(taskId);
-        break;
-    case ACTION_OPTION:
-        gMain.savedCallback = CB2_ReinitMainMenu;
-        SetMainCallback2(CB2_InitOptionMenu);
-        DestroyTask(taskId);
-        break;
-    case ACTION_MYSTERY_EVENTS:
-        SetMainCallback2(CB2_InitMysteryEventMenu);
-        DestroyTask(taskId);
-        break;
+        case ACTION_NEW_GAME:
+        default:
+            gPlttBufferUnfaded[0] = RGB_BLACK;
+            gPlttBufferFaded[0] = RGB_BLACK;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
+            break;
+        case ACTION_CONTINUE:
+            gPlttBufferUnfaded[0] = RGB_BLACK;
+            gPlttBufferFaded[0] = RGB_BLACK;
+            SetMainCallback2(CB2_ContinueSavedGame);
+            DestroyTask(taskId);
+            break;
+        case ACTION_OPTION:
+            gMain.savedCallback = CB2_ReinitMainMenu;
+            SetMainCallback2(CB2_InitOptionMenu);
+            DestroyTask(taskId);
+            break;
+        case ACTION_MYSTERY_EVENTS:
+            SetMainCallback2(CB2_InitMysteryEventMenu);
+            DestroyTask(taskId);
+            break;
     }
 }
 
@@ -612,52 +612,52 @@ static void HighlightSelectedMainMenuItem(u8 menuType, u8 selectedMenuItem)
 
     switch (menuType)
     {
-    case HAS_NO_SAVED_GAME:
-    default:
-        switch (selectedMenuItem)
-        {
-        case 0:
+        case HAS_NO_SAVED_GAME:
         default:
-            REG_WIN0V = MENU_WIN_VCOORDS(0);
+            switch (selectedMenuItem)
+            {
+                case 0:
+                default:
+                    REG_WIN0V = MENU_WIN_VCOORDS(0);
+                    break;
+                case 1:
+                    REG_WIN0V = MENU_WIN_VCOORDS(1);
+                    break;
+            }
             break;
-        case 1:
-            REG_WIN0V = MENU_WIN_VCOORDS(1);
+        case HAS_SAVED_GAME:
+            switch (selectedMenuItem)
+            {
+                case 0:
+                default:
+                    REG_WIN0V = MENU_WIN_VCOORDS(2);
+                    break;
+                case 1:
+                    REG_WIN0V = MENU_WIN_VCOORDS(3);
+                    break;
+                case 2:
+                    REG_WIN0V = MENU_WIN_VCOORDS(4);
+                    break;
+            }
             break;
-        }
-        break;
-    case HAS_SAVED_GAME:
-        switch (selectedMenuItem)
-        {
-        case 0:
-        default:
-            REG_WIN0V = MENU_WIN_VCOORDS(2);
+        case HAS_MYSTERY_EVENTS:
+            switch (selectedMenuItem)
+            {
+                case 0:
+                default:
+                    REG_WIN0V = MENU_WIN_VCOORDS(2);
+                    break;
+                case 1:
+                    REG_WIN0V = MENU_WIN_VCOORDS(3);
+                    break;
+                case 2:
+                    REG_WIN0V = MENU_WIN_VCOORDS(4);
+                    break;
+                case 3:
+                    REG_WIN0V = MENU_WIN_VCOORDS(5);
+                    break;
+            }
             break;
-        case 1:
-            REG_WIN0V = MENU_WIN_VCOORDS(3);
-            break;
-        case 2:
-            REG_WIN0V = MENU_WIN_VCOORDS(4);
-            break;
-        }
-        break;
-    case HAS_MYSTERY_EVENTS:
-        switch (selectedMenuItem)
-        {
-        case 0:
-        default:
-            REG_WIN0V = MENU_WIN_VCOORDS(2);
-            break;
-        case 1:
-            REG_WIN0V = MENU_WIN_VCOORDS(3);
-            break;
-        case 2:
-            REG_WIN0V = MENU_WIN_VCOORDS(4);
-            break;
-        case 3:
-            REG_WIN0V = MENU_WIN_VCOORDS(5);
-            break;
-        }
-        break;
     }
 }
 
@@ -978,20 +978,20 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
 
     switch (NewGameBirchSpeech_ProcessGenderMenuInput())
     {
-    case MALE:
-        Menu_DestroyCursor();
-        PlaySE(SE_SELECT);
-        gSaveBlock2.playerGender = MALE;
-        Menu_EraseWindowRect(2, 4, 8, 9);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
-        break;
-    case FEMALE:
-        Menu_DestroyCursor();
-        PlaySE(SE_SELECT);
-        gSaveBlock2.playerGender = FEMALE;
-        Menu_EraseWindowRect(2, 4, 8, 9);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
-        break;
+        case MALE:
+            Menu_DestroyCursor();
+            PlaySE(SE_SELECT);
+            gSaveBlock2.playerGender = MALE;
+            Menu_EraseWindowRect(2, 4, 8, 9);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+            break;
+        case FEMALE:
+            Menu_DestroyCursor();
+            PlaySE(SE_SELECT);
+            gSaveBlock2.playerGender = FEMALE;
+            Menu_EraseWindowRect(2, 4, 8, 9);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+            break;
     }
 
     cursorPos = Menu_GetCursorPos();
@@ -1078,27 +1078,27 @@ static void Task_NewGameBirchSpeech_ProcessNameMenu(u8 taskId)
 
     switch (selection)
     {
-    case 1:     //preset names
-    case 2:
-    case 3:
-    case 4:
-        Menu_DestroyCursor();
-        PlaySE(SE_SELECT);
-        Menu_EraseWindowRect(2, 1, 22, 12);
-        SetPresetPlayerName(selection);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
-        break;
-    case 0:     //NEW NAME
-        PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_StartNamingScreen;
-        break;
-    case MENU_B_PRESSED:    //B button
-        Menu_DestroyCursor();
-        PlaySE(SE_SELECT);
-        Menu_EraseWindowRect(2, 1, 22, 12);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;     //Go back to gender menu
-        break;
+        case 1:     //preset names
+        case 2:
+        case 3:
+        case 4:
+            Menu_DestroyCursor();
+            PlaySE(SE_SELECT);
+            Menu_EraseWindowRect(2, 1, 22, 12);
+            SetPresetPlayerName(selection);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
+            break;
+        case 0:     //NEW NAME
+            PlaySE(SE_SELECT);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_StartNamingScreen;
+            break;
+        case MENU_B_PRESSED:    //B button
+            Menu_DestroyCursor();
+            PlaySE(SE_SELECT);
+            Menu_EraseWindowRect(2, 1, 22, 12);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;     //Go back to gender menu
+            break;
     }
 }
 
@@ -1135,20 +1135,20 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 {
     switch (Menu_ProcessInputNoWrap_())
     {
-    case 0:     //YES
-        PlaySE(SE_SELECT);
-        Menu_EraseWindowRect(2, 1, 8, 7);
-        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;     //Continue
-        break;
-    case MENU_B_PRESSED:    //B button
-    case 1:     //NO
-        PlaySE(SE_SELECT);
-        Menu_EraseWindowRect(2, 1, 8, 7);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;     //Go back to gender menu
-        break;
+        case 0:     //YES
+            PlaySE(SE_SELECT);
+            Menu_EraseWindowRect(2, 1, 8, 7);
+            gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+            NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+            NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;     //Continue
+            break;
+        case MENU_B_PRESSED:    //B button
+        case 1:     //NO
+            PlaySE(SE_SELECT);
+            Menu_EraseWindowRect(2, 1, 8, 7);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;     //Go back to gender menu
+            break;
     }
 }
 
