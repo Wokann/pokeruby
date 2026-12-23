@@ -29,14 +29,6 @@
 
 #define BirchSpeechUpdateWindowText() ((u8)Menu_UpdateWindowTextOverrideLineLength(24))
 
-//Menu layouts
-enum
-{
-    HAS_NO_SAVED_GAME,  //NEW GAME, OPTION
-    HAS_SAVED_GAME,     //CONTINUE, NEW GAME, OPTION
-    HAS_MYSTERY_EVENTS,  //CONTINUE, NEW GAME, MYSTERY EVENTS, OPTION
-};
-
 static void CB2_MainMenu(void);
 static void VBlankCB_MainMenu(void);
 static u32 InitMainMenu(bool8 returningFromOptionsMenu);
@@ -171,6 +163,22 @@ static const struct MenuAction sFemalePresetNames[] = {
     {gDefaultGirlName2},
     {gDefaultGirlName3},
     {gDefaultGirlName4}
+};
+
+//Menu layouts
+enum
+{
+    HAS_NO_SAVED_GAME,  //NEW GAME, OPTION
+    HAS_SAVED_GAME,     //CONTINUE, NEW GAME, OPTION
+    HAS_MYSTERY_EVENTS, //CONTINUE, NEW GAME, MYSTERY EVENTS, OPTION
+};
+
+enum
+{
+    ACTION_NEW_GAME,
+    ACTION_CONTINUE,
+    ACTION_OPTION,
+    ACTION_MYSTERY_EVENTS
 };
 
 static void CB2_MainMenu(void)
@@ -506,13 +514,7 @@ static void Task_HandleMainMenuInput(u8 taskId)
 
 static void Task_HandleMainMenuAPressed(u8 taskId)
 {
-    enum
-    {
-        ACTION_NEW_GAME,
-        ACTION_CONTINUE,
-        ACTION_OPTION,
-        ACTION_MYSTERY_EVENTS,
-    } action;
+    u8 action;
 
     if (gPaletteFade.active)
         return;
