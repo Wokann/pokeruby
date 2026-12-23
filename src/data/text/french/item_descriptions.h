@@ -1,3 +1,4 @@
+// Pokeballs
 static const u8 sMasterBallDesc[] = _(
     "La meilleure BALL.\n"
     "Capture le POKéMON\n"
@@ -58,6 +59,7 @@ static const u8 sPremierBallDesc[] = _(
     "à l'occasion d'un\n"
     "grand événement.");
 
+// Medicine
 static const u8 sPotionDesc[] = _(
     "Restaure les PV\n"
     "d'un POKéMON\n"
@@ -216,6 +218,7 @@ static const u8 sSacredAshDesc[] = _(
     "POKéMON K.O. et\n"
     "restaure leurs PV.");
 
+// Collectibles
 static const u8 sShoalSaltDesc[] = _(
     "Sel obtenu dans les\n"
     "profondeurs de la\n"
@@ -246,6 +249,7 @@ static const u8 sGreenShardDesc[] = _(
     "antique. Peut être\n"
     "vendu à bas prix.");
 
+// Vitamins
 static const u8 sHPUpDesc[] = _(
     "Monte les PV d'un\n"
     "POKéMON.");
@@ -285,6 +289,7 @@ static const u8 sPPMaxDesc[] = _(
     "attaque à son\n"
     "maximum.");
 
+// Battle items
 static const u8 sGuardSpecDesc[] = _(
     "Empêche la perte\n"
     "de points de stats\n"
@@ -326,6 +331,7 @@ static const u8 sFluffyTailDesc[] = _(
     "combat contre un\n"
     "POKéMON sauvage.");
 
+// Field items
 static const u8 sSuperRepelDesc[] = _(
     "Repousse les {PKMN}\n"
     "sauvages faibles \n"
@@ -346,6 +352,7 @@ static const u8 sRepelDesc[] = _(
     "sauvages faibles \n"
     "durant 100 pas.");
 
+// Evolution stones
 static const u8 sSunStoneDesc[] = _(
     "Fait évoluer\n"
     "certaines espèces\n"
@@ -376,6 +383,7 @@ static const u8 sLeafStoneDesc[] = _(
     "certaines espèces\n"
     "de POKéMON.");
 
+// Valuable items
 static const u8 sTinyMushroomDesc[] = _(
     "Un champignon or-\n"
     "dinaire. Peut être\n"
@@ -416,6 +424,7 @@ static const u8 sHeartScaleDesc[] = _(
     "convoitée par les\n"
     "collectionneurs.");
 
+// Mail
 static const u8 sOrangeMailDesc[] = _(
     "Papier ZIGZATON\n"
     "pouvant être tenu\n"
@@ -476,6 +485,7 @@ static const u8 sRetroMailDesc[] = _(
     "les dessins de\n"
     "trois POKéMON.");
 
+// Berries
 static const u8 sCheriBerryDesc[] = _(
     "Objet tenu qui\n"
     "soigne la paralysie\n"
@@ -691,6 +701,7 @@ static const u8 sEnigmaBerryDesc[] = _(
     "Plantez-la pour\n"
     "avoir un ENIGMA.");
 
+// Hold items
 static const u8 sBrightPowderDesc[] = _(
     "Objet tenu qui\n"
     "intimide et baisse\n"
@@ -951,6 +962,7 @@ static const u8 sYellowScarfDesc[] = _(
     "la stat ROBUSTESSE\n"
     "dans les CONCOURS.");
 
+// Key items
 static const u8 sMachBikeDesc[] = _(
     "Un vélo pliable\n"
     "pour aller 2 fois\n"
@@ -1093,6 +1105,7 @@ static const u8 sDevonScopeDesc[] = _(
     "qui signale les\n"
     "POKéMON invisibles.");
 
+// TMs/HMs
 static const u8 sTM01Desc[] = _(
     "Puissant, mais peut\n"
     "apeurer le lanceur\n"

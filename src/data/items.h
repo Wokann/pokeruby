@@ -22,6 +22,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Pokeballs
+
     [ITEM_MASTER_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -44,6 +47,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_MASTER_BALL - FIRST_BALL,
     },
+
     [ITEM_ULTRA_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -66,6 +70,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_ULTRA_BALL - FIRST_BALL,
     },
+
     [ITEM_GREAT_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -88,6 +93,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_GREAT_BALL - FIRST_BALL,
     },
+
     [ITEM_POKE_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -110,6 +116,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_POKE_BALL - FIRST_BALL,
     },
+
     [ITEM_SAFARI_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -132,6 +139,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_SAFARI_BALL - FIRST_BALL,
     },
+
     [ITEM_NET_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -154,6 +162,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_NET_BALL - FIRST_BALL,
     },
+
     [ITEM_DIVE_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -176,6 +185,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_DIVE_BALL - FIRST_BALL,
     },
+
     [ITEM_NEST_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -198,6 +208,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_NEST_BALL - FIRST_BALL,
     },
+
     [ITEM_REPEAT_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -220,6 +231,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_REPEAT_BALL - FIRST_BALL,
     },
+
     [ITEM_TIMER_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -242,6 +254,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_TIMER_BALL - FIRST_BALL,
     },
+
     [ITEM_LUXURY_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -264,6 +277,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_LUXURY_BALL - FIRST_BALL,
     },
+
     [ITEM_PREMIER_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -286,6 +300,9 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PokeBall,
         .secondaryId = ITEM_PREMIER_BALL - FIRST_BALL,
     },
+
+// Medicine
+
     [ITEM_POTION] =
     {
         .name = LANGUAGE_STRING(
@@ -308,6 +325,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_ANTIDOTE] =
     {
         .name = LANGUAGE_STRING(
@@ -330,6 +348,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_BURN_HEAL] =
     {
         .name = LANGUAGE_STRING(
@@ -352,6 +371,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_ICE_HEAL] =
     {
         .name = LANGUAGE_STRING(
@@ -374,6 +394,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_AWAKENING] =
     {
         .name = LANGUAGE_STRING(
@@ -396,6 +417,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_PARALYZE_HEAL] =
     {
         .name = LANGUAGE_STRING(
@@ -418,6 +440,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_FULL_RESTORE] =
     {
         .name = LANGUAGE_STRING(
@@ -440,6 +463,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_MAX_POTION] =
     {
         .name = LANGUAGE_STRING(
@@ -462,6 +486,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_HYPER_POTION] =
     {
         .name = LANGUAGE_STRING(
@@ -484,6 +509,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_SUPER_POTION] =
     {
         .name = LANGUAGE_STRING(
@@ -506,6 +532,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_FULL_HEAL] =
     {
         .name = LANGUAGE_STRING(
@@ -528,6 +555,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_REVIVE] =
     {
         .name = LANGUAGE_STRING(
@@ -550,6 +578,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_MAX_REVIVE] =
     {
         .name = LANGUAGE_STRING(
@@ -572,6 +601,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_FRESH_WATER] =
     {
         .name = LANGUAGE_STRING(
@@ -594,6 +624,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_SODA_POP] =
     {
         .name = LANGUAGE_STRING(
@@ -616,6 +647,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_LEMONADE] =
     {
         .name = LANGUAGE_STRING(
@@ -638,6 +670,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_MOOMOO_MILK] =
     {
         .name = LANGUAGE_STRING(
@@ -660,6 +693,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_ENERGY_POWDER] =
     {
         .name = LANGUAGE_STRING(
@@ -682,6 +716,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_ENERGY_ROOT] =
     {
         .name = LANGUAGE_STRING(
@@ -704,6 +739,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_HEAL_POWDER] =
     {
         .name = LANGUAGE_STRING(
@@ -726,6 +762,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_REVIVAL_HERB] =
     {
         .name = LANGUAGE_STRING(
@@ -748,6 +785,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_ETHER] =
     {
         .name = LANGUAGE_STRING(
@@ -770,6 +808,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PPRecovery,
         .secondaryId = 0,
     },
+
     [ITEM_MAX_ETHER] =
     {
         .name = LANGUAGE_STRING(
@@ -792,6 +831,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PPRecovery,
         .secondaryId = 0,
     },
+
     [ITEM_ELIXIR] =
     {
         .name = LANGUAGE_STRING(
@@ -814,6 +854,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PPRecovery,
         .secondaryId = 0,
     },
+
     [ITEM_MAX_ELIXIR] =
     {
         .name = LANGUAGE_STRING(
@@ -836,6 +877,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PPRecovery,
         .secondaryId = 0,
     },
+
     [ITEM_LAVA_COOKIE] =
     {
         .name = LANGUAGE_STRING(
@@ -858,6 +900,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_BLUE_FLUTE] =
     {
         .name = LANGUAGE_STRING(
@@ -880,6 +923,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_YELLOW_FLUTE] =
     {
         .name = LANGUAGE_STRING(
@@ -902,6 +946,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_RED_FLUTE] =
     {
         .name = LANGUAGE_STRING(
@@ -924,6 +969,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_BLACK_FLUTE] =
     {
         .name = LANGUAGE_STRING(
@@ -946,6 +992,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WHITE_FLUTE] =
     {
         .name = LANGUAGE_STRING(
@@ -968,6 +1015,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BERRY_JUICE] =
     {
         .name = LANGUAGE_STRING(
@@ -990,6 +1038,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_SACRED_ASH] =
     {
         .name = LANGUAGE_STRING(
@@ -1012,6 +1061,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Collectibles
+
     [ITEM_SHOAL_SALT] =
     {
         .name = LANGUAGE_STRING(
@@ -1034,6 +1086,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SHOAL_SHELL] =
     {
         .name = LANGUAGE_STRING(
@@ -1056,6 +1109,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_RED_SHARD] =
     {
         .name = LANGUAGE_STRING(
@@ -1078,6 +1132,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BLUE_SHARD] =
     {
         .name = LANGUAGE_STRING(
@@ -1100,6 +1155,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_YELLOW_SHARD] =
     {
         .name = LANGUAGE_STRING(
@@ -1122,6 +1178,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_GREEN_SHARD] =
     {
         .name = LANGUAGE_STRING(
@@ -1144,6 +1201,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_034] =
     {
         .name = LANGUAGE_STRING(
@@ -1166,6 +1224,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_035] =
     {
         .name = LANGUAGE_STRING(
@@ -1188,6 +1247,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_036] =
     {
         .name = LANGUAGE_STRING(
@@ -1210,6 +1270,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_037] =
     {
         .name = LANGUAGE_STRING(
@@ -1232,6 +1293,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_038] =
     {
         .name = LANGUAGE_STRING(
@@ -1254,6 +1316,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_039] =
     {
         .name = LANGUAGE_STRING(
@@ -1276,6 +1339,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_03A] =
     {
         .name = LANGUAGE_STRING(
@@ -1298,6 +1362,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_03B] =
     {
         .name = LANGUAGE_STRING(
@@ -1320,6 +1385,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_03C] =
     {
         .name = LANGUAGE_STRING(
@@ -1342,6 +1408,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_03D] =
     {
         .name = LANGUAGE_STRING(
@@ -1364,6 +1431,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_03E] =
     {
         .name = LANGUAGE_STRING(
@@ -1386,6 +1454,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Vitamins
+
     [ITEM_HP_UP] =
     {
         .name = LANGUAGE_STRING(
@@ -1408,6 +1479,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PROTEIN] =
     {
         .name = LANGUAGE_STRING(
@@ -1430,6 +1502,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_IRON] =
     {
         .name = LANGUAGE_STRING(
@@ -1452,6 +1525,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CARBOS] =
     {
         .name = LANGUAGE_STRING(
@@ -1474,6 +1548,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CALCIUM] =
     {
         .name = LANGUAGE_STRING(
@@ -1496,6 +1571,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_RARE_CANDY] =
     {
         .name = LANGUAGE_STRING(
@@ -1518,6 +1594,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PP_UP] =
     {
         .name = LANGUAGE_STRING(
@@ -1540,6 +1617,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ZINC] =
     {
         .name = LANGUAGE_STRING(
@@ -1562,6 +1640,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PP_MAX] =
     {
         .name = LANGUAGE_STRING(
@@ -1584,6 +1663,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_048] =
     {
         .name = LANGUAGE_STRING(
@@ -1606,6 +1686,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Battle items
+
     [ITEM_GUARD_SPEC] =
     {
         .name = LANGUAGE_STRING(
@@ -1628,6 +1711,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_DIRE_HIT] =
     {
         .name = LANGUAGE_STRING(
@@ -1650,6 +1734,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_X_ATTACK] =
     {
         .name = LANGUAGE_STRING(
@@ -1672,6 +1757,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_X_DEFEND] =
     {
         .name = LANGUAGE_STRING(
@@ -1694,6 +1780,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_X_SPEED] =
     {
         .name = LANGUAGE_STRING(
@@ -1716,6 +1803,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_X_ACCURACY] =
     {
         .name = LANGUAGE_STRING(
@@ -1738,6 +1826,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_X_SPECIAL] =
     {
         .name = LANGUAGE_STRING(
@@ -1760,6 +1849,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_StatIncrease,
         .secondaryId = 0,
     },
+
     [ITEM_POKE_DOLL] =
     {
         .name = LANGUAGE_STRING(
@@ -1782,6 +1872,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Escape,
         .secondaryId = 0,
     },
+
     [ITEM_FLUFFY_TAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -1804,6 +1895,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Escape,
         .secondaryId = 0,
     },
+
     [ITEM_052] =
     {
         .name = LANGUAGE_STRING(
@@ -1826,6 +1918,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Field items
+
     [ITEM_SUPER_REPEL] =
     {
         .name = LANGUAGE_STRING(
@@ -1848,6 +1943,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MAX_REPEL] =
     {
         .name = LANGUAGE_STRING(
@@ -1870,6 +1966,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ESCAPE_ROPE] =
     {
         .name = LANGUAGE_STRING(
@@ -1892,6 +1989,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_REPEL] =
     {
         .name = LANGUAGE_STRING(
@@ -1914,6 +2012,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_057] =
     {
         .name = LANGUAGE_STRING(
@@ -1936,6 +2035,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_058] =
     {
         .name = LANGUAGE_STRING(
@@ -1958,6 +2058,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_059] =
     {
         .name = LANGUAGE_STRING(
@@ -1980,6 +2081,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_05A] =
     {
         .name = LANGUAGE_STRING(
@@ -2002,6 +2104,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_05B] =
     {
         .name = LANGUAGE_STRING(
@@ -2024,6 +2127,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_05C] =
     {
         .name = LANGUAGE_STRING(
@@ -2046,6 +2150,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Evolution stones
+
     [ITEM_SUN_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -2068,6 +2175,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MOON_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -2090,6 +2198,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_FIRE_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -2112,6 +2221,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_THUNDER_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -2134,6 +2244,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WATER_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -2156,6 +2267,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LEAF_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -2178,6 +2290,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_063] =
     {
         .name = LANGUAGE_STRING(
@@ -2200,6 +2313,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_064] =
     {
         .name = LANGUAGE_STRING(
@@ -2222,6 +2336,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_065] =
     {
         .name = LANGUAGE_STRING(
@@ -2244,6 +2359,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_066] =
     {
         .name = LANGUAGE_STRING(
@@ -2266,6 +2382,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Valuable items
+
     [ITEM_TINY_MUSHROOM] =
     {
         .name = LANGUAGE_STRING(
@@ -2288,6 +2407,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BIG_MUSHROOM] =
     {
         .name = LANGUAGE_STRING(
@@ -2310,6 +2430,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_069] =
     {
         .name = LANGUAGE_STRING(
@@ -2332,6 +2453,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PEARL] =
     {
         .name = LANGUAGE_STRING(
@@ -2354,6 +2476,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BIG_PEARL] =
     {
         .name = LANGUAGE_STRING(
@@ -2376,6 +2499,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_STARDUST] =
     {
         .name = LANGUAGE_STRING(
@@ -2398,6 +2522,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_STAR_PIECE] =
     {
         .name = LANGUAGE_STRING(
@@ -2420,6 +2545,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_NUGGET] =
     {
         .name = LANGUAGE_STRING(
@@ -2442,6 +2568,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HEART_SCALE] =
     {
         .name = LANGUAGE_STRING(
@@ -2464,6 +2591,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_070] =
     {
         .name = LANGUAGE_STRING(
@@ -2486,6 +2614,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_071] =
     {
         .name = LANGUAGE_STRING(
@@ -2508,6 +2637,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_072] =
     {
         .name = LANGUAGE_STRING(
@@ -2530,6 +2660,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_073] =
     {
         .name = LANGUAGE_STRING(
@@ -2552,6 +2683,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_074] =
     {
         .name = LANGUAGE_STRING(
@@ -2574,6 +2706,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_075] =
     {
         .name = LANGUAGE_STRING(
@@ -2596,6 +2729,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_076] =
     {
         .name = LANGUAGE_STRING(
@@ -2618,6 +2752,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_077] =
     {
         .name = LANGUAGE_STRING(
@@ -2640,6 +2775,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_078] =
     {
         .name = LANGUAGE_STRING(
@@ -2662,6 +2798,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Mail
+
     [ITEM_ORANGE_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2684,6 +2823,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_ORANGE_MAIL),
     },
+
     [ITEM_HARBOR_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2706,6 +2846,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_HARBOR_MAIL),
     },
+
     [ITEM_GLITTER_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2728,6 +2869,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_GLITTER_MAIL),
     },
+
     [ITEM_MECH_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2750,6 +2892,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_MECH_MAIL),
     },
+
     [ITEM_WOOD_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2772,6 +2915,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_WOOD_MAIL),
     },
+
     [ITEM_WAVE_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2794,6 +2938,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_WAVE_MAIL),
     },
+
     [ITEM_BEAD_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2816,6 +2961,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_BEAD_MAIL),
     },
+
     [ITEM_SHADOW_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2838,6 +2984,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_SHADOW_MAIL),
     },
+
     [ITEM_TROPIC_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2860,6 +3007,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_TROPIC_MAIL),
     },
+
     [ITEM_DREAM_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2882,6 +3030,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_DREAM_MAIL),
     },
+
     [ITEM_FAB_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2904,6 +3053,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_FAB_MAIL),
     },
+
     [ITEM_RETRO_MAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -2926,6 +3076,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ITEM_TO_MAIL(ITEM_RETRO_MAIL),
     },
+
+// Berries
+
     [ITEM_CHERI_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -2948,6 +3101,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_CHESTO_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -2970,6 +3124,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_PECHA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -2992,6 +3147,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_RAWST_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3014,6 +3170,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_ASPEAR_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3036,6 +3193,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_LEPPA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3058,6 +3216,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_PPRecovery,
         .secondaryId = 0,
     },
+
     [ITEM_ORAN_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3080,6 +3239,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_PERSIM_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3102,6 +3262,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_LUM_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3124,6 +3285,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_SITRUS_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3146,6 +3308,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_Medicine,
         .secondaryId = 0,
     },
+
     [ITEM_FIGY_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3168,6 +3331,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WIKI_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3190,6 +3354,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MAGO_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3212,6 +3377,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_AGUAV_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3234,6 +3400,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_IAPAPA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3256,6 +3423,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_RAZZ_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3278,6 +3446,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BLUK_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3300,6 +3469,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_NANAB_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3322,6 +3492,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WEPEAR_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3344,6 +3515,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PINAP_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3366,6 +3538,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_POMEG_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3388,6 +3561,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_KELPSY_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3410,6 +3584,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_QUALOT_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3432,6 +3607,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HONDEW_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3454,6 +3630,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_GREPA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3476,6 +3653,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TAMATO_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3498,6 +3676,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CORNN_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3520,6 +3699,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MAGOST_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3542,6 +3722,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_RABUTA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3564,6 +3745,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_NOMEL_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3586,6 +3768,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SPELON_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3608,6 +3791,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PAMTRE_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3630,6 +3814,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WATMEL_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3652,6 +3837,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DURIN_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3674,6 +3860,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BELUE_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3696,6 +3883,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LIECHI_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3718,6 +3906,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_GANLON_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3740,6 +3929,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SALAC_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3762,6 +3952,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PETAYA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3784,6 +3975,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_APICOT_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3806,6 +3998,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LANSAT_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3828,6 +4021,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_STARF_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3850,6 +4044,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ENIGMA_BERRY] =
     {
         .name = LANGUAGE_STRING(
@@ -3872,6 +4067,7 @@ const struct Item gItems[] =
         .battleUseFunc = ItemUseInBattle_EnigmaBerry,
         .secondaryId = 0,
     },
+
     [ITEM_UNUSED_BERRY_1] =
     {
         .name = LANGUAGE_STRING(
@@ -3894,6 +4090,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_UNUSED_BERRY_2] =
     {
         .name = LANGUAGE_STRING(
@@ -3916,6 +4113,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_UNUSED_BERRY_3] =
     {
         .name = LANGUAGE_STRING(
@@ -3938,6 +4136,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Hold items
+
     [ITEM_BRIGHT_POWDER] =
     {
         .name = LANGUAGE_STRING(
@@ -3960,6 +4161,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WHITE_HERB] =
     {
         .name = LANGUAGE_STRING(
@@ -3982,6 +4184,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MACHO_BRACE] =
     {
         .name = LANGUAGE_STRING(
@@ -4004,6 +4207,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_EXP_SHARE] =
     {
         .name = LANGUAGE_STRING(
@@ -4026,6 +4230,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_QUICK_CLAW] =
     {
         .name = LANGUAGE_STRING(
@@ -4048,6 +4253,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SOOTHE_BELL] =
     {
         .name = LANGUAGE_STRING(
@@ -4070,6 +4276,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MENTAL_HERB] =
     {
         .name = LANGUAGE_STRING(
@@ -4092,6 +4299,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CHOICE_BAND] =
     {
         .name = LANGUAGE_STRING(
@@ -4114,6 +4322,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_KINGS_ROCK] =
     {
         .name = LANGUAGE_STRING(
@@ -4136,6 +4345,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SILVER_POWDER] =
     {
         .name = LANGUAGE_STRING(
@@ -4158,6 +4368,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_AMULET_COIN] =
     {
         .name = LANGUAGE_STRING(
@@ -4180,6 +4391,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CLEANSE_TAG] =
     {
         .name = LANGUAGE_STRING(
@@ -4202,6 +4414,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SOUL_DEW] =
     {
         .name = LANGUAGE_STRING(
@@ -4224,6 +4437,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DEEP_SEA_TOOTH] =
     {
         .name = LANGUAGE_STRING(
@@ -4246,6 +4460,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DEEP_SEA_SCALE] =
     {
         .name = LANGUAGE_STRING(
@@ -4268,6 +4483,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SMOKE_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -4290,6 +4506,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_EVERSTONE] =
     {
         .name = LANGUAGE_STRING(
@@ -4312,6 +4529,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_FOCUS_BAND] =
     {
         .name = LANGUAGE_STRING(
@@ -4334,6 +4552,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LUCKY_EGG] =
     {
         .name = LANGUAGE_STRING(
@@ -4356,6 +4575,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SCOPE_LENS] =
     {
         .name = LANGUAGE_STRING(
@@ -4378,6 +4598,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_METAL_COAT] =
     {
         .name = LANGUAGE_STRING(
@@ -4400,6 +4621,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LEFTOVERS] =
     {
         .name = LANGUAGE_STRING(
@@ -4422,6 +4644,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DRAGON_SCALE] =
     {
         .name = LANGUAGE_STRING(
@@ -4444,6 +4667,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LIGHT_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -4466,6 +4690,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SOFT_SAND] =
     {
         .name = LANGUAGE_STRING(
@@ -4488,6 +4713,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HARD_STONE] =
     {
         .name = LANGUAGE_STRING(
@@ -4510,6 +4736,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MIRACLE_SEED] =
     {
         .name = LANGUAGE_STRING(
@@ -4532,6 +4759,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BLACK_GLASSES] =
     {
         .name = LANGUAGE_STRING(
@@ -4554,6 +4782,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BLACK_BELT] =
     {
         .name = LANGUAGE_STRING(
@@ -4576,6 +4805,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MAGNET] =
     {
         .name = LANGUAGE_STRING(
@@ -4598,6 +4828,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_MYSTIC_WATER] =
     {
         .name = LANGUAGE_STRING(
@@ -4620,6 +4851,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SHARP_BEAK] =
     {
         .name = LANGUAGE_STRING(
@@ -4642,6 +4874,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_POISON_BARB] =
     {
         .name = LANGUAGE_STRING(
@@ -4664,6 +4897,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_NEVER_MELT_ICE] =
     {
         .name = LANGUAGE_STRING(
@@ -4686,6 +4920,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SPELL_TAG] =
     {
         .name = LANGUAGE_STRING(
@@ -4708,6 +4943,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TWISTED_SPOON] =
     {
         .name = LANGUAGE_STRING(
@@ -4730,6 +4966,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CHARCOAL] =
     {
         .name = LANGUAGE_STRING(
@@ -4752,6 +4989,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DRAGON_FANG] =
     {
         .name = LANGUAGE_STRING(
@@ -4774,6 +5012,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SILK_SCARF] =
     {
         .name = LANGUAGE_STRING(
@@ -4796,6 +5035,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_UP_GRADE] =
     {
         .name = LANGUAGE_STRING(
@@ -4818,6 +5058,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SHELL_BELL] =
     {
         .name = LANGUAGE_STRING(
@@ -4840,6 +5081,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SEA_INCENSE] =
     {
         .name = LANGUAGE_STRING(
@@ -4862,6 +5104,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LAX_INCENSE] =
     {
         .name = LANGUAGE_STRING(
@@ -4884,6 +5127,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LUCKY_PUNCH] =
     {
         .name = LANGUAGE_STRING(
@@ -4906,6 +5150,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_METAL_POWDER] =
     {
         .name = LANGUAGE_STRING(
@@ -4928,6 +5173,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_THICK_CLUB] =
     {
         .name = LANGUAGE_STRING(
@@ -4950,6 +5196,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_STICK] =
     {
         .name = LANGUAGE_STRING(
@@ -4972,6 +5219,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E2] =
     {
         .name = LANGUAGE_STRING(
@@ -4994,6 +5242,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E3] =
     {
         .name = LANGUAGE_STRING(
@@ -5016,6 +5265,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E4] =
     {
         .name = LANGUAGE_STRING(
@@ -5038,6 +5288,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E5] =
     {
         .name = LANGUAGE_STRING(
@@ -5060,6 +5311,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E6] =
     {
         .name = LANGUAGE_STRING(
@@ -5082,6 +5334,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E7] =
     {
         .name = LANGUAGE_STRING(
@@ -5104,6 +5357,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E8] =
     {
         .name = LANGUAGE_STRING(
@@ -5126,6 +5380,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0E9] =
     {
         .name = LANGUAGE_STRING(
@@ -5148,6 +5403,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0EA] =
     {
         .name = LANGUAGE_STRING(
@@ -5170,6 +5426,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0EB] =
     {
         .name = LANGUAGE_STRING(
@@ -5192,6 +5449,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0EC] =
     {
         .name = LANGUAGE_STRING(
@@ -5214,6 +5472,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0ED] =
     {
         .name = LANGUAGE_STRING(
@@ -5236,6 +5495,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0EE] =
     {
         .name = LANGUAGE_STRING(
@@ -5258,6 +5518,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0EF] =
     {
         .name = LANGUAGE_STRING(
@@ -5280,6 +5541,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F0] =
     {
         .name = LANGUAGE_STRING(
@@ -5302,6 +5564,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F1] =
     {
         .name = LANGUAGE_STRING(
@@ -5324,6 +5587,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F2] =
     {
         .name = LANGUAGE_STRING(
@@ -5346,6 +5610,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F3] =
     {
         .name = LANGUAGE_STRING(
@@ -5368,6 +5633,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F4] =
     {
         .name = LANGUAGE_STRING(
@@ -5390,6 +5656,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F5] =
     {
         .name = LANGUAGE_STRING(
@@ -5412,6 +5679,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F6] =
     {
         .name = LANGUAGE_STRING(
@@ -5434,6 +5702,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F7] =
     {
         .name = LANGUAGE_STRING(
@@ -5456,6 +5725,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F8] =
     {
         .name = LANGUAGE_STRING(
@@ -5478,6 +5748,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0F9] =
     {
         .name = LANGUAGE_STRING(
@@ -5500,6 +5771,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0FA] =
     {
         .name = LANGUAGE_STRING(
@@ -5522,6 +5794,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0FB] =
     {
         .name = LANGUAGE_STRING(
@@ -5544,6 +5817,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0FC] =
     {
         .name = LANGUAGE_STRING(
@@ -5566,6 +5840,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_0FD] =
     {
         .name = LANGUAGE_STRING(
@@ -5588,6 +5863,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_RED_SCARF] =
     {
         .name = LANGUAGE_STRING(
@@ -5610,6 +5886,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BLUE_SCARF] =
     {
         .name = LANGUAGE_STRING(
@@ -5632,6 +5909,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_PINK_SCARF] =
     {
         .name = LANGUAGE_STRING(
@@ -5654,6 +5932,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_GREEN_SCARF] =
     {
         .name = LANGUAGE_STRING(
@@ -5676,6 +5955,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_YELLOW_SCARF] =
     {
         .name = LANGUAGE_STRING(
@@ -5698,6 +5978,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// Key items
+
     [ITEM_MACH_BIKE] =
     {
         .name = LANGUAGE_STRING(
@@ -5720,6 +6003,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = MACH_BIKE,
     },
+
     [ITEM_COIN_CASE] =
     {
         .name = LANGUAGE_STRING(
@@ -5742,6 +6026,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ITEMFINDER] =
     {
         .name = LANGUAGE_STRING(
@@ -5764,6 +6049,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_OLD_ROD] =
     {
         .name = LANGUAGE_STRING(
@@ -5786,6 +6072,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = OLD_ROD,
     },
+
     [ITEM_GOOD_ROD] =
     {
         .name = LANGUAGE_STRING(
@@ -5808,6 +6095,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = GOOD_ROD,
     },
+
     [ITEM_SUPER_ROD] =
     {
         .name = LANGUAGE_STRING(
@@ -5830,6 +6118,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = SUPER_ROD,
     },
+
     [ITEM_SS_TICKET] =
     {
         .name = LANGUAGE_STRING(
@@ -5852,6 +6141,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CONTEST_PASS] =
     {
         .name = LANGUAGE_STRING(
@@ -5874,6 +6164,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_10B] =
     {
         .name = LANGUAGE_STRING(
@@ -5896,6 +6187,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_WAILMER_PAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -5918,6 +6210,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DEVON_GOODS] =
     {
         .name = LANGUAGE_STRING(
@@ -5940,6 +6233,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SOOT_SACK] =
     {
         .name = LANGUAGE_STRING(
@@ -5962,6 +6256,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BASEMENT_KEY] =
     {
         .name = LANGUAGE_STRING(
@@ -5984,6 +6279,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ACRO_BIKE] =
     {
         .name = LANGUAGE_STRING(
@@ -6006,6 +6302,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = ACRO_BIKE,
     },
+
     [ITEM_POKEBLOCK_CASE] =
     {
         .name = LANGUAGE_STRING(
@@ -6028,6 +6325,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_LETTER] =
     {
         .name = LANGUAGE_STRING(
@@ -6050,6 +6348,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_EON_TICKET] =
     {
         .name = LANGUAGE_STRING(
@@ -6072,6 +6371,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 1,
     },
+
     [ITEM_RED_ORB] =
     {
         .name = LANGUAGE_STRING(
@@ -6094,6 +6394,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_BLUE_ORB] =
     {
         .name = LANGUAGE_STRING(
@@ -6116,6 +6417,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_SCANNER] =
     {
         .name = LANGUAGE_STRING(
@@ -6138,6 +6440,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_GO_GOGGLES] =
     {
         .name = LANGUAGE_STRING(
@@ -6160,6 +6463,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_METEORITE] =
     {
         .name = LANGUAGE_STRING(
@@ -6182,6 +6486,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ROOM_1_KEY] =
     {
         .name = LANGUAGE_STRING(
@@ -6204,6 +6509,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ROOM_2_KEY] =
     {
         .name = LANGUAGE_STRING(
@@ -6226,6 +6532,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ROOM_4_KEY] =
     {
         .name = LANGUAGE_STRING(
@@ -6248,6 +6555,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ROOM_6_KEY] =
     {
         .name = LANGUAGE_STRING(
@@ -6270,6 +6578,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_STORAGE_KEY] =
     {
         .name = LANGUAGE_STRING(
@@ -6292,6 +6601,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_ROOT_FOSSIL] =
     {
         .name = LANGUAGE_STRING(
@@ -6314,6 +6624,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_CLAW_FOSSIL] =
     {
         .name = LANGUAGE_STRING(
@@ -6336,6 +6647,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_DEVON_SCOPE] =
     {
         .name = LANGUAGE_STRING(
@@ -6358,6 +6670,9 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
+// TMs/HMs
+
     [ITEM_TM_FOCUS_PUNCH] =
     {
         .name = LANGUAGE_STRING(
@@ -6380,6 +6695,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_DRAGON_CLAW] =
     {
         .name = LANGUAGE_STRING(
@@ -6402,6 +6718,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_WATER_PULSE] =
     {
         .name = LANGUAGE_STRING(
@@ -6424,6 +6741,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_CALM_MIND] =
     {
         .name = LANGUAGE_STRING(
@@ -6446,6 +6764,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_ROAR] =
     {
         .name = LANGUAGE_STRING(
@@ -6468,6 +6787,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_TOXIC] =
     {
         .name = LANGUAGE_STRING(
@@ -6490,6 +6810,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_HAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -6512,6 +6833,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_BULK_UP] =
     {
         .name = LANGUAGE_STRING(
@@ -6534,6 +6856,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_BULLET_SEED] =
     {
         .name = LANGUAGE_STRING(
@@ -6556,6 +6879,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_HIDDEN_POWER] =
     {
         .name = LANGUAGE_STRING(
@@ -6578,6 +6902,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SUNNY_DAY] =
     {
         .name = LANGUAGE_STRING(
@@ -6600,6 +6925,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_TAUNT] =
     {
         .name = LANGUAGE_STRING(
@@ -6622,6 +6948,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_ICE_BEAM] =
     {
         .name = LANGUAGE_STRING(
@@ -6644,6 +6971,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_BLIZZARD] =
     {
         .name = LANGUAGE_STRING(
@@ -6666,6 +6994,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_HYPER_BEAM] =
     {
         .name = LANGUAGE_STRING(
@@ -6688,6 +7017,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_LIGHT_SCREEN] =
     {
         .name = LANGUAGE_STRING(
@@ -6710,6 +7040,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_PROTECT] =
     {
         .name = LANGUAGE_STRING(
@@ -6732,6 +7063,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_RAIN_DANCE] =
     {
         .name = LANGUAGE_STRING(
@@ -6754,6 +7086,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_GIGA_DRAIN] =
     {
         .name = LANGUAGE_STRING(
@@ -6776,6 +7109,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SAFEGUARD] =
     {
         .name = LANGUAGE_STRING(
@@ -6798,6 +7132,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_FRUSTRATION] =
     {
         .name = LANGUAGE_STRING(
@@ -6820,6 +7155,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SOLAR_BEAM] =
     {
         .name = LANGUAGE_STRING(
@@ -6842,6 +7178,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_IRON_TAIL] =
     {
         .name = LANGUAGE_STRING(
@@ -6864,6 +7201,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_THUNDERBOLT] =
     {
         .name = LANGUAGE_STRING(
@@ -6886,6 +7224,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_THUNDER] =
     {
         .name = LANGUAGE_STRING(
@@ -6908,6 +7247,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_EARTHQUAKE] =
     {
         .name = LANGUAGE_STRING(
@@ -6930,6 +7270,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_RETURN] =
     {
         .name = LANGUAGE_STRING(
@@ -6952,6 +7293,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_DIG] =
     {
         .name = LANGUAGE_STRING(
@@ -6974,6 +7316,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_PSYCHIC] =
     {
         .name = LANGUAGE_STRING(
@@ -6996,6 +7339,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SHADOW_BALL] =
     {
         .name = LANGUAGE_STRING(
@@ -7018,6 +7362,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_BRICK_BREAK] =
     {
         .name = LANGUAGE_STRING(
@@ -7040,6 +7385,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_DOUBLE_TEAM] =
     {
         .name = LANGUAGE_STRING(
@@ -7062,6 +7408,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_REFLECT] =
     {
         .name = LANGUAGE_STRING(
@@ -7084,6 +7431,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SHOCK_WAVE] =
     {
         .name = LANGUAGE_STRING(
@@ -7106,6 +7454,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_FLAMETHROWER] =
     {
         .name = LANGUAGE_STRING(
@@ -7128,6 +7477,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SLUDGE_BOMB] =
     {
         .name = LANGUAGE_STRING(
@@ -7150,6 +7500,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SANDSTORM] =
     {
         .name = LANGUAGE_STRING(
@@ -7172,6 +7523,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_FIRE_BLAST] =
     {
         .name = LANGUAGE_STRING(
@@ -7194,6 +7546,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_ROCK_TOMB] =
     {
         .name = LANGUAGE_STRING(
@@ -7216,6 +7569,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_AERIAL_ACE] =
     {
         .name = LANGUAGE_STRING(
@@ -7238,6 +7592,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_TORMENT] =
     {
         .name = LANGUAGE_STRING(
@@ -7260,6 +7615,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_FACADE] =
     {
         .name = LANGUAGE_STRING(
@@ -7282,6 +7638,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SECRET_POWER] =
     {
         .name = LANGUAGE_STRING(
@@ -7304,6 +7661,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_REST] =
     {
         .name = LANGUAGE_STRING(
@@ -7326,6 +7684,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_ATTRACT] =
     {
         .name = LANGUAGE_STRING(
@@ -7348,6 +7707,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_THIEF] =
     {
         .name = LANGUAGE_STRING(
@@ -7370,6 +7730,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_STEEL_WING] =
     {
         .name = LANGUAGE_STRING(
@@ -7392,6 +7753,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SKILL_SWAP] =
     {
         .name = LANGUAGE_STRING(
@@ -7414,6 +7776,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_SNATCH] =
     {
         .name = LANGUAGE_STRING(
@@ -7436,6 +7799,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_TM_OVERHEAT] =
     {
         .name = LANGUAGE_STRING(
@@ -7458,6 +7822,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_CUT] =
     {
         .name = LANGUAGE_STRING(
@@ -7480,6 +7845,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_FLY] =
     {
         .name = LANGUAGE_STRING(
@@ -7502,6 +7868,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_SURF] =
     {
         .name = LANGUAGE_STRING(
@@ -7524,6 +7891,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_STRENGTH] =
     {
         .name = LANGUAGE_STRING(
@@ -7546,6 +7914,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_FLASH] =
     {
         .name = LANGUAGE_STRING(
@@ -7568,6 +7937,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_ROCK_SMASH] =
     {
         .name = LANGUAGE_STRING(
@@ -7590,6 +7960,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_WATERFALL] =
     {
         .name = LANGUAGE_STRING(
@@ -7612,6 +7983,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_HM_DIVE] =
     {
         .name = LANGUAGE_STRING(
@@ -7634,6 +8006,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_15B] =
     {
         .name = LANGUAGE_STRING(
@@ -7656,6 +8029,7 @@ const struct Item gItems[] =
         .battleUseFunc = NULL,
         .secondaryId = 0,
     },
+
     [ITEM_15C] =
     {
         .name = LANGUAGE_STRING(
