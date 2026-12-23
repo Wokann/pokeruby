@@ -7,6 +7,7 @@ TYPESGFXDIR := graphics/types
 ROULETTEGFXDIR := graphics/roulette
 SLOTMACHINEGFXDIR := graphics/slot_machine
 PKNAVOPTIONSGFXDIR := graphics/pokenav/options
+PKNAVHEADERGFXDIR := graphics/pokenav/left_headers
 WALLPAPERGFXDIR := graphics/pokemon_storage/wallpapers
 JPCONTESTGFXDIR := graphics/contest/japanese
 INTROGFXDIR := graphics/intro
@@ -259,6 +260,28 @@ $(WALLPAPERGFXDIR)/plain/tiles.4bpp: $(WALLPAPERGFXDIR)/plain/frame.4bpp $(WALLP
 
 
 ### Pokenav ###
+
+$(PKNAVHEADERGFXDIR)/search_to_cute.4bpp: $(PKNAVHEADERGFXDIR)/search.4bpp \
+                                          $(PKNAVHEADERGFXDIR)/party.4bpp \
+                                          $(PKNAVHEADERGFXDIR)/beauty.4bpp \
+                                          $(PKNAVHEADERGFXDIR)/cute.4bpp
+	@cat $^ >$@
+
+$(PKNAVHEADERGFXDIR)/smart_to_cool.4bpp: $(PKNAVHEADERGFXDIR)/smart.4bpp \
+                                         $(PKNAVHEADERGFXDIR)/tough.4bpp \
+                                         $(PKNAVHEADERGFXDIR)/cool.4bpp
+	@cat $^ >$@
+
+$(PKNAVHEADERGFXDIR)/%/search_to_cute.4bpp: $(PKNAVHEADERGFXDIR)/%/search.4bpp \
+                                            $(PKNAVHEADERGFXDIR)/%/party.4bpp \
+                                            $(PKNAVHEADERGFXDIR)/%/beauty.4bpp \
+                                            $(PKNAVHEADERGFXDIR)/%/cute.4bpp
+	@cat $^ >$@
+
+$(PKNAVHEADERGFXDIR)/%/smart_to_cool.4bpp: $(PKNAVHEADERGFXDIR)/%/smart.4bpp \
+                                           $(PKNAVHEADERGFXDIR)/%/tough.4bpp \
+                                           $(PKNAVHEADERGFXDIR)/%/cool.4bpp
+	@cat $^ >$@
 
 $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/condition.4bpp \

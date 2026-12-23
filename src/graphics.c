@@ -1650,37 +1650,37 @@ const u32 gPokenavCondition_Gfx[] = INCGFX_U32("graphics/pokenav/condition/graph
 #endif
 const u16 gPokenavCondition_Pal[] = INCGFX_U16("graphics/pokenav/condition/graph.pal", ".gbapal");
 #if GERMAN
-const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/german/search_to_cute.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/german/search_to_cute.4bpp", ".lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/german/cancel.png", ".4bpp");
 #elif ITALIAN
-const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/italian/search_to_cute.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/italian/search_to_cute.4bpp", ".lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/italian/cancel.png", ".4bpp");
 #elif FRENCH
-const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/search_to_cute.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/search_to_cute.4bpp", ".lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/french/cancel.png", ".4bpp");
 #elif SPANISH
-const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/search_to_cute.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/search_to_cute.4bpp", ".lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/spanish/cancel.png", ".4bpp");
 #else
-const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/search_to_cute.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSearchToCute_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/search_to_cute.4bpp", ".lz");
 const u8 gPokenavConditionCancel_Gfx[] = INCGFX_U8("graphics/pokenav/condition/cancel.png", ".4bpp");
 #endif
 const u16 gPokenavConditionPokeball_Pal[] = INCGFX_U16("graphics/pokenav/condition/pokeball.pal", ".gbapal");
 const u16 gPokenavConditionCancelUnselected_Pal[] = INCGFX_U16("graphics/pokenav/condition/cancel_unselected.pal", ".gbapal");
 #if GERMAN
-const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/german/smart_to_cool.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/german/smart_to_cool.4bpp", ".lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/german/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
 #elif ITALIAN
-const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/italian/smart_to_cool.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/italian/smart_to_cool.4bpp", ".lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/italian/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
 #elif FRENCH
-const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/smart_to_cool.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/french/smart_to_cool.4bpp", ".lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/french/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
 #elif SPANISH
-const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/smart_to_cool.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/spanish/smart_to_cool.4bpp", ".lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/spanish/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
 #else
-const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/smart_to_cool.png", ".4bpp.lz");
+const u8 gPokenavLeftHeadersSmartToCool_Gfx[] = INCGFX_U8("graphics/pokenav/left_headers/smart_to_cool.4bpp", ".lz");
 const u8 gMonMarkingsMenu_Gfx[] = INCGFX_U8("graphics/interface/mon_markings_menu.png", ".4bpp", "-num_tiles 41");
 #endif
 const u16 gPokenavLeftHeaderAlt_Pal[] = INCGFX_U16("graphics/pokenav/left_headers/palette_alt.pal", ".gbapal");
