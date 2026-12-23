@@ -63,7 +63,7 @@ extern const u16 gConditionSearchResultFramePal[];
 extern const u8 gTrainerEyesMisc_Pal[];
 extern const u16 gPokenavListBackground_Pal[];
 extern const u16 gConditionGraphData_Pal[];
-extern const u8 *const gPokenavCityMaps[][2];
+extern const u32 *const gPokenavCityMaps[][2];
 extern const u16 gPokenavBgDotsPal[];
 extern const u8 *const gPokenavMainMenuDescriptions[];
 extern const u8 *const gPokenavConditionMenuDescriptions[];

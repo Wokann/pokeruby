@@ -160,6 +160,7 @@ struct UsePokeblockSession
 };
 
 #define CONDITION_MONS_LOADED 3
+#define NUM_CITY_MAPS 22
 
 struct PokenavState
 {
@@ -292,7 +293,7 @@ struct PokenavState
     /*0xBC96*/ u8 ribbonRowCounts[0x4];
     /*0xBC9A*/ u8 cityMapSectionIndex;
     /*0xBC9B*/ u8 cityMapBufferIndex;
-    /*0xBC9C*/ u8 cityZoomPics[22][200];
+    /*0xBC9C*/ u8 cityZoomPics[NUM_CITY_MAPS][200];
     /*0xCDCC*/ const u8 *cityMapTilemapPtrs[16][2];
     /*0xCE4C*/ u16 paletteGradientIndex;
     /*0xCE4E*/ u16 paletteGradientTarget;
