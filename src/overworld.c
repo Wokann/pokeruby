@@ -1894,10 +1894,10 @@ static void InitOverworldGraphicsRegisters(void)
     REG_MOSAIC = 0;
     REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ;
     REG_WINOUT = WINOUT_WIN01_BG0 | WINOUT_WINOBJ_BG0;
-    REG_WIN0H = 255;
-    REG_WIN0V = 255;
-    REG_WIN1H = -1;
-    REG_WIN1V = -1;
+    REG_WIN0H = 0xFF;
+    REG_WIN0V = 0xFF;
+    REG_WIN1H = 0xFFFF;
+    REG_WIN1V = 0xFFFF;
     REG_BLDCNT = gOverworldBackgroundLayerFlags[1] | gOverworldBackgroundLayerFlags[2] | gOverworldBackgroundLayerFlags[3] | BLDCNT_TGT2_OBJ | BLDCNT_EFFECT_BLEND;
     REG_BLDALPHA = BLDALPHA_BLEND(13, 7);
     *gBGHOffsetRegs[0] = 0;

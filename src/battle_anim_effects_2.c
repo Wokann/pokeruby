@@ -3143,12 +3143,12 @@ static void AnimMagentaHeart(struct Sprite *sprite)
 
 void AnimTask_FakeOut(u8 taskId)
 {
-    int win0v;
+    u16 win0v;
     bool8 isContest = IsContest();
     u16 win0h = DISPLAY_WIDTH;
     if (isContest)
     {
-        win0h = 0x98;
+        win0h = 152;
         win0v = 0;
     }
     else
@@ -3163,7 +3163,7 @@ void AnimTask_FakeOut(u8 taskId)
     REG_WININ = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_ALL;
     REG_WINOUT = WINOUT_WIN01_ALL | WINOUT_WINOBJ_ALL;
     REG_BLDCNT = BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_DARKEN;
-    REG_BLDY = 0x10;
+    REG_BLDY = 16;
     gTasks[taskId].data[0] = win0v;
     gTasks[taskId].data[1] = win0h;
     gTasks[taskId].func = AnimTask_FakeOut_Step1;
