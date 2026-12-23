@@ -1380,6 +1380,20 @@ static void Task_TradeEvolutionScene(u8 taskId)
     }
 }
 
+#undef tState
+#undef tMonPtrLo
+#undef tMonPtrHi
+#undef tPreEvoSpecies
+#undef tPostEvoSpecies
+#undef tCanStop
+#undef tBits
+#undef tLearnsFirstMove
+#undef tLearnMoveState
+#undef tLearnMoveYesState
+#undef tLearnMoveNoState
+#undef tEvoWasStopped
+#undef tPartyId
+
 /*
 DizzyEgg, 27.08.2017
 NOTE:

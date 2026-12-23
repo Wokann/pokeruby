@@ -337,8 +337,6 @@ void VBlankCB_BagMenuRun(void)
 #define tItemCount        data[1]
 #define tPocketSwitchDir  data[5]
 
-#define tUsingRegisteredKeyItem data[2] // See usage in item_use.c
-
 #define tBagExitCallbackHi         data[8]
 #define tBagExitCallbackLo         data[9]
 #define tBagHighlightedSlotPlusOne data[10] // Absolute item slot plus one, or zero if not highlighted.
@@ -2051,6 +2049,8 @@ void CB2_ReturnToBagMenuPocket(void)
     }
 }
 
+#define tUsingRegisteredKeyItem data[2] // See usage in item_use.c
+
 static void ItemMenu_UseOutOfBattle(u8 taskId)
 {
     if (GetItemFieldFunc(gSpecialVar_ItemId) != NULL)
@@ -2739,6 +2739,8 @@ bool32 UseRegisteredKeyItemOnField(void)
     ScriptContext_SetupScript(EventScript_SelectWithoutRegisteredItem);
     return TRUE;
 }
+
+#undef tUsingRegisteredKeyItem
 
 static void CB2_InitBagMenuFromBattle(void)
 {
