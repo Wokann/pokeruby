@@ -1,10 +1,10 @@
-RusturfTunnel_Text_ComeAndGetSome::
+RusturfTunnel_Text_ComeAndGetSome:
 	.string "Alors, tu me suis?$"
 
-RusturfTunnel_Text_Peeko::
+RusturfTunnel_Text_Peeko:
 	.string "PIKO: Pii pikooo!$"
 
-RusturfTunnel_Text_GruntIntro::
+RusturfTunnel_Text_GruntIntro:
 	.string "C'est pas possible...\p"
 	.string "Ce POKéMON pris en otage ne me\n"
 	.string "sert à rien!\p"
@@ -13,10 +13,10 @@ RusturfTunnel_Text_GruntIntro::
 	.string "Hé! Toi!\n"
 	.string "Alors, tu veux te battre contre moi?$"
 
-RusturfTunnel_Text_GruntDefeat::
+RusturfTunnel_Text_GruntDefeat:
 	.string "Arrrg! Ma carrière de criminel finit mal!$"
 
-RusturfTunnel_Text_GruntTakePackage::
+RusturfTunnel_Text_GruntTakePackage:
 	.string "C'est vraiment pas juste...\p"
 	.string "Le CHEF m'avait dit que ce serait simple\n"
 	.string "comme bonjour.\p"
@@ -25,10 +25,10 @@ RusturfTunnel_Text_GruntTakePackage::
 	.string "Pff! Si tu l'veux vraiment,\n"
 	.string "t'as qu'à l'prendre!$"
 
-RusturfTunnel_Text_PeekoGladToSeeYouSafe::
+RusturfTunnel_Text_PeekoGladToSeeYouSafe:
 	.string "PIKO! Tu es sauf! Quelle joie!$"
 
-RusturfTunnel_Text_ThankYouLetsGoHomePeeko::
+RusturfTunnel_Text_ThankYouLetsGoHomePeeko:
 	.string "PIKO te doit la vie!\p"
 	.string "On m'appelle M. MARCO.\n"
 	.string "Et toi?\p"
@@ -43,7 +43,7 @@ RusturfTunnel_Text_ThankYouLetsGoHomePeeko::
 	.string "Allez, viens PIKO. On rentre.\p"
 	.string "PIKO: Pihikoh!$"
 
-RusturfTunnel_Text_WhyCantTheyKeepDigging::
+RusturfTunnel_Text_WhyCantTheyKeepDigging:
 	.string "... ...\p"
 	.string "Pourquoi ne peuvent-ils plus creuser?\n"
 	.string "La roche est-elle trop dure?\p"
@@ -55,29 +55,29 @@ RusturfTunnel_Text_WhyCantTheyKeepDigging::
 	.string "Mais ce...\n"
 	.string "Que faire?$"
 
-RusturfTunnel_Text_ToGetToVerdanturf::
+RusturfTunnel_Text_ToGetToVerdanturf:
 	.string "Pour aller de MEROUVILLE à VERGAZON,\n"
 	.string "il faut aller à MYOKARA et ensuite\l"
 	.string "passer par POIVRESSEL et LAVANDIA...$"
 
-RusturfTunnel_Text_YouShatteredBoulderTakeHM::
+RusturfTunnel_Text_YouShatteredBoulderTakeHM:
 	.string "Waouh! Tu as pulvérisé ce bloc de pierre\n"
 	.string "qui bouchait le passage.\p"
 	.string "Pour que tu saches combien j'apprécie,\n"
 	.string "j'aimerais que tu prennes cette CS.$"
 
-RusturfTunnel_Text_ExplainStrength::
+RusturfTunnel_Text_ExplainStrength:
 	.string "Cette CS contient FORCE.\p"
 	.string "Si un POKéMON musclé l'apprend, il sera\n"
 	.string "capable de déplacer de gros rochers.$"
 
-RusturfTunnel_Text_WandaReunion::
+RusturfTunnel_Text_WandaReunion:
 	.string "SYLVIE! Maintenant, on peut\n"
 	.string "se voir quand on veut!\p"
 	.string "SYLVIE: C'est... merveilleux.\p"
 	.string "Repose-toi un peu chez moi.$"
 
-RusturfTunnel_Text_BoyfriendOnOtherSideOfRock::
+RusturfTunnel_Text_BoyfriendOnOtherSideOfRock:
 	.string "De l'autre côté de ce rocher...\n"
 	.string "C'est là que se trouve mon petit ami.\p"
 	.string "Il... Il ne creuse pas le tunnel rien que\n"
@@ -85,7 +85,7 @@ RusturfTunnel_Text_BoyfriendOnOtherSideOfRock::
 	.string "S'il travaille dur, c'est pour que tout\n"
 	.string "le monde puisse en profiter.$"
 
-RusturfTunnel_Text_MikeIntro::
+RusturfTunnel_Text_MikeIntro:
 	.string "Comment appelle-t-on un homme vivant\n"
 	.string "dans les montagnes?\p"
 	.string "Un homme des montagnes?\n"
@@ -93,11 +93,11 @@ RusturfTunnel_Text_MikeIntro::
 	.string "POKéMON vivant dans les montagnes\l"
 	.string "un POKéMON des montagnes?$"
 
-RusturfTunnel_Text_MikeDefeat::
+RusturfTunnel_Text_MikeDefeat:
 	.string "Mes POKéMON...\n"
 	.string "n'ont plus de pouvoir...$"
 
-RusturfTunnel_Text_MikePostBattle::
+RusturfTunnel_Text_MikePostBattle:
 	.string "Ici, ils ont interrompu l'aménagement\n"
 	.string "pour protéger les POKéMON, pas vrai?\p"
 	.string "C'est une question de bien-être!$"
