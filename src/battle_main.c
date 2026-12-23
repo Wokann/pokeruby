@@ -58,25 +58,6 @@
 #include "constants/species.h"
 #include "constants/trainers.h"
 
-static void SpriteCB_DebugBattleTransition(struct Sprite *sprite);
-void SpriteCB_DebugBattleTransition_Main(struct Sprite *);
-void SpriteCB_Flicker(struct Sprite *);
-void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
-void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
-void SpriteCB_AnimFaintOpponent(struct Sprite *);
-void SpriteCB_BounceEffect(struct Sprite *);
-void BattleIntroDrawPartySummaryScreens(void);
-void BattleIntroPrintTrainerWantsToBattle(void);
-void BattleIntroPrintWildMonAttacked(void);
-
-static void CB2_InitBattleInternal(void);
-static void CB2_HandleStartBattle(void);
-static void CB2_HandleStartMultiBattle(void);
-static u8 CreateNPCTrainerParty(struct Pokemon *, u16);
-static void BattleStartClearSetData(void);
-static void BattleIntroGetMonsData(void);
-static void BattleIntroPrintPlayerSendsOut(void);
-
 struct UnknownStruct7
 {
     u8 unk0;
@@ -108,18 +89,35 @@ extern const u8 *const gBattlescriptsForBallThrow[];
 extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
 
+static void CB2_InitBattleInternal(void);
+static void CB2_HandleStartMultiBattle(void);
+static void CB2_HandleStartBattle(void);
+static void SpriteCB_DebugBattleTransition(struct Sprite *sprite);
+void SpriteCB_DebugBattleTransition_Main(struct Sprite *sprite);
+static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 static void BattleMainCB1(void);
+void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
+void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
+void SpriteCB_Flicker(struct Sprite *sprite);
+void SpriteCB_AnimFaintOpponent(struct Sprite *sprite);
 static void SpriteCB_BlinkVisible(struct Sprite *sprite);
-static void SpriteCB_BattleSpriteSlideLeft(struct Sprite *sprite);
 static void SpriteCB_Idle(struct Sprite *sprite);
-static void BattleIntroPrepareBackgroundSlide(void);
-static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
-void SetActionsAndBattlersTurnOrder(void);
+static void SpriteCB_BattleSpriteSlideLeft(struct Sprite *sprite);
 static void TurnValuesCleanUp(bool8 partialCleanup);
+void SpriteCB_BounceEffect(struct Sprite *sprite);
+static void BattleStartClearSetData(void);
+static void BattleIntroGetMonsData(void);
+static void BattleIntroPrepareBackgroundSlide(void);
+void BattleIntroDrawPartySummaryScreens(void);
+void BattleIntroPrintTrainerWantsToBattle(void);
+void BattleIntroPrintWildMonAttacked(void);
+static void BattleIntroPrintPlayerSendsOut(void);
 static void RunTurnActionsFunctions(void);
+void SetActionsAndBattlersTurnOrder(void);
+static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
 static void FreeResetData_ReturnToOvOrDoEvolutions(void);
-static void TryEvolvePokemon(void);
 static void ReturnFromBattleToOverworld(void);
+static void TryEvolvePokemon(void);
 static void WaitForEvoSceneToFinish(void);
 
 COMMON_DATA MainCallback gPreBattleCallback1 = NULL;

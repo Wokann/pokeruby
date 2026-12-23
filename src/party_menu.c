@@ -70,64 +70,6 @@ struct PartyMenuHandlersStruct
     /*0x8*/u8 initialPromptTextId; // element in sActionStringTable
 };
 
-static void DisplayLevelUpStatsPg1(u8 taskId);
-static void DisplayLevelUpStatsPg2(u8 taskId);
-static void StopLearningMovePrompt(u8 taskId);
-static void Task_DisplayLevelUpStatsPg1(u8 taskId);
-static void Task_DisplayLevelUpStatsPg2(u8 taskId);
-static void Task_DoLearnedMoveFanfareAfterText(u8 taskId);
-static void Task_HandleReplaceMoveYesNoInput(u8 taskId);
-static void Task_HandleStopLearningMoveYesNoInput(u8 taskId);
-static void Task_LearnedMove(u8 taskId);
-static void Task_PartyMenuReplaceMove(u8 taskId);
-static void Task_ReplaceMoveYesNo(u8 taskId);
-static void Task_SacredAshLoop(u8 taskId);
-static void Task_SendMailToPCYesNo(u8 taskId);
-static void Task_ShowSummaryScreenToForgetMove(u8 taskId);
-static void Task_StopLearningMoveYesNo(u8 taskId);
-static void Task_SwitchItemsYesNo(u8 taskId);
-static void Task_TryLearnNewMoves(u8 taskId);
-static void Task_TryLearningNextMove(u8 taskId);
-static void TryUsePPItem(u8 taskId);
-static void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon);
-static void UseSacredAsh(u8 taskId);
-
-static void DummyPartyMenuAfterMonHP(u8 monIndex, struct Pokemon *pokemon);
-static void TryPrintPartyMenuMonNickname(u8 monIndex, struct Pokemon *pokemon);
-static void PartyMenuTryPrintHP(u8 monIndex, struct Pokemon *pokemon);
-static void Task_SlideSelectedSlotsOnscreenMainAndWide(u8 taskId);
-static void Task_SlideSelectedSlotsOnscreenWide(u8 taskId);
-static void Task_SwitchPartyMon(u8 taskId);
-static void Task_PrintAndWaitForText(u8 taskId);
-static void Task_FinishPartyMenuMoveLearning(u8 taskId);
-static void ClearPartyMenuMonText(u8 monIndex);
-static void Task_SlideSelectedSlotsOffscreenMainAndWide(u8 taskId);
-static void Task_SlideSelectedSlotsOffscreenWide(u8 taskId);
-static void CB2_InitPartyMenu(void);
-static void ReDrawPartyMonBackgrounds(void);
-static void DrawPartyMenuLargeMonBackground(s16 x, u16 y, u8 isEmpty, u8 paletteNum);
-static void DrawPartyMenuSmallMonBackground(s16 x, u16 y, u8 paletteNum);
-static void SetPartyMenuCursorSpriteId(u8 taskId, u8 spriteId);
-static void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
-static void ChangeDefaultPartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
-void ChangeLinkDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
-static void SpriteCB_BouncePartyMonIcon(struct Sprite *sprite);
-static void SpriteCB_UpdatePartyMonIcon(struct Sprite *sprite);
-static void AnimateSelectedPartyIcon(u8 taskId, u8 monIndex, u8 animNum);
-static u8 GetPartyMenuCursorSpriteId(u8 taskId);
-static void SpriteCB_PartyMonIconSlide(struct Sprite *sprite);
-static u8 GetMonIconSpriteId(u8 taskId, u8 monIndex);
-void SpriteCB_UpdateHeldItemIconPosition(struct Sprite *sprite);
-static void SetSelectedMoveForPPItem(u8 taskId);
-static void ReturnToUseOnWhichMon(u8 taskId);
-static bool8 SetupDefaultPartyMenu(void);
-static void InitPartyMenuGpuRegs(void);
-static void VBlankCB_PartyMenu(void);
-static bool8 LoadPartyMenuGraphics(u8 loadStep);
-static void DrawPartyMenuMonBackgroundWithStatus(const u8 *coords, u8 monIndex, u8 paletteNum, u8 useAlternatePalette);
-static void DrawBattleTowerOkButton(u8 paletteNum);
-static void DrawPartyMenuCancelButton(u8 paletteNum);
-
 COMMON_DATA void (*gPokemonItemUseCallback)(u8 taskId, u16 itemId, TaskFunc task) = NULL;
 
 EWRAM_DATA u8 gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
@@ -136,9 +78,64 @@ EWRAM_DATA u8 gPartyMenuMessage_IsPrinting = FALSE;
 EWRAM_DATA u16 gPartyMenuItemId = 0;
 static EWRAM_DATA u8 sPartyMenuLayout = PARTY_LAYOUT_SINGLE;
 
-#include "data/party_menu.h"
+static void VBlankCB_PartyMenu(void);
+static bool8 SetupDefaultPartyMenu(void);
+static void CB2_InitPartyMenu(void);
+static void InitPartyMenuGpuRegs(void);
+static bool8 LoadPartyMenuGraphics(u8 loadStep);
+static void ReDrawPartyMonBackgrounds(void);
+static void DrawPartyMenuSmallMonBackground(s16 x, u16 y, u8 paletteNum);
+static void DrawPartyMenuLargeMonBackground(s16 x, u16 y, u8 isEmpty, u8 paletteNum);
+static void DrawBattleTowerOkButton(u8 paletteNum);
+static void DrawPartyMenuCancelButton(u8 paletteNum);
+static void DrawPartyMenuMonBackgroundWithStatus(const u8 *coords, u8 monIndex, u8 paletteNum, u8 useAlternatePalette);
+static void TryPrintPartyMenuMonNickname(u8 monIndex, struct Pokemon *pokemon);
+static void PartyMenuTryPrintHP(u8 monIndex, struct Pokemon *pokemon);
+static void DummyPartyMenuAfterMonHP(u8 monIndex, struct Pokemon *pokemon);
+static void ChangeDefaultPartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
+static void ChangeDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
+void ChangeLinkDoubleBattlePartyMenuSelection(u8 spriteId, u8 menuIndex, s8 directionPressed);
+static u8 GetPartyMenuCursorSpriteId(u8 taskId);
+static void SetPartyMenuCursorSpriteId(u8 taskId, u8 spriteId);
+static void AnimateSelectedPartyIcon(u8 taskId, u8 monIndex, u8 animNum);
+static void Task_SlideSelectedSlotsOffscreenMainAndWide(u8 taskId);
+static void Task_SlideSelectedSlotsOffscreenWide(u8 taskId);
+static void Task_SlideSelectedSlotsOnscreenMainAndWide(u8 taskId);
+static void Task_SlideSelectedSlotsOnscreenWide(u8 taskId);
+static void Task_SwitchPartyMon(u8 taskId);
+static void SpriteCB_PartyMonIconSlide(struct Sprite *sprite);
+static void ClearPartyMenuMonText(u8 monIndex);
+static void Task_PrintAndWaitForText(u8 taskId);
+static void Task_SwitchItemsYesNo(u8 taskId);
+static void Task_SendMailToPCYesNo(u8 taskId);
+static u8 GetMonIconSpriteId(u8 taskId, u8 monIndex);
+static void SpriteCB_UpdatePartyMonIcon(struct Sprite *sprite);
+static void SpriteCB_BouncePartyMonIcon(struct Sprite *sprite);
+void SpriteCB_UpdateHeldItemIconPosition(struct Sprite *sprite);
+static void ReturnToUseOnWhichMon(u8 taskId);
+static void SetSelectedMoveForPPItem(u8 taskId);
+static void TryUsePPItem(u8 taskId);
+static void Task_LearnedMove(u8 taskId);
+static void Task_ReplaceMoveYesNo(u8 taskId);
+static void Task_DoLearnedMoveFanfareAfterText(u8 taskId);
+static void Task_TryLearningNextMove(u8 taskId);
+static void Task_HandleReplaceMoveYesNoInput(u8 taskId);
+static void Task_ShowSummaryScreenToForgetMove(u8 taskId);
+static void StopLearningMovePrompt(u8 taskId);
+static void Task_PartyMenuReplaceMove(u8 taskId);
+static void Task_StopLearningMoveYesNo(u8 taskId);
+static void Task_HandleStopLearningMoveYesNoInput(u8 taskId);
+static void Task_FinishPartyMenuMoveLearning(u8 taskId);
+static void UpdateMonDisplayInfoAfterRareCandy(u8 monIndex, struct Pokemon *pokemon);
+static void Task_DisplayLevelUpStatsPg1(u8 taskId);
+static void DisplayLevelUpStatsPg1(u8 taskId);
+static void Task_DisplayLevelUpStatsPg2(u8 taskId);
+static void DisplayLevelUpStatsPg2(u8 taskId);
+static void Task_TryLearnNewMoves(u8 taskId);
+static void UseSacredAsh(u8 taskId);
+static void Task_SacredAshLoop(u8 taskId);
 
-static void GetMedicineItemEffectMessage(u16);
+#include "data/party_menu.h"
 
 void CB2_UpdatePartyMenu(void)
 {
