@@ -896,9 +896,7 @@ static bool8 IsDecorationIndexInSecretBase(u8 idx)
 
 static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
 {
-    u16 i;
-    u16 j;
-    u16 k;
+    u16 i, j, k;
     u16 count;
 
     count = 0;
@@ -918,10 +916,12 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
             {
                 if (gCurDecorationItems[j] == gSaveBlock1.secretBases[0].decorations[i])
                 {
-                    for (k = 0; k < count && sSecretBaseItemsIndicesBuffer[k]!=j+1; k++);
+                    for (k = 0; k < count && sSecretBaseItemsIndicesBuffer[k] != j + 1; k++)
+                        ;
+
                     if (k == count)
                     {
-                        sSecretBaseItemsIndicesBuffer[count] = j+1;
+                        sSecretBaseItemsIndicesBuffer[count] = j + 1;
                         count++;
                         break;
                     }
@@ -939,10 +939,10 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
             {
                 if (gCurDecorationItems[j] == gSaveBlock1.playerRoomDecorations[i] && !IsDecorationIndexInSecretBase(j + 1))
                 {
-                    for (k = 0; k < count && sPlayerRoomItemsIndicesBuffer[k]!=j+1; k++);
+                    for (k = 0; k < count && sPlayerRoomItemsIndicesBuffer[k] != j + 1; k++);
                     if (k == count)
                     {
-                        sPlayerRoomItemsIndicesBuffer[count] = j+1;
+                        sPlayerRoomItemsIndicesBuffer[count] = j + 1;
                         count++;
                         break;
                     }
@@ -1834,25 +1834,25 @@ static void CopyTile(u8 *dest, u16 tile)
     case BG_TILE_H_FLIP(0) >> 10:
         for (i = 0; i < TILE_HEIGHT; i++)
         {
-            dest[4*i] = (buffer[4*(i+1) - 1] >> 4) + ((buffer[4*(i+1) - 1] & 0xf) << 4);
-            dest[4*i + 1] = (buffer[4*(i+1) - 2] >> 4) + ((buffer[4*(i+1) - 2] & 0xf) << 4);
-            dest[4*i + 2] = (buffer[4*(i+1) - 3] >> 4) + ((buffer[4*(i+1) - 3] & 0xf) << 4);
-            dest[4*i + 3] = (buffer[4*(i+1) - 4] >> 4) + ((buffer[4*(i+1) - 4] & 0xf) << 4);
+            dest[4 * i + 0] = (buffer[4 * (i + 1) - 1] >> 4) + ((buffer[4 * (i + 1) - 1] & 0x0F) << 4);
+            dest[4 * i + 1] = (buffer[4 * (i + 1) - 2] >> 4) + ((buffer[4 * (i + 1) - 2] & 0x0F) << 4);
+            dest[4 * i + 2] = (buffer[4 * (i + 1) - 3] >> 4) + ((buffer[4 * (i + 1) - 3] & 0x0F) << 4);
+            dest[4 * i + 3] = (buffer[4 * (i + 1) - 4] >> 4) + ((buffer[4 * (i + 1) - 4] & 0x0F) << 4);
         }
         break;
     case BG_TILE_V_FLIP(0) >> 10:
         for (i = 0; i < TILE_HEIGHT; i++)
         {
-            dest[4*i] = buffer[4*(7-i)];
-            dest[4*i + 1] = buffer[4*(7-i) + 1];
-            dest[4*i + 2] = buffer[4*(7-i) + 2];
-            dest[4*i + 3] = buffer[4*(7-i) + 3];
+            dest[4 * i + 0] = buffer[4 * (7 - i) + 0];
+            dest[4 * i + 1] = buffer[4 * (7 - i) + 1];
+            dest[4 * i + 2] = buffer[4 * (7 - i) + 2];
+            dest[4 * i + 3] = buffer[4 * (7 - i) + 3];
         }
         break;
     case BG_TILE_H_FLIP(BG_TILE_V_FLIP(0)) >> 10:
         for (i = 0; i < TILE_SIZE_4BPP; i++)
         {
-            dest[i] = (buffer[31-i] >> 4) + ((buffer[31-i] & 0xf) << 4);
+            dest[i] = (buffer[31 - i] >> 4) + ((buffer[31 - i] & 0x0F) << 4);
         }
         break;
     }
