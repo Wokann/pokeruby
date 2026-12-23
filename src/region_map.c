@@ -1479,7 +1479,6 @@ static void DrawFlyDestTextWindow(void)
                 break;
             }
         }
-
         if (!namePrinted)
         {
             Menu_DrawStdWindowFrame(16, 16, 29, 19);
@@ -1494,6 +1493,7 @@ static void DrawFlyDestTextWindow(void)
         Menu_EraseWindowRect(16, 14, 29, 15);
     }
 }
+
 
 static void LoadFlyDestIcons(void)
 {

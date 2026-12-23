@@ -498,7 +498,6 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
             hasText = FALSE;
         }
     }
-
     switch (sMailRead->international)
     {
     case FALSE:

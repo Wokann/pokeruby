@@ -375,7 +375,6 @@ void FreeMonMarkingsMenu(void)
             return;
         DestroySprite(sMenu->windowSprites[i]);
     }
-
     for (i = 0; i < NUM_MON_MARKINGS; i++)
     {
         if (!sMenu->markingSprites[i])
