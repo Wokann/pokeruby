@@ -34,7 +34,7 @@ static const struct TrainerEyesLeagueTrainer sTrainerEyesLeagueTrainers[TRAINER_
     [TRAINER_EYES_STEVEN]        = {TRAINER_STEVEN,        MAPSEC_EVER_GRANDE_CITY}
 };
 
-void LoadTrainerEyesPortraitGfx(u8);
+static void LoadTrainerEyesPortraitGfx(u8 loadId);
 
 void BuildTrainerEyesList(void)
 {
@@ -56,15 +56,13 @@ void BuildTrainerEyesList(void)
 
     for (i = 0; i < ARRAY_COUNT(sTrainerEyesLeagueTrainers); i++)
     {
+        if (HasTrainerBeenFought(sTrainerEyesLeagueTrainers[i].opponentId))
         {
-            if (HasTrainerBeenFought(sTrainerEyesLeagueTrainers[i].opponentId))
-            {
-                gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].opponentId = sTrainerEyesLeagueTrainers[i].opponentId;
-                gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].regionMapSectionId = sTrainerEyesLeagueTrainers[i].regionMapSectionId;
-                gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].rematchNo = 0;
-                gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].rematchTableIdx = i + REMATCH_TABLE_ENTRIES;
-                gPokenavState->numRegistered++;
-            }
+            gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].opponentId = sTrainerEyesLeagueTrainers[i].opponentId;
+            gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].regionMapSectionId = sTrainerEyesLeagueTrainers[i].regionMapSectionId;
+            gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].rematchNo = 0;
+            gPokenavState->trainerEyesEntries[gPokenavState->numRegistered].rematchTableIdx = i + REMATCH_TABLE_ENTRIES;
+            gPokenavState->numRegistered++;
         }
     }
 
@@ -73,7 +71,7 @@ void BuildTrainerEyesList(void)
     gPokenavState->listSelectedIndex = 0;
     gPokenavState->lastVisibleListIndex = gPokenavState->numRegistered <= POKENAV_LIST_ROWS ? gPokenavState->numRegistered - 1 : POKENAV_LIST_ROWS - 1;
     gPokenavState->lastListIndex = gPokenavState->numRegistered - 1;
-    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex < POKENAV_LIST_ROWS ? 0 : 1;
+    gPokenavState->hasListScrollArrows = gPokenavState->lastListIndex >= POKENAV_LIST_ROWS;
 }
 
 void InitTrainerEyesPortrait(void)
@@ -86,10 +84,10 @@ void InitTrainerEyesPortrait(void)
     gPokenavState->currIndex = gPokenavState->listSelectedIndex;
 }
 
-void LoadTrainerEyesPortraitGfx(u8 loadId)
+static void LoadTrainerEyesPortraitGfx(u8 loadId)
 {
-    u16 index = gPokenavState->trainerEyesEntries[gPokenavState->listSelectedIndex].opponentId;
-    u8 trainerPic = gTrainers[index].trainerPic;
+    u16 trainerId = gPokenavState->trainerEyesEntries[gPokenavState->listSelectedIndex].opponentId;
+    u8 trainerPic = gTrainers[trainerId].trainerPic;
     DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPic], gTrainerFrontPicCoords[trainerPic].size, 1, gPokenavState->spriteGfxScratchBuffer, gPokenavState->spriteGfxBuffers[loadId], trainerPic);
     LZ77UnCompWram(gTrainerFrontPicPaletteTable[trainerPic].data, gPokenavState->portraitPaletteBuffers[loadId]);
 }
@@ -130,7 +128,7 @@ void InitTrainerEyesRematchIconFlash(void)
     REG_BLDY = 0;
     REG_WININ = WININ_WIN0_ALL | WININ_WIN1_ALL;
     REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ;
-    SetTrainerEyesRematchIconWindow(0);
+    SetTrainerEyesRematchIconWindow(FALSE);
 }
 
 void UpdateTrainerEyesRematchIconFlash(void)
@@ -171,7 +169,6 @@ void BufferTrainerEyesListRowText(u8 *str, u16 index)
     const struct Trainer *trainer = &gTrainers[gPokenavState->trainerEyesEntries[index].opponentId];
     u8 *dest = str;
 
-    dest = str;
     if (index < gPokenavState->numRegistered)
     {
 #if ENGLISH
@@ -238,7 +235,8 @@ bool8 UpdateTrainerEyesDetailSelection(void)
         gPokenavState->helperState++;
         // fallthrough
     case 5:
-        if (gPokenavState->trainerEyesDetailDrawCount < 2){
+        if (gPokenavState->trainerEyesDetailDrawCount < 2)
+        {
             PrintTrainerEyesDescriptionStep();
             gPokenavState->trainerEyesDetailDrawCount++;
             break;
@@ -256,6 +254,8 @@ bool8 UpdateTrainerEyesDetailSelection(void)
     return TRUE;
 }
 
+// All Pokémon start with 1 sparkle (added by CreateConditionSparkleSprites), so the number here +1
+// is the total number of sparkles that appear
 void CalculateNumAdditionalSparkles(u8 monIndex)
 {
     u8 sheen = GetMonData(&gPlayerParty[monIndex], MON_DATA_SHEEN);

@@ -3109,9 +3109,9 @@ void HandleTrainerEyesDetails(void)
     case 3:
         if (!UpdateTrainerEyesDetailScroll())
         {
-			SetTrainerEyesRematchIconWindow(0x1);
-			gPokenavState->callbackStep++;
-		}
+            SetTrainerEyesRematchIconWindow(TRUE);
+            gPokenavState->callbackStep++;
+        }
         break;
     case 4:
         InitTrainerEyesPortrait();
@@ -3153,10 +3153,10 @@ void HandleTrainerEyesDetails(void)
     case 9:
         if (!SlideTrainerEyesPortraitOut() && !EraseTrainerEyesDescriptionStep())
         {
-			SetTrainerEyesRematchIconWindow(0);
-			DestroyTrainerEyesPortrait();
-			gPokenavState->callbackStep++;
-		}
+            SetTrainerEyesRematchIconWindow(FALSE);
+            DestroyTrainerEyesPortrait();
+            gPokenavState->callbackStep++;
+        }
         break;
     case 10:
         RestorePokenavListSelection();
