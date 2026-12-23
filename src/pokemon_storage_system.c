@@ -301,61 +301,60 @@ static void Task_PCMainMenu(u8 taskId)
         break;
     case STATE_FADE_IN:
         if (IsWeatherNotFadingIn())
-        {
             task->tState++;
-        }
         break;
     case STATE_HANDLE_INPUT:
         task->tInput = Menu_ProcessInput();
         switch(task->tInput)
         {
-            case MENU_NOTHING_CHOSEN:
-                task->tNextOption = task->tSelectedOption;
-                if (JOY_NEW(DPAD_UP) && --task->tNextOption < 0)
-                    task->tNextOption = (OPTIONS_COUNT - 1);
+        case MENU_NOTHING_CHOSEN:
+            task->tNextOption = task->tSelectedOption;
+            if (JOY_NEW(DPAD_UP) && --task->tNextOption < 0)
+                task->tNextOption = OPTIONS_COUNT - 1;
+            if (JOY_NEW(DPAD_DOWN) && ++task->tNextOption > OPTIONS_COUNT - 1)
+                task->tNextOption = OPTION_WITHDRAW;
 
-                if (JOY_NEW(DPAD_DOWN) && ++task->tNextOption > (OPTIONS_COUNT - 1))
-                    task->tNextOption = OPTION_WITHDRAW;
-                if (task->tSelectedOption != task->tNextOption)
-                {
-                    task->tSelectedOption = task->tNextOption;
-                    StorageSystemClearMessageWindow();
-                    Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
-                }
-                break;
-            case MENU_B_PRESSED:
-            case OPTION_EXIT:
-                Menu_DestroyCursor();
-                Menu_EraseWindowRect(0, 0, 13, 9);
-                UnlockPlayerFieldControls();
-                ScriptContext_Enable();
-                DestroyTask(taskId);
-                break;
-            default:
-                if (task->tInput == OPTION_WITHDRAW && CountPartyMons() == PARTY_SIZE)
-                {
-                    // Can't withdraw
-                    StorageSystemClearMessageWindow();
-                    Menu_PrintText(gText_PartyFull, 2, 15);
-                    task->tState = STATE_ERROR_MSG;
-                }
-                else if (task->tInput == OPTION_DEPOSIT && CountPartyMons() == 1)
-                {
-                    // Can't deposit
-                    StorageSystemClearMessageWindow();
-                    Menu_PrintText(gText_JustOnePkmn, 2, 15);
-                    task->tState = STATE_ERROR_MSG;
-                }
-                else
-                {
-                    // Enter PC
-                    FadeScreen(FADE_TO_BLACK, 0);
-                    task->tState = STATE_ENTER_PC;
-                }
-                break;
+            if (task->tSelectedOption != task->tNextOption)
+            {
+                task->tSelectedOption = task->tNextOption;
+                StorageSystemClearMessageWindow();
+                Menu_PrintText(sMainMenuTexts[task->tSelectedOption].desc, 2, 15);
+            }
+            break;
+        case MENU_B_PRESSED:
+        case OPTION_EXIT:
+            Menu_DestroyCursor();
+            Menu_EraseWindowRect(0, 0, 13, 9);
+            UnlockPlayerFieldControls();
+            ScriptContext_Enable();
+            DestroyTask(taskId);
+            break;
+        default:
+            if (task->tInput == OPTION_WITHDRAW && CountPartyMons() == PARTY_SIZE)
+            {
+                // Can't withdraw
+                StorageSystemClearMessageWindow();
+                Menu_PrintText(gText_PartyFull, 2, 15);
+                task->tState = STATE_ERROR_MSG;
+            }
+            else if (task->tInput == OPTION_DEPOSIT && CountPartyMons() == 1)
+            {
+                // Can't deposit
+                StorageSystemClearMessageWindow();
+                Menu_PrintText(gText_JustOnePkmn, 2, 15);
+                task->tState = STATE_ERROR_MSG;
+            }
+            else
+            {
+                // Enter PC
+                FadeScreen(FADE_TO_BLACK, 0);
+                task->tState = STATE_ENTER_PC;
+            }
+            break;
         }
         break;
     case STATE_ERROR_MSG:
+        // Printed "can't do PC option message"
         // Wait for new input after message
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
@@ -366,7 +365,7 @@ static void Task_PCMainMenu(u8 taskId)
         else if (JOY_NEW(DPAD_UP))
         {
             if (--task->tSelectedOption < 0)
-                task->tSelectedOption = (OPTIONS_COUNT - 1);
+                task->tSelectedOption = OPTIONS_COUNT - 1;
             Menu_MoveCursor(MENU_CURSOR_DELTA_UP);
             task->tSelectedOption = Menu_GetCursorPos();
             StorageSystemClearMessageWindow();
@@ -1368,14 +1367,14 @@ void PokeStorageCB_ShowPartyPokemon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
-        case 0:
-            SetUpDoShowPartyMenu();
-            gPokemonStorageSystemPtr->state++;
-            break;
-        case 1:
-            if (!DoShowPartyMenu())
-                SetPSSCallback(PokeStorageCB_Main);
-            break;
+    case 0:
+        SetUpDoShowPartyMenu();
+        gPokemonStorageSystemPtr->state++;
+        break;
+    case 1:
+        if (!DoShowPartyMenu())
+            SetPSSCallback(PokeStorageCB_Main);
+        break;
     }
 }
 
@@ -1383,26 +1382,26 @@ void PokeStorageCB_HidePartyPokemon(void)
 {
     switch (gPokemonStorageSystemPtr->state)
     {
-        case 0:
-            PlaySE(SE_SELECT);
-            SetUpHidePartyMenu();
+    case 0:
+        PlaySE(SE_SELECT);
+        SetUpHidePartyMenu();
+        gPokemonStorageSystemPtr->state++;
+        break;
+    case 1:
+        if (!HidePartyMenu())
+        {
+            SetCursorBoxPosition(GetSavedCursorPos());
             gPokemonStorageSystemPtr->state++;
-            break;
-        case 1:
-            if (!HidePartyMenu())
-            {
-                SetCursorBoxPosition(GetSavedCursorPos());
-                gPokemonStorageSystemPtr->state++;
-            }
-            break;
-        case 2:
-            if (!UpdateCursorPos())
-            {
-                if (gPokemonStorageSystemPtr->setMosaic)
-                    StartDisplayMonMosaicEffect();
-                SetPSSCallback(PokeStorageCB_Main);
-            }
-            break;
+        }
+        break;
+    case 2:
+        if (!UpdateCursorPos())
+        {
+            if (gPokemonStorageSystemPtr->setMosaic)
+                StartDisplayMonMosaicEffect();
+            SetPSSCallback(PokeStorageCB_Main);
+        }
+        break;
     }
 }
 
@@ -1718,17 +1717,17 @@ void PokeStorageCB_ReleaseMon(void)
     case 1:
         switch (Menu_ProcessInputNoWrap())
         {
-            case MENU_B_PRESSED:
-            case  1: // No
-                ClearBottomWindow();
-                SetPSSCallback(PokeStorageCB_Main);
-                break;
-            case  0: // Yes
-                ClearBottomWindow();
-                InitCanReleaseMonVars();
-                InitReleaseMon();
-                gPokemonStorageSystemPtr->state++;
-                break;
+        case MENU_B_PRESSED:
+        case  1: // No
+            ClearBottomWindow();
+            SetPSSCallback(PokeStorageCB_Main);
+            break;
+        case  0: // Yes
+            ClearBottomWindow();
+            InitCanReleaseMonVars();
+            InitReleaseMon();
+            gPokemonStorageSystemPtr->state++;
+            break;
         }
         break;
     case 2:
