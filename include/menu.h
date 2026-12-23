@@ -61,7 +61,7 @@ u8 Menu_GetCursorPos(void);
 s8 Menu_ProcessInput(void);
 s8 Menu_ProcessInputNoWrap(void);
 void InitYesNoMenu(u8 left, u8 top, u8 cursorWidth);
-s8 Menu_ProcessInputNoWrap_(void);
+s8 Menu_ProcessYesNoInputNoWrap(void);
 void PrintMenuActionTexts(u8 left, u8 top, u8 itemCount, const struct MenuAction *menuActions, const u8 *actionIds);
 void DrawMenuActionGrid(u8 left, u8 top, u8 itemCount, u8 initialCursorPos, const struct MenuAction menuActions[], u8 columns, u32 destroyCursorOnExit);
 u8 Menu_GetColumnXCoord(u8 column);

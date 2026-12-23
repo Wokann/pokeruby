@@ -588,7 +588,7 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_TEACH_MOVE_CONFIRM:
         {
-            s8 selection = Menu_ProcessInputNoWrap_();
+            s8 selection = Menu_ProcessYesNoInputNoWrap();
             if (selection == 0)
             {
                 RedrawMoveInfoWindow();
@@ -622,7 +622,7 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_GIVE_UP_CONFIRM:
         {
-            s8 selection = Menu_ProcessInputNoWrap_();
+            s8 selection = Menu_ProcessYesNoInputNoWrap();
 
             if (selection == 0)
             {
@@ -653,7 +653,7 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_CONFIRM_DELETE_OLD_MOVE:
         {
-            s8 selection = Menu_ProcessInputNoWrap_();
+            s8 selection = Menu_ProcessYesNoInputNoWrap();
 
             if (selection == 0)
             {
@@ -681,7 +681,7 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_CONFIRM_STOP_TEACHING:
         {
-            s8 selection = Menu_ProcessInputNoWrap_();
+            s8 selection = Menu_ProcessYesNoInputNoWrap();
 
             if (selection == 0)
             {

@@ -1555,7 +1555,7 @@ static bool8 SlotTask_AskQuit(struct Task *task)
 // SLOTTASK_HANDLE_QUIT_INPUT
 static bool8 SlotTask_HandleQuitInput(struct Task *task)
 {
-    s8 input = Menu_ProcessInputNoWrap_();
+    s8 input = Menu_ProcessYesNoInputNoWrap();
     if (input == 0)
     {
         Menu_EraseScreen();

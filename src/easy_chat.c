@@ -813,7 +813,7 @@ static void DoDeleteAllButton(void)
         }
         break;
     case 1:
-        switch (Menu_ProcessInputNoWrap_())
+        switch (Menu_ProcessYesNoInputNoWrap())
         {
         case 0:
             ResetCurrentPhrase();
@@ -861,7 +861,7 @@ static void StartConfirmExitPrompt(void)
             gEasyChatScreen->funcState++;
         break;
     case 1:
-        switch (Menu_ProcessInputNoWrap_())
+        switch (Menu_ProcessYesNoInputNoWrap())
         {
         case 0:
             PrintEasyChatStdMessage(4);
@@ -876,7 +876,7 @@ static void StartConfirmExitPrompt(void)
         }
         break;
     case 2:
-        switch (Menu_ProcessInputNoWrap_())
+        switch (Menu_ProcessYesNoInputNoWrap())
         {
         case 0:
             gSpecialVar_Result = 0;
@@ -937,7 +937,7 @@ static void TryConfirmWords(void)
         }
         break;
     case 1:
-        switch (Menu_ProcessInputNoWrap_())
+        switch (Menu_ProcessYesNoInputNoWrap())
         {
         case 0:
             gSpecialVar_Result = (DidPhraseChange() != 0);

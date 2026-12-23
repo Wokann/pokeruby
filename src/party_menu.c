@@ -2635,7 +2635,7 @@ void Task_UpdateHeldItemSpriteAndResumeParent(u8 taskId)
 
 static void Task_HandleSwitchItemsYesNoInput(u8 taskId)
 {
-    s8 selection = Menu_ProcessInputNoWrap_();
+    s8 selection = Menu_ProcessYesNoInputNoWrap();
 
     if (selection == 0)
     {
@@ -2772,7 +2772,7 @@ void DoTakeMail(u8 taskId, TaskFunc func)
 
 static void Task_HandleLoseMailMessageYesNoInput(u8 taskId)
 {
-    s8 selection = Menu_ProcessInputNoWrap_();
+    s8 selection = Menu_ProcessYesNoInputNoWrap();
 
     if (selection == 0)
     {
@@ -2811,7 +2811,7 @@ static void Task_LoseMailMessageYesNo(u8 taskId)
 
 static void Task_HandleSendMailToPCYesNoInput(u8 taskId)
 {
-    s8 selection = Menu_ProcessInputNoWrap_();
+    s8 selection = Menu_ProcessYesNoInputNoWrap();
 
     if (selection == 0)
     {
@@ -2977,7 +2977,7 @@ static void Task_ReplaceMoveYesNo(u8 taskId)
 
 static void Task_HandleReplaceMoveYesNoInput(u8 taskId)
 {
-    s8 selection = Menu_ProcessInputNoWrap_();
+    s8 selection = Menu_ProcessYesNoInputNoWrap();
 
     if (selection == 0)
     {
@@ -3075,7 +3075,7 @@ static void Task_StopLearningMoveYesNo(u8 taskId)
 
 static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
 {
-    s8 selection = Menu_ProcessInputNoWrap_();
+    s8 selection = Menu_ProcessYesNoInputNoWrap();
 
     if (selection == 0)
     {

@@ -605,7 +605,7 @@ void DisplayYesNoMenu(u8 left, u8 top, u32 destroyCursorOnExit)
     sMenu.destroyCursorOnExit = destroyCursorOnExit ? -1 : 0;
 }
 
-s8 Menu_ProcessInputNoWrap_(void)
+s8 Menu_ProcessYesNoInputNoWrap(void)
 {
     return Menu_ProcessInputNoWrap();
 }

@@ -749,7 +749,7 @@ static u8 SaveYesNoCallback(void)
 
 static u8 SaveConfirmInputCallback(void)
 {
-    switch (Menu_ProcessInputNoWrap_())
+    switch (Menu_ProcessYesNoInputNoWrap())
     {
     case 0: // Yes
         HideSaveMessageWindow();
@@ -797,7 +797,7 @@ static u8 SaveConfirmOverwriteCallback(void)
 
 static u8 SaveOverwriteInputCallback(void)
 {
-    switch (Menu_ProcessInputNoWrap_())
+    switch (Menu_ProcessYesNoInputNoWrap())
     {
     case 0: // Yes
         HideSaveMessageWindow();

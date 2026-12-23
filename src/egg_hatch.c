@@ -581,7 +581,7 @@ static void CB2_EggHatch(void)
     case 9:
         {
             s8 menuInput;
-            if ((menuInput = Menu_ProcessInputNoWrap_()) != MENU_NOTHING_CHOSEN)
+            if ((menuInput = Menu_ProcessYesNoInputNoWrap()) != MENU_NOTHING_CHOSEN)
             {
                 if (menuInput != MENU_B_PRESSED && menuInput != 1)
                 {

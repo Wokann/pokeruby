@@ -466,7 +466,7 @@ static void Task_HandleConfirmStarterInput(u8 taskId)
 {
     u8 spriteId;
 
-    switch (Menu_ProcessInputNoWrap_())
+    switch (Menu_ProcessYesNoInputNoWrap())
     {
     case 0:  // YES
         // Return the starter choice and exit.

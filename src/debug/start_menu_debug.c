@@ -2932,7 +2932,7 @@ void Task_DebugMenuMurakawa(u8 taskId)
             gTasks[taskId].tState++;
             break;
         case 2:
-            switch (Menu_ProcessInputNoWrap_())
+            switch (Menu_ProcessYesNoInputNoWrap())
             {
                 case MENU_NOTHING_CHOSEN:
                     return;

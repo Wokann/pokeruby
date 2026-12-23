@@ -160,7 +160,7 @@ void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc taskFunc, u
 
 static void Task_CallYesOrNoCallback(u8 taskId)
 {
-    switch (Menu_ProcessInputNoWrap_())
+    switch (Menu_ProcessYesNoInputNoWrap())
     {
     case 0:
         PlaySE(SE_SELECT);

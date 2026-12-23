@@ -323,7 +323,7 @@ bool8 NoharaDebugMenu_TV_HandleSecretTypePrompt(void)
     }
     else
     {
-        s8 input = Menu_ProcessInputNoWrap_();
+        s8 input = Menu_ProcessYesNoInputNoWrap();
         switch (input)
         {
             case MENU_NOTHING_CHOSEN:

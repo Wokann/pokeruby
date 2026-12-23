@@ -1135,7 +1135,7 @@ static void Task_NewGameBirchSpeech_CreateNameYesNo(u8 taskId)
 //Handle yes/no menu selection
 static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
 {
-    switch (Menu_ProcessInputNoWrap_())
+    switch (Menu_ProcessYesNoInputNoWrap())
     {
         case 0:     //YES
             PlaySE(SE_SELECT);

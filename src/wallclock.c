@@ -785,7 +785,7 @@ static void Task_SetClock_AskConfirm(u8 taskId)
 
 static void Task_SetClock_HandleConfirmInput(u8 taskId)
 {
-    switch (Menu_ProcessInputNoWrap_())
+    switch (Menu_ProcessYesNoInputNoWrap())
     {
     case 0: // YES
         PlaySE(SE_SELECT);
