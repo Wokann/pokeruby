@@ -1,4 +1,4 @@
-FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor::
+FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor:
 	.string "Je suis le MAITRE DES CAPACITES.\p"
 	.string "Je connais absolument toutes les\n"
 	.string "attaques que les POKéMON peuvent\l"
@@ -9,32 +9,32 @@ FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor::
 	.string "Je peux le faire en échange d'une\n"
 	.string "ECAILLECOEUR. Je les collectionne.$"
 
-FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove::
+FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove:
 	.string "Oh! Génial! C'est une ECAILLECOEUR\n"
 	.string "d'une belle taille!\p"
 	.string "Laisse-moi deviner, tu veux que je\n"
 	.string "t'apprenne une attaque?$"
 
-FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon::
+FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon:
 	.string "A quel POKéMON dois-je l'enseigner?$"
 
-FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove::
+FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove:
 	.string "Quelle attaque dois-je enseigner?$"
 
-FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon::
+FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon:
 	.string "Désolé...\p"
 	.string "Apparemment, il n'y a aucune attaque\n"
 	.string "que je puisse apprendre à ce POKéMON.$"
 
-FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale::
+FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale:
 	.string "{PLAYER} donne une ECAILLECOEUR\n"
 	.string "en échange.$"
 
-FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale::
+FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale:
 	.string "Si tu veux que j'enseigne une attaque\n"
 	.string "à ton POKéMON, reviens avec\l"
 	.string "une ECAILLECOEUR.$"
 
-FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg::
+FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg:
 	.string "Quoi? Mais je ne peux pas apprendre\n"
 	.string "une attaque à un OEUF.$"

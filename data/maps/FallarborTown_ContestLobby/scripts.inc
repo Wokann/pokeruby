@@ -1,12 +1,15 @@
-FallarborTown_ContestLobby_MapScripts:: @ 81539C1
+FallarborTown_ContestLobby_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FallarborTown_ContestLobby_OnTransition
 	.byte 0
 
-FallarborTown_ContestLobby_OnTransition:: @ 81539C7
+@ Some scripts for this room are split into data/scripts/contest_hall and data/scripts/berry_blender
+
+FallarborTown_ContestLobby_OnTransition:
 	call FallarborTown_ContestLobby_EventScript_TryShowContestReporter
 	end
 
-FallarborTown_ContestLobby_EventScript_ContestReceptionist:: @ 81539CD
+@ EventScript_SpeakToContestReceptionist either ends or returns after a contest entry is submitted
+FallarborTown_ContestLobby_EventScript_ContestReceptionist::
 	setvar VAR_0x800B, STDSTRING_SUPER
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_SUPER
 	call FallarborTown_ContestLobby_EventScript_SpeakToContestReceptionist
@@ -18,7 +21,7 @@ FallarborTown_ContestLobby_EventScript_ContestReceptionist:: @ 81539CD
 	waitstate
 	end
 
-FallarborTown_ContestLobby_EventScript_LeadToContestHall:: @ 81539F8
+FallarborTown_ContestLobby_EventScript_LeadToContestHall::
 	lockall
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, FallarborTown_ContestLobby_Movement_ReceptionistApproachCounter
 	playse SE_BRIDGE_WALK
@@ -41,7 +44,7 @@ FallarborTown_ContestLobby_EventScript_LeadToContestHall:: @ 81539F8
 	releaseall
 	return
 
-FallarborTown_ContestLobby_Movement_PlayerWalkToContestHall:: @ 8153A70
+FallarborTown_ContestLobby_Movement_PlayerWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -53,22 +56,22 @@ FallarborTown_ContestLobby_Movement_PlayerWalkToContestHall:: @ 8153A70
 	set_invisible
 	step_end
 
-FallarborTown_ContestLobby_Movement_PlayerApproachReceptionist:: @ 8153A7A
+FallarborTown_ContestLobby_Movement_PlayerApproachReceptionist:
 	walk_in_place_faster_left
 	step_end
 
-FallarborTown_ContestLobby_Movement_ReceptionistApproachCounter:: @ 8153A7C
+FallarborTown_ContestLobby_Movement_ReceptionistApproachCounter:
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-FallarborTown_ContestLobby_Movement_ReceptionistExitCounter:: @ 8153A7F
+FallarborTown_ContestLobby_Movement_ReceptionistExitCounter:
 	walk_down
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-FallarborTown_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 8153A83
+FallarborTown_ContestLobby_Movement_ReceptionistWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -79,35 +82,35 @@ FallarborTown_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 8153A83
 	set_invisible
 	step_end
 
-FallarborTown_ContestLobby_Movement_ReceptionistFacePlayer:: @ 8153A8C
+FallarborTown_ContestLobby_Movement_ReceptionistFacePlayer:
 	walk_in_place_faster_right
 	step_end
 
-FallarborTown_ContestLobby_EventScript_Boy:: @ 8153A8E
+FallarborTown_ContestLobby_EventScript_Boy::
 	msgbox FallarborTown_ContestLobby_Text_UsedToHaveSketch, MSGBOX_NPC
 	end
 
-FallarborTown_ContestLobby_EventScript_SketchArtist:: @ 8153A97
+FallarborTown_ContestLobby_EventScript_SketchArtist::
 	goto_if_set FLAG_CONTEST_SKETCH_CREATED, FallarborTown_ContestLobby_EventScript_YourSketchIsUp
 	msgbox FallarborTown_ContestLobby_Text_ICreateSketches, MSGBOX_NPC
 	end
 
-FallarborTown_ContestLobby_EventScript_YourSketchIsUp:: @ 8153AA9
+FallarborTown_ContestLobby_EventScript_YourSketchIsUp::
 	msgbox FallarborTown_ContestLobby_Text_YourSketchIsUp, MSGBOX_NPC
 	end
 
-FallarborTown_ContestLobby_EventScript_Lass:: @ 8153AB2
+FallarborTown_ContestLobby_EventScript_Lass::
 	msgbox FallarborTown_ContestLobby_Text_AreYouMakingPokeblock, MSGBOX_NPC
 	end
 
-FallarborTown_ContestLobby_EventScript_ContestWinner1:: @ 8153ABB
+FallarborTown_ContestLobby_EventScript_ContestWinner1::
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_SUPER
 	releaseall
 	end
 
-FallarborTown_ContestLobby_EventScript_BerryBlenderSpeedRecords:: @ 8153AC2
+FallarborTown_ContestLobby_EventScript_BerryBlenderSpeedRecords::
 	lockall
 	special ShowBerryBlenderRecordWindow
 	waitbuttonpress

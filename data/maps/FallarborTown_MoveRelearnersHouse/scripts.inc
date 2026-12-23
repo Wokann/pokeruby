@@ -1,7 +1,7 @@
-FallarborTown_MoveRelearnersHouse_MapScripts:: @ 8153C90
+FallarborTown_MoveRelearnersHouse_MapScripts::
 	.byte 0
 
-FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner:: @ 8153C91
+FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner::
 	lockall
 	applywaitmovement LOCALID_MOVE_RELEARNER, Common_Movement_FacePlayer
 	goto_if_set FLAG_TEMP_1, FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
@@ -10,8 +10,8 @@ FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner:: @ 8153C91
 	goto FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove:: @ 8153CB6
-	checkitem ITEM_HEART_SCALE, 1
+FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove::
+	checkitem ITEM_HEART_SCALE
 	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
 	msgbox FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove, MSGBOX_YESNO
 	switch VAR_RESULT
@@ -19,7 +19,7 @@ FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove:: @ 8153CB6
 	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon:: @ 8153CE4
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
 	msgbox FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon, MSGBOX_DEFAULT
 	special ChooseMonForMoveRelearner
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
@@ -29,7 +29,7 @@ FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon:: @ 8153CE4
 	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove:: @ 8153D1A
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove::
 	msgbox FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove, MSGBOX_DEFAULT
 	special TeachMoveRelearnerMove
 	goto_if_eq VAR_0x8004, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
@@ -38,17 +38,17 @@ FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove:: @ 8153D1A
 	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon:: @ 8153D44
+FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon::
 	msgbox FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon, MSGBOX_DEFAULT
 	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg:: @ 8153D52
+FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg::
 	msgbox FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg, MSGBOX_DEFAULT
 	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale:: @ 8153D60
+FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale::
 	msgbox FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale, MSGBOX_DEFAULT
 	releaseall
 	end

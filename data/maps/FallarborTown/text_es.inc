@@ -4,22 +4,22 @@ FallarborTown_Text_ShadyFellowAtLab::
 	.string "merodeando por el LABORATORIO del\l"
 	.string "PROF. COZMO...$"
 
-FallarborTown_Text_RegionKnownForMeteors::
+FallarborTown_Text_RegionKnownForMeteors:
 	.string "Esta región es conocida por sus\n"
 	.string "lluvias de meteoritos.\p"
 	.string "Dicen que la CASCADA METEORO surgió con\n"
 	.string "la caída de un meteorito hace siglos...$"
 
-FallarborTown_Text_MyPreciousAzurill::
+FallarborTown_Text_MyPreciousAzurill:
 	.string "¡Mira! ¡Pero mira bien!\n"
 	.string "¡Éste es mi precioso AZURILL!\p"
 	.string "¿A que es la cosita más mona,\n"
 	.string "suave y blandita del mundo?$"
 
-FallarborTown_Text_Azurill::
+FallarborTown_Text_Azurill:
 	.string "AZURILL: Azu, azuuuu...$"
 
-FallarborTown_Text_HaveYouChallengedFlannery::
+FallarborTown_Text_HaveYouChallengedFlannery:
 	.string "¿Ya has desafiado a CANDELA, la\n"
 	.string "LÍDER del GIMNASIO de LAVACALDA?\p"
 	.string "Su abuelo era muy famoso. Perteneció\n"
@@ -33,10 +33,10 @@ FallarborTown_Text_ContestHallSign::
 	.string "INSCRIPCIONES para el NIVEL ALTO\p"
 	.string "“¡Irrumpe en la movida POKéMON!”.$"
 
-FallarborTown_Text_TownSign::
+FallarborTown_Text_TownSign:
 	.string "PUEBLO PARDAL\n"
 	.string "“Una comunidad de granjas y jardines”.$"
 
-FallarborTown_Text_MoveTutorSign::
+FallarborTown_Text_MoveTutorSign:
 	.string "CASA del TUTOR de MOVIMIENTOS\n"
 	.string "“Enseña movimientos a tus POKéMON”.$"

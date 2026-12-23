@@ -1,13 +1,13 @@
-FallarborTown_PokemonCenter_1F_MapScripts:: @ 8153AF3
+FallarborTown_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FallarborTown_PokemonCenter_1F_OnTransition
 	.byte 0
 
-FallarborTown_PokemonCenter_1F_OnTransition:: @ 8153AF9
+FallarborTown_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_FALLARBOR_TOWN
 	call Common_EventScript_UpdateBrineyLocation
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153B02
+FallarborTown_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_FALLARBOR_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -15,15 +15,15 @@ FallarborTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153B02
 	release
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_Girl:: @ 8153B10
+FallarborTown_PokemonCenter_1F_EventScript_Girl::
 	msgbox FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown, MSGBOX_NPC
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_ExpertM:: @ 8153B19
+FallarborTown_PokemonCenter_1F_EventScript_ExpertM::
 	msgbox FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees, MSGBOX_NPC
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_Lanette:: @ 8153B22
+FallarborTown_PokemonCenter_1F_EventScript_Lanette::
 	lock
 	faceplayer
 	msgbox FallarborTown_PokemonCenter_1F_Text_LanetteGreeting, MSGBOX_DEFAULT
@@ -33,24 +33,24 @@ FallarborTown_PokemonCenter_1F_EventScript_Lanette:: @ 8153B22
 	case DIR_WEST, FallarborTown_PokemonCenter_1F_EventScript_LanetteExitWest
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_LanetteExitNorth:: @ 8153B49
+FallarborTown_PokemonCenter_1F_EventScript_LanetteExitNorth::
 	applywaitmovement LOCALID_FALLARBOR_LANETTE, FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth
 	goto FallarborTown_PokemonCenter_1F_EventScript_LanetteExited
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_LanetteExitWest:: @ 8153B59
+FallarborTown_PokemonCenter_1F_EventScript_LanetteExitWest::
 	applywaitmovement LOCALID_FALLARBOR_LANETTE, FallarborTown_PokemonCenter_1F_Movement_LanetteExitWest
 	goto FallarborTown_PokemonCenter_1F_EventScript_LanetteExited
 	end
 
-FallarborTown_PokemonCenter_1F_EventScript_LanetteExited:: @ 8153B69
+FallarborTown_PokemonCenter_1F_EventScript_LanetteExited::
 	playse SE_SLIDING_DOOR
 	removeobject LOCALID_FALLARBOR_LANETTE
 	clearflag FLAG_HIDE_LANETTES_HOUSE_LANETTE
 	release
 	end
 
-FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth:: @ 8153B74
+FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth:
 	walk_right
 	walk_down
 	walk_down
@@ -65,7 +65,7 @@ FallarborTown_PokemonCenter_1F_Movement_LanetteExitNorth:: @ 8153B74
 	delay_8
 	step_end
 
-FallarborTown_PokemonCenter_1F_Movement_LanetteExitWest:: @ 8153B81
+FallarborTown_PokemonCenter_1F_Movement_LanetteExitWest:
 	walk_down
 	walk_down
 	walk_left

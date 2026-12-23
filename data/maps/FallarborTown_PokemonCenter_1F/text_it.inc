@@ -1,4 +1,4 @@
-FallarborTown_PokemonCenter_1F_Text_LanetteGreeting::
+FallarborTown_PokemonCenter_1F_Text_LanetteGreeting:
 	.string "Oh, ciao...\n"
 	.string "e tu chi sei?\p"
 	.string "Bene, allora ti chiami {PLAYER}{KUN}.\n"
@@ -16,13 +16,13 @@ FallarborTown_PokemonCenter_1F_Text_LanetteGreeting::
 	.string "Se hai occasione, passa da casa mia.\n"
 	.string "Abito sul PERCORSO 114.$"
 
-FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown::
+FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown:
 	.string "Mi chiedo come fossero i POKéMON\n"
 	.string "anticamente.\p"
 	.string "Forse l'ESPERTO FOSSILI, subito fuori \n"
 	.string "città, lo sa.$"
 
-FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees::
+FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees:
 	.string "Nella campagna di BRUNIFOGLIA\n"
 	.string "coltiviamo le sementi di alberi robusti\l"
 	.string "che prosperano nella cenere vulcanica.$"

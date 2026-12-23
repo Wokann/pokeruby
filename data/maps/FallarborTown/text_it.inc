@@ -3,21 +3,21 @@ FallarborTown_Text_ShadyFellowAtLab::
 	.string "Ho visto un tipo losco che scappava\n"
 	.string "dal LABORATORIO del PROF. COSMI.$"
 
-FallarborTown_Text_RegionKnownForMeteors::
+FallarborTown_Text_RegionKnownForMeteors:
 	.string "Questa regione è conosciuta fin dai\n"
 	.string "tempi antichi per i meteoriti.\p"
 	.string "Si dice che le CASCATE METEORA siano\n"
 	.string "sorte dalla caduta di un meteorite.$"
 
-FallarborTown_Text_MyPreciousAzurill::
+FallarborTown_Text_MyPreciousAzurill:
 	.string "Ehi, guarda!\n"
 	.string "Questo è il mio prezioso AZURILL!\p"
 	.string "È dolce e tanto coccolone!$"
 
-FallarborTown_Text_Azurill::
+FallarborTown_Text_Azurill:
 	.string "AZURILL: Azuriiiiill!$"
 
-FallarborTown_Text_HaveYouChallengedFlannery::
+FallarborTown_Text_HaveYouChallengedFlannery:
 	.string "Hai già sfidato FIAMMETTA,\n"
 	.string "CAPOPALESTRA di CUORDILAVA?\p"
 	.string "Suo nonno era molto famoso.\n"
@@ -33,11 +33,11 @@ FallarborTown_Text_ContestHallSign::
 	.string "“Fai la tua apparizione sulla scena\n"
 	.string "POKéMON!”.$"
 
-FallarborTown_Text_TownSign::
+FallarborTown_Text_TownSign:
 	.string "BRUNIFOGLIA\n"
 	.string "“Comunità rurale ricca di piccoli\l"
 	.string "giardini”.$"
 
-FallarborTown_Text_MoveTutorSign::
+FallarborTown_Text_MoveTutorSign:
 	.string "CASA della GUIDA MOSSE\n"
 	.string "“Si insegnano nuove mosse ai POKéMON”.$"

@@ -1,4 +1,4 @@
-FallarborTown_Mart_Text_DecidingSkittyEvolve::
+FallarborTown_Mart_Text_DecidingSkittyEvolve:
 	.string "Non riesco a decidere se far evolvere\n"
 	.string "o meno il mio SKITTY.\p"
 	.string "Basterebbe usare questa PIETRALUNARE,\n"
@@ -7,10 +7,10 @@ FallarborTown_Mart_Text_DecidingSkittyEvolve::
 	.string "più forte.\p"
 	.string "Ma assumerà anche tutt'altro aspetto!$"
 
-FallarborTown_Mart_Text_Skitty::
+FallarborTown_Mart_Text_Skitty:
 	.string "SKITTY: Ssskkkiiitttyyy?$"
 
-FallarborTown_Mart_Text_SellNuggetIFound::
+FallarborTown_Mart_Text_SellNuggetIFound:
 	.string "Ho trovato questa PEPITA...\n"
 	.string "Suppongo che vada venduta,\l"
 	.string "visto che non serve a nulla!$"
