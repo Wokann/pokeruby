@@ -1,20 +1,20 @@
-gText_ConfirmSave:: @ 81C6C85
+gText_ConfirmSave::
 	.string "Möchtest du das Spiel speichern?$"
 
-gText_AlreadySavedFile:: @ 81C6CA6
+gText_AlreadySavedFile::
 	.string "Es gibt bereits einen Spielstand.\n"
 	.string "Spielstand überschreiben?$"
 
-gText_SavingDontTurnOff:: @ 81C6CE1
+gText_SavingDontTurnOff::
 	.string "SPEICHERN...\n"
 	.string "BITTE DAS GERÄT NICHT AUSSCHALTEN.$"
 
-gText_PlayerSavedGame:: @ 81C6D05
+gText_PlayerSavedGame::
 	.string "{PLAYER} hat das Spiel gespeichert.$"
 
-Text_SaveErrorShort: @ 81C6D18
+Text_SaveErrorShort:
 	.string "Fehler beim Speichern...$"
 
-gText_DifferentSaveFile:: @ 81C6D26
+gText_DifferentSaveFile::
 	.string "Es gibt schon einen anderen Spielstand.\p"
 	.string "Soll er überschrieben werden?$"

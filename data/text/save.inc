@@ -1,21 +1,21 @@
-gText_ConfirmSave:: @ 81C6C85
+gText_ConfirmSave::
 	.string "Would you like to save the game?$"
 
-gText_AlreadySavedFile:: @ 81C6CA6
+gText_AlreadySavedFile::
 	.string "There is already a saved file.\n"
 	.string "Is it okay to overwrite it?$"
 
-gText_SavingDontTurnOff:: @ 81C6CE1
+gText_SavingDontTurnOff::
 	.string "SAVING...\n"
 	.string "DON'T TURN OFF THE POWER.$"
 
-gText_PlayerSavedGame:: @ 81C6D05
+gText_PlayerSavedGame::
 	.string "{PLAYER} saved the game.$"
 
-Text_SaveErrorShort: @ 81C6D18
+Text_SaveErrorShort:
 	.string "Save error...$"
 
-gText_DifferentSaveFile:: @ 81C6D26
+gText_DifferentSaveFile::
 	.string "There is a different game file that is\n"
 	.string "already saved.\p"
 	.string "Is it okay to overwrite it?$"

@@ -1,4 +1,4 @@
-gText_Birch_Welcome:: @ 81C6D78
+gText_Birch_Welcome::
 	.string "Sorry, dass du warten musstest.\p"
 	.string "Willkommen in der Welt der POKéMON!\p"
 	.string "Mein Name ist BIRK.\p"
@@ -6,10 +6,10 @@ gText_Birch_Welcome:: @ 81C6D78
 	.string "PROFESSOR POKéMON.\p"
 	.string "$"
 
-gText_ThisIsAPokemon:: @ 81C6DF8
+gText_ThisIsAPokemon::
 	.string "Das nennen wir ein “POKéMON”.$"
 
-gText_Birch_MainSpeech:: @ 81C6E1A
+gText_Birch_MainSpeech::
 	.string "Auf dieser Welt leben Wesen,\n"
 	.string "die uns als POKéMON bekannt sind.\p"
 	.string "Wir Menschen leben Seite an Seite\n"
@@ -28,27 +28,27 @@ gText_Birch_MainSpeech:: @ 81C6E1A
 	.string "Forschung. Genau das tue ich.\p"
 	.string "$"
 
-gText_Birch_AndYouAre:: @ 81C6FCB
+gText_Birch_AndYouAre::
 	.string "Und wer bist du?$"
 
-gText_Birch_BoyOrGirl:: @ 81C6FD8
+gText_Birch_BoyOrGirl::
 	.string "Bist du ein Junge?\n"
 	.string "Oder bist du ein Mädchen?$"
 
-gText_Birch_WhatsYourName:: @ 81C6FFA
+gText_Birch_WhatsYourName::
 	.string "Fein!\n"
 	.string "Und wie heißt du?$"
 
-gText_Birch_SoItsPlayer:: @ 81C7017
+gText_Birch_SoItsPlayer::
 	.string "Ah, du bist also {PLAYER}{KUN}?$"
 
-gText_Birch_YourePlayer:: @ 81C7025
+gText_Birch_YourePlayer::
 	.string "Ah, okay!\p"
 	.string "Jetzt habe ich es! Du heißt {PLAYER}{KUN}\n"
 	.string "und bist gerade nach WURZELHEIM,\l"
 	.string "meinem Heimatort, gezogen!$"
 
-gText_Birch_AreYouReady:: @ 81C7074
+gText_Birch_AreYouReady::
 	.string "Gut, bist du bereit?\p"
 	.string "Dein eigenes Abenteuer wird\n"
 	.string "nun beginnen.\p"

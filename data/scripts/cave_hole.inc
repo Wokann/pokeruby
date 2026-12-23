@@ -1,12 +1,12 @@
-CaveHole_CheckFallDownHole: @ 81C6BB5
+CaveHole_CheckFallDownHole:
 	map_script_2 VAR_ICE_STEP_COUNT, 0, EventScript_FallDownHole
 	.2byte 0
 
-CaveHole_FixCrackedGround: @ 81C6BBF
+CaveHole_FixCrackedGround:
 	copyvar VAR_ICE_STEP_COUNT, 1, warn=FALSE
 	end
 
-EventScript_FallDownHole:: @ 81C6BC5
+EventScript_FallDownHole::
 	lockall
 	delay 20
 	applywaitmovement LOCALID_PLAYER, Movement_SetInvisible
@@ -16,7 +16,7 @@ EventScript_FallDownHole:: @ 81C6BC5
 	waitstate
 	end
 
-EventScript_FallDownHoleMtPyre:: @ 81C6BDE
+EventScript_FallDownHoleMtPyre::
 	lockall
 	delay 20
 	applywaitmovement LOCALID_PLAYER, Movement_SetInvisible
@@ -25,6 +25,6 @@ EventScript_FallDownHoleMtPyre:: @ 81C6BDE
 	special DoFallWarp
 	end
 
-Movement_SetInvisible: @ 81C6BF7
+Movement_SetInvisible:
 	set_invisible
 	step_end

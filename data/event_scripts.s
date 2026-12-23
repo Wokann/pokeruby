@@ -2330,7 +2330,6 @@ Common_EventScript_NopReturn::
 
 	.include "data/scripts/test_signpost.inc"
 
-@ 81C6C84
 @ object file boundary?
 	.align 2
 	.string "$"
