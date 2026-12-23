@@ -1193,7 +1193,7 @@ static void SetCursorInvisibility(bool8 invisible)
 static void SetCursorFlashing(bool8 flashing)
 {
     gSprites[sNamingScreen->cursorSpriteId].data[4] &= 0xFF;
-    gSprites[sNamingScreen->cursorSpriteId].data[4] |= flashing << 8;
+    gSprites[sNamingScreen->cursorSpriteId].data[4] |= flashing << 8; // sFlashing
 }
 
 static void SquishCursor(void)
@@ -1290,7 +1290,7 @@ static void StartPageSwapButtonAnim(void)
 {
     struct Sprite *sprite = &gSprites[sNamingScreen->swapBtnFrameSpriteId];
 
-    sprite->sState = 2;
+    sprite->sState = 2; // go to PageSwapSprite_SlideOff
     sprite->sPage = sNamingScreen->currentPage;
 }
 
