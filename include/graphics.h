@@ -2745,7 +2745,7 @@ extern const u32 gBerryTag_Tilemap[];
 // item menu graphics
 extern const u32 gBagScreen_Gfx[];
 extern const u8 ALIGNED(2) gBagScreen_GfxTileMap[];
-extern const u8 gBagScreenLabels_Tilemap[];
+extern const u8 gBagScreenPocketNames_Tilemap[];
 extern const u32 gBagScreenFemale_Pal[];
 extern const u32 gBagScreenMale_Pal[];
 

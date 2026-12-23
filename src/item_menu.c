@@ -733,7 +733,7 @@ static void CopyBagPocketNameTilemap(u16 *tilemap, u8 pocket)
 {
     u8 labelSourceY = pocket * 2;
 
-    CopyTilemapRectFixedWidth((void *)tilemap, 4, 10, gBagScreenLabels_Tilemap, 0, labelSourceY, 8, 2);
+    CopyTilemapRectFixedWidth((void *)tilemap, 4, 10, gBagScreenPocketNames_Tilemap, 0, labelSourceY, 8, 2);
 }
 
 static void ScrollBagPocketNameTilemap(u16 *tilemap, u8 pocket, u8 revealWidth, s8 direction)
@@ -747,8 +747,8 @@ static void ScrollBagPocketNameTilemap(u16 *tilemap, u8 pocket, u8 revealWidth, 
         if (pocket == POCKET_KEY_ITEMS)
             adjacentLabelSourceY = 2;
 
-        CopyTilemapRectFixedWidth((void *)tilemap, 4, 10, gBagScreenLabels_Tilemap, 8 - revealWidth, labelSourceY, revealWidth, 2);
-        CopyTilemapRectFixedWidth((void *)tilemap, revealWidth + 4, 10, gBagScreenLabels_Tilemap, 0, adjacentLabelSourceY, 8 - revealWidth, 2);
+        CopyTilemapRectFixedWidth((void *)tilemap, 4, 10, gBagScreenPocketNames_Tilemap, 8 - revealWidth, labelSourceY, revealWidth, 2);
+        CopyTilemapRectFixedWidth((void *)tilemap, revealWidth + 4, 10, gBagScreenPocketNames_Tilemap, 0, adjacentLabelSourceY, 8 - revealWidth, 2);
     }
     else if (direction == 1)
     {
@@ -756,8 +756,8 @@ static void ScrollBagPocketNameTilemap(u16 *tilemap, u8 pocket, u8 revealWidth, 
         if (pocket == POCKET_ITEMS)
             adjacentLabelSourceY = POCKET_KEY_ITEMS * 2;
 
-        CopyTilemapRectFixedWidth((void *)tilemap, 4, 10, gBagScreenLabels_Tilemap, revealWidth, adjacentLabelSourceY, 8 - revealWidth, 2);
-        CopyTilemapRectFixedWidth((void *)tilemap, 12 - revealWidth, 10, gBagScreenLabels_Tilemap, 0, labelSourceY, revealWidth, 2);
+        CopyTilemapRectFixedWidth((void *)tilemap, 4, 10, gBagScreenPocketNames_Tilemap, revealWidth, adjacentLabelSourceY, 8 - revealWidth, 2);
+        CopyTilemapRectFixedWidth((void *)tilemap, 12 - revealWidth, 10, gBagScreenPocketNames_Tilemap, 0, labelSourceY, revealWidth, 2);
     }
 }
 

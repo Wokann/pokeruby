@@ -2015,7 +2015,7 @@ const u32 gPokedexInfoScreen_Tilemap[] = INCGFX_U32("graphics/pokedex/info_scree
 #endif
 const u32 gPokedexSearchMenuNational_Tilemap[] = INCGFX_U32("graphics/pokedex/search_menu_national.bin", ".lz");
 
-const u8 gBagScreenLabels_Tilemap[] = INCBIN_U8("graphics/interface/bag_screen_labels.bin");
+const u8 gBagScreenPocketNames_Tilemap[] = INCBIN_U8("graphics/bag/pocket_names.bin");
 
 #include "data/graphics/slot_machine.h"
 
