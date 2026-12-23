@@ -28,6 +28,7 @@ enum {
 
 #if ENGLISH
 #define VERSION_BANNER_SHAPE SPRITE_SHAPE(64x32)
+#define VERSION_BANNER_SIZE SPRITE_SIZE(64x32)
 #define VERSION_BANNER_RIGHT_TILEOFFSET 64
 #define VERSION_BANNER_BYTES 0x1000
 #define VERSION_BANNER_LEFT_X 98
@@ -37,6 +38,7 @@ enum {
 #define START_BANNER_X DISPLAY_WIDTH / 2
 #else
 #define VERSION_BANNER_SHAPE SPRITE_SHAPE(64x64)
+#define VERSION_BANNER_SIZE SPRITE_SIZE(64x64)
 #define VERSION_BANNER_RIGHT_TILEOFFSET 128
 #define VERSION_BANNER_BYTES 0x2000
 #if ITALIAN
@@ -166,7 +168,7 @@ static const struct OamData sVersionBannerLeftOamData =
     .shape = VERSION_BANNER_SHAPE,
     .x = 0,
     .matrixNum = 0,
-    .size = ST_OAM_SIZE_3,
+    .size = VERSION_BANNER_SIZE,
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
@@ -183,7 +185,7 @@ static const struct OamData sVersionBannerRightOamData =
     .shape = VERSION_BANNER_SHAPE,
     .x = 0,
     .matrixNum = 0,
-    .size = ST_OAM_SIZE_3,
+    .size = VERSION_BANNER_SIZE,
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
