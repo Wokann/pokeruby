@@ -1,10 +1,11 @@
-SafariZone_Southwest_MapScripts:: @ 8160023
+SafariZone_Southwest_MapScripts::
 	.byte 0
 
-SafariZone_Southwest_EventScript_Woman:: @ 8160024
+SafariZone_Southwest_EventScript_Woman::
 	msgbox SafariZone_Southwest_Text_Woman, MSGBOX_NPC
 	end
 
-SafariZone_Southwest_EventScript_RestHouseSign:: @ 816002D
+SafariZone_Southwest_EventScript_RestHouseSign::
 	msgbox SafariZone_Southwest_Text_RestHouseSign, MSGBOX_SIGN
 	end
+

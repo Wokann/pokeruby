@@ -1,13 +1,13 @@
-SafariZone_South_MapScripts:: @ 8160036
+SafariZone_South_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SafariZone_South_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SafariZone_South_OnFrame
 	.byte 0
 
-SafariZone_South_OnFrame:: @ 8160041
+SafariZone_South_OnFrame:
 	map_script_2 VAR_SAFARI_ZONE_STATE, 2, SafariZone_South_EventScript_EnterSafariZone
 	.2byte 0
 
-SafariZone_South_EventScript_EnterSafariZone:: @ 816004B
+SafariZone_South_EventScript_EnterSafariZone::
 	lockall
 	setvar VAR_TEMP_1, FALSE
 	applywaitmovement LOCALID_PLAYER, SafariZone_South_Movement_PlayerEnter
@@ -17,36 +17,36 @@ SafariZone_South_EventScript_EnterSafariZone:: @ 816004B
 	releaseall
 	end
 
-SafariZone_South_OnTransition:: @ 8160073
+SafariZone_South_OnTransition:
 	call_if_eq VAR_SAFARI_ZONE_STATE, 2, SafariZone_South_EventScript_SetExitAttendantAside
 	end
 
-SafariZone_South_EventScript_SetExitAttendantAside:: @ 816007F
+SafariZone_South_EventScript_SetExitAttendantAside::
 	setobjectxyperm LOCALID_SAFARI_EXIT_ATTENDANT, 31, 34
 	return
 
-SafariZone_South_Movement_PlayerEnter:: @ 8160087
+SafariZone_South_Movement_PlayerEnter:
 	walk_down
 	step_end
 
-SafariZone_South_Movement_ExitAttendantBlockDoor:: @ 8160089
+SafariZone_South_Movement_ExitAttendantBlockDoor:
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-SafariZone_South_EventScript_Boy:: @ 816008C
+SafariZone_South_EventScript_Boy::
 	msgbox SafariZone_South_Text_Boy, MSGBOX_NPC
 	end
 
-SafariZone_South_EventScript_Man:: @ 8160095
+SafariZone_South_EventScript_Man::
 	msgbox SafariZone_South_Text_Man, MSGBOX_NPC
 	end
 
-SafariZone_South_EventScript_Youngster:: @ 816009E
+SafariZone_South_EventScript_Youngster::
 	msgbox SafariZone_South_Text_Youngster, MSGBOX_NPC
 	end
 
-SafariZone_South_EventScript_ExitAttendant:: @ 81600A7
+SafariZone_South_EventScript_ExitAttendant::
 	lock
 	faceplayer
 	goto_if_eq VAR_TEMP_1, FALSE, SafariZone_South_EventScript_GoodLuck
@@ -56,13 +56,13 @@ SafariZone_South_EventScript_ExitAttendant:: @ 81600A7
 	release
 	end
 
-SafariZone_South_EventScript_GoodLuck:: @ 81600D1
+SafariZone_South_EventScript_GoodLuck::
 	setvar VAR_TEMP_1, TRUE
 	msgbox SafariZone_South_Text_GoodLuck, MSGBOX_DEFAULT
 	release
 	end
 
-SafariZone_South_EventScript_ExitEarly:: @ 81600E0
+SafariZone_South_EventScript_ExitEarly::
 	msgbox SafariZone_South_Text_ExitEarlyThankYouForPlaying, MSGBOX_DEFAULT
 	closemessage
 	switch VAR_FACING
@@ -70,40 +70,40 @@ SafariZone_South_EventScript_ExitEarly:: @ 81600E0
 	case DIR_EAST, SafariZone_South_EventScript_ExitEarlyEast
 	end
 
-SafariZone_South_EventScript_ExitEarlyNorth:: @ 8160105
+SafariZone_South_EventScript_ExitEarlyNorth::
 	applywaitmovement LOCALID_SAFARI_EXIT_ATTENDANT, SafariZone_South_Movement_MoveExitAttendantNorth
 	applywaitmovement LOCALID_PLAYER, SafariZone_South_Movement_PlayerExitNorth
 	goto SafariZone_South_EventScript_Exit
 	end
 
-SafariZone_South_EventScript_ExitEarlyEast:: @ 816011F
+SafariZone_South_EventScript_ExitEarlyEast::
 	applywaitmovement LOCALID_SAFARI_EXIT_ATTENDANT, SafariZone_South_Movement_MoveExitAttendantEast
 	applywaitmovement LOCALID_PLAYER, SafariZone_South_Movement_PlayerExitEast
 	goto SafariZone_South_EventScript_Exit
 	end
 
-SafariZone_South_EventScript_Exit:: @ 8160139
+SafariZone_South_EventScript_Exit::
 	setvar VAR_SAFARI_ZONE_STATE, 1
 	special ExitSafariMode
 	warpdoor MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, WARP_ID_NONE, 2, 5
 	waitstate
 	end
 
-SafariZone_South_Movement_PlayerExitNorth:: @ 816014B
+SafariZone_South_Movement_PlayerExitNorth:
 	walk_up
 	step_end
 
-SafariZone_South_Movement_PlayerExitEast:: @ 816014D
+SafariZone_South_Movement_PlayerExitEast:
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-SafariZone_South_Movement_MoveExitAttendantNorth:: @ 8160150
+SafariZone_South_Movement_MoveExitAttendantNorth:
 	walk_left
 	walk_in_place_faster_right
 	step_end
 
-SafariZone_South_Movement_MoveExitAttendantEast:: @ 8160153
+SafariZone_South_Movement_MoveExitAttendantEast:
 	walk_down
 	walk_in_place_faster_up
 	step_end
