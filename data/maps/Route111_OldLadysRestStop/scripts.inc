@@ -1,12 +1,12 @@
-Route111_OldLadysRestStop_MapScripts:: @ 815BFD1
+Route111_OldLadysRestStop_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route111_OldLadysRestStop_OnTransition
 	.byte 0
 
-Route111_OldLadysRestStop_OnTransition:: @ 815BFD7
+Route111_OldLadysRestStop_OnTransition:
 	setflag FLAG_LANDMARK_OLD_LADY_REST_SHOP
 	end
 
-Route111_OldLadysRestStop_EventScript_OldLady:: @ 815BFDB
+Route111_OldLadysRestStop_EventScript_OldLady::
 	lock
 	faceplayer
 	msgbox Route111_OldLadysRestStop_Text_RestUpHere, MSGBOX_YESNO
@@ -14,7 +14,7 @@ Route111_OldLadysRestStop_EventScript_OldLady:: @ 815BFDB
 	goto_if_eq VAR_RESULT, NO, Route111_OldLadysRestStop_EventScript_DeclineRest
 	end
 
-Route111_OldLadysRestStop_EventScript_Rest:: @ 815BFFC
+Route111_OldLadysRestStop_EventScript_Rest::
 	msgbox Route111_OldLadysRestStop_Text_TakeYourTimeRestUp, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -23,7 +23,7 @@ Route111_OldLadysRestStop_EventScript_Rest:: @ 815BFFC
 	goto_if_eq VAR_RESULT, NO, Route111_OldLadysRestStop_EventScript_DeclineRest
 	end
 
-Route111_OldLadysRestStop_EventScript_DeclineRest:: @ 815C029
+Route111_OldLadysRestStop_EventScript_DeclineRest::
 	msgbox Route111_OldLadysRestStop_Text_DontNeedToBeShy, MSGBOX_DEFAULT
 	release
 	end

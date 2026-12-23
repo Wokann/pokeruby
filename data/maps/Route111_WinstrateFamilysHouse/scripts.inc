@@ -1,7 +1,7 @@
-Route111_WinstrateFamilysHouse_MapScripts:: @ 815BF24
+Route111_WinstrateFamilysHouse_MapScripts::
 	.byte 0
 
-Route111_WinstrateFamilysHouse_EventScript_Victor:: @ 815BF25
+Route111_WinstrateFamilysHouse_EventScript_Victor::
 	lock
 	faceplayer
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICTOR
@@ -9,7 +9,7 @@ Route111_WinstrateFamilysHouse_EventScript_Victor:: @ 815BF25
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
 
-Route111_WinstrateFamilysHouse_EventScript_Victoria:: @ 815BF3A
+Route111_WinstrateFamilysHouse_EventScript_Victoria::
 	lock
 	faceplayer
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICTORIA
@@ -21,12 +21,12 @@ Route111_WinstrateFamilysHouse_EventScript_Victoria:: @ 815BF3A
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
 
-Route111_WinstrateFamilysHouse_EventScript_ReceivedMachoBrace:: @ 815BF72
+Route111_WinstrateFamilysHouse_EventScript_ReceivedMachoBrace::
 	msgbox Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles, MSGBOX_DEFAULT
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
 
-Route111_WinstrateFamilysHouse_EventScript_Vivi:: @ 815BF80
+Route111_WinstrateFamilysHouse_EventScript_Vivi::
 	lock
 	faceplayer
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VIVI
@@ -34,7 +34,7 @@ Route111_WinstrateFamilysHouse_EventScript_Vivi:: @ 815BF80
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
 
-Route111_WinstrateFamilysHouse_EventScript_Vicky:: @ 815BF95
+Route111_WinstrateFamilysHouse_EventScript_Vicky::
 	lock
 	faceplayer
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICKY
@@ -44,12 +44,12 @@ Route111_WinstrateFamilysHouse_EventScript_Vicky:: @ 815BF95
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
 
-Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo:: @ 815BFB6
+Route111_WinstrateFamilysHouse_EventScript_AlreadySpokenTo::
 	msgbox Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort, MSGBOX_DEFAULT
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end
 
-Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection:: @ 815BFC4
+Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection::
 	closemessage
 	applywaitmovement VAR_0x8008, Common_Movement_FaceOriginalDirection
 	release

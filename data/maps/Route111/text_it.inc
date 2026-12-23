@@ -18,63 +18,63 @@ Route111_Text_LookForRedBerries:
 	.string "Cercherò BACCHE rosse per fare {POKEMELLE} \n"
 	.string "ROSSE.$"
 
-Route111_Text_BattleOurFamily::
+Route111_Text_BattleOurFamily:
 	.string "Salve! Sei in viaggio?\p"
 	.string "Che ne diresti di sfidare tutti e\n"
 	.string "quattro i membri della nostra famiglia,\l"
 	.string "uno dopo l'altro?$"
 
-Route111_Text_IsThatSo::
+Route111_Text_IsThatSo:
 	.string "Davvero?\n"
 	.string "Torna se cambi idea!$"
 
-Route111_Text_VictorIntro::
+Route111_Text_VictorIntro:
 	.string "Sì, mi piace la tua grinta!$"
 
-Route111_Text_VictorDefeat::
+Route111_Text_VictorDefeat:
 	.string "Ahi!\n"
 	.string "Sei più forte di quanto immaginassi!$"
 
-Route111_Text_VictorPostBattle::
+Route111_Text_VictorPostBattle:
 	.string "Ehi, avete visto che forza di\n"
 	.string "un ALLENATORE!$"
 
-Route111_Text_VictoriaIntro::
+Route111_Text_VictoriaIntro:
 	.string "Ma sei veramente giovane!\p"
 	.string "Abbastanza forte da tenere testa a\n"
 	.string "mio marito, però!\p"
 	.string "Adesso è il mio turno!$"
 
-Route111_Text_VictoriaDefeat::
+Route111_Text_VictoriaDefeat:
 	.string "Incredibile!\n"
 	.string "Impossibile che tu sia così forte!$"
 
-Route111_Text_VictoriaPostBattle::
+Route111_Text_VictoriaPostBattle:
 	.string "Quest'ALLENATORE è forte!\n"
 	.string "Davvero forte, vi dico!$"
 
-Route111_Text_ViviIntro::
+Route111_Text_ViviIntro:
 	.string "Sei più forte di mamma? Wow!\p"
 	.string "Ma lo sono anch'io!\n"
 	.string "Ti farò vedere io!$"
 
-Route111_Text_ViviDefeat::
+Route111_Text_ViviDefeat:
 	.string "Oh, e così avrei perso?$"
 
-Route111_Text_ViviPostBattle::
+Route111_Text_ViviPostBattle:
 	.string "Che rabbia...\p"
 	.string "Mi viene da piangere... Nonna!$"
 
-Route111_Text_VickyIntro::
+Route111_Text_VickyIntro:
 	.string "Come osi far piangere la mia nipotina?\p"
 	.string "Te la farò pagare!\n"
 	.string "Preparati alla disfatta!$"
 
-Route111_Text_VickyDefeat::
+Route111_Text_VickyDefeat:
 	.string "Ehi! Che forza!\n"
 	.string "Aveva ragione mia nipote...$"
 
-Route111_Text_VickyPostBattle::
+Route111_Text_VickyPostBattle:
 	.string "Se non vai di fretta, resta a farci\n"
 	.string "compagnia per un po'.$"
 
@@ -96,7 +96,7 @@ Route111_Text_TakeClawFossil::
 Route111_Text_LeaveClawFossilAlone::
 	.string "{PLAYER} lascia il FOSSILUNGHIA.$"
 
-Route111_Text_ToughToKeepWinningUpTheRanks::
+Route111_Text_ToughToKeepWinningUpTheRanks:
 	.string "Devi allenare i tuoi POKéMON di più,\n"
 	.string "altrimenti sarà difficile continuare a\l"
 	.string "vincere a livelli superiori.\p"
@@ -104,32 +104,32 @@ Route111_Text_ToughToKeepWinningUpTheRanks::
 	.string "della LEGA POKéMON sono più forti \l"
 	.string "di qualsiasi CAPOPALESTRA.$"
 
-Route111_Text_WinstrateFamilyDestroyedMe::
+Route111_Text_WinstrateFamilyDestroyedMe:
 	.string "Ho sfidato la FAMIGLIA VINCI,\n"
 	.string "ma quattro lotte una dopo l'altra sono\l"
 	.string "troppe per me... Mi hanno annientato.$"
 
-Route111_Text_RouteSignMauville::
+Route111_Text_RouteSignMauville:
 	.string "PERCORSO 111\n"
 	.string "{DOWN_ARROW} CICLAMIPOLI$"
 
-Route111_Text_WinstrateHouseSign::
+Route111_Text_WinstrateHouseSign:
 	.string "CASA della FAMIGLIA VINCI\n"
 	.string "“Una famiglia, un unico cuore!”.$"
 
-Route111_Text_RouteSign112::
+Route111_Text_RouteSign112:
 	.string "PERCORSO 111\n"
 	.string "{LEFT_ARROW} PERCORSO 112$"
 
-Route111_Text_RouteSign113::
+Route111_Text_RouteSign113:
 	.string "PERCORSO 111\n"
 	.string "{LEFT_ARROW} PERCORSO 113$"
 
-Route111_Text_OldLadysRestStopSign::
+Route111_Text_OldLadysRestStopSign:
 	.string "OSTELLO della NONNINA\n"
 	.string "“Dai sollievo alle tue stanche membra”.$"
 
-Route111_Text_TrainerTipsSpAtkSpDef::
+Route111_Text_TrainerTipsSpAtkSpDef:
 	.string "CONSIGLI UTILI\p"
 	.string "Uno degli indicatori della potenza dei\n"
 	.string "POKéMON è ATT. SP.\l"

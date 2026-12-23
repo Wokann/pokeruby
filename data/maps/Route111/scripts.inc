@@ -1,24 +1,24 @@
-Route111_MapScripts:: @ 814FF91
+Route111_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, Route111_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, Route111_OnTransition
 	.byte 0
 
-Route111_OnLoad:: @ 814FF9C
+Route111_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route111_EventScript_CloseDesertRuins
 	end
 
-Route111_EventScript_CloseDesertRuins:: @ 814FFA6
+Route111_EventScript_CloseDesertRuins::
 	setmetatile 29, 86, METATILE_General_RockWall_RockBase, TRUE
 	setmetatile 29, 87, METATILE_General_RockWall_SandBase, TRUE
 	return
 
-Route111_OnTransition:: @ 814FFB9
+Route111_OnTransition:
 	call Route111_EventScript_CheckSetSandstorm
 	call GabbyAndTy_EventScript_UpdateLocation
 	goto_if_not_defeated TRAINER_VICKY, Route111_EventScript_SetWinstratesNotDefeated
 	end
 
-Route111_EventScript_CheckSetSandstorm:: @ 814FFCD
+Route111_EventScript_CheckSetSandstorm::
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	goto_if_lt VAR_TEMP_1, 34, Route111_EventScript_EndCheckSetSandstorm
 	goto_if_gt VAR_TEMP_1, 107, Route111_EventScript_EndCheckSetSandstorm
@@ -26,13 +26,13 @@ Route111_EventScript_CheckSetSandstorm:: @ 814FFCD
 	goto_if_gt VAR_TEMP_0, 2000, Route111_EventScript_EndCheckSetSandstorm
 	goto_if_lt VAR_TEMP_0, 8, Route111_EventScript_EndCheckSetSandstorm
 
-Route111_EventScript_SetSandstorm:: @ 8150009
+Route111_EventScript_SetSandstorm::
 	setweather WEATHER_SANDSTORM
 
-Route111_EventScript_EndCheckSetSandstorm:: @ 815000C
+Route111_EventScript_EndCheckSetSandstorm::
 	return
 
-Route111_EventScript_SetWinstratesNotDefeated:: @ 815000D
+Route111_EventScript_SetWinstratesNotDefeated::
 	clearflag FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE
 	setflag FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE
 	setflag FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE
@@ -42,7 +42,7 @@ Route111_EventScript_SetWinstratesNotDefeated:: @ 815000D
 	cleartrainerflag TRAINER_VIVI
 	end
 
-Route111_EventScript_RootFossil:: @ 8150023
+Route111_EventScript_RootFossil::
 	lockall
 	msgbox Route111_Text_TakeRootFossil, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route111_EventScript_LeaveRootFossil
@@ -57,12 +57,12 @@ Route111_EventScript_RootFossil:: @ 8150023
 	releaseall
 	end
 
-Route111_EventScript_LeaveRootFossil:: @ 815005F
+Route111_EventScript_LeaveRootFossil::
 	msgbox Route111_Text_LeftRootFossilAlone, MSGBOX_DEFAULT
 	releaseall
 	end
 
-Route111_EventScript_ClawFossil:: @ 8150069
+Route111_EventScript_ClawFossil::
 	lockall
 	msgbox Route111_Text_TakeClawFossil, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route111_EventScript_LeaveClawFossil
@@ -77,12 +77,12 @@ Route111_EventScript_ClawFossil:: @ 8150069
 	releaseall
 	end
 
-Route111_EventScript_LeaveClawFossil:: @ 81500A5
+Route111_EventScript_LeaveClawFossil::
 	msgbox Route111_Text_LeaveClawFossilAlone, MSGBOX_DEFAULT
 	releaseall
 	end
 
-Route111_Movement_BlinkOtherFossil:: @ 81500AF
+Route111_Movement_BlinkOtherFossil::
 	set_visible
 	delay_4
 	set_invisible
@@ -106,7 +106,7 @@ Route111_Movement_BlinkOtherFossil:: @ 81500AF
 	set_visible
 	step_end
 
-Route111_EventScript_Girl:: @ 81500C5
+Route111_EventScript_Girl::
 	lock
 	faceplayer
 	dotimebasedevents
@@ -120,43 +120,45 @@ Route111_EventScript_Girl:: @ 81500C5
 	release
 	end
 
-Route111_EventScript_ReceivedBerry:: @ 8150100
+Route111_EventScript_ReceivedBerry::
 	msgbox Route111_Text_WhatColorBerriesToLookForToday, MSGBOX_DEFAULT
 	release
 	end
 
-Route111_EventScript_ViciousSandstormTriggerUp:: @ 815010A
+@ Unused
+Route111_EventScript_ViciousSandstormTriggerUp::
 	lockall
 	setvar VAR_0x8004, 0
 	goto Route111_EventScript_ViciousSandstormTrigger
 	end
 
-Route111_EventScript_ViciousSandstormTriggerDown:: @ 8150116
+Route111_EventScript_ViciousSandstormTriggerDown::
 	lockall
 	setvar VAR_0x8004, 1
 	goto Route111_EventScript_ViciousSandstormTrigger
 	end
 
-Route111_EventScript_ViciousSandstormTriggerLeft:: @ 8150122
+Route111_EventScript_ViciousSandstormTriggerLeft::
 	lockall
 	setvar VAR_0x8004, 2
 	goto Route111_EventScript_ViciousSandstormTrigger
 	end
 
-Route111_EventScript_ViciousSandstormTriggerRight:: @ 815012E
+@ Unused
+Route111_EventScript_ViciousSandstormTriggerRight::
 	lockall
 	setvar VAR_0x8004, 3
 	goto Route111_EventScript_ViciousSandstormTrigger
 	end
 
-Route111_EventScript_ViciousSandstormTrigger:: @ 815013A
-	checkitem ITEM_GO_GOGGLES, 1
+Route111_EventScript_ViciousSandstormTrigger::
+	checkitem ITEM_GO_GOGGLES
 	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_PreventRouteAccess
 	setvar VAR_TEMP_3, 1
 	releaseall
 	end
 
-Route111_EventScript_PreventRouteAccess:: @ 8150151
+Route111_EventScript_PreventRouteAccess::
 	msgbox gText_SandstormIsVicious, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_0x8004, 0, Route111_EventScript_PushUpFromRoute
@@ -166,52 +168,52 @@ Route111_EventScript_PreventRouteAccess:: @ 8150151
 	releaseall
 	end
 
-Route111_EventScript_PushUpFromRoute:: @ 8150188
+Route111_EventScript_PushUpFromRoute::
 	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushUpFromRoute
 	return
 
-Route111_EventScript_PushDownFromRoute:: @ 8150193
+Route111_EventScript_PushDownFromRoute::
 	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushDownFromRoute
 	return
 
-Route111_EventScript_PushLeftFromRoute:: @ 815019E
+Route111_EventScript_PushLeftFromRoute::
 	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushLeftFromRoute
 	return
 
-Route111_EventScript_PushRightFromRoute:: @ 81501A9
+Route111_EventScript_PushRightFromRoute::
 	applywaitmovement LOCALID_PLAYER, Route111_Movement_PushRightFromRoute
 	return
 
-Route111_Movement_PushUpFromRoute:: @ 81501B4
+Route111_Movement_PushUpFromRoute:
 	walk_up
 	step_end
 
-Route111_Movement_PushDownFromRoute:: @ 81501B6
+Route111_Movement_PushDownFromRoute:
 	walk_down
 	step_end
 
-Route111_Movement_PushLeftFromRoute:: @ 81501B8
+Route111_Movement_PushLeftFromRoute:
 	walk_left
 	step_end
 
-Route111_Movement_PushRightFromRoute:: @ 81501BA
+Route111_Movement_PushRightFromRoute:
 	walk_right
 	step_end
 
-Route111_EventScript_SunTrigger:: @ 81501BC
+Route111_EventScript_SunTrigger::
 	setweather WEATHER_SUNNY
 	fadenewbgm MUS_ROUTE110
 	doweather
 	setvar VAR_TEMP_3, 0
 	end
 
-Route111_EventScript_SandstormTrigger:: @ 81501C9
+Route111_EventScript_SandstormTrigger::
 	setweather WEATHER_SANDSTORM
 	fadenewbgm MUS_DESERT
 	doweather
 	end
 
-Route111_EventScript_Victor:: @ 81501D1
+Route111_EventScript_Victor::
 	lock
 	faceplayer
 	setflag FLAG_LANDMARK_WINSTRATE_FAMILY
@@ -221,7 +223,7 @@ Route111_EventScript_Victor:: @ 81501D1
 	release
 	end
 
-Route111_EventScript_BattleWinstrates:: @ 81501F3
+Route111_EventScript_BattleWinstrates::
 	msgbox Route111_Text_VictorIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_VICTOR, Route111_Text_VictorDefeat
 	applywaitmovement LOCALID_ROUTE111_VICTOR, Common_Movement_WalkInPlaceFasterUp
@@ -276,130 +278,130 @@ Route111_EventScript_BattleWinstrates:: @ 81501F3
 	release
 	end
 
-Route111_EventScript_OpenWinstrateDoor:: @ 8150348
+Route111_EventScript_OpenWinstrateDoor::
 	opendoor 13, 113
 	waitdooranim
 	return
 
-Route111_EventScript_CloseWinstrateDoor:: @ 815034F
+Route111_EventScript_CloseWinstrateDoor::
 	closedoor 13, 113
 	waitdooranim
 	return
 
-Route111_Movement_WinstrateEnterHouse:: @ 8150356
+Route111_Movement_WinstrateEnterHouse:
 	walk_in_place_faster_up
 	walk_up
 	step_end
 
-Route111_Movement_WinstrateExitHouse:: @ 8150359
+Route111_Movement_WinstrateExitHouse:
 	walk_down
 	step_end
 
-Route111_Movement_WaitForNextWinstrate:: @ 815035B
+Route111_Movement_WaitForNextWinstrate:
 	delay_16
 	delay_16
 	delay_16
 	step_end
 
-Route111_EventScript_RouteSignMauville:: @ 815035F
+Route111_EventScript_RouteSignMauville::
 	msgbox Route111_Text_RouteSignMauville, MSGBOX_SIGN
 	end
 
-Route111_EventScript_WinstrateHouseSign:: @ 8150368
+Route111_EventScript_WinstrateHouseSign::
 	msgbox Route111_Text_WinstrateHouseSign, MSGBOX_SIGN
 	end
 
-Route111_EventScript_RouteSign112:: @ 8150371
+Route111_EventScript_RouteSign112::
 	msgbox Route111_Text_RouteSign112, MSGBOX_SIGN
 	end
 
-Route111_EventScript_RouteSign113:: @ 815037A
+Route111_EventScript_RouteSign113::
 	msgbox Route111_Text_RouteSign113, MSGBOX_SIGN
 	end
 
-Route111_EventScript_OldLadysRestStopSign:: @ 8150383
+Route111_EventScript_OldLadysRestStopSign::
 	msgbox Route111_Text_OldLadysRestStopSign, MSGBOX_SIGN
 	end
 
-Route111_EventScript_TrainerTipsSpAtkSpDef:: @ 815038C
+Route111_EventScript_TrainerTipsSpAtkSpDef::
 	msgbox Route111_Text_TrainerTipsSpAtkSpDef, MSGBOX_SIGN
 	end
 
-Route111_EventScript_Man1:: @ 8150395
+Route111_EventScript_Man1::
 	msgbox Route111_Text_ToughToKeepWinningUpTheRanks, MSGBOX_NPC
 	end
 
-Route111_EventScript_Man2:: @ 815039E
+Route111_EventScript_Man2::
 	msgbox Route111_Text_WinstrateFamilyDestroyedMe, MSGBOX_NPC
 	end
 
-Route111_EventScript_Drew:: @ 81503A7
+Route111_EventScript_Drew::
 	trainerbattle_single TRAINER_DREW, Route111_Text_DrewIntro, Route111_Text_DrewDefeat
 	msgbox Route111_Text_DrewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Heidi:: @ 81503BE
+Route111_EventScript_Heidi::
 	trainerbattle_single TRAINER_HEIDI, Route111_Text_HeidiIntro, Route111_Text_HeidiDefeat
 	msgbox Route111_Text_HeidiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Cliff:: @ 81503D5
+Route111_EventScript_Cliff::
 	trainerbattle_single TRAINER_CLIFF, Route111_Text_CliffIntro, Route111_Text_CliffDefeat
 	msgbox Route111_Text_CliffPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Becky:: @ 81503EC
+Route111_EventScript_Becky::
 	trainerbattle_single TRAINER_BECKY, Route111_Text_BeckyIntro, Route111_Text_BeckyDefeat
 	msgbox Route111_Text_BeckyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Dusty:: @ 8150403
+Route111_EventScript_Dusty::
 	trainerbattle_single TRAINER_DUSTY_1, Route111_Text_DustyIntro, Route111_Text_DustyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route111_EventScript_RematchDusty
 	msgbox Route111_Text_DustyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_RematchDusty:: @ 815042A
+Route111_EventScript_RematchDusty::
 	trainerbattle_rematch TRAINER_DUSTY_1, Route111_Text_DustyRematchIntro, Route111_Text_DustyRematchDefeat
 	msgbox Route111_Text_DustyPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Travis:: @ 8150441
+Route111_EventScript_Travis::
 	trainerbattle_single TRAINER_TRAVIS, Route111_Text_TravisIntro, Route111_Text_TravisDefeat
 	msgbox Route111_Text_TravisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Irene:: @ 8150458
+Route111_EventScript_Irene::
 	trainerbattle_single TRAINER_IRENE, Route111_Text_IreneIntro, Route111_Text_IreneDefeat
 	msgbox Route111_Text_IrenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Daisuke:: @ 815046F
+Route111_EventScript_Daisuke::
 	trainerbattle_single TRAINER_DAISUKE, Route111_Text_DaisukeIntro, Route111_Text_DaisukeDefeat
 	msgbox Route111_Text_DaisukePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Wilton:: @ 8150486
+Route111_EventScript_Wilton::
 	trainerbattle_single TRAINER_WILTON_1, Route111_Text_WiltonIntro, Route111_Text_WiltonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route111_EventScript_RematchWilton
 	msgbox Route111_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_RematchWilton:: @ 81504AD
+Route111_EventScript_RematchWilton::
 	trainerbattle_rematch TRAINER_WILTON_1, Route111_Text_WiltonRematchIntro, Route111_Text_WiltonRematchDefeat
 	msgbox Route111_Text_WiltonPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_Brooke:: @ 81504C4
+Route111_EventScript_Brooke::
 	trainerbattle_single TRAINER_BROOKE_1, Route111_Text_BrookeIntro, Route111_Text_BrookeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route111_EventScript_RematchBrooke
 	msgbox Route111_Text_BrookePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route111_EventScript_RematchBrooke:: @ 81504EB
+Route111_EventScript_RematchBrooke::
 	trainerbattle_rematch TRAINER_BROOKE_1, Route111_Text_BrookeRematchIntro, Route111_Text_BrookeRematchDefeat
 	msgbox Route111_Text_BrookePostRematch, MSGBOX_AUTOCLOSE
 	end
