@@ -61,7 +61,7 @@ static u8 sBattleTowerPlayerIndices[MAX_LINK_PLAYERS];
 static struct SecretBase *sSecretBasesSave = gSaveBlock1.secretBases;
 static TVShow *sTvShowsSave = gSaveBlock1.tvShows;
 static PokeNews *sPokeNewsSave = gSaveBlock1.pokeNews;
-static void *sOldManSave = &gSaveBlock1.oldMan;
+static OldMan *sOldManSave = &gSaveBlock1.oldMan;
 static struct DewfordTrend *sDewfordTrendsSave = gSaveBlock1.dewfordTrends;
 static struct RecordMixingDaycareMail *sRecordMixMailSave = &sRecordMixMail;
 static struct RSBattleTowerRecord *sBattleTowerSave = &gSaveBlock2.battleTower.playerRecord;
@@ -81,7 +81,7 @@ static u8 GetMultiplayerId_(void);
 static u16 *GetPlayerRecvBuffer(u8 player);
 void SetRecordStructSize(void);
 static void ShufflePlayerIndices(u8 *data);
-static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId);
+static void ReceiveOldManData(OldMan *records, size_t recordSize, u8 multiplayerId);
 static void ReceiveBattleTowerData(void *records, size_t recordSize, u8 multiplayerId);
 static u8 GetDaycareMailItemId(struct DaycareMail *mail);
 static void SwapDaycareMail(u8 *records, size_t recordSize, u8 idxs[][2], u8 playerSlot1, u8 playerSlot2);
@@ -156,7 +156,7 @@ static void ReceiveExchangePacket(u32 multiplayerId)
     ReceiveSecretBasesData(eReceivedRecords.secretBases, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceiveTvShowsData(eReceivedRecords.tvShows, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceivePokeNewsData(eReceivedRecords.pokeNews, sizeof(struct PlayerRecordRS), multiplayerId);
-    ReceiveOldManData((u8 *)&eReceivedRecords.oldMan, sizeof(struct PlayerRecordRS), multiplayerId);
+    ReceiveOldManData(&eReceivedRecords.oldMan, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceiveDewfordTrendData(eReceivedRecords.dewfordTrends, sizeof(struct PlayerRecordRS), multiplayerId);
     ReceiveDaycareMailData(&eReceivedRecords.daycareMail,
         sizeof(struct PlayerRecordRS),
@@ -499,15 +499,16 @@ static void ShufflePlayerIndices(u8 *data)
     }
 }
 
-static void ReceiveOldManData(u8 *records, size_t recordSize, u8 multiplayerId)
+static void ReceiveOldManData(OldMan *records, size_t recordSize, u8 multiplayerId)
 {
     u8 mixIndices[MAX_LINK_PLAYERS];
-    u8 *oldManSave;
+    OldMan *oldManSave;
 
     ShufflePlayerIndices(mixIndices);
     // Probably not how it was originally written, but this matches.
-    memcpy(records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(OldMan));
-    memcpy(oldManSave, records + mixIndices[multiplayerId] * recordSize, sizeof(OldMan));
+    // Moving the assignment before memcpy or using sOldManSave directly changes agbcc output.
+    memcpy((void *)records + multiplayerId * recordSize, (oldManSave = sOldManSave), sizeof(OldMan));
+    memcpy(oldManSave, (void *)records + mixIndices[multiplayerId] * recordSize, sizeof(OldMan));
     ResetMauvilleOldManFlag();
 }
 
