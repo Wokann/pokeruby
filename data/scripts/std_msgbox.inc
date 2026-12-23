@@ -27,9 +27,9 @@ Std_MsgboxYesNo:
 	yesnobox 20, 8
 	return
 
-EventScript_UnusedReturn: @ 819F805
+EventScript_UnusedReturn:
 	return
 
-Common_EventScript_SaveGame:: @ 819F806
+Common_EventScript_SaveGame::
 	special SaveGame
 	return

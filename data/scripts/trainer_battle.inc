@@ -1,10 +1,10 @@
-EventScript_StartTrainerApproach:: @ 819F80B
+EventScript_StartTrainerApproach::
 	lock
 	special PlayTrainerEncounterMusic
 	special DoTrainerApproach
 	goto EventScript_ShowTrainerIntroMsg
 
-EventScript_TryDoNormalTrainerBattle:: @ 819F818
+EventScript_TryDoNormalTrainerBattle::
 	lock
 	faceplayer
 	applywaitmovement VAR_LAST_TALKED, Movement_RevealTrainer
@@ -17,7 +17,7 @@ EventScript_TryDoNormalTrainerBattle:: @ 819F818
 EventScript_NoNormalTrainerBattle::
 	gotopostbattlescript
 
-EventScript_TryDoDoubleTrainerBattle:: @ 819F840
+EventScript_TryDoDoubleTrainerBattle::
 	lock
 	faceplayer
 	call EventScript_RevealTrainer
@@ -39,13 +39,13 @@ EventScript_NotEnoughMonsForDoubleBattle::
 EventScript_NoDoubleTrainerBattle::
 	gotopostbattlescript
 
-EventScript_DoNoIntroTrainerBattle:: @ 819F878
+EventScript_DoNoIntroTrainerBattle::
 	applywaitmovement VAR_LAST_TALKED, Movement_RevealTrainer
 	special PlayTrainerEncounterMusic
 	dotrainerbattle
 	gotopostbattlescript
 
-EventScript_TryDoRematchBattle:: @ 819F887
+EventScript_TryDoRematchBattle::
 	call EventScript_RevealTrainer
 	specialvar VAR_RESULT, IsTrainerReadyForRematch
 	goto_if_eq VAR_RESULT, FALSE, EventScript_NoRematchTrainerBattle
@@ -61,7 +61,7 @@ EventScript_TryDoRematchBattle:: @ 819F887
 EventScript_NoRematchTrainerBattle::
 	gotopostbattlescript
 
-EventScript_TryDoDoubleRematchBattle:: @ 819F8AE
+EventScript_TryDoDoubleRematchBattle::
 	specialvar VAR_RESULT, IsTrainerReadyForRematch
 	goto_if_eq VAR_RESULT, FALSE, EventScript_NoDoubleRematchTrainerBattle
 	special HasEnoughMonsForDoubleBattle
