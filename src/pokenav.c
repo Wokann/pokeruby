@@ -1660,10 +1660,10 @@ bool8 LoadPokenavMonInfoHeaderGfxStep(u8 forRibbons)
     case 0:
         break;
     case 1:
-        LZ77UnCompVram(gPokenavMonInfoHeader_Tilemap, BG_SCREEN_ADDR(29));
+        LZ77UnCompVram(gMonFrame_Tilemap, BG_SCREEN_ADDR(29));
         break;
     case 2:
-    DmaCopy16Defvars(3, gPokenavRibbonPokeView_Gfx, BG_CHAR_ADDR(3) + TILE_OFFSET_4BPP(256), 0xE0);
+        DmaCopy16Defvars(3, gMonFrame_Gfx, BG_CHAR_ADDR(3) + TILE_OFFSET_4BPP(256), 0xE0);
         break;
     case 3:
         if (!forRibbons)

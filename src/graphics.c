@@ -2216,8 +2216,8 @@ const u16 gPokenavListInfo_Tilemap[] = INCBIN_U16("graphics/pokenav/list/info.bi
 const u16 gPokenavTrainerEyesListBottom_Tilemap[] = INCBIN_U16("graphics/pokenav/trainers_eyes/list_bottom.bin");
 const u16 gPokenavTrainerEyesListTop_Tilemap[] = INCBIN_U16("graphics/pokenav/trainers_eyes/list_top.bin");
 const u8 gGraphData_Tilemap[] = INCGFX_U8("graphics/pokeblock/use_screen/graph_data.bin", ".lz");
-const u8 gPokenavMonInfoHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/mon_info/header.bin", ".lz");
-const u8 gPokenavRibbonPokeView_Gfx[] = INCGFX_U8("graphics/pokenav/ribbon_pokeview.png", ".4bpp");
+const u8 gMonFrame_Tilemap[] = INCGFX_U8("graphics/pokeblock/use_screen/mon_frame.bin", ".lz");
+const u8 gMonFrame_Gfx[] = INCGFX_U8("graphics/pokeblock/use_screen/mon_frame.png", ".4bpp");
 const u8 ALIGNED(4) gMessageBox_Gfx[] = INCGFX_U8("graphics/text_window/message_box.png", ".4bpp");
 
 // Trade
