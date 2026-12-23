@@ -1,9 +1,5 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/songs.h"
-#include "strings.h"
 #include "overworld.h"
-#include "menu_cursor.h"
 #include "field_effect.h"
 #include "random.h"
 #include "sound.h"
@@ -16,10 +12,73 @@
 #include "palette.h"
 #include "util.h"
 #include "text.h"
+#include "menu_cursor.h"
 #include "menu.h"
+#include "strings.h"
 #include "ewram.h"
 #include "constants/coins.h"
+#include "constants/rgb.h"
 #include "constants/slot_machine.h"
+#include "constants/songs.h"
+
+#if GERMAN
+#define SLOTMACHINE_GFX_TILES 236
+#elif SPANISH
+#define SLOTMACHINE_GFX_TILES 232
+#else
+#define SLOTMACHINE_GFX_TILES 233
+#endif
+#define MAX_BET 3
+
+#define SYMBOLS_PER_REEL   21
+#define REEL_SYMBOL_HEIGHT 24
+#define REEL_HEIGHT        (SYMBOLS_PER_REEL * REEL_SYMBOL_HEIGHT)
+
+#define REELTIME_SYMBOLS       6
+#define REELTIME_SYMBOL_HEIGHT 20
+#define REELTIME_REEL_HEIGHT   (REELTIME_SYMBOLS * REELTIME_SYMBOL_HEIGHT)
+
+// There are three categories of biases: 7's, ReelTime, Regular
+//  - 7's: BIAS_STRAIGHT_7, BIAS_MIXED_7
+//  - ReelTime: BIAS_REELTIME
+//  - Regular: everything else
+//
+// The 7's and ReelTime biases can be grouped together as 'Special' biases.
+//
+// In normal play, only ReelTime can be combined with a Regular bias.
+// Debug mode can force multiple biases.
+//
+// A bias towards 7's persists until you match 7's. Otherwise, a new bias
+// is drawn every round, except during ReelTime.
+#define BIAS_REPLAY     (1 << 0)
+#define BIAS_CHERRY     (1 << 1)
+#define BIAS_LOTAD      (1 << 2)
+#define BIAS_AZURILL    (1 << 3)
+#define BIAS_POWER      (1 << 4)
+#define BIAS_REELTIME   (1 << 5)
+#define BIAS_MIXED_7    (1 << 6)
+#define BIAS_STRAIGHT_7 (1 << 7)
+
+#define BIAS_7       (BIAS_STRAIGHT_7 | BIAS_MIXED_7)
+#define BIAS_SPECIAL (BIAS_7 | BIAS_REELTIME)
+
+// The slot machine will try to manipulate the outcome by adding up to 4 extra
+// turns to the reel after you press stop.
+//
+// The only exception is when it is stopping the third reel and it has decided
+// you will lose. In this case, it adds as many turns as necessary to prevent a
+// match.
+#define MAX_EXTRA_TURNS 4
+
+enum {
+    SYMBOL_7_RED,
+    SYMBOL_7_BLUE,
+    SYMBOL_AZURILL,
+    SYMBOL_LOTAD,
+    SYMBOL_CHERRY,
+    SYMBOL_POWER,
+    SYMBOL_REPLAY,
+};
 
 enum
 {
@@ -47,6 +106,13 @@ enum
     GFXTAG_REG,
 };
 
+#define GFXTAG_SYMBOLS_START (GFXTAG_7_RED)
+#define GFXTAG_NUMBERS_START (GFXTAG_NUM_0)
+
+#define REEL_NORMAL_SPEED  8
+#define REEL_HALF_SPEED    4
+#define REEL_QUARTER_SPEED 2
+
 enum {
     PALTAG_REEL,
     PALTAG_REEL_TIME_PIKACHU,
@@ -56,6 +122,19 @@ enum {
     PALTAG_EXPLOSION,
     PALTAG_DIG_DISPLAY,
     PALTAG_PIKA_AURA,
+};
+
+enum {
+    MATCH_CHERRY,        // Cherry in center of first reel
+    MATCH_TOPBOT_CHERRY, // Cherry in top/bottom of first reel
+    MATCH_REPLAY,
+    MATCH_LOTAD,
+    MATCH_AZURILL,
+    MATCH_POWER,
+    MATCH_MIXED_7,       // First two 7's are same color; last is other color
+    MATCH_RED_7,
+    MATCH_BLUE_7,
+    MATCH_NONE,
 };
 
 enum {
@@ -105,7 +184,6 @@ enum {
     SLOTTASK_END,
     SLOTTASK_FREE,
 };
-
 enum
 {
     PAYOUT_TASK_INIT,
@@ -150,6 +228,9 @@ enum {
     RT_TASK_END_FAILURE,
 };
 
+#define DIG_SPRITE_DUMMY {255, 0, 0}
+
+// Sprite template IDs for the digital display in the right panel
 enum {
     DIG_SPRITE_REEL,
     DIG_SPRITE_TIME,
@@ -180,6 +261,7 @@ enum {
     NUM_DIG_DISPLAY_SPRITES
 };
 
+// IDs used by the digital display to set coords and callbacks for its sprites
 enum {
     DIG_DISPINFO_INSERT,
     DIG_DISPINFO_STOP_S,
@@ -218,6 +300,7 @@ enum {
     DIG_DISPINFO_A_BUTTON_START
 };
 
+// IDs for digital display "scenes", i.e. each of the screens it can show made up of sprites
 enum {
     DIG_DISPLAY_INSERT_BET,
     DIG_DISPLAY_STOP_REEL,
@@ -228,58 +311,7 @@ enum {
     DIG_DISPLAY_BONUS_BIG
 };
 
-#define MAX_BET 3
-#define SYMBOLS_PER_REEL   21
-#define REEL_SYMBOL_HEIGHT 24
-#define REEL_HEIGHT        (SYMBOLS_PER_REEL * REEL_SYMBOL_HEIGHT)
-#define REELTIME_SYMBOLS       6
-#define REELTIME_SYMBOL_HEIGHT 20
-#define REELTIME_REEL_HEIGHT   (REELTIME_SYMBOLS * REELTIME_SYMBOL_HEIGHT)
-#define BIAS_REPLAY     (1 << 0)
-#define BIAS_CHERRY     (1 << 1)
-#define BIAS_LOTAD      (1 << 2)
-#define BIAS_AZURILL    (1 << 3)
-#define BIAS_POWER      (1 << 4)
-#define BIAS_REELTIME   (1 << 5)
-#define BIAS_MIXED_7    (1 << 6)
-#define BIAS_STRAIGHT_7 (1 << 7)
-#define BIAS_7       (BIAS_STRAIGHT_7 | BIAS_MIXED_7)
-#define BIAS_SPECIAL (BIAS_7 | BIAS_REELTIME)
-#define MAX_EXTRA_TURNS 4
-#define GFXTAG_SYMBOLS_START (GFXTAG_7_RED)
-#define GFXTAG_NUMBERS_START (GFXTAG_NUM_0)
-#define REEL_NORMAL_SPEED  8
-#define REEL_HALF_SPEED    4
-#define REEL_QUARTER_SPEED 2
-
-#define DIG_SPRITE_DUMMY {255, 0, 0}
-
-enum
-{
-    SYMBOL_7_RED,
-    SYMBOL_7_BLUE,
-    SYMBOL_AZURILL,
-    SYMBOL_LOTAD,
-    SYMBOL_CHERRY,
-    SYMBOL_POWER,
-    SYMBOL_REPLAY
-};
-
-enum
-{
-    MATCH_CHERRY,
-    MATCH_TOPBOT_CHERRY,
-    MATCH_REPLAY,
-    MATCH_LOTAD,
-    MATCH_AZURILL,
-    MATCH_POWER,
-    MATCH_MIXED_7,
-    MATCH_RED_7,
-    MATCH_BLUE_7,
-    MATCH_NONE
-};
-
-struct SlotMachineEwramStruct
+struct SlotMachine
 {
     /*0x00*/ u8 state;
     /*0x01*/ u8 machineId;
@@ -294,7 +326,7 @@ struct SlotMachineEwramStruct
     /*0x0B*/ u8 reelTimeSpinsUsed;
     /*0x0C*/ s16 coins;
     /*0x0E*/ s16 payout;
-    /*0x10*/ s16 netCoinLoss;
+    /*0x10*/ s16 netCoinLoss; // never negative
     /*0x12*/ s16 bet;
     /*0x14*/ s16 reeltimePixelOffset;
     /*0x16*/ s16 reeltimePosition;
@@ -348,16 +380,7 @@ struct DigitalDisplaySprite
     /*0x02*/ s16 spriteId;
 };
 
-#if GERMAN
-#define SLOTMACHINE_GFX_TILES 236
-#elif SPANISH
-#define SLOTMACHINE_GFX_TILES 232
-#else
-#define SLOTMACHINE_GFX_TILES 233
-#endif
-
 static void DestroyDigitalDisplayScene(void);
-static u8 CreateStdDigitalDisplaySprite(u8 templateIdx, u8 dispInfoId, s16 spriteId);
 static void CB2_SlotMachineSetup(void);
 static void CB2_SlotMachine(void);
 static void PlaySlotMachine_Internal(u8 machineId, MainCallback exitCallback);
@@ -389,7 +412,7 @@ static bool8 SlotTask_StartReelTimeSpin(struct Task *task);
 static bool8 SlotTask_ResetBiasFailure(struct Task *task);
 static bool8 SlotTask_WaitReelStop(struct Task *task);
 static bool8 SlotTask_WaitAllReelsStop(struct Task *task);
-bool8 SlotTask_CheckMatches(struct Task *task);
+static bool8 SlotTask_CheckMatches(struct Task *task);
 static bool8 SlotTask_WaitPayout(struct Task *task);
 static bool8 SlotTask_EndPayout(struct Task *task);
 static bool8 SlotTask_MatchedPower(struct Task *task);
@@ -552,6 +575,8 @@ static void LoadMenuGfx(void);
 static void LoadMenuAndReelOverlayTilemaps(void);
 static void SetReelButtonTilemap(s16 offset, u16 topLeft, u16 topRight, u16 bottomLeft, u16 bottomRight);
 static void LoadInfoBoxTilemap(void);
+static void LoadSlotMachineReelOverlay(void);
+static u8 CreateStdDigitalDisplaySprite(u8 templateIdx, u8 dispInfoId, s16 spriteId);
 
 #if DEBUG
 static void DebugSlot_ResetCounters(void);
@@ -571,14 +596,242 @@ static u8 sDebugSlotAutoSpinEnabled;
 static u32 sDebugSlotAutoStopTimer;
 #endif
 
-static struct SlotMachineEwramStruct *const sSlotMachine = eSlotMachine;
+static struct SlotMachine *const sSlotMachine = eSlotMachine;
 
+static const struct SpriteSheet sReelBackgroundSpriteSheet;
 static const struct DigitalDisplaySprite *const sDigitalDisplayScenes[];
 static const u16 sUnkPalette[];
 static const u8 sSpecialDrawOdds[NUM_SLOT_MACHINE_IDS][MAX_BET];
 static const u8 sBiasSymbols[];
 static const u16 sBiasesSpecial[3];
 static const u16 sBiasesRegular[5];
+static const s16 sDigitalDisplay_SpriteCoords[][2];
+static const SpriteCallback sDigitalDisplay_SpriteCallbacks[];
+static const struct SpriteTemplate *const sSpriteTemplates_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES];
+static const struct SubspriteTable *const sSubspriteTables_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES];
+static const struct SpriteTemplate sSpriteTemplate_PikaPowerBolt;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeSmoke;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeDuck;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeExplosion;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachu;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachuAura;
+static const u16 sReelTimeExplodeProbability[];
+static const u16 *const sPokeballShiningPalTable[];
+static const u16 sReelTimeSpeed_Probabilities[][2];
+static const u16 sQuarterSpeed_ProbabilityBoost[];
+static const u16 sSlotMatchFlags[];
+static const u16 sSlotPayouts[];
+static const u8 *const sReelBackground_Tilemap;
+static const u32 sReelTimeGfx[];
+static const struct SpriteSheet sSlotMachineSpriteSheets[];
+static const struct SpritePalette sSlotMachineSpritePalettes[];
+static const u16 *const sDigitalDisplay_Pal;
+static const s16 sInitialReelPositions[NUM_REELS][2];
+static const u8 sBiasProbabilities_Special[][NUM_SLOT_MACHINE_IDS];
+static const u8 sBiasProbabilities_Regular[][NUM_SLOT_MACHINE_IDS];
+static const u8 sReelTimeProbabilities_NormalGame[][17];
+static const u8 sReelTimeProbabilities_LuckyGame[][17];
+static const u8 sSymbolToMatch[];
+static const u8 sReelTimeSymbols[];
+static const u8 sReelSymbols[NUM_REELS][SYMBOLS_PER_REEL];
+static const u16 *const sLitMatchLinePalTable[NUM_MATCH_LINES];
+static const u16 *const sDarkMatchLinePalTable[NUM_MATCH_LINES];
+static const u8 sMatchLinePalOffsets[NUM_MATCH_LINES];
+static const u8 sBetToMatchLineIds[][2];
+static const u8 sMatchLinesPerBet[MAX_BET];
+static const u16 *const sFlashingLightsPalTable[];
+static const u16 *const sSlotMachineMenu_Pal;
+static const u16 sReelTimeWindow_Tilemap[];
+static void (*const sDigitalDisplaySceneExitCallbacks[])(void);
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumberGap;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeShadow;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers;
+static const struct SpriteTemplate sSpriteTemplate_BrokenReelTimeMachine;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachineAntennae;
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachine;
+static const struct SpriteTemplate sSpriteTemplate_ReelBackground;
+static const struct SpriteTemplate sSpriteTemplate_CoinNumber;
+static const struct SpriteTemplate sSpriteTemplate_ReelSymbol;
+static const struct SubspriteTable sSubspriteTable_ReelTimeNumberGap[];
+static const struct SubspriteTable sSubspriteTable_ReelTimeShadow[];
+static const struct SubspriteTable sSubspriteTable_BrokenReelTimeMachine[];
+static const struct SubspriteTable sSubspriteTable_ReelTimeMachineAntennae[];
+static const struct SubspriteTable sSubspriteTable_ReelTimeMachine[];
+static const struct SubspriteTable sSubspriteTable_ReelBackground[];
+
+static bool8 (*const sSlotTasks[])(struct Task *task) =
+{
+    [SLOTTASK_UNFADE]                 = SlotTask_UnfadeScreen,
+    [SLOTTASK_WAIT_FADE]              = SlotTask_WaitUnfade,
+    [SLOTTASK_READY_NEW_SPIN]         = SlotTask_ReadyNewSpin,
+    [SLOTTASK_READY_NEW_RT_SPIN]      = SlotTask_ReadyNewReelTimeSpin,
+    [SLOTTASK_ASK_INSERT_BET]         = SlotTask_AskInsertBet,
+    [SLOTTASK_BET_INPUT]              = SlotTask_HandleBetInput,
+    [SLOTTASK_MSG_NEED_3_COINS]       = SlotTask_PrintMsg_Need3Coins,
+    [SLOTTASK_WAIT_MSG_NEED_3_COINS]  = SlotTask_WaitMsg_Need3Coins,
+    [SLOTTASK_WAIT_INFO_BOX]          = SlotTask_WaitInfoBox,
+    [SLOTTASK_START_SPIN]             = SlotTask_StartSpin,
+    [SLOTTASK_START_RT_SPIN]          = SlotTask_StartReelTimeSpin,
+    [SLOTTASK_RESET_BIAS_FAILURE]     = SlotTask_ResetBiasFailure,
+    [SLOTTASK_WAIT_REEL_STOP]         = SlotTask_WaitReelStop,
+    [SLOTTASK_WAIT_ALL_REELS_STOP]    = SlotTask_WaitAllReelsStop,
+    [SLOTTASK_CHECK_MATCHES]          = SlotTask_CheckMatches,
+    [SLOTTASK_WAIT_PAYOUT]            = SlotTask_WaitPayout,
+    [SLOTTASK_END_PAYOUT]             = SlotTask_EndPayout,
+    [SLOTTASK_MATCHED_POWER]          = SlotTask_MatchedPower,
+    [SLOTTASK_WAIT_RT_ANIM]           = SlotTask_WaitReelTimeAnim,
+    [SLOTTASK_RESET_BET_TILES]        = SlotTask_ResetBetTiles,
+    [SLOTTASK_NO_MATCHES]             = SlotTask_NoMatches,
+    [SLOTTASK_ASK_QUIT]               = SlotTask_AskQuit,
+    [SLOTTASK_HANDLE_QUIT_INPUT]      = SlotTask_HandleQuitInput,
+    [SLOTTASK_MSG_MAX_COINS]          = SlotTask_PrintMsg_MaxCoins,
+    [SLOTTASK_WAIT_MSG_MAX_COINS]     = SlotTask_WaitMsg_MaxCoins,
+    [SLOTTASK_MSG_NO_MORE_COINS]      = SlotTask_PrintMsg_NoMoreCoins,
+    [SLOTTASK_WAIT_MSG_NO_MORE_COINS] = SlotTask_WaitMsg_NoMoreCoins,
+    [SLOTTASK_END]                    = SlotTask_EndGame,
+    [SLOTTASK_FREE]                   = SlotTask_ReturnToPreviousCallback,
+#if DEBUG
+    SlotTask_WaitDebugMenu,
+#endif
+};
+
+static bool8 (*const sPayoutTasks[])(struct Task *task) =
+{
+    [PAYOUT_TASK_INIT]        = PayoutTask_Init,
+    [PAYOUT_TASK_GIVE_PAYOUT] = PayoutTask_GivePayout,
+    [PAYOUT_TASK_FREE]        = PayoutTask_Free,
+};
+
+static bool8 (*const sReelTasks[])(struct Task *task) =
+{
+    [REEL_TASK_STILL]        = ReelTask_StayStill,
+    [REEL_TASK_SPIN]         = ReelTask_Spin,
+    [REEL_TASK_DECIDE_STOP]  = ReelTask_DecideStop,
+    [REEL_TASK_STOP_MOVE]    = ReelTask_MoveToStop,
+    [REEL_TASK_STOP_SHAKE] = ReelTask_ShakingStop,
+};
+
+static bool8 (*const sDecideStop_Bias[NUM_REELS])(void) =
+{
+    DecideStop_Bias_Reel1,
+    DecideStop_Bias_Reel2,
+    DecideStop_Bias_Reel3,
+};
+
+static void (*const sDecideStop_NoBias[NUM_REELS])(void) =
+{
+    DecideStop_NoBias_Reel1,
+    DecideStop_NoBias_Reel2,
+    DecideStop_NoBias_Reel3,
+};
+
+// The magnitude of the shock depends on how many extra turns are added.
+static const u16 sReelStopShocks[] = {2, 4, 4, 4, 8};
+
+static bool8 (*const sDecideStop_Bias_Reel1_Bets[MAX_BET])(u8 sym1, u8 sym2) =
+{
+    DecideStop_Bias_Reel1_Bet1,
+    DecideStop_Bias_Reel1_Bet2or3,
+    DecideStop_Bias_Reel1_Bet2or3,
+};
+
+static bool8 (*const sDecideStop_Bias_Reel2_Bets[MAX_BET])(void) =
+{
+    DecideStop_Bias_Reel2_Bet1or2,
+    DecideStop_Bias_Reel2_Bet1or2,
+    DecideStop_Bias_Reel2_Bet3,
+};
+
+static bool8 (*const sDecideStop_Bias_Reel3_Bets[MAX_BET])(u8 biasSymbol) =
+{
+    DecideStop_Bias_Reel3_Bet1or2,
+    DecideStop_Bias_Reel3_Bet1or2,
+    DecideStop_Bias_Reel3_Bet3,
+};
+
+static void (*const sDecideStop_NoBias_Reel2_Bets[MAX_BET])(void) =
+{
+    DecideStop_NoBias_Reel2_Bet1,
+    DecideStop_NoBias_Reel2_Bet2,
+    DecideStop_NoBias_Reel2_Bet3,
+};
+
+static void (*const sDecideStop_NoBias_Reel3_Bets[MAX_BET])(void) =
+{
+    DecideStop_NoBias_Reel3_Bet1,
+    DecideStop_NoBias_Reel3_Bet2,
+    DecideStop_NoBias_Reel3_Bet3,
+};
+
+static void (*const sReelStopButtonTasks[])(struct Task *task, u8 taskId) =
+{
+    StopReelButton_Press,
+    StopReelButton_Wait,
+    StopReelButton_Unpress,
+};
+
+static const s16 sReelButtonOffsets[NUM_REELS] = {5, 10, 15};
+
+static void (*const sPikaPowerBoltTasks[])(struct Task *task) =
+{
+    [PIKABOLT_TASK_IDLE] = PikaPowerBolt_Idle,
+    [PIKABOLT_TASK_ADD_BOLT] = PikaPowerBolt_AddBolt,
+    [PIKABOLT_TASK_WAIT_ANIM] = PikaPowerBolt_WaitAnim,
+    [PIKABOLT_TASK_CLEAR_ALL] = PikaPowerBolt_ClearAll
+};
+
+static const u16 sPikaPowerTileTable[][2] =
+{
+    {0x9e, 0x6e},
+    {0x9f, 0x6f},
+    {0xaf, 0x7f},
+};
+
+static void (*const sReelTimeTasks[])(struct Task *task) =
+{
+    [RT_TASK_INIT]                 = ReelTime_Init,
+    [RT_TASK_WINDOW_ENTER]         = ReelTime_WindowEnter,
+    [RT_TASK_WAIT_START_PIKA]      = ReelTime_WaitStartPikachu,
+    [RT_TASK_PIKA_SPEEDUP1]        = ReelTime_PikachuSpeedUp1,
+    [RT_TASK_PIKA_SPEEDUP2]        = ReelTime_PikachuSpeedUp2,
+    [RT_TASK_WAIT_REEL]            = ReelTime_WaitReel,
+    [RT_TASK_CHECK_EXPLODE]        = ReelTime_CheckExplode,
+    [RT_TASK_LAND]                 = ReelTime_LandOnOutcome,
+    [RT_TASK_PIKA_REACT]           = ReelTime_PikachuReact,
+    [RT_TASK_WAIT_CLEAR_POWER]     = ReelTime_WaitClearPikaPower,
+    [RT_TASK_CLOSE_WINDOW_SUCCESS] = ReelTime_CloseWindow,
+    [RT_TASK_DESTROY_SPRITES]      = ReelTime_DestroySprites,
+    [RT_TASK_SET_REEL_SPEED]       = ReelTime_SetReelSpeed,
+    [RT_TASK_END_SUCCESS]          = ReelTime_EndSuccess,
+    [RT_TASK_EXPLODE]              = ReelTime_ExplodeMachine,
+    [RT_TASK_WAIT_EXPLODE]         = ReelTime_WaitExplode,
+    [RT_TASK_WAIT_SMOKE]           = ReelTime_WaitSmoke,
+    [RT_TASK_CLOSE_WINDOW_FAILURE] = ReelTime_CloseWindow,
+    [RT_TASK_END_FAILURE]          = ReelTime_EndFailure,
+};
+
+static const u8 sReelTimePikachuAnimIds[] = {1, 1, 2, 2};
+static const s16 sReelTimeBoltDelays[] = {64, 48, 24, 8};
+static const s16 sPikachuAuraFlashDelays[] = {10, 8, 6, 4};
+
+static void (*const sInfoBoxTasks[])(struct Task *task) =
+{
+    InfoBox_FadeIn,
+    InfoBox_WaitFade,
+    InfoBox_DrawWindow,
+    InfoBox_WaitFade,
+    InfoBox_WaitInput,
+    InfoBox_WaitFade,
+    InfoBox_RestoreSlotMachineDisplay,
+    InfoBox_WaitFade,
+    InfoBox_FreeTask
+};
+
+static void (*const sDigitalDisplayTasks[])(struct Task *task) =
+{
+    DigitalDisplay_Idle,
+};
 
 void PlaySlotMachine(u8 machineId, MainCallback exitCallback)
 {
@@ -661,16 +914,16 @@ static void SlotMachine_VBlankCB(void)
 
 static void PlaySlotMachine_Internal(u8 machineId, MainCallback exitCallback)
 {
-    struct Task *task = gTasks + CreateTask(SlotMachineDummyTask, 0xFF);
+    struct Task *task = &gTasks[CreateTask(SlotMachineDummyTask, 0xFF)];
     task->tMachineId = machineId;
     StoreWordInTwoHalfwords(&task->tExitCallback, (intptr_t)exitCallback);
 }
 
 static void SlotMachine_InitFromTask(void)
 {
-    struct Task *task = gTasks + FindTaskIdByFunc(SlotMachineDummyTask);
+    struct Task *task = &gTasks[FindTaskIdByFunc(SlotMachineDummyTask)];
     sSlotMachine->machineId = task->tMachineId;
-    LoadWordFromTwoHalfwords((u16 *)(&task->tExitCallback), (u32 *)&sSlotMachine->prevMainCb);
+    LoadWordFromTwoHalfwords((u16 *)&task->tExitCallback, (u32 *)&sSlotMachine->prevMainCb);
 }
 
 #undef tMachineId
@@ -733,8 +986,6 @@ static void SlotMachineSetup_InitGpuRegs(void)
     REG_BLDALPHA = BLDALPHA_BLEND(9, 8);
 }
 
-static const s16 sInitialReelPositions[NUM_REELS][2];
-
 static void InitSlotMachine(void)
 {
     u8 i;
@@ -782,7 +1033,7 @@ static void SlotMachineSetup_InitPalsSpritesTasks(void)
 {
     ResetPaletteFade();
     ResetSpriteData();
-    gOamLimit = 128;
+    gOamLimit = 0x80;
     FreeAllSpritePalettes();
     ResetTasks();
 }
@@ -815,59 +1066,25 @@ static void CreateSlotMachineTasks(void)
     Task_SlotMachine(CreateTask(Task_SlotMachine, 0));
 }
 
-static bool8 (*const sSlotTasks[])(struct Task *task) =
-{
-    [SLOTTASK_UNFADE] = SlotTask_UnfadeScreen,
-    [SLOTTASK_WAIT_FADE] = SlotTask_WaitUnfade,
-    [SLOTTASK_READY_NEW_SPIN] = SlotTask_ReadyNewSpin,
-    [SLOTTASK_READY_NEW_RT_SPIN] = SlotTask_ReadyNewReelTimeSpin,
-    [SLOTTASK_ASK_INSERT_BET] = SlotTask_AskInsertBet,
-    [SLOTTASK_BET_INPUT] = SlotTask_HandleBetInput,
-    [SLOTTASK_MSG_NEED_3_COINS] = SlotTask_PrintMsg_Need3Coins,
-    [SLOTTASK_WAIT_MSG_NEED_3_COINS] = SlotTask_WaitMsg_Need3Coins,
-    [SLOTTASK_WAIT_INFO_BOX] = SlotTask_WaitInfoBox,
-    [SLOTTASK_START_SPIN] = SlotTask_StartSpin,
-    [SLOTTASK_START_RT_SPIN] = SlotTask_StartReelTimeSpin,
-    [SLOTTASK_RESET_BIAS_FAILURE] = SlotTask_ResetBiasFailure,
-    [SLOTTASK_WAIT_REEL_STOP] = SlotTask_WaitReelStop,
-    [SLOTTASK_WAIT_ALL_REELS_STOP] = SlotTask_WaitAllReelsStop,
-    [SLOTTASK_CHECK_MATCHES] = SlotTask_CheckMatches,
-    [SLOTTASK_WAIT_PAYOUT] = SlotTask_WaitPayout,
-    [SLOTTASK_END_PAYOUT] = SlotTask_EndPayout,
-    [SLOTTASK_MATCHED_POWER] = SlotTask_MatchedPower,
-    [SLOTTASK_WAIT_RT_ANIM] = SlotTask_WaitReelTimeAnim,
-    [SLOTTASK_RESET_BET_TILES] = SlotTask_ResetBetTiles,
-    [SLOTTASK_NO_MATCHES] = SlotTask_NoMatches,
-    [SLOTTASK_ASK_QUIT] = SlotTask_AskQuit,
-    [SLOTTASK_HANDLE_QUIT_INPUT] = SlotTask_HandleQuitInput,
-    [SLOTTASK_MSG_MAX_COINS] = SlotTask_PrintMsg_MaxCoins,
-    [SLOTTASK_WAIT_MSG_MAX_COINS] = SlotTask_WaitMsg_MaxCoins,
-    [SLOTTASK_MSG_NO_MORE_COINS] = SlotTask_PrintMsg_NoMoreCoins,
-    [SLOTTASK_WAIT_MSG_NO_MORE_COINS] = SlotTask_WaitMsg_NoMoreCoins,
-    [SLOTTASK_END] = SlotTask_EndGame,
-    [SLOTTASK_FREE] = SlotTask_ReturnToPreviousCallback,
-#if DEBUG
-    SlotTask_WaitDebugMenu,
-#endif
-};
-
 static void Task_SlotMachine(u8 taskId)
 {
-    while (sSlotTasks[sSlotMachine->state](gTasks + taskId))
+    while (sSlotTasks[sSlotMachine->state](&gTasks[taskId]))
         ;
 }
 
 #define tTimer data[0]
 #define tTimer2 data[1]
 
+// SLOTTASK_UNFADE
 static bool8 SlotTask_UnfadeScreen(struct Task *task)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     LoadPikaPowerMeter(sSlotMachine->pikaPowerBolts);
-    sSlotMachine->state++;
+    sSlotMachine->state++; // SLOTTASK_WAIT_FADE
     return FALSE;
 }
 
+// SLOTTASK_WAIT_FADE
 static bool8 SlotTask_WaitUnfade(struct Task *task)
 {
     if (!gPaletteFade.active)
@@ -875,6 +1092,7 @@ static bool8 SlotTask_WaitUnfade(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_READY_NEW_SPIN
 static bool8 SlotTask_ReadyNewSpin(struct Task *task)
 {
     sSlotMachine->payout = 0;
@@ -894,6 +1112,7 @@ static bool8 SlotTask_ReadyNewSpin(struct Task *task)
     return TRUE;
 }
 
+// SLOTTASK_READY_NEW_RT_SPIN
 static bool8 SlotTask_ReadyNewReelTimeSpin(struct Task *task)
 {
     if (IsDigitalDisplayAnimFinished())
@@ -901,6 +1120,7 @@ static bool8 SlotTask_ReadyNewReelTimeSpin(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_ASK_INSERT_BET
 static bool8 SlotTask_AskInsertBet(struct Task *task)
 {
     CreateDigitalDisplayScene(DIG_DISPLAY_INSERT_BET);
@@ -914,6 +1134,7 @@ static bool8 SlotTask_AskInsertBet(struct Task *task)
     return TRUE;
 }
 
+// SLOTTASK_BET_INPUT
 static bool8 SlotTask_HandleBetInput(struct Task *task)
 {
     s16 i;
@@ -988,6 +1209,7 @@ static void PrintSlotMachineDialogue(const u8 *str)
     Menu_PrintText(str, 2, 15);
 }
 
+// SLOTTASK_MSG_NEED_3_COINS
 static bool8 SlotTask_PrintMsg_Need3Coins(struct Task *task)
 {
     PrintSlotMachineDialogue(gText_YouDontHaveThreeCoins);
@@ -995,6 +1217,7 @@ static bool8 SlotTask_PrintMsg_Need3Coins(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_MSG_NEED_3_COINS
 static bool8 SlotTask_WaitMsg_Need3Coins(struct Task *task)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
@@ -1005,6 +1228,7 @@ static bool8 SlotTask_WaitMsg_Need3Coins(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_INFO_BOX
 static bool8 SlotTask_WaitInfoBox(struct Task *task)
 {
     if (IsInfoBoxClosed())
@@ -1012,6 +1236,7 @@ static bool8 SlotTask_WaitInfoBox(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_START_SPIN
 static bool8 SlotTask_StartSpin(struct Task *task)
 {
     DrawMachineBias();
@@ -1040,6 +1265,7 @@ static bool8 SlotTask_StartSpin(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_START_RT_SPIN
 static bool8 SlotTask_StartReelTimeSpin(struct Task *task)
 {
     if (IsReelTimeTaskDone())
@@ -1051,6 +1277,7 @@ static bool8 SlotTask_StartReelTimeSpin(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_RESET_BIAS_FAILURE
 static bool8 SlotTask_ResetBiasFailure(struct Task *task)
 {
     if (++task->tTimer >= 30)
@@ -1065,6 +1292,7 @@ static bool8 SlotTask_ResetBiasFailure(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_REEL_STOP
 static bool8 SlotTask_WaitReelStop(struct Task *task)
 {
 #if DEBUG
@@ -1093,6 +1321,7 @@ static bool8 SlotTask_WaitReelStop(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_ALL_REELS_STOP
 static bool8 SlotTask_WaitAllReelsStop(struct Task *task)
 {
     if (!IsSlotReelMoving(sSlotMachine->currentReel))
@@ -1148,7 +1377,8 @@ static bool8 SlotTask_WaitAllReelsStop(struct Task *task)
     return FALSE;
 }
 
-bool8 SlotTask_CheckMatches(struct Task *task)
+// SLOTTASK_CHECK_MATCHES
+static bool8 SlotTask_CheckMatches(struct Task *task)
 {
     sSlotMachine->machineBias &= BIAS_7;
     CheckMatch();
@@ -1219,6 +1449,7 @@ bool8 SlotTask_CheckMatches(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_PAYOUT
 static bool8 SlotTask_WaitPayout(struct Task *task)
 {
     if (IsFinalTask_Task_Payout())
@@ -1226,20 +1457,25 @@ static bool8 SlotTask_WaitPayout(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_END_PAYOUT
 static bool8 SlotTask_EndPayout(struct Task *task)
 {
     if (TryStopSlotMachineLights())
     {
         sSlotMachine->state = SLOTTASK_RESET_BET_TILES;
+
         if (sSlotMachine->matches & ((1 << MATCH_RED_7) | (1 << MATCH_BLUE_7)))
             IncrementGameStat(GAME_STAT_SLOT_JACKPOTS);
+
         if (sSlotMachine->matches & (1 << MATCH_REPLAY))
         {
             sSlotMachine->currentReel = LEFT_REEL;
             sSlotMachine->state = SLOTTASK_START_SPIN;
         }
+
         if (sSlotMachine->matches & (1 << MATCH_POWER))
             sSlotMachine->state = SLOTTASK_MATCHED_POWER;
+
         if (sSlotMachine->reelTimeSpinsLeft && sSlotMachine->matches & (1 << MATCH_REPLAY))
         {
             CreateDigitalDisplayScene(DIG_DISPLAY_REEL_TIME);
@@ -1249,6 +1485,7 @@ static bool8 SlotTask_EndPayout(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_MATCHED_POWER
 static bool8 SlotTask_MatchedPower(struct Task *task)
 {
     if (!IsPikaPowerBoltAnimating())
@@ -1267,6 +1504,7 @@ static bool8 SlotTask_MatchedPower(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_RT_ANIM
 static bool8 SlotTask_WaitReelTimeAnim(struct Task *task)
 {
     if (IsDigitalDisplayAnimFinished())
@@ -1280,6 +1518,7 @@ static bool8 SlotTask_WaitReelTimeAnim(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_RESET_BET_TILES
 static bool8 SlotTask_ResetBetTiles(struct Task *task)
 {
     DarkenBetTiles(0);
@@ -1289,6 +1528,7 @@ static bool8 SlotTask_ResetBetTiles(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_NO_MATCHES
 static bool8 SlotTask_NoMatches(struct Task *task)
 {
     if (++task->tTimer2 > 64)
@@ -1299,6 +1539,7 @@ static bool8 SlotTask_NoMatches(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_ASK_QUIT
 static bool8 SlotTask_AskQuit(struct Task *task)
 {
     PrintSlotMachineDialogue(gText_QuitTheGame);
@@ -1308,6 +1549,7 @@ static bool8 SlotTask_AskQuit(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_HANDLE_QUIT_INPUT
 static bool8 SlotTask_HandleQuitInput(struct Task *task)
 {
     s8 input = Menu_ProcessInputNoWrap_();
@@ -1328,6 +1570,7 @@ static bool8 SlotTask_HandleQuitInput(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_MSG_MAX_COINS
 static bool8 SlotTask_PrintMsg_MaxCoins(struct Task *task)
 {
     PrintSlotMachineDialogue(gText_YouveGot9999Coins);
@@ -1335,6 +1578,7 @@ static bool8 SlotTask_PrintMsg_MaxCoins(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_MSG_MAX_COINS
 static bool8 SlotTask_WaitMsg_MaxCoins(struct Task *task)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
@@ -1345,6 +1589,7 @@ static bool8 SlotTask_WaitMsg_MaxCoins(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_MSG_NO_MORE_COINS
 static bool8 SlotTask_PrintMsg_NoMoreCoins(struct Task *task)
 {
     PrintSlotMachineDialogue(gText_YouveRunOutOfCoins);
@@ -1352,6 +1597,7 @@ static bool8 SlotTask_PrintMsg_NoMoreCoins(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_WAIT_MSG_NO_MORE_COINS
 static bool8 SlotTask_WaitMsg_NoMoreCoins(struct Task *task)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
@@ -1362,6 +1608,7 @@ static bool8 SlotTask_WaitMsg_NoMoreCoins(struct Task *task)
     return FALSE;
 }
 
+// SLOTTASK_END
 static bool8 SlotTask_EndGame(struct Task *task)
 {
 #if DEBUG
@@ -1500,8 +1747,6 @@ static bool8 ShouldTrySpecialBias(void)
     return FALSE;
 }
 
-static const u8 sBiasProbabilities_Special[][NUM_SLOT_MACHINE_IDS];
-
 static u8 TrySelectBias_Special(void)
 {
     s16 whichBias;
@@ -1516,8 +1761,6 @@ static u8 TrySelectBias_Special(void)
     return whichBias;
 }
 
-static const u8 sBiasProbabilities_Regular[][NUM_SLOT_MACHINE_IDS];
-
 static u8 TrySelectBias_Regular(void)
 {
     s16 whichBias;
@@ -1526,12 +1769,15 @@ static u8 TrySelectBias_Regular(void)
     {
         s16 rval = Random() & 0xff;
         s16 value = sBiasProbabilities_Regular[whichBias][sSlotMachine->machineId];
+
+        // Boost odds of BIAS_POWER if it's a lucky game.
         if (whichBias == 0 && sSlotMachine->luckyGame == TRUE)
         {
             value += 10;
             if (value > 0x100)
                 value = 0x100;
         }
+        // Reduce odds of BIAS_REPLAY if it's a lucky game
         else if (whichBias == 4 && sSlotMachine->luckyGame == TRUE)
         {
             value -= 10;
@@ -1543,9 +1789,6 @@ static u8 TrySelectBias_Regular(void)
     }
     return whichBias;
 }
-
-static const u8 sReelTimeProbabilities_NormalGame[][17];
-static const u8 sReelTimeProbabilities_LuckyGame[][17];
 
 static u8 GetReelTimeSpinProbability(u8 spins)
 {
@@ -1573,8 +1816,6 @@ static void GetReelTimeDraw(void)
     sSlotMachine->reelTimeDraw = spins;
 }
 
-static const u16 sReelTimeExplodeProbability[];
-
 static bool8 ShouldReelTimeMachineExplode(u16 check)
 {
     u16 rval = Random() & 0xff;
@@ -1583,9 +1824,6 @@ static bool8 ShouldReelTimeMachineExplode(u16 check)
     else
         return FALSE;
 }
-
-static const u16 sReelTimeSpeed_Probabilities[][2];
-static const u16 sQuarterSpeed_ProbabilityBoost[];
 
 static u16 ReelTimeSpeed(void)
 {
@@ -1600,14 +1838,17 @@ static u16 ReelTimeSpeed(void)
         i = 2;
     else if (sSlotMachine->netCoinLoss >= 150)
         i = 1;
+
     rval = Random() % 100;
     value = sReelTimeSpeed_Probabilities[i][0];
     if (rval < value)
         return REEL_HALF_SPEED;
+
     rval = Random() % 100;
     value = sReelTimeSpeed_Probabilities[i][1] + sQuarterSpeed_ProbabilityBoost[sSlotMachine->reelTimeSpinsUsed];
     if (rval < value)
         return REEL_QUARTER_SPEED;
+
     return REEL_NORMAL_SPEED;
 }
 
@@ -1620,9 +1861,6 @@ static void CheckMatch(void)
     if (sSlotMachine->bet > 2)
         CheckMatch_Diagonals();
 }
-
-static const u16 sSlotMatchFlags[];
-static const u16 sSlotPayouts[];
 
 static void CheckMatch_CenterRow(void)
 {
@@ -1680,6 +1918,8 @@ static void CheckMatch_Diagonals(void)
     match = GetMatchFromSymbols(sym1, sym2, sym3);
     if (match != MATCH_NONE)
     {
+        // Don't add payout for cherry, since it's already counted in
+        // CheckMatch_TopAndBottom().
         if (match != MATCH_CHERRY)
         {
             sSlotMachine->payout += sSlotPayouts[match];
@@ -1693,6 +1933,8 @@ static void CheckMatch_Diagonals(void)
     match = GetMatchFromSymbols(sym1, sym2, sym3);
     if (match != MATCH_NONE)
     {
+        // Don't add payout for cherry, since it's already counted in
+        // CheckMatch_TopAndBottom().
         if (match != MATCH_CHERRY)
         {
             sSlotMachine->payout += sSlotPayouts[match];
@@ -1701,8 +1943,6 @@ static void CheckMatch_Diagonals(void)
         FlashMatchLine(MATCH_NESW_DIAG);
     }
 }
-
-static const u8 sSymbolToMatch[];
 
 static u8 GetMatchFromSymbols(u8 sym1, u8 sym2, u8 sym3)
 {
@@ -1730,19 +1970,12 @@ static bool8 IsFinalTask_Task_Payout(void)
         return FALSE;
 }
 
-static bool8 (*const sPayoutTasks[])(struct Task *task) =
-{
-    [PAYOUT_TASK_INIT] = PayoutTask_Init,
-    [PAYOUT_TASK_GIVE_PAYOUT] = PayoutTask_GivePayout,
-    [PAYOUT_TASK_FREE] = PayoutTask_Free
-};
-
 #define tState data[0]
 #define tTimer data[1]
 
 static void Task_Payout(u8 taskId)
 {
-    while (sPayoutTasks[gTasks[taskId].tState](gTasks + taskId))
+    while (sPayoutTasks[gTasks[taskId].tState](&gTasks[taskId]))
         ;
 }
 
@@ -1750,7 +1983,7 @@ static bool8 PayoutTask_Init(struct Task *task)
 {
     if (IsMatchLineDoneFlashingBeforePayout())
     {
-        task->tState++;
+        task->tState++; // PAYOUT_TASK_GIVE_PAYOUT
         if (sSlotMachine->payout == 0)
         {
             task->tState = PAYOUT_TASK_FREE;
@@ -1782,7 +2015,7 @@ static bool8 PayoutTask_GivePayout(struct Task *task)
         sSlotMachine->payout = 0;
     }
     if (sSlotMachine->payout == 0)
-        task->tState++;
+        task->tState++; // PAYOUT_TASK_FREE
     return FALSE;
 }
 
@@ -1796,8 +2029,6 @@ static bool8 PayoutTask_Free(struct Task *task)
 #undef tState
 #undef tTimer
 
-static const u8 sReelSymbols[NUM_REELS][SYMBOLS_PER_REEL];
-
 static u8 GetSymbolAtRest(u8 reel, s16 offset)
 {
     s16 pos = (sSlotMachine->reelPositions[reel] + offset) % SYMBOLS_PER_REEL;
@@ -1809,12 +2040,11 @@ static u8 GetSymbolAtRest(u8 reel, s16 offset)
 static u8 GetSymbol(u8 reel, s16 offset)
 {
     s16 inc = 0;
-    if ((sSlotMachine->reelPixelOffsets[reel]) % REEL_SYMBOL_HEIGHT)
+    s16 pixelOffset = sSlotMachine->reelPixelOffsets[reel] % REEL_SYMBOL_HEIGHT;
+    if (pixelOffset != 0)
         inc = -1;
     return GetSymbolAtRest(reel, offset + inc);
 }
-
-static const u8 sReelTimeSymbols[];
 
 static u8 GetReelTimeSymbol(s16 offset)
 {
@@ -1899,18 +2129,9 @@ static bool8 IsSlotReelMoving(u8 reelIndex)
     return gTasks[sSlotMachine->slotReelTasks[reelIndex]].tMoving;
 }
 
-static bool8 (*const sReelTasks[])(struct Task *task) =
-{
-    [REEL_TASK_STILL] = ReelTask_StayStill,
-    [REEL_TASK_SPIN] = ReelTask_Spin,
-    [REEL_TASK_DECIDE_STOP] = ReelTask_DecideStop,
-    [REEL_TASK_STOP_MOVE] = ReelTask_MoveToStop,
-    [REEL_TASK_STOP_SHAKE] = ReelTask_ShakingStop
-};
-
 static void Task_Reel(u8 taskId)
 {
-    while (sReelTasks[gTasks[taskId].tState](gTasks + taskId))
+    while (sReelTasks[gTasks[taskId].tState](&gTasks[taskId]))
         ;
 }
 
@@ -1925,53 +2146,45 @@ static bool8 ReelTask_Spin(struct Task *task)
     return FALSE;
 }
 
-static bool8 (*const sDecideStop_Bias[NUM_REELS])(void) =
-{
-    DecideStop_Bias_Reel1,
-    DecideStop_Bias_Reel2,
-    DecideStop_Bias_Reel3
-};
-
-static void (*const sDecideStop_NoBias[NUM_REELS])(void) =
-{
-    DecideStop_NoBias_Reel1,
-    DecideStop_NoBias_Reel2,
-    DecideStop_NoBias_Reel3
-};
-
 static bool8 ReelTask_DecideStop(struct Task *task)
 {
-    task->tState++;
+    task->tState++; // REEL_TASK_STOP_MOVE
     sSlotMachine->winnerRows[task->tReelId] = 0;
     sSlotMachine->reelExtraTurns[task->tReelId] = 0;
-    if (sSlotMachine->reelTimeSpinsLeft == 0 && (sSlotMachine->machineBias == 0 || sSlotMachine->didNotFailBias == FALSE || !sDecideStop_Bias[task->tReelId]()))
+
+    if (sSlotMachine->reelTimeSpinsLeft == 0)
     {
-        sSlotMachine->didNotFailBias = FALSE;
-        sDecideStop_NoBias[task->tReelId]();
+        if (sSlotMachine->machineBias == 0 || !sSlotMachine->didNotFailBias || !sDecideStop_Bias[task->tReelId]())
+        {
+            sSlotMachine->didNotFailBias = FALSE;
+            sDecideStop_NoBias[task->tReelId]();
+        }
     }
     task->tExtraTurns = sSlotMachine->reelExtraTurns[task->tReelId];
     return TRUE;
 }
 
-static const u16 sReelStopShocks[] = {2, 4, 4, 4, 8};
-
 static bool8 ReelTask_MoveToStop(struct Task *task)
 {
     u16 reelStopShocks[ARRAY_COUNT(sReelStopShocks)];
     s16 reelPixelPos;
+
     memcpy(reelStopShocks, sReelStopShocks, sizeof(sReelStopShocks));
     reelPixelPos = sSlotMachine->reelPixelOffsets[task->tReelId] % REEL_SYMBOL_HEIGHT;
     if (reelPixelPos != 0)
+    {
         reelPixelPos = AdvanceSlotReelToNextSymbol(task->tReelId, sSlotMachine->reelSpeed);
+    }
     else if (sSlotMachine->reelExtraTurns[task->tReelId])
     {
         sSlotMachine->reelExtraTurns[task->tReelId]--;
         AdvanceSlotReel(task->tReelId, sSlotMachine->reelSpeed);
         reelPixelPos = sSlotMachine->reelPixelOffsets[task->tReelId] % REEL_SYMBOL_HEIGHT;
     }
+
     if (reelPixelPos == 0 && sSlotMachine->reelExtraTurns[task->tReelId] == 0)
     {
-        task->tState++;
+        task->tState++; // REEL_TASK_STOP_SHAKE
         task->tShockMagnitude = reelStopShocks[task->tExtraTurns];
         task->tTimer = 0;
     }
@@ -2001,13 +2214,6 @@ static bool8 ReelTask_ShakingStop(struct Task *task)
 #undef tReelId
 #undef tShockMagnitude
 
-static bool8 (*const sDecideStop_Bias_Reel1_Bets[MAX_BET])(u8 sym1, u8 sym2) =
-{
-    DecideStop_Bias_Reel1_Bet1,
-    DecideStop_Bias_Reel1_Bet2or3,
-    DecideStop_Bias_Reel1_Bet2or3
-};
-
 static bool8 DecideStop_Bias_Reel1(void)
 {
     u8 sym2 = GetBiasSymbol(sSlotMachine->machineBias);
@@ -2033,7 +2239,9 @@ static bool8 EitherSymbolAtPos_Reel1(s16 pos, u8 sym1, u8 sym2)
 
 static bool8 AreCherriesOnScreen_Reel1(s16 turns)
 {
-    if (GetSymbol(LEFT_REEL, 1 - turns) == SYMBOL_CHERRY || GetSymbol(LEFT_REEL, 2 - turns) == SYMBOL_CHERRY || GetSymbol(LEFT_REEL, 3 - turns) == SYMBOL_CHERRY)
+    if (GetSymbol(LEFT_REEL, 1 - turns) == SYMBOL_CHERRY
+        || GetSymbol(LEFT_REEL, 2 - turns) == SYMBOL_CHERRY
+        || GetSymbol(LEFT_REEL, 3 - turns) == SYMBOL_CHERRY)
         return TRUE;
     else
         return FALSE;
@@ -2051,12 +2259,12 @@ static bool8 DecideStop_Bias_Reel1_Bet1(u8 sym1, u8 sym2)
 {
     s16 i;
 
-    for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+    for (i = 0; i <= MAX_EXTRA_TURNS; i++)
     {
         if (EitherSymbolAtPos_Reel1(2 - i, sym1, sym2))
         {
-            sSlotMachine->winnerRows[0] = 2;
-            sSlotMachine->reelExtraTurns[0] = i;
+            sSlotMachine->winnerRows[LEFT_REEL] = 2;
+            sSlotMachine->reelExtraTurns[LEFT_REEL] = i;
             return TRUE;
         }
     }
@@ -2069,7 +2277,8 @@ static bool8 DecideStop_Bias_Reel1_Bet2or3(u8 sym1, u8 sym2)
     bool8 cherry7Bias = BiasedTowardCherryOr7s();
     if (cherry7Bias || !AreCherriesOnScreen_Reel1(0))
     {
-        for (i = 1; i < 4; i++)
+        // Check the current screen
+        for (i = 1; i <= 3; i++)
         {
             if (EitherSymbolAtPos_Reel1(i, sym1, sym2))
             {
@@ -2079,9 +2288,11 @@ static bool8 DecideStop_Bias_Reel1_Bet2or3(u8 sym1, u8 sym2)
             }
         }
     }
-    for (i = 1; i < MAX_EXTRA_TURNS + 1; i++)
+
+    // Check the next 4 turns
+    for (i = 1; i <= MAX_EXTRA_TURNS; i++)
     {
-        bool8 cherry7BiasCopy = cherry7Bias;
+        bool8 cherry7BiasCopy = cherry7Bias; // redundant
         if (cherry7BiasCopy || !AreCherriesOnScreen_Reel1(i))
         {
             if (EitherSymbolAtPos_Reel1(1 - i, sym1, sym2))
@@ -2092,7 +2303,7 @@ static bool8 DecideStop_Bias_Reel1_Bet2or3(u8 sym1, u8 sym2)
                     sSlotMachine->reelExtraTurns[0] = 3;
                     return TRUE;
                 }
-                if (i < 4 && (cherry7BiasCopy || !AreCherriesOnScreen_Reel1(i + 1)))
+                if (i <= 3 && (cherry7BiasCopy || !AreCherriesOnScreen_Reel1(i + 1)))
                 {
                     sSlotMachine->winnerRows[0] = 2;
                     sSlotMachine->reelExtraTurns[0] = i + 1;
@@ -2107,13 +2318,6 @@ static bool8 DecideStop_Bias_Reel1_Bet2or3(u8 sym1, u8 sym2)
     return FALSE;
 }
 
-static bool8 (*const sDecideStop_Bias_Reel2_Bets[MAX_BET])(void) =
-{
-    DecideStop_Bias_Reel2_Bet1or2,
-    DecideStop_Bias_Reel2_Bet1or2,
-    DecideStop_Bias_Reel2_Bet3
-};
-
 static bool8 DecideStop_Bias_Reel2(void)
 {
     return sDecideStop_Bias_Reel2_Bets[sSlotMachine->bet - 1]();
@@ -2124,7 +2328,7 @@ static bool8 DecideStop_Bias_Reel2_Bet1or2(void)
     s16 i;
     s16 reel1BiasRow = sSlotMachine->winnerRows[0];
 
-    for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+    for (i = 0; i <= MAX_EXTRA_TURNS; i++)
     {
         if (GetSymbol(MIDDLE_REEL, reel1BiasRow - i) == sSlotMachine->biasSymbol)
         {
@@ -2139,11 +2343,17 @@ static bool8 DecideStop_Bias_Reel2_Bet1or2(void)
 static bool8 DecideStop_Bias_Reel2_Bet3(void)
 {
     s16 i;
+    // If you can line up the bias symbol in the same row as reel 1 within 4
+    // turns
     if (DecideStop_Bias_Reel2_Bet1or2())
     {
+        // If bias symbol is not in the middle row of reel 1 and it takes either
+        // 2 or 3 turns to get it in the same row for reel 2
         if (sSlotMachine->winnerRows[0] != 2 && sSlotMachine->reelExtraTurns[1] > 1 && sSlotMachine->reelExtraTurns[1] != 4)
         {
-            for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+            // Try turning this into a diagonal match by lining up the bias
+            // symbol in the middle row of reel 2 within 4 turns.
+            for (i = 0; i <= MAX_EXTRA_TURNS; i++)
             {
                 if (GetSymbol(MIDDLE_REEL, 2 - i) == sSlotMachine->biasSymbol)
                 {
@@ -2155,9 +2365,13 @@ static bool8 DecideStop_Bias_Reel2_Bet3(void)
         }
         return TRUE;
     }
+
+    // If you can't line up the bias symbol in the same row in 4 turns, and the
+    // bias symbol is not in the middle row of reel 1
     if (sSlotMachine->winnerRows[0] != 2)
     {
-        for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+        // Try to match the bias symbol in middle row of reel 2 within 4 turns.
+        for (i = 0; i <= MAX_EXTRA_TURNS; i++)
         {
             if (GetSymbol(MIDDLE_REEL, 2 - i) == sSlotMachine->biasSymbol)
             {
@@ -2169,13 +2383,6 @@ static bool8 DecideStop_Bias_Reel2_Bet3(void)
     }
     return FALSE;
 }
-
-static bool8 (*const sDecideStop_Bias_Reel3_Bets[MAX_BET])(u8 biasSymbol) =
-{
-    DecideStop_Bias_Reel3_Bet1or2,
-    DecideStop_Bias_Reel3_Bet1or2,
-    DecideStop_Bias_Reel3_Bet3
-};
 
 static bool8 DecideStop_Bias_Reel3(void)
 {
@@ -2196,7 +2403,7 @@ static bool8 DecideStop_Bias_Reel3_Bet1or2(u8 biasSymbol)
     s16 i;
     s16 reel2BiasRow = sSlotMachine->winnerRows[1];
 
-    for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+    for (i = 0; i <= MAX_EXTRA_TURNS; i++)
     {
         if (GetSymbol(RIGHT_REEL, reel2BiasRow - i) == biasSymbol)
         {
@@ -2212,13 +2419,18 @@ static bool8 DecideStop_Bias_Reel3_Bet3(u8 biasSymbol)
 {
     s16 i;
     s16 biasRow;
+
+    // First two bias symbols in the same row. Try to line up bias symbol in
+    // same the row here too
     if (sSlotMachine->winnerRows[0] == sSlotMachine->winnerRows[1])
         return DecideStop_Bias_Reel3_Bet1or2(biasSymbol);
+
+    // Otherwise, try to line up the bias symbol diagonally
     if (sSlotMachine->winnerRows[0] == 1)
         biasRow = 3;
     else
         biasRow = 1;
-    for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+    for (i = 0; i <= MAX_EXTRA_TURNS; i++)
     {
         if (GetSymbol(RIGHT_REEL, biasRow - i) == biasSymbol)
         {
@@ -2254,13 +2466,6 @@ static bool8 IfSymbol7_SwitchColor(u8 *symbol)
     return FALSE;
 }
 
-static void (*const sDecideStop_NoBias_Reel2_Bets[MAX_BET])(void) =
-{
-    DecideStop_NoBias_Reel2_Bet1,
-    DecideStop_NoBias_Reel2_Bet2,
-    DecideStop_NoBias_Reel2_Bet3
-};
-
 static void DecideStop_NoBias_Reel2(void)
 {
     sDecideStop_NoBias_Reel2_Bets[sSlotMachine->bet - 1]();
@@ -2270,11 +2475,14 @@ static void DecideStop_NoBias_Reel2_Bet1(void)
 {
     if (sSlotMachine->winnerRows[0] != 0 && sSlotMachine->machineBias & BIAS_STRAIGHT_7)
     {
+        // Note here and in other NoBias functions, reelExtraTurns is 0 if it
+        // corresponds to a previous reel. That reel has already stopped and any
+        // extra turns were applied.
         u8 reel1MiddleSym = GetSymbol(LEFT_REEL, 2 - sSlotMachine->reelExtraTurns[0]);
         if (IfSymbol7_SwitchColor(&reel1MiddleSym))
         {
             s16 i;
-            for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+            for (i = 0; i <= MAX_EXTRA_TURNS; i++)
             {
                 if (reel1MiddleSym == GetSymbol(MIDDLE_REEL, 2 - i))
                 {
@@ -2295,7 +2503,7 @@ static void DecideStop_NoBias_Reel2_Bet2(void)
         if (IfSymbol7_SwitchColor(&reel1BiasSym))
         {
             s16 i;
-            for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+            for (i = 0; i <= MAX_EXTRA_TURNS; i++)
             {
                 if (reel1BiasSym == GetSymbol(MIDDLE_REEL, sSlotMachine->winnerRows[0] - i))
                 {
@@ -2308,65 +2516,79 @@ static void DecideStop_NoBias_Reel2_Bet2(void)
     }
 }
 
+// BUG: This procedure misses an opportunity to line up an opposite-color 7 in
+// one scenario, when:
+//  - There is a 7 in the bottom row of reel 1
+//  - And, you can get an opposite-color 7 in the middle row of reel 2 in 4
+//    turns
 static void DecideStop_NoBias_Reel2_Bet3(void)
 {
     s16 i;
     s16 j;
+    u8 reel1BiasSym;
+
     if (sSlotMachine->winnerRows[0] != 0 && sSlotMachine->machineBias & BIAS_STRAIGHT_7)
     {
+        // Lined up 7 in middle of reel 1
         if (sSlotMachine->winnerRows[0] == 2)
         {
             DecideStop_NoBias_Reel2_Bet2();
+            return;
         }
-        else
+
+        reel1BiasSym = GetSymbol(LEFT_REEL, sSlotMachine->winnerRows[0] - sSlotMachine->reelExtraTurns[0]);
+        if (IfSymbol7_SwitchColor(&reel1BiasSym))
         {
-            u8 reel1BiasSym = GetSymbol(LEFT_REEL, sSlotMachine->winnerRows[0] - sSlotMachine->reelExtraTurns[0]);
-            if (IfSymbol7_SwitchColor(&reel1BiasSym))
+            // Check current screen to see if there is already an opposite-color
+            // 7 lined up for a match.
+            j = 2;
+            if (sSlotMachine->winnerRows[0] == 3)
+                j = 3;
+            for (i = 0; i < 2; i++, j--)
             {
-                j = 2;
-                if (sSlotMachine->winnerRows[0] == 3)
-                    j = 3;
-                for (i = 0; i < 2; i++, j--)
+                if (reel1BiasSym == GetSymbol(MIDDLE_REEL, j))
                 {
-                    if (reel1BiasSym == GetSymbol(MIDDLE_REEL, j))
-                    {
-                        sSlotMachine->winnerRows[1] = j;
-                        sSlotMachine->reelExtraTurns[1] = 0;
-                        return;
-                    }
+                    sSlotMachine->winnerRows[1] = j;
+                    sSlotMachine->reelExtraTurns[1] = 0;
+                    return;
                 }
-                for (j = 1; j < MAX_EXTRA_TURNS + 1; j++)
+            }
+
+            // Check if opposite-color 7 will appear in same row as reel 1 in
+            // over the next 4 turns
+            for (j = 1; j <= MAX_EXTRA_TURNS; j++)
+            {
+                if (reel1BiasSym == GetSymbol(MIDDLE_REEL, sSlotMachine->winnerRows[0] - j))
                 {
-                    if (reel1BiasSym == GetSymbol(MIDDLE_REEL, sSlotMachine->winnerRows[0] - j))
+                    // If 7 appeared in top row of reel 1
+                    if (sSlotMachine->winnerRows[0] == 1)
                     {
-                        if (sSlotMachine->winnerRows[0] == 1)
+                        if (j <= 2)
                         {
-                            if (j < 3)
-                            {
-                                sSlotMachine->winnerRows[1] = 2;
-                                sSlotMachine->reelExtraTurns[1] = j + 1;
-                            }
-                            else
-                            {
-                                sSlotMachine->winnerRows[1] = 1;
-                                sSlotMachine->reelExtraTurns[1] = j;
-                            }
+                            sSlotMachine->winnerRows[1] = 2;
+                            sSlotMachine->reelExtraTurns[1] = j + 1;
                         }
                         else
                         {
-                            if (j < 3)
-                            {
-                                sSlotMachine->winnerRows[1] = 3;
-                                sSlotMachine->reelExtraTurns[1] = j;
-                            }
-                            else
-                            {
-                                sSlotMachine->winnerRows[1] = 2;
-                                sSlotMachine->reelExtraTurns[1] = j - 1;
-                            }
+                            sSlotMachine->winnerRows[1] = 1;
+                            sSlotMachine->reelExtraTurns[1] = j;
                         }
-                        return;
                     }
+                    // If 7 appeared in bottom row of reel 1
+                    else
+                    {
+                        if (j <= 2)
+                        {
+                            sSlotMachine->winnerRows[1] = 3;
+                            sSlotMachine->reelExtraTurns[1] = j;
+                        }
+                        else
+                        {
+                            sSlotMachine->winnerRows[1] = 2;
+                            sSlotMachine->reelExtraTurns[1] = j - 1;
+                        }
+                    }
+                    return;
                 }
             }
         }
@@ -2383,7 +2605,8 @@ static bool8 MismatchedSyms_77(u8 sym1, u8 sym2)
 
 static bool8 MismatchedSyms_777(u8 sym1, u8 sym2, u8 sym3)
 {
-    if ((sym1 == SYMBOL_7_RED && sym2 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED) || (sym1 == SYMBOL_7_BLUE && sym2 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE))
+    if ((sym1 == SYMBOL_7_RED && sym2 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED) ||
+        (sym1 == SYMBOL_7_BLUE && sym2 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE))
         return TRUE;
     else
         return FALSE;
@@ -2391,23 +2614,16 @@ static bool8 MismatchedSyms_777(u8 sym1, u8 sym2, u8 sym3)
 
 static bool8 NeitherMatchNor7Mismatch(u8 sym1, u8 sym2, u8 sym3)
 {
-    if ((sym1 == SYMBOL_7_RED && sym2 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED) ||
-        (sym1 == SYMBOL_7_BLUE && sym2 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE) ||
-        (sym1 == SYMBOL_7_RED && sym2 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE) ||
-        (sym1 == SYMBOL_7_BLUE && sym2 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED) ||
-        (sym1 == sym2 && sym1 == sym3))
+    if ((sym1 == SYMBOL_7_RED && sym2 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED)
+        || (sym1 == SYMBOL_7_BLUE && sym2 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE)
+        || (sym1 == SYMBOL_7_RED && sym2 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE)
+        || (sym1 == SYMBOL_7_BLUE && sym2 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED)
+        || (sym1 == sym2 && sym1 == sym3))
     {
         return FALSE;
     }
     return TRUE;
 }
-
-static void (*const sDecideStop_NoBias_Reel3_Bets[MAX_BET])(void) =
-{
-    DecideStop_NoBias_Reel3_Bet1,
-    DecideStop_NoBias_Reel3_Bet2,
-    DecideStop_NoBias_Reel3_Bet3
-};
 
 static void DecideStop_NoBias_Reel3(void)
 {
@@ -2419,21 +2635,28 @@ static void DecideStop_NoBias_Reel3_Bet1(void)
     s16 i = 0;
     u8 sym1 = GetSymbol(LEFT_REEL, 2 - sSlotMachine->reelExtraTurns[0]);
     u8 sym2 = GetSymbol(MIDDLE_REEL, 2 - sSlotMachine->reelExtraTurns[1]);
+
+    // If first two symbols match, spin until you get a non-matching symbol
     if (sym1 == sym2)
     {
-        while (1)
+        while (TRUE)
         {
             u8 sym3;
-            if (!(sym1 == (sym3 = GetSymbol(RIGHT_REEL, 2 - i)) || (sym1 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE) || (sym1 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED)))
+            if (!((sym1 == (sym3 = GetSymbol(RIGHT_REEL, 2 - i)))
+                  || (sym1 == SYMBOL_7_RED && sym3 == SYMBOL_7_BLUE)
+                  || (sym1 == SYMBOL_7_BLUE && sym3 == SYMBOL_7_RED)))
                 break;
             i++;
         }
     }
+    // First two symbols are opposite-color 7's
     else if (MismatchedSyms_77(sym1, sym2))
     {
+        // If biased toward straight 7's, try to complete the 7 mismatch in 4
+        // turns
         if (sSlotMachine->machineBias & BIAS_STRAIGHT_7)
         {
-            for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+            for (i = 0; i <= MAX_EXTRA_TURNS; i++)
             {
                 if (sym1 == GetSymbol(RIGHT_REEL, 2 - i))
                 {
@@ -2442,8 +2665,10 @@ static void DecideStop_NoBias_Reel3_Bet1(void)
                 }
             }
         }
+
+        // Otherwise, just spin until you get a non-matching symbol
         i = 0;
-        while (1)
+        while (TRUE)
         {
             if (sym1 != GetSymbol(RIGHT_REEL, 2 - i))
                 break;
@@ -2461,13 +2686,21 @@ static void DecideStop_NoBias_Reel3_Bet2(void)
     u8 sym2;
     u8 sym3;
 
-    if (sSlotMachine->winnerRows[1] != 0 && sSlotMachine->winnerRows[0] == sSlotMachine->winnerRows[1] && sSlotMachine->machineBias & BIAS_STRAIGHT_7)
+    // Effectively, if you lined up two 7's in the same row
+    if (sSlotMachine->winnerRows[1] != 0 &&
+        sSlotMachine->winnerRows[0] == sSlotMachine->winnerRows[1] &&
+        sSlotMachine->machineBias & BIAS_STRAIGHT_7)
     {
         sym1 = GetSymbol(LEFT_REEL, sSlotMachine->winnerRows[0] - sSlotMachine->reelExtraTurns[0]);
         sym2 = GetSymbol(MIDDLE_REEL, sSlotMachine->winnerRows[1] - sSlotMachine->reelExtraTurns[1]);
+
+        // If the first two 7's are opposite colors, see if you can line up a 7
+        // mismatch in the same row. If so, advance initially to that position.
+        // More turns may be added further below.
         if (MismatchedSyms_77(sym1, sym2))
         {
-            for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+            // Iterate over the next 4 turns
+            for (i = 0; i <= MAX_EXTRA_TURNS; i++)
             {
                 sym3 = GetSymbol(RIGHT_REEL, sSlotMachine->winnerRows[1] - i);
                 if (sym1 == sym3)
@@ -2478,20 +2711,31 @@ static void DecideStop_NoBias_Reel3_Bet2(void)
             }
         }
     }
-    while (1)
+
+    while (TRUE)
     {
         s16 numMatches;
-        for (i = 1, numMatches = 0; i < 4; i++)
+        // Iterate over the rows of the screen after `extraTurns` turns
+        for (i = 1, numMatches = 0; i <= 3; i++)
         {
             sym1 = GetSymbol(LEFT_REEL, i - sSlotMachine->reelExtraTurns[0]);
             sym2 = GetSymbol(MIDDLE_REEL, i - sSlotMachine->reelExtraTurns[1]);
             sym3 = GetSymbol(RIGHT_REEL, i - extraTurns);
-            if (!NeitherMatchNor7Mismatch(sym1, sym2, sym3) && (!MismatchedSyms_777(sym1, sym2, sym3) || !(sSlotMachine->machineBias & BIAS_STRAIGHT_7)))
+
+            // This boils down to:
+            //   If there's a match on screen, keep spinning. Otherwise, if
+            //   there's a 7 mismatch on screen, keep spinning if the machine
+            //   isn't biased toward straight 7's.
+            if (!NeitherMatchNor7Mismatch(sym1, sym2, sym3) &&
+                !(MismatchedSyms_777(sym1, sym2, sym3) && (sSlotMachine->machineBias & BIAS_STRAIGHT_7)))
             {
                 numMatches++;
                 break;
             }
         }
+
+        // If no matches were found, stop here. Otherwise, add an extra spin and
+        // check again.
         if (numMatches == 0)
             break;
         extraTurns++;
@@ -2507,17 +2751,28 @@ static void DecideStop_NoBias_Reel3_Bet3(void)
     s16 row;
     s16 i;
 
+    // Spin until there's no matches in any row straight across, potentially
+    // skewing toward a 7 mismatch. Consider this the new starting position for
+    // this function.
     DecideStop_NoBias_Reel3_Bet2();
-    if (sSlotMachine->winnerRows[1] != 0 && sSlotMachine->winnerRows[0] != sSlotMachine->winnerRows[1] && sSlotMachine->machineBias & BIAS_STRAIGHT_7)
+
+    // Essentially, if you lined up two 7's diagonally
+    if (sSlotMachine->winnerRows[1] != 0 &&
+        sSlotMachine->winnerRows[0] != sSlotMachine->winnerRows[1] &&
+        sSlotMachine->machineBias & BIAS_STRAIGHT_7)
     {
         sym1 = GetSymbol(LEFT_REEL, sSlotMachine->winnerRows[0] - sSlotMachine->reelExtraTurns[0]);
         sym2 = GetSymbol(MIDDLE_REEL, sSlotMachine->winnerRows[1] - sSlotMachine->reelExtraTurns[1]);
+
+        // If the first two 7's are opposite colors, try advancing up to 4
+        // additional turns to line up a diagonal 7 mismatch. More turns may be
+        // added further below.
         if (MismatchedSyms_77(sym1, sym2))
         {
             row = 1;
             if (sSlotMachine->winnerRows[0] == 1)
                 row = 3;
-            for (i = 0; i < MAX_EXTRA_TURNS + 1; i++)
+            for (i = 0; i <= MAX_EXTRA_TURNS; i++)
             {
                 sym3 = GetSymbol(RIGHT_REEL, row - (sSlotMachine->reelExtraTurns[2] + i));
                 if (sym1 == sym3)
@@ -2528,21 +2783,27 @@ static void DecideStop_NoBias_Reel3_Bet3(void)
             }
         }
     }
-    while (1)
+
+    while (TRUE)
     {
+        // Check NWSE diagonal
         sym1 = GetSymbol(LEFT_REEL, 1 - sSlotMachine->reelExtraTurns[0]);
         sym2 = GetSymbol(MIDDLE_REEL, 2 - sSlotMachine->reelExtraTurns[1]);
         sym3 = GetSymbol(RIGHT_REEL, 3 - sSlotMachine->reelExtraTurns[2]);
-        if (NeitherMatchNor7Mismatch(sym1, sym2, sym3) || (MismatchedSyms_777(sym1, sym2, sym3) && sSlotMachine->machineBias & BIAS_STRAIGHT_7))
+        if (NeitherMatchNor7Mismatch(sym1, sym2, sym3)
+            || (MismatchedSyms_777(sym1, sym2, sym3) && sSlotMachine->machineBias & BIAS_STRAIGHT_7))
             break;
         sSlotMachine->reelExtraTurns[2]++;
     }
-    while (1)
+
+    while (TRUE)
     {
+        // Check NESW diagonal
         sym1 = GetSymbol(LEFT_REEL, 3 - sSlotMachine->reelExtraTurns[0]);
         sym2 = GetSymbol(MIDDLE_REEL, 2 - sSlotMachine->reelExtraTurns[1]);
         sym3 = GetSymbol(RIGHT_REEL, 1 - sSlotMachine->reelExtraTurns[2]);
-        if (NeitherMatchNor7Mismatch(sym1, sym2, sym3) || (MismatchedSyms_777(sym1, sym2, sym3) && sSlotMachine->machineBias & BIAS_STRAIGHT_7))
+        if (NeitherMatchNor7Mismatch(sym1, sym2, sym3)
+            || (MismatchedSyms_777(sym1, sym2, sym3) && sSlotMachine->machineBias & BIAS_STRAIGHT_7))
             break;
         sSlotMachine->reelExtraTurns[2]++;
     }
@@ -2555,19 +2816,10 @@ static void PressStopReelButton(u8 reelNum)
     Task_PressStopReelButton(taskId);
 }
 
-static void (*const sReelStopButtonTasks[])(struct Task *task, u8 taskId) =
-{
-    StopReelButton_Press,
-    StopReelButton_Wait,
-    StopReelButton_Unpress
-};
-
 static void Task_PressStopReelButton(u8 taskId)
 {
-    sReelStopButtonTasks[gTasks[taskId].data[0]](gTasks + taskId, taskId);
+    sReelStopButtonTasks[gTasks[taskId].data[0]](&gTasks[taskId], taskId);
 }
-
-static const s16 sReelButtonOffsets[NUM_REELS] = {5, 10, 15};
 
 static void StopReelButton_Press(struct Task *task, u8 taskId)
 {
@@ -2587,10 +2839,6 @@ static void StopReelButton_Unpress(struct Task *task, u8 taskId)
     DestroyTask(taskId);
 }
 
-static const u16 *const sLitMatchLinePalTable[NUM_MATCH_LINES];
-static const u16 *const sDarkMatchLinePalTable[NUM_MATCH_LINES];
-static const u8 sMatchLinePalOffsets[NUM_MATCH_LINES];
-
 static void LightenMatchLine(u8 matchLineId)
 {
     LoadPalette(sLitMatchLinePalTable[matchLineId], sMatchLinePalOffsets[matchLineId], PLTT_SIZEOF(1));
@@ -2600,9 +2848,6 @@ static void DarkenMatchLine(u8 matchLineId)
 {
     LoadPalette(sDarkMatchLinePalTable[matchLineId], sMatchLinePalOffsets[matchLineId], PLTT_SIZEOF(1));
 }
-
-static const u8 sBetToMatchLineIds[][2];
-static const u8 sMatchLinesPerBet[MAX_BET];
 
 static void LightenBetTiles(u8 betVal)
 {
@@ -2639,7 +2884,7 @@ static void CreateInvisibleFlashMatchLineSprites(void)
 
 static void FlashMatchLine(u8 matchLineId)
 {
-    struct Sprite *sprite = gSprites + sSlotMachine->flashMatchLineSpriteIds[matchLineId];
+    struct Sprite *sprite = &gSprites[sSlotMachine->flashMatchLineSpriteIds[matchLineId]];
     sprite->sFlashing = TRUE;
     sprite->sNumFullFlashes = 4;
     sprite->sDelayTimer = 0;
@@ -2673,11 +2918,12 @@ static bool8 TryStopMatchLinesFlashing(void)
 
 static bool8 TryStopMatchLineFlashing(u8 spriteId)
 {
-    struct Sprite *sprite = gSprites + spriteId;
+    struct Sprite *sprite = &gSprites[spriteId];
     if (!sprite->sFlashing)
         return TRUE;
     if (sprite->sAtOriginalColor)
         sprite->sFlashing = FALSE;
+
     return sprite->sAtOriginalColor;
 }
 
@@ -2696,13 +2942,17 @@ static void SpriteCB_FlashMatchingLines(struct Sprite *sprite)
                 maxColorChange = 8;
             if (sprite->sColor <= 0)
             {
+                // Returned to original color, reverse
                 sprite->sAtOriginalColor = TRUE;
                 sprite->sColorIncr = -sprite->sColorIncr;
                 if (sprite->sNumFullFlashes)
                     sprite->sNumFullFlashes--;
             }
             else if (sprite->sColor >= maxColorChange)
+            {
+                // Reached peak darkness, reverse
                 sprite->sColorIncr = -sprite->sColorIncr;
+            }
             if (sprite->sNumFullFlashes)
                 sprite->sDelayTimer <<= 1;
         }
@@ -2729,9 +2979,6 @@ static void FlashSlotMachineLights(void)
     Task_FlashSlotMachineLights(taskId);
 }
 
-static const u16 *const sFlashingLightsPalTable[];
-static const u16 *const sSlotMachineMenu_Pal;
-
 static bool8 TryStopSlotMachineLights(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_FlashSlotMachineLights);
@@ -2746,7 +2993,7 @@ static bool8 TryStopSlotMachineLights(void)
 
 static void Task_FlashSlotMachineLights(u8 taskId)
 {
-    struct Task *task = gTasks + taskId;
+    struct Task *task = &gTasks[taskId];
     if (!task->sDelayTimer--)
     {
         task->sDelayTimer = 4;
@@ -2774,7 +3021,7 @@ static void CreatePikaPowerBoltTask(void)
 
 static void AddPikaPowerBolt(u8 bolts)
 {
-    struct Task *task = gTasks + sSlotMachine->pikaPowerBoltTaskId;
+    struct Task *task = &gTasks[sSlotMachine->pikaPowerBoltTaskId];
     ResetPikaPowerBoltTask(task);
     task->tState = PIKABOLT_TASK_ADD_BOLT;
     task->tNumBolts++;
@@ -2783,7 +3030,7 @@ static void AddPikaPowerBolt(u8 bolts)
 
 static void ResetPikaPowerBolts(void)
 {
-    struct Task *task = gTasks + sSlotMachine->pikaPowerBoltTaskId;
+    struct Task *task = &gTasks[sSlotMachine->pikaPowerBoltTaskId];
     ResetPikaPowerBoltTask(task);
     task->tState = PIKABOLT_TASK_CLEAR_ALL;
     task->tAnimating = TRUE;
@@ -2794,17 +3041,9 @@ static bool8 IsPikaPowerBoltAnimating(void)
     return gTasks[sSlotMachine->pikaPowerBoltTaskId].tAnimating;
 }
 
-static void (*const sPikaPowerBoltTasks[])(struct Task *task) =
-{
-    [PIKABOLT_TASK_IDLE] = PikaPowerBolt_Idle,
-    [PIKABOLT_TASK_ADD_BOLT] = PikaPowerBolt_AddBolt,
-    [PIKABOLT_TASK_WAIT_ANIM] = PikaPowerBolt_WaitAnim,
-    [PIKABOLT_TASK_CLEAR_ALL] = PikaPowerBolt_ClearAll
-};
-
 static void Task_CreatePikaPowerBolt(u8 taskId)
 {
-    sPikaPowerBoltTasks[gTasks[taskId].tState](gTasks + taskId);
+    sPikaPowerBoltTasks[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void PikaPowerBolt_Idle(struct Task *task)
@@ -2814,15 +3053,8 @@ static void PikaPowerBolt_Idle(struct Task *task)
 static void PikaPowerBolt_AddBolt(struct Task *task)
 {
     task->tSpriteId = CreatePikaPowerBoltSprite((task->tNumBolts << 3) + 20, 20);
-    task->tState++;
+    task->tState++; // PIKABOLT_TASK_WAIT_ANIM
 }
-
-static const u16 sPikaPowerTileTable[][2] =
-{
-    {0x9e, 0x6e},
-    {0x9f, 0x6f},
-    {0xaf, 0x7f},
-};
 
 static void PikaPowerBolt_WaitAnim(struct Task *task)
 {
@@ -2927,32 +3159,9 @@ static bool8 IsReelTimeTaskDone(void)
     return FALSE;
 }
 
-static void (*const sReelTimeTasks[])(struct Task *task) =
-{
-    [RT_TASK_INIT] = ReelTime_Init,
-    [RT_TASK_WINDOW_ENTER] = ReelTime_WindowEnter,
-    [RT_TASK_WAIT_START_PIKA] = ReelTime_WaitStartPikachu,
-    [RT_TASK_PIKA_SPEEDUP1] = ReelTime_PikachuSpeedUp1,
-    [RT_TASK_PIKA_SPEEDUP2] = ReelTime_PikachuSpeedUp2,
-    [RT_TASK_WAIT_REEL] = ReelTime_WaitReel,
-    [RT_TASK_CHECK_EXPLODE] = ReelTime_CheckExplode,
-    [RT_TASK_LAND] = ReelTime_LandOnOutcome,
-    [RT_TASK_PIKA_REACT] = ReelTime_PikachuReact,
-    [RT_TASK_WAIT_CLEAR_POWER] = ReelTime_WaitClearPikaPower,
-    [RT_TASK_CLOSE_WINDOW_SUCCESS] = ReelTime_CloseWindow,
-    [RT_TASK_DESTROY_SPRITES] = ReelTime_DestroySprites,
-    [RT_TASK_SET_REEL_SPEED] = ReelTime_SetReelSpeed,
-    [RT_TASK_END_SUCCESS] = ReelTime_EndSuccess,
-    [RT_TASK_EXPLODE] = ReelTime_ExplodeMachine,
-    [RT_TASK_WAIT_EXPLODE] = ReelTime_WaitExplode,
-    [RT_TASK_WAIT_SMOKE] = ReelTime_WaitSmoke,
-    [RT_TASK_CLOSE_WINDOW_FAILURE] = ReelTime_CloseWindow,
-    [RT_TASK_END_FAILURE] = ReelTime_EndFailure
-};
-
 static void Task_ReelTime(u8 taskId)
 {
-    sReelTimeTasks[gTasks[taskId].tState](gTasks + taskId);
+    sReelTimeTasks[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void ReelTime_Init(struct Task *task)
@@ -3005,15 +3214,11 @@ static void ReelTime_WaitStartPikachu(struct Task *task)
     AdvanceReeltimeReel(task->tRtReelSpeed >> 8);
     if (++task->tTimer1 >= 60)
     {
-        task->tState++;
+        task->tState++; // RT_TASK_PIKA_SPEEDUP1
         CreateReelTimeBoltSprites();
         CreateReelTimePikachuAuraSprites();
     }
 }
-
-static const u8 sReelTimePikachuAnimIds[] = {1, 1, 2, 2};
-static const s16 sReelTimeBoltDelays[] = {64, 48, 24, 8};
-static const s16 sPikachuAuraFlashDelays[] = {10, 8, 6, 4};
 
 static void ReelTime_PikachuSpeedUp1(struct Task *task)
 {
@@ -3025,15 +3230,18 @@ static void ReelTime_PikachuSpeedUp1(struct Task *task)
     memcpy(pikachuAnimIds, sReelTimePikachuAnimIds, sizeof(sReelTimePikachuAnimIds));
     memcpy(reelTimeBoltDelays, sReelTimeBoltDelays, sizeof(sReelTimeBoltDelays));
     memcpy(pikachuAuraFlashDelays, sPikachuAuraFlashDelays, sizeof(sPikachuAuraFlashDelays));
+
     AdvanceReeltimeReel(task->tRtReelSpeed >> 8);
+    // gradually slow down the reel
     task->tRtReelSpeed -= 4;
     i = 4 - (task->tRtReelSpeed >> 8);
     SetReelTimeBoltDelay(reelTimeBoltDelays[i]);
     SetReelTimePikachuAuraFlashDelay(pikachuAuraFlashDelays[i]);
-    StartSpriteAnimIfDifferent(gSprites + sSlotMachine->reelTimePikachuSpriteId, pikachuAnimIds[i]);
+    StartSpriteAnimIfDifferent(&gSprites[sSlotMachine->reelTimePikachuSpriteId], pikachuAnimIds[i]);
+    // once speed reaches 256 or less, go to next ReelTime task and keep the speed level
     if (task->tRtReelSpeed <= 0x100)
     {
-        task->tState++;
+        task->tState++; // RT_TASK_PIKA_SPEEDUP2
         task->tRtReelSpeed = 0x100;
         task->tTimer1 = 0;
     }
@@ -3044,10 +3252,10 @@ static void ReelTime_PikachuSpeedUp2(struct Task *task)
     AdvanceReeltimeReel(task->tRtReelSpeed >> 8);
     if (++task->tTimer1 >= 80)
     {
-        task->tState++;
+        task->tState++; // RT_TASK_WAIT_REEL
         task->tTimer1 = 0;
         SetReelTimePikachuAuraFlashDelay(2);
-        StartSpriteAnimIfDifferent(gSprites + sSlotMachine->reelTimePikachuSpriteId, 3);
+        StartSpriteAnimIfDifferent(&gSprites[sSlotMachine->reelTimePikachuSpriteId], 3);
     }
 }
 
@@ -3057,7 +3265,7 @@ static void ReelTime_WaitReel(struct Task *task)
     task->tRtReelSpeed = (u8)task->tRtReelSpeed + 0x80;
     if (++task->tTimer1 >= 80)
     {
-        task->tState++;
+        task->tState++; // RT_TASK_CHECK_EXPLODE
         task->tTimer1 = 0;
     }
 }
@@ -3072,11 +3280,11 @@ static void ReelTime_CheckExplode(struct Task *task)
         if (sSlotMachine->reelTimeDraw)
         {
             if (sSlotMachine->reelTimeSpinsLeft <= task->tExplodeChecks)
-                task->tState++;
+                task->tState++; // RT_TASK_LAND
         }
         else if (task->tExplodeChecks > 3)
         {
-            task->tState++;
+            task->tState++; // RT_TASK_LAND
         }
         else if (ShouldReelTimeMachineExplode(task->tExplodeChecks))
         {
@@ -3114,17 +3322,17 @@ static void ReelTime_PikachuReact(struct Task *task)
         StopMapMusic();
         DestroyReelTimeBoltSprites();
         DestroyReelTimePikachuAuraSprites();
-        task->tState++;
+        task->tState++; // RT_TASK_WAIT_CLEAR_POWER
         if(sSlotMachine->reelTimeDraw == 0)
         {
             task->tTimer2 = 0xa0;
-            StartSpriteAnimIfDifferent(gSprites + sSlotMachine->reelTimePikachuSpriteId, 5);
+            StartSpriteAnimIfDifferent(&gSprites[sSlotMachine->reelTimePikachuSpriteId], 5);
             PlayFanfare(MUS_TOO_BAD);
         }
         else
         {
             task->tTimer2 = 0xc0;
-            StartSpriteAnimIfDifferent(gSprites + sSlotMachine->reelTimePikachuSpriteId, 4);
+            StartSpriteAnimIfDifferent(&gSprites[sSlotMachine->reelTimePikachuSpriteId], 4);
             gSprites[sSlotMachine->reelTimePikachuSpriteId].animCmdIndex = 0;
             if (sSlotMachine->pikaPowerBolts)
             {
@@ -3139,7 +3347,7 @@ static void ReelTime_PikachuReact(struct Task *task)
 static void ReelTime_WaitClearPikaPower(struct Task *task)
 {
     if ((task->tTimer2 == 0 || --task->tTimer2 == 0) && !IsPikaPowerBoltAnimating())
-        task->tState++;
+        task->tState++; // RT_TASK_CLOSE_WINDOW_SUCCESS
 }
 
 static void ReelTime_CloseWindow(struct Task *task)
@@ -3184,8 +3392,8 @@ static void ReelTime_DestroySprites(struct Task *task)
 static void ReelTime_SetReelSpeed(struct Task *task)
 {
     if (sSlotMachine->reelSpeed == task->tReelSpeed)
-        task->tState++;
-    else if (sSlotMachine->reelPixelOffsets[0] % REEL_SYMBOL_HEIGHT == 0 && (++task->tTimer3& 0x07) == 0)
+        task->tState++; // RT_TASK_END_SUCCESS
+    else if (sSlotMachine->reelPixelOffsets[0] % REEL_SYMBOL_HEIGHT == 0 && (++task->tTimer3 & 0x07) == 0)
         sSlotMachine->reelSpeed >>= 1;
 }
 
@@ -3202,8 +3410,8 @@ static void ReelTime_ExplodeMachine(struct Task *task)
     DestroyReelTimePikachuAuraSprites();
     CreateReelTimeExplosionSprite();
     gSprites[sSlotMachine->reelTimeShadowSpriteIds[0]].invisible = TRUE;
-    StartSpriteAnimIfDifferent(gSprites + sSlotMachine->reelTimePikachuSpriteId, 5);
-    task->tState++;
+    StartSpriteAnimIfDifferent(&gSprites[sSlotMachine->reelTimePikachuSpriteId], 5);
+    task->tState++; // RT_TASK_WAIT_EXPLODE
     task->data[4] = 4;
     task->tTimer1 = 0;
     StopMapMusic();
@@ -3254,8 +3462,6 @@ static void ReelTime_EndFailure(struct Task *task)
     DestroyTask(FindTaskIdByFunc(Task_ReelTime));
 }
 
-static const u16 sReelTimeWindow_Tilemap[];
-
 static void LoadReelTimeWindowTilemap(s16 destColumn, s16 srcColumn)
 {
     s16 i;
@@ -3302,22 +3508,9 @@ static bool8 IsInfoBoxClosed(void)
         return FALSE;
 }
 
-static void (*const sInfoBoxTasks[])(struct Task *task) =
-{
-    InfoBox_FadeIn,
-    InfoBox_WaitFade,
-    InfoBox_DrawWindow,
-    InfoBox_WaitFade,
-    InfoBox_WaitInput,
-    InfoBox_WaitFade,
-    InfoBox_RestoreSlotMachineDisplay,
-    InfoBox_WaitFade,
-    InfoBox_FreeTask
-};
-
 static void Task_InfoBox(u8 taskId)
 {
-    sInfoBoxTasks[gTasks[taskId].tState](gTasks + taskId);
+    sInfoBoxTasks[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
 static void InfoBox_FadeIn(struct Task *task)
@@ -3377,13 +3570,11 @@ static void CreateDigitalDisplayTask(void)
     struct Task *task;
     i = CreateTask(Task_DigitalDisplay, 3);
     sSlotMachine->digDisplayTaskId = i;
-    task = gTasks + i;
+    task = &gTasks[i];
     task->data[1] = -1;
     for (i = 4; i < NUM_TASK_DATA; i++)
         task->data[i] = MAX_SPRITES;
 }
-
-static void LoadSlotMachineReelOverlay(void);
 
 static void CreateDigitalDisplayScene(u8 id)
 {
@@ -3392,7 +3583,7 @@ static void CreateDigitalDisplayScene(u8 id)
 
     DestroyDigitalDisplayScene();
 
-    task = gTasks + sSlotMachine->digDisplayTaskId;
+    task = &gTasks[sSlotMachine->digDisplayTaskId];
     task->data[1] = id;
 
     for (i = 0; sDigitalDisplayScenes[id][i].spriteTemplateId != 0xFF; i++)
@@ -3415,7 +3606,7 @@ static void CreateDigitalDisplayScene(u8 id)
 static void AddDigitalDisplaySprite(u8 templateIdx, SpriteCallback callback, s16 x, s16 y, s16 spriteId)
 {
     u8 i;
-    struct Task *task = gTasks + sSlotMachine->digDisplayTaskId;
+    struct Task *task = &gTasks[sSlotMachine->digDisplayTaskId];
     for (i = 4; i < NUM_TASK_DATA; i++)
     {
         if (task->data[i] == MAX_SPRITES)
@@ -3426,19 +3617,19 @@ static void AddDigitalDisplaySprite(u8 templateIdx, SpriteCallback callback, s16
     }
 }
 
-static void (*const sDigitalDisplaySceneExitCallbacks[])(void);
-
 static void DestroyDigitalDisplayScene(void)
 {
     u8 i;
-    struct Task *task = gTasks + sSlotMachine->digDisplayTaskId;
+    struct Task *task = &gTasks[sSlotMachine->digDisplayTaskId];
+
     if ((u16)task->data[1] != 0xFFFF)
         sDigitalDisplaySceneExitCallbacks[task->data[1]]();
+
     for (i = 4; i < NUM_TASK_DATA; i++)
     {
         if (task->data[i] != MAX_SPRITES)
         {
-            DestroySprite(gSprites + task->data[i]);
+            DestroySprite(&gSprites[task->data[i]]);
             task->data[i] = MAX_SPRITES;
         }
     }
@@ -3447,7 +3638,7 @@ static void DestroyDigitalDisplayScene(void)
 static bool8 IsDigitalDisplayAnimFinished(void)
 {
     u8 i;
-    struct Task *task = gTasks + sSlotMachine->digDisplayTaskId;
+    struct Task *task = &gTasks[sSlotMachine->digDisplayTaskId];
     for (i = 4; i < NUM_TASK_DATA; i++)
     {
         if (task->data[i] != MAX_SPRITES)
@@ -3459,21 +3650,14 @@ static bool8 IsDigitalDisplayAnimFinished(void)
     return TRUE;
 }
 
-static void (*const sDigitalDisplayTasks[])(struct Task *task) =
-{
-    DigitalDisplay_Idle,
-};
-
 static void Task_DigitalDisplay(u8 taskId)
 {
-    sDigitalDisplayTasks[gTasks[taskId].data[0]](gTasks + taskId);
+    sDigitalDisplayTasks[gTasks[taskId].data[0]](&gTasks[taskId]);
 }
 
 static void DigitalDisplay_Idle(struct Task *task)
 {
 }
-
-static const struct SpriteTemplate sSpriteTemplate_ReelSymbol;
 
 static void CreateReelSymbolSprites(void)
 {
@@ -3484,7 +3668,7 @@ static void CreateReelSymbolSprites(void)
     {
         for (j = 0; j < 120; j += 24)
         {
-            struct Sprite *sprite = gSprites + CreateSprite(&sSpriteTemplate_ReelSymbol, x, 0, 14);
+            struct Sprite *sprite = &gSprites[CreateSprite(&sSpriteTemplate_ReelSymbol, x, 0, 14)];
             sprite->oam.priority = 3;
             sprite->data[0] = i;
             sprite->data[1] = j;
@@ -3507,13 +3691,14 @@ static void CreateCreditPayoutNumberSprites(void)
     s16 i;
     s16 x;
 
-    for (x = 203, i = 1; i < MAX_COINS + 1; i *= 10, x -= 7)
+    // Credit number sprite
+    for (x = 203, i = 1; i <= MAX_COINS; i *= 10, x -= 7)
         CreateCoinNumberSprite(x, 23, FALSE, i);
-    for (x = 235, i = 1; i < MAX_COINS + 1; i *= 10, x -= 7)
+
+    // Payout number sprite
+    for (x = 235, i = 1; i <= MAX_COINS; i *= 10, x -= 7)
         CreateCoinNumberSprite(x, 23, TRUE, i);
 }
-
-static const struct SpriteTemplate sSpriteTemplate_CoinNumber;
 
 #define sIsPayout data[0]
 #define sDigitMin data[1]
@@ -3522,7 +3707,7 @@ static const struct SpriteTemplate sSpriteTemplate_CoinNumber;
 
 static void CreateCoinNumberSprite(s16 x, s16 y, bool8 isPayout, s16 digitMult)
 {
-    struct Sprite *sprite = gSprites + CreateSprite(&sSpriteTemplate_CoinNumber, x, y, 13);
+    struct Sprite *sprite = &gSprites[CreateSprite(&sSpriteTemplate_CoinNumber, x, y, 13)];
     sprite->oam.priority = 2;
     sprite->sIsPayout = isPayout;
     sprite->sDigitMin = digitMult;
@@ -3537,9 +3722,11 @@ static void SpriteCB_CoinNumber(struct Sprite *sprite)
         tag = sSlotMachine->payout;
     if (sprite->sCurNum != tag)
     {
+        // Convert total to current digit
         sprite->sCurNum = tag;
         tag %= (u16)sprite->sDigitMax;
         tag /= (u16)sprite->sDigitMin;
+
         tag += GFXTAG_NUM_0;
         sprite->sheetTileStart = GetSpriteTileStartByTag(tag);
         SetSpriteSheetFrameTileNum(sprite);
@@ -3551,17 +3738,12 @@ static void SpriteCB_CoinNumber(struct Sprite *sprite)
 #undef sDigitMax
 #undef sCurNum
 
-static const struct SpriteTemplate sSpriteTemplate_ReelBackground;
-static const struct SubspriteTable sSubspriteTable_ReelBackground[];
-
 static void CreateReelBackgroundSprite(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelBackground, 0x58, 0x48, 15);
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelBackground, 88, 72, 15);
     gSprites[spriteId].oam.priority = 3;
-    SetSubspriteTables(gSprites + spriteId, sSubspriteTable_ReelBackground);
+    SetSubspriteTables(&gSprites[spriteId], sSubspriteTable_ReelBackground);
 }
-
-static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachu;
 
 static void CreateReelTimePikachuSprite(void)
 {
@@ -3573,7 +3755,7 @@ static void CreateReelTimePikachuSprite(void)
 
 static void DestroyReelTimePikachuSprite(void)
 {
-    DestroySprite(gSprites + sSlotMachine->reelTimePikachuSpriteId);
+    DestroySprite(&gSprites[sSlotMachine->reelTimePikachuSpriteId]);
 }
 
 static void SpriteCB_ReelTimePikachu(struct Sprite *sprite)
@@ -3586,11 +3768,6 @@ static void SpriteCB_ReelTimePikachu(struct Sprite *sprite)
             sprite->y2 = -8;
     }
 }
-
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachineAntennae;
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachine;
-static const struct SubspriteTable sSubspriteTable_ReelTimeMachineAntennae[];
-static const struct SubspriteTable sSubspriteTable_ReelTimeMachine[];
 
 static void CreateReelTimeMachineSprites(void)
 {
@@ -3609,9 +3786,6 @@ static void CreateReelTimeMachineSprites(void)
     sSlotMachine->reelTimeMachineSpriteIds[1] = spriteId;
 }
 
-static const struct SpriteTemplate sSpriteTemplate_BrokenReelTimeMachine;
-static const struct SubspriteTable sSubspriteTable_BrokenReelTimeMachine[];
-
 static void CreateBrokenReelTimeMachineSprite(void)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_BrokenReelTimeMachine, 0xa8 - gSpriteCoordOffsetX, 0x50, 7);
@@ -3621,8 +3795,6 @@ static void CreateBrokenReelTimeMachineSprite(void)
     SetSubspriteTables(sprite, sSubspriteTable_BrokenReelTimeMachine);
     sSlotMachine->reelTimeBrokenMachineSpriteId = spriteId;
 }
-
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers;
 
 static void CreateReelTimeNumberSprites(void)
 {
@@ -3647,19 +3819,16 @@ static void SpriteCB_ReelTimeNumbers(struct Sprite *sprite)
     StartSpriteAnimIfDifferent(sprite, GetReelTimeSymbol(reelY / REELTIME_SYMBOL_HEIGHT));
 }
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeShadow;
-static const struct SubspriteTable sSubspriteTable_ReelTimeShadow[];
-
 static void CreateReelTimeShadowSprites(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeShadow, 0x170, 0x64, 9);
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeShadow, 368, 100, 9);
     struct Sprite *sprite = &gSprites[spriteId];
     sprite->coordOffsetEnabled = TRUE;
     sprite->oam.priority = 1;
     SetSubspriteTables(sprite, sSubspriteTable_ReelTimeShadow);
     sSlotMachine->reelTimeShadowSpriteIds[0] = spriteId;
 
-    spriteId = CreateSprite(&sSpriteTemplate_ReelTimeShadow, 0x120, 0x68, 4);
+    spriteId = CreateSprite(&sSpriteTemplate_ReelTimeShadow, 288, 104, 4);
     sprite = &gSprites[spriteId];
     sprite->coordOffsetEnabled = TRUE;
     sprite->oam.priority = 1;
@@ -3667,12 +3836,9 @@ static void CreateReelTimeShadowSprites(void)
     sSlotMachine->reelTimeShadowSpriteIds[1] = spriteId;
 }
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumberGap;
-static const struct SubspriteTable sSubspriteTable_ReelTimeNumberGap[];
-
 static void CreateReelTimeNumberGapSprite(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeNumberGap, 0x170, 0x4c, 11);
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeNumberGap, 368, 76, 11);
     struct Sprite *sprite = &gSprites[spriteId];
     sprite->coordOffsetEnabled = TRUE;
     sprite->oam.priority = 1;
@@ -3704,8 +3870,6 @@ static void DestroyBrokenReelTimeMachineSprite(void)
     DestroySprite(&gSprites[sSlotMachine->reelTimeBrokenMachineSpriteId]);
 }
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt;
-
 #define sDelayTimer data[0]
 #define sXDir data[1]
 #define sYDir data[2]
@@ -3714,7 +3878,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt;
 
 static void CreateReelTimeBoltSprites(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeBolt, 0x98, 0x20, 5);
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeBolt, 152, 32, 5);
     struct Sprite *sprite = &gSprites[spriteId];
     sprite->oam.priority = 1;
     sprite->hFlip = TRUE;
@@ -3722,15 +3886,15 @@ static void CreateReelTimeBoltSprites(void)
     sprite->sDelayTimer = 8;
     sprite->sXDir = -1;
     sprite->sYDir = -1;
-    sprite->sDelay = 0x20;
+    sprite->sDelay = 32;
 
-    spriteId = CreateSprite(&sSpriteTemplate_ReelTimeBolt, 0xb8, 0x20, 5);
+    spriteId = CreateSprite(&sSpriteTemplate_ReelTimeBolt, 184, 32, 5);
     sprite = &gSprites[spriteId];
     sprite->oam.priority = 1;
     sSlotMachine->reelTimeBoltSpriteIds[1] = spriteId;
     sprite->sXDir = 1;
     sprite->sYDir = -1;
-    sprite->sDelay = 0x20;
+    sprite->sDelay = 32;
 }
 
 static void SpriteCB_ReelTimeBolt(struct Sprite *sprite)
@@ -3775,8 +3939,6 @@ static void DestroyReelTimeBoltSprites(void)
 #undef sCounter
 #undef sDelay
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachuAura;
-
 #define sFlashPal data[0]
 #define sColorIdx data[5]
 #define sDelayTimer data[6]
@@ -3784,15 +3946,17 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachuAura;
 
 static void CreateReelTimePikachuAuraSprites(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimePikachuAura, 0x48, 0x50, 3);
+    // Left half of electricity orb
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimePikachuAura, 72, 80, 3);
     gSprites[spriteId].oam.priority = 1;
-    gSprites[spriteId].sFlashPal = TRUE;
+    gSprites[spriteId].sFlashPal = TRUE; // Only one of them needs to do the flashing, they share the palette
     gSprites[spriteId].sColorIdx = 0;
     gSprites[spriteId].sDelayTimer = 16;
     gSprites[spriteId].sDelay = 8;
     sSlotMachine->reelTimePikachuAuraSpriteIds[0] = spriteId;
 
-    spriteId = CreateSprite(&sSpriteTemplate_ReelTimePikachuAura, 0x68, 0x50, 3);
+    // Right half
+    spriteId = CreateSprite(&sSpriteTemplate_ReelTimePikachuAura, 104, 80, 3);
     gSprites[spriteId].oam.priority = 1;
     gSprites[spriteId].hFlip = TRUE;
     sSlotMachine->reelTimePikachuAuraSpriteIds[1] = spriteId;
@@ -3828,11 +3992,9 @@ static void DestroyReelTimePikachuAuraSprites(void)
 #undef sDelayTimer
 #undef sDelay
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeExplosion;
-
 static void CreateReelTimeExplosionSprite(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeExplosion, 0xa8, 0x50, 6);
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeExplosion, 168, 80, 6);
     gSprites[spriteId].oam.priority = 1;
     sSlotMachine->reelTimeExplosionSpriteId = spriteId;
 }
@@ -3847,15 +4009,13 @@ static void DestroyReelTimeExplosionSprite(void)
     DestroySprite(&gSprites[sSlotMachine->reelTimeExplosionSpriteId]);
 }
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeDuck;
-
 static void CreateReelTimeDuckSprites(void)
 {
     u8 i;
     u16 sp[] = {0x0, 0x40, 0x80, 0xC0};
     for (i = 0; i < ARRAY_COUNT(sSlotMachine->reelTimeDuckSpriteIds); i++)
     {
-        u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeDuck, 0x50 - gSpriteCoordOffsetX, 0x44, 0);
+        u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeDuck, 80 - gSpriteCoordOffsetX, 68, 0);
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->oam.priority = 1;
         sprite->coordOffsetEnabled = TRUE;
@@ -3891,8 +4051,6 @@ static void DestroyReelTimeDuckSprites(void)
     }
 }
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeSmoke;
-
 #define sState data[0]
 #define sMoveY data[1]
 #define sTimer data[2]
@@ -3900,7 +4058,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeSmoke;
 
 static void CreateReelTimeSmokeSprite(void)
 {
-    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeSmoke, 0xa8, 0x3c, 8);
+    u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeSmoke, 168, 60, 8);
     struct Sprite *sprite = &gSprites[spriteId];
     sprite->oam.priority = 1;
     sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -3935,7 +4093,7 @@ static void SpriteCB_ReelTimeSmoke(struct Sprite *sprite)
     sprite->y2 -= (sprite->sMoveY >> 8);
 }
 
-u8 IsReelTimeSmokeAnimFinished(void)
+static u8 IsReelTimeSmokeAnimFinished(void)
 {
     return gSprites[sSlotMachine->reelTimeSmokeSpriteId].sAnimFinished;
 }
@@ -3951,8 +4109,6 @@ static void DestroyReelTimeSmokeSprite(void)
 #undef sMoveY
 #undef sTimer
 #undef sAnimFinished
-
-static const struct SpriteTemplate sSpriteTemplate_PikaPowerBolt;
 
 static u8 CreatePikaPowerBoltSprite(s16 x, s16 y)
 {
@@ -3977,16 +4133,10 @@ static void DestroyPikaPowerBoltSprite(u8 spriteId)
     DestroySprite(sprite);
 }
 
-static const s16 sDigitalDisplay_SpriteCoords[][2];
-static const SpriteCallback sDigitalDisplay_SpriteCallbacks[];
-
 static u8 CreateStdDigitalDisplaySprite(u8 templateIdx, u8 dispInfoId, s16 spriteId)
 {
     return CreateDigitalDisplaySprite(templateIdx, sDigitalDisplay_SpriteCallbacks[dispInfoId], sDigitalDisplay_SpriteCoords[dispInfoId][0], sDigitalDisplay_SpriteCoords[dispInfoId][1], spriteId);
 }
-
-static const struct SpriteTemplate *const sSpriteTemplates_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES];
-static const struct SubspriteTable *const sSubspriteTables_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES];
 
 #define sState data[0]
 #define sCounter data[1]
@@ -4093,7 +4243,7 @@ static void SpriteCB_DigitalDisplay_Time(struct Sprite *sprite)
         break;
     case 2:
         sprite->x -= 4;
-        if (sprite->x <= 0x90)
+        if (sprite->x <= 144)
             sprite->sState++;
         break;
     case 3:
@@ -4234,8 +4384,6 @@ static void SpriteCB_DigitalDisplay_AButtonStop(struct Sprite *sprite)
     }
 }
 
-static const u16 *const sPokeballShiningPalTable[];
-
 static void SpriteCB_DigitalDisplay_PokeballShining(struct Sprite *sprite)
 {
     if (sprite->sCounter < 3)
@@ -4262,9 +4410,10 @@ static void SpriteCB_DigitalDisplay_PokeballShining(struct Sprite *sprite)
 
 static void SpriteCB_DigitalDisplay_RegBonus(struct Sprite *sprite)
 {
-    s16 letterXOffset[] = {0, -40, 0, 0, 48, 0, 24, 0};
-    s16 letterYOffset[] = {-32, 0, -32, -48, 0, -48, 0, -48};
-    s16 letterDelay[] = {16, 12, 16, 0, 0, 4, 8, 8};
+    // Elements in array correspond to R E G B O N U S
+    s16 letterXOffset[] = {  0, -40,   0,   0, 48,   0,  24,   0};
+    s16 letterYOffset[] = {-32,   0, -32, -48,  0, -48,   0, -48};
+    s16 letterDelay[]   = { 16,  12,  16,   0,  0,   4,   8,   8};
 
     switch (sprite->sState)
     {
@@ -4323,14 +4472,14 @@ static void SpriteCB_DigitalDisplay_AButtonStart(struct Sprite *sprite)
             // fallthrough
         case 1:
             sprite->sCounter += 2;
-            sprite->data[2] = sprite->sCounter + 0xb0;
+            sprite->data[2] = sprite->sCounter + 176;
             sprite->data[3] = DISPLAY_WIDTH - sprite->sCounter;
-            if (sprite->data[2] > 0xd0)
-                sprite->data[2] = 0xd0;
-            if (sprite->data[3] < 0xd0)
-                sprite->data[3] = 0xd0;
+            if (sprite->data[2] > 208)
+                sprite->data[2] = 208;
+            if (sprite->data[3] < 208)
+                sprite->data[3] = 208;
             sSlotMachine->win0h = (sprite->data[2] << 8) | sprite->data[3];
-            if (sprite->sCounter > 0x33)
+            if (sprite->sCounter > 51)
             {
                 sprite->sState++;
                 sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
@@ -4339,7 +4488,7 @@ static void SpriteCB_DigitalDisplay_AButtonStart(struct Sprite *sprite)
         case 2:
             if (sSlotMachine->bet == 0)
                 break;
-            AddDigitalDisplaySprite(5, SpriteCallbackDummy, 0xd0, 0x74, 0);
+            AddDigitalDisplaySprite(DIG_SPRITE_A_BUTTON, SpriteCallbackDummy, 208, 116, 0);
             sSlotMachine->win0h = WIN_RANGE(192, 224);
             sSlotMachine->win0v = WIN_RANGE(104, 128);
             sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_CLR;
@@ -4348,14 +4497,14 @@ static void SpriteCB_DigitalDisplay_AButtonStart(struct Sprite *sprite)
             // fallthrough
         case 3:
             sprite->sCounter += 2;
-            sprite->data[2] = sprite->sCounter + 0xc0;
+            sprite->data[2] = sprite->sCounter + 192;
             sprite->data[3] = DISPLAY_WIDTH - 16 - sprite->sCounter;
-            if (sprite->data[2] > 0xd0)
-                sprite->data[2] = 0xd0;
-            if (sprite->data[3] < 0xd0)
-                sprite->data[3] = 0xd0;
+            if (sprite->data[2] > 208)
+                sprite->data[2] = 208;
+            if (sprite->data[3] < 208)
+                sprite->data[3] = 208;
             sSlotMachine->win0h = (sprite->data[2] << 8) | sprite->data[3];
-            if (sprite->sCounter > 0x0f)
+            if (sprite->sCounter > 15)
             {
                 sprite->sState++;
                 sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
@@ -4372,8 +4521,6 @@ static void EndDigitalDisplayScene_StopReel(void)
 {
     REG_MOSAIC = 0;
 }
-
-static const u16 *const sDigitalDisplay_Pal;
 
 static void EndDigitalDisplayScene_Win(void)
 {
@@ -4394,10 +4541,6 @@ static void EndDigitalDisplayScene_InsertBet(void)
 
 #undef sWaitForAnim
 
-static const u32 sReelTimeGfx[];
-static const struct SpriteSheet sSlotMachineSpriteSheets[];
-static const struct SpritePalette sSlotMachineSpritePalettes[];
-
 static void LoadSlotMachineGfx(void)
 {
     LoadReelBackground();
@@ -4406,9 +4549,6 @@ static void LoadSlotMachineGfx(void)
     LoadSpriteSheets(sSlotMachineSpriteSheets);
     LoadSpritePalettes(sSlotMachineSpritePalettes);
 }
-
-static const u8 *const sReelBackground_Tilemap;
-static const struct SpriteSheet sReelBackgroundSpriteSheet;
 
 static void LoadReelBackground(void)
 {
@@ -4662,25 +4802,25 @@ static const u8 sBiasProbabilities_Regular[][NUM_SLOT_MACHINE_IDS] = {
 };
 
 static const u8 sReelTimeProbabilities_NormalGame[][17] = {
-    {243, 243, 243,  80,  80,  80,  80,  40,  40,  40,  40,  40,  40,   5,   5,   5,   5},
-    {  5,   5,   5, 150, 150, 150, 150, 130, 130, 130, 130, 130, 130, 100, 100, 100,   5},
-    {  4,   4,   4,  20,  20,  20,  20,  80,  80,  80,  80,  80,  80, 100, 100, 100,  40},
-    {  2,   2,   2,   3,   3,   3,   3,   3,   3,   3,   3,   3,   3,  45,  45,  45, 100},
-    {  1,   1,   1,   2,   2,   2,   2,   2,   2,   2,   2,   2,   2,   5,   5,   5, 100},
-    {  1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   6}
+    {243, 243, 243,  80,  80,  80,  80,  40,  40,  40,  40,  40,  40,   5,   5,   5,   5},  // 0 spins
+    {  5,   5,   5, 150, 150, 150, 150, 130, 130, 130, 130, 130, 130, 100, 100, 100,   5},  // 1 spin
+    {  4,   4,   4,  20,  20,  20,  20,  80,  80,  80,  80,  80,  80, 100, 100, 100,  40},  // 2 spins
+    {  2,   2,   2,   3,   3,   3,   3,   3,   3,   3,   3,   3,   3,  45,  45,  45, 100},  // 3 spins
+    {  1,   1,   1,   2,   2,   2,   2,   2,   2,   2,   2,   2,   2,   5,   5,   5, 100},  // 4 spins
+    {  1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   6}   // 5 spins
 };
 
 static const u8 sReelTimeProbabilities_LuckyGame[][17] = {
-    { 243, 243, 243, 200, 200, 200, 200, 160, 160, 160, 160, 160, 160,  70,  70,  70,   5},
-    {   5,   5,   5,  25,  25,  25,  25,   5,   5,   5,   5,   5,   5,   2,   2,   2,   6},
-    {   4,   4,   4,  25,  25,  25,  25,  30,  30,  30,  30,  30,  30,  40,  40,  40,  35},
-    {   2,   2,   2,   3,   3,   3,   3,  30,  30,  30,  30,  30,  30, 100, 100, 100,  50},
-    {   1,   1,   1,   2,   2,   2,   2,  30,  30,  30,  30,  30,  30,  40,  40,  40, 100},
-    {   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   4,   4,   4,  60}
+    { 243, 243, 243, 200, 200, 200, 200, 160, 160, 160, 160, 160, 160,  70,  70,  70,   5},  // 0 spins
+    {   5,   5,   5,  25,  25,  25,  25,   5,   5,   5,   5,   5,   5,   2,   2,   2,   6},  // 1 spin
+    {   4,   4,   4,  25,  25,  25,  25,  30,  30,  30,  30,  30,  30,  40,  40,  40,  35},  // 2 spins
+    {   2,   2,   2,   3,   3,   3,   3,  30,  30,  30,  30,  30,  30, 100, 100, 100,  50},  // 3 spins
+    {   1,   1,   1,   2,   2,   2,   2,  30,  30,  30,  30,  30,  30,  40,  40,  40, 100},  // 4 spins
+    {   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   4,   4,   4,  60}   // 5 spins
 };
 
 static const u16 sReelTimeExplodeProbability[] = {
-    0x80, 0xaf, 0xc8, 0xe1, 0x100
+    128, 175, 200, 225, 256
 };
 
 static const u16 sReelTimeSpeed_Probabilities[][2] = {
@@ -4788,41 +4928,41 @@ static const s16 sDigitalDisplay_SpriteCoords[][2] = {
 };
 
 static const SpriteCallback sDigitalDisplay_SpriteCallbacks[] = {
-    [DIG_DISPINFO_INSERT] = SpriteCB_DigitalDisplay_Static,
-    [DIG_DISPINFO_STOP_S] = SpriteCB_DigitalDisplay_Stop,
-    [DIG_DISPINFO_STOP_T] = SpriteCB_DigitalDisplay_Stop,
-    [DIG_DISPINFO_STOP_O] = SpriteCB_DigitalDisplay_Stop,
-    [DIG_DISPINFO_STOP_P] = SpriteCB_DigitalDisplay_Stop,
-    [DIG_DISPINFO_A_BUTTON_STOP] = SpriteCB_DigitalDisplay_AButtonStop,
+    [DIG_DISPINFO_INSERT]            = SpriteCB_DigitalDisplay_Static,
+    [DIG_DISPINFO_STOP_S]            = SpriteCB_DigitalDisplay_Stop,
+    [DIG_DISPINFO_STOP_T]            = SpriteCB_DigitalDisplay_Stop,
+    [DIG_DISPINFO_STOP_O]            = SpriteCB_DigitalDisplay_Stop,
+    [DIG_DISPINFO_STOP_P]            = SpriteCB_DigitalDisplay_Stop,
+    [DIG_DISPINFO_A_BUTTON_STOP]     = SpriteCB_DigitalDisplay_AButtonStop,
     [DIG_DISPINFO_POKE_BALL_ROCKING] = SpriteCB_DigitalDisplay_PokeballRocking,
-    [DIG_DISPINFO_WIN] = SpriteCB_DigitalDisplay_Static,
-    [DIG_DISPINFO_LOSE] = SpriteCB_DigitalDisplay_Static,
-    [DIG_DISPINFO_SMOKE_NW] = SpriteCB_DigitalDisplay_Smoke,
-    [DIG_DISPINFO_SMOKE_NE] = SpriteCB_DigitalDisplay_SmokeNE,
-    [DIG_DISPINFO_SMOKE_SW] = SpriteCB_DigitalDisplay_SmokeSW,
-    [DIG_DISPINFO_SMOKE_SE] = SpriteCB_DigitalDisplay_SmokeSE,
-    [DIG_DISPINFO_REEL] = SpriteCB_DigitalDisplay_Reel,
-    [DIG_DISPINFO_TIME] = SpriteCB_DigitalDisplay_Time,
-    [DIG_DISPINFO_NUMBER] = SpriteCB_DigitalDisplay_ReelTimeNumber,
-    [DIG_DISPINFO_DPAD] = SpriteCB_DigitalDisplay_Static,
+    [DIG_DISPINFO_WIN]               = SpriteCB_DigitalDisplay_Static,
+    [DIG_DISPINFO_LOSE]              = SpriteCB_DigitalDisplay_Static,
+    [DIG_DISPINFO_SMOKE_NW]          = SpriteCB_DigitalDisplay_Smoke,
+    [DIG_DISPINFO_SMOKE_NE]          = SpriteCB_DigitalDisplay_SmokeNE,
+    [DIG_DISPINFO_SMOKE_SW]          = SpriteCB_DigitalDisplay_SmokeSW,
+    [DIG_DISPINFO_SMOKE_SE]          = SpriteCB_DigitalDisplay_SmokeSE,
+    [DIG_DISPINFO_REEL]              = SpriteCB_DigitalDisplay_Reel,
+    [DIG_DISPINFO_TIME]              = SpriteCB_DigitalDisplay_Time,
+    [DIG_DISPINFO_NUMBER]            = SpriteCB_DigitalDisplay_ReelTimeNumber,
+    [DIG_DISPINFO_DPAD]              = SpriteCB_DigitalDisplay_Static,
     [DIG_DISPINFO_POKE_BALL_SHINING] = SpriteCB_DigitalDisplay_PokeballShining,
-    [DIG_DISPINFO_REG_R] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_E] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_G] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_BONUS_B] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_BONUS_O] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_BONUS_N] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_BONUS_U] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_REG_BONUS_S] = SpriteCB_DigitalDisplay_RegBonus,
-    [DIG_DISPINFO_BIG_B] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_I] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_G] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_BONUS_B] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_BONUS_O] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_BONUS_N] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_BONUS_U] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_BIG_BONUS_S] = SpriteCB_DigitalDisplay_BigBonus,
-    [DIG_DISPINFO_A_BUTTON_START] = SpriteCB_DigitalDisplay_AButtonStart
+    [DIG_DISPINFO_REG_R]             = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_E]             = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_G]             = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_BONUS_B]       = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_BONUS_O]       = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_BONUS_N]       = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_BONUS_U]       = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_REG_BONUS_S]       = SpriteCB_DigitalDisplay_RegBonus,
+    [DIG_DISPINFO_BIG_B]             = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_I]             = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_G]             = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_BONUS_B]       = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_BONUS_O]       = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_BONUS_N]       = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_BONUS_U]       = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_BIG_BONUS_S]       = SpriteCB_DigitalDisplay_BigBonus,
+    [DIG_DISPINFO_A_BUTTON_START]    = SpriteCB_DigitalDisplay_AButtonStart
 };
 
 static const struct DigitalDisplaySprite sDigitalDisplay_InsertBet[] = {
@@ -4892,12 +5032,12 @@ static const struct DigitalDisplaySprite sDigitalDisplay_BonusRegular[] = {
 
 static const struct DigitalDisplaySprite *const sDigitalDisplayScenes[] = {
     [DIG_DISPLAY_INSERT_BET] = sDigitalDisplay_InsertBet,
-    [DIG_DISPLAY_STOP_REEL] = sDigitalDisplay_StopReel,
-    [DIG_DISPLAY_WIN] = sDigitalDisplay_Win,
-    [DIG_DISPLAY_LOSE] = sDigitalDisplay_Lose,
-    [DIG_DISPLAY_REEL_TIME] = sDigitalDisplay_ReelTime,
-    [DIG_DISPLAY_BONUS_REG] = sDigitalDisplay_BonusRegular,
-    [DIG_DISPLAY_BONUS_BIG] = sDigitalDisplay_BonusBig
+    [DIG_DISPLAY_STOP_REEL]  = sDigitalDisplay_StopReel,
+    [DIG_DISPLAY_WIN]        = sDigitalDisplay_Win,
+    [DIG_DISPLAY_LOSE]       = sDigitalDisplay_Lose,
+    [DIG_DISPLAY_REEL_TIME]  = sDigitalDisplay_ReelTime,
+    [DIG_DISPLAY_BONUS_REG]  = sDigitalDisplay_BonusRegular,
+    [DIG_DISPLAY_BONUS_BIG]  = sDigitalDisplay_BonusBig
 };
 
 static void (*const sDigitalDisplaySceneExitCallbacks[])(void) = {
@@ -4911,132 +5051,140 @@ static void (*const sDigitalDisplaySceneExitCallbacks[])(void) = {
 };
 
 
-static const struct OamData sOam_8x8 = {
-    .y = 0x0,
+static const struct OamData sOam_8x8 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(8x8),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(8x8),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_8x16 = {
-    .y = 0x0,
+static const struct OamData sOam_8x16 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(8x16),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(8x16),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_16x16 = {
-    .y = 0x0,
+static const struct OamData sOam_16x16 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(16x16),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(16x16),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_16x32 = {
-    .y = 0x0,
+static const struct OamData sOam_16x32 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(16x32),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(16x32),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_32x32 = {
-    .y = 0x0,
+static const struct OamData sOam_32x32 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(32x32),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(32x32),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_32x64 = {
-    .y = 0x0,
+static const struct OamData sOam_32x64 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(32x64),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(32x64),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_64x32 = {
-    .y = 0x0,
+static const struct OamData sOam_64x32 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(64x32),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(64x32),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
-static const struct OamData sOam_64x64 = {
-    .y = 0x0,
+static const struct OamData sOam_64x64 =
+{
+    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(64x64),
-    .x = 0x0,
+    .x = 0,
     .matrixNum = 0,
     .size = SPRITE_SIZE(64x64),
-    .tileNum = 0x0,
+    .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0
+    .affineParam = 0,
 };
 
 static const struct SpriteFrameImage sImageTable_ReelTimePikachu[] = {
@@ -5059,13 +5207,14 @@ static const struct SpriteFrameImage sImageTable_BrokenReelTimeMachine[] = {
     {sReelTimeGfxPtr + 0x3000, 0x600}
 };
 
-static const struct SpriteFrameImage sImageTable_ReelTimeNumbers[] = {
-    {gSlotMachineReelTimeNumber0, 0x80},
-    {gSlotMachineReelTimeNumber1, 0x80},
-    {gSlotMachineReelTimeNumber2, 0x80},
-    {gSlotMachineReelTimeNumber3, 0x80},
-    {gSlotMachineReelTimeNumber4, 0x80},
-    {gSlotMachineReelTimeNumber5, 0x80}
+static const struct SpriteFrameImage sImageTable_ReelTimeNumbers[] =
+{
+    { gSlotMachineReelTimeNumber0, 0x80 },
+    { gSlotMachineReelTimeNumber1, 0x80 },
+    { gSlotMachineReelTimeNumber2, 0x80 },
+    { gSlotMachineReelTimeNumber3, 0x80 },
+    { gSlotMachineReelTimeNumber4, 0x80 },
+    { gSlotMachineReelTimeNumber5, 0x80 },
 };
 
 static const struct SpriteFrameImage sImageTable_ReelTimeShadow[] = {
@@ -5171,105 +5320,124 @@ static const union AnimCmd sAnim_SingleFrame[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeDuck[] = {
+static const union AnimCmd sAnim_ReelTimeDuck[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_ReelTimePikachu_Still[] = {
+static const union AnimCmd sAnim_ReelTimePikachu_Still[] =
+{
     ANIMCMD_FRAME(0, 16),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimePikachu_ChargingSlow[] = {
+static const union AnimCmd sAnim_ReelTimePikachu_ChargingSlow[] =
+{
     ANIMCMD_FRAME(1, 16),
     ANIMCMD_FRAME(0, 16),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_ReelTimePikachu_ChargingMedium[] = {
+static const union AnimCmd sAnim_ReelTimePikachu_ChargingMedium[] =
+{
     ANIMCMD_FRAME(1, 8),
     ANIMCMD_FRAME(0, 8),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_ReelTimePikachu_ChargingFast[] = {
+static const union AnimCmd sAnim_ReelTimePikachu_ChargingFast[] =
+{
     ANIMCMD_FRAME(1, 4),
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_ReelTimePikachu_Cheering[] = {
+static const union AnimCmd sAnim_ReelTimePikachu_Cheering[] =
+{
     ANIMCMD_FRAME(2, 32),
     ANIMCMD_FRAME(3, 32),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_ReelTimePikachu_FellOver[] = {
+static const union AnimCmd sAnim_ReelTimePikachu_FellOver[] =
+{
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeNumber_0[] = {
+static const union AnimCmd sAnim_ReelTimeNumber_0[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeNumber_1[] = {
+static const union AnimCmd sAnim_ReelTimeNumber_1[] =
+{
     ANIMCMD_FRAME(1, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeNumber_2[] = {
+static const union AnimCmd sAnim_ReelTimeNumber_2[] =
+{
     ANIMCMD_FRAME(2, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeNumber_3[] = {
+static const union AnimCmd sAnim_ReelTimeNumber_3[] =
+{
     ANIMCMD_FRAME(3, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeNumber_4[] = {
+static const union AnimCmd sAnim_ReelTimeNumber_4[] =
+{
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeNumber_5[] = {
+static const union AnimCmd sAnim_ReelTimeNumber_5[] =
+{
     ANIMCMD_FRAME(5, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_ReelTimeBolt[] = {
+static const union AnimCmd sAnim_ReelTimeBolt[] =
+{
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_FRAME(1, 4),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_ReelTimeExplosion[] = {
+static const union AnimCmd sAnim_ReelTimeExplosion[] =
+{
     ANIMCMD_FRAME(0, 16),
     ANIMCMD_FRAME(1, 16),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_AButton_Flashing[] = {
+static const union AnimCmd sAnim_DigitalDisplay_AButton_Flashing[] =
+{
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_FRAME(1, 30),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_AButton_Static[] = {
+static const union AnimCmd sAnim_DigitalDisplay_AButton_Static[] =
+{
     ANIMCMD_FRAME(1, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_DPad_Flashing[] = {
+static const union AnimCmd sAnim_DigitalDisplay_DPad_Flashing[] =
+{
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_FRAME(1, 30),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Pokeball_Rocking[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Pokeball_Rocking[] =
+{
     ANIMCMD_FRAME(0, 16),
     ANIMCMD_FRAME(1, 16),
     ANIMCMD_FRAME(0, 16),
@@ -5277,45 +5445,54 @@ static const union AnimCmd sAnim_DigitalDisplay_Pokeball_Rocking[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Pokeball_Static[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Pokeball_Static[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Number_1[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Number_1[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Number_2[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Number_2[] =
+{
     ANIMCMD_FRAME(1, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Number_3[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Number_3[] =
+{
     ANIMCMD_FRAME(2, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Number_4[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Number_4[] =
+{
     ANIMCMD_FRAME(3, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_DigitalDisplay_Number_5[] = {
+static const union AnimCmd sAnim_DigitalDisplay_Number_5[] =
+{
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_SingleFrame[] = {
+static const union AnimCmd *const sAnims_SingleFrame[] =
+{
     sAnim_SingleFrame
 };
 
-static const union AnimCmd *const sAnims_ReelTimeDuck[] = {
+static const union AnimCmd *const sAnims_ReelTimeDuck[] =
+{
     sAnim_ReelTimeDuck
 };
 
-static const union AnimCmd *const sAnims_ReelTimePikachu[] = {
+static const union AnimCmd *const sAnims_ReelTimePikachu[] =
+{
     sAnim_ReelTimePikachu_Still,
     sAnim_ReelTimePikachu_ChargingSlow,
     sAnim_ReelTimePikachu_ChargingMedium,
@@ -5324,7 +5501,8 @@ static const union AnimCmd *const sAnims_ReelTimePikachu[] = {
     sAnim_ReelTimePikachu_FellOver
 };
 
-static const union AnimCmd *const sAnims_ReelTimeNumbers[] = {
+static const union AnimCmd *const sAnims_ReelTimeNumbers[] =
+{
     sAnim_ReelTimeNumber_0,
     sAnim_ReelTimeNumber_1,
     sAnim_ReelTimeNumber_2,
@@ -5333,29 +5511,35 @@ static const union AnimCmd *const sAnims_ReelTimeNumbers[] = {
     sAnim_ReelTimeNumber_5
 };
 
-static const union AnimCmd *const sAnims_ReelTimeBolt[] = {
+static const union AnimCmd *const sAnims_ReelTimeBolt[] =
+{
     sAnim_ReelTimeBolt
 };
 
-static const union AnimCmd *const sAnims_ReelTimeExplosion[] = {
+static const union AnimCmd *const sAnims_ReelTimeExplosion[] =
+{
     sAnim_ReelTimeExplosion
 };
 
-static const union AnimCmd *const sAnims_DigitalDisplay_AButton[] = {
+static const union AnimCmd *const sAnims_DigitalDisplay_AButton[] =
+{
     sAnim_DigitalDisplay_AButton_Flashing,
     sAnim_DigitalDisplay_AButton_Static
 };
 
-static const union AnimCmd *const sAnims_DigitalDisplay_DPad[] = {
+static const union AnimCmd *const sAnims_DigitalDisplay_DPad[] =
+{
     sAnim_DigitalDisplay_DPad_Flashing
 };
 
-static const union AnimCmd *const sAnims_DigitalDisplay_Pokeball[] = {
+static const union AnimCmd *const sAnims_DigitalDisplay_Pokeball[] =
+{
     sAnim_DigitalDisplay_Pokeball_Rocking,
     sAnim_DigitalDisplay_Pokeball_Static
 };
 
-static const union AnimCmd *const sAnims_DigitalDisplay_Number[] = {
+static const union AnimCmd *const sAnims_DigitalDisplay_Number[] =
+{
     sAnim_DigitalDisplay_Number_1,
     sAnim_DigitalDisplay_Number_2,
     sAnim_DigitalDisplay_Number_3,
@@ -5363,153 +5547,367 @@ static const union AnimCmd *const sAnims_DigitalDisplay_Number[] = {
     sAnim_DigitalDisplay_Number_5
 };
 
-static const union AffineAnimCmd sAffineAnim_ReelTimeSmoke[] = {
-    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
+static const union AffineAnimCmd sAffineAnim_ReelTimeSmoke[] =
+{
+    AFFINEANIMCMD_FRAME(16, 16, 0, 0),
     AFFINEANIMCMD_LOOP(0),
-    AFFINEANIMCMD_FRAME(0x1, 0x1, 0, 1),
-    AFFINEANIMCMD_LOOP(255),
+    AFFINEANIMCMD_FRAME(1, 1, 0, 1),
+    AFFINEANIMCMD_LOOP(0xFF),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_ReelTimeSmoke[] = {
+static const union AffineAnimCmd *const sAffineAnims_ReelTimeSmoke[] =
+{
     sAffineAnim_ReelTimeSmoke
 };
 
-static const union AffineAnimCmd sAffineAnim_PikaPowerBolt[] = {
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 8, 32),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 6, 32),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 16),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 12, 2),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, -12, 4),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 12, 2),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 12, 2),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, -12, 4),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 12, 2),
+static const union AffineAnimCmd sAffineAnim_PikaPowerBolt[] =
+{
+    AFFINEANIMCMD_FRAME(0, 0, 8, 32),
+    AFFINEANIMCMD_FRAME(0, 0, 6, 32),
+    AFFINEANIMCMD_FRAME(0, 0, 4, 16),
+    AFFINEANIMCMD_FRAME(0, 0, 12, 2),
+    AFFINEANIMCMD_FRAME(0, 0, -12, 4),
+    AFFINEANIMCMD_FRAME(0, 0, 12, 2),
+    AFFINEANIMCMD_FRAME(0, 0, 12, 2),
+    AFFINEANIMCMD_FRAME(0, 0, -12, 4),
+    AFFINEANIMCMD_FRAME(0, 0, 12, 2),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_PikaPowerBolt[] = {
+static const union AffineAnimCmd *const sAffineAnims_PikaPowerBolt[] =
+{
     sAffineAnim_PikaPowerBolt
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelSymbol = {
-    GFXTAG_SYMBOLS_START, PALTAG_REEL, &sOam_32x32, sAnims_SingleFrame, NULL, gDummySpriteAffineAnimTable, SpriteCB_ReelSymbol
+static const struct SpriteTemplate sSpriteTemplate_ReelSymbol =
+{
+    .tileTag = GFXTAG_SYMBOLS_START,
+    .paletteTag = PALTAG_REEL,
+    .oam = &sOam_32x32,
+    .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelSymbol
 };
 
-static const struct SpriteTemplate sSpriteTemplate_CoinNumber = {
-    GFXTAG_NUMBERS_START, PALTAG_MISC, &sOam_8x16, sAnims_SingleFrame, NULL, gDummySpriteAffineAnimTable, SpriteCB_CoinNumber
+static const struct SpriteTemplate sSpriteTemplate_CoinNumber =
+{
+    .tileTag = GFXTAG_NUMBERS_START,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_8x16,
+    .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_CoinNumber
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelBackground = {
-    GFXTAG_REEL_BG, PALTAG_REEL, &sOam_64x64, sAnims_SingleFrame, NULL, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_ReelBackground =
+{
+    .tileTag = GFXTAG_REEL_BG,
+    .paletteTag = PALTAG_REEL,
+    .oam = &sOam_64x64,
+    .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachu = {
-    TAG_NONE, PALTAG_REEL_TIME_PIKACHU, &sOam_64x64, sAnims_ReelTimePikachu, sImageTable_ReelTimePikachu, gDummySpriteAffineAnimTable, SpriteCB_ReelTimePikachu
+static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachu =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_REEL_TIME_PIKACHU,
+    .oam = &sOam_64x64,
+    .anims = sAnims_ReelTimePikachu,
+    .images = sImageTable_ReelTimePikachu,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelTimePikachu
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachineAntennae = {
-    TAG_NONE, PALTAG_REEL_TIME_MISC, &sOam_8x16, sAnims_SingleFrame, sImageTable_ReelTimeMachineAntennae, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachineAntennae =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_REEL_TIME_MISC,
+    .oam = &sOam_8x16,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_ReelTimeMachineAntennae,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachine = {
-    TAG_NONE, PALTAG_REEL_TIME_MACHINE, &sOam_8x16, sAnims_SingleFrame, sImageTable_ReelTimeMachine, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachine =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_REEL_TIME_MACHINE,
+    .oam = &sOam_8x16,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_ReelTimeMachine,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_BrokenReelTimeMachine = {
-    TAG_NONE, PALTAG_REEL_TIME_MACHINE, &sOam_8x16, sAnims_SingleFrame, sImageTable_BrokenReelTimeMachine, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_BrokenReelTimeMachine =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_REEL_TIME_MACHINE,
+    .oam = &sOam_8x16,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_BrokenReelTimeMachine,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers = {
-    TAG_NONE, PALTAG_MISC, &sOam_16x16, sAnims_ReelTimeNumbers, sImageTable_ReelTimeNumbers, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeNumbers
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_16x16,
+    .anims = sAnims_ReelTimeNumbers,
+    .images = sImageTable_ReelTimeNumbers,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelTimeNumbers
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeShadow = {
-    TAG_NONE, PALTAG_MISC, &sOam_16x16, sAnims_SingleFrame, sImageTable_ReelTimeShadow, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeShadow =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_16x16,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_ReelTimeShadow,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumberGap = {
-    TAG_NONE, PALTAG_MISC, &sOam_16x16, sAnims_SingleFrame, sImageTable_ReelTimeNumberGap, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumberGap =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_16x16,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_ReelTimeNumberGap,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt = {
-    TAG_NONE, PALTAG_MISC, &sOam_16x32, sAnims_ReelTimeBolt, sImageTable_ReelTimeBolt, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeBolt
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_16x32,
+    .anims = sAnims_ReelTimeBolt,
+    .images = sImageTable_ReelTimeBolt,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelTimeBolt
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachuAura = {
-    TAG_NONE, PALTAG_PIKA_AURA, &sOam_32x64, sAnims_SingleFrame, sImageTable_ReelTimePikachuAura, gDummySpriteAffineAnimTable, SpriteCB_ReelTimePikachuAura
+static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachuAura =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_PIKA_AURA,
+    .oam = &sOam_32x64,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_ReelTimePikachuAura,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelTimePikachuAura
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeExplosion = {
-    TAG_NONE, PALTAG_EXPLOSION, &sOam_32x32, sAnims_ReelTimeExplosion, sImageTable_ReelTimeExplosion, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeExplosion
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeExplosion =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_EXPLOSION,
+    .oam = &sOam_32x32,
+    .anims = sAnims_ReelTimeExplosion,
+    .images = sImageTable_ReelTimeExplosion,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelTimeExplosion
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeDuck = {
-    TAG_NONE, PALTAG_MISC, &sOam_8x8, sAnims_ReelTimeDuck, sImageTable_ReelTimeDuck, gDummySpriteAffineAnimTable, SpriteCB_ReelTimeDuck
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeDuck =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_8x8,
+    .anims = sAnims_ReelTimeDuck,
+    .images = sImageTable_ReelTimeDuck,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ReelTimeDuck
 };
 
-static const struct SpriteTemplate sSpriteTemplate_ReelTimeSmoke = {
-    TAG_NONE, PALTAG_MISC, &sOam_16x16, sAnims_SingleFrame, sImageTable_ReelTimeSmoke, sAffineAnims_ReelTimeSmoke, SpriteCB_ReelTimeSmoke
+static const struct SpriteTemplate sSpriteTemplate_ReelTimeSmoke =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_16x16,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_ReelTimeSmoke,
+    .affineAnims = sAffineAnims_ReelTimeSmoke,
+    .callback = SpriteCB_ReelTimeSmoke
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reel = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Reel, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reel =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Reel,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Time = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Time, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Time =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Time,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Insert = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Insert, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Insert =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Insert,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Stop = {
-    GFXTAG_STOP, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Stop, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Stop =
+{
+    .tileTag = GFXTAG_STOP,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Stop,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Win = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_64x32, sAnims_SingleFrame, sImageTable_DigitalDisplay_Win, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Win =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_64x32,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Win,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Lose = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_64x32, sAnims_SingleFrame, sImageTable_DigitalDisplay_Lose, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Lose =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_64x32,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Lose,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Bonus = {
-    GFXTAG_BONUS, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Bonus, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Bonus =
+{
+    .tileTag = GFXTAG_BONUS,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Bonus,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Big = {
-    GFXTAG_BIG, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Big, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Big =
+{
+    .tileTag = GFXTAG_BIG,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Big,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reg = {
-    GFXTAG_REG, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Reg, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reg =
+{
+    .tileTag = GFXTAG_REG,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Reg,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_AButton = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_32x32, sAnims_DigitalDisplay_AButton, sImageTable_DigitalDisplay_AButton, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_AButton =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_32x32,
+    .anims = sAnims_DigitalDisplay_AButton,
+    .images = sImageTable_DigitalDisplay_AButton,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Smoke = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_SingleFrame, sImageTable_DigitalDisplay_Smoke, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Smoke =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_DigitalDisplay_Smoke,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Number = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_16x16, sAnims_DigitalDisplay_Number, sImageTable_DigitalDisplay_Number, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Number =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_16x16,
+    .anims = sAnims_DigitalDisplay_Number,
+    .images = sImageTable_DigitalDisplay_Number,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Pokeball = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_DigitalDisplay_Pokeball, sImageTable_DigitalDisplay_Pokeball, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Pokeball =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_DigitalDisplay_Pokeball,
+    .images = sImageTable_DigitalDisplay_Pokeball,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_DPad = {
-    TAG_NONE, PALTAG_DIG_DISPLAY, &sOam_8x8, sAnims_DigitalDisplay_DPad, sImageTable_DigitalDisplay_DPad, gDummySpriteAffineAnimTable, SpriteCallbackDummy
+static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_DPad =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_DIG_DISPLAY,
+    .oam = &sOam_8x8,
+    .anims = sAnims_DigitalDisplay_DPad,
+    .images = sImageTable_DigitalDisplay_DPad,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
-static const struct SpriteTemplate sSpriteTemplate_PikaPowerBolt = {
-    TAG_NONE, PALTAG_MISC, &sOam_8x8, sAnims_SingleFrame, sImageTable_PikaPowerBolt, sAffineAnims_PikaPowerBolt, SpriteCB_PikaPowerBolt
+static const struct SpriteTemplate sSpriteTemplate_PikaPowerBolt =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = PALTAG_MISC,
+    .oam = &sOam_8x8,
+    .anims = sAnims_SingleFrame,
+    .images = sImageTable_PikaPowerBolt,
+    .affineAnims = sAffineAnims_PikaPowerBolt,
+    .callback = SpriteCB_PikaPowerBolt
 };
 
 static const struct Subsprite sSubsprites_ReelBackground[] =
@@ -6682,87 +7080,91 @@ static const struct SubspriteTable sSubspriteTable_DigitalDisplay_RegG[] =
     {ARRAY_COUNT(sSubsprites_DigitalDisplay_RegG), sSubsprites_DigitalDisplay_RegG}
 };
 
-static const struct SpriteTemplate *const sSpriteTemplates_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES] = {
-    [DIG_SPRITE_REEL] = &sSpriteTemplate_DigitalDisplay_Reel,
-    [DIG_SPRITE_TIME] = &sSpriteTemplate_DigitalDisplay_Time,
-    [DIG_SPRITE_INSERT] = &sSpriteTemplate_DigitalDisplay_Insert,
-    [DIG_SPRITE_WIN] = &sSpriteTemplate_DigitalDisplay_Win,
-    [DIG_SPRITE_LOSE] = &sSpriteTemplate_DigitalDisplay_Lose,
-    [DIG_SPRITE_A_BUTTON] = &sSpriteTemplate_DigitalDisplay_AButton,
-    [DIG_SPRITE_SMOKE] = &sSpriteTemplate_DigitalDisplay_Smoke,
-    [DIG_SPRITE_NUMBER] = &sSpriteTemplate_DigitalDisplay_Number,
+static const struct SpriteTemplate *const sSpriteTemplates_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES] =
+{
+    [DIG_SPRITE_REEL]      = &sSpriteTemplate_DigitalDisplay_Reel,
+    [DIG_SPRITE_TIME]      = &sSpriteTemplate_DigitalDisplay_Time,
+    [DIG_SPRITE_INSERT]    = &sSpriteTemplate_DigitalDisplay_Insert,
+    [DIG_SPRITE_WIN]       = &sSpriteTemplate_DigitalDisplay_Win,
+    [DIG_SPRITE_LOSE]      = &sSpriteTemplate_DigitalDisplay_Lose,
+    [DIG_SPRITE_A_BUTTON]  = &sSpriteTemplate_DigitalDisplay_AButton,
+    [DIG_SPRITE_SMOKE]     = &sSpriteTemplate_DigitalDisplay_Smoke,
+    [DIG_SPRITE_NUMBER]    = &sSpriteTemplate_DigitalDisplay_Number,
     [DIG_SPRITE_POKE_BALL] = &sSpriteTemplate_DigitalDisplay_Pokeball,
-    [DIG_SPRITE_D_PAD] = &sSpriteTemplate_DigitalDisplay_DPad,
-    [DIG_SPRITE_STOP_S] = &sSpriteTemplate_DigitalDisplay_Stop,
-    [DIG_SPRITE_STOP_T] = &sSpriteTemplate_DigitalDisplay_Stop,
-    [DIG_SPRITE_STOP_O] = &sSpriteTemplate_DigitalDisplay_Stop,
-    [DIG_SPRITE_STOP_P] = &sSpriteTemplate_DigitalDisplay_Stop,
-    [DIG_SPRITE_BONUS_B] = &sSpriteTemplate_DigitalDisplay_Bonus,
-    [DIG_SPRITE_BONUS_O] = &sSpriteTemplate_DigitalDisplay_Bonus,
-    [DIG_SPRITE_BONUS_N] = &sSpriteTemplate_DigitalDisplay_Bonus,
-    [DIG_SPRITE_BONUS_U] = &sSpriteTemplate_DigitalDisplay_Bonus,
-    [DIG_SPRITE_BONUS_S] = &sSpriteTemplate_DigitalDisplay_Bonus,
-    [DIG_SPRITE_BIG_B] = &sSpriteTemplate_DigitalDisplay_Big,
-    [DIG_SPRITE_BIG_I] = &sSpriteTemplate_DigitalDisplay_Big,
-    [DIG_SPRITE_BIG_G] = &sSpriteTemplate_DigitalDisplay_Big,
-    [DIG_SPRITE_REG_R] = &sSpriteTemplate_DigitalDisplay_Reg,
-    [DIG_SPRITE_REG_E] = &sSpriteTemplate_DigitalDisplay_Reg,
-    [DIG_SPRITE_REG_G] = &sSpriteTemplate_DigitalDisplay_Reg,
-    [DIG_SPRITE_EMPTY] = &gDummySpriteTemplate
+    [DIG_SPRITE_D_PAD]     = &sSpriteTemplate_DigitalDisplay_DPad,
+    [DIG_SPRITE_STOP_S]    = &sSpriteTemplate_DigitalDisplay_Stop,
+    [DIG_SPRITE_STOP_T]    = &sSpriteTemplate_DigitalDisplay_Stop,
+    [DIG_SPRITE_STOP_O]    = &sSpriteTemplate_DigitalDisplay_Stop,
+    [DIG_SPRITE_STOP_P]    = &sSpriteTemplate_DigitalDisplay_Stop,
+    [DIG_SPRITE_BONUS_B]   = &sSpriteTemplate_DigitalDisplay_Bonus,
+    [DIG_SPRITE_BONUS_O]   = &sSpriteTemplate_DigitalDisplay_Bonus,
+    [DIG_SPRITE_BONUS_N]   = &sSpriteTemplate_DigitalDisplay_Bonus,
+    [DIG_SPRITE_BONUS_U]   = &sSpriteTemplate_DigitalDisplay_Bonus,
+    [DIG_SPRITE_BONUS_S]   = &sSpriteTemplate_DigitalDisplay_Bonus,
+    [DIG_SPRITE_BIG_B]     = &sSpriteTemplate_DigitalDisplay_Big,
+    [DIG_SPRITE_BIG_I]     = &sSpriteTemplate_DigitalDisplay_Big,
+    [DIG_SPRITE_BIG_G]     = &sSpriteTemplate_DigitalDisplay_Big,
+    [DIG_SPRITE_REG_R]     = &sSpriteTemplate_DigitalDisplay_Reg,
+    [DIG_SPRITE_REG_E]     = &sSpriteTemplate_DigitalDisplay_Reg,
+    [DIG_SPRITE_REG_G]     = &sSpriteTemplate_DigitalDisplay_Reg,
+    [DIG_SPRITE_EMPTY]     = &gDummySpriteTemplate
 };
 
-static const struct SubspriteTable *const sSubspriteTables_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES] = {
-    [DIG_SPRITE_REEL] = sSubspriteTable_DigitalDisplay_Reel,
-    [DIG_SPRITE_TIME] = sSubspriteTable_DigitalDisplay_Time,
-    [DIG_SPRITE_INSERT] = sSubspriteTable_DigitalDisplay_Insert,
-    [DIG_SPRITE_WIN] = sSubspriteTable_DigitalDisplay_Win,
-    [DIG_SPRITE_LOSE] = NULL,
-    [DIG_SPRITE_A_BUTTON] = NULL,
-    [DIG_SPRITE_SMOKE] = sSubspriteTable_DigitalDisplay_Smoke,
-    [DIG_SPRITE_NUMBER] = NULL,
+static const struct SubspriteTable *const sSubspriteTables_DigitalDisplay[NUM_DIG_DISPLAY_SPRITES] =
+{
+    [DIG_SPRITE_REEL]      = sSubspriteTable_DigitalDisplay_Reel,
+    [DIG_SPRITE_TIME]      = sSubspriteTable_DigitalDisplay_Time,
+    [DIG_SPRITE_INSERT]    = sSubspriteTable_DigitalDisplay_Insert,
+    [DIG_SPRITE_WIN]       = sSubspriteTable_DigitalDisplay_Win,
+    [DIG_SPRITE_LOSE]      = NULL,
+    [DIG_SPRITE_A_BUTTON]  = NULL,
+    [DIG_SPRITE_SMOKE]     = sSubspriteTable_DigitalDisplay_Smoke,
+    [DIG_SPRITE_NUMBER]    = NULL,
     [DIG_SPRITE_POKE_BALL] = sSubspriteTable_DigitalDisplay_Pokeball,
-    [DIG_SPRITE_D_PAD] = sSubspriteTable_DigitalDisplay_DPad,
-    [DIG_SPRITE_STOP_S] = sSubspriteTable_DigitalDisplay_StopS,
-    [DIG_SPRITE_STOP_T] = sSubspriteTable_DigitalDisplay_StopT,
-    [DIG_SPRITE_STOP_O] = sSubspriteTable_DigitalDisplay_StopO,
-    [DIG_SPRITE_STOP_P] = sSubspriteTable_DigitalDisplay_StopP,
-    [DIG_SPRITE_BONUS_B] = sSubspriteTable_DigitalDisplay_BonusB,
-    [DIG_SPRITE_BONUS_O] = sSubspriteTable_DigitalDisplay_BonusO,
-    [DIG_SPRITE_BONUS_N] = sSubspriteTable_DigitalDisplay_BonusN,
-    [DIG_SPRITE_BONUS_U] = sSubspriteTable_DigitalDisplay_BonusU,
-    [DIG_SPRITE_BONUS_S] = sSubspriteTable_DigitalDisplay_BonusS,
-    [DIG_SPRITE_BIG_B] = sSubspriteTable_DigitalDisplay_BigB,
-    [DIG_SPRITE_BIG_I] = sSubspriteTable_DigitalDisplay_BigI,
-    [DIG_SPRITE_BIG_G] = sSubspriteTable_DigitalDisplay_BigG,
-    [DIG_SPRITE_REG_R] = sSubspriteTable_DigitalDisplay_RegR,
-    [DIG_SPRITE_REG_E] = sSubspriteTable_DigitalDisplay_RegE,
-    [DIG_SPRITE_REG_G] = sSubspriteTable_DigitalDisplay_RegG,
-    [DIG_SPRITE_EMPTY] = NULL
+    [DIG_SPRITE_D_PAD]     = sSubspriteTable_DigitalDisplay_DPad,
+    [DIG_SPRITE_STOP_S]    = sSubspriteTable_DigitalDisplay_StopS,
+    [DIG_SPRITE_STOP_T]    = sSubspriteTable_DigitalDisplay_StopT,
+    [DIG_SPRITE_STOP_O]    = sSubspriteTable_DigitalDisplay_StopO,
+    [DIG_SPRITE_STOP_P]    = sSubspriteTable_DigitalDisplay_StopP,
+    [DIG_SPRITE_BONUS_B]   = sSubspriteTable_DigitalDisplay_BonusB,
+    [DIG_SPRITE_BONUS_O]   = sSubspriteTable_DigitalDisplay_BonusO,
+    [DIG_SPRITE_BONUS_N]   = sSubspriteTable_DigitalDisplay_BonusN,
+    [DIG_SPRITE_BONUS_U]   = sSubspriteTable_DigitalDisplay_BonusU,
+    [DIG_SPRITE_BONUS_S]   = sSubspriteTable_DigitalDisplay_BonusS,
+    [DIG_SPRITE_BIG_B]     = sSubspriteTable_DigitalDisplay_BigB,
+    [DIG_SPRITE_BIG_I]     = sSubspriteTable_DigitalDisplay_BigI,
+    [DIG_SPRITE_BIG_G]     = sSubspriteTable_DigitalDisplay_BigG,
+    [DIG_SPRITE_REG_R]     = sSubspriteTable_DigitalDisplay_RegR,
+    [DIG_SPRITE_REG_E]     = sSubspriteTable_DigitalDisplay_RegE,
+    [DIG_SPRITE_REG_G]     = sSubspriteTable_DigitalDisplay_RegG,
+    [DIG_SPRITE_EMPTY]     = NULL
 };
 
-static const struct SpriteSheet sSlotMachineSpriteSheets[] = {
-    {gSlotMachineReelSymbol1Tiles, 0x200, GFXTAG_7_RED},
-    {gSlotMachineReelSymbol2Tiles, 0x200, GFXTAG_7_BLUE},
-    {gSlotMachineReelSymbol3Tiles, 0x200, GFXTAG_AZURILL},
-    {gSlotMachineReelSymbol4Tiles, 0x200, GFXTAG_LOTAD},
-    {gSlotMachineReelSymbol5Tiles, 0x200, GFXTAG_CHERRY},
-    {gSlotMachineReelSymbol6Tiles, 0x200, GFXTAG_POWER},
-    {gSlotMachineReelSymbol7Tiles, 0x200, GFXTAG_REPLAY},
-    {gSlotMachineNumber0Tiles, 0x40, GFXTAG_NUM_0},
-    {gSlotMachineNumber1Tiles, 0x40, GFXTAG_NUM_1},
-    {gSlotMachineNumber2Tiles, 0x40, GFXTAG_NUM_2},
-    {gSlotMachineNumber3Tiles, 0x40, GFXTAG_NUM_3},
-    {gSlotMachineNumber4Tiles, 0x40, GFXTAG_NUM_4},
-    {gSlotMachineNumber5Tiles, 0x40, GFXTAG_NUM_5},
-    {gSlotMachineNumber6Tiles, 0x40, GFXTAG_NUM_6},
-    {gSlotMachineNumber7Tiles, 0x40, GFXTAG_NUM_7},
-    {gSlotMachineNumber8Tiles, 0x40, GFXTAG_NUM_8},
-    {gSlotMachineNumber9Tiles, 0x40, GFXTAG_NUM_9},
-    {eSlotMachineGfxBuffer + 0x0A00, 0x200, GFXTAG_STOP},
-    {eSlotMachineGfxBuffer + 0x1400, 0x200, GFXTAG_BONUS},
-    {eSlotMachineGfxBuffer + 0x1600, 0x300, GFXTAG_BIG},
-    {eSlotMachineGfxBuffer + 0x1900, 0x300, GFXTAG_REG},
-    {}
+static const struct SpriteSheet sSlotMachineSpriteSheets[] =
+{
+    { .data = gSlotMachineReelSymbol1Tiles, .size = 0x200, .tag = GFXTAG_7_RED },
+    { .data = gSlotMachineReelSymbol2Tiles, .size = 0x200, .tag = GFXTAG_7_BLUE },
+    { .data = gSlotMachineReelSymbol3Tiles, .size = 0x200, .tag = GFXTAG_AZURILL },
+    { .data = gSlotMachineReelSymbol4Tiles, .size = 0x200, .tag = GFXTAG_LOTAD },
+    { .data = gSlotMachineReelSymbol5Tiles, .size = 0x200, .tag = GFXTAG_CHERRY },
+    { .data = gSlotMachineReelSymbol6Tiles, .size = 0x200, .tag = GFXTAG_POWER },
+    { .data = gSlotMachineReelSymbol7Tiles, .size = 0x200, .tag = GFXTAG_REPLAY },
+    { .data = gSlotMachineNumber0Tiles, .size = 0x40, .tag = GFXTAG_NUM_0 },
+    { .data = gSlotMachineNumber1Tiles, .size = 0x40, .tag = GFXTAG_NUM_1 },
+    { .data = gSlotMachineNumber2Tiles, .size = 0x40, .tag = GFXTAG_NUM_2 },
+    { .data = gSlotMachineNumber3Tiles, .size = 0x40, .tag = GFXTAG_NUM_3 },
+    { .data = gSlotMachineNumber4Tiles, .size = 0x40, .tag = GFXTAG_NUM_4 },
+    { .data = gSlotMachineNumber5Tiles, .size = 0x40, .tag = GFXTAG_NUM_5 },
+    { .data = gSlotMachineNumber6Tiles, .size = 0x40, .tag = GFXTAG_NUM_6 },
+    { .data = gSlotMachineNumber7Tiles, .size = 0x40, .tag = GFXTAG_NUM_7 },
+    { .data = gSlotMachineNumber8Tiles, .size = 0x40, .tag = GFXTAG_NUM_8 },
+    { .data = gSlotMachineNumber9Tiles, .size = 0x40, .tag = GFXTAG_NUM_9 },
+    // skips GFXTAG_REEL_BG, which has its own spritesheet
+    { .data = eSlotMachineGfxBuffer + 0x0A00, .size = 0x200, .tag = GFXTAG_STOP },
+    { .data = eSlotMachineGfxBuffer + 0x1400, .size = 0x200, .tag = GFXTAG_BONUS },
+    { .data = eSlotMachineGfxBuffer + 0x1600, .size = 0x300, .tag = GFXTAG_BIG },
+    { .data = eSlotMachineGfxBuffer + 0x1900, .size = 0x300, .tag = GFXTAG_REG },
+    {},
 };
 
 static const struct SpriteSheet sReelBackgroundSpriteSheet = {
@@ -6846,19 +7248,20 @@ static const u16 sUnkPalette[16] = {
     [15] = RGB(8, 8, 8),
 };
 
-static const struct SpritePalette sSlotMachineSpritePalettes[] = {
-    {gSlotMachineReelSymbols_Pal, PALTAG_REEL},
-    {gSlotMachineReelTimePikachu_Pal, PALTAG_REEL_TIME_PIKACHU},
-    {gSlotMachineReelTimeMisc_Pal, PALTAG_REEL_TIME_MISC},
-    {gSlotMachineReelTimeMachine_Pal, PALTAG_REEL_TIME_MACHINE},
-    {gSlotMachineMisc_Pal, PALTAG_MISC},
-    {gSlotMachineReelTimeExplosion_Pal, PALTAG_EXPLOSION},
-    {gSlotMachineDigitalDisplay_Pal, PALTAG_DIG_DISPLAY},
-    {gSlotMachineMisc_Pal, PALTAG_PIKA_AURA},
+static const struct SpritePalette sSlotMachineSpritePalettes[] =
+{
+    { .data = gSlotMachineReelSymbols_Pal,       .tag = PALTAG_REEL},
+    { .data = gSlotMachineReelTimePikachu_Pal,   .tag = PALTAG_REEL_TIME_PIKACHU},
+    { .data = gSlotMachineReelTimeMisc_Pal,      .tag = PALTAG_REEL_TIME_MISC},
+    { .data = gSlotMachineReelTimeMachine_Pal,   .tag = PALTAG_REEL_TIME_MACHINE},
+    { .data = gSlotMachineMisc_Pal,              .tag = PALTAG_MISC},
+    { .data = gSlotMachineReelTimeExplosion_Pal, .tag = PALTAG_EXPLOSION},
+    { .data = gSlotMachineDigitalDisplay_Pal,    .tag = PALTAG_DIG_DISPLAY},
+    { .data = gSlotMachineMisc_Pal,              .tag = PALTAG_PIKA_AURA},
     {}
 };
 
-static const u32 sReelTimeGfx[] = INCGFX_U32("graphics/slot_machine/reel_time_gfx.4bpp", ".lz");
+static const u32 sReelTimeGfx[] = INCGFX_U32("graphics/slot_machine/reel_time_gfx.4bpp", ".lz"); // reel_time_machine and reel_time_pikachu
 
 static const u16 sReelTimeWindow_Tilemap[] = INCBIN_U16("graphics/slot_machine/reel_time_window.bin");
 
