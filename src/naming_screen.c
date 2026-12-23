@@ -1359,16 +1359,19 @@ static bool8 PageSwapSprite_SlideOn(struct Sprite *sprite)
     return FALSE;
 }
 
-static const u16 sPageSwapPalTags[] = {
-    [KBPAGE_LETTERS_UPPER]  = PALTAG_PAGE_SWAP_LOWER,
-    [KBPAGE_LETTERS_LOWER]  = PALTAG_PAGE_SWAP_OTHERS,
-    [KBPAGE_SYMBOLS] = PALTAG_PAGE_SWAP_UPPER
+// Which gfx/pal to load for the swap page button
+static const u16 sPageSwapPalTags[KBPAGE_COUNT] =
+{
+    [KBPAGE_LETTERS_UPPER] = PALTAG_PAGE_SWAP_LOWER,
+    [KBPAGE_LETTERS_LOWER] = PALTAG_PAGE_SWAP_OTHERS,
+    [KBPAGE_SYMBOLS]       = PALTAG_PAGE_SWAP_UPPER
 };
 
-static const u16 sPageSwapGfxTags[] = {
-    [KBPAGE_LETTERS_UPPER]  = GFXTAG_PAGE_SWAP_LOWER,
-    [KBPAGE_LETTERS_LOWER]  = GFXTAG_PAGE_SWAP_OTHERS,
-    [KBPAGE_SYMBOLS] = GFXTAG_PAGE_SWAP_UPPER
+static const u16 sPageSwapGfxTags[KBPAGE_COUNT] =
+{
+    [KBPAGE_LETTERS_UPPER] = GFXTAG_PAGE_SWAP_LOWER,
+    [KBPAGE_LETTERS_LOWER] = GFXTAG_PAGE_SWAP_OTHERS,
+    [KBPAGE_SYMBOLS]       = GFXTAG_PAGE_SWAP_UPPER
 };
 
 static void SetPageSwapButtonGfx(u8 page, struct Sprite *text, struct Sprite *button)
@@ -1818,11 +1821,12 @@ static void LoadLowercaseKeyboardTilemap(u16 *);
 static void LoadUppercaseKeyboardTilemap(u16 *);
 static void LoadSymbolsKeyboardTilemap(u16 *);
 
-static void (*const sKeyboardPageTilemapLoaders[][2])(u16 *) =
+// Each pair loads the current keyboard page and the next one.
+static void (*const sKeyboardPageTilemapLoaders[KBPAGE_COUNT][2])(u16 *) =
 {
-    [KBPAGE_LETTERS_UPPER]  = {LoadUppercaseKeyboardTilemap, LoadLowercaseKeyboardTilemap},
-    [KBPAGE_LETTERS_LOWER]  = {LoadLowercaseKeyboardTilemap, LoadSymbolsKeyboardTilemap},
-    [KBPAGE_SYMBOLS] = {LoadSymbolsKeyboardTilemap, LoadUppercaseKeyboardTilemap},
+    [KBPAGE_LETTERS_UPPER] = {LoadUppercaseKeyboardTilemap, LoadLowercaseKeyboardTilemap},
+    [KBPAGE_LETTERS_LOWER] = {LoadLowercaseKeyboardTilemap, LoadSymbolsKeyboardTilemap},
+    [KBPAGE_SYMBOLS]       = {LoadSymbolsKeyboardTilemap, LoadUppercaseKeyboardTilemap},
 };
 
 static void LoadInitialKeyboardPageTilemaps(void)
@@ -1916,24 +1920,24 @@ static void PrintLowercaseKeyboardKeys(void);
 static void PrintUppercaseKeyboardKeys(void);
 static void PrintSymbolsKeyboardKeys(void);
 
-static void (*const sKeyboardPageKeyPrinters[][2])(void) =
+static void (*const sKeyboardPageKeyPrinters[KBPAGE_COUNT][2])(void) =
 {
-    [KBPAGE_LETTERS_UPPER]  = {PrintUppercaseKeyboardKeys, PrintLowercaseKeyboardKeys},
-    [KBPAGE_LETTERS_LOWER]  = {PrintLowercaseKeyboardKeys, PrintSymbolsKeyboardKeys},
-    [KBPAGE_SYMBOLS] = {PrintSymbolsKeyboardKeys, PrintUppercaseKeyboardKeys},
+    [KBPAGE_LETTERS_UPPER] = {PrintUppercaseKeyboardKeys, PrintLowercaseKeyboardKeys},
+    [KBPAGE_LETTERS_LOWER] = {PrintLowercaseKeyboardKeys, PrintSymbolsKeyboardKeys},
+    [KBPAGE_SYMBOLS]       = {PrintSymbolsKeyboardKeys, PrintUppercaseKeyboardKeys},
 };
 
-static const struct WindowTemplate *const sKeyboardPageWindowTemplates[][2][2] =
+static const struct WindowTemplate *const sKeyboardPageWindowTemplates[KBPAGE_COUNT][2][2] =
 {
-    [KBPAGE_LETTERS_UPPER]  = {
+    [KBPAGE_LETTERS_UPPER] = {
         {&gNamingScreenKeyboardUpperWindowTemplateBg1, &gNamingScreenKeyboardUpperWindowTemplateBg2},
         {&gNamingScreenKeyboardLowerWindowTemplateBg1, &gNamingScreenKeyboardLowerWindowTemplateBg2},
     },
-    [KBPAGE_LETTERS_LOWER]  = {
+    [KBPAGE_LETTERS_LOWER] = {
         {&gNamingScreenKeyboardLowerWindowTemplateBg1, &gNamingScreenKeyboardLowerWindowTemplateBg2},
         {&gNamingScreenKeyboardSymbolsWindowTemplateBg1, &gNamingScreenKeyboardSymbolsWindowTemplateBg2},
     },
-    [KBPAGE_SYMBOLS] = {
+    [KBPAGE_SYMBOLS]       = {
         {&gNamingScreenKeyboardSymbolsWindowTemplateBg1, &gNamingScreenKeyboardSymbolsWindowTemplateBg2},
         {&gNamingScreenKeyboardUpperWindowTemplateBg1, &gNamingScreenKeyboardUpperWindowTemplateBg2},
     },
