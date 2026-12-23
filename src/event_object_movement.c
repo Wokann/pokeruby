@@ -1178,11 +1178,8 @@ void ResetObjectEvents(void)
 
 static void CreateReflectionEffectSprites(void)
 {
-    // The reflection effect when an object event is standing over water or ice
-    // is driven by these two invisible sprites' callback functions. The callback
-    // continuously updates OAM rot/scale matrices using affine animations that scale
-    // the sprite up and down horizontally. The second one is needed to handle the inverted
-    // effect when the object is facing to the east. (The sprite has h-flip enabled).
+    // These invisible sprites animate the two water reflection matrices.
+    // Horizontally flipped sprites use the second matrix. Ice reflections are still.
     u8 spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_REFLECTION_DISTORTION], 0, 0, 31);
     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
     InitSpriteAffineAnim(&gSprites[spriteId]);
@@ -2658,17 +2655,13 @@ u8 GetLimitedVectorDirection_EastSouth(s16 dx, s16 dy, s16 absdx, s16 absdy)
     {
         direction = GetLimitedVectorDirection_WestEast(dx, dy, absdx, absdy);
         if (direction == DIR_WEST)
-        {
             direction = DIR_SOUTH;
-        }
     }
     else if (direction == DIR_WEST)
     {
         direction = GetLimitedVectorDirection_SouthNorth(dx, dy, absdx, absdy);
         if (direction == DIR_NORTH)
-        {
             direction = DIR_SOUTH;
-        }
     }
     return direction;
 }
@@ -6320,17 +6313,14 @@ bool8 MovementAction_RevealTrainer_Step0(struct ObjectEvent *objectEvent, struct
         SetBuriedTrainerMovement(objectEvent);
         return FALSE;
     }
-    else if (objectEvent->movementType != MOVEMENT_TYPE_TREE_DISGUISE && objectEvent->movementType != MOVEMENT_TYPE_MOUNTAIN_DISGUISE)
+    if (objectEvent->movementType != MOVEMENT_TYPE_TREE_DISGUISE && objectEvent->movementType != MOVEMENT_TYPE_MOUNTAIN_DISGUISE)
     {
         sprite->sActionFuncId = 2;
         return TRUE;
     }
-    else
-    {
-        StartRevealDisguise(objectEvent);
-        sprite->sActionFuncId = 1;
-        return MovementAction_RevealTrainer_Step1(objectEvent, sprite);
-    }
+    StartRevealDisguise(objectEvent);
+    sprite->sActionFuncId = 1;
+    return MovementAction_RevealTrainer_Step1(objectEvent, sprite);
 }
 
 bool8 MovementAction_RevealTrainer_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
