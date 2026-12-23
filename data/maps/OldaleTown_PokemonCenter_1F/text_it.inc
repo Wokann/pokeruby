@@ -1,9 +1,9 @@
-OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC::
+OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC:
 	.string "Quel PC nell'angolo è destinato agli\n"
 	.string "ALLENATORI di POKéMON.\p"
 	.string "Ovviamente, puoi usarlo anche tu!$"
 
-OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat::
+OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat:
 	.string "I CENTRI POKéMON sono fantastici!\p"
 	.string "Puoi usufruire di tutti i servizi quanto\n"
 	.string "ti pare e gratuitamente.\l"

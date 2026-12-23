@@ -1,13 +1,13 @@
-OldaleTown_Text_SavingMyProgress::
+OldaleTown_Text_SavingMyProgress:
 	.string "Je veux faire une pause, alors je\n"
 	.string "sauvegarde ma partie.$"
 
-OldaleTown_Text_IWorkAtPokemonMart::
+OldaleTown_Text_IWorkAtPokemonMart:
 	.string "Bonjour!\n"
 	.string "Je travaille dans une BOUTIQUE POKéMON.\p"
 	.string "Je peux t'emmener avec moi?$"
 
-OldaleTown_Text_ThisIsAPokemonMart::
+OldaleTown_Text_ThisIsAPokemonMart:
 	.string "C'est une BOUTIQUE POKéMON.\n"
 	.string "On la reconnaît à son toit bleu.\p"
 	.string "Nous vendons divers produits, dont les\n"
@@ -15,12 +15,12 @@ OldaleTown_Text_ThisIsAPokemonMart::
 	.string "J'aimerais que tu prennes ça, comme\n"
 	.string "si c'était une offre promotionnelle.$"
 
-OldaleTown_Text_PotionExplanation::
+OldaleTown_Text_PotionExplanation:
 	.string "Une POTION s'utilise à tout moment.\n"
 	.string "Alors dans certaines situations, c'est\l"
 	.string "plus pratique qu'un CENTRE POKéMON.$"
 
-OldaleTown_Text_WaitDontComeInHere::
+OldaleTown_Text_WaitDontComeInHere:
 	.string "Aaaaaah! Attends!\n"
 	.string "Ne va pas par là!\p"
 	.string "Je viens de découvrir les empreintes\n"
@@ -28,28 +28,28 @@ OldaleTown_Text_WaitDontComeInHere::
 	.string "Attends que je finisse de les\n"
 	.string "reproduire, d'accord?$"
 
-OldaleTown_Text_DiscoveredFootprints::
+OldaleTown_Text_DiscoveredFootprints:
 	.string "Je viens juste de découvrir les\n"
 	.string "empreintes d'un POKéMON rare!\p"
 	.string "Attends que je finisse de les\n"
 	.string "reproduire, d'accord?$"
 
-OldaleTown_Text_FinishedSketchingFootprints::
+OldaleTown_Text_FinishedSketchingFootprints:
 	.string "J'ai fini de reproduire les empreintes\n"
 	.string "d'un POKéMON rare.\p"
 	.string "Mais on dirait qu'il ne s'agissait en fait\n"
 	.string "que de mes propres pas...$"
 
-OldaleTown_Text_MayLetsGoBack::
+OldaleTown_Text_MayLetsGoBack:
 	.string "FLORA: {PLAYER}{KUN}!\p"
 	.string "Par là!\n"
 	.string "Vite, au LABORATOIRE!$"
 
-OldaleTown_Text_BrendanLetsGoBack::
+OldaleTown_Text_BrendanLetsGoBack:
 	.string "BRICE: Je retourne au LABO de\n"
 	.string "papa, maintenant.\p"
 	.string "{PLAYER}, tu ferais bien de n'pas tarder.$"
 
-OldaleTown_Text_TownSign::
+OldaleTown_Text_TownSign:
 	.string "ROSYERES\n"
 	.string "“Là où les choses se font rares.”$"

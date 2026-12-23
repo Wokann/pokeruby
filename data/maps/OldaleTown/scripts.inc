@@ -1,8 +1,8 @@
-OldaleTown_MapScripts:: @ 814DD62
+OldaleTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OldaleTown_OnTransition
 	.byte 0
 
-OldaleTown_OnTransition:: @ 814DD68
+OldaleTown_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	setflag FLAG_VISITED_OLDALE_TOWN
 	call_if_unset FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_BlockWestEntrance
@@ -10,29 +10,29 @@ OldaleTown_OnTransition:: @ 814DD68
 	call_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_SetOldaleState
 	end
 
-OldaleTown_EventScript_SetOldaleState:: @ 814DD8C
+OldaleTown_EventScript_SetOldaleState::
 	setvar VAR_ROUTE102_ACCESSIBLE, 1
 	return
 
-OldaleTown_EventScript_BlockWestEntrance:: @ 814DD92
+OldaleTown_EventScript_BlockWestEntrance::
 	setobjectxyperm LOCALID_FOOTPRINTS_MAN, 1, 11
 	setobjectmovementtype LOCALID_FOOTPRINTS_MAN, MOVEMENT_TYPE_FACE_LEFT
 	return
 
-OldaleTown_EventScript_MoveMartEmployee:: @ 814DD9E
+OldaleTown_EventScript_MoveMartEmployee::
 	setobjectxyperm LOCALID_OLDALE_MART_EMPLOYEE, 13, 14
 	setobjectmovementtype LOCALID_OLDALE_MART_EMPLOYEE, MOVEMENT_TYPE_FACE_DOWN
 	return
 
-OldaleTown_EventScript_TownSign:: @ 814DDAA
+OldaleTown_EventScript_TownSign::
 	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
 	end
 
-OldaleTown_EventScript_Girl:: @ 814DDB3
+OldaleTown_EventScript_Girl::
 	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
 	end
 
-OldaleTown_EventScript_MartEmployee:: @ 814DDBC
+OldaleTown_EventScript_MartEmployee::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_ExplainPotion
@@ -47,28 +47,28 @@ OldaleTown_EventScript_MartEmployee:: @ 814DDBC
 	case DIR_EAST, OldaleTown_EventScript_GoToMartEast
 	end
 
-OldaleTown_EventScript_GoToMartSouth:: @ 814DE07
+OldaleTown_EventScript_GoToMartSouth::
 	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeSouth
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerSouth
 	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ExplainPokemonMart
 	end
 
-OldaleTown_EventScript_GoToMartNorth:: @ 814DE1E
+OldaleTown_EventScript_GoToMartNorth::
 	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeNorth
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerNorth
 	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ExplainPokemonMart
 	end
 
-OldaleTown_EventScript_GoToMartEast:: @ 814DE35
+OldaleTown_EventScript_GoToMartEast::
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerEast
 	applymovement LOCALID_OLDALE_MART_EMPLOYEE, OldaleTown_Movement_EmployeeEast
 	waitmovement LOCALID_NONE
 	goto OldaleTown_EventScript_ExplainPokemonMart
 	end
 
-OldaleTown_EventScript_ExplainPokemonMart:: @ 814DE4C
+OldaleTown_EventScript_ExplainPokemonMart::
 	msgbox OldaleTown_Text_ThisIsAPokemonMart, MSGBOX_DEFAULT
 	giveitem ITEM_POTION
 	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_BagIsFull
@@ -78,18 +78,18 @@ OldaleTown_EventScript_ExplainPokemonMart:: @ 814DE4C
 	release
 	end
 
-OldaleTown_EventScript_ExplainPotion:: @ 814DE79
+OldaleTown_EventScript_ExplainPotion::
 	msgbox OldaleTown_Text_PotionExplanation, MSGBOX_DEFAULT
 	release
 	end
 
-OldaleTown_EventScript_BagIsFull:: @ 814DE83
+OldaleTown_EventScript_BagIsFull::
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	fadedefaultbgm
 	release
 	end
 
-OldaleTown_Movement_EmployeeEast:: @ 814DE8E
+OldaleTown_Movement_EmployeeEast:
 	walk_up
 	walk_up
 	walk_up
@@ -100,7 +100,7 @@ OldaleTown_Movement_EmployeeEast:: @ 814DE8E
 	walk_in_place_faster_down
 	step_end
 
-OldaleTown_Movement_EmployeeSouth:: @ 814DE97
+OldaleTown_Movement_EmployeeSouth:
 	walk_left
 	walk_up
 	walk_up
@@ -113,7 +113,7 @@ OldaleTown_Movement_EmployeeSouth:: @ 814DE97
 	walk_in_place_faster_down
 	step_end
 
-OldaleTown_Movement_EmployeeNorth:: @ 814DEA2
+OldaleTown_Movement_EmployeeNorth:
 	walk_up
 	walk_up
 	walk_up
@@ -124,7 +124,7 @@ OldaleTown_Movement_EmployeeNorth:: @ 814DEA2
 	walk_in_place_faster_down
 	step_end
 
-OldaleTown_Movement_Unknown1: @ 814DEAB
+OldaleTown_Movement_Unknown1:
 	walk_up
 	walk_up
 	walk_right
@@ -140,7 +140,7 @@ OldaleTown_Movement_Unknown1: @ 814DEAB
 	walk_in_place_faster_down
 	step_end
 
-OldaleTown_Movement_PlayerEast:: @ 814DEB9
+OldaleTown_Movement_PlayerEast:
 	walk_right
 	walk_up
 	walk_up
@@ -150,7 +150,7 @@ OldaleTown_Movement_PlayerEast:: @ 814DEB9
 	walk_up
 	step_end
 
-OldaleTown_Movement_PlayerSouth:: @ 814DEC1
+OldaleTown_Movement_PlayerSouth:
 	delay_16
 	delay_16
 	delay_16
@@ -162,7 +162,7 @@ OldaleTown_Movement_PlayerSouth:: @ 814DEC1
 	walk_up
 	step_end
 
-OldaleTown_Movement_PlayerNorth:: @ 814DECB
+OldaleTown_Movement_PlayerNorth:
 	walk_up
 	walk_up
 	walk_up
@@ -172,7 +172,7 @@ OldaleTown_Movement_PlayerNorth:: @ 814DECB
 	walk_up
 	step_end
 
-OldaleTown_Movement_Unknown2: @ 814DED3
+OldaleTown_Movement_Unknown2:
 	walk_left
 	walk_up
 	walk_up
@@ -186,7 +186,7 @@ OldaleTown_Movement_Unknown2: @ 814DED3
 	walk_up
 	step_end
 
-OldaleTown_EventScript_FootprintsMan:: @ 814DEDF
+OldaleTown_EventScript_FootprintsMan::
 	lock
 	faceplayer
 	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_NotBlockingPath
@@ -196,7 +196,7 @@ OldaleTown_EventScript_FootprintsMan:: @ 814DEDF
 	release
 	end
 
-OldaleTown_EventScript_BlockedPath:: @ 814DEFF
+OldaleTown_EventScript_BlockedPath::
 	lockall
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerStepBack
 	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_BackUp
@@ -207,55 +207,55 @@ OldaleTown_EventScript_BlockedPath:: @ 814DEFF
 	releaseall
 	end
 
-OldaleTown_EventScript_NotBlockingPath:: @ 814DF26
+OldaleTown_EventScript_NotBlockingPath::
 	msgbox OldaleTown_Text_FinishedSketchingFootprints, MSGBOX_DEFAULT
 	release
 	end
 
-OldaleTown_EventScript_Rival:: @ 814DF30
+OldaleTown_EventScript_Rival::
 	lockall
 	applywaitmovement LOCALID_OLDALE_RIVAL, Common_Movement_FacePlayer
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
-OldaleTown_EventScript_RivalTrigger1:: @ 814DF41
+OldaleTown_EventScript_RivalTrigger1::
 	lockall
 	applywaitmovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer1
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
-OldaleTown_EventScript_RivalTrigger2:: @ 814DF5C
+OldaleTown_EventScript_RivalTrigger2::
 	lockall
 	applywaitmovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer2
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
-OldaleTown_EventScript_RivalTrigger3:: @ 814DF77
+OldaleTown_EventScript_RivalTrigger3::
 	lockall
 	applywaitmovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalApproachPlayer3
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	goto OldaleTown_EventScript_ShowRivalMessage
 	end
 
-OldaleTown_EventScript_ShowRivalMessage:: @ 814DF92
+OldaleTown_EventScript_ShowRivalMessage::
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, OldaleTown_EventScript_ShowMayMessage
 	goto_if_eq VAR_RESULT, FEMALE, OldaleTown_EventScript_ShowBrendanMessage
 	end
 
-OldaleTown_EventScript_ShowMayMessage:: @ 814DFAA
+OldaleTown_EventScript_ShowMayMessage::
 	msgbox OldaleTown_Text_MayLetsGoBack, MSGBOX_DEFAULT
 	goto OldaleTown_EventScript_RivalFinish
 	end
 
-OldaleTown_EventScript_ShowBrendanMessage:: @ 814DFB8
+OldaleTown_EventScript_ShowBrendanMessage::
 	msgbox OldaleTown_Text_BrendanLetsGoBack, MSGBOX_DEFAULT
 	goto OldaleTown_EventScript_RivalFinish
 	end
 
-OldaleTown_EventScript_RivalFinish:: @ 814DFC6
+OldaleTown_EventScript_RivalFinish::
 	closemessage
 	applywaitmovement LOCALID_OLDALE_RIVAL, OldaleTown_Movement_RivalExit
 	removeobject LOCALID_OLDALE_RIVAL
@@ -264,20 +264,20 @@ OldaleTown_EventScript_RivalFinish:: @ 814DFC6
 	releaseall
 	end
 
-OldaleTown_Movement_RivalApproachPlayer1:: @ 814DFDE
+OldaleTown_Movement_RivalApproachPlayer1:
 	walk_left
 	walk_left
 	step_end
 
-OldaleTown_Movement_RivalApproachPlayer2:: @ 814DFE1
+OldaleTown_Movement_RivalApproachPlayer2:
 	walk_left
 	step_end
 
-OldaleTown_Movement_RivalApproachPlayer3:: @ 814DFE3
+OldaleTown_Movement_RivalApproachPlayer3:
 	face_left
 	step_end
 
-OldaleTown_Movement_RivalExit:: @ 814DFE5
+OldaleTown_Movement_RivalExit:
 	walk_down
 	walk_down
 	walk_down
@@ -286,12 +286,12 @@ OldaleTown_Movement_RivalExit:: @ 814DFE5
 	walk_down
 	step_end
 
-OldaleTown_Movement_PlayerStepBack:: @ 814DFEC
+OldaleTown_Movement_PlayerStepBack:
 	delay_8
 	walk_right
 	step_end
 
-OldaleTown_Movement_BackUp:: @ 814DFEF
+OldaleTown_Movement_BackUp:
 	walk_fast_up
 	walk_in_place_faster_left
 	lock_facing_direction
@@ -299,7 +299,7 @@ OldaleTown_Movement_BackUp:: @ 814DFEF
 	unlock_facing_direction
 	step_end
 
-OldaleTown_Movement_ReturnToOriginalPosition:: @ 814DFF5
+OldaleTown_Movement_ReturnToOriginalPosition:
 	walk_down
 	walk_left
 	step_end

@@ -1,4 +1,4 @@
-OldaleTown_House1_Text_LeftPokemonGoesOutFirst::
+OldaleTown_House1_Text_LeftPokemonGoesOutFirst:
 	.string "Quand un combat de POKéMON commence,\n"
 	.string "celui qui est à gauche de la liste part\l"
 	.string "au combat le premier.\p"
