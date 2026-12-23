@@ -1193,16 +1193,26 @@ static u8 GetSecretBaseOwnerType(u8 secretBaseIdx)
 const u8 *GetSecretBaseTrainerLoseText(void)
 {
     u8 ownerType = GetSecretBaseOwnerType(VarGet(VAR_CURRENT_SECRET_BASE));
-    if (ownerType == 0) return SecretBase_Text_Trainer0Defeated;
-    if (ownerType == 1) return SecretBase_Text_Trainer1Defeated;
-    if (ownerType == 2) return SecretBase_Text_Trainer2Defeated;
-    if (ownerType == 3) return SecretBase_Text_Trainer3Defeated;
-    if (ownerType == 4) return SecretBase_Text_Trainer4Defeated;
-    if (ownerType == 5) return SecretBase_Text_Trainer5Defeated;
-    if (ownerType == 6) return SecretBase_Text_Trainer6Defeated;
-    if (ownerType == 7) return SecretBase_Text_Trainer7Defeated;
-    if (ownerType == 8) return SecretBase_Text_Trainer8Defeated;
-    return SecretBase_Text_Trainer9Defeated;
+    if (ownerType == 0)
+        return SecretBase_Text_Trainer0Defeated;
+    else if (ownerType == 1)
+        return SecretBase_Text_Trainer1Defeated;
+    else if (ownerType == 2)
+        return SecretBase_Text_Trainer2Defeated;
+    else if (ownerType == 3)
+        return SecretBase_Text_Trainer3Defeated;
+    else if (ownerType == 4)
+        return SecretBase_Text_Trainer4Defeated;
+    else if (ownerType == 5)
+        return SecretBase_Text_Trainer5Defeated;
+    else if (ownerType == 6)
+        return SecretBase_Text_Trainer6Defeated;
+    else if (ownerType == 7)
+        return SecretBase_Text_Trainer7Defeated;
+    else if (ownerType == 8)
+        return SecretBase_Text_Trainer8Defeated;
+    else
+        return SecretBase_Text_Trainer9Defeated;
 }
 
 // Debugging function to test secret base battles.
