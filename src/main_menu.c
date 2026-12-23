@@ -110,16 +110,16 @@ static void CreateNameMenu(u8 left, u8 top);
 static s8 NameMenuProcessInput(void);
 static void SetPresetPlayerName(u8 nameId);
 
-static const u16 sBirchSpeechBgPals[][16] =
-{
+// .rodata
+
+static const u16 sBirchSpeechBgPals[][16] = {
     INCGFX_U16("graphics/birch_speech/bg0.pal", ".gbapal"),
-    INCGFX_U16("graphics/birch_speech/bg1.pal", ".gbapal"),
+    INCGFX_U16("graphics/birch_speech/bg1.pal", ".gbapal")
 };
 
 static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.lz");
 static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".lz");
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
-static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.pal", ".gbapal");
 
 #define MENU_LEFT 2
 #define MENU_TOP_WIN0 1
@@ -135,9 +135,13 @@ static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.
 #define MENU_HEIGHT_WIN3 2
 #define MENU_HEIGHT_WIN4 2
 #define MENU_HEIGHT_WIN5 2
+
 #define MENU_SHADOW_PADDING 1
+
 #define MENU_WIN_HCOORDS WIN_RANGE(((MENU_LEFT - 1) * 8) + MENU_SHADOW_PADDING, (MENU_LEFT + MENU_WIDTH + 1) * 8 - MENU_SHADOW_PADDING)
 #define MENU_WIN_VCOORDS(n) WIN_RANGE(((MENU_TOP_WIN##n - 1) * 8) + MENU_SHADOW_PADDING, (MENU_TOP_WIN##n + MENU_HEIGHT_WIN##n + 1) * 8 - MENU_SHADOW_PADDING)
+
+static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.pal", ".gbapal");
 
 static const union AffineAnimCmd sSpriteAffineAnim_PlayerShrink[] = {
     AFFINEANIMCMD_FRAME(-2, -2, 0, 0x30),
@@ -154,22 +158,20 @@ static const struct MenuAction sMenuActions_Gender[] = {
     {gText_BirchGirl}
 };
 
-static const struct MenuAction sMalePresetNames[] =
-{
+static const struct MenuAction sMalePresetNames[] = {
     {gBirchText_NewName},
     {gDefaultBoyName1},
     {gDefaultBoyName2},
     {gDefaultBoyName3},
-    {gDefaultBoyName4},
+    {gDefaultBoyName4}
 };
 
-static const struct MenuAction sFemalePresetNames[] =
-{
+static const struct MenuAction sFemalePresetNames[] = {
     {gBirchText_NewName},
     {gDefaultGirlName1},
     {gDefaultGirlName2},
     {gDefaultGirlName3},
-    {gDefaultGirlName4},
+    {gDefaultGirlName4}
 };
 
 static void CB2_MainMenu(void)
