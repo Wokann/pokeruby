@@ -9,9 +9,11 @@
 #include "task.h"
 #include "constants/field_effects.h"
 
+// static functions
 static void FieldCallback_Dig(void);
 static void StartDigFieldEffect(void);
 
+// text
 bool8 SetUpFieldMove_Dig(void)
 {
     if (CanUseDigOrEscapeRopeOnCurMap() == TRUE)

@@ -5,10 +5,10 @@
 #include "event_scripts.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "fldeff.h"
 #include "item_use.h"
 #include "overworld.h"
 #include "party_menu.h"
-#include "fldeff.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -23,6 +23,7 @@ static void Task_DoFieldMove_Init(u8 taskId);
 static void Task_DoFieldMove_ShowMonAfterPose(u8 taskId);
 static void Task_DoFieldMove_WaitForMon(u8 taskId);
 static void Task_DoFieldMove_RunFunc(u8 taskId);
+
 static void FieldCallback_RockSmash(void);
 static void FieldMove_RockSmash(void);
 
@@ -62,11 +63,13 @@ static void Task_DoFieldMove_Init(u8 taskId)
     {
         if (gMapHeader.mapType == MAP_TYPE_UNDERWATER)
         {
+            // Skip field move pose underwater
             FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
             gTasks[taskId].func = Task_DoFieldMove_WaitForMon;
         }
         else
         {
+            // Do field move pose
             SetPlayerAvatarFieldMove();
             ObjectEventSetHeldMovement(&gObjectEvents[objEventId], MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
             gTasks[taskId].func = Task_DoFieldMove_ShowMonAfterPose;
@@ -105,6 +108,7 @@ static void Task_DoFieldMove_WaitForMon(u8 taskId)
 
 static void Task_DoFieldMove_RunFunc(u8 taskId)
 {
+    // The function for the field move to do is stored in halves across data[8] and data[9]
     void (*fieldMoveFunc)(void) = (void (*)(void))(((u16)gTasks[taskId].data[8] << 16) | (u16)gTasks[taskId].data[9]);
 
     fieldMoveFunc();
@@ -127,6 +131,8 @@ void Debug_UseRockSmashInFrontOfPlayer(void)
 }
 #endif
 
+// Called when Rock Smash is used from the party menu
+// For interacting with a smashable rock in the field, see EventScript_RockSmash
 bool8 SetUpFieldMove_RockSmash(void)
 {
     if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_BREAKABLE_ROCK) == TRUE)
@@ -157,6 +163,7 @@ bool8 FldEff_UseRockSmash(void)
     return FALSE;
 }
 
+// The actual rock smashing is handled by EventScript_SmashRock, so this function does very little
 static void FieldMove_RockSmash(void)
 {
     PlaySE(SE_M_ROCK_THROW);
