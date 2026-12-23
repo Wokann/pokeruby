@@ -604,7 +604,7 @@ static bool8 MainState_PressedOKButton(struct Task *task)
     TryStartButtonFlash(BUTTON_COUNT, FALSE, TRUE);
     gKeyRepeatStartDelay = sNamingScreen->keyRepeatStartDelayCopy;
     if (sNamingScreen->templateNum == NAMING_SCREEN_CAUGHT_MON
-     && CalculatePlayerPartyCount() >= PARTY_SIZE)
+        && CalculatePlayerPartyCount() >= PARTY_SIZE)
     {
         DisplaySentToPCMessage();
         sNamingScreen->state = STATE_WAIT_SENT_TO_PC_MESSAGE;
@@ -780,6 +780,7 @@ static void Input_Disabled(struct Task *task)
 static void Input_Enabled(struct Task *task)
 {
     task->tKeyboardEvent = INPUT_NONE;
+
     if (JOY_NEW(A_BUTTON))
     {
         task->tKeyboardEvent = INPUT_A_BUTTON;
@@ -955,8 +956,10 @@ static void TryStartButtonFlash(u8 button, bool8 keepFlashing, bool8 interruptCu
     }
     if (button == BUTTON_COUNT && task->tKeepFlashing == FALSE && interruptCurFlash == FALSE)
         return;
+
     if (task->tButtonId != BUTTON_COUNT)
         RestoreButtonColor(task->tButtonId);
+
     StartButtonFlash(task, button, keepFlashing);
 }
 
@@ -966,9 +969,12 @@ static void Task_UpdateButtonFlash(u8 taskId)
 
     if (task->tButtonId == BUTTON_COUNT || task->tAllowFlash == FALSE)
         return;
+
     MultiplyInvertedPaletteRGBComponents(GetButtonPalOffset(task->tButtonId), task->tColor, task->tColor, task->tColor);
+
     if (task->tColorDelay && --task->tColorDelay)
         return;
+
     task->tColorDelay = 2;
     task->tColor += task->tColorIncr;
     if (task->tColor == 16)
@@ -1229,6 +1235,7 @@ static void SpriteCB_Cursor(struct Sprite *sprite)
         sprite->sColorIncr = 1;
         sprite->sColorDelay = 2;
     }
+
     sprite->sColorDelay--;
     if (sprite->sColorDelay == 0)
     {
@@ -1902,6 +1909,7 @@ static void CallNextKeyboardPageDummy(void)
 
 static void NamingScreen_Dummy(u8 page, u8 bg)
 {
+
 }
 
 static void PrintLowercaseKeyboardKeys(void);
@@ -2201,7 +2209,6 @@ static const struct OamData sOam_32x16 =
     .paletteNum = 0,
     .affineParam = 0,
 };
-
 
 /*
 [0_____][] <-1   40x32
