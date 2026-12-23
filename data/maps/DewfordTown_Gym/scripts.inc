@@ -78,15 +78,12 @@ DewfordTown_Gym_EventScript_CountTrainersDefeated::
 	setvar VAR_0x8000, 0
 	goto_if_not_defeated TRAINER_HIDEKI, DewfordTown_Gym_EventScript_CheckTessa
 	addvar VAR_0x8000, 1
-
 DewfordTown_Gym_EventScript_CheckTessa::
 	goto_if_not_defeated TRAINER_TESSA, DewfordTown_Gym_EventScript_CheckLaura
 	addvar VAR_0x8000, 1
-
 DewfordTown_Gym_EventScript_CheckLaura::
 	goto_if_not_defeated TRAINER_LAURA, DewfordTown_Gym_EventScript_StopCountingTrainers
 	addvar VAR_0x8000, 1
-
 DewfordTown_Gym_EventScript_StopCountingTrainers::
 	return
 
