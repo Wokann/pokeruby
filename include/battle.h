@@ -76,7 +76,7 @@ struct DisableStruct
     u8 disableTimer:4;
     u8 disableTimerStartValue:4;
     u8 encoredMovePos;
-    u8 unkD;
+    u8 filler_D; // Unused field.
     u8 encoreTimer:4;
     u8 encoreTimerStartValue:4;
     u8 perishSongTimer:4;
@@ -91,7 +91,7 @@ struct DisableStruct
     u8 battlerPreventingEscape;
     u8 battlerWithSureHit;
     u8 isFirstTurn;
-    u8 unk17;
+    u8 filler_17; // Unused field.
     u8 truantCounter:1;
     u8 unk18_a:3;
     u8 mimickedMoves:4;
