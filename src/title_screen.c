@@ -98,23 +98,23 @@ static EWRAM_DATA u8 sTitleScreenTaskId = 0;
 
 // const rom data
 #ifdef SAPPHIRE
-static const u16 sLegendaryMonPalettes[][PLTT_ID(1)] =
+static const u16 sTitleScreenLegendaryMonPalettes[][PLTT_ID(1)] =
 {
     INCGFX_U16("graphics/title_screen/kyogre_dark.pal", ".gbapal"),
     INCGFX_U16("graphics/title_screen/kyogre_glow.pal", ".gbapal"),
 };
-static const u8 sLegendaryMonPixelData[] = INCGFX_U8("graphics/title_screen/kyogre.png", ".4bpp.lz");
-static const u8 sLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/kyogre_map.bin", ".lz");
-static const u8 sBackdropTilemap[] = INCGFX_U8("graphics/title_screen/water_map.bin", ".lz");
+static const u8 sTitleScreenLegendaryMonGfx[] = INCGFX_U8("graphics/title_screen/kyogre.png", ".4bpp.lz");
+static const u8 sTitleScreenLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/kyogre.bin", ".lz");
+static const u8 sTitleScreenBackdropTilemap[] = INCGFX_U8("graphics/title_screen/water_map.bin", ".lz");
 #else
-static const u16 sLegendaryMonPalettes[][PLTT_ID(1)] =
+static const u16 sTitleScreenLegendaryMonPalettes[][PLTT_ID(1)] =
 {
     INCGFX_U16("graphics/title_screen/groudon_dark.pal", ".gbapal"),
     INCGFX_U16("graphics/title_screen/groudon_glow.pal", ".gbapal"),
 };
-static const u8 sLegendaryMonPixelData[] = INCGFX_U8("graphics/title_screen/groudon.png", ".4bpp.lz");
-static const u8 sLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/groudon_map.bin", ".lz");
-static const u8 sBackdropTilemap[] = INCGFX_U8("graphics/title_screen/lava_map.bin", ".lz");
+static const u8 sTitleScreenLegendaryMonGfx[] = INCGFX_U8("graphics/title_screen/groudon.png", ".4bpp.lz");
+static const u8 sTitleScreenLegendaryMonTilemap[] = INCGFX_U8("graphics/title_screen/groudon.bin", ".lz");
+static const u8 sTitleScreenBackdropTilemap[] = INCGFX_U8("graphics/title_screen/lava_map.bin", ".lz");
 #endif
 static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.lz");
 
@@ -646,10 +646,10 @@ void CB2_InitTitleScreen(void)
         LZ77UnCompVram(gTitleScreenPokemonLogoGfx, BG_CHAR_ADDR(0));
         LZ77UnCompVram(gTitleScreenPokemonLogoTilemap, BG_SCREEN_ADDR(9));
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 14 * PLTT_SIZE_4BPP);
-        LZ77UnCompVram(sLegendaryMonPixelData, BG_CHAR_ADDR(2));
-        LZ77UnCompVram(sLegendaryMonTilemap, BG_SCREEN_ADDR(24));
-        LZ77UnCompVram(sBackdropTilemap, BG_SCREEN_ADDR(25));
-        LoadPalette(sLegendaryMonPalettes, BG_PLTT_ID(14), sizeof(sLegendaryMonPalettes));
+        LZ77UnCompVram(sTitleScreenLegendaryMonGfx, BG_CHAR_ADDR(2));
+        LZ77UnCompVram(sTitleScreenLegendaryMonTilemap, BG_SCREEN_ADDR(24));
+        LZ77UnCompVram(sTitleScreenBackdropTilemap, BG_SCREEN_ADDR(25));
+        LoadPalette(sTitleScreenLegendaryMonPalettes, BG_PLTT_ID(14), sizeof(sTitleScreenLegendaryMonPalettes));
         ScanlineEffect_Stop();
         ResetTasks();
         ResetSpriteData();
