@@ -1,15 +1,15 @@
 #include "global.h"
+#include "berry.h"
 #include "debug.h"
-#include "constants/species.h"
+#include "load_save.h"
+#include "mail.h"
+#include "mystery_event_script.h"
+#include "new_game.h"
+#include "start_menu.h"
+#include "string_util.h"
 #include "constants/items.h"
 #include "constants/region_map_sections.h"
-#include "string_util.h"
-#include "new_game.h"
-#include "load_save.h"
-#include "start_menu.h"
-#include "mystery_event_script.h"
-#include "berry.h"
-#include "mail.h"
+#include "constants/species.h"
 
 #if DEBUG
 const u8 gText_DebugMysteryEventEggNickname[] = DTR("タマゴ", "EGG");
@@ -48,100 +48,108 @@ extern u8 gDebugMysteryEventRecordMixingGiftScript[];
 extern u8 gDebugMysteryEventRecordMixingGiftData[];
 extern u8 gDebugMysteryEventRecordMixingGiftScriptEnd[];
 
-size_t BuildDebugMysteryEventEonTicketScript(u8 * dest)
+size_t BuildDebugMysteryEventEonTicketScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventEonTicketScriptEnd - gDebugMysteryEventEonTicketScript;
+
     memcpy(dest, gDebugMysteryEventEonTicketScript, size);
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventEonTicketScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventMarineRibbonScript(u8 * dest)
+size_t BuildDebugMysteryEventMarineRibbonScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventMarineRibbonScriptEnd - gDebugMysteryEventMarineRibbonScript;
+
     memcpy(dest, gDebugMysteryEventMarineRibbonScript, size);
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventMarineRibbonScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventRareWordScript(u8 * dest)
+size_t BuildDebugMysteryEventRareWordScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventRareWordScriptEnd - gDebugMysteryEventRareWordScript;
+
     memcpy(dest, gDebugMysteryEventRareWordScript, size);
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventRareWordScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventNationalDexScript(u8 * dest)
+size_t BuildDebugMysteryEventNationalDexScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventNationalDexScriptEnd - gDebugMysteryEventNationalDexScript;
+
     memcpy(dest, gDebugMysteryEventNationalDexScript, size);
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventNationalDexScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventResetRtcScript(u8 * dest)
+size_t BuildDebugMysteryEventResetRtcScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventResetRtcScriptEnd - gDebugMysteryEventResetRtcScript;
+
     memcpy(dest, gDebugMysteryEventResetRtcScript, size);
     return size;
 }
 
-size_t BuildDebugMysteryEventGanlonBerryScript(u8 * dest)
+size_t BuildDebugMysteryEventGanlonBerryScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventGanlonBerryScriptEnd - gDebugMysteryEventGanlonBerryScript;
+
     memcpy(dest, gDebugMysteryEventGanlonBerryScript, size);
     TrySetMysteryEventScriptChecksum(dest, gDebugMysteryEventGanlonBerryScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventRegisteelDollScript(u8 * dest)
+size_t BuildDebugMysteryEventRegisteelDollScript(u8 *dest)
 {
     size_t size = gDebugMysteryEventRegisteelDollScriptEnd - gDebugMysteryEventRegisteelDollScript;
+
     memcpy(dest, gDebugMysteryEventRegisteelDollScript, size);
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventRegisteelDollScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventRecordMixingGiftScript(u8 * dest, u16 itemId)
+size_t BuildDebugMysteryEventRecordMixingGiftScript(u8 *dest, u16 itemId)
 {
-    u8 * giftData;
+    u8 *giftData;
     size_t size = gDebugMysteryEventRecordMixingGiftScriptEnd - gDebugMysteryEventRecordMixingGiftScript;
+
     memcpy(dest, gDebugMysteryEventRecordMixingGiftScript, size);
     giftData = gDebugMysteryEventRecordMixingGiftData - gDebugMysteryEventRecordMixingGiftScript + dest;
-    giftData += 3;
+    giftData += 3; // Skip the command byte, gift marker and quantity.
     giftData[0] = itemId;
     giftData[1] = itemId >> 8;
     TrySetMysteryEventScriptCRC(dest, gDebugMysteryEventRecordMixingGiftScript);
     return size;
 }
 
-size_t BuildDebugMysteryEventPotionGiftScript(u8 * dest)
+size_t BuildDebugMysteryEventPotionGiftScript(u8 *dest)
 {
     return BuildDebugMysteryEventRecordMixingGiftScript(dest, ITEM_POTION);
 }
 
-size_t BuildDebugMysteryEventPokeBallGiftScript(u8 * dest)
+size_t BuildDebugMysteryEventPokeBallGiftScript(u8 *dest)
 {
     return BuildDebugMysteryEventRecordMixingGiftScript(dest, ITEM_POKE_BALL);
 }
 
-size_t BuildDebugMysteryEventCheriBerryGiftScript(u8 * dest)
+size_t BuildDebugMysteryEventCheriBerryGiftScript(u8 *dest)
 {
     return BuildDebugMysteryEventRecordMixingGiftScript(dest, ITEM_CHERI_BERRY);
 }
 
-size_t BuildDebugMysteryEventFocusPunchGiftScript(u8 * dest)
+size_t BuildDebugMysteryEventFocusPunchGiftScript(u8 *dest)
 {
     return BuildDebugMysteryEventRecordMixingGiftScript(dest, ITEM_TM_FOCUS_PUNCH);
 }
 
 const u8 gText_DebugMysteryEventExternal[] = DTR("ガイブ", "EXTERNAL");
 
-size_t BuildDebugMysteryEventEnigmaBerryScript(u8 * dest)
+size_t BuildDebugMysteryEventEnigmaBerryScript(u8 *dest)
 {
-    u8 * saveBerry = (u8 *)&gSaveBlock1.enigmaBerry;
-    u8 * berry = (u8 *)(dest - gDebugMysteryEventEnigmaBerryScript + gDebugMysteryEventEnigmaBerryData);
+    u8 *saveBerry = (u8 *)&gSaveBlock1.enigmaBerry;
+    u8 *berry = (u8 *)(dest - gDebugMysteryEventEnigmaBerryScript + gDebugMysteryEventEnigmaBerryData);
     size_t size = gDebugMysteryEventEnigmaBerryScriptEnd - gDebugMysteryEventEnigmaBerryScript;
     int i;
 
@@ -164,26 +172,28 @@ size_t BuildDebugMysteryEventEnigmaBerryScript(u8 * dest)
 const u8 gText_DebugMysteryEventOtName[] = _("ENGLISH");
 const u8 gText_DebugMysteryEventNickname[] = _("TOURNAMENT");
 
-void CreateDebugMysteryEventPokemon(struct Pokemon * mon, u16 species, u8 level, u16 itemId)
+void CreateDebugMysteryEventPokemon(struct Pokemon *mon, u16 species, u8 level, u16 itemId)
 {
-    u32 _itemId;
+    u32 heldItem;
+
     ZeroMonData(mon);
     CreateMon(mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PRESET, 9999);
     SetMonData(mon, MON_DATA_OT_NAME, gText_DebugMysteryEventOtName);
     SetMonData(mon, MON_DATA_NICKNAME, gText_DebugMysteryEventNickname);
-    _itemId = itemId;
-    SetMonData(mon, MON_DATA_HELD_ITEM, &_itemId);
+    heldItem = itemId;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &heldItem);
 }
 
 void CreateDebugMysteryEventMail(struct Pokemon *mon, struct Mail *mail)
 {
     u16 itemId;
+
     ClearMail(mail);
     itemId = GetMonData(mon, MON_DATA_HELD_ITEM);
     if (ItemIsMail(itemId))
     {
-        u8 * name = mail->playerName;
-        u8 * id = mail->trainerId;
+        u8 *playerName = mail->playerName;
+        u8 *trainerId = mail->trainerId;
         u8 nameBuf[PLAYER_NAME_LENGTH + 1];
         int i;
 
@@ -191,21 +201,20 @@ void CreateDebugMysteryEventMail(struct Pokemon *mon, struct Mail *mail)
             mail->words[i] = i + 1;
 
         GetMonData(mon, MON_DATA_OT_NAME, nameBuf);
-        StringCopyN(name, nameBuf, PLAYER_NAME_LENGTH + 1);
+        StringCopyN(playerName, nameBuf, PLAYER_NAME_LENGTH + 1);
 
-        SetTrainerId(GetMonData(mon, MON_DATA_OT_ID), id);
+        SetTrainerId(GetMonData(mon, MON_DATA_OT_ID), trainerId);
 
         mail->species = SpeciesToMailSpecies(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_PERSONALITY));
         mail->itemId = itemId;
-
     }
 }
 
-size_t BuildDebugMysteryEventEggScript(u8 * dest)
+size_t BuildDebugMysteryEventEggScript(u8 *dest)
 {
     struct Mail mail;
-    u8 * src = gDebugMysteryEventPokemonGiftScript;
-    u8 * end = gDebugMysteryEventPokemonGiftScriptEnd;
+    u8 *src = gDebugMysteryEventPokemonGiftScript;
+    u8 *end = gDebugMysteryEventPokemonGiftScriptEnd;
     struct Pokemon *mon = gEnemyParty;
     size_t size = end - src;
     u8 dataBuffer[POKEMON_NAME_LENGTH + 1];
@@ -232,11 +241,11 @@ size_t BuildDebugMysteryEventEggScript(u8 * dest)
     return size;
 }
 
-size_t BuildDebugMysteryEventUnownScript(u8 * dest)
+size_t BuildDebugMysteryEventUnownScript(u8 *dest)
 {
     struct Mail mail;
-    u8 * src = gDebugMysteryEventPokemonGiftScript;
-    u8 * end = gDebugMysteryEventPokemonGiftScriptEnd;
+    u8 *src = gDebugMysteryEventPokemonGiftScript;
+    u8 *end = gDebugMysteryEventPokemonGiftScriptEnd;
     struct Pokemon *mon = gEnemyParty;
     size_t size = end - src;
 
@@ -253,11 +262,11 @@ size_t BuildDebugMysteryEventUnownScript(u8 * dest)
     return size;
 }
 
-size_t BuildDebugMysteryEventInvalidUnownScript(u8 * dest)
+size_t BuildDebugMysteryEventInvalidUnownScript(u8 *dest)
 {
     struct Mail mail;
-    u8 * src = gDebugMysteryEventPokemonGiftScript;
-    u8 * end = gDebugMysteryEventPokemonGiftScriptEnd;
+    u8 *src = gDebugMysteryEventPokemonGiftScript;
+    u8 *end = gDebugMysteryEventPokemonGiftScriptEnd;
     struct Pokemon *mon = gEnemyParty;
     size_t size = end - src;
 
@@ -284,9 +293,9 @@ void CreateDebugMysteryEventTrainerParty(void)
 
 const u8 gText_DebugMysteryEventEReaderTrainerName[] = DTR("　そら　　カードイー", "eCARD TRAINER");
 
-size_t BuildDebugMysteryEventEReaderTrainerScript(u8 * dest)
+size_t BuildDebugMysteryEventEReaderTrainerScript(u8 *dest)
 {
-    u8 * src = gDebugMysteryEventEReaderTrainerScript;
+    u8 *src = gDebugMysteryEventEReaderTrainerScript;
     size_t size = gDebugMysteryEventEReaderTrainerScriptEnd - src;
     struct BattleTowerEReaderTrainer ereaderTrainer;
 
@@ -319,7 +328,8 @@ const u8 gText_DebugMysteryEventPokeBall[] = _("ball");
 const u8 gText_DebugMysteryEventCheriBerry[] = _("cheri berry");
 const u8 gText_DebugMysteryEventFocusPunch[] = _("TM01");
 
-const struct MysteryEventDebugDataSource gMysteryEventDebugDataSources[] = {
+const struct MysteryEventDebugDataSource gMysteryEventDebugDataSources[] =
+{
     {gText_DebugMysteryEventEonTicket, BuildDebugMysteryEventEonTicketScript},
     {gText_DebugMysteryEventPokemon, BuildDebugMysteryEventUnownScript},
     {gText_DebugMysteryEventInvalidPokemon, BuildDebugMysteryEventInvalidUnownScript},
@@ -340,7 +350,8 @@ const struct MysteryEventDebugDataSource gMysteryEventDebugDataSources[] = {
 
 const u8 gMysteryEventDebugDataSourceCount = ARRAY_COUNT(gMysteryEventDebugDataSources);
 
-u8 *const gDebugMysteryEventScriptTemplates[] = {
+u8 *const gDebugMysteryEventScriptTemplates[] =
+{
     gDebugMysteryEventEonTicketScript,
     gDebugMysteryEventEnigmaBerryScript,
     gDebugMysteryEventLuvdiscGiftScript,
