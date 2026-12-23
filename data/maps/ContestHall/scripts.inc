@@ -1,17 +1,17 @@
-ContestHall_MapScripts:: @ 815F580
+ContestHall_MapScripts::
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, ContestHall_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, ContestHall_OnFrame
 	map_script MAP_SCRIPT_ON_TRANSITION, ContestHall_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, ContestHall_OnResume
 	.byte 0
 
-ContestHall_OnTransition:: @ 815F595
+ContestHall_OnTransition:
 	call ContestHall_EventScript_ReadyContestMusic
 	setvar VAR_TEMP_0, 1
 	call ContestHall_EventScript_AddRandomAudienceMembers
 	end
 
-ContestHall_EventScript_ReadyContestMusic:: @ 815F5A5
+ContestHall_EventScript_ReadyContestMusic::
 	special GetContestMultiplayerId
 	call_if_eq VAR_RESULT, 0, ContestHall_EventScript_SaveContestMusicPlayer1
 	call_if_eq VAR_RESULT, 1, ContestHall_EventScript_SaveContestMusicPlayer2
@@ -20,59 +20,61 @@ ContestHall_EventScript_ReadyContestMusic:: @ 815F5A5
 	call_if_eq VAR_RESULT, 4, ContestHall_EventScript_SaveContestMusic
 	return
 
-ContestHall_EventScript_SaveContestMusicPlayer1:: @ 815F5E0
+ContestHall_EventScript_SaveContestMusicPlayer1::
 	savebgm MUS_LINK_CONTEST_P1
 	return
 
-ContestHall_EventScript_SaveContestMusicPlayer2:: @ 815F5E4
+ContestHall_EventScript_SaveContestMusicPlayer2::
 	savebgm MUS_LINK_CONTEST_P2
 	return
 
-ContestHall_EventScript_SaveContestMusicPlayer3:: @ 815F5E8
+ContestHall_EventScript_SaveContestMusicPlayer3::
 	savebgm MUS_LINK_CONTEST_P3
 	return
 
-ContestHall_EventScript_SaveContestMusicPlayer4:: @ 815F5EC
+ContestHall_EventScript_SaveContestMusicPlayer4::
 	savebgm MUS_LINK_CONTEST_P4
 	return
 
-ContestHall_EventScript_SaveContestMusic:: @ 815F5F0
+ContestHall_EventScript_SaveContestMusic::
 	savebgm MUS_CONTEST
 	return
 
-ContestHall_OnResume:: @ 815F5F4
+ContestHall_OnResume:
 	call_if_eq VAR_TEMP_9, TRUE, ContestHall_EventScript_ReShowAudience
 	end
 
-ContestHall_EventScript_ReShowAudience:: @ 815F600
+ContestHall_EventScript_ReShowAudience::
 	call ContestHall_EventScript_CreateAudience
 	return
 
-ContestHall_OnFrame:: @ 815F606
+ContestHall_OnFrame:
 	map_script_2 VAR_CONTEST_HALL_STATE, 1, ContestHall_EventScript_Contest
 	.2byte 0
 
-ContestHall_OnWarp:: @ 815F610
+ContestHall_OnWarp:
 	map_script_2 VAR_CONTEST_HALL_STATE, 1, ContestHall_EventScript_SetContestObjects
 	.2byte 0
 
-ContestHall_EventScript_Contest:: @ 815F61A
+ContestHall_EventScript_Contest::
 	call ContestHall_EventScript_DoContest
 	call ContestHall_EventScript_SetExitWarp
 	end
 
-ContestHall_EventScript_SetContestObjects:: @ 815F625
+ContestHall_EventScript_SetContestObjects::
 	hideobjectat LOCALID_PLAYER, MAP_LITTLEROOT_TOWN
 	call ContestHall_EventScript_CreateAudience
 	end
 
-ContestHall_EventScript_AddRandomAudienceMembers:: @ 815F630
+@ There are 8 audience member object events, 7 of which are given random gfx below (the 8th is the Artist)
+@ The rest of the audience is created statically by ContestHall_EventScript_CreateAudience
+ContestHall_EventScript_AddRandomAudienceMembers::
 	call ContestHall_EventScript_GetRandomAudienceGfxId
 	call ContestHall_EventScript_SetRandomAudienceGfx
 	goto_if_lt VAR_TEMP_0, 8, ContestHall_EventScript_AddRandomAudienceMembers
 	return
 
-ContestHall_EventScript_SetRandomAudienceGfx:: @ 815F646
+ContestHall_EventScript_SetRandomAudienceGfx::
 	switch VAR_TEMP_0
 	case 1, ContestHall_EventScript_SetRandomAudience1
 	case 2, ContestHall_EventScript_SetRandomAudience2
@@ -83,42 +85,42 @@ ContestHall_EventScript_SetRandomAudienceGfx:: @ 815F646
 	case 7, ContestHall_EventScript_SetRandomAudience7
 	end
 
-ContestHall_EventScript_SetRandomAudience1:: @ 815F699
+ContestHall_EventScript_SetRandomAudience1::
 	copyvar VAR_OBJ_GFX_ID_4, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_SetRandomAudience2:: @ 815F6A4
+ContestHall_EventScript_SetRandomAudience2::
 	copyvar VAR_OBJ_GFX_ID_5, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_SetRandomAudience3:: @ 815F6AF
+ContestHall_EventScript_SetRandomAudience3::
 	copyvar VAR_OBJ_GFX_ID_6, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_SetRandomAudience4:: @ 815F6BA
+ContestHall_EventScript_SetRandomAudience4::
 	copyvar VAR_OBJ_GFX_ID_7, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_SetRandomAudience5:: @ 815F6C5
+ContestHall_EventScript_SetRandomAudience5::
 	copyvar VAR_OBJ_GFX_ID_8, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_SetRandomAudience6:: @ 815F6D0
+ContestHall_EventScript_SetRandomAudience6::
 	copyvar VAR_OBJ_GFX_ID_9, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_SetRandomAudience7:: @ 815F6DB
+ContestHall_EventScript_SetRandomAudience7::
 	copyvar VAR_OBJ_GFX_ID_A, VAR_TEMP_1
 	addvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_GetRandomAudienceGfxId:: @ 815F6E6
+ContestHall_EventScript_GetRandomAudienceGfxId::
 	setvar VAR_RESULT, 32
 	special GenerateContestRand
 	addvar VAR_RESULT, 1
@@ -157,135 +159,135 @@ ContestHall_EventScript_GetRandomAudienceGfxId:: @ 815F6E6
 	case 32, ContestHall_EventScript_RandomAudienceScientist1
 	end
 
-ContestHall_EventScript_RandomAudienceNinjaBoy:: @ 815F859
+ContestHall_EventScript_RandomAudienceNinjaBoy::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_NINJA_BOY
 	return
 
-ContestHall_EventScript_RandomAudienceTwin:: @ 815F85F
+ContestHall_EventScript_RandomAudienceTwin::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_TWIN
 	return
 
-ContestHall_EventScript_RandomAudienceBoy1:: @ 815F865
+ContestHall_EventScript_RandomAudienceBoy1::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_BOY_1
 	return
 
-ContestHall_EventScript_RandomAudienceGirl1:: @ 815F86B
+ContestHall_EventScript_RandomAudienceGirl1::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_GIRL_1
 	return
 
-ContestHall_EventScript_RandomAudienceGirl2:: @ 815F871
+ContestHall_EventScript_RandomAudienceGirl2::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_GIRL_2
 	return
 
-ContestHall_EventScript_RandomAudienceLittleBoy:: @ 815F877
+ContestHall_EventScript_RandomAudienceLittleBoy::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_LITTLE_BOY
 	return
 
-ContestHall_EventScript_RandomAudienceGirl:: @ 815F87D
+ContestHall_EventScript_RandomAudienceGirl::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_LITTLE_GIRL
 	return
 
-ContestHall_EventScript_RandomAudienceBoy3:: @ 815F883
+ContestHall_EventScript_RandomAudienceBoy3::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_BOY_3
 	return
 
-ContestHall_EventScript_RandomAudienceGirl3:: @ 815F889
+ContestHall_EventScript_RandomAudienceGirl3::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_GIRL_3
 	return
 
-ContestHall_EventScript_RandomAudienceRichBoy:: @ 815F88F
+ContestHall_EventScript_RandomAudienceRichBoy::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_RICH_BOY
 	return
 
-ContestHall_EventScript_RandomAudienceFatMan:: @ 815F895
+ContestHall_EventScript_RandomAudienceFatMan::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_FAT_MAN
 	return
 
-ContestHall_EventScript_RandomAudiencePokefanF:: @ 815F89B
+ContestHall_EventScript_RandomAudiencePokefanF::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_POKEFAN_F
 	return
 
-ContestHall_EventScript_RandomAudienceMan1:: @ 815F8A1
+ContestHall_EventScript_RandomAudienceMan1::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_MAN_1
 	return
 
-ContestHall_EventScript_RandomAudienceWoman2:: @ 815F8A7
+ContestHall_EventScript_RandomAudienceWoman2::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_WOMAN_2
 	return
 
-ContestHall_EventScript_RandomAudienceExpertM:: @ 815F8AD
+ContestHall_EventScript_RandomAudienceExpertM::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_EXPERT_M
 	return
 
-ContestHall_EventScript_RandomAudienceExpertF:: @ 815F8B3
+ContestHall_EventScript_RandomAudienceExpertF::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_EXPERT_F
 	return
 
-ContestHall_EventScript_RandomAudiencePokefanM:: @ 815F8B9
+ContestHall_EventScript_RandomAudiencePokefanM::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_POKEFAN_M
 	return
 
-ContestHall_EventScript_RandomAudienceWoman4:: @ 815F8BF
+ContestHall_EventScript_RandomAudienceWoman4::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_WOMAN_4
 	return
 
-ContestHall_EventScript_RandomAudienceCook:: @ 815F8C5
+ContestHall_EventScript_RandomAudienceCook::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_COOK
 	return
 
-ContestHall_EventScript_RandomAudienceLass:: @ 815F8CB
+ContestHall_EventScript_RandomAudienceLass::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_LASS
 	return
 
-ContestHall_EventScript_RandomAudienceOldWoman:: @ 815F8D1
+ContestHall_EventScript_RandomAudienceOldWoman::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_OLD_WOMAN
 	return
 
-ContestHall_EventScript_RandomAudienceCamper:: @ 815F8D7
+ContestHall_EventScript_RandomAudienceCamper::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_CAMPER
 	return
 
-ContestHall_EventScript_RandomAudiencePicnicker:: @ 815F8DD
+ContestHall_EventScript_RandomAudiencePicnicker::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_PICNICKER
 	return
 
-ContestHall_EventScript_RandomAudienceMan3:: @ 815F8E3
+ContestHall_EventScript_RandomAudienceMan3::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_MAN_3
 	return
 
-ContestHall_EventScript_RandomAudienceWoman5:: @ 815F8E9
+ContestHall_EventScript_RandomAudienceWoman5::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_WOMAN_5
 	return
 
-ContestHall_EventScript_RandomAudienceYoungster:: @ 815F8EF
+ContestHall_EventScript_RandomAudienceYoungster::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_YOUNGSTER
 	return
 
-ContestHall_EventScript_RandomAudienceBugCatcher:: @ 815F8F5
+ContestHall_EventScript_RandomAudienceBugCatcher::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_BUG_CATCHER
 	return
 
-ContestHall_EventScript_RandomAudiencePsychicM:: @ 815F8FB
+ContestHall_EventScript_RandomAudiencePsychicM::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_PSYCHIC_M
 	return
 
-ContestHall_EventScript_RandomAudienceSchoolKidM:: @ 815F901
+ContestHall_EventScript_RandomAudienceSchoolKidM::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_SCHOOL_KID_M
 	return
 
-ContestHall_EventScript_RandomAudienceBlackBelt:: @ 815F907
+ContestHall_EventScript_RandomAudienceBlackBelt::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_BLACK_BELT
 	return
 
-ContestHall_EventScript_RandomAudienceBeauty:: @ 815F90D
+ContestHall_EventScript_RandomAudienceBeauty::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_BEAUTY
 	return
 
-ContestHall_EventScript_RandomAudienceScientist1:: @ 815F913
+ContestHall_EventScript_RandomAudienceScientist1::
 	setvar VAR_TEMP_1, OBJ_EVENT_GFX_SCIENTIST_1
 	return
 
-ContestHall_EventScript_CreateAudience:: @ 815F919
+ContestHall_EventScript_CreateAudience::
 	switch VAR_CONTEST_TYPE
 	case CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_CreateNormalContestAudience
 	case CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_CreateSuperContestAudience
@@ -294,12 +296,12 @@ ContestHall_EventScript_CreateAudience:: @ 815F919
 	case CONTEST_TYPE_LINK, ContestHall_EventScript_CreateMasterContestAudience
 	return
 
-ContestHall_EventScript_CreateNormalContestAudience:: @ 815F956
+ContestHall_EventScript_CreateNormalContestAudience::
 	createvobject OBJ_EVENT_GFX_NINJA_BOY, 20, 3, 2, 3, DIR_SOUTH
 	createvobject OBJ_EVENT_GFX_SCIENTIST_1, 24, 11, 2, 3, DIR_SOUTH
 	return
 
-ContestHall_EventScript_CreateSuperContestAudience:: @ 815F969
+ContestHall_EventScript_CreateSuperContestAudience::
 	createvobject OBJ_EVENT_GFX_BEAUTY, 0, 2, 3, 3, DIR_EAST
 	createvobject OBJ_EVENT_GFX_MAN_5, 1, 2, 4, 3, DIR_EAST
 	createvobject OBJ_EVENT_GFX_HIKER, 2, 2, 7, 3, DIR_EAST
@@ -312,7 +314,7 @@ ContestHall_EventScript_CreateSuperContestAudience:: @ 815F969
 	createvobject OBJ_EVENT_GFX_SCIENTIST_1, 24, 11, 2, 3, DIR_SOUTH
 	return
 
-ContestHall_EventScript_CreateHyperContestAudience:: @ 815F9C4
+ContestHall_EventScript_CreateHyperContestAudience::
 	createvobject OBJ_EVENT_GFX_BEAUTY, 0, 2, 3, 3, DIR_EAST
 	createvobject OBJ_EVENT_GFX_MAN_5, 1, 2, 4, 3, DIR_EAST
 	createvobject OBJ_EVENT_GFX_HIKER, 2, 2, 7, 3, DIR_EAST
@@ -334,7 +336,7 @@ ContestHall_EventScript_CreateHyperContestAudience:: @ 815F9C4
 	createvobject OBJ_EVENT_GFX_MART_EMPLOYEE, 30, 11, 9, 3, DIR_NORTH
 	return
 
-ContestHall_EventScript_CreateMasterContestAudience:: @ 815FA70
+ContestHall_EventScript_CreateMasterContestAudience::
 	createvobject OBJ_EVENT_GFX_BEAUTY, 0, 2, 3, 3, DIR_EAST
 	createvobject OBJ_EVENT_GFX_MAN_5, 1, 2, 4, 3, DIR_EAST
 	createvobject OBJ_EVENT_GFX_HIKER, 2, 2, 7, 3, DIR_EAST
@@ -364,7 +366,7 @@ ContestHall_EventScript_CreateMasterContestAudience:: @ 815FA70
 	createvobject OBJ_EVENT_GFX_MART_EMPLOYEE, 30, 11, 9, 3, DIR_NORTH
 	return
 
-ContestHall_EventScript_SetExitWarp:: @ 815FB64
+ContestHall_EventScript_SetExitWarp::
 	switch VAR_CONTEST_TYPE
 	case CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_SetExitWarpNormalContest
 	case CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_SetExitWarpSuperContest
@@ -373,56 +375,56 @@ ContestHall_EventScript_SetExitWarp:: @ 815FB64
 	case CONTEST_TYPE_LINK, ContestHall_EventScript_SetExitWarpLinkContest
 	return
 
-ContestHall_EventScript_SetExitWarpNormalContest:: @ 815FBA1
+ContestHall_EventScript_SetExitWarpNormalContest::
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
 	warp MAP_VERDANTURF_TOWN_CONTEST_LOBBY, WARP_ID_NONE, 5, 4
 	waitstate
 	end
 
-ContestHall_EventScript_SetExitWarpSuperContest:: @ 815FBAD
+ContestHall_EventScript_SetExitWarpSuperContest::
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
 	warp MAP_FALLARBOR_TOWN_CONTEST_LOBBY, WARP_ID_NONE, 5, 4
 	waitstate
 	end
 
-ContestHall_EventScript_SetExitWarpHyperContest:: @ 815FBB9
+ContestHall_EventScript_SetExitWarpHyperContest::
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
 	warp MAP_SLATEPORT_CITY_CONTEST_LOBBY, WARP_ID_NONE, 5, 4
 	waitstate
 	end
 
-ContestHall_EventScript_SetExitWarpMasterContest:: @ 815FBC5
+ContestHall_EventScript_SetExitWarpMasterContest::
 	incrementgamestat GAME_STAT_ENTERED_CONTEST
 	warp MAP_LILYCOVE_CITY_CONTEST_LOBBY, WARP_ID_NONE, 6, 4
 	waitstate
 	end
 
-ContestHall_EventScript_SetExitWarpLinkContest:: @ 815FBD1
+ContestHall_EventScript_SetExitWarpLinkContest::
 	warp MAP_LILYCOVE_CITY_CONTEST_LOBBY, WARP_ID_NONE, 7, 4
 	waitstate
 	end
 
-VerdanturfTown_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
-FallarborTown_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
-SlateportCity_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
-LilycoveCity_ContestLobby_EventScript_SetPlayerGfx:: @ 815FBDB
+VerdanturfTown_ContestLobby_EventScript_SetPlayerGfx::
+FallarborTown_ContestLobby_EventScript_SetPlayerGfx::
+SlateportCity_ContestLobby_EventScript_SetPlayerGfx::
+LilycoveCity_ContestLobby_EventScript_SetPlayerGfx::
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, ContestLobby_EventScript_SetPlayerGfxBrendan
 	goto_if_eq VAR_RESULT, FEMALE, ContestLobby_EventScript_SetPlayerGfxMay
 	return
 
-VerdanturfTown_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
-FallarborTown_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
-SlateportCity_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
-LilycoveCity_ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
-ContestLobby_EventScript_SetPlayerGfxBrendan:: @ 815FBF3
+VerdanturfTown_ContestLobby_EventScript_SetPlayerGfxBrendan::
+FallarborTown_ContestLobby_EventScript_SetPlayerGfxBrendan::
+SlateportCity_ContestLobby_EventScript_SetPlayerGfxBrendan::
+LilycoveCity_ContestLobby_EventScript_SetPlayerGfxBrendan::
+ContestLobby_EventScript_SetPlayerGfxBrendan::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
 	return
 
-VerdanturfTown_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
-FallarborTown_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
-SlateportCity_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
-LilycoveCity_ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
-ContestLobby_EventScript_SetPlayerGfxMay:: @ 815FBF9
+VerdanturfTown_ContestLobby_EventScript_SetPlayerGfxMay::
+FallarborTown_ContestLobby_EventScript_SetPlayerGfxMay::
+SlateportCity_ContestLobby_EventScript_SetPlayerGfxMay::
+LilycoveCity_ContestLobby_EventScript_SetPlayerGfxMay::
+ContestLobby_EventScript_SetPlayerGfxMay::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
 	return
