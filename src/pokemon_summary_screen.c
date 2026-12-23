@@ -754,7 +754,7 @@ static bool8 LoadGraphics(void)
         gMain.state++;
         break;
     case 3:
-        DmaClearLarge(3, (void *)(VRAM + 0x0), BG_VRAM_SIZE, 0x1000, 32);
+        DmaClearLarge(3, (void *)BG_VRAM, BG_VRAM_SIZE, 0x1000, 32);
         gMain.state++;
         break;
     case 4:
@@ -778,8 +778,8 @@ static bool8 LoadGraphics(void)
         gMain.state++;
         break;
     case 9:
-        DmaCopy16Defvars(3, gSummaryScreenTextTiles, (void *)(VRAM + 0xD000), 320);
-        DmaCopy16Defvars(3, sButtons_Gfx, (void *)(VRAM + 0xD140), sizeof(sButtons_Gfx));
+        DmaCopy16Defvars(3, gSummaryScreenTextTiles, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x280), 10 * TILE_SIZE_4BPP);
+        DmaCopy16Defvars(3, sButtons_Gfx, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x28A), sizeof(sButtons_Gfx));
         sMonSummaryScreen.loadGfxState = 0;
         gMain.state++;
         break;
@@ -871,7 +871,7 @@ static bool8 LoadGraphics(void)
         gPaletteFade.bufferTransferDisabled = FALSE;
 #if DEBUG
         if (gLinkOpen == TRUE)
-            InitDebugHexPrinter((void *)(VRAM + 0xDDE0), 0x8000, (void *)(VRAM + 0xF000), 3);
+            InitDebugHexPrinter(BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x2EF), 2 * BG_CHAR_SIZE, BG_SCREEN_ADDR(30), 3);
 #endif
         return TRUE;
     }
@@ -916,22 +916,22 @@ static bool8 LoadPokemonSummaryScreenGraphics(void)
     switch (sMonSummaryScreen.loadGfxState)
     {
     case 0:
-        LZDecompressVram(gSummaryScreen_Gfx, (void *)VRAM + 0);
+        LZDecompressVram(gSummaryScreen_Gfx, BG_CHAR_ADDR(0));
         break;
     case 1:
-        CpuSet(gSummaryPage_Info_Tilemap, (void *)VRAM + 0xE000, 0x400);
+        CpuSet(gSummaryPage_Info_Tilemap, BG_SCREEN_ADDR(28), BG_SCREEN_SIZE / sizeof(u16));
         break;
     case 2:
-        LZDecompressVram(gSummaryPage_InfoEgg_Tilemap, (void *)VRAM + 0xE800);
+        LZDecompressVram(gSummaryPage_InfoEgg_Tilemap, BG_SCREEN_ADDR(29));
         break;
     case 3:
-        LZDecompressVram(gSummaryPage_Skills_Tilemap, (void *)VRAM + 0x4800);
+        LZDecompressVram(gSummaryPage_Skills_Tilemap, BG_SCREEN_ADDR(9));
         break;
     case 4:
-        CpuSet(gSummaryPage_BattleMoves_Tilemap, (void *)VRAM + 0x5800, 0x400);
+        CpuSet(gSummaryPage_BattleMoves_Tilemap, BG_SCREEN_ADDR(11), BG_SCREEN_SIZE / sizeof(u16));
         break;
     case 5:
-        CpuSet(gSummaryPage_ContestMoves_Tilemap, (void *)VRAM + 0x6800, 0x400);
+        CpuSet(gSummaryPage_ContestMoves_Tilemap, BG_SCREEN_ADDR(13), BG_SCREEN_SIZE / sizeof(u16));
         break;
     case 6:
         LoadCompressedPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 5 * PLTT_SIZE_4BPP);
@@ -1409,13 +1409,13 @@ static void SetDefaultTilemaps(void)
         gBattle_BG1_X = 0x100;
 
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_SKILLS)
-            REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + 0x800;
+            REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + BGCNT_SCREENBASE(8);
 
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-            REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + 0xA00;
+            REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + BGCNT_SCREENBASE(10);
 
         if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
-            REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + 0xC00;
+            REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + BGCNT_SCREENBASE(12);
     }
 }
 
@@ -1435,10 +1435,10 @@ static void PssScrollLeft(u8 taskId)
                 gBattle_BG2_X = 0x100;
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_SKILLS)
-                REG_BG2CNT = (REG_BG2CNT & 0xE0FF) + 0x800;
+                REG_BG2CNT = (REG_BG2CNT & 0xE0FF) + BGCNT_SCREENBASE(8);
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-                REG_BG2CNT = (REG_BG2CNT & 0xE0FF) + 0xA00;
+                REG_BG2CNT = (REG_BG2CNT & 0xE0FF) + BGCNT_SCREENBASE(10);
         }
         else
         {
@@ -1446,10 +1446,10 @@ static void PssScrollLeft(u8 taskId)
                 gBattle_BG1_X = 0x100;
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_SKILLS)
-                REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + 0x800;
+                REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + BGCNT_SCREENBASE(8);
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-                REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + 0xA00;
+                REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + BGCNT_SCREENBASE(10);
         }
 
         tScrollState++;
@@ -1461,8 +1461,8 @@ static void PssScrollLeft(u8 taskId)
             gBattle_BG1_X = bgX;
             if (bgX << 16 == 0)
             {
-                REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 2;
-                REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 1;
+                REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + BGCNT_PRIORITY(2);
+                REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + BGCNT_PRIORITY(1);
                 tScrollState++;
             }
         }
@@ -1472,8 +1472,8 @@ static void PssScrollLeft(u8 taskId)
             gBattle_BG2_X = bgX;
             if (bgX << 16 == 0)
             {
-                REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 1;
-                REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 2;
+                REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + BGCNT_PRIORITY(1);
+                REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + BGCNT_PRIORITY(2);
                 tScrollState++;
             }
         }
@@ -1538,28 +1538,28 @@ static void PssScrollRight(u8 taskId)
         if (sMonSummaryScreen.bgDisplayOrder == 0)
         {
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_SKILLS)
-                REG_BG2CNT = (REG_BG2CNT & 0xE0FC) + 0x801;
+                REG_BG2CNT = (REG_BG2CNT & 0xE0FC) + (BGCNT_SCREENBASE(8) | BGCNT_PRIORITY(1));
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-                REG_BG2CNT = (REG_BG2CNT & 0xE0FC) + 0xA01;
+                REG_BG2CNT = (REG_BG2CNT & 0xE0FC) + (BGCNT_SCREENBASE(10) | BGCNT_PRIORITY(1));
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
-                REG_BG2CNT = (REG_BG2CNT & 0xE0FC) + 0xC01;
+                REG_BG2CNT = (REG_BG2CNT & 0xE0FC) + (BGCNT_SCREENBASE(12) | BGCNT_PRIORITY(1));
 
-            REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 2;
+            REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + BGCNT_PRIORITY(2);
         }
         else
         {
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_SKILLS)
-                REG_BG1CNT = (REG_BG1CNT & 0xE0FC) + 0x801;
+                REG_BG1CNT = (REG_BG1CNT & 0xE0FC) + (BGCNT_SCREENBASE(8) | BGCNT_PRIORITY(1));
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_BATTLE_MOVES)
-                REG_BG1CNT = (REG_BG1CNT & 0xE0FC) + 0xA01;
+                REG_BG1CNT = (REG_BG1CNT & 0xE0FC) + (BGCNT_SCREENBASE(10) | BGCNT_PRIORITY(1));
 
             if (sMonSummaryScreen.currPageIndex == PSS_PAGE_CONTEST_MOVES)
-                REG_BG1CNT = (REG_BG1CNT & 0xE0FC) + 0xC01;
+                REG_BG1CNT = (REG_BG1CNT & 0xE0FC) + (BGCNT_SCREENBASE(12) | BGCNT_PRIORITY(1));
 
-            REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 2;
+            REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + BGCNT_PRIORITY(2);
         }
 
         tScrollState++;
@@ -2064,7 +2064,7 @@ u8 GetMoveSlotToReplace(void)
 
 static void SummaryScreen_PlaceTextTile(u8 tile, u8 palette, u8 x, u8 y)
 {
-    u16 *vramAddr = (u16 *)(VRAM + 0xF000) + x + y * 32;
+    u16 *vramAddr = (u16 *)BG_SCREEN_ADDR(30) + x + y * 32;
     vramAddr[0] = (palette << 12) + 0x200 + tile * 2 + 0x80;
     vramAddr[32] = (palette << 12) + 0x200 + tile * 2 + 0x81;
 }
@@ -2530,7 +2530,7 @@ static void DrawContestMoveHearts(u16 move)
 {
     u8 i;
     u8 effectValue;
-    u16 *tilemap = (u16 *)(VRAM + 0x6800);
+    u16 *tilemap = (u16 *)BG_SCREEN_ADDR(13);
     u16 tile;
 
     // The function didn't change much between Ruby and Emerald, but unlike
@@ -2926,7 +2926,7 @@ static void DrawExperienceProgressBar(struct Pokemon *mon, u8 left, u8 top)
 
 
     // Draw each of the 8 tiles that make up the experience progress bar.
-    vramAddr = (u16 *)(VRAM + 0x4CAA);
+    vramAddr = (u16 *)(BG_SCREEN_ADDR(9) + 0x4AA);
     for (i = 0; i < 8; i++)
     {
         u16 tile;
@@ -2991,8 +2991,8 @@ static void PrintSummaryWindowHeaderText(void)
 // dot will be drawn in between the pokeball and the mon's level.
 static void DrawPokerusCuredSymbol(struct Pokemon *mon)
 {
-    u16 *vram1 = (u16 *)(VRAM + 0xE444);
-    u16 *vram2 = (u16 *)(VRAM + 0xEC44);
+    u16 *vram1 = (u16 *)(BG_SCREEN_ADDR(28) + 0x444);
+    u16 *vram2 = (u16 *)(BG_SCREEN_ADDR(29) + 0x444);
 
     if (!CheckPartyPokerus(mon, 0) && CheckPartyHasHadPokerus(mon, 0))
     {
@@ -3063,14 +3063,14 @@ void DrawSummaryScreenNavigationDots(void)
         }
     }
 
-    DmaCopy16Defvars(3, tilemap, (void *)(VRAM + 0xE016), sizeof(tilemap));
+    DmaCopy16Defvars(3, tilemap, (BG_SCREEN_ADDR(28) + 0x16), sizeof(tilemap));
 
     for (i = 0; i < (PSS_PAGE_COUNT * 2); i++)
     {
         tilemap[i] += 0x10;
     }
 
-    DmaCopy16Defvars(3, tilemap, (void *)(VRAM + 0xE056), sizeof(tilemap));
+    DmaCopy16Defvars(3, tilemap, (BG_SCREEN_ADDR(28) + 0x56), sizeof(tilemap));
 }
 
 #define tScrollingSpeed data[0]
@@ -3210,7 +3210,7 @@ static void Task_SlidePowerAccWindow(u8 taskId)
 
     if (visibleColumns > 0)
     {
-        dest = (u8 *)(VRAM + 0x5B40) + (10 - visibleColumns) * 2;
+        dest = (u8 *)(BG_SCREEN_ADDR(11) + 0x340) + (10 - visibleColumns) * 2;
         for (i = 0; i < 7; i++)
         {
             CpuCopy16(&gSummaryPage_BattleMoves_Tilemap[(i + 13) * 64], dest, visibleColumns * 2);
@@ -3219,7 +3219,7 @@ static void Task_SlidePowerAccWindow(u8 taskId)
     }
     if (visibleColumns < 10)
     {
-        dest = (u8 *)(VRAM + 0x5B40);
+        dest = (u8 *)(BG_SCREEN_ADDR(11) + 0x340);
         for (i = 0; i < 7; i++)
         {
             CpuFill16(tFillTile, dest, (10 - visibleColumns) * 2);
@@ -3292,7 +3292,7 @@ static void Task_SlideAppealJamWindow(u8 taskId)
 
     if (visibleColumns > 0)
     {
-        dest = (u8 *)(VRAM + 0x6B40) + (10 - visibleColumns) * 2;
+        dest = (u8 *)(BG_SCREEN_ADDR(13) + 0x340) + (10 - visibleColumns) * 2;
         for (i = 0; i < 7; i++)
         {
             CpuCopy16(&gSummaryPage_ContestMoves_Tilemap[(i + 13) * 64], dest, visibleColumns * 2);
@@ -3301,7 +3301,7 @@ static void Task_SlideAppealJamWindow(u8 taskId)
     }
     if (visibleColumns < 10)
     {
-        dest = (u8 *)(VRAM + 0x6B40);
+        dest = (u8 *)(BG_SCREEN_ADDR(13) + 0x340);
         for (i = 0; i < 7; i++)
         {
             CpuFill16(tFillTile, dest, (10 - visibleColumns) * 2);
@@ -3364,7 +3364,7 @@ static void PositionAppealJamSlidingWindow(s8 speed, u8 selectedMoveIndex)
 static void TilemapFiveMovesDisplay(u8 remove)
 {
     u8 i;
-    u16 *vramAddr = (u16 *)(VRAM + 0x6AD4);
+    u16 *vramAddr = (u16 *)(BG_SCREEN_ADDR(13) + 0x2D4);
 
     if (remove == 0)
     {
@@ -3397,7 +3397,7 @@ static void TilemapFiveMovesDisplay(u8 remove)
         }
     }
 
-    vramAddr = (u16 *)(VRAM + 0x5AD4);
+    vramAddr = (u16 *)(BG_SCREEN_ADDR(11) + 0x2D4);
 
     if (remove == 0)
     {
