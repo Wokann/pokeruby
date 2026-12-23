@@ -1,4 +1,5 @@
-EventScript_CutTree:: @ 81B0DCC
+@ Interact with cuttable tree
+EventScript_CutTree::
 	lockall
 	goto_if_unset FLAG_BADGE01_GET, EventScript_CheckTreeCantCut
 	checkpartymove MOVE_CUT
@@ -15,29 +16,30 @@ EventScript_CutTree:: @ 81B0DCC
 	goto EventScript_CutTreeDown
 	end
 
-EventScript_UseCut:: @ 81B0E16
+@ Use cut from party menu
+EventScript_UseCut::
 	lockall
 	dofieldeffect FLDEFF_USE_CUT_ON_TREE
 	waitstate
 	goto EventScript_CutTreeDown
 	end
 
-EventScript_CutTreeDown:: @ 81B0E21
+EventScript_CutTreeDown::
 	applywaitmovement VAR_LAST_TALKED, Movement_CutTreeDown @ tree cut animation
 	removeobject VAR_LAST_TALKED @ tree disappears
 	releaseall
 	end
 
-Movement_CutTreeDown: @ 81B0E30
+Movement_CutTreeDown:
 	cut_tree
 	step_end
 
-EventScript_CheckTreeCantCut:: @ 81B0E32
+EventScript_CheckTreeCantCut::
 	msgbox Text_CantCut, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CancelCut:: @ 81B0E3C
+EventScript_CancelCut::
 	closemessage
 	releaseall
 	end
@@ -60,7 +62,8 @@ EventScript_CancelCut:: @ 81B0E3C
 .endif
 .endif
 
-EventScript_RockSmash:: @ 81B0EB7
+@ Interact with smashable rock
+EventScript_RockSmash::
 	lockall
 	goto_if_unset FLAG_BADGE03_GET, EventScript_CantSmashRock
 	checkpartymove MOVE_ROCK_SMASH
@@ -77,14 +80,15 @@ EventScript_RockSmash:: @ 81B0EB7
 	goto EventScript_SmashRock
 	end
 
-EventScript_UseRockSmash:: @ 81B0F01
+@ Use rock smash from party menu
+EventScript_UseRockSmash::
 	lockall
 	dofieldeffect FLDEFF_USE_ROCK_SMASH
 	waitstate
 	goto EventScript_SmashRock
 	end
 
-EventScript_SmashRock:: @ 81B0F0C
+EventScript_SmashRock::
 	applywaitmovement VAR_LAST_TALKED, Movement_SmashRock
 	removeobject VAR_LAST_TALKED
 	specialvar VAR_RESULT, TryUpdateRusturfTunnelState
@@ -95,20 +99,20 @@ EventScript_SmashRock:: @ 81B0F0C
 	releaseall
 	end
 
-EventScript_EndSmash:: @ 81B0F3A
+EventScript_EndSmash::
 	releaseall
 	end
 
-Movement_SmashRock: @ 81B0F3C
+Movement_SmashRock:
 	rock_smash_break
 	step_end
 
-EventScript_CantSmashRock:: @ 81B0F3E
+EventScript_CantSmashRock::
 	msgbox Text_CantSmash, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CancelSmash:: @ 81B0F48
+EventScript_CancelSmash::
 	closemessage
 	releaseall
 	end
@@ -131,7 +135,7 @@ EventScript_CancelSmash:: @ 81B0F48
 .endif
 .endif
 
-EventScript_StrengthBoulder:: @ 81B0FCB
+EventScript_StrengthBoulder::
 	lockall
 	goto_if_unset FLAG_BADGE04_GET, EventScript_CantStrength
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
@@ -146,30 +150,30 @@ EventScript_StrengthBoulder:: @ 81B0FCB
 	goto EventScript_ActivateStrength
 	end
 
-EventScript_UseStrength:: @ 81B100E
+EventScript_UseStrength::
 	lockall
 	dofieldeffect FLDEFF_USE_STRENGTH
 	waitstate
 	goto EventScript_ActivateStrength
 	end
 
-EventScript_ActivateStrength:: @ 81B1019
+EventScript_ActivateStrength::
 	setflag FLAG_SYS_USE_STRENGTH
 	msgbox Text_MonUsedStrength, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CantStrength:: @ 81B1026
+EventScript_CantStrength::
 	msgbox Text_CantStrength, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CheckActivatedBoulder:: @ 81B1030
+EventScript_CheckActivatedBoulder::
 	msgbox Text_StrengthActivated, MSGBOX_SIGN
 	releaseall
 	end
 
-EventScript_CancelStrength:: @ 81B103A
+EventScript_CancelStrength::
 	closemessage
 	releaseall
 	end
@@ -192,7 +196,7 @@ EventScript_CancelStrength:: @ 81B103A
 .endif
 .endif
 
-EventScript_UseWaterfall:: @ 81B115A
+EventScript_UseWaterfall::
 	lockall
 	checkpartymove MOVE_WATERFALL
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
@@ -204,11 +208,13 @@ EventScript_UseWaterfall:: @ 81B115A
 	dofieldeffect FLDEFF_USE_WATERFALL
 	goto EventScript_EndWaterfall
 
-EventScript_CannotUseWaterfall:: @ 81B1194
+EventScript_CannotUseWaterfall::
 	lockall
-EventScript_CantWaterfall:: @ 81B1195
+
+EventScript_CantWaterfall::
 	msgbox Text_CantWaterfall, MSGBOX_DEFAULT
-EventScript_EndWaterfall::  @ 81B119D
+
+EventScript_EndWaterfall::
 	releaseall
 	end
 
@@ -230,7 +236,7 @@ EventScript_EndWaterfall::  @ 81B119D
 .endif
 .endif
 
-EventScript_UseDive:: @ 81B1220
+EventScript_UseDive::
 	lockall
 	checkpartymove MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
@@ -244,14 +250,14 @@ EventScript_UseDive:: @ 81B1220
 	goto EventScript_EndDive
 	lockall
 
-EventScript_CantDive:: @ 81B125F
+EventScript_CantDive::
 	msgbox Text_CantDive, MSGBOX_DEFAULT
 
-EventScript_EndDive:: @ 81B1267
+EventScript_EndDive::
 	releaseall
 	end
 
-EventScript_UseDiveUnderwater:: @ 81B1269
+EventScript_UseDiveUnderwater::
 	lockall
 	checkpartymove MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
@@ -264,17 +270,17 @@ EventScript_UseDiveUnderwater:: @ 81B1269
 	dofieldeffect FLDEFF_USE_DIVE
 	goto EventScript_EndSurface
 
-EventScript_CantSurface:: @ 81B12A7
+EventScript_CantSurface::
 	lockall
 	msgbox Text_CantSurface, MSGBOX_DEFAULT
 	goto EventScript_EndSurface
 
-@ not used
-EventScript_SurfacingBlocked: @ 81B12B5
+@ Unused
+EventScript_SurfacingBlocked:
 	lockall
 	msgbox Text_SurfacingBlocked, MSGBOX_DEFAULT
 
-EventScript_EndSurface:: @ 81B12BE
+EventScript_EndSurface::
 	releaseall
 	end
 
@@ -296,7 +302,7 @@ EventScript_EndSurface:: @ 81B12BE
 .endif
 .endif
 
-EventScript_FailSweetScent:: @ 81B140C
+EventScript_FailSweetScent::
 	msgbox Text_FailSweetScent, MSGBOX_SIGN
 	end
 

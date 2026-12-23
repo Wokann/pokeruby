@@ -1,539 +1,539 @@
-Route102_EventScript_ItemPotion:: @ 81B1439
+Route102_EventScript_ItemPotion::
 	finditem ITEM_POTION
 	end
 
-Route103_EventScript_ItemGuardSpec:: @ 81B1446
+Route103_EventScript_ItemGuardSpec::
 	finditem ITEM_GUARD_SPEC
 	end
 
-Route104_EventScript_ItemPPUp:: @ 81B1453
+Route104_EventScript_ItemPPUp::
 	finditem ITEM_PP_UP
 	end
 
-Route104_EventScript_ItemPokeBall:: @ 81B1460
+Route104_EventScript_ItemPokeBall::
 	finditem ITEM_POKE_BALL
 	end
 
-Route104_EventScript_ItemXAccuracy:: @ 81B146D
+Route104_EventScript_ItemXAccuracy::
 	finditem ITEM_X_ACCURACY
 	end
 
-Route104_EventScript_ItemPotion:: @ 81B147A
+Route104_EventScript_ItemPotion::
 	finditem ITEM_POTION
 	end
 
-Route105_EventScript_ItemIron:: @ 81B1487
+Route105_EventScript_ItemIron::
 	finditem ITEM_IRON
 	end
 
-Route106_EventScript_ItemProtein:: @ 81B1494
+Route106_EventScript_ItemProtein::
 	finditem ITEM_PROTEIN
 	end
 
-Route109_EventScript_ItemPPUp:: @ 81B14A1
+Route109_EventScript_ItemPPUp::
 	finditem ITEM_PP_UP
 	end
 
-Route110_EventScript_ItemRareCandy:: @ 81B14AE
+Route110_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-Route110_EventScript_ItemDireHit:: @ 81B14BB
+Route110_EventScript_ItemDireHit::
 	finditem ITEM_DIRE_HIT
 	end
 
-Route111_EventScript_ItemTMSandstorm:: @ 81B14C8
+Route111_EventScript_ItemTMSandstorm::
 	finditem ITEM_TM_SANDSTORM
 	end
 
-Route111_EventScript_ItemStardust:: @ 81B14D5
+Route111_EventScript_ItemStardust::
 	finditem ITEM_STARDUST
 	end
 
-Route111_EventScript_ItemHPUp:: @ 81B14E2
+Route111_EventScript_ItemHPUp::
 	finditem ITEM_HP_UP
 	end
 
-Route112_EventScript_ItemNugget:: @ 81B14EF
+Route112_EventScript_ItemNugget::
 	finditem ITEM_NUGGET
 	end
 
-Route113_EventScript_ItemMaxEther:: @ 81B14FC
+Route113_EventScript_ItemMaxEther::
 	finditem ITEM_MAX_ETHER
 	end
 
-Route113_EventScript_ItemSuperRepel:: @ 81B1509
+Route113_EventScript_ItemSuperRepel::
 	finditem ITEM_SUPER_REPEL
 	end
 
-Route114_EventScript_ItemRareCandy:: @ 81B1516
+Route114_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-Route114_EventScript_ItemProtein:: @ 81B1523
+Route114_EventScript_ItemProtein::
 	finditem ITEM_PROTEIN
 	end
 
-Route115_EventScript_ItemSuperPotion:: @ 81B1530
+Route115_EventScript_ItemSuperPotion::
 	finditem ITEM_SUPER_POTION
 	end
 
-Route115_EventScript_ItemTMFocusPunch:: @ 81B153D
+Route115_EventScript_ItemTMFocusPunch::
 	finditem ITEM_TM_FOCUS_PUNCH
 	end
 
-Route115_EventScript_ItemIron:: @ 81B154A
+Route115_EventScript_ItemIron::
 	finditem ITEM_IRON
 	end
 
-Route115_EventScript_ItemGreatBall:: @ 81B1557
+Route115_EventScript_ItemGreatBall::
 	finditem ITEM_GREAT_BALL
 	end
 
-Route116_EventScript_ItemXSpecial:: @ 81B1564
+Route116_EventScript_ItemXSpecial::
 	finditem ITEM_X_SPECIAL
 	end
 
-Route116_EventScript_ItemEther:: @ 81B1571
+Route116_EventScript_ItemEther::
 	finditem ITEM_ETHER
 	end
 
-Route116_EventScript_ItemRepel:: @ 81B157E
+Route116_EventScript_ItemRepel::
 	finditem ITEM_REPEL
 	end
 
-Route116_EventScript_ItemHPUp:: @ 81B158B
+Route116_EventScript_ItemHPUp::
 	finditem ITEM_HP_UP
 	end
 
-Route117_EventScript_ItemGreatBall:: @ 81B1598
+Route117_EventScript_ItemGreatBall::
 	finditem ITEM_GREAT_BALL
 	end
 
-Route117_EventScript_ItemRevive:: @ 81B15A5
+Route117_EventScript_ItemRevive::
 	finditem ITEM_REVIVE
 	end
 
-Route118_EventScript_ItemHyperPotion:: @ 81B15B2
+Route118_EventScript_ItemHyperPotion::
 	finditem ITEM_HYPER_POTION
 	end
 
-Route119_EventScript_ItemSuperRepel:: @ 81B15BF
+Route119_EventScript_ItemSuperRepel::
 	finditem ITEM_SUPER_REPEL
 	end
 
-Route119_EventScript_ItemZinc:: @ 81B15CC
+Route119_EventScript_ItemZinc::
 	finditem ITEM_ZINC
 	end
 
-Route119_EventScript_ItemElixir:: @ 81B15D9
+Route119_EventScript_ItemElixir::
 	finditem ITEM_ELIXIR
 	end
 
-Route119_EventScript_ItemLeafStone:: @ 81B15E6
+Route119_EventScript_ItemLeafStone::
 	finditem ITEM_LEAF_STONE
 	end
 
-Route119_EventScript_ItemRareCandy:: @ 81B15F3
+Route119_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-Route119_EventScript_ItemHyperPotion:: @ 81B1600
+Route119_EventScript_ItemHyperPotion::
 	finditem ITEM_HYPER_POTION
 	end
 
-Route119_EventScript_ItemHyperPotion2:: @ 81B160D
+Route119_EventScript_ItemHyperPotion2::
 	finditem ITEM_HYPER_POTION
 	end
 
-Route120_EventScript_ItemNugget:: @ 81B161A
+Route120_EventScript_ItemNugget::
 	finditem ITEM_NUGGET
 	end
 
-Route120_EventScript_ItemFullHeal:: @ 81B1627
+Route120_EventScript_ItemFullHeal::
 	finditem ITEM_FULL_HEAL
 	end
 
-Route120_EventScript_ItemHyperPotion:: @ 81B1634
+Route120_EventScript_ItemHyperPotion::
 	finditem ITEM_HYPER_POTION
 	end
 
-Route120_EventScript_ItemNestBall:: @ 81B1641
+Route120_EventScript_ItemNestBall::
 	finditem ITEM_NEST_BALL
 	end
 
-Route121_EventScript_ItemCarbos:: @ 81B164E
+Route121_EventScript_ItemCarbos::
 	finditem ITEM_CARBOS
 	end
 
-Route123_EventScript_ItemCalcium:: @ 81B165B
+Route123_EventScript_ItemCalcium::
 	finditem ITEM_CALCIUM
 	end
 
-Route123_EventScript_ItemRareCandy:: @ 81B1668
+Route123_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-Route123_EventScript_ItemUltraBall:: @ 81B1675
+Route123_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
 
-Route123_EventScript_ItemElixir:: @ 81B1682
+Route123_EventScript_ItemElixir::
 	finditem ITEM_ELIXIR
 	end
 
-Route124_EventScript_ItemRedShard:: @ 81B168F
+Route124_EventScript_ItemRedShard::
 	finditem ITEM_RED_SHARD
 	end
 
-Route124_EventScript_ItemBlueShard:: @ 81B169C
+Route124_EventScript_ItemBlueShard::
 	finditem ITEM_BLUE_SHARD
 	end
 
-Route124_EventScript_ItemYellowShard:: @ 81B16A9
+Route124_EventScript_ItemYellowShard::
 	finditem ITEM_YELLOW_SHARD
 	end
 
-Route126_EventScript_ItemGreenShard:: @ 81B16B6
+Route126_EventScript_ItemGreenShard::
 	finditem ITEM_GREEN_SHARD
 	end
 
-Route127_EventScript_ItemZinc:: @ 81B16C3
+Route127_EventScript_ItemZinc::
 	finditem ITEM_ZINC
 	end
 
-Route127_EventScript_ItemCarbos:: @ 81B16D0
+Route127_EventScript_ItemCarbos::
 	finditem ITEM_CARBOS
 	end
 
-Route132_EventScript_ItemRareCandy:: @ 81B16DD
+Route132_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-Route133_EventScript_ItemBigPearl:: @ 81B16EA
+Route133_EventScript_ItemBigPearl::
 	finditem ITEM_BIG_PEARL
 	end
 
-Route133_EventScript_ItemStarPiece:: @ 81B16F7
+Route133_EventScript_ItemStarPiece::
 	finditem ITEM_STAR_PIECE
 	end
 
-PetalburgCity_EventScript_ItemMaxRevive:: @ 81B1704
+PetalburgCity_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE
 	end
 
-PetalburgCity_EventScript_ItemEther:: @ 81B1711
+PetalburgCity_EventScript_ItemEther::
 	finditem ITEM_ETHER
 	end
 
-MauvilleCity_EventScript_ItemXSpeed:: @ 81B171E
+MauvilleCity_EventScript_ItemXSpeed::
 	finditem ITEM_X_SPEED
 	end
 
-RustboroCity_EventScript_ItemXDefend:: @ 81B172B
+RustboroCity_EventScript_ItemXDefend::
 	finditem ITEM_X_DEFEND
 	end
 
-LilycoveCity_EventScript_ItemMaxRepel:: @ 81B1738
+LilycoveCity_EventScript_ItemMaxRepel::
 	finditem ITEM_MAX_REPEL
 	end
 
-MossdeepCity_EventScript_ItemNetBall:: @ 81B1745
+MossdeepCity_EventScript_ItemNetBall::
 	finditem ITEM_NET_BALL
 	end
 
-PetalburgWoods_EventScript_ItemXAttack:: @ 81B1752
+PetalburgWoods_EventScript_ItemXAttack::
 	finditem ITEM_X_ATTACK
 	end
 
-PetalburgWoods_EventScript_ItemGreatBall:: @ 81B175F
+PetalburgWoods_EventScript_ItemGreatBall::
 	finditem ITEM_GREAT_BALL
 	end
 
-PetalburgWoods_EventScript_ItemEther:: @ 81B176C
+PetalburgWoods_EventScript_ItemEther::
 	finditem ITEM_ETHER
 	end
 
-PetalburgWoods_EventScript_ItemParalyzeHeal:: @ 81B1779
+PetalburgWoods_EventScript_ItemParalyzeHeal::
 	finditem ITEM_PARALYZE_HEAL
 	end
 
-RusturfTunnel_EventScript_ItemPokeBall:: @ 81B1786
+RusturfTunnel_EventScript_ItemPokeBall::
 	finditem ITEM_POKE_BALL
 	end
 
-RusturfTunnel_EventScript_ItemMaxEther:: @ 81B1793
+RusturfTunnel_EventScript_ItemMaxEther::
 	finditem ITEM_MAX_ETHER
 	end
 
-GraniteCave_1F_EventScript_ItemEscapeRope:: @ 81B17A0
+GraniteCave_1F_EventScript_ItemEscapeRope::
 	finditem ITEM_ESCAPE_ROPE
 	end
 
-GraniteCave_B1F_EventScript_ItemPokeBall:: @ 81B17AD
+GraniteCave_B1F_EventScript_ItemPokeBall::
 	finditem ITEM_POKE_BALL
 	end
 
-GraniteCave_B2F_EventScript_ItemRepel:: @ 81B17BA
+GraniteCave_B2F_EventScript_ItemRepel::
 	finditem ITEM_REPEL
 	end
 
-GraniteCave_B2F_EventScript_ItemRareCandy:: @ 81B17C7
+GraniteCave_B2F_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-JaggedPass_EventScript_ItemBurnHeal:: @ 81B17D4
+JaggedPass_EventScript_ItemBurnHeal::
 	finditem ITEM_BURN_HEAL
 	end
 
-FieryPath_EventScript_ItemFireStone:: @ 81B17E1
+FieryPath_EventScript_ItemFireStone::
 	finditem ITEM_FIRE_STONE
 	end
 
-FieryPath_EventScript_ItemTMToxic:: @ 81B17EE
+FieryPath_EventScript_ItemTMToxic::
 	finditem ITEM_TM_TOXIC
 	end
 
-MeteorFalls_1F_1R_EventScript_ItemTMIronTail:: @ 81B17FB
+MeteorFalls_1F_1R_EventScript_ItemTMIronTail::
 	finditem ITEM_TM_IRON_TAIL
 	end
 
-MeteorFalls_1F_1R_EventScript_ItemFullHeal:: @ 81B1808
+MeteorFalls_1F_1R_EventScript_ItemFullHeal::
 	finditem ITEM_FULL_HEAL
 	end
 
-MeteorFalls_1F_1R_EventScript_ItemMoonStone:: @ 81B1815
+MeteorFalls_1F_1R_EventScript_ItemMoonStone::
 	finditem ITEM_MOON_STONE
 	end
 
-MeteorFalls_1F_1R_EventScript_ItemPPUP:: @ 81B1822
+MeteorFalls_1F_1R_EventScript_ItemPPUP::
 	finditem ITEM_PP_UP
 	end
 
-MeteorFalls_B1F_2R_EventScript_ItemTMDragonClaw:: @ 81B182F
+MeteorFalls_B1F_2R_EventScript_ItemTMDragonClaw::
 	finditem ITEM_TM_DRAGON_CLAW
 	end
 
-NewMauville_Inside_EventScript_ItemUltraBall:: @ 81B183C
+NewMauville_Inside_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
 
-NewMauville_Inside_EventScript_ItemEscapeRope:: @ 81B1849
+NewMauville_Inside_EventScript_ItemEscapeRope::
 	finditem ITEM_ESCAPE_ROPE
 	end
 
-NewMauville_Inside_EventScript_ItemThunderStone:: @ 81B1856
+NewMauville_Inside_EventScript_ItemThunderStone::
 	finditem ITEM_THUNDER_STONE
 	end
 
-NewMauville_Inside_EventScript_ItemFullHeal:: @ 81B1863
+NewMauville_Inside_EventScript_ItemFullHeal::
 	finditem ITEM_FULL_HEAL
 	end
 
-NewMauville_Inside_EventScript_ItemParalyzeHeal:: @ 81B1870
+NewMauville_Inside_EventScript_ItemParalyzeHeal::
 	finditem ITEM_PARALYZE_HEAL
 	end
 
-AbandonedShip_Rooms_1F_EventScript_ItemHarborMail:: @ 81B187D
+AbandonedShip_Rooms_1F_EventScript_ItemHarborMail::
 	finditem ITEM_HARBOR_MAIL
 	end
 
-AbandonedShip_Rooms_B1F_EventScript_ItemEscapeRope:: @ 81B188A
+AbandonedShip_Rooms_B1F_EventScript_ItemEscapeRope::
 	finditem ITEM_ESCAPE_ROPE
 	end
 
-AbandonedShip_Rooms2_B1F_EventScript_ItemDiveBall:: @ 81B1897
+AbandonedShip_Rooms2_B1F_EventScript_ItemDiveBall::
 	finditem ITEM_DIVE_BALL
 	end
 
-AbandonedShip_Room_B1F_EventScript_ItemTMIceBeam:: @ 81B18A4
+AbandonedShip_Room_B1F_EventScript_ItemTMIceBeam::
 	finditem ITEM_TM_ICE_BEAM
 	end
 
-AbandonedShip_Rooms2_1F_EventScript_ItemRevive:: @ 81B18B1
+AbandonedShip_Rooms2_1F_EventScript_ItemRevive::
 	finditem ITEM_REVIVE
 	end
 
-AbandonedShip_CaptainsOffice_EventScript_ItemStorageKey:: @ 81B18BE
+AbandonedShip_CaptainsOffice_EventScript_ItemStorageKey::
 	finditem ITEM_STORAGE_KEY
 	end
 
-AbandonedShip_HiddenFloorRooms_EventScript_ItemLuxuryBall:: @ 81B18CB
+AbandonedShip_HiddenFloorRooms_EventScript_ItemLuxuryBall::
 	finditem ITEM_LUXURY_BALL
 	end
 
-AbandonedShip_HiddenFloorRooms_EventScript_ItemScanner:: @ 81B18D8
+AbandonedShip_HiddenFloorRooms_EventScript_ItemScanner::
 	finditem ITEM_SCANNER
 	end
 
-AbandonedShip_HiddenFloorRooms_EventScript_ItemWaterStone:: @ 81B18E5
+AbandonedShip_HiddenFloorRooms_EventScript_ItemWaterStone::
 	finditem ITEM_WATER_STONE
 	end
 
-AbandonedShip_HiddenFloorRooms_EventScript_ItemTMRainDance:: @ 81B18F2
+AbandonedShip_HiddenFloorRooms_EventScript_ItemTMRainDance::
 	finditem ITEM_TM_RAIN_DANCE
 	end
 
-ScorchedSlab_EventScript_ItemTMSunnyDay:: @ 81B18FF
+ScorchedSlab_EventScript_ItemTMSunnyDay::
 	finditem ITEM_TM_SUNNY_DAY
 	end
 
-SafariZone_Northwest_EventScript_ItemTMSolarBeam:: @ 81B190C
+SafariZone_Northwest_EventScript_ItemTMSolarBeam::
 	finditem ITEM_TM_SOLAR_BEAM
 	end
 
-SafariZone_North_EventScript_ItemCalcium:: @ 81B1919
+SafariZone_North_EventScript_ItemCalcium::
 	finditem ITEM_CALCIUM
 	end
 
-SafariZone_Southwest_EventScript_ItemMaxRevive:: @ 81B1926
+SafariZone_Southwest_EventScript_ItemMaxRevive::
 	finditem ITEM_MAX_REVIVE
 	end
 
-MtPyre_2F_EventScript_ItemUltraBall:: @ 81B1933
+MtPyre_2F_EventScript_ItemUltraBall::
 	finditem ITEM_ULTRA_BALL
 	end
 
-MtPyre_3F_EventScript_ItemSuperRepel:: @ 81B1940
+MtPyre_3F_EventScript_ItemSuperRepel::
 	finditem ITEM_SUPER_REPEL
 	end
 
-MtPyre_4F_EventScript_ItemSeaIncense:: @ 81B194D
+MtPyre_4F_EventScript_ItemSeaIncense::
 	finditem ITEM_SEA_INCENSE
 	end
 
-MtPyre_5F_EventScript_ItemLaxIncense:: @ 81B195A
+MtPyre_5F_EventScript_ItemLaxIncense::
 	finditem ITEM_LAX_INCENSE
 	end
 
-MtPyre_6F_EventScript_ItemTMShadowBall:: @ 81B1967
+MtPyre_6F_EventScript_ItemTMShadowBall::
 	finditem ITEM_TM_SHADOW_BALL
 	end
 
-MtPyre_Exterior_EventScript_ItemMaxPotion:: @ 81B1974
+MtPyre_Exterior_EventScript_ItemMaxPotion::
 	finditem ITEM_MAX_POTION
 	end
 
-MtPyre_Exterior_EventScript_ItemTMSkillSwap:: @ 81B1981
+MtPyre_Exterior_EventScript_ItemTMSkillSwap::
 	finditem ITEM_TM_SKILL_SWAP
 	end
 
-AquaHideout_B1F_EventScript_ItemMasterBall:: @ 81B198E
+AquaHideout_B1F_EventScript_ItemMasterBall::
 	finditem ITEM_MASTER_BALL
 	end
 
-AquaHideout_B1F_EventScript_ItemNugget:: @ 81B199B
+AquaHideout_B1F_EventScript_ItemNugget::
 	finditem ITEM_NUGGET
 	end
 
-AquaHideout_B1F_EventScript_ItemMaxElixir:: @ 81B19A8
+AquaHideout_B1F_EventScript_ItemMaxElixir::
 	finditem ITEM_MAX_ELIXIR
 	end
 
-AquaHideout_B2F_EventScript_ItemNestBall:: @ 81B19B5
+AquaHideout_B2F_EventScript_ItemNestBall::
 	finditem ITEM_NEST_BALL
 	end
 
-MagmaHideout_B1F_EventScript_ItemMasterBall:: @ 81B19C2
+MagmaHideout_B1F_EventScript_ItemMasterBall::
 	finditem ITEM_MASTER_BALL
 	end
 
-MagmaHideout_B1F_EventScript_ItemNugget:: @ 81B19CF
+MagmaHideout_B1F_EventScript_ItemNugget::
 	finditem ITEM_NUGGET
 	end
 
-MagmaHideout_B1F_EventScript_ItemMaxElixir:: @ 81B19DC
+MagmaHideout_B1F_EventScript_ItemMaxElixir::
 	finditem ITEM_MAX_ELIXIR
 	end
 
-MagmaHideout_B2F_EventScript_ItemNestBall:: @ 81B19E9
+MagmaHideout_B2F_EventScript_ItemNestBall::
 	finditem ITEM_NEST_BALL
 	end
 
-ShoalCave_LowTideEntranceRoom_EventScript_ItemBigPearl:: @ 81B19F6
+ShoalCave_LowTideEntranceRoom_EventScript_ItemBigPearl::
 	finditem ITEM_BIG_PEARL
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ItemRareCandy:: @ 81B1A03
+ShoalCave_LowTideInnerRoom_EventScript_ItemRareCandy::
 	finditem ITEM_RARE_CANDY
 	end
 
-ShoalCave_LowTideStairsRoom_EventScript_ItemIceHeal:: @ 81B1A10
+ShoalCave_LowTideStairsRoom_EventScript_ItemIceHeal::
 	finditem ITEM_ICE_HEAL
 	end
 
-ShoalCave_LowTideIceRoom_EventScript_ItemTMHail:: @ 81B1A1D
+ShoalCave_LowTideIceRoom_EventScript_ItemTMHail::
 	finditem ITEM_TM_HAIL
 	end
 
-ShoalCave_LowTideIceRoom_EventScript_ItemNeverMeltIce:: @ 81B1A2A
+ShoalCave_LowTideIceRoom_EventScript_ItemNeverMeltIce::
 	finditem ITEM_NEVER_MELT_ICE
 	end
 
-SeafloorCavern_Room9_EventScript_ItemTMEarthquake:: @ 81B1A37
+SeafloorCavern_Room9_EventScript_ItemTMEarthquake::
 	finditem ITEM_TM_EARTHQUAKE
 	end
 
-CaveOfOrigin_B3F_EventScript_ItemHMWaterfall:: @ 81B1A44
+CaveOfOrigin_B3F_EventScript_ItemHMWaterfall::
 	finditem ITEM_HM_WATERFALL
 	end
 
-Route110_TrickHousePuzzle1_EventScript_ItemOrangeMail:: @ 81B1A51
+Route110_TrickHousePuzzle1_EventScript_ItemOrangeMail::
 	finditem ITEM_ORANGE_MAIL
 	end
 
-Route110_TrickHousePuzzle2_EventScript_ItemHarborMail:: @ 81B1A5E
+Route110_TrickHousePuzzle2_EventScript_ItemHarborMail::
 	finditem ITEM_HARBOR_MAIL
 	end
 
-Route110_TrickHousePuzzle2_EventScript_ItemWaveMail:: @ 81B1A6B
+Route110_TrickHousePuzzle2_EventScript_ItemWaveMail::
 	finditem ITEM_WAVE_MAIL
 	end
 
-Route110_TrickHousePuzzle3_EventScript_ItemShadowMail:: @ 81B1A78
+Route110_TrickHousePuzzle3_EventScript_ItemShadowMail::
 	finditem ITEM_SHADOW_MAIL
 	end
 
-Route110_TrickHousePuzzle3_EventScript_ItemWoodMail:: @ 81B1A85
+Route110_TrickHousePuzzle3_EventScript_ItemWoodMail::
 	finditem ITEM_WOOD_MAIL
 	end
 
-Route110_TrickHousePuzzle4_EventScript_ItemMechMail:: @ 81B1A92
+Route110_TrickHousePuzzle4_EventScript_ItemMechMail::
 	finditem ITEM_MECH_MAIL
 	end
 
-Route110_TrickHousePuzzle6_EventScript_ItemGlitterMail:: @ 81B1A9F
+Route110_TrickHousePuzzle6_EventScript_ItemGlitterMail::
 	finditem ITEM_GLITTER_MAIL
 	end
 
-Route110_TrickHousePuzzle7_EventScript_ItemTropicMail:: @ 81B1AAC
+Route110_TrickHousePuzzle7_EventScript_ItemTropicMail::
 	finditem ITEM_TROPIC_MAIL
 	end
 
-Route110_TrickHousePuzzle8_EventScript_ItemBeadMail:: @ 81B1AB9
+Route110_TrickHousePuzzle8_EventScript_ItemBeadMail::
 	finditem ITEM_BEAD_MAIL
 	end
 
-VictoryRoad_1F_EventScript_ItemMaxElixir:: @ 81B1AC6
+VictoryRoad_1F_EventScript_ItemMaxElixir::
 	finditem ITEM_MAX_ELIXIR
 	end
 
-VictoryRoad_1F_EventScript_ItemPPUp:: @ 81B1AD3
+VictoryRoad_1F_EventScript_ItemPPUp::
 	finditem ITEM_PP_UP
 	end
 
-VictoryRoad_B1F_EventScript_ItemTMPsychic:: @ 81B1AE0
+VictoryRoad_B1F_EventScript_ItemTMPsychic::
 	finditem ITEM_TM_PSYCHIC
 	end
 
-VictoryRoad_B1F_EventScript_ItemFullRestore:: @ 81B1AED
+VictoryRoad_B1F_EventScript_ItemFullRestore::
 	finditem ITEM_FULL_RESTORE
 	end
 
-VictoryRoad_B2F_EventScript_ItemFullHeal:: @ 81B1AFA
+VictoryRoad_B2F_EventScript_ItemFullHeal::
 	finditem ITEM_FULL_HEAL
 	end
 
-EventScript_ItemHMDive: @ 81B1B07
+EventScript_ItemHMDive:
 	finditem ITEM_HM_DIVE
 	end

@@ -1,2 +1,2 @@
-Text_FailSweetScent: @ 81B1415
+Text_FailSweetScent:
 	.string "Hier scheint nichts zu sein...$"

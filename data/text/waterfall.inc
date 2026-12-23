@@ -1,10 +1,10 @@
-Text_CantWaterfall: @ 81B119F
+Text_CantWaterfall:
 	.string "A wall of water is crashing down with\n"
 	.string "a mighty roar.$"
 
-Text_WantToWaterfall: @ 81B11D4
+Text_WantToWaterfall:
 	.string "It's a large waterfall.\n"
 	.string "Would you like to use WATERFALL?$"
 
-Text_MonUsedWaterfall: @ 81B120D
+Text_MonUsedWaterfall:
 	.string "{STR_VAR_1} used WATERFALL.$"
