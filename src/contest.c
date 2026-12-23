@@ -3316,8 +3316,8 @@ static u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
 {
     const u32 *lzPaletteData;
     u8 spriteId;
-
     species = SanitizeSpecies(species);
+
     HandleLoadSpecialPokePic(
         &gMonBackPicTable[species],
         gMonBackPicCoords[species].size,

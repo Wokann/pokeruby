@@ -741,6 +741,7 @@ static void HandleMoveSwitching(void)
         {
             MoveSelectionDisplayMoveName(gMultiUsePlayerCursor, gText_MoveInterfaceDynamicColors);
         }
+
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
         gMoveSelectionCursor[gActiveBattler] = gMultiUsePlayerCursor;
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[gActiveBattler], 0);

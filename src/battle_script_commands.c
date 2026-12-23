@@ -8692,6 +8692,7 @@ static void Cmd_assistattackselect(void)
             for (; sMovesForbiddenToCopy[i] != ASSIST_FORBIDDEN_END && move != sMovesForbiddenToCopy[i]; ++i);
             if (sMovesForbiddenToCopy[i] != ASSIST_FORBIDDEN_END || move == MOVE_NONE)
                 continue;
+
             validMoves[chooseableMovesNo] = move;
             ++chooseableMovesNo;
         }
@@ -8840,6 +8841,7 @@ static void Cmd_pickup(void)
             SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, (const void*) &sPickupItems[j]);
         }
     }
+
     gBattlescriptCurrInstr++;
 }
 

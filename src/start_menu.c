@@ -628,6 +628,7 @@ static bool8 SaveCallback(void)
         UnlockPlayerFieldControls();
         return TRUE;
     }
+
     return FALSE;
 }
 

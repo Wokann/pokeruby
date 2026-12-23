@@ -353,7 +353,6 @@ static bool8 _CheckDaycareMonReceivedMail(struct DayCare *daycare, u8 daycareId)
             return TRUE;
         }
     }
-
     return FALSE;
 }
 

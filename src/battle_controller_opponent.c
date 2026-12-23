@@ -273,6 +273,7 @@ static void Intro_TryShinyAnimShowHealthbox(void)
               BATTLE_PARTNER(gActiveBattler),
               GetMonData(&gEnemyParty[gBattlerPartyIndexes[BATTLE_PARTNER(gActiveBattler)]], MON_DATA_SPECIES));
         }
+
         DestroySprite(&gSprites[gBattleControllerData[gActiveBattler]]);
         UpdateHealthboxAttribute(
           gHealthboxSpriteIds[gActiveBattler],

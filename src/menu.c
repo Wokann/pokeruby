@@ -579,7 +579,6 @@ u8 Menu_GetColumnXCoord(u8 column)
 void PrintMenuActionTextsAtPos(u8 left, u8 top, u8 itemCount, const void *menuActions)
 {
     u8 i;
-
     for (i = 0; i < itemCount; i++)
         Menu_PrintText(((const struct MenuAction *)menuActions)[i].text, left, top + 2 * i);
 }

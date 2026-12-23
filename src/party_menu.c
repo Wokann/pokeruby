@@ -2534,7 +2534,6 @@ u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen)
 
     taskId = CreateTask(Task_PrintAndWaitForText, 1);
     gTasks[taskId].tKeepOpen = keepOpen;
-
     return taskId;
 }
 
@@ -2574,7 +2573,6 @@ static bool8 GiveItemToMon(struct Pokemon *mon, u16 item)
     {
         gPartyMenuActionResult = PARTY_MENU_RESULT_SUCCESS;
     }
-
     itemBytes[0] = item;
     itemBytes[1] = item >> 8;
     SetMonData(mon, MON_DATA_HELD_ITEM, itemBytes);
