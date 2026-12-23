@@ -1,8 +1,7 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "battle.h"
-#include "battle_gfx_sfx_util.h"
 #include "battle_anim.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
 #include "decompress.h"
 #include "graphics.h"
@@ -20,14 +19,12 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
+#include "constants/rgb.h"
 
+// iwram
 COMMON_DATA u32 gMonShrinkDuration = 0;
 COMMON_DATA u16 gMonShrinkDelta = 0;
 COMMON_DATA u16 gMonShrinkDistance = 0;
-
-
-extern const struct SpriteTemplate gMiniTwinklingStarSpriteTemplate;
-extern const struct SpriteTemplate gWishStarSpriteTemplate;
 
 enum {
     BALL_ROLL_1,
@@ -51,30 +48,15 @@ enum {
     SHINY_STAR_DIAGONAL,
 };
 
-#define TAG_PARTICLES_POKEBALL    55020
-#define TAG_PARTICLES_GREATBALL   55021
-#define TAG_PARTICLES_SAFARIBALL  55022
-#define TAG_PARTICLES_ULTRABALL   55023
-#define TAG_PARTICLES_MASTERBALL  55024
-#define TAG_PARTICLES_NETBALL     55025
-#define TAG_PARTICLES_DIVEBALL    55026
-#define TAG_PARTICLES_NESTBALL    55027
-#define TAG_PARTICLES_REPEATBALL  55028
-#define TAG_PARTICLES_TIMERBALL   55029
-#define TAG_PARTICLES_LUXURYBALL  55030
-#define TAG_PARTICLES_PREMIERBALL 55031
-#define BALL_FALLING 0
-#define BALL_RISING  1
-
 static void AnimTask_UnusedLevelUpHealthBox_Step(u8 taskId);
 static void AnimTask_FlashHealthboxOnLevelUp_Step(u8 taskId);
-static void Task_PlayerThrow_Wait(u8 taskId);
-static void SpriteCB_Ball_Throw(struct Sprite *sprite);
 static void AnimTask_ThrowBall_Step(u8 taskId);
+static void SpriteCB_Ball_Throw(struct Sprite *sprite);
 static void AnimTask_ThrowBall_StandingTrainer_Step(u8 taskId);
+static void Task_PlayerThrow_Wait(u8 taskId);
 static void SpriteCB_Ball_Arc(struct Sprite *sprite);
-static void SpriteCB_Ball_MonShrink(struct Sprite *sprite);
 static void SpriteCB_Ball_Block(struct Sprite *sprite);
+static void SpriteCB_Ball_MonShrink(struct Sprite *sprite);
 static void SpriteCB_Ball_MonShrink_Step(struct Sprite *sprite);
 static void SpriteCB_Ball_Bounce(struct Sprite *sprite);
 static void SpriteCB_Ball_Bounce_Step(struct Sprite *sprite);
@@ -104,6 +86,29 @@ static void Task_ShinyStars_Wait(u8 taskId);
 static void SpriteCB_PokeBlock_LiftArm(struct Sprite *sprite);
 static void SpriteCB_PokeBlock_Arc(struct Sprite *sprite);
 static void SpriteCB_ThrowPokeBlock_Free(struct Sprite *sprite);
+static void PokeBallOpenParticleAnimation(u8 taskId);
+static void GreatBallOpenParticleAnimation(u8 taskId);
+static void SafariBallOpenParticleAnimation(u8 taskId);
+static void UltraBallOpenParticleAnimation(u8 taskId);
+static void MasterBallOpenParticleAnimation(u8 taskId);
+static void DiveBallOpenParticleAnimation(u8 taskId);
+static void RepeatBallOpenParticleAnimation(u8 taskId);
+static void TimerBallOpenParticleAnimation(u8 taskId);
+static void PremierBallOpenParticleAnimation(u8 taskId);
+static void SpriteCB_PokeBlock_Throw(struct Sprite *sprite);
+
+#define TAG_PARTICLES_POKEBALL    55020
+#define TAG_PARTICLES_GREATBALL   55021
+#define TAG_PARTICLES_SAFARIBALL  55022
+#define TAG_PARTICLES_ULTRABALL   55023
+#define TAG_PARTICLES_MASTERBALL  55024
+#define TAG_PARTICLES_NETBALL     55025
+#define TAG_PARTICLES_DIVEBALL    55026
+#define TAG_PARTICLES_NESTBALL    55027
+#define TAG_PARTICLES_REPEATBALL  55028
+#define TAG_PARTICLES_TIMERBALL   55029
+#define TAG_PARTICLES_LUXURYBALL  55030
+#define TAG_PARTICLES_PREMIERBALL 55031
 
 static const struct CompressedSpriteSheet sBallParticleSpriteSheets[POKEBALL_COUNT] =
 {
@@ -204,16 +209,6 @@ static const u8 sBallParticleAnimNums[POKEBALL_COUNT] =
     [BALL_LUXURY]  = 4,
     [BALL_PREMIER] = 4,
 };
-
-static void PokeBallOpenParticleAnimation(u8 taskId);
-static void GreatBallOpenParticleAnimation(u8 taskId);
-static void SafariBallOpenParticleAnimation(u8 taskId);
-static void UltraBallOpenParticleAnimation(u8 taskId);
-static void MasterBallOpenParticleAnimation(u8 taskId);
-static void DiveBallOpenParticleAnimation(u8 taskId);
-static void RepeatBallOpenParticleAnimation(u8 taskId);
-static void TimerBallOpenParticleAnimation(u8 taskId);
-static void PremierBallOpenParticleAnimation(u8 taskId);
 
 static const TaskFunc sBallParticleAnimationFuncs[POKEBALL_COUNT] =
 {
@@ -369,7 +364,6 @@ const u16 gBallOpenFadeColors[] =
     RGB(4, 0, 0),
 };
 
-static void SpriteCB_PokeBlock_Throw(struct Sprite *sprite);
 const struct SpriteTemplate gPokeblockSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POKEBLOCK,
@@ -381,6 +375,12 @@ const struct SpriteTemplate gPokeblockSpriteTemplate =
     .callback = SpriteCB_PokeBlock_Throw,
 };
 
+extern const struct SpriteTemplate gWishStarSpriteTemplate;
+extern const struct SpriteTemplate gMiniTwinklingStarSpriteTemplate;
+
+// This is an unused function, but it seems likely that it was
+// intended to be an additional effect during the level-up animation.
+// It is an upward blue gradient effect on the mon's healthbox.
 void AnimTask_UnusedLevelUpHealthBox(u8 taskId)
 {
     struct BattleAnimBgData animBgData;
@@ -548,7 +548,7 @@ void AnimTask_FlashHealthboxOnLevelUp(u8 taskId)
 static void AnimTask_FlashHealthboxOnLevelUp_Step(u8 taskId)
 {
     u8 paletteNum;
-    int paletteOffset, colorOffset;
+    u32 paletteOffset, colorOffset;
 
     gTasks[taskId].data[0]++;
     if (gTasks[taskId].data[0]++ >= gTasks[taskId].data[11])
@@ -729,9 +729,10 @@ static void AnimTask_ThrowBall_Step(u8 taskId)
         DestroyAnimVisualTask(taskId);
 }
 
+// Safari Zone throw / Wally's throw
 void AnimTask_ThrowBall_StandingTrainer(u8 taskId)
 {
-    int x, y;
+    s16 x, y;
     u8 ballId;
     u8 subpriority;
     u8 spriteId;
@@ -770,10 +771,11 @@ static void AnimTask_ThrowBall_StandingTrainer_Step(u8 taskId)
     }
 }
 
-#undef tSpriteId
 #undef sDuration
 #undef sTargetX
 #undef sTargetY
+
+#undef tSpriteId
 
 static void Task_PlayerThrow_Wait(u8 taskId)
 {
@@ -786,11 +788,12 @@ static void Task_PlayerThrow_Wait(u8 taskId)
 
 #define sTargetXArg data[1]
 #define sTargetYArg data[2]
-#define sOffsetX    data[1]
-#define sTargetX    data[2]
-#define sOffsetY    data[3]
-#define sTargetY    data[4]
-#define sAmplitude  data[5]
+
+#define sOffsetX   data[1] // re-use
+#define sTargetX   data[2] // re-use
+#define sOffsetY   data[3]
+#define sTargetY   data[4]
+#define sAmplitude data[5]
 
 static void SpriteCB_Ball_Throw(struct Sprite *sprite)
 {
@@ -814,7 +817,7 @@ static void SpriteCB_Ball_Throw(struct Sprite *sprite)
 #undef sAmplitude
 
 #define sTimer  data[5]
-#define sTaskId data[5]
+#define sTaskId data[5] // re-use
 
 static void SpriteCB_Ball_Arc(struct Sprite *sprite)
 {
@@ -866,9 +869,8 @@ static void SpriteCB_Ball_MonShrink(struct Sprite *sprite)
 #undef sTimer
 #undef sTaskId
 
-#define tState data[0]
-#define sTimer data[1]
-
+#define tState  data[0]
+#define sTimer  data[1]
 #define sTaskId data[5]
 
 static void SpriteCB_Ball_MonShrink_Step(struct Sprite *sprite)
@@ -889,23 +891,24 @@ static void SpriteCB_Ball_MonShrink_Step(struct Sprite *sprite)
         gTasks[taskId].data[10] = 256;
         gMonShrinkDuration = 28;
         gMonShrinkDistance = (gSprites[spriteId].y + gSprites[spriteId].y2) - (sprite->y + sprite->y2);
-        gMonShrinkDelta = (u32)(gMonShrinkDistance * 256) / 28;
+        gMonShrinkDelta = (u32)(gMonShrinkDistance * 256) / gMonShrinkDuration;
         gTasks[taskId].data[2] = gMonShrinkDelta;
-        gTasks[taskId].tState++;
+        gTasks[taskId].tState++; // MON_SHRINK_STEP
         break;
     case MON_SHRINK_STEP:
-        gTasks[taskId].data[10] += 0x20;
+        gTasks[taskId].data[10] += 32;
         SetSpriteRotScale(spriteId, gTasks[taskId].data[10], gTasks[taskId].data[10], 0);
         gTasks[taskId].data[3] += gTasks[taskId].data[2];
         gSprites[spriteId].y2 = -gTasks[taskId].data[3] >> 8;
-        if (gTasks[taskId].data[10] >= 0x480)
-            gTasks[taskId].tState++;
+        if (gTasks[taskId].data[10] >= 1152)
+            gTasks[taskId].tState++; // MON_SHRINK_INVISIBLE
         break;
     case MON_SHRINK_INVISIBLE:
         ResetSpriteRotScale(spriteId);
         gSprites[spriteId].invisible = TRUE;
-        gTasks[taskId].tState++;
+        gTasks[taskId].tState++; // MON_SHRINK_FREE
         break;
+    case MON_SHRINK_FREE:
     default:
         if (gTasks[taskId].sTimer > 10)
         {
@@ -918,14 +921,13 @@ static void SpriteCB_Ball_MonShrink_Step(struct Sprite *sprite)
     }
 }
 
-#undef tState
 #undef sTimer
+#undef tState
 #undef sTaskId
 
 #define sState     data[3]
 #define sAmplitude data[4]
 #define sPhase     data[5]
-#define sTimer     data[5]
 
 static void SpriteCB_Ball_Bounce(struct Sprite *sprite)
 {
@@ -943,12 +945,25 @@ static void SpriteCB_Ball_Bounce(struct Sprite *sprite)
     }
 }
 
+#undef sState
+#undef sAmplitude
+#undef sPhase
+
 #define DIRECTION(state)   (state & 0xFF)
 #define PHASE_DELTA(state) (state >> 8)
 #define BOUNCES(state)     (state >> 8)
 #define FALL(state)        (state &= -0x100)
 #define RISE_FASTER(state) (state += 257)
 
+#define BALL_FALLING 0
+#define BALL_RISING  1
+
+#define sState     data[3]
+#define sAmplitude data[4]
+#define sPhase     data[5]
+#define sTimer     data[5] // re-use
+
+// Animates the Poké Ball dropping to ground and bouncing.
 static void SpriteCB_Ball_Bounce_Step(struct Sprite *sprite)
 {
     bool8 lastBounce;
@@ -961,6 +976,7 @@ static void SpriteCB_Ball_Bounce_Step(struct Sprite *sprite)
     case BALL_FALLING:
         sprite->y2 = -Cos(sprite->sPhase, sprite->sAmplitude);
         sprite->sPhase += PHASE_DELTA(sprite->sState) + 4;
+        // Once the ball touches the ground
         if (sprite->sPhase >= 64)
         {
             sprite->sAmplitude -= 10;
@@ -991,8 +1007,10 @@ static void SpriteCB_Ball_Bounce_Step(struct Sprite *sprite)
     case BALL_RISING:
         sprite->y2 = -Cos(sprite->sPhase, sprite->sAmplitude);
         sprite->sPhase -= PHASE_DELTA(sprite->sState) + 4;
+        // Once ball reaches max height
         if (sprite->sPhase <= 0)
         {
+            // Set to BALL_FALLING
             sprite->sPhase = 0;
             FALL(sprite->sState);
         }
@@ -1030,7 +1048,7 @@ static void SpriteCB_Ball_Bounce_Step(struct Sprite *sprite)
 #undef RISE_FASTER
 
 #define sTimer data[3]
-#define sState data[3]
+#define sState data[3] // re-use
 
 static void SpriteCB_Ball_Wobble(struct Sprite *sprite)
 {
@@ -1048,14 +1066,14 @@ static void SpriteCB_Ball_Wobble(struct Sprite *sprite)
 #undef sTimer
 #undef sState
 
+#define sState     data[3]
+#define sDirection data[4]
+#define sTimer     data[5]
+
 #define STATE(state)       (state & 0xFF)
 #define SHAKES(state)      (state >> 8)
 #define SHAKE_INC(state)   (state += 0x100)
 #define RESET_STATE(state) (state &= -0x100)
-
-#define sState     data[3]
-#define sDirection data[4]
-#define sTimer     data[5]
 
 static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
 {
@@ -1202,14 +1220,14 @@ static void SpriteCB_Ball_Wobble_Step(struct Sprite *sprite)
     }
 }
 
-#undef sState
-#undef sDirection
-#undef sTimer
-
 #undef STATE
 #undef SHAKES
 #undef SHAKE_INC
 #undef RESET_STATE
+
+#undef sState
+#undef sDirection
+#undef sTimer
 
 #define sTimer data[5]
 
@@ -1221,7 +1239,6 @@ static void SpriteCB_Ball_Release(struct Sprite *sprite)
         sprite->callback = SpriteCB_Ball_Release_Step;
     }
 }
-
 #undef sTimer
 
 #define sState data[0]
@@ -1260,11 +1277,11 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
     }
 }
 
-#undef sState
 #undef sTimer
+#undef sState
 
 #define sState data[0]
-#define sFrame data[0]
+#define sFrame data[0] // re-use
 
 static void SpriteCB_Ball_FadeOut(struct Sprite *sprite)
 {
@@ -1308,6 +1325,11 @@ static void SpriteCB_Ball_FadeOut(struct Sprite *sprite)
     }
 }
 
+#undef sState
+#undef sFrame
+
+#define sFrame data[0]
+
 static void DestroySpriteAfterOneFrame(struct Sprite *sprite)
 {
     if (sprite->sFrame == 0)
@@ -1320,13 +1342,15 @@ static void DestroySpriteAfterOneFrame(struct Sprite *sprite)
         DestroySprite(sprite);
     }
 }
-
-#undef sState
 #undef sFrame
 
 #define sFrame   data[0]
 #define sOffsetY data[1]
 
+// Poké Ball didn't catch - starts:
+// - Ball particle animations
+// - Wild mon fade to normal color
+// - Wild mon emerge from Poké Ball
 static void SpriteCB_Ball_Release_Step(struct Sprite *sprite)
 {
     u8 ballId;
@@ -1399,8 +1423,10 @@ static void SpriteCB_Ball_Block(struct Sprite *sprite)
 
 #define sDy    data[0]
 #define sDx    data[1]
-#define sFrame data[0]
 
+#define sFrame data[0] // re-use
+
+// Poké Ball moves down off screen after being blocked. The x-speed oscillates.
 static void SpriteCB_Ball_Block_Step(struct Sprite *sprite)
 {
     s16 dy = sprite->sDy + 0x800;
@@ -1557,6 +1583,7 @@ static void DiveBallOpenParticleAnimation(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Also used for Net Ball
 static void SafariBallOpenParticleAnimation(u8 taskId)
 {
     u8 i;
@@ -1585,6 +1612,7 @@ static void SafariBallOpenParticleAnimation(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Also used for Nest Ball
 static void UltraBallOpenParticleAnimation(u8 taskId)
 {
     u8 i;
@@ -1613,6 +1641,7 @@ static void UltraBallOpenParticleAnimation(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Also used for Luxury Ball
 static void GreatBallOpenParticleAnimation(u8 taskId)
 {
     u8 i;
@@ -1894,6 +1923,7 @@ static void Task_FadeMon_ToNormal_Step(u8 taskId)
 #undef tPaletteHi
 #undef tBallId
 
+// arg0: TRUE to swap to mon, FALSE to swap to substitute
 void AnimTask_SwapMonSpriteToFromSubstitute(u8 taskId)
 {
     u8 spriteId;
@@ -2006,8 +2036,8 @@ void AnimTask_SetTargetToEffectBattler(u8 taskId)
 #define tTimer     data[13]
 
 #define sTaskId data[0]
-#define sPhase  data[1]
-#define sTimer  data[1]
+#define sPhase  data[1] // For encircling stars
+#define sTimer  data[1] // For diagnoal stars
 
 void TryShinyAnimation(u8 battler, struct Pokemon *mon)
 {
@@ -2062,28 +2092,30 @@ static void Task_ShinyStars(u8 taskId)
         gTasks[taskId].tTimer++;
         return;
     }
-    
+
+    // Wait until the ball particle animations have finished
     if (gBattleAnimationInfo->numBallParticleAnims)
         return;
 
     timer = gTasks[taskId].tStarTimer++;
-    if (timer % 4)
+    if (timer % 4) // Create sprite 1 of every 4 frames
         return;
 
     battler = gTasks[taskId].tBattler;
     x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X);
     y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y);
+
     starIdx = gTasks[taskId].tStarIdx;
-    if (starIdx == 0)
+    if (starIdx == 0) // Big star
     {
         spriteId = CreateSprite(&gWishStarSpriteTemplate, x, y, 5);
     }
-    else if (starIdx >= 0 && gTasks[taskId].tStarIdx < 4)
+    else if (starIdx >= 0 && gTasks[taskId].tStarIdx < 4) // Medium star
     {
         spriteId = CreateSprite(&gMiniTwinklingStarSpriteTemplate, x, y, 5);
         gSprites[spriteId].oam.tileNum += 4;
     }
-    else
+    else // Small star
     {
         spriteId = CreateSprite(&gMiniTwinklingStarSpriteTemplate, x, y, 5);
         gSprites[spriteId].oam.tileNum += 5;
@@ -2113,6 +2145,7 @@ static void Task_ShinyStars(u8 taskId)
     gSprites[spriteId].sTaskId = taskId;
     gTasks[taskId].tStarIdx++;
     gTasks[taskId].tNumStars++;
+
     if (gTasks[taskId].tStarIdx == 5)
         gTasks[taskId].func = Task_ShinyStars_Wait;
 }
@@ -2148,6 +2181,7 @@ static void SpriteCB_ShinyStars_Encircle(struct Sprite *sprite)
 
 static void SpriteCB_ShinyStars_Diagonal(struct Sprite *sprite)
 {
+    // Delayed four frames to de-sync from encircling stars
     if (sprite->sTimer < 4)
     {
         sprite->sTimer++;
@@ -2193,9 +2227,9 @@ void AnimTask_FreePokeblockGfx(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
-#define sDuration  data[0]
-#define sTargetX   data[2]
-#define sTargetY   data[4]
+#define sDuration data[0]
+#define sTargetX data[2]
+#define sTargetY data[4]
 #define sAmplitude data[5]
 
 static void SpriteCB_PokeBlock_Throw(struct Sprite *sprite)
@@ -2231,6 +2265,7 @@ static void SpriteCB_PokeBlock_Arc(struct Sprite *sprite)
     }
 }
 
+// Destroy after end of player animation
 static void SpriteCB_ThrowPokeBlock_Free(struct Sprite *sprite)
 {
     if (gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].animEnded)
