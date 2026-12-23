@@ -197,8 +197,6 @@ struct PokedexView
 };
 
 // this file's functions
-static u8 LoadSearchMenu(void);
-static void EraseAndPrintSearchTextBox(const u8 *str);
 static void SpriteCB_Scrollbar(struct Sprite *);
 static void SpriteCB_ScrollArrow(struct Sprite *);
 static void SpriteCB_DexListInterfaceText(struct Sprite *);
@@ -276,6 +274,7 @@ static void PrintMonHeight(u16 height, u8 left, u8 top);
 static void PrintMonWeight(u16 weight, u8 left, u8 top);
 static void RS_DrawFootprint(u16 offset, u16 tileNum);
 static u16 GetNextPosition(u8 direction, u16 position, u16 min, u16 max);
+static u8 LoadSearchMenu(void);
 static void Task_LoadSearchMenu(u8 taskId);
 static void Task_SwitchToSearchMenuTopBar(u8 taskId);
 static void Task_HandleSearchTopBarInput(u8 taskId);
@@ -296,6 +295,7 @@ static void PrintSearchParameterText(u8 taskId);
 static u8 GetSearchModeSelection(u8 taskId, u8 option);
 static void SetDefaultSearchModeAndOrder(u8 taskId);
 static void CreateSearchParameterScrollArrows(u8 taskId);
+static void EraseAndPrintSearchTextBox(const u8 *str);
 
 // const rom data
 const u16 gPokedexSearchResults_Pal[] = INCGFX_U16("graphics/pokedex/search_results_bg.pal", ".gbapal");
