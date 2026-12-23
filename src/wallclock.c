@@ -38,33 +38,40 @@ static void SpriteCB_HourHand(struct Sprite *sprite);
 static void SpriteCB_PMIndicator(struct Sprite *sprite);
 static void SpriteCB_AMIndicator(struct Sprite *sprite);
 
+#define sTaskId data[0]
+#define sAngle data[1]
+
+#define tMinuteHandAngle data[0]
+#define tHourHandAngle   data[1]
+#define tHours           data[2]
+#define tMinutes         data[3]
+#define tMoveDir         data[4]
+#define tPeriod          data[5]
+#define tMoveSpeed       data[6]
+
 #define GFXTAG_WALL_CLOCK_HAND   0x1000
 #define PALTAG_WALL_CLOCK_MALE   0x1000
 #define PALTAG_WALL_CLOCK_FEMALE 0x1001
 
-enum
-{
+enum {
     PERIOD_AM,
     PERIOD_PM,
 };
 
-enum
-{
+enum {
     MOVE_NONE,
     MOVE_BACKWARD,
     MOVE_FORWARD,
 };
 
-//--------------------------------------------------
-// Graphics Data
-//--------------------------------------------------
-
 static const u32 sHand_Gfx[] = INCGFX_U32("graphics/wallclock/hand.png", ".4bpp.lz");
+
 static const struct CompressedSpriteSheet sSpriteSheet_ClockHand[] =
 {
     {sHand_Gfx, 0x2000, GFXTAG_WALL_CLOCK_HAND},
     {NULL},
 };
+
 static const struct SpritePalette sSpritePalettes_Clock[] =
 {
     {
@@ -77,6 +84,7 @@ static const struct SpritePalette sSpritePalettes_Clock[] =
     },
     {NULL},
 };
+
 static const struct OamData sOam_ClockHand =
 {
     .y = DISPLAY_HEIGHT,
@@ -93,23 +101,27 @@ static const struct OamData sOam_ClockHand =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const union AnimCmd sAnim_MinuteHand[] =
 {
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_END,
 };
+
 static const union AnimCmd sAnim_HourHand[] =
 {
     ANIMCMD_FRAME(64, 30),
     ANIMCMD_END,
 };
+
 static const union AnimCmd *const sAnims_MinuteHand[] =
 {
-    sAnim_MinuteHand,
+    sAnim_MinuteHand
 };
+
 static const union AnimCmd *const sAnims_HourHand[] =
 {
-    sAnim_HourHand,
+    sAnim_HourHand
 };
 
 static const struct SpriteTemplate sSpriteTemplate_MinuteHand =
@@ -133,6 +145,7 @@ static const struct SpriteTemplate sSpriteTemplate_HourHand =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_HourHand,
 };
+
 static const struct OamData sOam_PeriodIndicator =
 {
     .y = DISPLAY_HEIGHT,
@@ -149,23 +162,27 @@ static const struct OamData sOam_PeriodIndicator =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const union AnimCmd sAnim_PM[] =
 {
     ANIMCMD_FRAME(132, 30),
     ANIMCMD_END,
 };
+
 static const union AnimCmd sAnim_AM[] =
 {
     ANIMCMD_FRAME(128, 30),
     ANIMCMD_END,
 };
+
 static const union AnimCmd *const sAnims_PM[] =
 {
-    sAnim_PM,
+    sAnim_PM
 };
+
 static const union AnimCmd *const sAnims_AM[] =
 {
-    sAnim_AM,
+    sAnim_AM
 };
 
 static const struct SpriteTemplate sSpriteTemplate_PM =
@@ -176,7 +193,7 @@ static const struct SpriteTemplate sSpriteTemplate_PM =
     .anims = sAnims_PM,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_PMIndicator,
+    .callback = SpriteCB_PMIndicator
 };
 
 static const struct SpriteTemplate sSpriteTemplate_AM =
@@ -187,374 +204,372 @@ static const struct SpriteTemplate sSpriteTemplate_AM =
     .anims = sAnims_AM,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_AMIndicator,
+    .callback = SpriteCB_AMIndicator
 };
 
 static const s8 sClockHandCoords[][2] =
 {
-    {  0, -24},
-    {  1, -25},
-    {  1, -25},
-    {  2, -25},
-    {  2, -25},
-    {  2, -25},
-    {  3, -24},
-    {  3, -25},
-    {  4, -25},
-    {  4, -25},
-    {  4, -25},
-    {  5, -25},
-    {  5, -25},
-    {  6, -24},
-    {  6, -24},
-    {  6, -24},
-    {  7, -24},
-    {  7, -24},
-    {  7, -24},
-    {  8, -24},
-    {  8, -24},
-    {  9, -24},
-    {  9, -24},
-    { 10, -23},
-    { 10, -23},
-    { 11, -22},
-    { 11, -22},
-    { 11, -22},
-    { 12, -22},
-    { 12, -21},
-    { 13, -21},
-    { 13, -21},
-    { 13, -21},
-    { 14, -21},
-    { 14, -21},
-    { 14, -20},
-    { 14, -20},
-    { 15, -20},
-    { 15, -19},
-    { 16, -19},
-    { 16, -19},
-    { 16, -19},
-    { 16, -18},
-    { 16, -18},
-    { 17, -18},
-    { 17, -17},
-    { 17, -17},
-    { 18, -17},
-    { 18, -17},
-    { 18, -16},
-    { 18, -16},
-    { 19, -16},
-    { 19, -15},
-    { 19, -15},
-    { 20, -15},
-    { 20, -14},
-    { 20, -14},
-    { 20, -13},
-    { 20, -13},
-    { 21, -13},
-    { 21, -13},
-    { 21, -12},
-    { 22, -12},
-    { 22, -12},
-    { 22, -11},
-    { 22, -11},
-    { 22, -10},
-    { 23, -10},
-    { 23,  -9},
-    { 23,  -9},
-    { 23,  -9},
-    { 23,  -9},
-    { 23,  -8},
-    { 23,  -8},
-    { 23,  -7},
-    { 23,  -7},
-    { 23,  -6},
-    { 24,  -6},
-    { 24,  -6},
-    { 25,  -5},
-    { 25,  -5},
-    { 24,  -4},
-    { 25,  -4},
-    { 24,  -3},
-    { 25,  -3},
-    { 25,  -3},
-    { 25,  -2},
-    { 25,  -2},
-    { 24,  -1},
-    { 25,  -1},
-    { 24,   0},
-    { 24,   0},
-    { 24,   0},
-    { 24,   1},
-    { 24,   1},
-    { 25,   2},
-    { 24,   2},
-    { 25,   2},
-    { 24,   3},
-    { 24,   3},
-    { 25,   4},
-    { 24,   4},
-    { 24,   5},
-    { 24,   5},
-    { 24,   5},
-    { 24,   6},
-    { 23,   6},
-    { 23,   6},
-    { 23,   7},
-    { 23,   8},
-    { 23,   8},
-    { 23,   8},
-    { 23,   9},
-    { 23,   9},
-    { 23,  10},
-    { 22,  10},
-    { 22,  10},
-    { 22,  11},
-    { 22,  11},
-    { 22,  11},
-    { 22,  12},
-    { 21,  12},
-    { 21,  12},
-    { 21,  13},
-    { 20,  13},
-    { 20,  13},
-    { 19,  13},
-    { 19,  13},
-    { 19,  14},
-    { 19,  14},
-    { 19,  15},
-    { 19,  15},
-    { 18,  15},
-    { 18,  16},
-    { 17,  16},
-    { 17,  16},
-    { 17,  17},
-    { 17,  17},
-    { 16,  17},
-    { 16,  18},
-    { 16,  18},
-    { 15,  18},
-    { 14,  18},
-    { 15,  19},
-    { 14,  19},
-    { 14,  19},
-    { 13,  19},
-    { 13,  20},
-    { 13,  20},
-    { 13,  20},
-    { 12,  20},
-    { 12,  20},
-    { 12,  21},
-    { 11,  21},
-    { 11,  21},
-    { 11,  21},
-    { 10,  21},
-    { 10,  22},
-    { 10,  22},
-    {  9,  22},
-    {  9,  22},
-    {  8,  22},
-    {  7,  22},
-    {  7,  23},
-    {  7,  23},
-    {  6,  23},
-    {  6,  23},
-    {  5,  23},
-    {  5,  23},
-    {  5,  24},
-    {  4,  24},
-    {  4,  24},
-    {  4,  24},
-    {  3,  24},
-    {  2,  24},
-    {  2,  24},
-    {  1,  24},
-    {  1,  24},
-    {  0,  24},
-    {  0,  24},
-    { -1,  23},
-    {  0,  24},
-    {  0,  24},
-    { -1,  24},
-    { -1,  24},
-    { -2,  24},
-    { -2,  24},
-    { -3,  24},
-    { -3,  24},
-    { -4,  24},
-    { -4,  24},
-    { -5,  24},
-    { -5,  23},
-    { -5,  23},
-    { -6,  23},
-    { -6,  23},
-    { -7,  23},
-    { -7,  23},
-    { -7,  23},
-    { -8,  23},
-    { -8,  22},
-    { -9,  22},
-    { -9,  22},
-    {-10,  22},
-    {-10,  22},
-    {-10,  21},
-    {-11,  21},
-    {-11,  21},
-    {-11,  21},
-    {-11,  20},
-    {-12,  20},
-    {-12,  20},
-    {-13,  20},
-    {-13,  20},
-    {-13,  19},
-    {-14,  19},
-    {-14,  19},
-    {-14,  19},
-    {-14,  18},
-    {-15,  18},
-    {-15,  18},
-    {-15,  17},
-    {-16,  17},
-    {-16,  17},
-    {-17,  17},
-    {-17,  16},
-    {-17,  16},
-    {-18,  16},
-    {-17,  15},
-    {-18,  15},
-    {-18,  15},
-    {-19,  15},
-    {-19,  14},
-    {-19,  14},
-    {-19,  13},
-    {-19,  13},
-    {-20,  13},
-    {-20,  12},
-    {-20,  12},
-    {-21,  12},
-    {-21,  12},
-    {-21,  11},
-    {-21,  11},
-    {-21,  10},
-    {-21,  10},
-    {-21,   9},
-    {-22,   9},
-    {-22,   9},
-    {-22,   8},
-    {-22,   8},
-    {-22,   7},
-    {-23,   7},
-    {-23,   7},
-    {-23,   6},
-    {-23,   6},
-    {-23,   5},
-    {-24,   5},
-    {-23,   4},
-    {-23,   4},
-    {-24,   4},
-    {-24,   4},
-    {-24,   3},
-    {-24,   3},
-    {-24,   2},
-    {-24,   2},
-    {-24,   1},
-    {-24,   1},
-    {-24,   1},
-    {-24,   0},
-    {-25,   0},
-    {-24,  -1},
-    {-25,  -1},
-    {-24,  -1},
-    {-24,  -2},
-    {-24,  -2},
-    {-24,  -3},
-    {-24,  -3},
-    {-24,  -4},
-    {-24,  -4},
-    {-24,  -4},
-    {-24,  -5},
-    {-24,  -5},
-    {-24,  -6},
-    {-24,  -6},
-    {-23,  -6},
-    {-23,  -7},
-    {-23,  -7},
-    {-23,  -8},
-    {-23,  -8},
-    {-23,  -9},
-    {-23,  -9},
-    {-22,  -9},
-    {-22,  -9},
-    {-22, -10},
-    {-22, -10},
-    {-21, -10},
-    {-21, -11},
-    {-22, -11},
-    {-22, -12},
-    {-21, -12},
-    {-21, -13},
-    {-21, -13},
-    {-20, -13},
-    {-21, -14},
-    {-20, -14},
-    {-20, -14},
-    {-19, -14},
-    {-19, -15},
-    {-19, -15},
-    {-18, -16},
-    {-18, -16},
-    {-18, -16},
-    {-18, -17},
-    {-18, -17},
-    {-17, -17},
-    {-17, -18},
-    {-17, -18},
-    {-16, -18},
-    {-16, -18},
-    {-16, -19},
-    {-16, -19},
-    {-15, -19},
-    {-15, -19},
-    {-15, -20},
-    {-14, -20},
-    {-14, -20},
-    {-14, -21},
-    {-13, -21},
-    {-13, -21},
-    {-13, -21},
-    {-12, -21},
-    {-12, -22},
-    {-11, -22},
-    {-11, -22},
-    {-11, -22},
-    {-10, -22},
-    {-10, -22},
-    { -9, -22},
-    { -9, -23},
-    { -9, -23},
-    { -8, -23},
-    { -8, -23},
-    { -7, -23},
-    { -7, -23},
-    { -7, -24},
-    { -6, -24},
-    { -6, -24},
-    { -5, -24},
-    { -5, -24},
-    { -4, -24},
-    { -4, -24},
-    { -4, -24},
-    { -4, -25},
-    { -3, -25},
-    { -2, -25},
-    { -2, -24},
-    { -2, -24},
-    { -1, -25},
-    { -1, -25},
-    {  0, -25},
+    { 0x00, -0x18},
+    { 0x01, -0x19},
+    { 0x01, -0x19},
+    { 0x02, -0x19},
+    { 0x02, -0x19},
+    { 0x02, -0x19},
+    { 0x03, -0x18},
+    { 0x03, -0x19},
+    { 0x04, -0x19},
+    { 0x04, -0x19},
+    { 0x04, -0x19},
+    { 0x05, -0x19},
+    { 0x05, -0x19},
+    { 0x06, -0x18},
+    { 0x06, -0x18},
+    { 0x06, -0x18},
+    { 0x07, -0x18},
+    { 0x07, -0x18},
+    { 0x07, -0x18},
+    { 0x08, -0x18},
+    { 0x08, -0x18},
+    { 0x09, -0x18},
+    { 0x09, -0x18},
+    { 0x0a, -0x17},
+    { 0x0a, -0x17},
+    { 0x0b, -0x16},
+    { 0x0b, -0x16},
+    { 0x0b, -0x16},
+    { 0x0c, -0x16},
+    { 0x0c, -0x15},
+    { 0x0d, -0x15},
+    { 0x0d, -0x15},
+    { 0x0d, -0x15},
+    { 0x0e, -0x15},
+    { 0x0e, -0x15},
+    { 0x0e, -0x14},
+    { 0x0e, -0x14},
+    { 0x0f, -0x14},
+    { 0x0f, -0x13},
+    { 0x10, -0x13},
+    { 0x10, -0x13},
+    { 0x10, -0x13},
+    { 0x10, -0x12},
+    { 0x10, -0x12},
+    { 0x11, -0x12},
+    { 0x11, -0x11},
+    { 0x11, -0x11},
+    { 0x12, -0x11},
+    { 0x12, -0x11},
+    { 0x12, -0x10},
+    { 0x12, -0x10},
+    { 0x13, -0x10},
+    { 0x13, -0x0f},
+    { 0x13, -0x0f},
+    { 0x14, -0x0f},
+    { 0x14, -0x0e},
+    { 0x14, -0x0e},
+    { 0x14, -0x0d},
+    { 0x14, -0x0d},
+    { 0x15, -0x0d},
+    { 0x15, -0x0d},
+    { 0x15, -0x0c},
+    { 0x16, -0x0c},
+    { 0x16, -0x0c},
+    { 0x16, -0x0b},
+    { 0x16, -0x0b},
+    { 0x16, -0x0a},
+    { 0x17, -0x0a},
+    { 0x17, -0x09},
+    { 0x17, -0x09},
+    { 0x17, -0x09},
+    { 0x17, -0x09},
+    { 0x17, -0x08},
+    { 0x17, -0x08},
+    { 0x17, -0x07},
+    { 0x17, -0x07},
+    { 0x17, -0x06},
+    { 0x18, -0x06},
+    { 0x18, -0x06},
+    { 0x19, -0x05},
+    { 0x19, -0x05},
+    { 0x18, -0x04},
+    { 0x19, -0x04},
+    { 0x18, -0x03},
+    { 0x19, -0x03},
+    { 0x19, -0x03},
+    { 0x19, -0x02},
+    { 0x19, -0x02},
+    { 0x18, -0x01},
+    { 0x19, -0x01},
+    { 0x18,  0x00},
+    { 0x18,  0x00},
+    { 0x18,  0x00},
+    { 0x18,  0x01},
+    { 0x18,  0x01},
+    { 0x19,  0x02},
+    { 0x18,  0x02},
+    { 0x19,  0x02},
+    { 0x18,  0x03},
+    { 0x18,  0x03},
+    { 0x19,  0x04},
+    { 0x18,  0x04},
+    { 0x18,  0x05},
+    { 0x18,  0x05},
+    { 0x18,  0x05},
+    { 0x18,  0x06},
+    { 0x17,  0x06},
+    { 0x17,  0x06},
+    { 0x17,  0x07},
+    { 0x17,  0x08},
+    { 0x17,  0x08},
+    { 0x17,  0x08},
+    { 0x17,  0x09},
+    { 0x17,  0x09},
+    { 0x17,  0x0a},
+    { 0x16,  0x0a},
+    { 0x16,  0x0a},
+    { 0x16,  0x0b},
+    { 0x16,  0x0b},
+    { 0x16,  0x0b},
+    { 0x16,  0x0c},
+    { 0x15,  0x0c},
+    { 0x15,  0x0c},
+    { 0x15,  0x0d},
+    { 0x14,  0x0d},
+    { 0x14,  0x0d},
+    { 0x13,  0x0d},
+    { 0x13,  0x0d},
+    { 0x13,  0x0e},
+    { 0x13,  0x0e},
+    { 0x13,  0x0f},
+    { 0x13,  0x0f},
+    { 0x12,  0x0f},
+    { 0x12,  0x10},
+    { 0x11,  0x10},
+    { 0x11,  0x10},
+    { 0x11,  0x11},
+    { 0x11,  0x11},
+    { 0x10,  0x11},
+    { 0x10,  0x12},
+    { 0x10,  0x12},
+    { 0x0f,  0x12},
+    { 0x0e,  0x12},
+    { 0x0f,  0x13},
+    { 0x0e,  0x13},
+    { 0x0e,  0x13},
+    { 0x0d,  0x13},
+    { 0x0d,  0x14},
+    { 0x0d,  0x14},
+    { 0x0d,  0x14},
+    { 0x0c,  0x14},
+    { 0x0c,  0x14},
+    { 0x0c,  0x15},
+    { 0x0b,  0x15},
+    { 0x0b,  0x15},
+    { 0x0b,  0x15},
+    { 0x0a,  0x15},
+    { 0x0a,  0x16},
+    { 0x0a,  0x16},
+    { 0x09,  0x16},
+    { 0x09,  0x16},
+    { 0x08,  0x16},
+    { 0x07,  0x16},
+    { 0x07,  0x17},
+    { 0x07,  0x17},
+    { 0x06,  0x17},
+    { 0x06,  0x17},
+    { 0x05,  0x17},
+    { 0x05,  0x17},
+    { 0x05,  0x18},
+    { 0x04,  0x18},
+    { 0x04,  0x18},
+    { 0x04,  0x18},
+    { 0x03,  0x18},
+    { 0x02,  0x18},
+    { 0x02,  0x18},
+    { 0x01,  0x18},
+    { 0x01,  0x18},
+    { 0x00,  0x18},
+    { 0x00,  0x18},
+    {-0x01,  0x17},
+    { 0x00,  0x18},
+    { 0x00,  0x18},
+    {-0x01,  0x18},
+    {-0x01,  0x18},
+    {-0x02,  0x18},
+    {-0x02,  0x18},
+    {-0x03,  0x18},
+    {-0x03,  0x18},
+    {-0x04,  0x18},
+    {-0x04,  0x18},
+    {-0x05,  0x18},
+    {-0x05,  0x17},
+    {-0x05,  0x17},
+    {-0x06,  0x17},
+    {-0x06,  0x17},
+    {-0x07,  0x17},
+    {-0x07,  0x17},
+    {-0x07,  0x17},
+    {-0x08,  0x17},
+    {-0x08,  0x16},
+    {-0x09,  0x16},
+    {-0x09,  0x16},
+    {-0x0a,  0x16},
+    {-0x0a,  0x16},
+    {-0x0a,  0x15},
+    {-0x0b,  0x15},
+    {-0x0b,  0x15},
+    {-0x0b,  0x15},
+    {-0x0b,  0x14},
+    {-0x0c,  0x14},
+    {-0x0c,  0x14},
+    {-0x0d,  0x14},
+    {-0x0d,  0x14},
+    {-0x0d,  0x13},
+    {-0x0e,  0x13},
+    {-0x0e,  0x13},
+    {-0x0e,  0x13},
+    {-0x0e,  0x12},
+    {-0x0f,  0x12},
+    {-0x0f,  0x12},
+    {-0x0f,  0x11},
+    {-0x10,  0x11},
+    {-0x10,  0x11},
+    {-0x11,  0x11},
+    {-0x11,  0x10},
+    {-0x11,  0x10},
+    {-0x12,  0x10},
+    {-0x11,  0x0f},
+    {-0x12,  0x0f},
+    {-0x12,  0x0f},
+    {-0x13,  0x0f},
+    {-0x13,  0x0e},
+    {-0x13,  0x0e},
+    {-0x13,  0x0d},
+    {-0x13,  0x0d},
+    {-0x14,  0x0d},
+    {-0x14,  0x0c},
+    {-0x14,  0x0c},
+    {-0x15,  0x0c},
+    {-0x15,  0x0c},
+    {-0x15,  0x0b},
+    {-0x15,  0x0b},
+    {-0x15,  0x0a},
+    {-0x15,  0x0a},
+    {-0x15,  0x09},
+    {-0x16,  0x09},
+    {-0x16,  0x09},
+    {-0x16,  0x08},
+    {-0x16,  0x08},
+    {-0x16,  0x07},
+    {-0x17,  0x07},
+    {-0x17,  0x07},
+    {-0x17,  0x06},
+    {-0x17,  0x06},
+    {-0x17,  0x05},
+    {-0x18,  0x05},
+    {-0x17,  0x04},
+    {-0x17,  0x04},
+    {-0x18,  0x04},
+    {-0x18,  0x04},
+    {-0x18,  0x03},
+    {-0x18,  0x03},
+    {-0x18,  0x02},
+    {-0x18,  0x02},
+    {-0x18,  0x01},
+    {-0x18,  0x01},
+    {-0x18,  0x01},
+    {-0x18,  0x00},
+    {-0x19,  0x00},
+    {-0x18, -0x01},
+    {-0x19, -0x01},
+    {-0x18, -0x01},
+    {-0x18, -0x02},
+    {-0x18, -0x02},
+    {-0x18, -0x03},
+    {-0x18, -0x03},
+    {-0x18, -0x04},
+    {-0x18, -0x04},
+    {-0x18, -0x04},
+    {-0x18, -0x05},
+    {-0x18, -0x05},
+    {-0x18, -0x06},
+    {-0x18, -0x06},
+    {-0x17, -0x06},
+    {-0x17, -0x07},
+    {-0x17, -0x07},
+    {-0x17, -0x08},
+    {-0x17, -0x08},
+    {-0x17, -0x09},
+    {-0x17, -0x09},
+    {-0x16, -0x09},
+    {-0x16, -0x09},
+    {-0x16, -0x0a},
+    {-0x16, -0x0a},
+    {-0x15, -0x0a},
+    {-0x15, -0x0b},
+    {-0x16, -0x0b},
+    {-0x16, -0x0c},
+    {-0x15, -0x0c},
+    {-0x15, -0x0d},
+    {-0x15, -0x0d},
+    {-0x14, -0x0d},
+    {-0x15, -0x0e},
+    {-0x14, -0x0e},
+    {-0x14, -0x0e},
+    {-0x13, -0x0e},
+    {-0x13, -0x0f},
+    {-0x13, -0x0f},
+    {-0x12, -0x10},
+    {-0x12, -0x10},
+    {-0x12, -0x10},
+    {-0x12, -0x11},
+    {-0x12, -0x11},
+    {-0x11, -0x11},
+    {-0x11, -0x12},
+    {-0x11, -0x12},
+    {-0x10, -0x12},
+    {-0x10, -0x12},
+    {-0x10, -0x13},
+    {-0x10, -0x13},
+    {-0x0f, -0x13},
+    {-0x0f, -0x13},
+    {-0x0f, -0x14},
+    {-0x0e, -0x14},
+    {-0x0e, -0x14},
+    {-0x0e, -0x15},
+    {-0x0d, -0x15},
+    {-0x0d, -0x15},
+    {-0x0d, -0x15},
+    {-0x0c, -0x15},
+    {-0x0c, -0x16},
+    {-0x0b, -0x16},
+    {-0x0b, -0x16},
+    {-0x0b, -0x16},
+    {-0x0a, -0x16},
+    {-0x0a, -0x16},
+    {-0x09, -0x16},
+    {-0x09, -0x17},
+    {-0x09, -0x17},
+    {-0x08, -0x17},
+    {-0x08, -0x17},
+    {-0x07, -0x17},
+    {-0x07, -0x17},
+    {-0x07, -0x18},
+    {-0x06, -0x18},
+    {-0x06, -0x18},
+    {-0x05, -0x18},
+    {-0x05, -0x18},
+    {-0x04, -0x18},
+    {-0x04, -0x18},
+    {-0x04, -0x18},
+    {-0x04, -0x19},
+    {-0x03, -0x19},
+    {-0x02, -0x19},
+    {-0x02, -0x18},
+    {-0x02, -0x18},
+    {-0x01, -0x19},
+    {-0x01, -0x19},
+    { 0x00, -0x19}
 };
-
-// text
 
 static void VBlankCB_WallClock(void)
 {
@@ -579,12 +594,11 @@ static void LoadWallClockGraphics(void)
     REG_BG1VOFS = 0;
     REG_BG0HOFS = 0;
     REG_BG0VOFS = 0;
-
-    DmaFillLarge16(3, 0, (void *)(VRAM + 0x0), VRAM_SIZE, 0x1000);
-    DmaClear32(3, OAM, OAM_SIZE);
-    DmaClear16(3, PLTT, PLTT_SIZE);
-
+    DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
+    DmaClear32(3, (void *)OAM, OAM_SIZE);
+    DmaClear16(3, (void *)PLTT, PLTT_SIZE);
     LZ77UnCompVram(gWallClock_Gfx, (void *)VRAM);
+
     if (gSpecialVar_0x8004 == MALE)
         LoadPalette(gWallClockMale_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     else
@@ -621,18 +635,6 @@ static void WallClockInit(void)
       DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
 }
 
-#define tMinuteHandAngle data[0]
-#define tHourHandAngle data[1]
-#define tHours data[2]
-#define tMinutes data[3]
-#define tMoveDir data[4]
-#define tPeriod data[5]
-#define tMoveSpeed data[6]
-
-#define sTaskId data[0]
-#define sAngle data[1]
-
-//Allow player to set the clock
 void CB2_StartWallClock(void)
 {
     u8 taskId;
@@ -671,13 +673,12 @@ void CB2_StartWallClock(void)
     WallClockInit();
 }
 
-//View, but don't set, the clock
 void CB2_ViewWallClock(void)
 {
     u8 taskId;
+    u8 spriteId;
     u8 angle1;
     u8 angle2;
-    u8 spriteId;
 
     LoadWallClockGraphics();
     LZ77UnCompVram(gWallClockView_Tilemap, (u16 *)BG_SCREEN_ADDR(7));
@@ -727,18 +728,16 @@ static void CB2_WallClock(void)
 static void Task_SetClock_WaitFadeIn(u8 taskId)
 {
     if (!gPaletteFade.active)
+    {
         gTasks[taskId].func = Task_SetClock_HandleInput;
+    }
 }
 
-//Handle keypresses when setting clock
 static void Task_SetClock_HandleInput(u8 taskId)
 {
     if (gTasks[taskId].tMinuteHandAngle % 6)
     {
-        gTasks[taskId].tMinuteHandAngle = CalcNewMinHandAngle(
-          gTasks[taskId].tMinuteHandAngle,
-          gTasks[taskId].tMoveDir,
-          gTasks[taskId].tMoveSpeed);
+        gTasks[taskId].tMinuteHandAngle = CalcNewMinHandAngle(gTasks[taskId].tMinuteHandAngle, gTasks[taskId].tMoveDir, gTasks[taskId].tMoveSpeed);
     }
     else
     {
@@ -747,23 +746,23 @@ static void Task_SetClock_HandleInput(u8 taskId)
         if (JOY_NEW(A_BUTTON))
         {
             gTasks[taskId].func = Task_SetClock_AskConfirm;
-            return;
         }
         else
         {
-            gTasks[taskId].tMoveDir = JOY_NEW(A_BUTTON);
+            gTasks[taskId].tMoveDir = MOVE_NONE;
+
             if (JOY_HELD(DPAD_LEFT))
                 gTasks[taskId].tMoveDir = MOVE_BACKWARD;
+
             if (JOY_HELD(DPAD_RIGHT))
                 gTasks[taskId].tMoveDir = MOVE_FORWARD;
-            if (gTasks[taskId].tMoveDir)
+
+            if (gTasks[taskId].tMoveDir != MOVE_NONE)
             {
                 if (gTasks[taskId].tMoveSpeed < 0xFF)
                     gTasks[taskId].tMoveSpeed++;
-                gTasks[taskId].tMinuteHandAngle = CalcNewMinHandAngle(
-                  gTasks[taskId].tMinuteHandAngle,
-                  gTasks[taskId].tMoveDir,
-                  gTasks[taskId].tMoveSpeed);
+
+                gTasks[taskId].tMinuteHandAngle = CalcNewMinHandAngle(gTasks[taskId].tMinuteHandAngle, gTasks[taskId].tMoveDir, gTasks[taskId].tMoveSpeed);
                 AdvanceClock(taskId, gTasks[taskId].tMoveDir);
             }
             else
@@ -774,7 +773,6 @@ static void Task_SetClock_HandleInput(u8 taskId)
     }
 }
 
-//Ask player "Is this the correct time?"
 static void Task_SetClock_AskConfirm(u8 taskId)
 {
     Menu_DrawStdWindowFrame(2, 16, 27, 19);
@@ -785,26 +783,25 @@ static void Task_SetClock_AskConfirm(u8 taskId)
     gTasks[taskId].func = Task_SetClock_HandleConfirmInput;
 }
 
-//Get menu selection
 static void Task_SetClock_HandleConfirmInput(u8 taskId)
 {
     switch (Menu_ProcessInputNoWrap_())
     {
-    case 0:     //YES
+    case 0: // YES
         PlaySE(SE_SELECT);
-        gTasks[taskId].func = Task_SetClock_Confirmed;   //Move on
-        return;
-    case MENU_B_PRESSED:    //B button
-    case 1:     //NO
+        gTasks[taskId].func = Task_SetClock_Confirmed;
+        break;
+    case 1: // NO
+    case MENU_B_PRESSED:
         Menu_DestroyCursor();
         PlaySE(SE_SELECT);
         Menu_EraseWindowRect(23, 8, 29, 13);
         Menu_EraseWindowRect(2, 16, 27, 19);
-        gTasks[taskId].func = Task_SetClock_HandleInput;   //Go back and let player adjust clock
+        gTasks[taskId].func = Task_SetClock_HandleInput;
+        break;
     }
 }
 
-//Set the time offset based on the wall clock's time
 static void Task_SetClock_Confirmed(u8 taskId)
 {
     RtcInitLocalTimeOffset(gTasks[taskId].tHours, gTasks[taskId].tMinutes);
@@ -824,7 +821,6 @@ static void Task_ViewClock_WaitFadeIn(u8 taskId)
         gTasks[taskId].func = Task_ViewClock_HandleInput;
 }
 
-//Wait for A or B press
 static void Task_ViewClock_HandleInput(u8 taskId)
 {
     InitClockWithRtc(taskId);
@@ -848,19 +844,17 @@ static u8 CalcMinHandDelta(u16 speed)
 {
     if (speed > 60)
         return 6;
-    else if (speed > 30)
+    if (speed > 30)
         return 3;
-    else if (speed > 10)
+    if (speed > 10)
         return 2;
-    else
-        return 1;
+
+    return 1;
 }
 
-//Calculates the new angle of the minute hand when setting the clock
 static u16 CalcNewMinHandAngle(u16 angle, u8 direction, u8 speed)
 {
     u8 delta = CalcMinHandDelta(speed);
-
     switch (direction)
     {
     case MOVE_BACKWARD:
@@ -871,7 +865,7 @@ static u16 CalcNewMinHandAngle(u16 angle, u8 direction, u8 speed)
         break;
     case MOVE_FORWARD:
         if (angle < (int)ARRAY_COUNT(sClockHandCoords) - delta)
-            angle = angle + delta;
+            angle += delta;
         else
             angle = 0;
         break;
@@ -879,34 +873,41 @@ static u16 CalcNewMinHandAngle(u16 angle, u8 direction, u8 speed)
     return angle;
 }
 
-//Advances clock forward or backward by 1 minute
 static bool32 AdvanceClock(u8 taskId, u8 direction)
 {
     switch (direction)
     {
     case MOVE_BACKWARD:
         if (gTasks[taskId].tMinutes > 0)
+        {
             gTasks[taskId].tMinutes--;
+        }
         else
         {
             gTasks[taskId].tMinutes = MINUTES_PER_HOUR - 1;
+
             if (gTasks[taskId].tHours > 0)
                 gTasks[taskId].tHours--;
             else
                 gTasks[taskId].tHours = HOURS_PER_DAY - 1;
+
             UpdateClockPeriod(taskId, direction);
         }
         break;
     case MOVE_FORWARD:
         if (gTasks[taskId].tMinutes < MINUTES_PER_HOUR - 1)
+        {
             gTasks[taskId].tMinutes++;
+        }
         else
         {
             gTasks[taskId].tMinutes = 0;
+
             if (gTasks[taskId].tHours < HOURS_PER_DAY - 1)
                 gTasks[taskId].tHours++;
             else
                 gTasks[taskId].tHours = 0;
+
             UpdateClockPeriod(taskId, direction);
         }
         break;
@@ -914,7 +915,6 @@ static bool32 AdvanceClock(u8 taskId, u8 direction)
     return FALSE;
 }
 
-//Updates the clock period (AM/PM) if it needs to change
 static void UpdateClockPeriod(u8 taskId, u8 direction)
 {
     u8 hours = gTasks[taskId].tHours;
@@ -953,7 +953,8 @@ static void InitClockWithRtc(u8 taskId)
     gTasks[taskId].tMinutes = gLocalTime.minutes;
     gTasks[taskId].tMinuteHandAngle = gTasks[taskId].tMinutes * 6;
     gTasks[taskId].tHourHandAngle = (gTasks[taskId].tHours % (HOURS_PER_DAY / 2)) * 30 + (gTasks[taskId].tMinutes / 10) * 5;
-    if (gLocalTime.hours <= HOURS_PER_DAY / 2 - 1)
+
+    if (gLocalTime.hours < HOURS_PER_DAY / 2)
         gTasks[taskId].tPeriod = PERIOD_AM;
     else
         gTasks[taskId].tPeriod = PERIOD_PM;
@@ -970,11 +971,10 @@ static void SpriteCB_MinuteHand(struct Sprite *sprite)
     x = sClockHandCoords[angle][0];
     y = sClockHandCoords[angle][1];
 
-    //Manual sign extension
-    if (x > 0x80)
-        x |= 0xFF00;
-    if (y > 0x80)
-        y |= 0xFF00;
+    if (x > 128)
+        x |= 0xff00;
+    if (y > 128)
+        y |= 0xff00;
 
     sprite->x2 = x;
     sprite->y2 = y;
@@ -991,11 +991,10 @@ static void SpriteCB_HourHand(struct Sprite *sprite)
     x = sClockHandCoords[angle][0];
     y = sClockHandCoords[angle][1];
 
-    //Manual sign extension
-    if (x > 0x80)
-        x |= 0xFF00;
-    if (y > 0x80)
-        y |= 0xFF00;
+    if (x > 128)
+        x |= 0xff00;
+    if (y > 128)
+        y |= 0xff00;
 
     sprite->x2 = x;
     sprite->y2 = y;
@@ -1012,13 +1011,13 @@ static void SpriteCB_PMIndicator(struct Sprite *sprite)
     }
     else
     {
-        if (sprite->sAngle > 45 && sprite->sAngle <= 75)
+        if (sprite->sAngle >= 46 && sprite->sAngle < 76)
             sprite->sAngle -= 5;
         if (sprite->sAngle > 75)
             sprite->sAngle--;
     }
-    sprite->x2 =  Cos2(sprite->sAngle) * 30 / 4096;
-    sprite->y2 = Sin2(sprite->sAngle) * 30 / 4096;
+    sprite->x2 = Cos2(sprite->sAngle) * 30 / 0x1000;
+    sprite->y2 = Sin2(sprite->sAngle) * 30 / 0x1000;
 }
 
 static void SpriteCB_AMIndicator(struct Sprite *sprite)
@@ -1032,11 +1031,11 @@ static void SpriteCB_AMIndicator(struct Sprite *sprite)
     }
     else
     {
-        if (sprite->sAngle > 90 && sprite->sAngle <= 120)
+        if (sprite->sAngle >= 91 && sprite->sAngle < 121)
             sprite->sAngle -= 5;
         if (sprite->sAngle > 120)
             sprite->sAngle--;
     }
-    sprite->x2 = Cos2(sprite->sAngle) * 30 / 4096;
-    sprite->y2 = Sin2(sprite->sAngle) * 30 / 4096;
+    sprite->x2 = Cos2(sprite->sAngle) * 30 / 0x1000;
+    sprite->y2 = Sin2(sprite->sAngle) * 30 / 0x1000;
 }
