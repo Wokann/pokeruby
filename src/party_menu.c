@@ -376,7 +376,6 @@ bool8 InitPartyMenu(void)
 #endif
         return TRUE;
     }
-
     return FALSE;
 }
 

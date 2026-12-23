@@ -248,6 +248,7 @@ void SetDexPokemonPokenavFlags(void)
 static void BuildStartMenuActions(void)
 {
     sNumStartMenuActions = 0;
+
     if (IsOverworldLinkActive() == TRUE)
     {
         BuildLinkModeStartMenu();
@@ -338,9 +339,11 @@ static bool32 PrintStartMenuActions(s16 *pIndex, u32 count)
             *pIndex = index;
             return TRUE;
         }
+
         count--;
     }
     while (count != 0);
+
     *pIndex = index;
     return FALSE;
 }
@@ -374,6 +377,7 @@ static bool32 InitStartMenuStep(s16 *step, s16 *index)
         sStartMenuCursorPos = InitMenu(0, 0x17, 2, sNumStartMenuActions, sStartMenuCursorPos, 6);
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -540,6 +544,7 @@ static bool8 StartMenuPlayerNameCallback(void)
 
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -636,6 +641,7 @@ static u8 RunSaveCallback(void)
         if (!Menu_UpdateWindowText())
             return SAVE_IN_PROGRESS;
     }
+
     sSavingComplete = FALSE;
     return sSaveDialogCallback();
 }
@@ -752,6 +758,7 @@ static u8 SaveConfirmInputCallback(void)
                 sSaveDialogCallback = SaveFileExistsCallback;
                 return SAVE_IN_PROGRESS;
             }
+
             sSaveDialogCallback = SaveSavingMessageCallback;
             return SAVE_IN_PROGRESS;
         default:
@@ -765,6 +772,7 @@ static u8 SaveConfirmInputCallback(void)
         HideSaveInfoWindow();
         return SAVE_CANCELED;
     }
+
     return SAVE_IN_PROGRESS;
 }
 
@@ -797,6 +805,7 @@ static u8 SaveOverwriteInputCallback(void)
         HideSaveInfoWindow();
         return SAVE_CANCELED;
     }
+
     return SAVE_IN_PROGRESS;
 }
 
@@ -921,6 +930,7 @@ static bool32 InitSaveWindowAfterLinkBattle(u8 *state)
     case 4:
         return TRUE;
     }
+
     (*state)++;
     return FALSE;
 }

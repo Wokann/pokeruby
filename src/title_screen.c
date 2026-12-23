@@ -577,10 +577,12 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite)
                 if (sprite->sBgColor != 0)
                     sprite->sBgColor--;
             }
+
             backgroundColor = _RGB(sprite->sBgColor, sprite->sBgColor, sprite->sBgColor);
             gPlttBufferFaded[0] = backgroundColor;
             gPlttBufferFaded[PLTT_BUFFER_INDEX] = backgroundColor;
         }
+
         sprite->x += SHINE_SPEED;
     }
     else

@@ -553,12 +553,12 @@ static void Cmd_playse(void)
 
 static void Cmd_monbg(void)
 {
-    u8 animBattler;
-    u8 battler;
-    u8 position;
     bool8 toBG_2;
-    u16 spriteId;
     u8 taskId;
+    u8 battler;
+    u8 animBattler;
+    u8 position;
+    u16 spriteId;
 
     sBattleAnimScriptPtr++;
     animBattler = T1_READ_8(sBattleAnimScriptPtr);
@@ -676,10 +676,12 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
         REG_BG1CNT_BITFIELD.areaOverflowMode = 0;
 
         battlerSpriteId = gBattlerSpriteIds[battler];
-        gBattle_BG1_X = -(gSprites[battlerSpriteId].x + gSprites[battlerSpriteId].x2) + 32;
+
+        gBattle_BG1_X =  -(gSprites[battlerSpriteId].x + gSprites[battlerSpriteId].x2) + 0x20;
         if (IsContest() && IsSpeciesNotUnown(gContestResources__moveAnim.species) != 0)
             gBattle_BG1_X--;
-        gBattle_BG1_Y = -(gSprites[battlerSpriteId].y + gSprites[battlerSpriteId].y2) + 32;
+
+        gBattle_BG1_Y =  -(gSprites[battlerSpriteId].y + gSprites[battlerSpriteId].y2) + 0x20;
         gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
 
         REG_BG1HOFS = gBattle_BG1_X;
@@ -710,8 +712,10 @@ void MoveBattlerSpriteToBG(u8 battler, bool8 toBG_2)
         REG_BG2CNT_BITFIELD.areaOverflowMode = 0;
 
         battlerSpriteId = gBattlerSpriteIds[battler];
-        gBattle_BG2_X = -(gSprites[battlerSpriteId].x + gSprites[battlerSpriteId].x2) + 32;
-        gBattle_BG2_Y = -(gSprites[battlerSpriteId].y + gSprites[battlerSpriteId].y2) + 32;
+
+        gBattle_BG2_X =  -(gSprites[battlerSpriteId].x + gSprites[battlerSpriteId].x2) + 0x20;
+        gBattle_BG2_Y =  -(gSprites[battlerSpriteId].y + gSprites[battlerSpriteId].y2) + 0x20;
+
         gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
 
         REG_BG2HOFS = gBattle_BG2_X;
@@ -773,7 +777,6 @@ void ResetBattleAnimBg(bool8 toBG2)
 {
     volatile u8 pointlessZero;
     struct BattleAnimBgData animBg;
-
     GetBattleAnimBg1Data(&animBg);
     if (toBG2 == FALSE || IsContest())
     {
@@ -858,6 +861,7 @@ static void Cmd_clearmonbg(void)
     taskId = CreateTask(Task_ClearMonBg, 5);
     gTasks[taskId].data[0] = animBattlerId;
     gTasks[taskId].data[2] = battler;
+
     sBattleAnimScriptPtr++;
 }
 
@@ -874,6 +878,7 @@ static void Task_ClearMonBg(u8 taskId)
             to_BG2 = FALSE;
         else
             to_BG2 = TRUE;
+
         if (sMonAnimTaskIdArray[0] != TASK_NONE)
         {
             ResetBattleAnimBg(to_BG2);
@@ -933,6 +938,7 @@ static void Cmd_monbg_static(void)
         MoveBattlerSpriteToBG(battler, toBG_2);
         gSprites[gBattlerSpriteIds[battler]].invisible = FALSE;
     }
+
     sBattleAnimScriptPtr++;
 }
 
@@ -984,6 +990,7 @@ static void Task_ClearMonBgStatic(u8 taskId)
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
+
         if (IsBattlerSpriteVisible(battler))
             ResetBattleAnimBg(toBG_2);
         if (gTasks[taskId].data[0] > ANIM_TARGET && IsBattlerSpriteVisible(BATTLE_PARTNER(battler)))
@@ -1072,7 +1079,6 @@ static void Cmd_choosetwoturnanim(void)
 static void Cmd_jumpifmoveturn(void)
 {
     u8 toCheck;
-
     sBattleAnimScriptPtr++;
     toCheck = T1_READ_8(sBattleAnimScriptPtr);
     sBattleAnimScriptPtr++;
@@ -1331,6 +1337,7 @@ s16 KeepPanInRange(s16 panArg, int oldPan)
         pan = SOUND_PAN_TARGET;
     else if (pan < SOUND_PAN_ATTACKER)
         pan = SOUND_PAN_ATTACKER;
+
     return pan;
 }
 
@@ -1394,6 +1401,7 @@ static void Cmd_panse(void)
     currentPan = BattleAnimAdjustPanning(currentPanArg);
     targetPan = BattleAnimAdjustPanning(incrementPan);
     incrementPan = CalculatePanIncrement(currentPan, targetPan, incrementPanArg);
+
     taskId = CreateTask(Task_PanFromInitialToTarget, 1);
     gTasks[taskId].tInitialPan = currentPan;
     gTasks[taskId].tTargetPan = targetPan;
@@ -1804,6 +1812,7 @@ static void Cmd_teamattack_moveback(void)
             gSprites[spriteId].invisible = FALSE;
             if (priorityRank == 2)
                 gSprites[spriteId].oam.priority = 3;
+
             if (priorityRank == 1)
                 ResetBattleAnimBg(FALSE);
             else
@@ -1835,6 +1844,7 @@ static void Cmd_teamattack_movefwd(void)
             priorityRank = GetBattlerSpriteBGPriorityRank(gBattleAnimTarget);
             spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
         }
+
         if (spriteId != SPRITE_NONE && priorityRank == 2)
         {
             gSprites[spriteId].oam.priority = 2;
