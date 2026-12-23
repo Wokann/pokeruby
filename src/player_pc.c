@@ -955,36 +955,36 @@ static void ItemStorage_PrintItemPcResponse(u16 itemId)
 
     switch(itemId)
     {
-        case MSG_GO_BACK_TO_PREV:
-            string = gText_GoBackPrevMenu;
-            break;
-        case MSG_HOW_MANY_TO_WITHDRAW:
-            string = gText_WithdrawHowMany;
-            break;
-        case MSG_WITHDREW_ITEM:
-            string = gText_WithdrawXItems;
-            break;
-        case MSG_HOW_MANY_TO_TOSS:
-            string = gText_TossHowMany;
-            break;
-        case MSG_THREW_AWAY_ITEM:
-            string = gText_ThrewAwayVar2Var1s;
-            break;
-        case MSG_NO_MORE_ROOM:
-            string = gText_NoRoomInBag;
-            break;
-        case MSG_TOO_IMPORTANT:
-            string = gText_TooImportantToToss;
-            break;
-        case MSG_OKAY_TO_THROW_AWAY:
-            string = gText_ConfirmTossItems;
-            break;
-        case MSG_SWITCH_WHICH_ITEM:
-            string = gText_SwitchWhichItem;
-            break;
-        default:
-            string = GetItemDescription(itemId);
-            break;
+    case MSG_GO_BACK_TO_PREV:
+        string = gText_GoBackPrevMenu;
+        break;
+    case MSG_HOW_MANY_TO_WITHDRAW:
+        string = gText_WithdrawHowMany;
+        break;
+    case MSG_WITHDREW_ITEM:
+        string = gText_WithdrawXItems;
+        break;
+    case MSG_HOW_MANY_TO_TOSS:
+        string = gText_TossHowMany;
+        break;
+    case MSG_THREW_AWAY_ITEM:
+        string = gText_ThrewAwayVar2Var1s;
+        break;
+    case MSG_NO_MORE_ROOM:
+        string = gText_NoRoomInBag;
+        break;
+    case MSG_TOO_IMPORTANT:
+        string = gText_TooImportantToToss;
+        break;
+    case MSG_OKAY_TO_THROW_AWAY:
+        string = gText_ConfirmTossItems;
+        break;
+    case MSG_SWITCH_WHICH_ITEM:
+        string = gText_SwitchWhichItem;
+        break;
+    default:
+        string = GetItemDescription(itemId);
+        break;
     }
 
     Menu_PrintTextAndClearRemainingRows(string, 8, 0x68, 0x68, 0x30, 1);
