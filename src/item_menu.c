@@ -296,7 +296,10 @@ static const u8 sContextMenuItems_LinkByPocket[][2] =
     [KEYITEMS_POCKET]  = {ACTION_CANCEL, 0},
 };
 
-static const u8 sContextMenuItems_BerryBlender[] = {ACTION_CHECK_TAG, ACTION_CONFIRM, ACTION_DUMMY, ACTION_CANCEL};
+static const u8 sContextMenuItems_BerryBlender[] = {
+    ACTION_CHECK_TAG,   ACTION_CONFIRM,
+    ACTION_DUMMY,       ACTION_CANCEL
+};
 
 static const struct {TaskFunc onItemSelect; TaskFunc onBagClose;} sItemSelectFuncs[] =
 {
@@ -2817,8 +2820,13 @@ static void Task_HandleBattleBagContextMenu(u8 taskId)
     }
 }
 
-static const u8 sContextMenuItems_BattleUse[] = {ACTION_BATTLE_USE, ACTION_BATTLE_CANCEL};
-static const u8 sContextMenuItems_Cancel[] = {ACTION_BATTLE_CANCEL, 0};
+static const u8 sContextMenuItems_BattleUse[] = {
+    ACTION_BATTLE_USE,  ACTION_BATTLE_CANCEL
+};
+
+static const u8 sContextMenuItems_Cancel[] = {
+    ACTION_BATTLE_CANCEL, 0
+};
 
 static void SetBattleBagContextActions(void)
 {
