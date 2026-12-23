@@ -87,36 +87,36 @@ static void FieldUpdateRegionMap(void)
 {
     switch (eRegionMapState.shared.fieldMapState)
     {
-    case 0:
-        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-        eRegionMapState.shared.fieldMapState++;
-        break;
-    case 1:
-        if (!gPaletteFade.active)
+        case 0:
+            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
             eRegionMapState.shared.fieldMapState++;
-        break;
-    case 2:
-        switch (DoRegionMapInputCallback())
-        {
-        case MAP_INPUT_MOVE_END:
-            PrintRegionMapSecName();
             break;
-        case MAP_INPUT_A_BUTTON:
-        case MAP_INPUT_B_BUTTON:
+        case 1:
+            if (!gPaletteFade.active)
+                eRegionMapState.shared.fieldMapState++;
+            break;
+        case 2:
+            switch (DoRegionMapInputCallback())
+            {
+                case MAP_INPUT_MOVE_END:
+                    PrintRegionMapSecName();
+                    break;
+                case MAP_INPUT_A_BUTTON:
+                case MAP_INPUT_B_BUTTON:
+                    eRegionMapState.shared.fieldMapState++;
+            }
+            break;
+        case 3:
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
             eRegionMapState.shared.fieldMapState++;
-        }
-        break;
-    case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        eRegionMapState.shared.fieldMapState++;
-        break;
-    case 4:
-        if (!gPaletteFade.active)
-        {
-            FreeRegionMapIconResources();
-            SetMainCallback2(eRegionMapState.callback);
-        }
-        break;
+            break;
+        case 4:
+            if (!gPaletteFade.active)
+            {
+                FreeRegionMapIconResources();
+                SetMainCallback2(eRegionMapState.callback);
+            }
+            break;
     }
 }
 
