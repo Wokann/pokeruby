@@ -3461,7 +3461,6 @@ void Contest_ClearMoveDescriptionBox(void)
     Text_FillWindowRectDefPalette(&gSharedTextWindow, 0, 11, 35, 28, 40);
 }
 
-UNUSED
 static void DrawMoveEffectSymbol(u16 move, u8 contestant)
 {
     u8 contestantOffset = gContestantTurnOrder[contestant] * 5 + 2;
@@ -3487,7 +3486,6 @@ static void DrawMoveEffectSymbol(u16 move, u8 contestant)
     }
 }
 
-UNUSED
 static void UNUSED DrawMoveEffectSymbols(void)
 {
     u8 i;
@@ -5556,14 +5554,12 @@ static void Task_ShowAndUpdateApplauseMeter(u8 taskId)
     }
 }
 
-UNUSED
 static void UNUSED HideApplauseMeterNoAnim(void)
 {
     gSprites[eContest.applauseMeterSpriteId].x2 = 0;
     gSprites[eContest.applauseMeterSpriteId].invisible = FALSE;
 }
 
-UNUSED
 static void UNUSED ShowApplauseMeterNoAnim(void)
 {
     gSprites[eContest.applauseMeterSpriteId].invisible = TRUE;
