@@ -1,4 +1,4 @@
-EventScript_UseFlash:: @ 81B694A
+EventScript_UseFlash::
 	animateflash 1
 	setflashlevel 1
 	end
