@@ -1,7 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/easy_chat.h"
-#include "constants/event_objects.h"
 #include "data.h"
 #include "decompress.h"
 #include "easy_chat.h"
@@ -14,11 +11,14 @@
 #include "pokedex.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
+#include "scanline_effect.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
 #include "trig.h"
-#include "scanline_effect.h"
+#include "constants/easy_chat.h"
+#include "constants/event_objects.h"
+#include "constants/rgb.h"
 
 
 void CreateMainCursorSprite(void);
@@ -85,6 +85,7 @@ enum {
     PALTAG_MODE_WINDOW,
 };
 
+// Each anim changes the width of the rectangle cursor to fit what it should be selecting
 enum {
     RECTCURSOR_ANIM_ON_GROUP,
     RECTCURSOR_ANIM_ON_BUTTON,
@@ -98,11 +99,11 @@ static u8 sEasyChatMessageId;
 
 static const u16 sTriangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/triangle_cursor.pal", ".gbapal");
 const u16 gEasyChatRectangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/rectangle_cursor.pal", ".gbapal");
-static const u8 sScrollIndicator_Gfx[] = INCGFX_U8("graphics/easy_chat/scroll_indicator.png", ".4bpp");
-static const u8 sStartSelectButtons_Gfx[] = INCGFX_U8("graphics/easy_chat/start_select_buttons.png", ".4bpp");
+static const u32 sScrollIndicator_Gfx[] = INCGFX_U32("graphics/easy_chat/scroll_indicator.png", ".4bpp");
+static const u32 sStartSelectButtons_Gfx[] = INCGFX_U32("graphics/easy_chat/start_select_buttons.png", ".4bpp");
 static const u16 sRSInterviewFrame_Pal[] = INCGFX_U16("graphics/easy_chat/interview_frame.png", ".gbapal");
 static const u32 sRSInterviewFrame_Gfx[] = INCGFX_U32("graphics/easy_chat/interview_frame.png", ".4bpp.lz");
-static const u8 sTriangleCursor_Gfx[] = INCGFX_U8("graphics/easy_chat/triangle_cursor.png", ".4bpp");
+static const u32 sTriangleCursor_Gfx[] = INCGFX_U32("graphics/easy_chat/triangle_cursor.png", ".4bpp");
 
 void LoadEasyChatGfx(void)
 {
@@ -128,8 +129,7 @@ void LoadEasyChatGfx(void)
     CreateScrollAndPageIndicatorSprites();
 }
 
-static const struct OamData sOamData_TriangleCursor =
-{
+static const struct OamData sOamData_TriangleCursor = {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -234,8 +234,7 @@ void SetMainCursorState(u8 state)
     }
 }
 
-static const struct OamData sOamData_RectangleCursor =
-{
+static const struct OamData sOamData_RectangleCursor = {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_BLEND,
@@ -251,100 +250,85 @@ static const struct OamData sOamData_RectangleCursor =
     .affineParam = 0,
 };
 
-static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] =
-{
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnGroup[] = {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] =
-{
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnButton[] = {
     ANIMCMD_FRAME(LANG_VAL(8, 0, 0, 8, 0), 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorPrimary_OnOthers[] =
-{
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnOthers[] = {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorPrimary_OnLetter[] =
-{
+static const union AnimCmd sAnim_RectangleCursorPrimary_OnLetter[] = {
     ANIMCMD_FRAME(24, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorMiddle_OnGroup[] =
-{
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnGroup[] = {
     ANIMCMD_FRAME(32, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorMiddle_OnButton[] =
-{
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnButton[] = {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorMiddle_OnOthers[] =
-{
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnOthers[] = {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorMiddle_OnLetter[] =
-{
+static const union AnimCmd sAnim_RectangleCursorMiddle_OnLetter[] = {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] =
-{
+static const union AnimCmd sAnim_RectangleCursorEnd_OnGroup[] = {
     ANIMCMD_FRAME(48, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] =
-{
+static const union AnimCmd sAnim_RectangleCursorEnd_OnButton[] = {
     ANIMCMD_FRAME(LANG_VAL(40, 16, 16, 40, 16), 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorEnd_OnOthers[] =
-{
+static const union AnimCmd sAnim_RectangleCursorEnd_OnOthers[] = {
     ANIMCMD_FRAME(48, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_RectangleCursorEnd_OnLetter[] =
-{
+static const union AnimCmd sAnim_RectangleCursorEnd_OnLetter[] = {
     ANIMCMD_FRAME(40, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sAnims_RectangleCursorPrimary[] =
-{
-    sAnim_RectangleCursorPrimary_OnGroup,
-    sAnim_RectangleCursorPrimary_OnButton,
-    sAnim_RectangleCursorPrimary_OnOthers,
-    sAnim_RectangleCursorPrimary_OnLetter,
+static const union AnimCmd *const sAnims_RectangleCursorPrimary[] = {
+    [RECTCURSOR_ANIM_ON_GROUP]  = sAnim_RectangleCursorPrimary_OnGroup,
+    [RECTCURSOR_ANIM_ON_BUTTON] = sAnim_RectangleCursorPrimary_OnButton,
+    [RECTCURSOR_ANIM_ON_OTHERS] = sAnim_RectangleCursorPrimary_OnOthers,
+    [RECTCURSOR_ANIM_ON_LETTER] = sAnim_RectangleCursorPrimary_OnLetter,
 };
 
-static const union AnimCmd *const sAnims_RectangleCursorMiddle[] =
-{
-    sAnim_RectangleCursorMiddle_OnGroup,
-    sAnim_RectangleCursorMiddle_OnButton,
-    sAnim_RectangleCursorMiddle_OnOthers,
-    sAnim_RectangleCursorMiddle_OnLetter,
+static const union AnimCmd *const sAnims_RectangleCursorMiddle[] = {
+    [RECTCURSOR_ANIM_ON_GROUP]  = sAnim_RectangleCursorMiddle_OnGroup,
+    [RECTCURSOR_ANIM_ON_BUTTON] = sAnim_RectangleCursorMiddle_OnButton,
+    [RECTCURSOR_ANIM_ON_OTHERS] = sAnim_RectangleCursorMiddle_OnOthers,
+    [RECTCURSOR_ANIM_ON_LETTER] = sAnim_RectangleCursorMiddle_OnLetter,
 };
 
-static const union AnimCmd *const sAnims_RectangleCursorEnd[] =
-{
-    sAnim_RectangleCursorEnd_OnGroup,
-    sAnim_RectangleCursorEnd_OnButton,
-    sAnim_RectangleCursorEnd_OnOthers,
-    sAnim_RectangleCursorEnd_OnLetter,
+static const union AnimCmd *const sAnims_RectangleCursorEnd[] = {
+    [RECTCURSOR_ANIM_ON_GROUP]  = sAnim_RectangleCursorEnd_OnGroup,
+    [RECTCURSOR_ANIM_ON_BUTTON] = sAnim_RectangleCursorEnd_OnButton,
+    [RECTCURSOR_ANIM_ON_OTHERS] = sAnim_RectangleCursorEnd_OnOthers,
+    [RECTCURSOR_ANIM_ON_LETTER] = sAnim_RectangleCursorEnd_OnLetter,
 };
 
 void CreateRectangleCursorSprites(void)
@@ -603,8 +587,7 @@ void SetScrollAndPageIndicatorMode(u8 animNum)
     gEasyChatScreen->scrollIndicatorsActive = 1;
 }
 
-static const struct OamData sOamData_ScrollIndicator =
-{
+static const struct OamData sOamData_ScrollIndicator = {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -620,14 +603,12 @@ static const struct OamData sOamData_ScrollIndicator =
     .affineParam = 0,
 };
 
-static const union AnimCmd sAnim_ScrollIndicator_Keyboard[] =
-{
+static const union AnimCmd sAnim_ScrollIndicator_Keyboard[] = {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_ScrollIndicator_WordSelect[] =
-{
+static const union AnimCmd sAnim_ScrollIndicator_WordSelect[] = {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_END,
 };
@@ -638,14 +619,12 @@ static const union AnimCmd *const sAnims_ScrollIndicator[] =
     sAnim_ScrollIndicator_WordSelect,
 };
 
-static const union AnimCmd sAnim_StartButton[] =
-{
+static const union AnimCmd sAnim_StartButton[] = {
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_SelectButton[] =
-{
+static const union AnimCmd sAnim_SelectButton[] = {
     ANIMCMD_FRAME(4, 5),
     ANIMCMD_END,
 };
@@ -808,8 +787,7 @@ static const struct CompressedSpriteSheet sEasyChatModeWindowSpriteSheet = {gEas
 
 static const struct SpritePalette sEasyChatModeWindowSpritePalette = {gEasyChatMode_Pal, PALTAG_MODE_WINDOW};
 
-static const struct OamData sOamData_ModeWindow =
-{
+static const struct OamData sOamData_ModeWindow = {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
@@ -825,59 +803,61 @@ static const struct OamData sOamData_ModeWindow =
     .affineParam = 0,
 };
 
-static const union AnimCmd sAnim_ModeWindow_Hidden[] =
-{
+static const union AnimCmd sAnim_ModeWindow_Hidden[] = {
     ANIMCMD_FRAME(96, 3),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_ModeWindow_ToAlphabet[] =
-{
-    ANIMCMD_FRAME(64, 4),
-    ANIMCMD_FRAME(96, 4),
-    ANIMCMD_FRAME(64, 4),
-    ANIMCMD_FRAME(0, 4),
+static const union AnimCmd sAnim_ModeWindow_ToAlphabet[] = {
+    ANIMCMD_FRAME(64, 4), // Transition frame
+    ANIMCMD_FRAME(96, 4), // Hidden frame
+    ANIMCMD_FRAME(64, 4), // Transition frame
+    ANIMCMD_FRAME(0, 4),  // 'A-Z' frame
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_ModeWindow_ToGroup[] =
-{
-    ANIMCMD_FRAME(64, 4),
-    ANIMCMD_FRAME(96, 4),
-    ANIMCMD_FRAME(64, 4),
-    ANIMCMD_FRAME(32, 4),
+static const union AnimCmd sAnim_ModeWindow_ToGroup[] = {
+    ANIMCMD_FRAME(64, 4), // Transition frame
+    ANIMCMD_FRAME(96, 4), // Hidden frame
+    ANIMCMD_FRAME(64, 4), // Transition frame
+    ANIMCMD_FRAME(32, 4), // 'Group' frame
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_ModeWindow_ShowGroup[] =
-{
+static const union AnimCmd sAnim_ModeWindow_ShowGroup[] = {
     ANIMCMD_FRAME(64, 2),
     ANIMCMD_FRAME(32, 2),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_ModeWindow_ShowAlphabet[] =
-{
+static const union AnimCmd sAnim_ModeWindow_ShowAlphabet[] = {
     ANIMCMD_FRAME(64, 2),
     ANIMCMD_FRAME(0, 2),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_ModeWindow_ToHidden[] =
-{
-    ANIMCMD_FRAME(64, 2),
-    ANIMCMD_FRAME(96, 2),
+static const union AnimCmd sAnim_ModeWindow_ToHidden[] = {
+    ANIMCMD_FRAME(64, 2), // Transition frame
+    ANIMCMD_FRAME(96, 2), // Hidden frame
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sAnims_ModeWindow[] =
-{
-    sAnim_ModeWindow_Hidden,
-    sAnim_ModeWindow_ToAlphabet,
-    sAnim_ModeWindow_ToGroup,
-    sAnim_ModeWindow_ShowGroup,
-    sAnim_ModeWindow_ShowAlphabet,
-    sAnim_ModeWindow_ToHidden,
+enum {
+    MODEWINDOW_ANIM_HIDDEN,
+    MODEWINDOW_ANIM_TO_ALPHABET,
+    MODEWINDOW_ANIM_TO_GROUP,
+    MODEWINDOW_ANIM_SHOW_GROUP,
+    MODEWINDOW_ANIM_SHOW_ALPHABET,
+    MODEWINDOW_ANIM_TO_HIDDEN,
+};
+
+static const union AnimCmd *const sAnims_ModeWindow[] = {
+    [MODEWINDOW_ANIM_HIDDEN]        = sAnim_ModeWindow_Hidden,
+    [MODEWINDOW_ANIM_TO_ALPHABET]   = sAnim_ModeWindow_ToAlphabet,
+    [MODEWINDOW_ANIM_TO_GROUP]      = sAnim_ModeWindow_ToGroup,
+    [MODEWINDOW_ANIM_SHOW_GROUP]    = sAnim_ModeWindow_ShowGroup,
+    [MODEWINDOW_ANIM_SHOW_ALPHABET] = sAnim_ModeWindow_ShowAlphabet,
+    [MODEWINDOW_ANIM_TO_HIDDEN]     = sAnim_ModeWindow_ToHidden,
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ModeWindow =
@@ -910,9 +890,9 @@ void UpdateModeWindowAnim(void)
     if (gEasyChatScreen->modeWindowSprite != NULL)
     {
         if (gEasyChatScreen->inAlphabetMode == 0)
-            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 1);
+            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, MODEWINDOW_ANIM_TO_ALPHABET);
         else
-            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 2);
+            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, MODEWINDOW_ANIM_TO_GROUP);
     }
 }
 
@@ -923,13 +903,13 @@ void SetModeWindowAnimForVisibility(u8 visible)
         if (visible != 0)
         {
             if (gEasyChatScreen->inAlphabetMode == 0)
-                StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 3);
+                StartSpriteAnim(gEasyChatScreen->modeWindowSprite, MODEWINDOW_ANIM_SHOW_GROUP);
             else
-                StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 4);
+                StartSpriteAnim(gEasyChatScreen->modeWindowSprite, MODEWINDOW_ANIM_SHOW_ALPHABET);
         }
         else
         {
-            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, 5);
+            StartSpriteAnim(gEasyChatScreen->modeWindowSprite, MODEWINDOW_ANIM_TO_HIDDEN);
         }
     }
 }
@@ -1435,7 +1415,7 @@ static const u8 *const sEasyChatKeyboardAlphabet[] =
     sEasyChatAlphabetRow1,
     sEasyChatAlphabetRow2,
     sEasyChatAlphabetRow3,
-    sEasyChatAlphabetRow0 + 21,  // pointer to the localized "others" label. What is this for?
+    sEasyChatAlphabetRow0 + 21,  // Points to the localized "others" label. PrintKeyboardText only reads rows 0-3. What is this for?
 };
 
 #endif
@@ -2068,7 +2048,7 @@ void CopyLowerWindowAnimRectToVram(void *destTilemap, u16 *rect, struct EasyChat
         CopyTilemapRectFixedWidth(destTilemap, rect[0], rect[2], source->tilemap, source->tilemapX, source->tilemapY, width, height);
 }
 
-// Strange...
+// Scroll BG3 on scanlines 88-151, wrapping the source at pixel 128.
 void UpdateEasyChatScanlineEffect(void)
 {
     u16 *scanlineBuffer;
@@ -2198,7 +2178,7 @@ void SetUnlockedWordsByAlphabet(void)
     }
 }
 
-// loads strings of all easy chat words except for the species and move names.
+// Index the packed strings. Species and moves use their own name tables.
 void LoadEasyChatStrings(void)
 {
     u16 group;
@@ -2291,7 +2271,7 @@ u8 *CopyEasyChatWordPadded(u8 *dest, u16 easyChatWord, u16 totalChars)
     else if (easyChatWord == EC_EMPTY_WORD)
     {
         str = dest;
-        str[0] = EOS;  // Why? It's going to get overwritten.
+        str[0] = EOS;  // Why set EOS here? EXT_CTRL_CODE_BEGIN overwrites it below.
     }
     else
     {
@@ -2438,7 +2418,7 @@ u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId)
 }
 #endif
 
-// returns the end of the destination buffer text
+// Returns a pointer to the terminating EOS.
 u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord)
 {
     u16 groupId;
@@ -2460,12 +2440,12 @@ u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord)
         wordIndex = EC_INDEX(easyChatWord);
         switch (groupId)
         {
-        case EC_GROUP_POKEMON: // 0
-        case EC_GROUP_POKEMON_NATIONAL: // 21
+        case EC_GROUP_POKEMON:
+        case EC_GROUP_POKEMON_NATIONAL:
             dest = StringCopy(dest, gSpeciesNames[wordIndex]);
             break;
-        case EC_GROUP_MOVE_1: // 18
-        case EC_GROUP_MOVE_2: // 19
+        case EC_GROUP_MOVE_1:
+        case EC_GROUP_MOVE_2:
             dest = StringCopy(dest, gMoveNames[wordIndex]);
             break;
         default:
@@ -2485,78 +2465,60 @@ u8 *CopyEasyChatWord(u8 *dest, u16 easyChatWord)
 
 u8 *ConvertEasyChatWordsToString(u8 *dest, const u16 *src, u16 columns, u16 rows)
 {
-    u16 i;
-    u16 j;
-
+    u16 i, j;
     const u16 numColumns = columns - 1;
 
     for (i = 0; i < rows; i++)
     {
-        u16 word;
-
         for (j = 0; j < numColumns; j++)
         {
-            dest = CopyEasyChatWord(dest, src[0]);
-
-            if (src[0] != EC_EMPTY_WORD)
+            dest = CopyEasyChatWord(dest, *src);
+            if (*src != EC_EMPTY_WORD)
             {
-                dest[0] = CHAR_SPACE;
+                *dest = CHAR_SPACE;
                 dest++;
             }
 
             src++;
         }
 
-        word = src[0];
-        src++;
-        dest = CopyEasyChatWord(dest, word);
-
-        dest[0] = CHAR_NEWLINE;
+        dest = CopyEasyChatWord(dest, *(src++));
+        *dest = CHAR_NEWLINE;
         dest++;
     }
 
     dest--;
-    dest[0] = EOS;
-
+    *dest = EOS;
     return dest;
 }
 
 u8 *ConvertEasyChatWordsToStringWithScroll(u8 *dest, const u16 *src, u16 columns, u16 rows)
 {
-    u16 i;
-    u16 j;
-
+    u16 i, j;
     const u16 numColumns = columns - 1;
 
     for (i = 0; i < rows; i++)
     {
-        u16 word;
-
         for (j = 0; j < numColumns; j++)
         {
-            dest = CopyEasyChatWord(dest, src[0]);
-
-            if (src[0] != EC_EMPTY_WORD)
+            dest = CopyEasyChatWord(dest, *src);
+            if (*src != EC_EMPTY_WORD)
             {
-                dest[0] = CHAR_SPACE;
+                *dest = CHAR_SPACE;
                 dest++;
             }
 
             src++;
         }
 
-        word = src[0];
-        src++;
-        dest = CopyEasyChatWord(dest, word);
-
+        dest = CopyEasyChatWord(dest, *(src++));
         // Only difference with ConvertEasyChatWordsToString
-        dest[0] = (i == 0) ? CHAR_NEWLINE : CHAR_PROMPT_SCROLL;
+        *dest = (i == 0) ? CHAR_NEWLINE : CHAR_PROMPT_SCROLL;
         dest++;
     }
 
     dest--;
-    dest[0] = EOS;
-
+    *dest = EOS;
     return dest;
 }
 
@@ -2576,12 +2538,12 @@ u16 UnusedGetEasyChatWordStringLength(u16 easyChatWord)
     wordIndex = EC_INDEX(easyChatWord);
     switch (groupId)
     {
-    case EC_GROUP_POKEMON: // 0
-    case EC_GROUP_POKEMON_NATIONAL: // 21
+    case EC_GROUP_POKEMON:
+    case EC_GROUP_POKEMON_NATIONAL:
         chars = gSpeciesNames[wordIndex];
         break;
-    case EC_GROUP_MOVE_1: // 18
-    case EC_GROUP_MOVE_2: // 19
+    case EC_GROUP_MOVE_1:
+    case EC_GROUP_MOVE_2:
         chars = gMoveNames[wordIndex];
         break;
     default:
@@ -2604,6 +2566,7 @@ u16 UnusedGetEasyChatWordStringLength(u16 easyChatWord)
     return length;
 }
 
+// The battle start phrase always uses the fallback layout (3 columns, 2 rows).
 bool8 CanPhraseFitInXRowsYCols(u16 *easyChatWords, u16 numRows, u16 numColumns, u16 maxLength)
 {
     return FALSE;
@@ -2644,13 +2607,8 @@ void ClearTVShowEasyChatWords(u8 group, u16 showIndex)
 void InitializeEasyChatWordArray(u16 *words, u16 length)
 {
     u16 i;
-
     for (i = length - 1; i != EC_EMPTY_WORD; i--)
-    {
-        *words = EC_EMPTY_WORD;
-        words++;
-    }
-
+        *(words++) = EC_EMPTY_WORD;
 }
 
 u16 GetRandomEasyChatWordFromGroup(u16 groupId)
@@ -2731,83 +2689,76 @@ void ShowEasyChatProfile(void)
 
 void BufferDeepLinkPhrase(void)
 {
-    u16 groupId, easyChatWord;
-
-    if (Random() & 1)
-        groupId = EC_GROUP_HOBBIES;
-    else
-        groupId = EC_GROUP_LIFESTYLE;
-
-    easyChatWord = GetRandomEasyChatWordFromUnlockedGroup(groupId);
+    int groupId = Random() & 1 ? EC_GROUP_HOBBIES : EC_GROUP_LIFESTYLE;
+    u16 easyChatWord = GetRandomEasyChatWordFromUnlockedGroup(groupId);
     CopyEasyChatWord(gStringVar2, easyChatWord);
 }
 
 static bool8 IsTrendySayingUnlocked(u8 wordIndex)
 {
-    int shift;
-    int byteOffset;
-
-    byteOffset = wordIndex / 8;
-    shift = wordIndex % 8;
+    int byteOffset = wordIndex / 8;
+    int shift = wordIndex % 8;
     return (gSaveBlock1.unlockedTrendySayings[byteOffset] >> shift) & 1;
 }
 
 void UnlockTrendySaying(u8 wordIndex)
 {
-    int shift;
-    int byteOffset;
-
     if (wordIndex < NUM_TRENDY_SAYINGS)
     {
-        byteOffset = wordIndex / 8;
-        shift = wordIndex % 8;
+        int byteOffset = wordIndex / 8;
+        int shift = wordIndex % 8;
         gSaveBlock1.unlockedTrendySayings[byteOffset] |= 1 << shift;
     }
 }
 
 static u8 GetNumTrendySayingsUnlocked(void)
 {
-    u8 i, numUnlocked;
+    u8 i;
+    u8 numUnlocked;
 
     for (i = 0, numUnlocked = 0; i < NUM_TRENDY_SAYINGS; i++)
     {
         if (IsTrendySayingUnlocked(i))
             numUnlocked++;
     }
+
     return numUnlocked;
 }
 
 u16 UnlockRandomTrendySaying(void)
 {
     u16 i;
-    u16 numUnlocked, numToSkip;
-
-    numUnlocked = GetNumTrendySayingsUnlocked();
+    u16 numToSkip;
+    u8 numUnlocked = GetNumTrendySayingsUnlocked();
     if (numUnlocked == NUM_TRENDY_SAYINGS)
         return EC_EMPTY_WORD;
 
     numToSkip = Random() % (NUM_TRENDY_SAYINGS - numUnlocked);
     for (i = 0; i < NUM_TRENDY_SAYINGS; i++)
     {
-        if (IsTrendySayingUnlocked(i) == 0)
+        if (!IsTrendySayingUnlocked(i))
         {
-            if (numToSkip == 0)
+            if (numToSkip)
+            {
+                // Skip the first n locked words, as determined by the Random call above.
+                numToSkip--;
+            }
+            else
             {
                 UnlockTrendySaying(i);
                 return EC_WORD(EC_GROUP_TRENDY_SAYING, i);
             }
-            numToSkip--;
         }
     }
+
+    // The initial count and the loop use the same unlock flags, so a locked word should have been found.
     return EC_EMPTY_WORD;
 }
 
 static u16 GetRandomUnlockedTrendySaying(void)
 {
     u16 i;
-    u16 n;
-
-    n = GetNumTrendySayingsUnlocked();
+    u16 n = GetNumTrendySayingsUnlocked();
     if (n == 0)
         return EC_EMPTY_WORD;
 
@@ -2816,9 +2767,10 @@ static u16 GetRandomUnlockedTrendySaying(void)
     {
         if (IsTrendySayingUnlocked(i))
         {
-            if (n == 0)
+            if (n)
+                n--;
+            else
                 return EC_WORD(EC_GROUP_TRENDY_SAYING, i);
-            n--;
         }
     }
 
