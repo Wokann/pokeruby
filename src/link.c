@@ -103,8 +103,8 @@ u8 gDeferredBlockRequestType;
 u8 gBlockRequestState;
 #endif
 
-EWRAM_DATA bool8 sLinkTestDebugValuesEnabled = FALSE;
-EWRAM_DATA bool8 sDummyFlag = FALSE;
+static EWRAM_DATA bool8 sLinkTestDebugValuesEnabled = FALSE;
+static EWRAM_DATA bool8 sDummyFlag = FALSE;
 EWRAM_DATA u32 gFiller_20238B8 = 0;
 EWRAM_DATA u32 gBerryBlenderKeySendAttempts = 0;
 EWRAM_DATA bool8 gLinkOpen = FALSE;

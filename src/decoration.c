@@ -250,7 +250,7 @@ static const u8 *const sSecretBasePCMenuItemDescriptions[] =
     gText_GoBackPrevMenu
 };
 
-const struct YesNoFuncTable gSecretBasePC_SelectedDecorationActions[] =
+static const struct YesNoFuncTable sSecretBasePC_SelectedDecorationActions[] =
 {
     {DecorationItemsMenuAction_AttemptPlace, DecorationItemsMenuAction_Cancel},
     {DecorationItemsMenuAction_AttemptToss, DecorationItemsMenuAction_Cancel},
@@ -757,18 +757,18 @@ static void HandleDecorationItemsMenuInput(u8 taskId)
             gCurDecorationIndex = sDecorationsCursorPos + sDecorationsScrollOffset;
             if (gCurDecorationIndex == sNumOwnedDecorationsInCurCategory)
             {
-                gSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
+                sSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
             }
             else
             {
-                gSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].yesFunc(taskId);
+                sSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].yesFunc(taskId);
             }
         }
         else if (JOY_NEW(B_BUTTON))
         {
             Menu_DestroyCursor();
             PlaySE(SE_SELECT);
-            gSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
+            sSecretBasePC_SelectedDecorationActions[gTasks[taskId].tDecorationMenuCommand].noFunc(taskId);
         }
     }
 }
