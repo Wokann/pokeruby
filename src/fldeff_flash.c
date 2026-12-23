@@ -2,24 +2,24 @@
 #include "event_data.h"
 #include "event_scripts.h"
 #include "field_effect.h"
+#include "fldeff.h"
 #include "main.h"
+#include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
-#include "overworld.h"
-#include "fldeff.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "constants/songs.h"
 #include "constants/map_types.h"
 #include "constants/rgb.h"
-#include "constants/songs.h"
 
 struct MapTypeFadePairs
 {
     u8 fromType;
     u8 toType;
-    bool8 isEnter;   // 0 = fade to black,   1 = fade to white
+    bool8 isEnter; // 0 = fade to black,   1 = fade to white
     bool8 isExit; // 0 = fade from black, 1 = fade from white
     void (*func)(void);
 };
@@ -27,36 +27,36 @@ struct MapTypeFadePairs
 static void FieldCallback_Flash(void);
 static void FldEff_UseFlash(void);
 static bool8 TryDoMapTransition(void);
+static void DoExitCaveTransition(void);
 static void Task_ExitCaveTransition1(u8 taskId);
 static void Task_ExitCaveTransition2(u8 taskId);
 static void Task_ExitCaveTransition3(u8 taskId);
 static void Task_ExitCaveTransition4(u8 taskId);
 static void Task_ExitCaveTransition5(u8 taskId);
+static void DoEnterCaveTransition(void);
 static void Task_EnterCaveTransition1(u8 taskId);
 static void Task_EnterCaveTransition2(u8 taskId);
 static void Task_EnterCaveTransition3(u8 taskId);
 static void Task_EnterCaveTransition4(u8 taskId);
-static void DoEnterCaveTransition(void);
-static void DoExitCaveTransition(void);
 
 static const struct MapTypeFadePairs sTransitionTypes[] =
 {
-    {MAP_TYPE_TOWN,        MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_CITY,        MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_ROUTE,       MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_UNDERWATER,  MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_OCEAN_ROUTE, MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_UNKNOWN,     MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_INDOOR,      MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_SECRET_BASE, MAP_TYPE_UNDERGROUND, TRUE, FALSE, DoEnterCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_TOWN,        FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_CITY,        FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_ROUTE,       FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_UNDERWATER,  FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_OCEAN_ROUTE, FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_UNKNOWN,     FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_INDOOR,      FALSE, TRUE, DoExitCaveTransition},
-    {MAP_TYPE_UNDERGROUND, MAP_TYPE_SECRET_BASE, FALSE, TRUE, DoExitCaveTransition},
+    {MAP_TYPE_TOWN,        MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_CITY,        MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_ROUTE,       MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_UNDERWATER,  MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_OCEAN_ROUTE, MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_UNKNOWN,     MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_INDOOR,      MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_SECRET_BASE, MAP_TYPE_UNDERGROUND,  TRUE, FALSE, DoEnterCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_TOWN,        FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_CITY,        FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_ROUTE,       FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_UNDERWATER,  FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_OCEAN_ROUTE, FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_UNKNOWN,     FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_INDOOR,      FALSE,  TRUE, DoExitCaveTransition},
+    {MAP_TYPE_UNDERGROUND, MAP_TYPE_SECRET_BASE, FALSE,  TRUE, DoExitCaveTransition},
     {0, 0, 0, 0, NULL},
 };
 
@@ -64,6 +64,7 @@ static const u16 sCaveTransitionPalette_White[] = {RGB_WHITE, RGB_WHITE, RGB_WHI
 static const u16 sCaveTransitionPalette_Black[] = {RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK};
 
 static const u16 sCaveTransitionPalette_Enter[] = INCGFX_U16("graphics/cave_transition/enter.pal", ".gbapal");
+
 static const u32 sCaveTransitionTilemap[] = INCGFX_U32("graphics/cave_transition/tilemap.bin", ".lz");
 static const u32 sCaveTransitionTiles[] = INCGFX_U32("graphics/cave_transition/tiles.png", ".4bpp.lz");
 
@@ -179,7 +180,9 @@ bool8 GetMapPairFadeToType(u8 _fromType, u8 _toType)
     for (i = 0; sTransitionTypes[i].fromType; i++)
     {
         if (sTransitionTypes[i].fromType == fromType && sTransitionTypes[i].toType == toType)
+        {
             return sTransitionTypes[i].isEnter;
+        }
     }
 
     return FALSE;
@@ -246,8 +249,9 @@ static void Task_ExitCaveTransition3(u8 taskId)
 {
     u16 count = gTasks[taskId].data[1];
     u16 blend = count + BLDALPHA_BLEND(0, 16);
+
     REG_BLDALPHA = blend;
-    if (count <= 0x10)
+    if (count <= 16)
     {
         gTasks[taskId].data[1]++;
     }
@@ -263,7 +267,6 @@ static void Task_ExitCaveTransition4(u8 taskId)
     u16 count;
 
     REG_BLDALPHA = BLDALPHA_BLEND(16, 16);
-
     count = gTasks[taskId].data[2];
 
     if (count < 8)
@@ -325,6 +328,7 @@ static void Task_EnterCaveTransition2(u8 taskId)
 static void Task_EnterCaveTransition3(u8 taskId)
 {
     u16 count = gTasks[taskId].data[2];
+
     if (count < 16)
     {
         gTasks[taskId].data[2]++;
@@ -349,6 +353,7 @@ static void Task_EnterCaveTransition4(u8 taskId)
 {
     u16 count = 16 - gTasks[taskId].data[1];
     u16 blend = count + BLDALPHA_BLEND(0, 16);
+
     REG_BLDALPHA = blend;
     if (count)
     {
