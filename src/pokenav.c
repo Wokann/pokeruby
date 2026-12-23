@@ -1874,6 +1874,13 @@ void InitPokenavMenuOptionSprites(u8 menuType)
         while (CreateMenuOptionSprites(menuType));
 }
 
+#define sOptionId         data[0]
+#define sSubspriteId      data[1]
+#define sSlideEndX        data[2]
+#define sExitEndX         data[3]
+#define sZoomSpeed        data[4]
+#define sZoomDistanceLeft data[5]
+
 bool8 CreateMenuOptionSprites(u8 menuType)
 {
     u16 animNum;
@@ -1944,10 +1951,10 @@ bool8 CreateMenuOptionSprites(u8 menuType)
                 if (spriteId == MAX_SPRITES)
                     return FALSE;
                 gPokenavState->iconSprites[i][j] = &gSprites[spriteId];
-                gPokenavState->iconSprites[i][j]->data[0] = i;
-                gPokenavState->iconSprites[i][j]->data[1] = j;
-                gPokenavState->iconSprites[i][j]->data[2] = j * 32 + 152;
-                gPokenavState->iconSprites[i][j]->data[3] = j * 32 + 256;
+                gPokenavState->iconSprites[i][j]->sOptionId = i;
+                gPokenavState->iconSprites[i][j]->sSubspriteId = j;
+                gPokenavState->iconSprites[i][j]->sSlideEndX = j * 32 + 152;
+                gPokenavState->iconSprites[i][j]->sExitEndX = j * 32 + 256;
                 StartSpriteAnim(gPokenavState->iconSprites[i][j], animNum++);
 
                 if ((menuType == POKENAV_MENU_TYPE_CONDITION_SEARCH || menuType == POKENAV_MENU_TYPE_MAIN) && i > 2)
@@ -2033,9 +2040,9 @@ bool8 UpdateMenuOptionSpritesSlideOut(void)
                 sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
                 sprite->affineAnims = gAffineAnims_MenuOptionZoom;
                 InitSpriteAffineAnim(sprite);
-                sprite->data[4] = j * 4 - 6;
-                sprite->data[4] /= 2;
-                sprite->data[5] = sprite->data[4] * 8;
+                sprite->sZoomSpeed = j * 4 - 6;
+                sprite->sZoomSpeed /= 2;
+                sprite->sZoomDistanceLeft = sprite->sZoomSpeed * 8;
                 sprite->callback = SpriteCB_MenuOptionExit;
             }
 
@@ -2142,21 +2149,21 @@ static void ResetBldCnt(void)
 static void SpriteCB_OptionSlide(struct Sprite *sprite)
 {
     sprite->x -= 8;
-    if (sprite->x <= sprite->data[2])
+    if (sprite->x <= sprite->sSlideEndX)
     {
-        sprite->x = sprite->data[2];
+        sprite->x = sprite->sSlideEndX;
         sprite->callback = SpriteCB_UpdateMenuOptionSelectionOffset;
     }
 }
 
 void SpriteCB_MenuOptionExit(struct Sprite *sprite)
 {
-    if (sprite->data[0] == gPokenavState->cursorPos)
+    if (sprite->sOptionId == gPokenavState->cursorPos)
     {
-        if (sprite->data[5])
+        if (sprite->sZoomDistanceLeft)
         {
-            sprite->x += sprite->data[4];
-            sprite->data[5] -= sprite->data[4];
+            sprite->x += sprite->sZoomSpeed;
+            sprite->sZoomDistanceLeft -= sprite->sZoomSpeed;
         }
 
         if (sprite->affineAnimEnded)
@@ -2165,14 +2172,14 @@ void SpriteCB_MenuOptionExit(struct Sprite *sprite)
     else
     {
         sprite->x += 8;
-        if (sprite->x >= sprite->data[3])
+        if (sprite->x >= sprite->sExitEndX)
             DestroyMenuOptionSprite(sprite);
     }
 }
 
 void SpriteCB_UpdateMenuOptionSelectionOffset(struct Sprite *sprite)
 {
-    if (sprite->data[0] == gPokenavState->cursorPos)
+    if (sprite->sOptionId == gPokenavState->cursorPos)
     {
         if (sprite->x2 > -16)
             sprite->x2 -= 4;
@@ -2240,12 +2247,19 @@ bool8 AreSelectedMenuOptionSpritesGone(void)
 
 void DestroyMenuOptionSprite(struct Sprite *sprite)
 {
-    gPokenavState->iconSprites[sprite->data[0]][sprite->data[1]] = NULL;
+    gPokenavState->iconSprites[sprite->sOptionId][sprite->sSubspriteId] = NULL;
     if (sprite->affineAnimEnded)
         FreeOamMatrix(sprite->oam.matrixNum);
 
     DestroySprite(sprite);
 }
+
+#undef sOptionId
+#undef sSubspriteId
+#undef sSlideEndX
+#undef sExitEndX
+#undef sZoomSpeed
+#undef sZoomDistanceLeft
 
 void LoadMenuOptionSpriteSheet(u8 menuType)
 {
@@ -2337,14 +2351,19 @@ void DestroyRematchBlueLightSprite(void)
     }
 }
 
+#define sTimer data[0]
+
 void SpriteCB_BlinkingBlueLight(struct Sprite *sprite)
 {
-    if (++sprite->data[0] > 6)
+    sprite->sTimer++;
+    if (sprite->sTimer > 6)
     {
-        sprite->data[0] = 0;
+        sprite->sTimer = 0;
         sprite->invisible = !sprite->invisible;
     }
 }
+
+#undef sTimer
 
 void InitPokenavMenuHeaderGfx(void)
 {
@@ -2462,6 +2481,11 @@ void LoadLeftHeaderGfxForIndex(u8 menuGfxId)
     LoadSpriteSheet(&spriteSheet);
 }
 
+#define sDeltaX     data[0]
+#define sEndX       data[1]
+#define sHeaderPart data[2]
+#define sMenuGfxId  data[3]
+
 void ShowLeftHeaderGfx(u8 menuGfxId)
 {
     u16 i;
@@ -2524,10 +2548,10 @@ void ShowLeftHeaderGfx(u8 menuGfxId)
         spriteId = CreateSprite(spriteTemplate, i * width + initialX, y, 0);
         if (spriteId != MAX_SPRITES)
         {
-            gSprites[spriteId].data[0] = deltaX;
-            gSprites[spriteId].data[1] =  endX + i * width;
-            gSprites[spriteId].data[2] = i;
-            gSprites[spriteId].data[3] = menuGfxId;
+            gSprites[spriteId].sDeltaX = deltaX;
+            gSprites[spriteId].sEndX = endX + i * width;
+            gSprites[spriteId].sHeaderPart = i;
+            gSprites[spriteId].sMenuGfxId = menuGfxId;
             if (menuGfxId == POKENAV_GFX_MAP_MENU && i == 1)
             {
                 int anim = !gPokenavState->regionMap.zoomed ? 1 : 2;
@@ -2549,33 +2573,31 @@ void ShowLeftHeaderGfx(u8 menuGfxId)
     }
 }
 
-#define sEndX sprite->data[1]
 void SpriteCB_MoveLeftHeader(struct Sprite *sprite)
 {
     s16 x = sprite->x;
-    sprite->x += sprite->data[0];
-    if ((x <= sEndX && sprite->x >= sEndX) || (x >= sEndX && sprite->x <= sEndX))
+    sprite->x += sprite->sDeltaX;
+    if ((x <= sprite->sEndX && sprite->x >= sprite->sEndX) || (x >= sprite->sEndX && sprite->x <= sprite->sEndX))
     {
-        sprite->x = sEndX;
-        if (sprite->data[3] == POKENAV_GFX_MAP_MENU && sprite->data[2] == 1)
+        sprite->x = sprite->sEndX;
+        if (sprite->sMenuGfxId == POKENAV_GFX_MAP_MENU && sprite->sHeaderPart == 1)
             sprite->callback = SpriteCB_UpdateRegionMapHeaderZoom;
         else
             sprite->callback = SpriteCallbackDummy;
     }
 }
-#undef sEndX
 
 void SpriteCB_SlideLeftHeaderOut(struct Sprite *sprite)
 {
     u16 right;
 
-    sprite->x -= sprite->data[0];
+    sprite->x -= sprite->sDeltaX;
     right = sprite->x + 32;
     if (right > 304)
     {
-        if (sprite->data[2] == 1)
+        if (sprite->sHeaderPart == 1)
         {
-            if (sprite->data[3] < POKENAV_GFX_SUBMENUS_START)
+            if (sprite->sMenuGfxId < POKENAV_GFX_SUBMENUS_START)
                 FreeSpriteTilesByTag(GFXTAG_LEFT_HEADER);
             else
                 FreeSpriteTilesByTag(GFXTAG_SUBMENU_LEFT_HEADER);
@@ -2584,6 +2606,11 @@ void SpriteCB_SlideLeftHeaderOut(struct Sprite *sprite)
         DestroySprite(sprite);
     }
 }
+
+#undef sDeltaX
+#undef sEndX
+#undef sHeaderPart
+#undef sMenuGfxId
 
 void SpriteCB_UpdateRegionMapHeaderZoom(struct Sprite *sprite)
 {
@@ -2741,6 +2768,12 @@ void SpriteCB_UpdateTrainerEyesPortraitPosition(struct Sprite *sprite)
     sprite->y = 104;
 }
 
+#define sTimer            data[0]
+#define sOffset           data[1]
+#define sDirection        data[2]
+#define sArrowId          data[3]
+#define sUpdateVisibility data[4]
+
 void CreateListArrowSprites(u8 paletteType)
 {
     u16 i;
@@ -2775,11 +2808,11 @@ void CreateListArrowSprites(u8 paletteType)
             {
                 gPokenavState->listUpDownArrowSprites[i] = &gSprites[spriteId];
                 gSprites[spriteId].invisible = TRUE;
-                gSprites[spriteId].data[0] = 0;
-                gSprites[spriteId].data[1] = 0;
-                gSprites[spriteId].data[2] = i == 0 ? -1 : 1;
-                gSprites[spriteId].data[3] = i;
-                gSprites[spriteId].data[4] = 1;
+                gSprites[spriteId].sTimer = 0;
+                gSprites[spriteId].sOffset = 0;
+                gSprites[spriteId].sDirection = i == 0 ? -1 : 1;
+                gSprites[spriteId].sArrowId = i;
+                gSprites[spriteId].sUpdateVisibility = TRUE;
                 StartSpriteAnim(&gSprites[spriteId], i);
             }
             else
@@ -2823,26 +2856,26 @@ void SpriteCB_UpdatePokenavListUpDownArrow(struct Sprite *sprite)
 {
     if (gPokenavState->hasListScrollArrows)
     {
-        if (sprite->data[4])
+        if (sprite->sUpdateVisibility)
         {
-            if (!sprite->data[3])
+            if (!sprite->sArrowId)
                 sprite->invisible = gPokenavState->windowTopIndex == 0;
             else
                 sprite->invisible = gPokenavState->lastVisibleListIndex == gPokenavState->lastListIndex;
 
-            sprite->data[4] = 0;
+            sprite->sUpdateVisibility = FALSE;
         }
 
-        if (++sprite->data[0] > 4)
+        if (++sprite->sTimer > 4)
         {
-            sprite->data[0] = 0;
-            if (++sprite->data[1] < 5)
+            sprite->sTimer = 0;
+            if (++sprite->sOffset < 5)
             {
-                sprite->y2 += sprite->data[2];
+                sprite->y2 += sprite->sDirection;
             }
             else
             {
-                sprite->data[1] = 0;
+                sprite->sOffset = 0;
                 sprite->y2 = 0;
             }
         }
@@ -2856,7 +2889,7 @@ void RefreshPokenavListArrowVisibility(void)
     for (i = 0; i < ARRAY_COUNT(gPokenavState->listUpDownArrowSprites); i++)
     {
         if (gPokenavState->listUpDownArrowSprites[i])
-            gPokenavState->listUpDownArrowSprites[i]->data[4] = 1;
+            gPokenavState->listUpDownArrowSprites[i]->sUpdateVisibility = TRUE;
     }
 }
 
@@ -2872,15 +2905,23 @@ void ToggleListArrows(u8 invisible)
         }
         else
         {
-            gPokenavState->listUpDownArrowSprites[0]->data[4] = 1;
-            gPokenavState->listUpDownArrowSprites[1]->data[4] = 1;
+            gPokenavState->listUpDownArrowSprites[0]->sUpdateVisibility = TRUE;
+            gPokenavState->listUpDownArrowSprites[1]->sUpdateVisibility = TRUE;
         }
     }
 }
 
+#undef sTimer
+#undef sOffset
+#undef sDirection
+#undef sArrowId
+#undef sUpdateVisibility
+
+#define sPartyIndex data[0]
+
 void SpriteCB_PartyPokeball(struct Sprite *sprite)
 {
-    if (sprite->data[0] == gPokenavState->currIndex)
+    if (sprite->sPartyIndex == gPokenavState->currIndex)
         StartSpriteAnim(sprite, CONDITION_ICON_SELECTED);
     else
         StartSpriteAnim(sprite, CONDITION_ICON_UNSELECTED);
@@ -2914,7 +2955,7 @@ void CreateConditionPartyPokeballIndicators(void)
         if (spriteId != MAX_SPRITES)
         {
             gPokenavState->partyPokeballSprites[i] = &gSprites[spriteId];
-            gPokenavState->partyPokeballSprites[i]->data[0] = i;
+            gPokenavState->partyPokeballSprites[i]->sPartyIndex = i;
         }
         else
         {
@@ -2966,6 +3007,8 @@ void DestroyConditionPartyPokeballIndicators(void)
         }
     }
 }
+
+#undef sPartyIndex
 
 void CreateConditionMonMarkingsSprite(void)
 {
@@ -3261,6 +3304,11 @@ void FreeRibbonsSummarySprites(void)
     DestroyPokenavPortraitSprite();
 }
 
+#define sSparkleId           data[0]
+#define sDelayTimer          data[1]
+#define sNumExtraSparkles    data[2]
+#define sCurSparkleId        data[3]
+
 void LoadConditionSparkles(void)
 {
     u16 i;
@@ -3307,7 +3355,7 @@ void CreateConditionSparkleSprites(void)
         }
     }
 
-    InitConditionSparkles(count, 1);
+    InitConditionSparkles(count, TRUE);
 }
 
 void DestroyConditionSparkleSprites(void)
@@ -3326,10 +3374,10 @@ void DestroyConditionSparkleSprites(void)
 
 void SpriteCB_ConditionSparkle_DoNextAfterDelay(struct Sprite *sprite)
 {
-    if (++sprite->data[1] > 60)
+    if (++sprite->sDelayTimer > 60)
     {
-        sprite->data[1] = 0;
-        InitConditionSparkles(sprite->data[2], 0);
+        sprite->sDelayTimer = 0;
+        InitConditionSparkles(sprite->sNumExtraSparkles, FALSE);
     }
 }
 
@@ -3337,7 +3385,7 @@ void SpriteCB_ConditionSparkle_WaitForAllAnim(struct Sprite *sprite)
 {
     if (sprite->animEnded)
     {
-        sprite->data[1] = 0;
+        sprite->sDelayTimer = 0;
         sprite->callback = SpriteCB_ConditionSparkle_DoNextAfterDelay;
     }
 }
@@ -3348,23 +3396,24 @@ void SetConditionSparklePosition(struct Sprite *sprite)
     {
         sprite->x = gPokenavState->portraitSprite->x
                          + gPokenavState->portraitSprite->x2
-                         + gConditionSparkleCoords[sprite->data[0]][0];
+                         + gConditionSparkleCoords[sprite->sSparkleId][0];
         sprite->y = gPokenavState->portraitSprite->y
                          + gPokenavState->portraitSprite->y2
-                         + gConditionSparkleCoords[sprite->data[0]][1];
+                         + gConditionSparkleCoords[sprite->sSparkleId][1];
     }
     else
     {
-        sprite->x = gConditionSparkleCoords[sprite->data[0]][0] + 40;
-        sprite->y = gConditionSparkleCoords[sprite->data[0]][1] + 104;
+        sprite->x = gConditionSparkleCoords[sprite->sSparkleId][0] + 40;
+        sprite->y = gConditionSparkleCoords[sprite->sSparkleId][1] + 104;
     }
 }
 
 void SpriteCB_ConditionSparkle(struct Sprite *sprite)
 {
-    if (sprite->data[1])
+    // Delay, then do sparkle anim
+    if (sprite->sDelayTimer != 0)
     {
-        if (--sprite->data[1])
+        if (--sprite->sDelayTimer != 0)
             return;
 
         SeekSpriteAnim(sprite, 0);
@@ -3372,12 +3421,14 @@ void SpriteCB_ConditionSparkle(struct Sprite *sprite)
     }
 
     SetConditionSparklePosition(sprite);
+
+    // Set up next sparkle
     if (sprite->animEnded)
     {
         sprite->invisible = TRUE;
-        if (sprite->data[3] == sprite->data[2])
+        if (sprite->sCurSparkleId == sprite->sNumExtraSparkles)
         {
-            if (sprite->data[3] == MAX_CONDITION_SPARKLES - 1)
+            if (sprite->sCurSparkleId == MAX_CONDITION_SPARKLES - 1)
             {
                 ShowAllConditionSparkles();
                 sprite->callback = SpriteCB_ConditionSparkle_WaitForAllAnim;
@@ -3400,12 +3451,12 @@ static void InitConditionSparkles(u8 count, bool8 allowFirstShowAll)
 
     for (i = 0; i < MAX_CONDITION_SPARKLES; i++)
     {
-        if (gPokenavState->conditionSparkleSprites[i])
+        if (gPokenavState->conditionSparkleSprites[i] != NULL)
         {
-            gPokenavState->conditionSparkleSprites[i]->data[0] = i;
-            gPokenavState->conditionSparkleSprites[i]->data[1] = i * 16 + 1;
-            gPokenavState->conditionSparkleSprites[i]->data[2] = count;
-            gPokenavState->conditionSparkleSprites[i]->data[3] = i;
+            gPokenavState->conditionSparkleSprites[i]->sSparkleId = i;
+            gPokenavState->conditionSparkleSprites[i]->sDelayTimer = (i * 16) + 1;
+            gPokenavState->conditionSparkleSprites[i]->sNumExtraSparkles = count;
+            gPokenavState->conditionSparkleSprites[i]->sCurSparkleId = i;
 
             if (!allowFirstShowAll || count != MAX_CONDITION_SPARKLES - 1)
             {
@@ -3428,7 +3479,7 @@ static void ShowAllConditionSparkles(void)
 
     for (i = 0; i < MAX_CONDITION_SPARKLES; i++)
     {
-        if (gPokenavState->conditionSparkleSprites[i])
+        if (gPokenavState->conditionSparkleSprites[i] != NULL)
         {
             SeekSpriteAnim(gPokenavState->conditionSparkleSprites[i], 0);
             gPokenavState->conditionSparkleSprites[i]->invisible = FALSE;
@@ -3436,12 +3487,19 @@ static void ShowAllConditionSparkles(void)
     }
 }
 
+#undef sSparkleId
+#undef sDelayTimer
+#undef sNumExtraSparkles
+#undef sCurSparkleId
+
 void InitPokenavSpinningIconSprite(void)
 {
     gPokenavState->loadState = 0;
     if (!gPokenavState->isLinkActive)
         while (InitPokenavMainMenuResources());
 }
+
+#define sInvisible data[0]
 
 bool8 InitPokenavMainMenuResources(void)
 {
@@ -3475,7 +3533,7 @@ bool8 InitPokenavMainMenuResources(void)
         if (spriteId != MAX_SPRITES)
         {
             gPokenavState->spinningPokenav = &gSprites[spriteId];
-            gPokenavState->spinningPokenav->data[0] = 0;
+            gPokenavState->spinningPokenav->sInvisible = FALSE;
         }
         else
         {
@@ -3497,21 +3555,23 @@ void SpriteCB_SpinningPokenav(struct Sprite *sprite)
     sprite->y2 = -gPokenavState->menuHeaderYOffset;
     if (sprite->y2 <= -32)
     {
-        if (sprite->data[0] == 0)
+        if (sprite->sInvisible == FALSE)
         {
             sprite->invisible = TRUE;
-            sprite->data[0] = 1;
+            sprite->sInvisible = TRUE;
         }
     }
     else
     {
-        if (sprite->data[0] == 1)
+        if (sprite->sInvisible == TRUE)
         {
             sprite->invisible = FALSE;
-            sprite->data[0] = 0;
+            sprite->sInvisible = FALSE;
         }
     }
 }
+
+#undef sInvisible
 
 void BuildTrainerEyesNameSpriteGfx(u8 *dst, u8 *text)
 {
@@ -3639,7 +3699,7 @@ u8 *BufferRibbonsMonListIndexText(u8 *dst, u16 index)
 
 u32 GetBoxOrPartyMonData(u16 boxId, u16 monId, s32 request, u8 *dst)
 {
-    if (boxId == TOTAL_BOXES_COUNT)
+    if (boxId == TOTAL_BOXES_COUNT) // Party mon.
     {
         if (request == MON_DATA_NICKNAME || request == MON_DATA_OT_NAME)
             return GetMonData(&gPlayerParty[monId], request, dst);
@@ -4111,8 +4171,7 @@ static bool8 LoadNewSelection_MonToMon(void)
 void ConditionGraph_SetNewPositions(struct UCoords16 *old, struct UCoords16 *new)
 {
     u16 i, j;
-    int coord;
-    int increment;
+    s32 coord, increment;
 
     for (i = 0; i < CONDITION_COUNT; i++)
     {
@@ -4123,8 +4182,8 @@ void ConditionGraph_SetNewPositions(struct UCoords16 *old, struct UCoords16 *new
             gPokenavState->graph.newPositions[j][i].x = SHIFT_RIGHT_ADJUSTED(coord, 8);
             coord += increment;
         }
-
         gPokenavState->graph.newPositions[j][i].x = new[i].x;
+
         coord = old[i].y << 8;
         increment = ((new[i].y - old[i].y) << 8) / CONDITION_GRAPH_UPDATE_STEPS;
         for (j = 0; j < CONDITION_GRAPH_UPDATE_STEPS - 1; j++)
@@ -4132,7 +4191,6 @@ void ConditionGraph_SetNewPositions(struct UCoords16 *old, struct UCoords16 *new
             gPokenavState->graph.newPositions[j][i].y = SHIFT_RIGHT_ADJUSTED(coord, 8);
             coord += increment;
         }
-
         gPokenavState->graph.newPositions[j][i].y = new[i].y;
     }
 
@@ -4169,35 +4227,37 @@ void ConditionGraph_Update(struct UCoords16 *positions)
     for (i = 0; i < CONDITION_COUNT; i++)
         gPokenavState->graph.curPositions[i] = positions[i];
 
-    gPokenavState->graph.needsDraw = 1;
+    gPokenavState->graph.needsDraw = TRUE;
 }
 
-void ConditionGraph_CalcPositions(u8 *conditions, struct UCoords16 positions[])
+void ConditionGraph_CalcPositions(u8 *conditions, struct UCoords16 *positions)
 {
-    u16 i;
-    u8 lineLength = gConditionToLineLength[*conditions++];
-    u8 sinIdx;
+    u8 lineLength, sinIdx;
     s8 posIdx;
+    u16 i;
 
+    // Cool is straight up-and-down (not angled), so no need for Sin
+    lineLength = gConditionToLineLength[*(conditions++)];
     positions[GRAPH_COOL].x = CONDITION_GRAPH_CENTER_X;
     positions[GRAPH_COOL].y = CONDITION_GRAPH_CENTER_Y - lineLength;
 
-    sinIdx = 0x40;
+    sinIdx = 64;
     posIdx = GRAPH_COOL;
     for (i = 1; i < CONDITION_COUNT; i++)
     {
-        sinIdx += 0x33;
-        posIdx--;
-        if (posIdx < 0)
+        sinIdx += 51;
+        if (--posIdx < 0)
             posIdx = CONDITION_COUNT - 1;
+
         if (posIdx == GRAPH_CUTE)
             sinIdx++;
-        lineLength = gConditionToLineLength[*conditions++];
-        positions[posIdx].x = ((lineLength * gSineTable[sinIdx + 0x40]) >> 8) + CONDITION_GRAPH_CENTER_X;
+
+        lineLength = gConditionToLineLength[*(conditions++)];
+        positions[posIdx].x = CONDITION_GRAPH_CENTER_X + ((lineLength * gSineTable[64 + sinIdx]) >> 8);
         positions[posIdx].y = CONDITION_GRAPH_CENTER_Y - ((lineLength * gSineTable[sinIdx]) >> 8);
 
-        if (posIdx <= GRAPH_CUTE && (lineLength != 0x20 || posIdx != GRAPH_CUTE))
-            positions[posIdx].x = ((lineLength * gSineTable[sinIdx + 0x40]) >> 8) + (CONDITION_GRAPH_CENTER_X + 1);
+        if (posIdx <= GRAPH_CUTE && (lineLength != 32 || posIdx != GRAPH_CUTE))
+            positions[posIdx].x++;
     }
 }
 
@@ -4206,13 +4266,12 @@ void CalcPokeblockConditionGraphPositions(u8 *conditions, struct UCoords16 posit
     ConditionGraph_CalcPositions(conditions, positions);
 }
 
-static void ConditionGraph_CalcLine(u16 * scanline, struct UCoords16 * pos1, struct UCoords16 * pos2, bool8 dir, u16 * overflowScanline)
+static void ConditionGraph_CalcLine(u16 *scanline, struct UCoords16 *pos1, struct UCoords16 *pos2, bool8 dir, u16 *overflowScanline)
 {
     u16 i, height, top, bottom, x2;
     u16 *ptr;
-    s32 x, xIncrement;
+    s32 x, xIncrement = 0;
 
-    xIncrement = 0;
     if (pos1->y < pos2->y)
     {
         top = pos1->y;
@@ -4308,24 +4367,30 @@ static void ConditionGraph_CalcLine(u16 * scanline, struct UCoords16 * pos1, str
     ptr[dir] = dir + x2;
 }
 
-void ConditionGraph_CalcRightHalf(struct UCoords16 * curPositions)
+static void ConditionGraph_CalcRightHalf(struct UCoords16 *curPositions)
 {
     u16 i, y, bottom;
 
+    // Calculate Cool -> Beauty line
     if (curPositions[GRAPH_COOL].y < curPositions[GRAPH_BEAUTY].y)
     {
         y = curPositions[GRAPH_COOL].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_COOL], &curPositions[GRAPH_BEAUTY], 1, NULL);
+        ConditionGraph_CalcLine(gPokenavState->graph.scanlineRight[0], &curPositions[GRAPH_COOL], &curPositions[GRAPH_BEAUTY], TRUE, NULL);
     }
     else
     {
         y = curPositions[GRAPH_BEAUTY].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_COOL], 0, NULL);
+        ConditionGraph_CalcLine(gPokenavState->graph.scanlineRight[0], &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_COOL], FALSE, NULL);
     }
-    ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_CUTE], 1, NULL);
 
-    i = curPositions[GRAPH_CUTE].y <= curPositions[GRAPH_SMART].y;
-    ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineRight, &curPositions[GRAPH_CUTE], &curPositions[GRAPH_SMART], i, (u16 *)gPokenavState->graph.scanlineLeft);
+    // Calculate Beauty -> Cute line
+    ConditionGraph_CalcLine(gPokenavState->graph.scanlineRight[0], &curPositions[GRAPH_BEAUTY], &curPositions[GRAPH_CUTE], TRUE, NULL);
+
+    // Calculate Cute -> Smart line (includes left scanline because this crosses the halfway point)
+    i = (curPositions[GRAPH_CUTE].y <= curPositions[GRAPH_SMART].y);
+    ConditionGraph_CalcLine(gPokenavState->graph.scanlineRight[0], &curPositions[GRAPH_CUTE], &curPositions[GRAPH_SMART], i, gPokenavState->graph.scanlineLeft[0]);
+
+    // Clear down to new top
     for (i = CONDITION_GRAPH_TOP_Y; i < y; i++)
     {
         gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
@@ -4335,8 +4400,9 @@ void ConditionGraph_CalcRightHalf(struct UCoords16 * curPositions)
     for (i = curPositions[GRAPH_COOL].y; i <= gPokenavState->graph.bottom; i++)
         gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = CONDITION_GRAPH_CENTER_X;
 
+    // Clear after new bottom
     bottom = max(gPokenavState->graph.bottom, curPositions[GRAPH_CUTE].y);
-    for (i = bottom + 1; i < (CONDITION_GRAPH_BOTTOM_Y + 1); i++)
+    for (i = bottom + 1; i <= CONDITION_GRAPH_BOTTOM_Y; i++)
     {
         gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][0] = 0;
         gPokenavState->graph.scanlineRight[i - CONDITION_GRAPH_TOP_Y][1] = 0;
@@ -4349,23 +4415,26 @@ void ConditionGraph_CalcRightHalf(struct UCoords16 * curPositions)
 //    }
 }
 
-void ConditionGraph_CalcLeftHalf(struct UCoords16 *curPositions)
+static void ConditionGraph_CalcLeftHalf(struct UCoords16 *curPositions)
 {
     u16 i, y, bottom;
 
+    // Calculate Cool -> Tough line
     if (curPositions[GRAPH_COOL].y < curPositions[GRAPH_TOUGH].y)
     {
         y = curPositions[GRAPH_COOL].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineLeft, &curPositions[GRAPH_COOL], &curPositions[GRAPH_TOUGH], 0, NULL);
+        ConditionGraph_CalcLine(gPokenavState->graph.scanlineLeft[0], &curPositions[GRAPH_COOL], &curPositions[GRAPH_TOUGH], FALSE, NULL);
     }
     else
     {
         y = curPositions[GRAPH_TOUGH].y;
-        ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineLeft, &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_COOL], 1, NULL);
+        ConditionGraph_CalcLine(gPokenavState->graph.scanlineLeft[0], &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_COOL], TRUE, NULL);
     }
 
-    ConditionGraph_CalcLine((u16 *)gPokenavState->graph.scanlineLeft, &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_SMART], 0, NULL);
+    // Calculate Tough -> Smart line
+    ConditionGraph_CalcLine(gPokenavState->graph.scanlineLeft[0], &curPositions[GRAPH_TOUGH], &curPositions[GRAPH_SMART], FALSE, NULL);
 
+    // Clear down to new top
     for (i = CONDITION_GRAPH_TOP_Y; i < y; i++)
     {
         gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
@@ -4375,8 +4444,9 @@ void ConditionGraph_CalcLeftHalf(struct UCoords16 *curPositions)
     for (i = curPositions[GRAPH_COOL].y; i <= gPokenavState->graph.bottom; i++)
         gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = CONDITION_GRAPH_CENTER_X;
 
+    // Clear after new bottom
     bottom = max(gPokenavState->graph.bottom, curPositions[GRAPH_SMART].y + 1);
-    for (i = bottom; i < (CONDITION_GRAPH_BOTTOM_Y + 1); i++)
+    for (i = bottom; i <= CONDITION_GRAPH_BOTTOM_Y; i++)
     {
         gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][0] = 0;
         gPokenavState->graph.scanlineLeft[i - CONDITION_GRAPH_TOP_Y][1] = 0;
@@ -4436,36 +4506,48 @@ void ConditionGraph_Draw(void)
 {
     u16 i;
 
-    if (gPokenavState->graph.needsDraw)
+    if (!gPokenavState->graph.needsDraw)
+        return;
+
+    ConditionGraph_CalcRightHalf(gPokenavState->graph.curPositions);
+    ConditionGraph_CalcLeftHalf(gPokenavState->graph.curPositions);
+
+    for (i = 0; i < CONDITION_GRAPH_HEIGHT; i++)
     {
-        ConditionGraph_CalcRightHalf(gPokenavState->graph.curPositions);
-        ConditionGraph_CalcLeftHalf(gPokenavState->graph.curPositions);
-        for (i = 0; i < CONDITION_GRAPH_HEIGHT; i++)
-        {
-            gScanlineEffectRegBuffers[1][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 0] = gScanlineEffectRegBuffers[0][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 0] = (gPokenavState->graph.scanlineRight[i][0] << 8) | (gPokenavState->graph.scanlineRight[i][1]);
-            gScanlineEffectRegBuffers[1][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 1] = gScanlineEffectRegBuffers[0][(i + (CONDITION_GRAPH_TOP_Y - 1)) * 2 + 1] = (gPokenavState->graph.scanlineLeft[i][0] << 8) | (gPokenavState->graph.scanlineLeft[i][1]);
-        }
-        gPokenavState->graph.needsDraw = 0;
+        // Draw right half
+        gScanlineEffectRegBuffers[1][(i + CONDITION_GRAPH_TOP_Y - 1) * 2 + 0] = // double assignment
+        gScanlineEffectRegBuffers[0][(i + CONDITION_GRAPH_TOP_Y - 1) * 2 + 0] = (gPokenavState->graph.scanlineRight[i][0] << 8) | (gPokenavState->graph.scanlineRight[i][1]);
+        // Draw left half
+        gScanlineEffectRegBuffers[1][(i + CONDITION_GRAPH_TOP_Y - 1) * 2 + 1] = // double assignment
+        gScanlineEffectRegBuffers[0][(i + CONDITION_GRAPH_TOP_Y - 1) * 2 + 1] = (gPokenavState->graph.scanlineLeft[i][0] << 8) | (gPokenavState->graph.scanlineLeft[i][1]);
     }
+
+    gPokenavState->graph.needsDraw = FALSE;
 }
 
 void ConditionGraph_DrawAtYOffset(u8 yOffset)
 {
     u16 i, scanlineOffset;
 
-    if (gPokenavState->graph.needsDraw)
+    if (!gPokenavState->graph.needsDraw)
+        return;
+
+    ConditionGraph_CalcRightHalf(gPokenavState->graph.curPositions);
+    ConditionGraph_CalcLeftHalf(gPokenavState->graph.curPositions);
+
+    scanlineOffset = 2 * ((CONDITION_GRAPH_TOP_Y - 1) - yOffset);
+    for (i = 0; i < CONDITION_GRAPH_HEIGHT; i++)
     {
-        ConditionGraph_CalcRightHalf(gPokenavState->graph.curPositions);
-        ConditionGraph_CalcLeftHalf(gPokenavState->graph.curPositions);
-        scanlineOffset = 2 * ((CONDITION_GRAPH_TOP_Y - 1) - yOffset);
-        for (i = 0; i < CONDITION_GRAPH_HEIGHT; i ++)
-        {
-            gScanlineEffectRegBuffers[1][scanlineOffset + 0] = gScanlineEffectRegBuffers[0][scanlineOffset + 0] = (gPokenavState->graph.scanlineRight[i][0] << 8) | (gPokenavState->graph.scanlineRight[i][1]);
-            gScanlineEffectRegBuffers[1][scanlineOffset + 1] = gScanlineEffectRegBuffers[0][scanlineOffset + 1] = (gPokenavState->graph.scanlineLeft[i][0] << 8) | (gPokenavState->graph.scanlineLeft[i][1]);
-            scanlineOffset += 2;
-        }
-        gPokenavState->graph.needsDraw = 0;
+        // Draw right half
+        gScanlineEffectRegBuffers[1][scanlineOffset + 0] = // double assignment
+        gScanlineEffectRegBuffers[0][scanlineOffset + 0] = (gPokenavState->graph.scanlineRight[i][0] << 8) | (gPokenavState->graph.scanlineRight[i][1]);
+        // Draw left half
+        gScanlineEffectRegBuffers[1][scanlineOffset + 1] = // double assignment
+        gScanlineEffectRegBuffers[0][scanlineOffset + 1] = (gPokenavState->graph.scanlineLeft[i][0] << 8) | (gPokenavState->graph.scanlineLeft[i][1]);
+        scanlineOffset += 2;
     }
+
+    gPokenavState->graph.needsDraw = FALSE;
 }
 
 u8 HandlePokenavListDpadInput(void)
