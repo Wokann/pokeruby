@@ -261,6 +261,7 @@ static const struct CompressedSpriteSheet sSpriteSheet_Confetti =
     .tag = TAG_CONFETTI
 };
 
+
 static const struct CompressedSpritePalette sSpritePalette_Confetti =
 {
     .data = gConfetti_Pal,
@@ -876,14 +877,17 @@ static void Task_FlashStarsAndHearts(u8 taskId)
             gTasks[taskId].tCoeff++;
         else
             gTasks[taskId].tCoeff--;
+
         if (gTasks[taskId].tCoeff == 16)
             gTasks[taskId].tDecreasing = TRUE;
         else if (gTasks[taskId].tCoeff == 0)
             gTasks[taskId].tDecreasing = FALSE;
+
         BlendPalette(BG_PLTT_ID(6) + 11, 1, gTasks[taskId].tCoeff, RGB(30, 22, 11));
         BlendPalette(BG_PLTT_ID(6) + 8, 1, gTasks[taskId].tCoeff, RGB_WHITE);
         BlendPalette(BG_PLTT_ID(6) + 14, 1, gTasks[taskId].tCoeff, RGB(30, 29, 29));
     }
+
     if (gTasks[taskId].tCoeff == 0)
         eContestResults.pointsFlashing = FALSE;
     else
@@ -1516,7 +1520,7 @@ static s8 GetNumRound2Points(u8 monIndex, bool8 capPoints)
     if (gContestMonRound2Points[monIndex] < 0)
         points = -numHearts;
     else
-        points =  numHearts;
+        points = numHearts;
 
     return points;
 }
@@ -1722,7 +1726,6 @@ static void CalculateContestantsResultData(void)
     if (highestPoints < 0)
     {
         highestPoints = gContestMonTotalPoints[0];
-
         for (i = 1; i < CONTESTANT_COUNT; i++)
         {
             if (highestPoints > gContestMonTotalPoints[i])
@@ -1859,7 +1862,6 @@ static void UpdateContestResultBars(bool8 isRound2, u8 numUpdates)
 
     if (numDecreasing)
         PlaySE(SE_BOO);
-
     if (numIncreasing)
         PlaySE(SE_PIN);
 }
@@ -1936,6 +1938,7 @@ static void Task_UpdateContestResultBar(u8 taskId /*r12*/)
             }
         }
     }
+
     if (targetReached)
     {
         eContestResults.numBarsUpdating--;
@@ -1957,6 +1960,7 @@ void TryEnterContestMon(void)
         SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
         CalculateRound1Points(gSpecialVar_ContestCategory);
     }
+
     gSpecialVar_Result = eligibility;
 }
 
@@ -2107,7 +2111,6 @@ void GetContestWinnerId(void)
 void BufferContestWinnerTrainerName(void)
 {
     u8 i;
-
     GET_CONTEST_WINNER_ID(i);
 
     if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
@@ -2123,7 +2126,6 @@ void BufferContestWinnerTrainerName(void)
 void BufferContestWinnerMonName(void)
 {
     u8 i;
-
     GET_CONTEST_WINNER_ID(i);
 
     Contest_CopyAndConvertNicknameByIndex(gStringVar1, i);
@@ -2427,7 +2429,6 @@ void GetContestantNamesAtRank(void)
     // Count number of contestants with the same number of points
     numAtCondition = 0;
     tieRank = 0;
-
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         if (conditions[i] == condition)
@@ -2575,7 +2576,6 @@ void ShowContestEntryMonPic(void)
 void HideContestEntryMonPic(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_ShowContestEntryMonPic);
-
     if (taskId != TASK_NONE)
         gTasks[taskId].data[0]++;
 }

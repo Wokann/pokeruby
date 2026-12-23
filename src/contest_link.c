@@ -219,6 +219,7 @@ void Task_LinkContest_CommunicateMonsRS(u8 taskId)
                     name[PLAYER_NAME_LENGTH] = EOS;
                 }
             }
+
             gTasks[taskId].tState++;
         }
         break;
