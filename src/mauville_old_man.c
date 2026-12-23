@@ -507,106 +507,112 @@ static void StartBardSong(bool8 useNewSongLyrics)
 #define BARD_SONG_BASE_VOLUME 0x100
 #define BARD_SONG_BASE_PITCH  0x200
 
-// Sing one frame of the bard's song. 'task' is a pointer to Task_BardSong, which handles changing the states in here.
+// Sing one frame of the bard's song. Task_BardSong advances task->tState.
 static void BardSing(struct Task *task, struct BardSong *song)
 {
     switch (task->tState)
     {
     case BARD_STATE_INIT:  // Initialize song
+    {
+        struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
+        u16 *lyrics;
+        s32 i;
+
+        // Copy lyrics
+        if (gSpecialVar_0x8004 == 0)
+            lyrics = bard->songLyrics;
+        else
+            lyrics = bard->newSongLyrics;
+
+        for (i = 0; i < NUM_BARD_SONG_WORDS; i++)
+            song->lyrics[i] = lyrics[i];
+
+        // Clear phonemes
+        for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
         {
-            struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
-            u16 *lyrics;
-            s32 i;
-
-            // Copy lyrics
-            if (gSpecialVar_0x8004 == 0)
-                lyrics = bard->songLyrics;
-            else
-                lyrics = bard->newSongLyrics;
-            for (i = 0; i < NUM_BARD_SONG_WORDS; i++)
-                song->lyrics[i] = lyrics[i];
-
-            // Clear phonemes
-            for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
-            {
-                song->sounds[i].songId = 0xFFFF;
-                song->sounds[i].length = 0;
-                song->sounds[i].pitch = 0;
-                song->sounds[i].volume = 0;
-            }
-            song->lyricsIndex = 0;
-            song->soundIndex = 0;
-            song->length = 0;
+            song->sounds[i].songId = 0xFFFF;
+            song->sounds[i].length = 0;
+            song->sounds[i].pitch = 0;
+            song->sounds[i].volume = 0;
         }
+        song->lyricsIndex = 0;
+        song->soundIndex = 0;
+        song->length = 0;
         break;
-    case BARD_STATE_WAIT_BGM:  // Wait for BGM to end
-        break;
+    }
     case BARD_STATE_GET_WORD:  // Initialize word
-        {
-            u16 easyChatWord = song->lyrics[song->lyricsIndex];
-            const struct BardSoundTemplate *sounds = GetWordSoundTemplates(EC_GROUP(easyChatWord), EC_INDEX(easyChatWord));
+    {
+        u16 easyChatWord = song->lyrics[song->lyricsIndex];
+        const struct BardSoundTemplate *sounds = GetWordSoundTemplates(EC_GROUP(easyChatWord), EC_INDEX(easyChatWord));
 
-            song->length = 0;
-            CalcWordSounds(song, sounds, WORD_TO_PITCH_TABLE_INDEX(easyChatWord));
-        }
+        song->length = 0;
+        CalcWordSounds(song, sounds, WORD_TO_PITCH_TABLE_INDEX(easyChatWord));
         break;
+    }
     case BARD_STATE_HANDLE_WORD:
     case BARD_STATE_WAIT_WORD:
+    {
+        struct BardSound *phoneme = &song->sounds[song->soundIndex];
+
+        switch (song->state)
         {
-            struct BardSound *phoneme = &song->sounds[song->soundIndex];
-
-            switch (song->state)
+        case SOUND_STATE_START_OR_PLAY:
+            if (song->timer == 0)  // Timer has expired. Move to next phoneme
             {
-            case SOUND_STATE_START_OR_PLAY:
-                if (song->timer == 0)  // Timer has expired. Move to next phoneme
+                if (song->soundIndex == MAX_BARD_SOUNDS_PER_WORD || phoneme->songId == PHONEME_ID_NONE)
                 {
-                    if (song->soundIndex == MAX_BARD_SOUNDS_PER_WORD || phoneme->songId == PHONEME_ID_NONE)
-                    {
-                        song->state = SOUND_STATE_END;
-                        break;
-                    }
-                    song->timer = phoneme->length;
-                    if (phoneme->songId < NUM_PHONEME_SONGS)
-                    {
-                        u16 phonemeTripletId = phoneme->songId / 3;
-
-                        m4aSongNumStart((FIRST_PHONEME_SONG + 1) + phonemeTripletId * 3);
-                    }
-                    song->state = SOUND_STATE_SET_BASE;
+                    song->state = SOUND_STATE_END;
+                    break;
                 }
-                else
-                {
-                    if (song->voiceInflection > 10)
-                        song->volume -= 2;
-                    if (song->voiceInflection & 1)
-                        song->pitch += 64;
-                    else
-                        song->pitch -= 64;
-                    m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
-                    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
-                    song->voiceInflection++;
-                }
-                song->timer--;
-                break;
-            case SOUND_STATE_SET_BASE:
-                song->soundIndex++;
-                song->state = SOUND_STATE_START_OR_PLAY;
+                song->timer = phoneme->length;
                 if (phoneme->songId < NUM_PHONEME_SONGS)
                 {
-                    song->volume = BARD_SONG_BASE_VOLUME + phoneme->volume * 16;
-                    m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
-                    song->pitch = BARD_SONG_BASE_PITCH + phoneme->pitch;
-                    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
+                    // Phoneme "songs" come in triplets of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO.
+                    // The division then multiplication by 3 below is rounding any value from one of these triplets to a PH_*_HELD.
+                    u16 phonemeTripletId = phoneme->songId / 3;
+                    m4aSongNumStart((FIRST_PHONEME_SONG + 1) + phonemeTripletId * 3);
                 }
-                break;
-            case SOUND_STATE_END:
-                m4aMPlayStop(&gMPlayInfo_SE2);
-                song->state = SOUND_STATE_WAIT;
-                break;
+                song->state = SOUND_STATE_SET_BASE;
             }
+            else
+            {
+                // Modulate the volume and pitch to make it sound a little more like singing.
+                if (song->voiceInflection > 10)
+                    song->volume -= 2;
+                if (song->voiceInflection & 1)
+                    song->pitch += 64;
+                else
+                    song->pitch -= 64;
+                m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
+                m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
+                song->voiceInflection++;
+            }
+            song->timer--;
+            break;
+        case SOUND_STATE_SET_BASE:
+            song->soundIndex++;
+            song->state = SOUND_STATE_START_OR_PLAY;
+            if (phoneme->songId < NUM_PHONEME_SONGS)
+            {
+                // Adjust the song volume for the current phoneme.
+                song->volume = BARD_SONG_BASE_VOLUME + phoneme->volume * 16;
+                m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, song->volume);
+
+                // Adjust the song pitch for the current phoneme.
+                song->pitch = BARD_SONG_BASE_PITCH + phoneme->pitch;
+                m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, song->pitch);
+            }
+            break;
+        case SOUND_STATE_END:
+            m4aMPlayStop(&gMPlayInfo_SE2);
+            song->state = SOUND_STATE_WAIT;
+            break;
         }
         break;
+    }
     case BARD_STATE_PAUSE:
+    case BARD_STATE_WAIT_BGM:  // Wait for BGM to end
+        // Non-singing states.
         break;
     }
 }
