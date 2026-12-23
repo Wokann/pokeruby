@@ -1,20 +1,25 @@
 # Decompiling
 
-Code starts out in `asm/`. When decompiled to C, it goes into `src/`. The goal is to decompile all the code.
+The cable car example below shows how a function was originally converted from assembly to C. The current implementation is in [src/cable_car.c](src/cable_car.c). The example's `sub_81231EC` and `sub_8123244` are now `Task_LoadCableCar` and `CB2_LoadCableCar`.
 
-Some of the code in `asm/` is handwritten assembly. It can't and shouldn't be decompiled. It's already commented, so there's no further work to do on these files.
-* `asm/crt0.s`
-* `asm/libagbsyscall.s`
-* `asm/libgcnmultiboot.s`
-* `asm/m4a_1.s`
-* `asm/m4a_3.s`
+The `asm/` directory now contains macros. The remaining assembly sources for the ROM header, startup code and low-level libraries are:
 
-The rest of the `.s` files in `asm/` are fair game.
+* `src/rom_header.s`
+* `src/crt0.s`
+* `src/libgcnmultiboot.s`
+* `src/m4a_1.s`
+* `libagbsyscall/libagbsyscall.s`
+
+Run `make compare` to build and verify the default Ruby ROM. See [INSTALL.md](INSTALL.md#compare-rom-to-the-original) for other versions.
+
+## Historical workflow
+
+The paths, symbols and compiler messages below refer to the project layout at the time of the example.
 
 The basic decompilation process is:
 * Choose a file in `asm/`, i.e. `asm/x.s`. Create a C file called `src/x.c`.
 * Translate the first function in `asm/x.s` to C in `src/x.c`.
-* `make`, and tweak the function until it matches.
+* Run `make compare` and adjust the function until it matches.
 * Clean up the code and comment.
 * Repeat for each function until `asm/x.s` is empty.
 
@@ -306,9 +311,9 @@ void sub_81231EC(u8 taskId) {
 
 ---
 
-Build again, and we get:
+Build and verify the ROM:
 ```sh
-make
+make compare
 ```
 ```sha1sum
 pokeruby.gba: OK
