@@ -54,6 +54,7 @@ void CB2_GoToItemDepositMenu(void);
 void CB2_BagMenuFromBattle(void);
 void CB2_ReturnToBagMenuPocket(void);
 void CB2_BagMenuFromStartMenu(void);
+void CB2_BagMenuFromParty(void);
 bool32 UseRegisteredKeyItemOnField(void);
 void CB2_GoToSellMenu(void);
 void DoWallyTutorialBagMenu(void);

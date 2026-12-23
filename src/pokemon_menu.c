@@ -81,8 +81,6 @@ struct PokeMenuFieldMoveFunc
     u8 msgId;
 };
 
-void CB2_BagMenuFromParty(void);
-
 static void CB2_ReturnToPartyMenuFromWritingMail(void);
 static void CB2_ReturnToPartyMenuFromReadingMail(void);
 static void CB2_ReturnToPartyOrBagMenuFromWritingMail(void);
