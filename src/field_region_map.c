@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "fieldmap.h"
 #include "main.h"
 #include "menu.h"
@@ -9,6 +8,17 @@
 #include "strings.h"
 #include "text.h"
 #include "ewram.h"
+#include "constants/rgb.h"
+
+/*
+ *  This is the type of map shown when interacting with the metatiles for
+ *  a wall-mounted Region Map (on the wall of the Pokemon Centers near the PC)
+ *  It does not zoom, and pressing A or B closes the map
+ *
+ *  For the region map in the pokenav, see pokenav.c
+ *  For the region map in the pokedex, see pokedex_area_screen.c
+ *  For the fly map, and utility functions all of the maps use, see region_map.c
+ */
 
 enum {
     TAG_PLAYER_ICON,
