@@ -1,22 +1,22 @@
-DesertRuins_MapScripts:: @ 815CAF3
+DesertRuins_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, DesertRuins_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, DesertRuins_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, DesertRuins_OnTransition
 	.byte 0
 
-DesertRuins_OnResume:: @ 815CB03
+DesertRuins_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, DesertRuins_EventScript_RemoveRegirock
 	end
 
-DesertRuins_EventScript_RemoveRegirock:: @ 815CB0D
+DesertRuins_EventScript_RemoveRegirock::
 	removeobject VAR_LAST_TALKED
 	return
 
-DesertRuins_OnLoad:: @ 815CB11
+DesertRuins_OnLoad:
 	call_if_unset FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, DesertRuins_EventScript_HideRegiEntrance
 	end
 
-DesertRuins_EventScript_HideRegiEntrance:: @ 815CB1B
+DesertRuins_EventScript_HideRegiEntrance::
 	setmetatile 7, 19, METATILE_Cave_EntranceCover, TRUE
 	setmetatile 8, 19, METATILE_Cave_EntranceCover, TRUE
 	setmetatile 9, 19, METATILE_Cave_EntranceCover, TRUE
@@ -25,29 +25,29 @@ DesertRuins_EventScript_HideRegiEntrance:: @ 815CB1B
 	setmetatile 9, 20, METATILE_Cave_SealedChamberBraille_Mid, TRUE
 	return
 
-DesertRuins_OnTransition:: @ 815CB52
+DesertRuins_OnTransition:
 	setflag FLAG_LANDMARK_DESERT_RUINS
 	end
 
-DesertRuins_EventScript_CaveEntranceMiddle:: @ 815CB56
+DesertRuins_EventScript_CaveEntranceMiddle::
 	lockall
 	goto_if_set FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, DesertRuins_EventScript_BigHoleInWall
 	braillemsgbox DesertRuins_Braille_UseStrength
 	releaseall
 	end
 
-DesertRuins_EventScript_BigHoleInWall:: @ 815CB6D
+DesertRuins_EventScript_BigHoleInWall::
 	msgbox gText_BigHoleInTheWall, MSGBOX_DEFAULT
 	releaseall
 	end
 
-DesertRuins_EventScript_CaveEntranceSide:: @ 815CB77
+DesertRuins_EventScript_CaveEntranceSide::
 	lockall
 	braillemsgbox DesertRuins_Braille_UseStrength
 	releaseall
 	end
 
-DesertRuins_EventScript_Regirock:: @ 815CB85
+DesertRuins_EventScript_Regirock::
 	lock
 	faceplayer
 	waitse
