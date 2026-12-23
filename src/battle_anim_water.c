@@ -867,7 +867,7 @@ void AnimTask_CreateSurfWave(u8 taskId)
     else
     {
         LZDecompressVram(gBattleAnimBgTilemap_SurfContest, animBg.bgTilemap);
-        RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 1);
+        RelocateBattleBgPal(animBg.paletteId, animBg.bgTilemap, 0, 1);
     }
     LZDecompressVram(gBattleAnimBgImage_Surf, animBg.bgTiles);
     if (cmd->palette == ANIM_SURF_PAL_SURF)

@@ -912,13 +912,13 @@ void GetBattleAnimBg1Data(struct BattleAnimBgData *out)
     if (IsContest())
     {
         out->bgTiles = (u8 *)BG_CHAR_ADDR(2);
-        out->bgTilemap = (u8 *)BG_SCREEN_ADDR(30);
+        out->bgTilemap = (u16 *)BG_SCREEN_ADDR(30);
         out->paletteId = BG_ANIM_PAL_CONTEST;
     }
     else
     {
         out->bgTiles = (u8 *)BG_CHAR_ADDR(1);
-        out->bgTilemap = (u8 *)BG_SCREEN_ADDR(28);
+        out->bgTilemap = (u16 *)BG_SCREEN_ADDR(28);
         out->paletteId = BG_ANIM_PAL_1;
     }
 }
@@ -928,19 +928,19 @@ void GetBgDataForTransform(struct BattleAnimBgData *out, u8 battler)
     if (IsContest())
     {
         out->bgTiles = (u8 *)BG_CHAR_ADDR(2);
-        out->bgTilemap = (u8 *)BG_SCREEN_ADDR(30);
+        out->bgTilemap = (u16 *)BG_SCREEN_ADDR(30);
         out->paletteId = BG_ANIM_PAL_CONTEST;
     }
     else if (GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker) == 1)
     {
         out->bgTiles = (u8 *)BG_CHAR_ADDR(1);
-        out->bgTilemap = (u8 *)BG_SCREEN_ADDR(28);
+        out->bgTilemap = (u16 *)BG_SCREEN_ADDR(28);
         out->paletteId = BG_ANIM_PAL_1;
     }
     else
     {
         out->bgTiles = (u8 *)BG_CHAR_ADDR(1) + 0x2000;
-        out->bgTilemap = (u8 *)BG_SCREEN_ADDR(30);
+        out->bgTilemap = (u16 *)BG_SCREEN_ADDR(30);
         out->paletteId = BG_ANIM_PAL_2;
     }
 }

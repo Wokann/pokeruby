@@ -3343,7 +3343,7 @@ void AnimTask_HeartsBackground(u8 taskId)
     LZDecompressVram(gBattleAnimBgImage_Attract, animBg.bgTiles);
     LoadCompressedPalette(&gBattleAnimBgPalette_Attract, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     if (IsContest())
-        RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 0);
+        RelocateBattleBgPal(animBg.paletteId, animBg.bgTilemap, 0, 0);
 
     gTasks[taskId].func = AnimTask_HeartsBackground_Step;
 }
@@ -3435,7 +3435,7 @@ void AnimTask_ScaryFace(u8 taskId)
     LZDecompressVram(gBattleAnimBgImage_ScaryFace, animBg.bgTiles);
     LoadCompressedPalette(&gBattleAnimBgPalette_ScaryFace, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
     if (IsContest())
-        RelocateBattleBgPal(animBg.paletteId, (u16 *)animBg.bgTilemap, 0, 0);
+        RelocateBattleBgPal(animBg.paletteId, animBg.bgTilemap, 0, 0);
 
     gTasks[taskId].func = AnimTask_ScaryFace_Step;
 }

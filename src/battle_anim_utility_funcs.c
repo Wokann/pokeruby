@@ -318,7 +318,7 @@ void AnimTask_DrawFallingWhiteLinesOnAttacker(u8 taskId)
     DmaFill32Defvars(3, 0, animBgData.bgTilemap, 0x1000);
     LZDecompressVram(gBattleAnimMaskTilemap_Curse, animBgData.bgTilemap);
     if (IsContest())
-        RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
+        RelocateBattleBgPal(animBgData.paletteId, animBgData.bgTilemap, 0, 0);
 
     LZDecompressVram(gBattleAnimMaskImage_Curse, animBgData.bgTiles);
     LoadPalette(sCurseLinesPalette, BG_PLTT_ID(animBgData.paletteId) + 1, PLTT_SIZEOF(1));
@@ -486,7 +486,7 @@ static void StatsChangeAnimation_Step1(u8 taskId)
         LZDecompressVram(gStatAnim_Decrease_Tilemap, animBgData.bgTilemap);
 
     if (IsContest())
-        RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
+        RelocateBattleBgPal(animBgData.paletteId, animBgData.bgTilemap, 0, 0);
 
     LZDecompressVram(gStatAnim_Gfx, animBgData.bgTiles);
 
@@ -834,7 +834,7 @@ void StartMonScrollingBgMask(u8 taskId, int UNUSED unused, u16 scrollSpeed, u8 b
     GetBattleAnimBg1Data(&animBgData);
     LZDecompressVram(tilemap, animBgData.bgTilemap);
     if (IsContest())
-        RelocateBattleBgPal(animBgData.paletteId, (u16 *)animBgData.bgTilemap, 0, 0);
+        RelocateBattleBgPal(animBgData.paletteId, animBgData.bgTilemap, 0, 0);
 
     LZDecompressVram(gfx, animBgData.bgTiles);
     LoadCompressedPalette(palette, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);

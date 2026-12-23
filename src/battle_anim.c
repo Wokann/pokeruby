@@ -738,7 +738,7 @@ static void FlipBattlerBgTiles(void)
     if (IsSpeciesNotUnown(gContestResources__moveAnim.species))
     {
         GetBattleAnimBg1Data(&animBg);
-        ptr = (u16 *)animBg.bgTilemap;
+        ptr = animBg.bgTilemap;
         for (i = 0; i < 8; i++)
         {
             for (j = 0; j < 4; j++)

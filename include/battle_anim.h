@@ -17,7 +17,7 @@
 struct BattleAnimBgData
 {
     u8 *bgTiles;
-    u8 *bgTilemap;
+    u16 *bgTilemap;
     u8 paletteId;
 };
 
