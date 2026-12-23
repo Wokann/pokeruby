@@ -95,32 +95,32 @@ SeafloorCavern_Room9_Text_MaxieComeOnPlayer:
 	.string "MAX: {PLAYER}{KUN}, forza, devi uscire\n"
 	.string "anche tu di qui!$"
 
-SeafloorCavern_Room9_Text_MaxieHoldItRightThere::
+SeafloorCavern_Room9_Text_MaxieHoldItRightThere:
 	.string "MAX: Ehi, fermati!$"
 
-SeafloorCavern_Room9_Text_MaxieSoItWasYou::
+SeafloorCavern_Room9_Text_MaxieSoItWasYou:
 	.string "MAX: Fufufu...\n"
 	.string "sei sempre tu...$"
 
-SeafloorCavern_Room9_Text_MaxieBeholdGroudon::
+SeafloorCavern_Room9_Text_MaxieBeholdGroudon:
 	.string "MAX: Ammira!\p"
 	.string "Ammira la bellezza della forma dormiente\n"
 	.string "del POKéMON antico GROUDON!\p"
 	.string "Era da tempo che attendevo questo\n"
 	.string "giorno...$"
 
-SeafloorCavern_Room9_Text_MaxieYouMustDisappear::
+SeafloorCavern_Room9_Text_MaxieYouMustDisappear:
 	.string "MAX: Non so come tu abbia fatto\n"
 	.string "a seguirmi fino a qui.\p"
 	.string "Ma è tutto finito.\p"
 	.string "Devi sparire adesso affinché io possa\n"
 	.string "realizzare il mio sogno!$"
 
-SeafloorCavern_Room9_Text_MaxieDefeat::
+SeafloorCavern_Room9_Text_MaxieDefeat:
 	.string "Ho...\n"
 	.string "ho perso un'altra volta?$"
 
-SeafloorCavern_Room9_Text_MaxieWithThisBlueOrb::
+SeafloorCavern_Room9_Text_MaxieWithThisBlueOrb:
 	.string "MAX: Fufufu...\p"
 	.string "I miei omaggi. Devo riconoscere che\n"
 	.string "hai del talento.\p"
@@ -128,21 +128,21 @@ SeafloorCavern_Room9_Text_MaxieWithThisBlueOrb::
 	.string "Questa è ancora in mio possesso!\p"
 	.string "Con questa SFERA BLU, GROUDON può...$"
 
-SeafloorCavern_Room9_Text_BlueOrbShinesByItself::
+SeafloorCavern_Room9_Text_BlueOrbShinesByItself:
 	.string "La SFERA BLU inizia improvvisamente\n"
 	.string "ad emanare luce propria!$"
 
-SeafloorCavern_Room9_Text_MaxieWhereDidGroudonGo::
+SeafloorCavern_Room9_Text_MaxieWhereDidGroudonGo:
 	.string "MAX: Che cosa?!\p"
 	.string "Non ho fatto nulla.\n"
 	.string "Perché la SFERA BLU...\p"
 	.string "Dov'è andato GROUDON?$"
 
-SeafloorCavern_Room9_Text_MaxieAMessageFromOutside::
+SeafloorCavern_Room9_Text_MaxieAMessageFromOutside:
 	.string "MAX: Uhm? Le mie RECLUTE mi hanno\n"
 	.string "recapitato un messaggio dall'esterno...$"
 
-SeafloorCavern_Room9_Text_MaxieWhatSunTooHot::
+SeafloorCavern_Room9_Text_MaxieWhatSunTooHot:
 	.string "MAX: Di che cosa si tratta?\p"
 	.string "Uhm...\n"
 	.string "il sole sta splendendo?\p"
@@ -158,7 +158,7 @@ SeafloorCavern_Room9_Text_MaxieWhatSunTooHot::
 	.string "Non abbandonate il vostro posto e\n"
 	.string "monitorate la situazione!$"
 
-SeafloorCavern_Room9_Text_MaxieWhyDidGroudonDisappear::
+SeafloorCavern_Room9_Text_MaxieWhyDidGroudonDisappear:
 	.string "MAX: Qualcosa è andato storto...\p"
 	.string "La SFERA BLU doveva risvegliare\n"
 	.string "e controllare GROUDON...\p"
@@ -166,7 +166,7 @@ SeafloorCavern_Room9_Text_MaxieWhyDidGroudonDisappear::
 	.string "Perché?\p"
 	.string "Perché?!$"
 
-SeafloorCavern_Room9_Text_ArchieWhatHaveYouWrought::
+SeafloorCavern_Room9_Text_ArchieWhatHaveYouWrought:
 	.string "IVAN: Che cosa hai combinato?\p"
 	.string "Hai risvegliato GROUDON,\n"
 	.string "non è vero... MAX?\p"
@@ -175,13 +175,13 @@ SeafloorCavern_Room9_Text_ArchieWhatHaveYouWrought::
 	.string "I mari si prosciugheranno\n"
 	.string "scomparendo...$"
 
-SeafloorCavern_Room9_Text_MaxieBlueOrbShouldControlGroudon::
+SeafloorCavern_Room9_Text_MaxieBlueOrbShouldControlGroudon:
 	.string "MAX: Ma che cosa dici?\p"
 	.string "La SFERA BLU dovrebbe permettermi\n"
 	.string "di controllare GROUDON...\l"
 	.string "Tutto questo non è possibile...$"
 
-SeafloorCavern_Room9_Text_ArchieWeDontHaveTimeToArgue::
+SeafloorCavern_Room9_Text_ArchieWeDontHaveTimeToArgue:
 	.string "IVAN: Non abbiamo il tempo per\n"
 	.string "perderci in discussioni!\p"
 	.string "Esci di qua e vai a vedere\n"
@@ -189,6 +189,6 @@ SeafloorCavern_Room9_Text_ArchieWeDontHaveTimeToArgue::
 	.string "Guarda se quello che hai architettato\n"
 	.string "corrisponde al mondo che desideravi!$"
 
-SeafloorCavern_Room9_Text_ArchieComeOnPlayer::
+SeafloorCavern_Room9_Text_ArchieComeOnPlayer:
 	.string "IVAN: {PLAYER}{KUN}, forza, devi uscire\n"
 	.string "anche tu di qui!$"

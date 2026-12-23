@@ -1,2 +1,3 @@
-SeafloorCavern_Room8_MapScripts:: @ 815DAE5
+SeafloorCavern_Room8_MapScripts::
 	.byte 0
+

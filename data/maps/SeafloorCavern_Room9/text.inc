@@ -1,29 +1,29 @@
-SeafloorCavern_Room9_Text_ArchieHoldItRightThere: @ 81B41B8
+SeafloorCavern_Room9_Text_ArchieHoldItRightThere:
 	.string "ARCHIE: Hold it right there.$"
 
-SeafloorCavern_Room9_Text_ArchieSoItWasYou: @ 81B41D5
+SeafloorCavern_Room9_Text_ArchieSoItWasYou:
 	.string "ARCHIE: Fufufu...\n"
 	.string "So it was you, after all.$"
 
-SeafloorCavern_Room9_Text_ArchieBeholdKyogre: @ 81B4201
+SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
 	.string "ARCHIE: Behold!\p"
 	.string "See how beautiful it is, the sleeping\n"
 	.string "form of the ancient POKéMON KYOGRE!\p"
 	.string "I have waited so long for this day to\n"
 	.string "come...$"
 
-SeafloorCavern_Room9_Text_ArchieYouMustDisappear: @ 81B4289
+SeafloorCavern_Room9_Text_ArchieYouMustDisappear:
 	.string "ARCHIE: It surprises me, how you've\n"
 	.string "managed to chase me here.\p"
 	.string "But that's all over now.\p"
 	.string "For the realization of my dream,\n"
 	.string "you must disappear now!$"
 
-SeafloorCavern_Room9_Text_ArchieDefeat: @ 81B4319
+SeafloorCavern_Room9_Text_ArchieDefeat:
 	.string "I...\n"
 	.string "I lost again?$"
 
-SeafloorCavern_Room9_Text_ArchieWithThisRedOrb: @ 81B432C
+SeafloorCavern_Room9_Text_ArchieWithThisRedOrb:
 	.string "ARCHIE: Fufufu...\p"
 	.string "I commend you. I must recognize that\n"
 	.string "you are truly gifted.\p"
@@ -31,21 +31,21 @@ SeafloorCavern_Room9_Text_ArchieWithThisRedOrb: @ 81B432C
 	.string "I have this in my possession!\p"
 	.string "With this RED ORB, I can make KYOGRE...$"
 
-SeafloorCavern_Room9_Text_RedOrbShinesByItself: @ 81B43C4
+SeafloorCavern_Room9_Text_RedOrbShinesByItself:
 	.string "The RED ORB suddenly began shining\n"
 	.string "by itself!$"
 
-SeafloorCavern_Room9_Text_ArchieWhereDidKyogreGo: @ 81B43F2
+SeafloorCavern_Room9_Text_ArchieWhereDidKyogreGo:
 	.string "ARCHIE: What?!\p"
 	.string "I didn't do anything.\n"
 	.string "Why did the RED ORB...\p"
 	.string "Where did KYOGRE go?$"
 
-SeafloorCavern_Room9_Text_ArchieAMessageFromOutside: @ 81B4443
+SeafloorCavern_Room9_Text_ArchieAMessageFromOutside:
 	.string "ARCHIE: Hm? It's a message from our\n"
 	.string "members outside...$"
 
-SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard: @ 81B447A
+SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard:
 	.string "ARCHIE: Yes, what is it?\p"
 	.string "Hm...\n"
 	.string "It's raining heavily?\p"
@@ -61,7 +61,7 @@ SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard: @ 81B447A
 	.string "Hold your position and monitor the\n"
 	.string "situation!$"
 
-SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear: @ 81B45C6
+SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear:
 	.string "ARCHIE: There's something wrong...\p"
 	.string "The RED ORB is supposed to awaken\n"
 	.string "and control KYOGRE...\p"
@@ -69,7 +69,7 @@ SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear: @ 81B45C6
 	.string "Why did KYOGRE disappear?\p"
 	.string "Why?!$"
 
-SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought: @ 81B464D
+SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought:
 	.string "MAXIE: What have you wrought?\p"
 	.string "ARCHIE... You've finally awoken KYOGRE,\n"
 	.string "haven't you?\p"
@@ -78,49 +78,49 @@ SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought: @ 81B464D
 	.string "The world's landmass will drown in\n"
 	.string "the deepening sea...$"
 
-SeafloorCavern_Room9_Text_ArchieRedOrbShouldControlKyogre: @ 81B4723
+SeafloorCavern_Room9_Text_ArchieRedOrbShouldControlKyogre:
 	.string "ARCHIE: What are you saying?\p"
 	.string "The RED ORB should let me control\n"
 	.string "KYOGRE...\l"
 	.string "That can't be possible...$"
 
-SeafloorCavern_Room9_Text_MaxieWeDontHaveTimeToArgue: @ 81B4786
+SeafloorCavern_Room9_Text_MaxieWeDontHaveTimeToArgue:
 	.string "MAXIE: We don't have the time to\n"
 	.string "argue about it here!\p"
 	.string "Get outside and see for yourself!\p"
 	.string "See if what you've wrought is the\n"
 	.string "world that you desired!$"
 
-SeafloorCavern_Room9_Text_MaxieComeOnPlayer: @ 81B4818
+SeafloorCavern_Room9_Text_MaxieComeOnPlayer:
 	.string "MAXIE: {PLAYER}{KUN}, come on, you have\n"
 	.string "to get out of here, too!$"
 
-SeafloorCavern_Room9_Text_MaxieHoldItRightThere:: @ 81B4850
+SeafloorCavern_Room9_Text_MaxieHoldItRightThere:
 	.string "MAXIE: Hold it right there.$"
 
-SeafloorCavern_Room9_Text_MaxieSoItWasYou:: @ 81B486C
+SeafloorCavern_Room9_Text_MaxieSoItWasYou:
 	.string "MAXIE: Fufufu...\n"
 	.string "So it was you, after all.$"
 
-SeafloorCavern_Room9_Text_MaxieBeholdGroudon:: @ 81B4897
+SeafloorCavern_Room9_Text_MaxieBeholdGroudon:
 	.string "MAXIE: Behold!\p"
 	.string "See how beautiful it is, the sleeping\n"
 	.string "form of the ancient POKéMON GROUDON!\p"
 	.string "I have waited so long for this day to\n"
 	.string "come...$"
 
-SeafloorCavern_Room9_Text_MaxieYouMustDisappear:: @ 81B491F
+SeafloorCavern_Room9_Text_MaxieYouMustDisappear:
 	.string "MAXIE: It surprises me, how you've\n"
 	.string "managed to chase me here.\p"
 	.string "But that's all over now.\p"
 	.string "For the realization of my dream,\n"
 	.string "you must disappear now!$"
 
-SeafloorCavern_Room9_Text_MaxieDefeat:: @ 81B49AE
+SeafloorCavern_Room9_Text_MaxieDefeat:
 	.string "I...\n"
 	.string "I lost again?$"
 
-SeafloorCavern_Room9_Text_MaxieWithThisBlueOrb:: @ 81B49C1
+SeafloorCavern_Room9_Text_MaxieWithThisBlueOrb:
 	.string "MAXIE: Fufufu...\p"
 	.string "I commend you. I must recognize that\n"
 	.string "you are truly gifted.\p"
@@ -129,21 +129,21 @@ SeafloorCavern_Room9_Text_MaxieWithThisBlueOrb:: @ 81B49C1
 	.string "With this BLUE ORB, I can make\n"
 	.string "GROUDON...$"
 
-SeafloorCavern_Room9_Text_BlueOrbShinesByItself:: @ 81B4A5A
+SeafloorCavern_Room9_Text_BlueOrbShinesByItself:
 	.string "The BLUE ORB suddenly began shining\n"
 	.string "by itself!$"
 
-SeafloorCavern_Room9_Text_MaxieWhereDidGroudonGo:: @ 81B4A89
+SeafloorCavern_Room9_Text_MaxieWhereDidGroudonGo:
 	.string "MAXIE: What?!\p"
 	.string "I didn't do anything.\n"
 	.string "Why did the BLUE ORB...\p"
 	.string "Where did GROUDON go?$"
 
-SeafloorCavern_Room9_Text_MaxieAMessageFromOutside:: @ 81B4ADB
+SeafloorCavern_Room9_Text_MaxieAMessageFromOutside:
 	.string "MAXIE: Hm? It's a message from our\n"
 	.string "members outside...$"
 
-SeafloorCavern_Room9_Text_MaxieWhatSunTooHot:: @ 81B4B11
+SeafloorCavern_Room9_Text_MaxieWhatSunTooHot:
 	.string "MAXIE: Yes, what is it?\p"
 	.string "Hm...\n"
 	.string "The sun is burning brightly?\p"
@@ -159,7 +159,7 @@ SeafloorCavern_Room9_Text_MaxieWhatSunTooHot:: @ 81B4B11
 	.string "Hold your position and monitor the\n"
 	.string "situation!$"
 
-SeafloorCavern_Room9_Text_MaxieWhyDidGroudonDisappear:: @ 81B4C79
+SeafloorCavern_Room9_Text_MaxieWhyDidGroudonDisappear:
 	.string "MAXIE: There's something wrong...\p"
 	.string "The BLUE ORB is supposed to awaken\n"
 	.string "and control GROUDON...\p"
@@ -167,7 +167,7 @@ SeafloorCavern_Room9_Text_MaxieWhyDidGroudonDisappear:: @ 81B4C79
 	.string "Why did GROUDON disappear?\p"
 	.string "Why?!$"
 
-SeafloorCavern_Room9_Text_ArchieWhatHaveYouWrought:: @ 81B4D02
+SeafloorCavern_Room9_Text_ArchieWhatHaveYouWrought:
 	.string "ARCHIE: What have you wrought?\p"
 	.string "MAXIE... You've finally awoken GROUDON,\n"
 	.string "haven't you?\p"
@@ -176,19 +176,19 @@ SeafloorCavern_Room9_Text_ArchieWhatHaveYouWrought:: @ 81B4D02
 	.string "The world's seas will all dry up and\n"
 	.string "disappear...$"
 
-SeafloorCavern_Room9_Text_MaxieBlueOrbShouldControlGroudon:: @ 81B4DD3
+SeafloorCavern_Room9_Text_MaxieBlueOrbShouldControlGroudon:
 	.string "MAXIE: What are you saying?\p"
 	.string "The BLUE ORB should let me control\n"
 	.string "GROUDON...\l"
 	.string "That can't be possible...$"
 
-SeafloorCavern_Room9_Text_ArchieWeDontHaveTimeToArgue:: @ 81B4E37
+SeafloorCavern_Room9_Text_ArchieWeDontHaveTimeToArgue:
 	.string "ARCHIE: We don't have the time to\n"
 	.string "argue about it here!\p"
 	.string "Get outside and see for yourself!\p"
 	.string "See if what you've wrought is the\n"
 	.string "world that you desired!$"
 
-SeafloorCavern_Room9_Text_ArchieComeOnPlayer:: @ 81B4ECA
+SeafloorCavern_Room9_Text_ArchieComeOnPlayer:
 	.string "ARCHIE: {PLAYER}{KUN}, come on, you have\n"
 	.string "to get out of here, too!$"

@@ -1,4 +1,4 @@
-SeafloorCavern_Room3_Text_AdminIntro::
+SeafloorCavern_Room3_Text_AdminIntro:
 	.string "¡Ja, ja, ja, ja!\p"
 	.string "¿Cómo has podido llegar hasta aquí\n"
 	.string "sin un submarino?\l"
@@ -9,11 +9,11 @@ SeafloorCavern_Room3_Text_AdminIntro::
 	.string "¡Te voy a dar una buena tunda!\n"
 	.string "¡Ya te puedes ir preparando!$"
 
-SeafloorCavern_Room3_Text_AdminDefeat::
+SeafloorCavern_Room3_Text_AdminDefeat:
 	.string "Ja, ja, ja, ja...\p"
 	.string "Ay...$"
 
-SeafloorCavern_Room3_Text_AdminPostBattle::
+SeafloorCavern_Room3_Text_AdminPostBattle:
 	.string "¡Ja, ja, ja, ja!\n"
 	.string "¡Qué fuerte eres!\p"
 	.string "Lástima que no seas miembro del\n"

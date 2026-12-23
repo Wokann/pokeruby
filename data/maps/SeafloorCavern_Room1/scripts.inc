@@ -1,17 +1,17 @@
-SeafloorCavern_Room1_MapScripts:: @ 815DA61
+SeafloorCavern_Room1_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room1_OnTransition
 	.byte 0
 
-SeafloorCavern_Room1_OnTransition:: @ 815DA67
+SeafloorCavern_Room1_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-SeafloorCavern_Room1_EventScript_Grunt1:: @ 815DA6D
+SeafloorCavern_Room1_EventScript_Grunt1::
 	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_1, SeafloorCavern_Room1_Text_Grunt1Intro, SeafloorCavern_Room1_Text_Grunt1Defeat
 	msgbox SeafloorCavern_Room1_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SeafloorCavern_Room1_EventScript_Grunt2:: @ 815DA84
+SeafloorCavern_Room1_EventScript_Grunt2::
 	trainerbattle_single TRAINER_GRUNT_SEAFLOOR_CAVERN_2, SeafloorCavern_Room1_Text_Grunt2Intro, SeafloorCavern_Room1_Text_Grunt2Defeat
 	msgbox SeafloorCavern_Room1_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
 	end

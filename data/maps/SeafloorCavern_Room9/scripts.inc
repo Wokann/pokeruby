@@ -1,8 +1,8 @@
-SeafloorCavern_Room9_MapScripts:: @ 815DAE6
+SeafloorCavern_Room9_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room9_OnTransition
 	.byte 0
 
-SeafloorCavern_Room9_OnTransition:: @ 815DAEC
+SeafloorCavern_Room9_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	call Common_EventScript_SetupLegendaryGfxIds
 	.ifdef SAPPHIRE
@@ -12,7 +12,7 @@ SeafloorCavern_Room9_OnTransition:: @ 815DAEC
 	.endif
 	end
 
-SeafloorCavern_Room9_EventScript_AwakenLegendary:: @ 815DAFA
+SeafloorCavern_Room9_EventScript_AwakenLegendary::
 	lockall
 	setvar VAR_0x8004, LOCALID_SEAFLOOR_CAVERN_EVIL_LEADER
 	setvar VAR_0x8005, LOCALID_SEAFLOOR_CAVERN_OTHER_LEADER
@@ -91,15 +91,15 @@ SeafloorCavern_Room9_EventScript_AwakenLegendary:: @ 815DAFA
 	delay 60
 	applywaitmovement LOCALID_SEAFLOOR_CAVERN_LEGENDARY, SeafloorCavern_Room9_Movement_LegendaryApproach
 	special FadeOutOrbEffect
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 1
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
 	special ShakeCamera
 	waitstate
 	applywaitmovement LOCALID_SEAFLOOR_CAVERN_LEGENDARY, SeafloorCavern_Room9_Movement_LegendaryExit
 	removeobject LOCALID_SEAFLOOR_CAVERN_LEGENDARY
 	delay 4
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
+	setvar VAR_0x8004, 2  @ vertical pan
+	setvar VAR_0x8005, 2  @ horizontal pan
 	special ShakeCamera
 	waitstate
 	delay 30
@@ -195,7 +195,7 @@ SeafloorCavern_Room9_EventScript_AwakenLegendary:: @ 815DAFA
 	releaseall
 	end
 
-SeafloorCavern_Room9_Movement_EvilLeaderApproachPlayer:: @ 815DD36
+SeafloorCavern_Room9_Movement_EvilLeaderApproachPlayer:
 	walk_right
 	walk_right
 	walk_right
@@ -205,21 +205,21 @@ SeafloorCavern_Room9_Movement_EvilLeaderApproachPlayer:: @ 815DD36
 	walk_right
 	step_end
 
-SeafloorCavern_Room9_Movement_Unused1: @ 815DD3E
+SeafloorCavern_Room9_Movement_Unused1:
 	walk_left
 	walk_left
 	step_end
 
-SeafloorCavern_Room9_Movement_EvilLeaderListenMessage:: @ 815DD41
+SeafloorCavern_Room9_Movement_EvilLeaderListenMessage:
 	walk_left
 	delay_16
 	step_end
 
-SeafloorCavern_Room9_Movement_Unused2: @ 815DD44
+SeafloorCavern_Room9_Movement_Unused2:
 	walk_right
 	step_end
 
-SeafloorCavern_Room9_Movement_EvilLeaderExit:: @ 815DD46
+SeafloorCavern_Room9_Movement_EvilLeaderExit:
 	face_up
 	lock_facing_direction
 	walk_down
@@ -227,7 +227,7 @@ SeafloorCavern_Room9_Movement_EvilLeaderExit:: @ 815DD46
 	walk_in_place_faster_right
 	step_end
 
-SeafloorCavern_Room9_Movement_LegendaryApproach:: @ 815DD4C
+SeafloorCavern_Room9_Movement_LegendaryApproach:
 	delay_16
 	delay_16
 	walk_slow_down
@@ -240,12 +240,12 @@ SeafloorCavern_Room9_Movement_LegendaryApproach:: @ 815DD4C
 	delay_16
 	step_end
 
-SeafloorCavern_Room9_Movement_LegendaryExit:: @ 815DD57
+SeafloorCavern_Room9_Movement_LegendaryExit:
 	slide_up
 	slide_up
 	step_end
 
-SeafloorCavern_Room9_Movement_OtherLeaderArrive:: @ 815DD5A
+SeafloorCavern_Room9_Movement_OtherLeaderArrive:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -253,19 +253,19 @@ SeafloorCavern_Room9_Movement_OtherLeaderArrive:: @ 815DD5A
 	walk_fast_right
 	step_end
 
-SeafloorCavern_Room9_Movement_OtherLeaderExit:: @ 815DD60
+SeafloorCavern_Room9_Movement_OtherLeaderExit:
 	walk_right
 	walk_right
 	step_end
 
-SeafloorCavern_Room9_Movement_GruntArrive:: @ 815DD63
+SeafloorCavern_Room9_Movement_GruntArrive:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	step_end
 
-SeafloorCavern_Room9_Movement_Delay32:: @ 815DD68
+SeafloorCavern_Room9_Movement_Delay32:
 	delay_16
 	delay_16
 	step_end

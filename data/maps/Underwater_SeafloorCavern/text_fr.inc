@@ -1,4 +1,4 @@
-Underwater_SeafloorCavern_Text_SubExplorer1::
+Underwater_SeafloorCavern_Text_SubExplorer1:
 	.string "Il est inscrit sur la coque:\n"
 	.string "“SOUS-MARIN D'EXPLORATION 1”.\p"
 	.string "C'est le sous-marin que la TEAM {EVIL_TEAM}\n"

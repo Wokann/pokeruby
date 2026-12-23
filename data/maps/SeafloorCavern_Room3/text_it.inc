@@ -1,4 +1,4 @@
-SeafloorCavern_Room3_Text_AdminIntro::
+SeafloorCavern_Room3_Text_AdminIntro:
 	.string "Ahahahahah!\p"
 	.string "Come hai fatto ad arrivare qui\n"
 	.string "senza sottomarino?\l"
@@ -10,11 +10,11 @@ SeafloorCavern_Room3_Text_AdminIntro::
 	.string "Sarà un boccone amaro da mandare giù!\n"
 	.string "Rassegnati!$"
 
-SeafloorCavern_Room3_Text_AdminDefeat::
+SeafloorCavern_Room3_Text_AdminDefeat:
 	.string "Ahahahahah!\p"
 	.string "Questa non la mando giù!$"
 
-SeafloorCavern_Room3_Text_AdminPostBattle::
+SeafloorCavern_Room3_Text_AdminPostBattle:
 	.string "Ahahahahah!\n"
 	.string "Sei troppo forte.\p"
 	.string "È un peccato che tu non faccia\n"
