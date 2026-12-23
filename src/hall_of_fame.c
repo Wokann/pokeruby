@@ -122,7 +122,10 @@ static const struct PCScreenEffectStruct sPCScreenEffectTemplate = {
     .paletteTag = 0x3ea
 };
 
-static const u8 sHallOfFame_SlotOrder[PARTY_SIZE] = {2, 1, 3, 6, 4, 5};
+static const u8 sHallOfFame_SlotOrder[PARTY_SIZE] = {
+    2, 1, 3,
+    6, 4, 5,
+};
 
 static const struct OamData sOamData_HallOfFameSprite =
 {

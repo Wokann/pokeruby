@@ -314,9 +314,9 @@ static const union AnimCmd sAnim_MonBg_Blue[] =
 
 static const union AnimCmd *const sAnims_MonBg[] =
 {
-    [POS_LEFT] = sAnim_MonBg_Yellow,
+    [POS_LEFT]   = sAnim_MonBg_Yellow,
     [POS_CENTER] = sAnim_MonBg_Red,
-    [POS_RIGHT] = sAnim_MonBg_Blue,
+    [POS_RIGHT]  = sAnim_MonBg_Blue,
 };
 
 static const struct SpriteTemplate sSpriteTemplate_CreditsMonBg =
