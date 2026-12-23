@@ -432,7 +432,16 @@ static const struct SpritePalette sSpritePal_PuttingAwayCursorMay =
 
 static const struct OamData sPuttingAwayCursorOamData =
 {
-    .size = SPRITE_SIZE(16x16), .priority = 1
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .x = 0,
+    .size = SPRITE_SIZE(16x16),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
 };
 
 static const union AnimCmd sPuttingAwayCursorAnimCmd0[] =
