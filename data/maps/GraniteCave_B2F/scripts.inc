@@ -1,2 +1,3 @@
-GraniteCave_B2F_MapScripts:: @ 815CBF8
+GraniteCave_B2F_MapScripts::
 	.byte 0
+

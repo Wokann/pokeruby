@@ -1,4 +1,4 @@
-GraniteCave_StevensRoom_Text_ImStevenLetterForMe::
+GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
 	.string "Ese dispositivo que llevas\n"
 	.string "se llama POKéNAV.\p"
 	.string "Cuando los ENTRENADORES que tienen\n"
@@ -11,7 +11,7 @@ GraniteCave_StevensRoom_Text_ImStevenLetterForMe::
 	.string "¿Y eso?\n"
 	.string "¿Es una CARTA para mí?$"
 
-GraniteCave_StevensRoom_Text_ThankYouTakeThis::
+GraniteCave_StevensRoom_Text_ThankYouTakeThis:
 	.string "MÁXIMO: Muy bien, gracias.\p"
 	.string "Te has tomado muchas molestias para\n"
 	.string "traérmela. Quiero agradecértelo.\p"
@@ -20,7 +20,7 @@ GraniteCave_StevensRoom_Text_ThankYouTakeThis::
 	.string "Contiene mi movimiento favorito:\n"
 	.string "ALA DE ACERO.$"
 
-GraniteCave_StevensRoom_Text_CouldBecomeChampion::
+GraniteCave_StevensRoom_Text_CouldBecomeChampion:
 	.string "MÁXIMO: Tus POKéMON parecen muy\n"
 	.string "capaces.\p"
 	.string "Si sigues entrenando, podrías incluso\n"
@@ -28,6 +28,6 @@ GraniteCave_StevensRoom_Text_CouldBecomeChampion::
 	.string "LIGA POKéMON algún día. Eso creo.\p"
 	.string "Ahora me tengo que ir a todo correr.$"
 
-GraniteCave_StevensRoom_Text_OhBagIsFull::
+GraniteCave_StevensRoom_Text_OhBagIsFull:
 	.string "Oh, la MOCHILA está llena...\n"
 	.string "Qué mala pata...$"

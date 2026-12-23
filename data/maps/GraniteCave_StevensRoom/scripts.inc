@@ -1,7 +1,7 @@
-GraniteCave_StevensRoom_MapScripts:: @ 815CBF9
+GraniteCave_StevensRoom_MapScripts::
 	.byte 0
 
-GraniteCave_StevensRoom_EventScript_Steven:: @ 815CBFA
+GraniteCave_StevensRoom_EventScript_Steven::
 	lock
 	faceplayer
 	msgbox GraniteCave_StevensRoom_Text_ImStevenLetterForMe, MSGBOX_DEFAULT
@@ -22,19 +22,19 @@ GraniteCave_StevensRoom_EventScript_Steven:: @ 815CBFA
 	release
 	end
 
-GraniteCave_StevensRoom_EventScript_StevenExit:: @ 815CC6D
+GraniteCave_StevensRoom_EventScript_StevenExit::
 	applywaitmovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExit
 	return
 
-GraniteCave_StevensRoom_EventScript_StevenExitSouth:: @ 815CC78
+GraniteCave_StevensRoom_EventScript_StevenExitSouth::
 	applywaitmovement LOCALID_GRANITE_CAVE_STEVEN, GraniteCave_StevensRoom_Movement_StevenExitSouth
 	return
 
-GraniteCave_StevensRoom_EventScript_BagFull:: @ 815CC83
+GraniteCave_StevensRoom_EventScript_BagFull::
 	msgbox GraniteCave_StevensRoom_Text_OhBagIsFull, MSGBOX_DEFAULT
 	return
 
-GraniteCave_StevensRoom_Movement_StevenExit:: @ 815CC8C
+GraniteCave_StevensRoom_Movement_StevenExit:
 	walk_up
 	walk_up
 	walk_up
@@ -43,7 +43,7 @@ GraniteCave_StevensRoom_Movement_StevenExit:: @ 815CC8C
 	delay_8
 	step_end
 
-GraniteCave_StevensRoom_Movement_StevenExitSouth:: @ 815CC93
+GraniteCave_StevensRoom_Movement_StevenExitSouth:
 	walk_left
 	walk_up
 	walk_up

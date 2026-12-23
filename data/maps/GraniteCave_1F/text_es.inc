@@ -1,4 +1,4 @@
-GraniteCave_1F_Text_GetsDarkAheadHereYouGo::
+GraniteCave_1F_Text_GetsDarkAheadHereYouGo:
 	.string "Oye, tú.\n"
 	.string "Aquí dentro está muy oscuro.\l"
 	.string "No va a ser fácil explorar esto.\p"
@@ -11,7 +11,7 @@ GraniteCave_1F_Text_GetsDarkAheadHereYouGo::
 	.string "una mano... ¡o dos!\p"
 	.string "Así que toma, es para ti.$"
 
-GraniteCave_1F_Text_ExplainFlash::
+GraniteCave_1F_Text_ExplainFlash:
 	.string "Enseña el movimiento de MO DESTELLO\n"
 	.string "a un POKéMON y úsalo.\p"
 	.string "Podrás alumbrar incluso las cuevas\n"

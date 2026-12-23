@@ -1,7 +1,7 @@
-GraniteCave_1F_MapScripts:: @ 815CBA6
+GraniteCave_1F_MapScripts::
 	.byte 0
 
-GraniteCave_1F_EventScript_Hiker:: @ 815CBA7
+GraniteCave_1F_EventScript_Hiker::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_HM_FLASH, GraniteCave_1F_EventScript_ReceivedFlash
@@ -12,7 +12,7 @@ GraniteCave_1F_EventScript_Hiker:: @ 815CBA7
 	release
 	end
 
-GraniteCave_1F_EventScript_ReceivedFlash:: @ 815CBD3
+GraniteCave_1F_EventScript_ReceivedFlash::
 	msgbox GraniteCave_1F_Text_ExplainFlash, MSGBOX_DEFAULT
 	release
 	end
