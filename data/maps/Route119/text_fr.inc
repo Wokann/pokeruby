@@ -1,4 +1,4 @@
-Route119_Text_MayIntro::
+Route119_Text_MayIntro:
 	.string "FLORA: {PLAYER}{KUN}!\n"
 	.string "Où étais-tu? Je te cherchais!\p"
 	.string "Tu as beaucoup progressé?\n"
@@ -6,18 +6,18 @@ Route119_Text_MayIntro::
 	.string "Vous êtes prêts, tes POKéMON et toi?\n"
 	.string "Evidemment! Allez, c'est parti!$"
 
-Route119_Text_MayDefeat::
+Route119_Text_MayDefeat:
 	.string "Waouh!\n"
 	.string "Quelle force, {PLAYER}{KUN}!\p"
 	.string "Et moi qui craignais que tu aies\n"
 	.string "décroché avec l'entraînement!$"
 
-Route119_Text_MayPresentForYou::
+Route119_Text_MayPresentForYou:
 	.string "FLORA: Mais je n'ai pas de souci à me\n"
 	.string "faire! Garde le rythme!\p"
 	.string "Et viens là! J'ai un cadeau pour toi.$"
 
-Route119_Text_MayExplainFly::
+Route119_Text_MayExplainFly:
 	.string "FLORA: Si tu utilises VOL, ton POKéMON\n"
 	.string "te portera dans une des villes déjà\l"
 	.string "visitées de ton choix.\p"
@@ -30,7 +30,7 @@ Route119_Text_MayExplainFly::
 	.string "pour toi, {PLAYER}{KUN}.\p"
 	.string "Bon, on se reverra!$"
 
-Route119_Text_BrendanIntro::
+Route119_Text_BrendanIntro:
 	.string "BRICE: {PLAYER}! C'est donc là que tu\n"
 	.string "cherches des POKéMON?\p"
 	.string "Fais-moi voir si t'en as attrapé des\n"
@@ -38,17 +38,17 @@ Route119_Text_BrendanIntro::
 	.string "Maintenant!\n"
 	.string "C'est un combat, alors qu'on combatte!$"
 
-Route119_Text_BrendanDefeat::
+Route119_Text_BrendanDefeat:
 	.string "Hum...\n"
 	.string "T'as sacrément bien progressé.$"
 
-Route119_Text_BrendanIllGiveYouThis::
+Route119_Text_BrendanIllGiveYouThis:
 	.string "BRICE: Tu sais, tu as assez de talent\n"
 	.string "pour chercher des POKéMON où tu veux.\p"
 	.string "Tiens, je te donne ça.\n"
 	.string "Essaie, tu verras bien.$"
 
-Route119_Text_BrendanExplainFly::
+Route119_Text_BrendanExplainFly:
 	.string "BRICE: Si tu utilises VOL, ton POKéMON\n"
 	.string "te portera dans la ville de ton choix\l"
 	.string "que tu as déjà visitée.\p"
@@ -56,17 +56,17 @@ Route119_Text_BrendanExplainFly::
 	.string "le BADGE de l'ARENE de CIMETRONELLE.\p"
 	.string "En tout cas, moi, il faut que je file.$"
 
-Route119_Text_StayAwayFromWeatherInstitute::
+Route119_Text_StayAwayFromWeatherInstitute:
 	.string "Nous, on surveille ici.\p"
 	.string "Hé, toi! Ne t'approche pas du CENTRE\n"
 	.string "METEO. C'est dangereux.$"
 
-Route119_Text_DontGoNearWeatherInstitute::
+Route119_Text_DontGoNearWeatherInstitute:
 	.string "C'est très ennuyeux de surveiller.\p"
 	.string "Hé, toi! Ne t'approche pas trop près du\n"
 	.string "CENTRE METEO, s'il te plaît.$"
 
-Route119_Text_ThoughtFlyByCatchingBirdMons::
+Route119_Text_ThoughtFlyByCatchingBirdMons:
 	.string "Je croyais qu'on pouvait faire un VOL en\n"
 	.string "attrapant toute une volée de POKéMON\l"
 	.string "OISEAU et en s'accrochant à eux.\p"
@@ -74,24 +74,24 @@ Route119_Text_ThoughtFlyByCatchingBirdMons::
 	.string "CS appelée VOL!\p"
 	.string "J'aurais bien voulu le savoir plus tôt...$"
 
-Route119_Text_TallGrassSnaresBikeTires::
+Route119_Text_TallGrassSnaresBikeTires:
 	.string "Pff... C'est une zone de non-droit...\p"
 	.string "Les herbes hautes se coincent dans les\n"
 	.string "roues des VELOS.$"
 
-Route119_Text_CanYourMonMakeSecretBase::
+Route119_Text_CanYourMonMakeSecretBase:
 	.string "Ton POKéMON peut-il utiliser sa\n"
 	.string "FORCE CACHEE sur un gros tas\l"
 	.string "d'herbe et créer une BASE SECRETE?$"
 
-Route119_Text_RouteSignFortree::
+Route119_Text_RouteSignFortree:
 	.string "ROUTE 119\n"
 	.string "{RIGHT_ARROW} CIMETRONELLE$"
 
-Route119_Text_WeatherInstitute::
+Route119_Text_WeatherInstitute:
 	.string "CENTRE METEO$"
 
-Route119_Text_TrainerTipsDecoration::
+Route119_Text_TrainerTipsDecoration:
 	.string "CONSEILS AUX DRESSEURS\p"
 	.string "Vous pouvez mettre jusqu'à seize\n"
 	.string "objets de décoration et meubles dans\l"

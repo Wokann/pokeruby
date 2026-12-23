@@ -1,18 +1,18 @@
-Route119_WeatherInstitute_1F_MapScripts:: @ 8163C2A
+Route119_WeatherInstitute_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_WeatherInstitute_1F_OnTransition
 	.byte 0
 
-Route119_WeatherInstitute_1F_OnTransition:: @ 8163C30
+Route119_WeatherInstitute_1F_OnTransition:
 	call Common_EventScript_SetupEvilTeamGfxIds
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
 	end
 
-Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos:: @ 8163C41
+Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_LITTLE_BOY, 0, 5
 	setobjectmovementtype LOCALID_WEATHER_INSTITUTE_LITTLE_BOY, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-Route119_WeatherInstitute_1F_EventScript_LittleBoy:: @ 8163C4D
+Route119_WeatherInstitute_1F_EventScript_LittleBoy::
 	lock
 	faceplayer
 	special GetPlayerBigGuyGirlString
@@ -21,20 +21,20 @@ Route119_WeatherInstitute_1F_EventScript_LittleBoy:: @ 8163C4D
 	release
 	end
 
-Route119_WeatherInstitute_1F_EventScript_LittleBoyEvilTeamHere:: @ 8163C67
+Route119_WeatherInstitute_1F_EventScript_LittleBoyEvilTeamHere::
 	msgbox Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs, MSGBOX_DEFAULT
 	release
 	end
 
-Route119_WeatherInstitute_1F_EventScript_InstituteWorker1:: @ 8163C71
+Route119_WeatherInstitute_1F_EventScript_InstituteWorker1::
 	msgbox Route119_WeatherInstitute_1F_Text_ProfStudyingRain, MSGBOX_NPC
 	end
 
-Route119_WeatherInstitute_1F_EventScript_InstituteWorker2:: @ 8163C7A
+Route119_WeatherInstitute_1F_EventScript_InstituteWorker2::
 	msgbox Route119_WeatherInstitute_1F_Text_WhatWasEvilTeamUpTo, MSGBOX_NPC
 	end
 
-Route119_WeatherInstitute_1F_EventScript_Bed:: @ 8163C83
+Route119_WeatherInstitute_1F_EventScript_Bed::
 	lockall
 	msgbox Route119_WeatherInstitute_1F_Text_TakeRestInBed, MSGBOX_DEFAULT
 	closemessage
@@ -42,12 +42,12 @@ Route119_WeatherInstitute_1F_EventScript_Bed:: @ 8163C83
 	releaseall
 	end
 
-Route119_WeatherInstitute_1F_EventScript_Grunt1:: @ 8163C94
+Route119_WeatherInstitute_1F_EventScript_Grunt1::
 	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_1, Route119_WeatherInstitute_1F_Text_Grunt1Intro, Route119_WeatherInstitute_1F_Text_Grunt1Defeat
 	msgbox Route119_WeatherInstitute_1F_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_WeatherInstitute_1F_EventScript_Grunt4:: @ 8163CAB
+Route119_WeatherInstitute_1F_EventScript_Grunt4::
 	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_4, Route119_WeatherInstitute_1F_Text_Grunt4Intro, Route119_WeatherInstitute_1F_Text_Grunt4Defeat
 	msgbox Route119_WeatherInstitute_1F_Text_Grunt4PostBattle, MSGBOX_AUTOCLOSE
 	end

@@ -1,4 +1,4 @@
-Route119_House_Text_RumorAboutCaveOfOrigin:: @ 819F371
+Route119_House_Text_RumorAboutCaveOfOrigin:
 	.string "Es soll eine Höhle geben - die\n"
 	.string "URZEITHÖHLE.\p"
 	.string "Die Menschen erzählen sich, dass dort\n"
@@ -6,5 +6,5 @@ Route119_House_Text_RumorAboutCaveOfOrigin:: @ 819F371
 	.string "Leben erweckt werden.\l"
 	.string "Ob das tatsächlich möglich ist?$"
 
-Route119_House_Text_Wingull:: @ 819F406
+Route119_House_Text_Wingull:
 	.string "WINGULL: Pihyo?$"

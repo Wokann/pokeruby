@@ -1,39 +1,39 @@
-Route119_WeatherInstitute_2F_MapScripts:: @ 8163CC2
+Route119_WeatherInstitute_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_WeatherInstitute_2F_OnTransition
 	.byte 0
 
-Route119_WeatherInstitute_2F_OnTransition:: @ 8163CC8
+Route119_WeatherInstitute_2F_OnTransition:
 	call Common_EventScript_SetupEvilTeamGfxIds
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamHere
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamGone
 	end
 
-Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamHere:: @ 8163CE4
+Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamHere::
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, 1, 6
 	setobjectmovementtype LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamGone:: @ 8163CF0
+Route119_WeatherInstitute_2F_EventScript_SetScientistPosEvilTeamGone::
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, 4, 6
 	setobjectmovementtype LOCALID_WEATHER_INSTITUTE_2F_SCIENTIST, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-Route119_WeatherInstitute_2F_EventScript_Grunt2:: @ 8163CFC
+Route119_WeatherInstitute_2F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_2, Route119_WeatherInstitute_2F_Text_Grunt2Intro, Route119_WeatherInstitute_2F_Text_Grunt2Defeat
 	msgbox Route119_WeatherInstitute_2F_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_WeatherInstitute_2F_EventScript_Grunt3:: @ 8163D13
+Route119_WeatherInstitute_2F_EventScript_Grunt3::
 	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_3, Route119_WeatherInstitute_2F_Text_Grunt3Intro, Route119_WeatherInstitute_2F_Text_Grunt3Defeat
 	msgbox Route119_WeatherInstitute_2F_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_WeatherInstitute_2F_EventScript_Admin:: @ 8163D2A
+Route119_WeatherInstitute_2F_EventScript_Admin::
 	trainerbattle_single TRAINER_WEATHER_INSTITUTE_ADMIN, Route119_WeatherInstitute_2F_Text_AdminIntro, Route119_WeatherInstitute_2F_Text_AdminDefeat, Route119_WeatherInstitute_2F_EventScript_AdminDefeated
 	msgbox Route119_WeatherInstitute_2F_Text_AdminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route119_WeatherInstitute_2F_EventScript_AdminDefeated:: @ 8163D45
+Route119_WeatherInstitute_2F_EventScript_AdminDefeated::
 	msgbox Route119_WeatherInstitute_2F_Text_AdminPostBattle, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_WEATHER_INSTITUTE_STATE, 1
@@ -50,7 +50,7 @@ Route119_WeatherInstitute_2F_EventScript_AdminDefeated:: @ 8163D45
 	goto Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
 	end
 
-Route119_WeatherInstitute_2F_EventScript_ReceiveCastform:: @ 8163D7A
+Route119_WeatherInstitute_2F_EventScript_ReceiveCastform::
 	msgbox Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon, MSGBOX_DEFAULT
 	getpartysize
 	goto_if_eq VAR_RESULT, PARTY_SIZE, Route119_WeatherInstitute_2F_EventScript_NoRoomForCastform
@@ -64,23 +64,23 @@ Route119_WeatherInstitute_2F_EventScript_ReceiveCastform:: @ 8163D7A
 	release
 	end
 
-Route119_WeatherInstitute_2F_EventScript_NoRoomForCastform:: @ 8163DB4
+Route119_WeatherInstitute_2F_EventScript_NoRoomForCastform::
 	msgbox Route119_WeatherInstitute_2F_Text_NoRoomForPokemon, MSGBOX_DEFAULT
 	release
 	end
 
-Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather:: @ 8163DBE
+Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather::
 	msgbox Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous, MSGBOX_DEFAULT
 	release
 	end
 
-Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer:: @ 8163DC8
+Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer:
 	walk_right
 	walk_right
 	walk_right
 	step_end
 
-Route119_WeatherInstitute_2F_EventScript_WeatherScientist:: @ 8163DCC
+Route119_WeatherInstitute_2F_EventScript_WeatherScientist::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_CASTFORM, Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather

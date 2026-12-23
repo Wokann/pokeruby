@@ -1,11 +1,11 @@
-Route119_House_MapScripts:: @ 8163DDD
+Route119_House_MapScripts::
 	.byte 0
 
-Route119_House_EventScript_Woman:: @ 8163DDE
+Route119_House_EventScript_Woman::
 	msgbox Route119_House_Text_RumorAboutCaveOfOrigin, MSGBOX_NPC
 	end
 
-Route119_House_EventScript_Wingull:: @ 8163DE7
+Route119_House_EventScript_Wingull::
 	lock
 	faceplayer
 	waitse
