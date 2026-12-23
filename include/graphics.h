@@ -3854,9 +3854,9 @@ extern const u16 gHallOfFame_Pal[];
 extern const u32 gCreditsCopyrightEnd_Gfx[];
 
 #if DEBUG
-extern const u8 gDebugBattleCharmap_Gfx_lz[];
-extern const u8 gDebugBattleCharmap_Tilemap_lz[];
-extern const u8 gDebugBattleCharmap_Pal_lz[];
+extern const u32 gDebugBattleCharmap_Gfx_lz[];
+extern const u32 gDebugBattleCharmap_Tilemap_lz[];
+extern const u32 gDebugBattleCharmap_Pal_lz[];
 #endif
 
 #endif //GUARD_GRAPHICS_H

@@ -13,15 +13,16 @@ const u32 gMonShinyPalette_CircledQuestionMark[] = INCGFX_U32("graphics/pokemon/
 
 // The test menu debug battle tileset. This uses the old Crystal
 // charmap and rendering method (it uses tiles instead of text).
-// The non-English releases use translated graphics.
+// English builds use the Japanese tiles unless DEBUG_FIX is enabled.
+// All other languages use the English tiles.
 #if DEBUG_FIX || !ENGLISH
-const u8 gDebugBattleCharmap_Gfx_lz[] = INCGFX_U8("graphics/debug/debug_battle_charmap_en.png", ".4bpp.lz");
-const u8 gDebugBattleCharmap_Tilemap_lz[] = INCGFX_U8("graphics/debug/debug_battle_charmap_en.bin", ".lz");
-const u8 gDebugBattleCharmap_Pal_lz[] = INCGFX_U8("graphics/debug/debug_battle_charmap_en.png", ".gbapal.lz");
+const u32 gDebugBattleCharmap_Gfx_lz[] = INCGFX_U32("graphics/debug/debug_battle_charmap_en.png", ".4bpp.lz");
+const u32 gDebugBattleCharmap_Tilemap_lz[] = INCGFX_U32("graphics/debug/debug_battle_charmap_en.bin", ".lz");
+const u32 gDebugBattleCharmap_Pal_lz[] = INCGFX_U32("graphics/debug/debug_battle_charmap_en.png", ".gbapal.lz");
 #else
-const u8 gDebugBattleCharmap_Gfx_lz[] = INCGFX_U8("graphics/debug/debug_battle_charmap_jp.png", ".4bpp.lz");
-const u8 gDebugBattleCharmap_Tilemap_lz[] = INCGFX_U8("graphics/debug/debug_battle_charmap_jp.bin", ".lz");
-const u8 gDebugBattleCharmap_Pal_lz[] = INCGFX_U8("graphics/debug/debug_battle_charmap_jp.png", ".gbapal.lz");
+const u32 gDebugBattleCharmap_Gfx_lz[] = INCGFX_U32("graphics/debug/debug_battle_charmap_jp.png", ".4bpp.lz");
+const u32 gDebugBattleCharmap_Tilemap_lz[] = INCGFX_U32("graphics/debug/debug_battle_charmap_jp.bin", ".lz");
+const u32 gDebugBattleCharmap_Pal_lz[] = INCGFX_U32("graphics/debug/debug_battle_charmap_jp.png", ".gbapal.lz");
 #endif
 
 const u32 gSmokescreenImpactTiles[] = INCGFX_U32("graphics/battle_anims/sprites/smokescreen_impact.png", ".4bpp.lz");
