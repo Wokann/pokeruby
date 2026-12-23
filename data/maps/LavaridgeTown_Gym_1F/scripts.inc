@@ -16,46 +16,36 @@ LavaridgeTown_Gym_1F_EventScript_SetTrainerTempVars::
 	setvar VAR_TEMP_F, 0
 	goto_if_defeated TRAINER_COLE, LavaridgeTown_Gym_1F_EventScript_SetZaneTempVar
 	setvar VAR_TEMP_B, 1
-
 LavaridgeTown_Gym_1F_EventScript_SetZaneTempVar::
 	goto_if_defeated TRAINER_ZANE, LavaridgeTown_Gym_1F_EventScript_SetAxleTempVar
 	setvar VAR_TEMP_C, 1
-
 LavaridgeTown_Gym_1F_EventScript_SetAxleTempVar::
 	goto_if_defeated TRAINER_AXLE, LavaridgeTown_Gym_1F_EventScript_SetSadieTempVar
 	setvar VAR_TEMP_D, 1
-
 LavaridgeTown_Gym_1F_EventScript_SetSadieTempVar::
 	goto_if_defeated TRAINER_SADIE, LavaridgeTown_Gym_1F_EventScript_SetAndyTempVar
 	setvar VAR_TEMP_E, 1
-
 LavaridgeTown_Gym_1F_EventScript_SetAndyTempVar::
 	goto_if_defeated TRAINER_ANDY, LavaridgeTown_Gym_1F_EventScript_EndSetTrainerTempVars
 	setvar VAR_TEMP_F, 1
-
 LavaridgeTown_Gym_1F_EventScript_EndSetTrainerTempVars::
 	return
 
 LavaridgeTown_Gym_1F_EventScript_CheckBuryTrainers::
 	goto_if_defeated TRAINER_COLE, LavaridgeTown_Gym_1F_EventScript_CheckBuryZane
 	setobjectmovementtype LOCALID_COLE, MOVEMENT_TYPE_BURIED
-
 LavaridgeTown_Gym_1F_EventScript_CheckBuryZane::
 	goto_if_defeated TRAINER_ZANE, LavaridgeTown_Gym_1F_EventScript_CheckBuryAxle
 	setobjectmovementtype LOCALID_ZANE, MOVEMENT_TYPE_BURIED
-
 LavaridgeTown_Gym_1F_EventScript_CheckBuryAxle::
 	goto_if_defeated TRAINER_AXLE, LavaridgeTown_Gym_1F_EventScript_CheckBurySadie
 	setobjectmovementtype LOCALID_AXLE, MOVEMENT_TYPE_BURIED
-
 LavaridgeTown_Gym_1F_EventScript_CheckBurySadie::
 	goto_if_defeated TRAINER_SADIE, LavaridgeTown_Gym_1F_EventScript_CheckBuryAndy
 	setobjectmovementtype LOCALID_SADIE, MOVEMENT_TYPE_BURIED
-
 LavaridgeTown_Gym_1F_EventScript_CheckBuryAndy::
 	goto_if_defeated TRAINER_ANDY, LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers
 	setobjectmovementtype LOCALID_ANDY, MOVEMENT_TYPE_BURIED
-
 LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers::
 	return
 
