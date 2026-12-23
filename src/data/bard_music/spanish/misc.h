@@ -1,6 +1,5 @@
 #ifndef GUARD_DATA_BARD_MUSIC_MISC_H
 #define GUARD_DATA_BARD_MUSIC_MISC_H
-
 static const struct BardSoundTemplate sBardSoundTemplates_Misc[][MAX_BARD_SOUNDS_PER_WORD] = {
     [EC_INDEX(EC_WORD_HIGHS)] = {
         { .songId = PHONEME_ID(PH_FLEECE_SOLO) },
@@ -337,7 +336,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_Misc[][MAX_BARD_SOUNDS
         { .songId = PHONEME_ID(PH_TRAP_SOLO) },
         { .songId = PHONEME_ID(PH_DRESS_SOLO) },
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 #endif // GUARD_DATA_BARD_MUSIC_MISC_H

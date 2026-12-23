@@ -1225,7 +1225,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_Moves1[][MAX_BARD_SOUN
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 static const struct BardSoundTemplate sBardSoundTemplates_Moves2[][MAX_BARD_SOUNDS_PER_WORD] = {
@@ -2780,7 +2780,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_Moves2[][MAX_BARD_SOUN
         { .songId = PHONEME_ID(PH_DRESS_SOLO) },
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 #endif //GUARD_DATA_BARD_MUSIC_MOVES_H

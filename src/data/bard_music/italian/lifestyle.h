@@ -1,6 +1,5 @@
 #ifndef GUARD_DATA_BARD_MUSIC_LIFESTYLE_H
 #define GUARD_DATA_BARD_MUSIC_LIFESTYLE_H
-
 static const struct BardSoundTemplate sBardSoundTemplates_Lifestyle[][MAX_BARD_SOUNDS_PER_WORD] = {
     [EC_INDEX(EC_WORD_CHORES)] = {
         { .songId = PHONEME_ID(PH_FOOT_BLEND) },
@@ -361,7 +360,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_Lifestyle[][MAX_BARD_S
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 #endif // GUARD_DATA_BARD_MUSIC_LIFESTYLE_H

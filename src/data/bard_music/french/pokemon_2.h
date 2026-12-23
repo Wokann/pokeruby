@@ -2009,7 +2009,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_PokemonNational[][MAX_
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 #endif //GUARD_DATA_BARD_MUSIC_POKEMON_2_H

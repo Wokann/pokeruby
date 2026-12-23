@@ -1,7 +1,6 @@
 #ifndef GUARD_DATA_BARD_MUSIC_TRENDYSAYING_H
 #define GUARD_DATA_BARD_MUSIC_TRENDYSAYING_H
-
-static const struct BardSoundTemplate sBardSoundTemplates_TrendySaying[][MAX_BARD_SOUNDS_PER_WORD] = {
+static const struct BardSoundTemplate sBardSoundTemplates_TrendySaying[NUM_TRENDY_SAYINGS][MAX_BARD_SOUNDS_PER_WORD] = {
     [EC_INDEX(EC_WORD_KTHX_BYE)] = {
         { .songId = PHONEME_ID(PH_FACE_SOLO) },
         { .songId = PHONEME_ID(PH_TRAP_SOLO) },
@@ -265,7 +264,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_TrendySaying[][MAX_BAR
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 #endif // GUARD_DATA_BARD_MUSIC_TRENDYSAYING_H

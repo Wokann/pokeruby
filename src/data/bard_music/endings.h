@@ -1,6 +1,5 @@
 #ifndef GUARD_DATA_BARD_MUSIC_ENDINGS_H
 #define GUARD_DATA_BARD_MUSIC_ENDINGS_H
-
 static const struct BardSoundTemplate sBardSoundTemplates_Endings[][MAX_BARD_SOUNDS_PER_WORD] = {
     [EC_INDEX(EC_WORD_WILL)] = {
         { .songId = PHONEME_ID(PH_KIT_HELD) },
@@ -553,7 +552,7 @@ static const struct BardSoundTemplate sBardSoundTemplates_Endings[][MAX_BARD_SOU
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
         NULL_BARD_SOUND,
-    },
+    }
 };
 
 #endif // GUARD_DATA_BARD_MUSIC_ENDINGS_H
