@@ -1,4 +1,4 @@
-gPokeNewsTextSlateport_Upcoming:: @ 81AD135
+gPokeNewsTextSlateport_Upcoming::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "SLATEPORT's most popular kind of guy,\n"
@@ -13,7 +13,7 @@ gPokeNewsTextSlateport_Upcoming:: @ 81AD135
 	.string "would be well worth your while that day.\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextSlateport_Ongoing:: @ 81AD2E0
+gPokeNewsTextSlateport_Ongoing::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -27,7 +27,7 @@ gPokeNewsTextSlateport_Ongoing:: @ 81AD2E0
 	.string "to your heart's content?\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextSlateport_Ending:: @ 81AD434
+gPokeNewsTextSlateport_Ending::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -42,7 +42,7 @@ gPokeNewsTextSlateport_Ending:: @ 81AD434
 	.string "a most enjoyable shopping trip?\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextGameCorner_Upcoming:: @ 81AD5B0
+gPokeNewsTextGameCorner_Upcoming::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's approaching!\n"
@@ -53,7 +53,7 @@ gPokeNewsTextGameCorner_Upcoming:: @ 81AD5B0
 	.string "may be lucky on this particular day!\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextGameCorner_Ongoing:: @ 81AD6AE
+gPokeNewsTextGameCorner_Ongoing::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's here!\n"
@@ -66,7 +66,7 @@ gPokeNewsTextGameCorner_Ongoing:: @ 81AD6AE
 	.string "This is the place!\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextGameCorner_Ending:: @ 81AD7A7
+gPokeNewsTextGameCorner_Ending::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "It's here!\n"
@@ -79,7 +79,7 @@ gPokeNewsTextGameCorner_Ending:: @ 81AD7A7
 	.string "The location is MAUVILLE CITY.\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextLilycove_Upcoming:: @ 81AD8B4
+gPokeNewsTextLilycove_Upcoming::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "We've just received wonderful news\n"
@@ -90,7 +90,7 @@ gPokeNewsTextLilycove_Upcoming:: @ 81AD8B4
 	.string "you've always wanted could be yours!\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextLilycove_Ongoing:: @ 81AD9D3
+gPokeNewsTextLilycove_Ongoing::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -103,7 +103,7 @@ gPokeNewsTextLilycove_Ongoing:: @ 81AD9D3
 	.string "with them all!\p"
 	.string "That's the news on POKéMON NEWS.$"
 
-gPokeNewsTextLilycove_Ending:: @ 81ADB01
+gPokeNewsTextLilycove_Ending::
 	.string "Greetings!\n"
 	.string "It's time for POKéMON NEWS.\p"
 	.string "This is the news you've all been\n"
@@ -117,27 +117,27 @@ gPokeNewsTextLilycove_Ending:: @ 81ADB01
 	.string "That's the news on POKéMON NEWS.$"
 
 	@ all text advertisements below are unused.
-gTVUnusedText_DevonCorporation:: @ 81ADC2F
+gTVUnusedText_DevonCorporation::
 	.string "This program has been brought to you\n"
 	.string "by the DEVON CORPORATION.$"
 
-gTVUnusedText_Contests:: @ 81ADC6E
+gTVUnusedText_Contests::
 	.string "What's important is love for POKéMON.\p"
 	.string "What you need is a little courage.\p"
 	.string "Let your cherished POKéMON take\n"
 	.string "center stage! POKéMON CONTESTS!$"
 
-gTVUnusedText_DayCare:: @ 81ADCF7
+gTVUnusedText_DayCare::
 	.string "We raise your beloved POKéMON with\n"
 	.string "all of our love!\p"
 	.string "For all your POKéMON-training needs,\n"
 	.string "visit our DAY CARE on ROUTE 117.$"
 
-gTVUnusedText_LavaridgeSpa:: @ 81ADD71
+gTVUnusedText_LavaridgeSpa::
 	.string "The cauldron of good times and laughs!\n"
 	.string "LAVARIDGE SPA.$"
 
-gTVUnusedText_LilycoveDepartment:: @ 81ADDA7
+gTVUnusedText_LilycoveDepartment::
 	.string "Overflowing with great merchandise\n"
 	.string "and excitement!\p"
 	.string "A great place to find that something\n"

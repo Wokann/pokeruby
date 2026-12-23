@@ -704,7 +704,6 @@ gTVNameRaterText18::
 	.string "Eso es todo por hoy.\n"
 	.string "Hasta el próximo programa.$"
 
-
 gTVPokemonAnglerText00::
 	.string "PESCADOR DE {STR_VAR_2}\p"
 	.string "PRESENTADORA: ¡Hola! Hoy vamos a\n"
@@ -732,7 +731,6 @@ gTVPokemonAnglerText00::
 	.string "Os deseo una buena pesca a todos.\n"
 	.string "Hasta nuestro próximo programa.$"
 
-
 gTVPokemonAnglerText01::
 	.string "PESCADOR DE {STR_VAR_2}\p"
 	.string "PRESENTADORA: ¡Hola! Hoy vamos a\n"
@@ -754,7 +752,6 @@ gTVPokemonAnglerText01::
 	.string "intentamos todos pescar {STR_VAR_2}?\p"
 	.string "Os deseo una buena pesca a todos.\n"
 	.string "Hasta nuestro próximo programa.$"
-
 
 gTVPokemonTodayFailedText00::
 	.string "¡Hola!\p"
@@ -908,7 +905,6 @@ gTVPokemonTodaySuccessfulText11::
 	.string "PIBE: ¡Recuerda que el próximo\n"
 	.string "POKéMON estrella podría ser el tuyo!$"
 
-
 SmartShopper_Text_Intro::
 	.string "¡Hola!\p"
 	.string "Es la hora del POKéCOMPRADOR DEL DÍA.\p"
@@ -1020,7 +1016,6 @@ SmartShopper_Text_OutroMax::
 	.string "tenemos tiempo de investigarlo.\l"
 	.string "¡Hasta el próximo programa!\p"
 	.string "Aunque {STR_VAR_1} me desconcierta...$"
-
 
 gTVWorldOfMastersText00::
 	.string "EL MUNDO DE LOS POKéMAESTROS\p"

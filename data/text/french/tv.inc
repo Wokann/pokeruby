@@ -694,7 +694,6 @@ gTVNameRaterText18::
 	.string "Voilà! C'est fini pour aujourd'hui.\n"
 	.string "Ne ratez pas notre prochaine émission.$"
 
-
 gTVPokemonAnglerText00::
 	.string "PECHE AU {STR_VAR_2}\p"
 	.string "PRESENTATEUR: Salut! Aujourd'hui, nous\n"
@@ -724,7 +723,6 @@ gTVPokemonAnglerText00::
 	.string "En attendant notre prochaine émission,\n"
 	.string "bonne pêche à tous!$"
 
-
 gTVPokemonAnglerText01::
 	.string "PECHE AU {STR_VAR_2}\p"
 	.string "PRESENTATEUR: Salut! Aujourd'hui, nous\n"
@@ -747,7 +745,6 @@ gTVPokemonAnglerText01::
 	.string "vous mettre à la pêche au {STR_VAR_2}?\p"
 	.string "En attendant notre prochaine émission,\n"
 	.string "bonne pêche à tous!$"
-
 
 gTVPokemonTodayFailedText00::
 	.string "Bonjour!\p"
@@ -904,7 +901,6 @@ gTVPokemonTodaySuccessfulText11::
 	.string "POKéMON pourrait être le sujet\l"
 	.string "de la prochaine émission!$"
 
-
 SmartShopper_Text_Intro::
 	.string "Bonjour à tous!\p"
 	.string "C'est l'heure du POKéACHAT.\p"
@@ -1019,7 +1015,6 @@ SmartShopper_Text_OutroMax::
 	.string "n'avons malheureusement plus de temps.\p"
 	.string "Rendez-vous à la prochaine émission!\p"
 	.string "Le mystère de {STR_VAR_1} reste entier...$"
-
 
 gTVWorldOfMastersText00::
 	.string "CULTURE POKéMON\p"

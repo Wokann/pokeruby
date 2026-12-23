@@ -684,7 +684,6 @@ gTVNameRaterText18::
 	.string "Per oggi è tutto! Vi aspetto al prossimo\n"
 	.string "appuntamento.$"
 
-
 gTVPokemonAnglerText00::
 	.string "PESCATORE di {STR_VAR_2}\p"
 	.string "CONDUTTORE: Salve a tutti! Oggi\n"
@@ -714,7 +713,6 @@ gTVPokemonAnglerText00::
 	.string "Vi saluto e vi do appuntamento\n"
 	.string "alla prossima puntata!$"
 
-
 gTVPokemonAnglerText01::
 	.string "PESCATORE di {STR_VAR_2}\p"
 	.string "CONDUTTORE: Salve a tutti! Oggi\n"
@@ -737,7 +735,6 @@ gTVPokemonAnglerText01::
 	.string "tutti a pesca di {STR_VAR_2}!\p"
 	.string "Vi saluto e vi do appuntamento\n"
 	.string "alla prossima puntata!$"
-
 
 gTVPokemonTodayFailedText00::
 	.string "Ciao a tutti!\p"
@@ -893,7 +890,6 @@ gTVPokemonTodaySuccessfulText11::
 	.string "GAIO: E ricorda! La prossima volta\n"
 	.string "potrebbe toccare al tuo POKéMON!$"
 
-
 SmartShopper_Text_Intro::
 	.string "Salve a tutti!\p"
 	.string "Benvenuti a LA SPESA DEL GIORNO.\p"
@@ -1011,7 +1007,6 @@ SmartShopper_Text_OutroMax::
 	.string "tempo per chiarirlo... Arrivederci\l"
 	.string "alla prossima puntata!\p"
 	.string "Comunque, {STR_VAR_1} rimane un'incognita.$"
-
 
 gTVWorldOfMastersText00::
 	.string "IL MONDO DEGLI EROI\p"

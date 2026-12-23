@@ -1,4 +1,4 @@
-EventScript_TV:: @ 81A6E72
+EventScript_TV::
 	lockall
 	incrementgamestat GAME_STAT_WATCHED_TV
 	special ResetTVShowState
@@ -47,6 +47,8 @@ EventScript_PlayersHouseLatiNewsFlash::
 	releaseall
 	end
 
+@ The following is a loop for the TV show messages
+@ VAR_RESULT is set to TRUE when the show has printed its final message
 EventScript_DoTVShow::
 	special DoTVShow
 	waitmessage

@@ -1,4 +1,4 @@
-gPokeNewsTextSlateport_Upcoming:: @ 81AD135
+gPokeNewsTextSlateport_Upcoming::
 	.string "Guten Tag, meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Heute berichten wir über GRAPHITPORT\n"
@@ -13,7 +13,7 @@ gPokeNewsTextSlateport_Upcoming:: @ 81AD135
 	.string "GRAPHITPORT CITY ist eine Reise wert!\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextSlateport_Ongoing:: @ 81AD2E0
+gPokeNewsTextSlateport_Ongoing::
 	.string "Guten Tag, meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Auf diese Nachrichten haben Sie\n"
@@ -27,7 +27,7 @@ gPokeNewsTextSlateport_Ongoing:: @ 81AD2E0
 	.string "kaufen Sie, was das Herz begehrt.\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextSlateport_Ending:: @ 81AD434
+gPokeNewsTextSlateport_Ending::
 	.string "Guten Tag, meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Auf diese Nachrichten haben Sie\n"
@@ -43,7 +43,7 @@ gPokeNewsTextSlateport_Ending:: @ 81AD434
 	.string "genießen Sie den Einkauf!\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextGameCorner_Upcoming:: @ 81AD5B0
+gPokeNewsTextGameCorner_Upcoming::
 	.string "Guten Tag meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Bald ist es so weit!\n"
@@ -54,7 +54,7 @@ gPokeNewsTextGameCorner_Upcoming:: @ 81AD5B0
 	.string "werden ihr Glück nicht fassen können!\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextGameCorner_Ongoing:: @ 81AD6AE
+gPokeNewsTextGameCorner_Ongoing::
 	.string "Guten Tag meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Endlich ist es so weit!\n"
@@ -67,7 +67,7 @@ gPokeNewsTextGameCorner_Ongoing:: @ 81AD6AE
 	.string "Dort finden Sie Ihr Glück!\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextGameCorner_Ending:: @ 81AD7A7
+gPokeNewsTextGameCorner_Ending::
 	.string "Guten Tag, meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Endlich ist es so weit!\n"
@@ -81,7 +81,7 @@ gPokeNewsTextGameCorner_Ending:: @ 81AD7A7
 	.string "ruft!\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextLilycove_Upcoming:: @ 81AD8B4
+gPokeNewsTextLilycove_Upcoming::
 	.string "Guten Tag meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Soeben erreichen uns wundervolle Nach-\n"
@@ -94,7 +94,7 @@ gPokeNewsTextLilycove_Upcoming:: @ 81AD8B4
 	.string "Ihnen gehören.\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextLilycove_Ongoing:: @ 81AD9D3
+gPokeNewsTextLilycove_Ongoing::
 	.string "Guten Tag meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Auf diese Nachricht haben Sie schon\n"
@@ -107,7 +107,7 @@ gPokeNewsTextLilycove_Ongoing:: @ 81AD9D3
 	.string "Sie können sie dort finden!\p"
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
-gPokeNewsTextLilycove_Ending:: @ 81ADB01
+gPokeNewsTextLilycove_Ending::
 	.string "Guten Tag, meine Damen und Herren!\n"
 	.string "Hier sind die POKéMON NACHRICHTEN.\p"
 	.string "Auf diese Nachricht haben Sie schon\n"
@@ -121,28 +121,28 @@ gPokeNewsTextLilycove_Ending:: @ 81ADB01
 	.string "Das waren die POKéMON NACHRICHTEN.$"
 
 	@ all text advertisements below are unused.
-gTVUnusedText_DevonCorporation:: @ 81ADC2F
+gTVUnusedText_DevonCorporation::
 	.string "Diese Sendung wurde Ihnen präsentiert\n"
 	.string "von der DEVON CORPORATION.$"
 
-gTVUnusedText_Contests:: @ 81ADC6E
+gTVUnusedText_Contests::
 	.string "Das Wichtigste ist Liebe zu den\n"
 	.string "POKéMON!\p"
 	.string "Was man braucht ist Mut.\p"
 	.string "Stelle die geliebten POKéMON in den\n"
 	.string "Mittelpunkt! POKéMON WETTBEWERB!$"
 
-gTVUnusedText_DayCare:: @ 81ADCF7
+gTVUnusedText_DayCare::
 	.string "Wir ziehen deine geliebten POKéMON mit\n"
 	.string "all unserer Hingabe auf!\p"
 	.string "Alles was deine POKéMON zum Wachsen\n"
 	.string "brauchen: Die PENSION an der ROUTE 117.$"
 
-gTVUnusedText_LavaridgeSpa:: @ 81ADD71
+gTVUnusedText_LavaridgeSpa::
 	.string "Im Schoß der Freude und Entspannung!\n"
 	.string "KURORT BAD LAVASTADT.$"
 
-gTVUnusedText_LilycoveDepartment:: @ 81ADDA7
+gTVUnusedText_LilycoveDepartment::
 	.string "Ein Überfluss an Waren und\n"
 	.string "Überraschungen!\p"
 	.string "Ein Ort, an dem man alles findet, was\n"
