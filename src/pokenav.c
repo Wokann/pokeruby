@@ -83,7 +83,7 @@ extern const u16 gPokenavRibbonsSummary_Pal[];
 extern const u16 gRibbonIconPalettes[][16];
 extern const u16 gRibbonGfxData[][2];
 extern const u8 *const gRibbonDescriptionPointers[][2];
-extern const u8 *const gGiftRibbonDescriptionPointers[][2];
+extern const u8 *const gGiftRibbonDescriptionPointers[MAX_GIFT_RIBBON][2];
 extern const u16 gMonFrame_Pal[];
 extern const u16 gPokenavRibbonsMonFrame_Pal[];
 extern const struct SpriteTemplate gMenuOptionSpriteTemplate;
