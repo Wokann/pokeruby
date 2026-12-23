@@ -1,24 +1,24 @@
-Route121_MapScripts:: @ 8151AFE
+Route121_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route121_OnTransition
 	.byte 0
 
-Route121_OnTransition:: @ 8151B04
+Route121_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-Route121_EventScript_Woman:: @ 8151B0A
+Route121_EventScript_Woman::
 	msgbox Route121_Text_AheadLoomsMtPyre, MSGBOX_NPC
 	end
 
-Route121_EventScript_MtPyrePierSign:: @ 8151B13
+Route121_EventScript_MtPyrePierSign::
 	msgbox Route121_Text_MtPyrePierSign, MSGBOX_SIGN
 	end
 
-Route121_EventScript_SafariZoneSign:: @ 8151B1C
+Route121_EventScript_SafariZoneSign::
 	msgbox Route121_Text_SafariZoneSign, MSGBOX_SIGN
 	end
 
-Route121_EventScript_EvilTeamGruntsMoveOut:: @ 8151B25
+Route121_EventScript_EvilTeamGruntsMoveOut::
 	lockall
 	msgbox Route121_Text_OkayMoveOutToMtPyre, MSGBOX_DEFAULT
 	closemessage
@@ -33,7 +33,7 @@ Route121_EventScript_EvilTeamGruntsMoveOut:: @ 8151B25
 	releaseall
 	end
 
-Route121_Movement_Grunt1Exit:: @ 8151B57
+Route121_Movement_Grunt1Exit:
 	walk_down
 	walk_down
 	walk_down
@@ -44,7 +44,7 @@ Route121_Movement_Grunt1Exit:: @ 8151B57
 	walk_down
 	step_end
 
-Route121_Movement_Grunt2Exit:: @ 8151B60
+Route121_Movement_Grunt2Exit:
 	walk_down
 	walk_down
 	walk_down
@@ -55,7 +55,7 @@ Route121_Movement_Grunt2Exit:: @ 8151B60
 	walk_down
 	step_end
 
-Route121_Movement_Grunt3Exit:: @ 8151B69
+Route121_Movement_Grunt3Exit:
 	walk_down
 	walk_down
 	walk_down
@@ -66,46 +66,46 @@ Route121_Movement_Grunt3Exit:: @ 8151B69
 	walk_down
 	step_end
 
-Route121_EventScript_Vanessa:: @ 8151B72
+Route121_EventScript_Vanessa::
 	trainerbattle_single TRAINER_VANESSA, Route121_Text_VanessaIntro, Route121_Text_VanessaDefeat
 	msgbox Route121_Text_VanessaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_Walter:: @ 8151B89
+Route121_EventScript_Walter::
 	trainerbattle_single TRAINER_WALTER_1, Route121_Text_WalterIntro, Route121_Text_WalterDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route121_EventScript_RematchWalter
 	msgbox Route121_Text_WalterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_RematchWalter:: @ 8151BB0
+Route121_EventScript_RematchWalter::
 	trainerbattle_rematch TRAINER_WALTER_1, Route121_Text_WalterRematchIntro, Route121_Text_WalterRematchDefeat
 	msgbox Route121_Text_WalterPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_Tammy:: @ 8151BC7
+Route121_EventScript_Tammy::
 	trainerbattle_single TRAINER_TAMMY, Route121_Text_TammyIntro, Route121_Text_TammyDefeat
 	msgbox Route121_Text_TammyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_Kate:: @ 8151BDE
+Route121_EventScript_Kate::
 	trainerbattle_double TRAINER_KATE_AND_JOY, Route121_Text_KateIntro, Route121_Text_KateDefeat, Route121_Text_KateNotEnoughMons
 	msgbox Route121_Text_KatePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_Joy:: @ 8151BF9
+Route121_EventScript_Joy::
 	trainerbattle_double TRAINER_KATE_AND_JOY, Route121_Text_JoyIntro, Route121_Text_JoyDefeat, Route121_Text_JoyNotEnoughMons
 	msgbox Route121_Text_JoyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_Jessica:: @ 8151C14
+Route121_EventScript_Jessica::
 	trainerbattle_single TRAINER_JESSICA_1, Route121_Text_JessicaIntro, Route121_Text_JessicaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route121_EventScript_RematchJessica
 	msgbox Route121_Text_JessicaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route121_EventScript_RematchJessica:: @ 8151C3B
+Route121_EventScript_RematchJessica::
 	trainerbattle_rematch TRAINER_JESSICA_1, Route121_Text_JessicaRematchIntro, Route121_Text_JessicaRematchDefeat
 	msgbox Route121_Text_JessicaPostRematch, MSGBOX_AUTOCLOSE
 	end
