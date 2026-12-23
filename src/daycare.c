@@ -182,10 +182,7 @@ static void ApplyDaycareExperience(struct Pokemon *mon)
             {
                 firstMove = FALSE;
                 if (learnedMove == MON_HAS_MAX_MOVES)
-                {
-                    // Mon already knows 4 moves.
                     DeleteFirstMoveAndGiveMoveToMon(mon, gMoveToLearn);
-                }
             }
         }
         else
