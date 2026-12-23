@@ -259,7 +259,6 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
     u16 moves[MAX_MON_MOVES];
     u32 ivs[NUM_STATS];
 
-
     species = GetMonData(egg, MON_DATA_SPECIES);
 
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -618,6 +617,7 @@ static void CB2_EggHatch(void)
             SetMainCallback2(CB2_ReturnToField);
         break;
     }
+
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();

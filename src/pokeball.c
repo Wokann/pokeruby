@@ -344,19 +344,20 @@ u8 DoPokeballSendOutAnimation(s16 pan, u8 kindOfThrow)
     gTasks[taskId].tPan = pan;
     gTasks[taskId].tThrowId = kindOfThrow;
     gTasks[taskId].tBattler = gActiveBattler;
+
     return 0;
 }
 
-#define sBattler data[6]
+#define sBattler         data[6]
 
 static void Task_DoPokeballSendOutAnim(u8 taskId)
 {
-    bool8 notSendOut = FALSE;
     u16 throwCaseId;
     u8 battler;
     u16 itemId;
     u8 ballId;
     u8 ballSpriteId;
+    bool8 notSendOut = FALSE;
 
     if (gTasks[taskId].tFrames == 0)
     {
@@ -366,6 +367,7 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
 
     throwCaseId = gTasks[taskId].tThrowId;
     battler = gTasks[taskId].tBattler;
+
     if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         itemId = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_POKEBALL);
     else
@@ -471,6 +473,7 @@ static void SpriteCB_BallThrow_ShrinkMon(struct Sprite *sprite)
     sprite->data[5]++;
     if (sprite->data[5] == 11)
         PlaySE(SE_BALL_TRADE);
+
     if (gSprites[gBattlerSpriteIds[sprite->sBattler]].affineAnimEnded)
     {
         StartSpriteAnim(sprite, 2);
@@ -728,6 +731,7 @@ static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite)
     AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
     sprite->data[0] = LaunchBallFadeMonTask(TRUE, sprite->sBattler, 14, ballId);
     sprite->callback = HandleBallAnimEnd;
+
     if (gMain.inBattle)
     {
         struct Pokemon *mon;
@@ -825,6 +829,7 @@ static void HandleBallAnimEnd(struct Sprite *sprite)
         gBattleHealthBoxInfo[battler].ballAnimActive = FALSE;
         FreeSpriteOamMatrix(sprite);
         DestroySprite(sprite);
+
         for (doneBattlers = 0, i = 0; i < MAX_BATTLERS_COUNT; i++)
         {
             if (gBattleHealthBoxInfo[i].ballAnimActive == FALSE)
@@ -984,9 +989,11 @@ void CreatePokeballSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, 
     LoadCompressedSpriteSheet(&gBallSpriteSheets[BALL_POKE]);
     LoadCompressedSpritePalette(&gBallSpritePalettes[BALL_POKE]);
     spriteId = CreateSprite(&gBallSpriteTemplates[BALL_POKE], x, y, subpriority);
+
     gSprites[spriteId].sMonSpriteId = monSpriteId;
     gSprites[spriteId].sFinalMonX = gSprites[monSpriteId].x;
     gSprites[spriteId].sFinalMonY = gSprites[monSpriteId].y;
+
     gSprites[monSpriteId].x = x;
     gSprites[monSpriteId].y = y;
     gSprites[spriteId].sDelay = delay;
@@ -995,6 +1002,7 @@ void CreatePokeballSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, 
     gSprites[spriteId].sFadePalsHi = fadePalettes >> 16;
     gSprites[spriteId].oam.priority = oamPriority;
     gSprites[spriteId].callback = SpriteCB_PokeballReleaseMon;
+
     gSprites[monSpriteId].invisible = TRUE;
 }
 
@@ -1011,6 +1019,7 @@ static void SpriteCB_PokeballReleaseMon(struct Sprite *sprite)
             subpriority = sprite->subpriority - 1;
         else
             subpriority = 0;
+
         StartSpriteAnim(sprite, 1);
         AnimateBallOpenParticlesForPokeball(sprite->x, sprite->y - 5, sprite->oam.priority, subpriority);
         // sDelay re-used to store task id but never read
@@ -1037,15 +1046,18 @@ static void SpriteCB_ReleasedMonFlyOut(struct Sprite *sprite)
 
     if (sprite->animEnded)
         sprite->invisible = TRUE;
+
     if (gSprites[monSpriteId].affineAnimEnded)
     {
         StartSpriteAffineAnim(&gSprites[monSpriteId], BATTLER_AFFINE_NORMAL);
         emergeAnimFinished = TRUE;
     }
+
     x = (sprite->sFinalMonX - sprite->x) * sprite->sTrigIdx / 128 + sprite->x;
     y = (sprite->sFinalMonY - sprite->y) * sprite->sTrigIdx / 128 + sprite->y;
     gSprites[monSpriteId].x = x;
     gSprites[monSpriteId].y = y;
+
     if (sprite->sTrigIdx < 128)
     {
         s16 sine = -(gSineTable[(u8)sprite->sTrigIdx] / 8);
@@ -1070,7 +1082,7 @@ static void SpriteCB_ReleasedMonFlyOut(struct Sprite *sprite)
 #undef sFinalMonY
 #undef sTrigIdx
 
-#define sTimer data[5]
+#define sTimer       data[5]
 
 u8 CreateTradePokeballSprite(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u8 oamPriority, u8 subPriority, u8 delay, u32 fadePalettes)
 {
@@ -1102,6 +1114,7 @@ static void SpriteCB_TradePokeball(struct Sprite *sprite)
             subpriority = sprite->subpriority - 1;
         else
             subpriority = 0;
+
         StartSpriteAnim(sprite, 1);
         AnimateBallOpenParticlesForPokeball(sprite->x, sprite->y - 5, sprite->oam.priority, subpriority);
         // sDelay re-used to store task id but never read
@@ -1124,6 +1137,7 @@ static void SpriteCB_TradePokeballSendOff(struct Sprite *sprite)
     sprite->sTimer++;
     if (sprite->sTimer == 11)
         PlaySE(SE_BALL_TRADE);
+
     monSpriteId = sprite->sMonSpriteId;
     if (gSprites[monSpriteId].affineAnimEnded)
     {
