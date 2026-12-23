@@ -1,31 +1,32 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "mail.h"
-#include "debug.h"
-#include "data.h"
-#include "easy_chat.h"
-#include "constants/easy_chat.h"
-#include "event_data.h"
 #include "constants/items.h"
-#include "constants/species.h"
-#include "field_screen_effect.h"
-#include "graphics.h"
+#include "overworld.h"
+#include "task.h"
+#include "scanline_effect.h"
+#include "palette.h"
+#include "text.h"
 #include "menu.h"
 #include "menu_helpers.h"
+#include "string_util.h"
 #include "international_string_util.h"
-#include "palette.h"
+#include "strings.h"
 #include "pokemon_icon.h"
-#include "overworld.h"
+#include "easy_chat.h"
+#include "graphics.h"
+#include "constants/rgb.h"
+#include "debug.h"
+#include "data.h"
+#include "constants/easy_chat.h"
+#include "event_data.h"
+#include "constants/species.h"
+#include "field_screen_effect.h"
 #include "script.h"
 #include "sprite.h"
 #include "start_menu.h"
-#include "string_util.h"
-#include "strings.h"
-#include "task.h"
-#include "text.h"
-#include "scanline_effect.h"
 #include "ewram.h"
 
+// Bead and Dream mail feature an icon of the Pokémon holding it.
 enum {
     ICON_TYPE_NONE,
     ICON_TYPE_BEAD,
@@ -49,28 +50,6 @@ struct MailLayout
     const struct MailLineLayout *lines;
 };
 
-struct MailRead
-{
-    /* 0x00*/ u8 message[8][27];
-    /* 0xD8*/ u8 playerName[20];
-    /* 0xEC*/ MainCallback exitCallback;
-    /* 0xF0*/ MainCallback callback;
-    /* 0xF4*/ struct Mail *mail;
-    /* 0xF8*/ bool8 hasText;
-    /* 0xF9*/ u8 signatureX;
-    /* 0xFA*/ u8 mailType;
-    /* 0xFB*/ u8 iconType;
-    /* 0xFC*/ u8 monIconSpriteId;
-    u8 padFD[1];
-    /* 0xFE*/ u8 varFE;
-    /* 0xFF*/ u8 language;
-    /*0x100*/ bool8 international;
-    u8 pad101[3];
-    /*0x104*/ u8 * (*unusedParserSingle)(u8 *dest, u16 word);
-    /*0x108*/ u8 * (*unusedParserMultiple)(u8 *dest, const u16 *src, u16 length1, u16 length2);
-    /*0x10C*/ const struct MailLayout *layout;
-};
-
 struct MailGraphics
 {
     const u16 *palette;
@@ -81,13 +60,46 @@ struct MailGraphics
     u16 textShadow;
 };
 
+struct MailRead
+{
+    /*0x0000*/ u8 message[8][27];
+    /*0x00D8*/ u8 playerName[20];
+    /*0x00EC*/ MainCallback exitCallback;
+    /*0x00F0*/ MainCallback callback;
+    /*0x00F4*/ struct Mail *mail;
+    /*0x00F8*/ bool8 hasText;
+    /*0x00F9*/ u8 signatureX;
+    /*0x00FA*/ u8 mailType;
+    /*0x00FB*/ u8 iconType;
+    /*0x00FC*/ u8 monIconSpriteId;
+    /*0x00FD*/ u8 padFD[1];
+    /*0x00FE*/ u8 varFE;
+    /*0x00FF*/ u8 language;
+    /*0x0100*/ bool8 international;
+    /*0x0101*/ u8 pad101[3];
+    /*0x0104*/ u8 * (*unusedParserSingle)(u8 *dest, u16 word);
+    /*0x0108*/ u8 * (*unusedParserMultiple)(u8 *dest, const u16 *src, u16 length1, u16 length2);
+    /*0x010C*/ const struct MailLayout *layout;
+};
+
+static bool8 MailReadBuildGraphics(void);
+static void CB2_InitMailRead(void);
+static void BufferMailText(void);
+static void PrintMailText(void);
+static void VBlankCB_MailRead(void);
+static void CB2_MailRead(void);
+static void CB2_WaitForPaletteExitOnKeyPress(void);
+static void CB2_ExitOnKeyPress(void);
+static void CB2_ExitMailReadFreeVars(void);
+
+// Background is alternating bars of a dark/light color.
+// Either blue or red depending on player's gender
 static const u16 sBgColors[GENDER_COUNT][2] = {
     [MALE]   = { RGB(13, 22, 26), RGB(5, 13, 20) },
     [FEMALE] = { RGB(28, 15, 17), RGB(20, 6, 14) }
 };
 
-static const struct MailGraphics sMailGraphics[] =
-{
+static const struct MailGraphics sMailGraphics[] = {
     [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {
         .palette = gMailPalette_Orange,
         .tiles = gMailTiles_Orange,
@@ -172,7 +184,7 @@ static const struct MailGraphics sMailGraphics[] =
         .palette = gMailPalette_Fab,
         .tiles = gMailTiles_Fab,
         .tileMap = gMailTilemap_Fab,
-        .unused = 0x2A0,
+        .unused = 0x2a0,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
     },
@@ -183,18 +195,16 @@ static const struct MailGraphics sMailGraphics[] =
         .unused = 0x520,
         .textColor = RGB(10, 10, 10),
         .textShadow = RGB(25, 25, 25),
-    },
+    }
 };
 
-static const struct MailLineLayout sLineLayouts_Wide[] =
-{
+static const struct MailLineLayout sLineLayouts_Wide[] = {
     { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 },
     { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 },
-    { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 3, .xOffset = 0 }
 };
 
-static const struct MailLayout sMailLayouts_Wide[] =
-{
+static const struct MailLayout sMailLayouts_Wide[] = {
     [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {
         .numLines = ARRAY_COUNT(sLineLayouts_Wide),
         .signatureYPos = 15,
@@ -293,17 +303,15 @@ static const struct MailLayout sMailLayouts_Wide[] =
     },
 };
 
-static const struct MailLineLayout sLineLayouts_Tall[] =
-{
+static const struct MailLineLayout sLineLayouts_Tall[] = {
     { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
     { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
     { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
     { .extraYTiles = 0, .numEasyChatWords = 2, .xOffset = 0 },
-    { .extraYTiles = 0, .numEasyChatWords = 1, .xOffset = 0 },
+    { .extraYTiles = 0, .numEasyChatWords = 1, .xOffset = 0 }
 };
 
-static const struct MailLayout sMailLayouts_Tall[] =
-{
+static const struct MailLayout sMailLayouts_Tall[] = {
     [ITEM_TO_MAIL(ITEM_ORANGE_MAIL)] = {
         .numLines = ARRAY_COUNT(sLineLayouts_Tall),
         .signatureYPos = 15,
@@ -452,18 +460,8 @@ const u8 gDebugMailText_DeleteMail[] = DTR("メールをけす", "Delete MAIL");
 
 #endif
 
-// XXX: what is this?
+// The mail reader uses the start of shared EWRAM for its state.
 static struct MailRead *const sMailRead = (struct MailRead *)gSharedMem;
-
-static bool8 MailReadBuildGraphics(void);
-static void CB2_InitMailRead(void);
-static void BufferMailText(void);
-static void PrintMailText(void);
-static void VBlankCB_MailRead(void);
-static void CB2_MailRead(void);
-static void CB2_WaitForPaletteExitOnKeyPress(void);
-static void CB2_ExitOnKeyPress(void);
-static void CB2_ExitMailReadFreeVars(void);
 
 #if DEBUG
 static u8 sDebugMailPreviewActive;
@@ -505,13 +503,13 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
     {
     case FALSE:
     default:
+        // The debug mail preview can select the Japanese layout.
         sMailRead->layout = &sMailLayouts_Wide[sMailRead->mailType];
         break;
     case TRUE:
         sMailRead->layout = &sMailLayouts_Tall[sMailRead->mailType];
         break;
     }
-
     species = MailSpeciesToSpecies(mail->species, buffer);
     if (species > SPECIES_NONE && species < NUM_SPECIES)
     {
@@ -532,11 +530,9 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
     {
         sMailRead->iconType = ICON_TYPE_NONE;
     }
-
     sMailRead->mail = mail;
     sMailRead->exitCallback = exitCallback;
     sMailRead->hasText = hasText;
-
     SetMainCallback2(CB2_InitMailRead);
 }
 
@@ -545,143 +541,115 @@ void ReadMail(struct Mail *mail, MainCallback exitCallback, bool8 hasText)
 
 static bool8 MailReadBuildGraphics(void)
 {
+    u16 icon;
+
     switch (gMain.state)
     {
-    case 0:
-        SetVBlankCallback(NULL);
-        ScanlineEffect_Stop();
-        REG_DISPCNT = DISPCNT_MODE_0;
-        RETURN_UP_STATE;
-
-    case 1: CpuFill16(0, (void *)OAM, OAM_SIZE);
-        RETURN_UP_STATE;
-
-    case 2:
-        ResetPaletteFade();
-        RETURN_UP_STATE;
-
-    case 3:
-        ResetTasks();
-        RETURN_UP_STATE;
-
-    case 4:
-        ResetSpriteData();
-        RETURN_UP_STATE;
-
-    case 5:
-        FreeAllSpritePalettes();
-        REG_BG0HOFS = 0;
-        REG_BG0VOFS = 0;
-        REG_BG1HOFS = 0;
-        REG_BG1VOFS = 0;
-        REG_BG2VOFS = 0;
-        REG_BG2HOFS = 0;
-        REG_BG3HOFS = 0;
-        REG_BG3VOFS = 0;
-        REG_BLDCNT = BLDCNT_EFFECT_NONE;
-        REG_BLDALPHA = BLDALPHA_BLEND(0, 0);
-        RETURN_UP_STATE;
-
-    case 6:
-        Text_LoadWindowTemplate(&gMenuWindowTemplate);
-        RETURN_UP_STATE;
-
-    case 7:
-        MultistepInitMenuWindowBegin(&gMenuWindowTemplate);
-        RETURN_UP_STATE;
-
-    case 8:
-        if (MultistepInitMenuWindowContinue() == 0)
-        {
-            return FALSE;
-        }
-        RETURN_UP_STATE;
-
-    case 9:
-        Menu_EraseScreen();
-        RETURN_UP_STATE;
-
-    case 10: CpuFill16(1, BG_SCREEN_ADDR(9), BG_SCREEN_SIZE);
-        RETURN_UP_STATE;
-
-    case 11:
-        LoadPalette(sMailGraphics[sMailRead->mailType].palette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-        RETURN_UP_STATE;
-
-    case 12:
-        LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tileMap, BG_SCREEN_ADDR(8));
-        RETURN_UP_STATE;
-
-    case 13:
-        LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tiles, BG_CHAR_ADDR(0));
-
-        gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = sMailGraphics[sMailRead->mailType].textColor;
-        gPlttBufferUnfaded[BG_PLTT_ID(15) + 8] = sMailGraphics[sMailRead->mailType].textShadow;
-        gPlttBufferUnfaded[BG_PLTT_ID(0) + 10] = sBgColors[gSaveBlock2.playerGender][0];
-        gPlttBufferUnfaded[BG_PLTT_ID(0) + 11] = sBgColors[gSaveBlock2.playerGender][1];
-        RETURN_UP_STATE;
-
-    case 14:
-        if (sMailRead->hasText != FALSE)
-        {
-            BufferMailText();
-        }
-        RETURN_UP_STATE;
-
-    case 15:
-        if (sMailRead->hasText != FALSE)
-        {
-            PrintMailText();
-        }
-
-        SetVBlankCallback(VBlankCB_MailRead);
-        gPaletteFade.bufferTransferDisabled = TRUE;
-        RETURN_UP_STATE;
-
-    case 16:
-    {
-        u16 icon;
-
-        icon = GetIconSpeciesNoPersonality(sMailRead->mail->species);
-
-        switch (sMailRead->iconType)
-        {
-        case ICON_TYPE_BEAD:
-            LoadMonIconPalette(icon);
-            sMailRead->monIconSpriteId = CreateMonIconNoPersonality(icon, SpriteCallbackDummy, 96, 128, 0);
-            break;
-
-        case ICON_TYPE_DREAM:
-            LoadMonIconPalette(icon);
-            sMailRead->monIconSpriteId = CreateMonIconNoPersonality(icon, SpriteCallbackDummy, 40, 128, 0);
-            break;
-        }
-        RETURN_UP_STATE;
-    }
-
-    case 17:
-        if (Overworld_IsRecvQueueAtMax() != TRUE)
-        {
+        case 0:
+            SetVBlankCallback(NULL);
+            ScanlineEffect_Stop();
+            REG_DISPCNT = DISPCNT_MODE_0;
             RETURN_UP_STATE;
-        }
-        RETURN_SKIP_STATE;
+        case 1:
+            CpuFill16(0, (void *)OAM, OAM_SIZE);
+            RETURN_UP_STATE;
+        case 2:
+            ResetPaletteFade();
+            RETURN_UP_STATE;
+        case 3:
+            ResetTasks();
+            RETURN_UP_STATE;
+        case 4:
+            ResetSpriteData();
+            RETURN_UP_STATE;
+        case 5:
+            FreeAllSpritePalettes();
+            REG_BG0HOFS = 0;
+            REG_BG0VOFS = 0;
+            REG_BG1HOFS = 0;
+            REG_BG1VOFS = 0;
+            REG_BG2VOFS = 0;
+            REG_BG2HOFS = 0;
+            REG_BG3HOFS = 0;
+            REG_BG3VOFS = 0;
+            REG_BLDCNT = BLDCNT_EFFECT_NONE;
+            REG_BLDALPHA = BLDALPHA_BLEND(0, 0);
+            RETURN_UP_STATE;
+        case 6:
+            Text_LoadWindowTemplate(&gMenuWindowTemplate);
+            RETURN_UP_STATE;
+        case 7:
+            MultistepInitMenuWindowBegin(&gMenuWindowTemplate);
+            RETURN_UP_STATE;
+        case 8:
+            if (MultistepInitMenuWindowContinue() == 0)
+                return FALSE;
+            RETURN_UP_STATE;
+        case 9:
+            Menu_EraseScreen();
+            RETURN_UP_STATE;
+        case 10:
+            CpuFill16(1, BG_SCREEN_ADDR(9), BG_SCREEN_SIZE);
+            RETURN_UP_STATE;
+        case 11:
+            LoadPalette(sMailGraphics[sMailRead->mailType].palette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+            RETURN_UP_STATE;
+        case 12:
+            LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tileMap, BG_SCREEN_ADDR(8));
+            RETURN_UP_STATE;
+        case 13:
+            LZ77UnCompVram(sMailGraphics[sMailRead->mailType].tiles, BG_CHAR_ADDR(0));
 
-    case 18:
-        REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x512;
-        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(8)  | BGCNT_16COLOR | BGCNT_TXT256x256;
-        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9)  | BGCNT_16COLOR | BGCNT_TXT256x256;
-        REG_BLDCNT = BLDCNT_EFFECT_NONE;
-        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        gPaletteFade.bufferTransferDisabled = FALSE;
-        sMailRead->callback = CB2_WaitForPaletteExitOnKeyPress;
-        return TRUE;
+            gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = sMailGraphics[sMailRead->mailType].textColor;
+            gPlttBufferUnfaded[BG_PLTT_ID(15) + 8] = sMailGraphics[sMailRead->mailType].textShadow;
+            gPlttBufferUnfaded[BG_PLTT_ID(0) + 10] = sBgColors[gSaveBlock2.playerGender][0];
+            gPlttBufferUnfaded[BG_PLTT_ID(0) + 11] = sBgColors[gSaveBlock2.playerGender][1];
+            RETURN_UP_STATE;
+        case 14:
+            if (sMailRead->hasText)
+                BufferMailText();
+            RETURN_UP_STATE;
+        case 15:
+            if (sMailRead->hasText)
+                PrintMailText();
 
-    default:
-        return FALSE;
+            SetVBlankCallback(VBlankCB_MailRead);
+            gPaletteFade.bufferTransferDisabled = TRUE;
+            RETURN_UP_STATE;
+        case 16:
+            icon = GetIconSpeciesNoPersonality(sMailRead->mail->species);
+            switch (sMailRead->iconType)
+            {
+            case ICON_TYPE_BEAD:
+                LoadMonIconPalette(icon);
+                sMailRead->monIconSpriteId = CreateMonIconNoPersonality(icon, SpriteCallbackDummy, 96, 128, 0);
+                break;
+            case ICON_TYPE_DREAM:
+                LoadMonIconPalette(icon);
+                sMailRead->monIconSpriteId = CreateMonIconNoPersonality(icon, SpriteCallbackDummy, 40, 128, 0);
+                break;
+            }
+            RETURN_UP_STATE;
+        case 17:
+            if (Overworld_IsRecvQueueAtMax() != TRUE)
+            {
+                RETURN_UP_STATE;
+            }
+            RETURN_SKIP_STATE;
+        case 18:
+            REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x512;
+            REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(8)  | BGCNT_16COLOR | BGCNT_TXT256x256;
+            REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9)  | BGCNT_16COLOR | BGCNT_TXT256x256;
+            REG_BLDCNT = BLDCNT_EFFECT_NONE;
+            REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+            gPaletteFade.bufferTransferDisabled = FALSE;
+            sMailRead->callback = CB2_WaitForPaletteExitOnKeyPress;
+            return TRUE;
+        default:
+            return FALSE;
     }
-
-    gMain.state += 1;
+    gMain.state++;
     return FALSE;
 }
 
@@ -692,7 +660,7 @@ static void CB2_InitMailRead(void)
         if (MailReadBuildGraphics() == TRUE)
         {
             SetMainCallback2(CB2_MailRead);
-            return;
+            break;
         }
     } while (MenuHelpers_IsLinkActive() != TRUE);
 }
@@ -715,19 +683,21 @@ static void BufferMailText(void)
     u8 numWords;
     u8 *ptr;
 
+    // Convert the easy chat words to strings line by line and buffer them to message
     numWords = 0;
-    for (i = 0; i < sMailRead->layout->numLines; i++)
+    for (i = 0; i < sMailRead->layout->numLines; i ++)
     {
         ConvertEasyChatWordsToString(sMailRead->message[i], &sMailRead->mail->words[numWords], sMailRead->layout->lines[i].numEasyChatWords, 1);
         numWords += sMailRead->layout->lines[i].numEasyChatWords;
     }
+
+    // Buffer the signature
     ptr = sMailRead->playerName;
-    if (sMailRead->international == FALSE)
+    if (!sMailRead->international)
     {
         ptr = CopyAndConvertMailPlayerName(ptr, sMailRead->mail->playerName);
         StringCopy(ptr, gText_FromSpace);
         sMailRead->signatureX = sMailRead->layout->signatureBaseX - StringLength(sMailRead->playerName);
-
     }
     else
     {
@@ -743,17 +713,10 @@ static void PrintMailText(void)
     u8 x;
     u8 y = 0;
 
-    for (i = 0; i < sMailRead->layout->numLines; i++)
+    for (i = 0; i < sMailRead->layout->numLines; i ++)
     {
-        if (sMailRead->message[i][0] == EOS)
-        {
+        if (sMailRead->message[i][0] == EOS || sMailRead->message[i][0] == CHAR_SPACE)
             continue;
-        }
-
-        if (sMailRead->message[i][0] == CHAR_SPACE)
-        {
-            continue;
-        }
 
         x = sMailRead->layout->lines[i].xOffset;
         y += sMailRead->layout->lines[i].extraYTiles;
@@ -778,16 +741,12 @@ static void CB2_MailRead(void)
         AnimateSprites();
         BuildOamBuffer();
     }
-
     sMailRead->callback();
 }
 
 static void CB2_WaitForPaletteExitOnKeyPress(void)
 {
-    u8 fadeStatus;
-
-    fadeStatus = UpdatePaletteFade();
-    if (fadeStatus == FALSE)
+    if (!UpdatePaletteFade())
     {
         sMailRead->callback = CB2_ExitOnKeyPress;
     }
@@ -964,7 +923,8 @@ void Task_DebugMailPromptForSpecies(u8 taskId)
     StringCopy(gStringVar1, gSpeciesNames[SPECIES_NONE]);
     StringExpandPlaceholders(gStringVar4, initialSpeciesFormat);
     Menu_DrawStdWindowFrame(0, 0, 12, 3);
-    Menu_PrintText(initialSpeciesFormat, 1, 1);  // This probably should have been gStringVar4
+    // Menu_PrintText expands STR_VAR_1 itself, so the format string also works here.
+    Menu_PrintText(initialSpeciesFormat, 1, 1);
 
     gTasks[taskId].func = Task_DebugMailEditSpecies;
 }
@@ -1019,7 +979,8 @@ u8 DebugMailChoosePreviewSlot(void)
         gSpecialVar_0x8005 = input;
         gSpecialVar_0x8006 %= (s32)ARRAY_COUNT(sMailGraphics);
         CreateTask(Task_DebugMailChooseLayout, 0);
-        gMain.watchedKeysPressed = TRUE;  // huh?
+        // Task_DebugMailChooseLayout uses this flag to show the layout prompt on the first A press.
+        gMain.watchedKeysPressed = TRUE;
         gMain.watchedKeysMask = 0;
         return 1;
     }
