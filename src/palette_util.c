@@ -2,6 +2,9 @@
 #include "palette.h"
 #include "palette_util.h"
 
+// "RouletteFlash" is more accurately a general flashing/fading util
+// This file handles fading the palettes for the color/icon selections on the Roulette wheel.
+
 void RouletteFlash_Reset(struct RouletteFlashUtil *flash)
 {
     flash->enabled = 0;
@@ -58,6 +61,7 @@ static u8 RouletteFlash_FadePalette(struct RouletteFlashPalette *pal)
         switch (pal->state)
         {
         case 1:
+            // Fade color
             if (faded->r + pal->colorDelta >= 0 && faded->r + pal->colorDelta < 32)
                 faded->r += pal->colorDelta;
             if (faded->g + pal->colorDelta >= 0 && faded->g + pal->colorDelta < 32)
@@ -66,6 +70,7 @@ static u8 RouletteFlash_FadePalette(struct RouletteFlashPalette *pal)
                 faded->b += pal->colorDelta;
             break;
         case 2:
+            // Fade back to original color
             if (pal->colorDelta < 0)
             {
                 if (faded->r + pal->colorDelta >= unfaded->r)
@@ -141,6 +146,7 @@ void RouletteFlash_Run(struct RouletteFlashUtil *flash)
                         RouletteFlash_FadePalette(&flash->palettes[i]);
                     else
                         RouletteFlash_FlashPalette(&flash->palettes[i]);
+
                     flash->palettes[i].delayCounter = flash->palettes[i].settings.delay;
                 }
             }
@@ -205,6 +211,7 @@ void RouletteFlash_Stop(struct RouletteFlashUtil *flash, u16 flags)
         flash->flags &= ~flags;
     }
 }
+
 void FillTilemapRect(u16 *dest, u16 value, u8 left, u8 top, u8 width, u8 height)
 {
     u16 *_dest;
@@ -216,11 +223,10 @@ void FillTilemapRect(u16 *dest, u16 value, u8 left, u8 top, u8 width, u8 height)
     {
         _dest = dest + i * 32;
         for (j = 0; j < width; j++)
-        {
             *_dest++ = value;
-        }
     }
 }
+
 void SetTilemapRect(u16 *dest, u16 *src, u8 left, u8 top, u8 width, u8 height)
 {
     u16 *_dest;
@@ -233,25 +239,20 @@ void SetTilemapRect(u16 *dest, u16 *src, u8 left, u8 top, u8 width, u8 height)
     {
         _dest = dest + i * 32;
         for (j = 0; j < width; j++)
-        {
             *_dest++ = *_src++;
-        }
     }
 }
 
-
 void CableCarUtil_FillWrapped(void *dest, u16 tilemapEntry, u8 left, u8 top, u8 width, u8 height)
 {
-    u8 i;
-    u8 j;
-    u8 x;
-    u8 y;
+    u8 i, j;
+    u8 x, y;
 
     for (i = 0, y = top; i < height; i++)
     {
         for (x = left, j = 0; j < width; j++)
         {
-            *(u16 *)&((u8 *)dest)[y * 64 + x * 2] = tilemapEntry;
+            *(u16 *)((dest) + (y * 64 + x * 2)) = tilemapEntry;
             x = (x + 1) % 32;
         }
         y = (y + 1) % 32;
@@ -260,17 +261,15 @@ void CableCarUtil_FillWrapped(void *dest, u16 tilemapEntry, u8 left, u8 top, u8 
 
 void CableCarUtil_CopyWrapped(void *dest, const u16 *src, u8 left, u8 top, u8 width, u8 height)
 {
-    u8 i;
-    u8 j;
-    u8 x;
-    u8 y;
+    u8 i, j;
+    u8 x, y;
     const u16 *_src;
 
     for (i = 0, _src = src, y = top; i < height; i++)
     {
         for (x = left, j = 0; j < width; j++)
         {
-            *(u16 *)&((u8 *)dest)[y * 64 + x * 2] = *_src++;
+            *(u16 *)((dest) + (y * 64 + x * 2)) = *(_src++);
             x = (x + 1) % 32;
         }
         y = (y + 1) % 32;
