@@ -1,25 +1,27 @@
 #include "global.h"
-#include "list_menu.h"
-#include "item_menu.h"
-#include "constants/items.h"
-#include "link.h"
-#include "mail.h"
-#include "main.h"
-#include "constants/maps.h"
+#include "task.h"
 #include "menu.h"
 #include "menu_helpers.h"
+#include "main.h"
+#include "text.h"
+#include "link.h"
+#include "string_util.h"
+#include "sound.h"
+#include "mail.h"
 #include "overworld.h"
 #include "constants/songs.h"
-#include "sound.h"
+#include "constants/items.h"
+#include "list_menu.h"
+#include "item_menu.h"
+#include "constants/maps.h"
 #include "sprite.h"
-#include "task.h"
-#include "string_util.h"
-#include "text.h"
 
+static void Task_ContinueTaskAfterMessagePrints(u8 taskId);
+static void Task_CallYesOrNoCallback(u8 taskId);
 static void SpriteCallback_ScrollIndicatorArrow(struct Sprite *sprite);
 
-static EWRAM_DATA u8 sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_COUNT] = {0};
-static EWRAM_DATA struct YesNoFuncTable sYesNo = {0};
+EWRAM_DATA static u8 sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_COUNT] = {0};
+EWRAM_DATA static struct YesNoFuncTable sYesNo = {0};
 
 static TaskFunc sMessageNextTask;
 
@@ -146,9 +148,7 @@ static void PrintMessage(const u8 *string, u16 tile)
 static void Task_ContinueTaskAfterMessagePrints(u8 taskId)
 {
     if (Menu_UpdateWindowText() == TRUE)
-    {
         sMessageNextTask(taskId);
-    }
 }
 
 void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc taskFunc, u16 tile)
@@ -170,6 +170,7 @@ static void Task_CallYesOrNoCallback(u8 taskId)
     case MENU_B_PRESSED:
         PlaySE(SE_SELECT);
         sYesNo.noFunc(taskId);
+        break;
     }
 }
 
@@ -224,13 +225,9 @@ u8 GetLRKeysPressed(void)
     if (gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
     {
         if (JOY_NEW(L_BUTTON))
-        {
             return MENU_L_PRESSED;
-        }
         if (JOY_NEW(R_BUTTON))
-        {
             return MENU_R_PRESSED;
-        }
     }
 
     return 0;
@@ -241,13 +238,9 @@ u8 GetLRKeysPressedAndHeld(void)
     if (gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
     {
         if (JOY_REPEAT(L_BUTTON))
-        {
             return MENU_L_PRESSED;
-        }
         if (JOY_REPEAT(R_BUTTON))
-        {
             return MENU_R_PRESSED;
-        }
     }
 
     return 0;
@@ -255,42 +248,29 @@ u8 GetLRKeysPressedAndHeld(void)
 
 bool8 IsHoldingItemAllowed(u16 itemId)
 {
-    if (itemId != ITEM_ENIGMA_BERRY)
-    {
+    // The player can't give an Enigma Berry to a Pokémon in the Trade Center.
+    if (itemId == ITEM_ENIGMA_BERRY
+     && gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_TRADE_CENTER)
+     && gSaveBlock1.location.mapNum == MAP_NUM(MAP_TRADE_CENTER))
+        return FALSE;
+    else
         return TRUE;
-    }
-
-    if (!(gSaveBlock1.location.mapGroup == MAP_GROUP(MAP_TRADE_CENTER) && gSaveBlock1.location.mapNum == MAP_NUM(MAP_TRADE_CENTER)))
-    {
-        return TRUE;
-    }
-
-    return FALSE;
 }
 
 bool8 IsWritingMailAllowed(u16 itemId)
 {
-    if (IsOverworldLinkActive() != TRUE)
-    {
+    if (IsOverworldLinkActive() == TRUE && ItemIsMail(itemId) == TRUE)
+        return FALSE;
+    else
         return TRUE;
-    }
-
-    if (ItemIsMail(itemId) != TRUE)
-    {
-        return TRUE;
-    }
-
-    return FALSE;
 }
 
 bool8 MenuHelpers_IsLinkActive(void)
 {
     if (IsOverworldLinkActive() == TRUE || gReceivedRemoteLinkPlayers == TRUE)
-    {
         return TRUE;
-    }
-
-    return FALSE;
+    else
+        return FALSE;
 }
 
 void ResetVramOamAndBgCntRegs(void)
@@ -422,7 +402,7 @@ void CreateScrollIndicatorArrow(u8 id, u16 x, u16 y)
         }
         break;
 
-     case SCROLL_ARROW_LEFT:
+    case SCROLL_ARROW_LEFT:
         if (sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT] == SPRITE_NONE)
         {
             sScrollIndicatorArrowSpriteIds[SCROLL_ARROW_LEFT] = CreateSprite(&sSpriteTemplate_HorizontalScrollArrow, x, y, 0);
