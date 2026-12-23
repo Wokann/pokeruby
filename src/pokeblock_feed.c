@@ -1,29 +1,29 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/battle.h"
+#include "data.h"
+#include "decompress.h"
+#include "field_effect.h"
+#include "graphics.h"
 #include "item_menu.h"
-#include "task.h"
-#include "palette.h"
+#include "item_use.h"
 #include "main.h"
+#include "menu.h"
 #include "menu_helpers.h"
+#include "m4a.h"
+#include "overworld.h"
+#include "palette.h"
+#include "party_menu.h"
+#include "pokeblock.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "strings.h"
+#include "sound.h"
+#include "task.h"
 #include "text.h"
 #include "text_window.h"
-#include "menu.h"
-#include "overworld.h"
-#include "decompress.h"
-#include "graphics.h"
-#include "data.h"
-#include "sprite.h"
-#include "item_use.h"
-#include "pokeblock.h"
-#include "party_menu.h"
-#include "strings.h"
-#include "string_util.h"
-#include "m4a.h"
-#include "field_effect.h"
-#include "sound.h"
 #include "trig.h"
 #include "ewram.h"
+#include "constants/battle.h"
+#include "constants/rgb.h"
 
 enum {
     ANIMDATA_ROT_IDX,
@@ -56,6 +56,8 @@ enum {
 #define MON_X 48
 #define MON_Y 80
 
+// The animation the Pokémon does during the feeding scene depends on their nature.
+// The below values are offsets into sMonPokeblockAnims of the animation data for that nature.
 #define ANIM_HARDY   0
 #define ANIM_LONELY  (ANIM_HARDY + 3)
 #define ANIM_BRAVE   (ANIM_LONELY + 1)
@@ -92,27 +94,26 @@ struct PokeblockFeedAnim
     s16 monY;
 };
 
-// this file's functions
 static void HandleInitBackgrounds(void);
-static void CalculateMonAnimLength(void);
-static void UpdateMonAnim(void);
-static u8 CreatePokeblockCaseSpriteForFeeding(void);
-static u8 CreatePokeblockSprite(void);
-static u8 CreateMonSprite(struct Pokemon* mon);
-static bool8 LoadMonAndSceneGfx(struct Pokemon* mon);
 static void LaunchPokeblockFeedTask(u8);
+static void SetPokeblockSpritePal(u8);
+static void CalculateMonAnimLength(void);
+static void DoPokeblockCaseThrowEffect(u8, bool8);
 static void StartMonJumpForPokeblock(u8);
-static void SpriteCB_MonJumpForPokeblock(struct Sprite* sprite);
 static void Task_PrintAtePokeblockMessage(u8 taskId);
 static void Task_FadeOutPokeblockFeed(u8 taskId);
-static void SetPokeblockSpritePal(u8);
-static void DoPokeblockCaseThrowEffect(u8, bool8);
-static bool8 InitMonAnimStage(void);
-static bool8 DoMonAnimStep(void);
-static bool8 FreeMonSpriteOamMatrix(void);
+static void UpdateMonAnim(void);
+static void SpriteCB_MonJumpForPokeblock(struct Sprite *sprite);
 static void CalculateMonAnimMovement(void);
-static void SpriteCB_ThrownPokeblock(struct Sprite* sprite);
 static void CalculateMonAnimMovementEnd(void);
+static bool8 InitMonAnimStage(void);
+static bool8 FreeMonSpriteOamMatrix(void);
+static bool8 DoMonAnimStep(void);
+static bool8 LoadMonAndSceneGfx(struct Pokemon *mon);
+static u8 CreatePokeblockSprite(void);
+static u8 CreatePokeblockCaseSpriteForFeeding(void);
+static u8 CreateMonSprite(struct Pokemon *mon);
+static void SpriteCB_ThrownPokeblock(struct Sprite *sprite);
 
 // EWRAM
 EWRAM_DATA static struct CompressedSpritePalette sPokeblockSpritePal = {0};
@@ -162,6 +163,20 @@ static const u8 sNatureToMonPokeblockAnim[NUM_NATURES][2] =
     [NATURE_QUIRKY]  = { ANIM_QUIRKY,  AFFINE_NONE },
 };
 
+// Data for the animation the Pokémon does while readying to jump for the Pokéblock
+// Each nature can have up to 8 anim 'stages' it progresses through, and each stage has its own array of data.
+// The elements in each array correspond in order to the following:
+// - ANIMDATA_ROT_IDX      : Index into sin/cos table for circular movement
+// - ANIMDATA_ROT_SPEED    : Circular movement speed
+// - ANIMDATA_SIN_AMPLITUDE: How far on the x to move
+// - ANIMDATA_COS_AMPLITUDE: How far on the y to move
+// - ANIMDATA_TIME         : How long in frames this part of the animation takes
+// - ANIMDATA_ROT_ACCEL    : Its absolute value is added to the cosine amplitude each frame
+// - ANIMDATA_TARGET_X     : Target x coord offset from start position
+// - ANIMDATA_TARGET_Y     : Target y coord offset from start position
+// - ANIMDATA_APPR_TIME    : Frame at which to start approaching the target position
+// - ANIMDATA_IS_LAST      : TRUE if it's the last anim stage for this nature, FALSE otherwise
+//
 static const s16 sMonPokeblockAnims[][NUM_ANIMDATA] =
 {
     [ANIM_HARDY] =
@@ -407,6 +422,7 @@ static const union AffineAnimCmd *const sAffineAnims_Mon[] =
     sAffineAnim_Mon_None, // ? Extra for some reason
 };
 
+// - 1 excludes PBLOCK_CLR_NONE
 static const u32 *const sPokeblocksPals[] =
 {
     [PBLOCK_CLR_RED - 1]       = gPokeblockRed_Pal,
@@ -655,7 +671,7 @@ static void HandleInitBackgrounds(void)
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
 }
 
-static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
+static bool8 LoadMonAndSceneGfx(struct Pokemon *mon)
 {
     u16 species;
     u32 personality, trainerId;
@@ -663,13 +679,14 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon* mon)
     switch (ePokeblockGfxState)
     {
     case 0:
+        // Load mon gfx
         species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
         personality = GetMonData(mon, MON_DATA_PERSONALITY);
         HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)EWRAM_START, gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], species, personality);
         ePokeblockGfxState++;
         break;
     case 1:
-
+        // Load mon palette
         species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
         personality = GetMonData(mon, MON_DATA_PERSONALITY);
         trainerId = GetMonData(mon, MON_DATA_OT_ID);
@@ -718,6 +735,7 @@ static void SetPokeblockSpritePal(u8 pokeblockCaseId)
     sPokeblockSpritePal.tag = TAG_POKEBLOCK;
 }
 
+// defines for task data fields
 #define tState            data[0]
 #define tHorizontalThrow  data[1]
 
@@ -775,8 +793,8 @@ static void Task_WaitForAtePokeblockMessage(u8 taskId)
 
 static void Task_PrintAtePokeblockMessage(u8 taskId)
 {
-    struct Pokemon* mon = &gPlayerParty[gPokeblockMonId];
-    struct Pokeblock* pokeblock = &gSaveBlock1.pokeblocks[gSpecialVar_ItemId];
+    struct Pokemon *mon = &gPlayerParty[gPokeblockMonId];
+    struct Pokeblock *pokeblock = &gSaveBlock1.pokeblocks[gSpecialVar_ItemId];
 
     gPokeblockGain = PokeblockGetGain(GetNature(mon), pokeblock);
     GetMonNickname(mon, gStringVar1);
@@ -812,11 +830,12 @@ static void Task_FadeOutPokeblockFeed(u8 taskId)
 #undef tState
 #undef tHorizontalThrow
 
+// Sprite data for Pokéblock and Pokémon
 #define sSpeed   data[0]
 #define sAccel   data[1]
 #define sSpecies data[2]
 
-static u8 CreateMonSprite(struct Pokemon* mon)
+static u8 CreateMonSprite(struct Pokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
     u8 spriteId = CreateSprite(&gMultiuseSpriteTemplate, MON_X, MON_Y, 2);
@@ -846,13 +865,16 @@ static void StartMonJumpForPokeblock(u8 spriteId)
     gSprites[spriteId].callback = SpriteCB_MonJumpForPokeblock;
 }
 
-static void SpriteCB_MonJumpForPokeblock(struct Sprite* sprite)
+static void SpriteCB_MonJumpForPokeblock(struct Sprite *sprite)
 {
     sprite->x += 4;
     sprite->y += sprite->sSpeed;
     sprite->sSpeed += sprite->sAccel;
+
+    // Play cry at jump peak
     if (sprite->sSpeed == 0)
         PlayCry_Normal(sprite->sSpecies, 0);
+
     if (sprite->sSpeed == 9)
         sprite->callback = SpriteCallbackDummy;
 }
@@ -871,10 +893,12 @@ static void DoPokeblockCaseThrowEffect(u8 spriteId, bool8 horizontalThrow)
 {
     FreeOamMatrix(gSprites[spriteId].oam.matrixNum);
     gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+
     if (!horizontalThrow)
-        gSprites[spriteId].affineAnims = sAffineAnims_PokeblockCase_ThrowFromVertical;
+        gSprites[spriteId].affineAnims = sAffineAnims_PokeblockCase_ThrowFromVertical; // Never used, horizontalThrow always TRUE
     else
         gSprites[spriteId].affineAnims = sAffineAnims_PokeblockCase_ThrowFromHorizontal;
+
     InitSpriteAffineAnim(&gSprites[spriteId]);
 }
 
@@ -886,7 +910,7 @@ static u8 CreatePokeblockSprite(void)
     return spriteId;
 }
 
-static void SpriteCB_ThrownPokeblock(struct Sprite* sprite)
+static void SpriteCB_ThrownPokeblock(struct Sprite *sprite)
 {
     sprite->x -= 4;
     sprite->y += sprite->sSpeed;
@@ -905,6 +929,8 @@ static void CalculateMonAnimLength(void)
 
     gPokeblockFeedMonAnimLength = 1;
     animId = sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][0];
+
+    // Add up the time each stage of the animation will take
     for (i = 0; i < 8; i++, animId++)
     {
         gPokeblockFeedMonAnimLength += sMonPokeblockAnims[animId][ANIMDATA_TIME];
@@ -929,6 +955,7 @@ static void UpdateMonAnim(void)
         InitMonAnimStage();
         if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != AFFINE_NONE)
         {
+            // Initialize affine anim
             gPokeblockFeedMonSpritePtr->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
             gPokeblockFeedMonSpritePtr->oam.matrixNum = 0;
             gPokeblockFeedMonSpritePtr->affineAnims = sAffineAnims_Mon;
@@ -938,7 +965,8 @@ static void UpdateMonAnim(void)
     case 50:
         if (sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] != AFFINE_NONE)
         {
-            if (!gPokeblockMonNotFlipped)
+            // Start affine anim
+            if (!gPokeblockMonNotFlipped) // double negation, so mon's sprite is flipped
                 StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1] + NUM_MON_AFFINES);
             else
                 StartSpriteAffineAnim(gPokeblockFeedMonSpritePtr, sNatureToMonPokeblockAnim[gPokeblockFeedMonNature][1]);
@@ -950,12 +978,14 @@ static void UpdateMonAnim(void)
         {
             if (!gPokeblockFeedAnimData.animData[ANIMDATA_IS_LAST])
             {
+                // Continue to next stage of animation
                 gPokeblockFeedMonAnimId++;
                 InitMonAnimStage();
                 gPokeblockFeedMonAnimRunState = 60;
             }
             else
             {
+                // End animation
                 FreeOamMatrix(gPokeblockFeedMonSpritePtr->oam.matrixNum);
                 gPokeblockFeedMonAnimRunState = 70;
             }
@@ -974,6 +1004,7 @@ static void UpdateMonAnim(void)
 static bool8 InitMonAnimStage(void)
 {
     u8 i;
+
     for (i = 0; i < NUM_ANIMDATA; i++)
         gPokeblockFeedAnimData.animData[i] = sMonPokeblockAnims[gPokeblockFeedMonAnimId][i];
     if (gPokeblockFeedAnimData.animData[ANIMDATA_TIME] == 0)
@@ -985,21 +1016,26 @@ static bool8 InitMonAnimStage(void)
         gPokeblockFeedAnimData.maxAnimStageTime = gPokeblockFeedAnimData.animData[ANIMDATA_TIME];
         gPokeblockFeedAnimData.monX = gPokeblockFeedMonSpritePtr->x2;
         gPokeblockFeedAnimData.monY = gPokeblockFeedMonSpritePtr->y2;
+
+        // Calculate the positions to move to during the animation
+        // The time is counted down during this, so reset it afterwards
         CalculateMonAnimMovement();
         gPokeblockFeedAnimData.animData[ANIMDATA_TIME] = gPokeblockFeedAnimData.maxAnimStageTime;
         CalculateMonAnimMovementEnd();
-        gPokeblockFeedAnimData.animData[ANIMDATA_TIME] = gPokeblockFeedAnimData.maxAnimStageTime;
+        gPokeblockFeedAnimData.animData[ANIMDATA_TIME] = gPokeblockFeedAnimData.maxAnimStageTime; // Redundant
         return FALSE;
     }
 }
 
 static bool8 DoMonAnimStep(void)
 {
+    // Update mon's position
     u16 time = gPokeblockFeedAnimData.maxAnimStageTime - gPokeblockFeedAnimData.animData[ANIMDATA_TIME];
-
     gPokeblockFeedMonSpritePtr->x2 = ePokeblockFeedMonAnimX[time];
     gPokeblockFeedMonSpritePtr->y2 = ePokeblockFeedMonAnimY[time];
 
+    // Count down time remaining in this stage
+    // Return TRUE if this stage is complete
     if (--gPokeblockFeedAnimData.animData[ANIMDATA_TIME] == 0)
         return TRUE;
     else
@@ -1038,6 +1074,7 @@ static void CalculateMonAnimMovement(void)
     bool8 negative = FALSE;
     s16 x = gPokeblockFeedAnimData.monX - gPokeblockFeedAnimData.monInitX;
     s16 y = gPokeblockFeedAnimData.monY - gPokeblockFeedAnimData.monInitY;
+
     while (1)
     {
         u16 amplitude;
@@ -1058,13 +1095,17 @@ static void CalculateMonAnimMovement(void)
 
         if (!negative)
         {
-            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] + amplitude / 256) + x;
-            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] + amplitude / 256) + y;
+            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX],
+                                               gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] + amplitude / 0x100) + x;
+            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX],
+                                               gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] + amplitude / 0x100) + y;
         }
         else
         {
-            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] - amplitude / 256) + x;
-            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX], gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] - amplitude / 256) + y;
+            ePokeblockFeedMonAnimX[time] = Sin(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX],
+                                               gPokeblockFeedAnimData.animData[ANIMDATA_SIN_AMPLITUDE] - amplitude / 0x100) + x;
+            ePokeblockFeedMonAnimY[time] = Cos(gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX],
+                                               gPokeblockFeedAnimData.animData[ANIMDATA_COS_AMPLITUDE] - amplitude / 0x100) + y;
         }
 
         gPokeblockFeedAnimData.animData[ANIMDATA_ROT_IDX] += gPokeblockFeedAnimData.animData[ANIMDATA_ROT_SPEED];
