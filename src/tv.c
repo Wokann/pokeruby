@@ -2276,61 +2276,63 @@ static void DeactivateShowsWithUnseenSpecies(void)
     {
         switch (gSaveBlock1.tvShows[i].common.kind)
         {
-            case TVSHOW_OFF_AIR:
-            case TVSHOW_RECENT_HAPPENINGS:
-            case TVSHOW_SMART_SHOPPER:
-            case TVSHOW_MASS_OUTBREAK:
-                break;
-            case TVSHOW_FAN_CLUB_LETTER:
-                species = (&gSaveBlock1.tvShows[i])->fanclubLetter.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
-                species = (&gSaveBlock1.tvShows[i])->fanclubOpinions.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_DUMMY:
-                species = (&gSaveBlock1.tvShows[i])->dummy.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_NAME_RATER_SHOW:
-                species = (&gSaveBlock1.tvShows[i])->nameRaterShow.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                species = (&gSaveBlock1.tvShows[i])->nameRaterShow.randomSpecies;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
-                species = (&gSaveBlock1.tvShows[i])->bravoTrainer.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
-                species = (&gSaveBlock1.tvShows[i])->bravoTrainerTower.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                species = (&gSaveBlock1.tvShows[i])->bravoTrainerTower.defeatedSpecies;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_POKEMON_TODAY_CAUGHT:
-                species = (&gSaveBlock1.tvShows[i])->pokemonToday.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_POKEMON_TODAY_FAILED:
-                species = (&gSaveBlock1.tvShows[i])->pokemonTodayFailed.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                species = (&gSaveBlock1.tvShows[i])->pokemonTodayFailed.species2;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_FISHING_ADVICE:
-                species = (&gSaveBlock1.tvShows[i])->pokemonAngler.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            case TVSHOW_WORLD_OF_MASTERS:
-                species = (&gSaveBlock1.tvShows[i])->worldOfMasters.species;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                species = (&gSaveBlock1.tvShows[i])->worldOfMasters.caughtPoke;
-                DeactivateShowIfNotSeenSpecies(species, i);
-                break;
-            default:
-                DeactivateShow(i);
+        case TVSHOW_FAN_CLUB_LETTER:
+            species = (&gSaveBlock1.tvShows[i])->fanclubLetter.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
+            species = (&gSaveBlock1.tvShows[i])->fanclubOpinions.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_DUMMY:
+            species = (&gSaveBlock1.tvShows[i])->dummy.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_NAME_RATER_SHOW:
+            species = (&gSaveBlock1.tvShows[i])->nameRaterShow.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            species = (&gSaveBlock1.tvShows[i])->nameRaterShow.randomSpecies;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
+            species = (&gSaveBlock1.tvShows[i])->bravoTrainer.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
+            species = (&gSaveBlock1.tvShows[i])->bravoTrainerTower.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            species = (&gSaveBlock1.tvShows[i])->bravoTrainerTower.defeatedSpecies;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_POKEMON_TODAY_CAUGHT:
+            species = (&gSaveBlock1.tvShows[i])->pokemonToday.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_POKEMON_TODAY_FAILED:
+            species = (&gSaveBlock1.tvShows[i])->pokemonTodayFailed.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            species = (&gSaveBlock1.tvShows[i])->pokemonTodayFailed.species2;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_FISHING_ADVICE:
+            species = (&gSaveBlock1.tvShows[i])->pokemonAngler.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        case TVSHOW_WORLD_OF_MASTERS:
+            species = (&gSaveBlock1.tvShows[i])->worldOfMasters.species;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            species = (&gSaveBlock1.tvShows[i])->worldOfMasters.caughtPoke;
+            DeactivateShowIfNotSeenSpecies(species, i);
+            break;
+        // Shows exempt from the seen-species check
+        case TVSHOW_OFF_AIR:
+        case TVSHOW_RECENT_HAPPENINGS:
+        case TVSHOW_SMART_SHOPPER:
+        case TVSHOW_MASS_OUTBREAK:
+            break;
+        default:
+            DeactivateShow(i);
+            break;
         }
     }
 }
