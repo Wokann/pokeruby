@@ -242,9 +242,9 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     InitMenuWindow((struct WindowTemplate *)&gMenuTextWindowTemplate);
 
     if (returningFromOptionsMenu)
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
     else
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_WHITEALPHA);
 
     REG_WIN0H = 0;
     REG_WIN0V = 0;
@@ -770,7 +770,7 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowBirch;
     gTasks[taskId].tPlayerSpriteId = SPRITE_NONE;
     gTasks[taskId].data[3] = 0xFF;
-    gTasks[taskId].tTimer = 216;  //Wait 3.6 seconds (216 frames) before starting speech
+    gTasks[taskId].tTimer = 0xD8;  //Wait 3.6 seconds (216 frames) before starting speech
 
     PlayBGM(MUS_ROUTE122);
 }

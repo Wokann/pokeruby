@@ -1217,7 +1217,7 @@ static void CB2_LoadRoulette(void)
         REG_IME       = temp_IME;
         REG_DISPSTAT |= DISPSTAT_VBLANK_INTR;
         SetVBlankCallback(VBlankCB_Roulette);
-        BeginHardwarePaletteFade(255, 0, 16, 0 , 1);
+        BeginHardwarePaletteFade(0xFF, 0, 16, 0, 1);
         taskId = sRoulette->playTaskId = CreateTask(Task_StartPlaying, 0);
         gTasks[taskId].tBallNum = BALLS_PER_ROUND;
         gTasks[taskId].tCoins = gSaveBlock1.coins;

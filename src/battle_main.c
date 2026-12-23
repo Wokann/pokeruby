@@ -1219,7 +1219,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 
 void HBlankCB_Battle(void)
 {
-    if (REG_VCOUNT < DISPLAY_HEIGHT && REG_VCOUNT >= 0x6F )
+    if (REG_VCOUNT < DISPLAY_HEIGHT && REG_VCOUNT >= 111)
         REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(24) | BGCNT_TXT256x512;
 }
 
@@ -3333,14 +3333,14 @@ void DoBounceEffect(u8 battler, u8 which, s8 delta, s8 amplitude)
         bouncerSpriteId = gHealthboxSpriteIds[battler];
         gBattleHealthBoxInfo[battler].healthboxBounceSpriteId = invisibleSpriteId;
         gBattleHealthBoxInfo[battler].healthboxIsBouncing = TRUE;
-        gSprites[invisibleSpriteId].sSinIndex = 0x80;
+        gSprites[invisibleSpriteId].sSinIndex = 128; // 0
     }
     else
     {
         bouncerSpriteId = gBattlerSpriteIds[battler];
         gBattleHealthBoxInfo[battler].battlerBounceSpriteId = invisibleSpriteId;
         gBattleHealthBoxInfo[battler].battlerIsBouncing = TRUE;
-        gSprites[invisibleSpriteId].sSinIndex = 0xC0;
+        gSprites[invisibleSpriteId].sSinIndex = 192; // -1
     }
     gSprites[invisibleSpriteId].sDelta = delta;
     gSprites[invisibleSpriteId].sAmplitude = amplitude;
