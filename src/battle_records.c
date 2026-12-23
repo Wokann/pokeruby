@@ -1,16 +1,15 @@
 #include "global.h"
 #include "battle_records.h"
-#include "battle_tower.h"
+#include "link.h"
 #include "battle.h"
+#include "battle_tower.h"
+#include "overworld.h"
+#include "strings.h"
+#include "string_util.h"
+#include "trainer_card.h"
+#include "menu.h"
 #include "constants/battle_tower.h"
 #include "constants/game_stat.h"
-#include "link.h"
-#include "menu.h"
-#include "overworld.h"
-#include "string_util.h"
-
-#include "strings.h"
-#include "trainer_card.h"
 
 struct DebugLinkBattleRecord
 {
@@ -88,14 +87,14 @@ static void SortLinkBattleRecords(struct LinkBattleRecord *records)
     {
         for (j = i - 1; j >= 0; j--)
         {
-            s32 totalBattlesI = GetLinkBattleRecordTotalBattles(records + i);
-            s32 totalBattlesJ = GetLinkBattleRecordTotalBattles(records + j);
+            s32 totalBattlesI = GetLinkBattleRecordTotalBattles(&records[i]);
+            s32 totalBattlesJ = GetLinkBattleRecordTotalBattles(&records[j]);
 
             if (totalBattlesI > totalBattlesJ)
             {
-                struct LinkBattleRecord temp = *(records + i);
-                *(records + i) = *(records + j);
-                *(records + j) = temp;
+                struct LinkBattleRecord temp = records[i];
+                records[i] = records[j];
+                records[j] = temp;
             }
         }
     }
@@ -149,13 +148,14 @@ static void UpdateLinkBattleGameStats(s32 battleOutcome)
 static void UpdateLinkBattleRecords(struct LinkBattleRecord *records, const u8 *name, u16 trainerId, s32 battleOutcome, u8 language)
 {
     s32 index;
+
     UpdateLinkBattleGameStats(battleOutcome);
     SortLinkBattleRecords(records);
     index = FindLinkBattleRecord(records, name, trainerId);
     if (index == LINK_B_RECORDS_COUNT)
     {
         index = LINK_B_RECORDS_COUNT - 1;
-        ClearLinkBattleRecord(records + index);
+        ClearLinkBattleRecord(&records[index]);
         if (language == LANGUAGE_JAPANESE)
         {
             records[index].name[0] = EXT_CTRL_CODE_BEGIN;
@@ -169,11 +169,11 @@ static void UpdateLinkBattleRecords(struct LinkBattleRecord *records, const u8 *
 
         // needed block to match
         {
-            struct LinkBattleRecord *record = records + index;
+            struct LinkBattleRecord *record = &records[index];
             record->trainerId = trainerId;
         }
     }
-    UpdateLinkBattleRecord(records + index, battleOutcome);
+    UpdateLinkBattleRecord(&records[index], battleOutcome);
     SortLinkBattleRecords(records);
 }
 
@@ -254,8 +254,9 @@ static void PrintLinkBattleWinsLossesDraws(struct LinkBattleRecord *records)
 
 static void PrintLinkBattleRecord(struct LinkBattleRecord *record, u8 y)
 {
-    if (!record->wins && !record->losses && !record->draws)
+    if (record->wins == 0 && record->losses == 0 && record->draws == 0)
     {
+        // empty slot
         u8 buffer[16];
         buffer[0] = EXT_CTRL_CODE_BEGIN;
         buffer[1] = EXT_CTRL_CODE_MIN_LETTER_SPACING;
@@ -290,6 +291,7 @@ static void PrintLinkBattleRecord(struct LinkBattleRecord *record, u8 y)
 void ShowLinkBattleRecords(void)
 {
     s32 i;
+
     Menu_DrawStdWindowFrame(1, 0, 28, 18);
     MenuPrint_Centered(gText_PlayersBattleResults, 0, 1, 240);
 
@@ -355,9 +357,9 @@ static u16 TowerGetWinStreak(u8 lvlMode)
 {
     u16 winStreak = gSaveBlock2.battleTower.currentWinStreaks[lvlMode];
     if (winStreak > MAX_STREAK)
-        winStreak = MAX_STREAK;
-
-    return winStreak;
+        return MAX_STREAK;
+    else
+        return winStreak;
 }
 
 static void TowerPrintPrevOrCurrentStreak(u8 lvlMode, u8 left, u8 top)
