@@ -4522,7 +4522,7 @@ static void Cmd_jumpifcantswitch(void)
     }
 }
 
-void ChooseMonToSendOut(u8 slotId)
+static void ChooseMonToSendOut(u8 slotId)
 {
     gSharedMem[BSTRUCT_OFF(battlerPartyIndexes) + gActiveBattler] = gBattlerPartyIndexes[gActiveBattler];
     BtlController_EmitChoosePokemon(B_COMM_TO_CONTROLLER, PARTY_ACTION_SEND_OUT, slotId, ABILITY_NONE, gBattleStruct->battlerPartyOrders[gActiveBattler]);

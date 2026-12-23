@@ -96,24 +96,24 @@ static void SpriteCB_DebugBattleTransition(struct Sprite *sprite);
 void SpriteCB_DebugBattleTransition_Main(struct Sprite *sprite);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 static void BattleMainCB1(void);
-void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
-void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
-void SpriteCB_Flicker(struct Sprite *sprite);
-void SpriteCB_AnimFaintOpponent(struct Sprite *sprite);
+static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
+static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
+static void SpriteCB_Flicker(struct Sprite *sprite);
+static void SpriteCB_AnimFaintOpponent(struct Sprite *sprite);
 static void SpriteCB_BlinkVisible(struct Sprite *sprite);
 static void SpriteCB_Idle(struct Sprite *sprite);
 static void SpriteCB_BattleSpriteSlideLeft(struct Sprite *sprite);
 static void TurnValuesCleanUp(bool8 partialCleanup);
-void SpriteCB_BounceEffect(struct Sprite *sprite);
+static void SpriteCB_BounceEffect(struct Sprite *sprite);
 static void BattleStartClearSetData(void);
 static void BattleIntroGetMonsData(void);
 static void BattleIntroPrepareBackgroundSlide(void);
-void BattleIntroDrawPartySummaryScreens(void);
-void BattleIntroPrintTrainerWantsToBattle(void);
-void BattleIntroPrintWildMonAttacked(void);
+static void BattleIntroDrawPartySummaryScreens(void);
+static void BattleIntroPrintTrainerWantsToBattle(void);
+static void BattleIntroPrintWildMonAttacked(void);
 static void BattleIntroPrintPlayerSendsOut(void);
 static void RunTurnActionsFunctions(void);
-void SetActionsAndBattlersTurnOrder(void);
+static void SetActionsAndBattlersTurnOrder(void);
 static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
 static void FreeResetData_ReturnToOvOrDoEvolutions(void);
 static void ReturnFromBattleToOverworld(void);
@@ -1280,7 +1280,7 @@ void SpriteCB_VsLetterInit(struct Sprite *sprite)
     PlaySE(SE_MUGSHOT);
 }
 
-void BufferPartyVsScreenHealth_AtEnd(u8 taskId)
+static void BufferPartyVsScreenHealth_AtEnd(u8 taskId)
 {
     struct Pokemon *party1 = NULL;
     struct Pokemon *party2 = NULL;
@@ -3102,7 +3102,7 @@ void SpriteCB_WildMon(struct Sprite *sprite)
     BeginNormalPaletteFade(0x20000, 0, 10, 10, RGB(15, 15, 15));
 }
 
-void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
+static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
 {
     if ((gIntroSlideFlags & 1) == 0)
     {
@@ -3115,7 +3115,7 @@ void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
     }
 }
 
-void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite)
+static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite)
 {
     if (sprite->animEnded)
     {
@@ -3142,7 +3142,7 @@ void SpriteCB_InitFlicker(struct Sprite *sprite)
     sprite->callback = SpriteCB_Flicker;
 }
 
-void SpriteCB_Flicker(struct Sprite *sprite)
+static void SpriteCB_Flicker(struct Sprite *sprite)
 {
     sprite->sDelay--;
     if (sprite->sDelay == 0)
@@ -3208,7 +3208,7 @@ void SpriteCB_FaintOpponentMon(struct Sprite *sprite)
     sprite->callback = SpriteCB_AnimFaintOpponent;
 }
 
-void SpriteCB_AnimFaintOpponent(struct Sprite *sprite)
+static void SpriteCB_AnimFaintOpponent(struct Sprite *sprite)
 {
     s32 i;
 
@@ -3371,7 +3371,7 @@ void EndBounceEffect(u8 battler, u8 which)
     gSprites[bouncerSpriteId].y2 = 0;
 }
 
-void SpriteCB_BounceEffect(struct Sprite *sprite)
+static void SpriteCB_BounceEffect(struct Sprite *sprite)
 {
     u8 bouncerSpriteId = sprite->sBouncerSpriteId;
     s32 index;
@@ -3859,7 +3859,7 @@ void BattleIntroDrawTrainersOrMonsSprites(void)
     }
 }
 
-void BattleIntroDrawPartySummaryScreens(void)
+static void BattleIntroDrawPartySummaryScreens(void)
 {
     s32 i;
 
@@ -3932,7 +3932,7 @@ void BattleIntroDrawPartySummaryScreens(void)
     }
 }
 
-void BattleIntroPrintTrainerWantsToBattle(void)
+static void BattleIntroPrintTrainerWantsToBattle(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -3942,7 +3942,7 @@ void BattleIntroPrintTrainerWantsToBattle(void)
     }
 }
 
-void BattleIntroPrintWildMonAttacked(void)
+static void BattleIntroPrintWildMonAttacked(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -4810,7 +4810,7 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     return strikesFirst;
 }
 
-void SetActionsAndBattlersTurnOrder(void)
+static void SetActionsAndBattlersTurnOrder(void)
 {
     s32 turnOrderId = 0;
     s32 i, j;
