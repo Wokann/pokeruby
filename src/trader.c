@@ -16,7 +16,7 @@
 #include "task.h"
 #include "trader.h"
 
-static const u8 * const sDefaultTraderNames[NUM_TRADER_ITEMS] =
+static const u8 *const sDefaultTraderNames[NUM_TRADER_ITEMS] =
 {
     gText_Tristan,
     gText_Philip,
@@ -127,13 +127,9 @@ void CreateAvailableDecorationsMenu(u8 taskId)
 void Task_BufferDecorSelectionAndCloseWindow(u8 taskId, u8 decorationId)
 {
     if (decorationId > NUM_DECORATIONS)
-    {
         gSpecialVar_0x8004 = 0xFFFF;
-    }
     else
-    {
         gSpecialVar_0x8004 = decorationId;
-    }
 
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 1, 12, 12);
