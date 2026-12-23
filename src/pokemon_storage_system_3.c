@@ -3000,9 +3000,9 @@ u8 HandleInput(void)
 {
     static const struct PokemonStorageSystemFunc inputFuncs[] =
     {
-        {InBoxInput_Normal, CURSOR_AREA_IN_BOX},
-        {HandleInput_InParty, CURSOR_AREA_IN_PARTY},
-        {HandleInput_OnBox, CURSOR_AREA_BOX_TITLE},
+        {InBoxInput_Normal,     CURSOR_AREA_IN_BOX},
+        {HandleInput_InParty,   CURSOR_AREA_IN_PARTY},
+        {HandleInput_OnBox,     CURSOR_AREA_BOX_TITLE},
         {HandleInput_OnButtons, CURSOR_AREA_BUTTONS},
         {}
     };

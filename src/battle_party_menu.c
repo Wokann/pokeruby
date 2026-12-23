@@ -140,7 +140,6 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
             }
         }
     }
-
     for (i = 0; i < (int)ARRAY_COUNT(gBattlePartyCurrentOrder); i++)
         partyBattleOrder[i] = (partyIds[0 + (i * 2)] << 4) | partyIds[1 + (i * 2)];
 }

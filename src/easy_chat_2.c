@@ -2348,7 +2348,6 @@ u8 *CopyEasyChatWordPadded(u8 *dest, u16 easyChatWord, u16 totalChars)
     str += 3;
 
     *str = EOS;
-
     return str;
 }
 
@@ -2857,5 +2856,6 @@ static u16 GetRandomUnlockedEasyChatPokemon(void)
         }
         species++;
     }
+
     return EC_EMPTY_WORD;
 }

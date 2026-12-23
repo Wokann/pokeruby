@@ -3826,18 +3826,17 @@ void InsertMonListItem(struct PokenavMonListItem *item)
 
     left = 0;
     right = gPokenavState->listCount;
-    insertionIdx = left + (right - left)/ 2;
+    insertionIdx = left + (right - left) / 2;
     while (right != insertionIdx)
     {
         if (item->data > gPokenavState->monData[insertionIdx].data)
             right = insertionIdx;
         else
             left = insertionIdx + 1;
-
         insertionIdx = left + (right - left) / 2;
     }
 
-    for ( right = gPokenavState->listCount; right > insertionIdx; right--)
+    for (right = gPokenavState->listCount; right > insertionIdx; right--)
     {
         gPokenavState->monData[right] = gPokenavState->monData[right - 1];
     }
