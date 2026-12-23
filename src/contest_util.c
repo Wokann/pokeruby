@@ -174,7 +174,7 @@ static void Task_LinkContest_WaitDisconnect(u8 taskId);
 static void SpriteCB_Confetti(struct Sprite *sprite);
 static void Task_ShowContestEntryMonPic(u8 taskId);
 
-static const u16 sResultsTextWindow_Gfx[] = INCGFX_U16("graphics/contest/results_screen/text_window.png", ".4bpp");
+static const u8 sResultsTextWindow_Gfx[] = INCGFX_U8("graphics/contest/results_screen/text_window.png", ".4bpp");
 static const u16 sMiscBlank_Pal[] = INCGFX_U16("graphics/interface/blank.pal", ".gbapal");
 
 static const struct OamData sOamData_ResultsTextWindow =
@@ -975,10 +975,10 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
     RenderTextHandleBold(eContestResultsTextWindowBuffer, gDisplayedStringBattle);
 
     dst = OBJ_VRAM0 + TILE_SIZE_4BPP * spriteTileNums[0];
-    CpuCopy32(&sResultsTextWindow_Gfx[0x0], dst, TILE_SIZE_4BPP);
-    CpuCopy32(&sResultsTextWindow_Gfx[0x40], dst + 0x100, TILE_SIZE_4BPP);
-    CpuCopy32(&sResultsTextWindow_Gfx[0x40], dst + 0x200, TILE_SIZE_4BPP);
-    CpuCopy32(&sResultsTextWindow_Gfx[0x20], dst + 0x300, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx, dst, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + 4 * TILE_SIZE_4BPP, dst + 0x100, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + 4 * TILE_SIZE_4BPP, dst + 0x200, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + 2 * TILE_SIZE_4BPP, dst + 0x300, TILE_SIZE_4BPP);
 
     width /= 8;
     for (i = 0; i <= width; i++)
@@ -995,16 +995,16 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
         if (i == width)
             break;
 
-        CpuCopy32(sResultsTextWindow_Gfx + 0x60, dst, TILE_SIZE_4BPP);
-        CpuCopy32((sResultsTextWindow_Gfx + 0x60) + 0x10, dst + 0x300, TILE_SIZE_4BPP);
+        CpuCopy32(sResultsTextWindow_Gfx + 6 * TILE_SIZE_4BPP, dst, TILE_SIZE_4BPP);
+        CpuCopy32(sResultsTextWindow_Gfx + 7 * TILE_SIZE_4BPP, dst + 0x300, TILE_SIZE_4BPP);
         CpuCopy32(i * 0x40 + eContestResultsTextWindowBuffer, dst + 0x100, TILE_SIZE_4BPP);
         CpuCopy32(i * 0x40 + eContestResultsTextWindowBuffer + 0x20, dst + 0x200, TILE_SIZE_4BPP);
     }
 
-    CpuCopy32(sResultsTextWindow_Gfx + 0x10, dst, TILE_SIZE_4BPP);
-    CpuCopy32((sResultsTextWindow_Gfx + 0x10) + 0x40, dst + 0x100, TILE_SIZE_4BPP);
-    CpuCopy32((sResultsTextWindow_Gfx + 0x10) + 0x40, dst + 0x200, TILE_SIZE_4BPP);
-    CpuCopy32((sResultsTextWindow_Gfx + 0x10) + 0x20, dst + 0x300, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + TILE_SIZE_4BPP, dst, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + 5 * TILE_SIZE_4BPP, dst + 0x100, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + 5 * TILE_SIZE_4BPP, dst + 0x200, TILE_SIZE_4BPP);
+    CpuCopy32(sResultsTextWindow_Gfx + 3 * TILE_SIZE_4BPP, dst + 0x300, TILE_SIZE_4BPP);
 }
 
 static void CreateResultsTextWindowSprites(void)
