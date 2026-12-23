@@ -3311,19 +3311,19 @@ static const struct OamData sOam_Ball =
 const struct SpriteFrameImage gRouletteBallImages[] =
 {
     {
-        .data = (void *)eRouletteBallGfx + 0,
+        .data = (void *)eRouletteBallGfx + TILE_OFFSET_4BPP(0),
         .size = 4 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteBallGfx + 128,
+        .data = (void *)eRouletteBallGfx + TILE_OFFSET_4BPP(4),
         .size = 4 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteBallGfx + 0x100,
+        .data = (void *)eRouletteBallGfx + TILE_OFFSET_4BPP(8),
         .size = 4 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteBallGfx + 0x180,
+        .data = (void *)eRouletteBallGfx + TILE_OFFSET_4BPP(12),
         .size = 4 * TILE_SIZE_4BPP,
     }
 };
@@ -3471,31 +3471,31 @@ static const struct OamData sOam_Taillow =
 const struct SpriteFrameImage gRouletteShroomishTaillowImages[] =
 {
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(0),
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0x200,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(16),
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0x400,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(32),
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0x600,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(48),
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0x800,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(64),
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0xa00,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(80),
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)eRouletteShroomishTaillowGfx + 0xc00,
+        .data = (void *)eRouletteShroomishTaillowGfx + TILE_OFFSET_4BPP(96),
         .size = 16 * TILE_SIZE_4BPP,
     }
 };
@@ -3619,7 +3619,7 @@ static const struct OamData sOam_TaillowShadow =
 const struct SpriteFrameImage gRouletteShroomishBallShadowImages[] =
 {
     {
-        .data = (void *)eRouletteShadowGfx + 0,
+        .data = (void *)eRouletteShadowGfx + TILE_OFFSET_4BPP(0),
         .size = 4 * TILE_SIZE_4BPP,
     }
 };
@@ -3627,7 +3627,7 @@ const struct SpriteFrameImage gRouletteShroomishBallShadowImages[] =
 const struct SpriteFrameImage gRouletteUnstickMonShadowImages[] =
 {
     {
-        .data = (void *)eRouletteShadowGfx + 128,
+        .data = (void *)eRouletteShadowGfx + TILE_OFFSET_4BPP(4),
         .size = 8 * TILE_SIZE_4BPP,
     }
 };
