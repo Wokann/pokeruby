@@ -428,6 +428,7 @@ static u8 Sound_ProcessInput(u8 selection)
         selection ^= 1;
         SetPokemonCryStereo(selection);
     }
+
     return selection;
 }
 

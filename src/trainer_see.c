@@ -229,6 +229,7 @@ static u8 GetTrainerApproachDistance(struct ObjectEvent *trainerObj)
                 return approachDistance;
         }
     }
+
     return 0;
 }
 

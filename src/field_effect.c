@@ -86,6 +86,7 @@ static void RideUpEscalatorOut(struct Task *task);
 static void RideDownEscalatorOut(struct Task *task);
 static void FadeOutAtEndOfEscalator(void);
 static void WarpAtEndOfEscalator(void);
+
 static void FieldCallback_EscalatorWarpIn(void);
 static void Task_EscalatorWarpIn(u8 taskId);
 static bool8 EscalatorWarpIn_Init(struct Task *task);
@@ -208,6 +209,7 @@ extern u8 *gFieldEffectScriptPointers[];
 
 static const u32 sNewGameBirch_Gfx[] = INCGFX_U32("graphics/birch_speech/birch.png", ".4bpp");
 static const u16 sNewGameBirch_Pal[16] = INCGFX_U16("graphics/birch_speech/birch.png", ".gbapal");
+
 static const u32 sPokeballGlow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/pokeball_glow.png", ".4bpp");
 static const u16 sPokeballGlow_Pal[16] = INCGFX_U16("graphics/field_effects/palettes/pokeball_glow.pal", ".gbapal");
 static const u32 sPokecenterMonitor0_Gfx[] = INCGFX_U32("graphics/field_effects/pics/pokecenter_monitor/0.png", ".4bpp");
@@ -488,7 +490,6 @@ static const struct SpriteTemplate sSpriteTemplate_PokeballGlow =
     .callback = SpriteCB_PokeballGlow
 };
 
-
 static const struct SpriteTemplate sSpriteTemplate_PokecenterMonitor =
 {
     .tileTag = TAG_NONE,
@@ -500,7 +501,6 @@ static const struct SpriteTemplate sSpriteTemplate_PokecenterMonitor =
     .callback = SpriteCB_PokecenterMonitor
 };
 
-
 static const struct SpriteTemplate sSpriteTemplate_HofMonitorBig =
 {
     .tileTag = TAG_NONE,
@@ -511,7 +511,6 @@ static const struct SpriteTemplate sSpriteTemplate_HofMonitorBig =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_HallOfFameMonitor
 };
-
 
 static const struct SpriteTemplate sSpriteTemplate_HofMonitorSmall =
 {
@@ -946,7 +945,6 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
     gPlttBufferFaded[i] = color;
 }
 
-
 // Task data for Task_PokecenterHeal and Task_HallOfFameRecord
 #define tState           data[0]
 #define tNumMons         data[1]
@@ -1025,7 +1023,6 @@ static void PokecenterHealEffect_WaitForSoundAndEnd(struct Task *task)
     }
 }
 
-
 bool8 FldEff_HallOfFameRecord(void)
 {
     u8 nPokemon;
@@ -1085,7 +1082,6 @@ static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
         DestroyTask(FindTaskIdByFunc(Task_HallOfFameRecord));
     }
 }
-
 
 static u8 CreateGlowingPokeballsEffect(s16 numMons, s16 x, s16 y, bool16 playHealSe)
 {
@@ -1283,7 +1279,6 @@ static void SpriteCB_HallOfFameMonitor(struct Sprite *sprite)
     }
 }
 
-
 #undef tState
 #undef tNumMons
 #undef tFirstBallX
@@ -1383,6 +1378,7 @@ static void Task_FlyIntoMap(u8 taskId)
 #define tTotalFall  data[2]
 #define tSetTrigger data[3]
 #define tSubsprMode data[4]
+
 #define tVertShake  data[1] // re-used
 #define tNumShakes  data[2]
 
@@ -1519,6 +1515,7 @@ static bool8 FallWarpEffect_End(struct Task *task)
 #undef tSubsprMode
 #undef tVertShake
 #undef tNumShakes
+
 #define tState   data[0]
 #define tGoingUp data[1]
 
@@ -1758,7 +1755,6 @@ static bool8 EscalatorWarpIn_Up_Ride(struct Task *task)
     return FALSE;
 }
 
-
 static bool8 EscalatorWarpIn_WaitForMovement(struct Task *task)
 {
     if (IsEscalatorMoving())
@@ -1784,8 +1780,8 @@ static bool8 EscalatorWarpIn_End(struct Task *task)
     return FALSE;
 }
 
-
 #undef tState
+
 #define tState data[0]
 #define tMonId data[1]
 
@@ -1860,7 +1856,6 @@ static bool8 WaterfallFieldEffect_ContinueRideOrEnd(struct Task *task, struct Ob
     return FALSE;
 }
 
-
 #undef tState
 #undef tMonId
 
@@ -1909,7 +1904,6 @@ static bool8 DiveFieldEffect_TryWarp(struct Task *task)
     }
     return FALSE;
 }
-
 
 void StartLavaridgeGymB1FWarp(u8 priority)
 {
@@ -2025,7 +2019,6 @@ static bool8 LavaridgeGymB1FWarpEffect_Warp(struct Task *task, struct ObjectEven
     return FALSE;
 }
 
-
 static void FieldCB_LavaridgeGymB1FWarpExit(void)
 {
     Overworld_PlaySpecialMapMusic();
@@ -2107,7 +2100,6 @@ void SpriteCB_AshLaunch(struct Sprite *sprite)
         FieldEffectStop(sprite, FLDEFF_ASH_LAUNCH);
 }
 
-
 void StartLavaridgeGym1FWarp(u8 priority)
 {
     CreateTask(Task_LavaridgeGym1FWarp, priority);
@@ -2171,7 +2163,6 @@ static bool8 LavaridgeGym1FWarpEffect_FadeOut(struct Task *task, struct ObjectEv
     }
     return FALSE;
 }
-
 
 static bool8 LavaridgeGym1FWarpEffect_Warp(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
@@ -2263,7 +2254,6 @@ static void (*const sEscapeRopeWarpInEffectFuncs[])(struct Task *) = {
     EscapeRopeWarpInEffect_Spin
 };
 
-
 static void FieldCallback_EscapeRopeWarpIn(void)
 {
     Overworld_PlaySpecialMapMusic();
@@ -2315,12 +2305,12 @@ static void EscapeRopeWarpInEffect_Spin(struct Task *task)
     objectEvent->invisible ^= 1;
 }
 
-
 #undef tState
 #undef tSpinDelay
 #undef tNumTurns
 #undef tTimer
 #undef tStartDir
+
 #define tState data[0]
 
 void FldEff_TeleportWarpOut(void)
@@ -2408,7 +2398,6 @@ static void TeleportWarpOutFieldEffect_End(struct Task *task)
         DestroyTask(FindTaskIdByFunc(Task_TeleportWarpOut));
     }
 }
-
 
 static void FieldCallback_TeleportWarpIn(void)
 {
@@ -2908,7 +2897,6 @@ static u8 InitFieldMoveMonSprite(u32 species, u32 otId, u32 personality)
     return monSprite;
 }
 
-
 static void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *sprite)
 {
     if ((sprite->x -= 20) <= DISPLAY_WIDTH / 2)
@@ -2922,7 +2910,6 @@ static void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *sprite)
             PlayCry_Normal(sprite->sSpecies, 0);
     }
 }
-
 
 static void SpriteCB_FieldMoveMonWaitAfterCry(struct Sprite *sprite)
 {
@@ -2938,12 +2925,12 @@ static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite)
         sprite->x -= 20;
 }
 
-
 #undef tState
 #undef tMonSpriteId
 #undef sSpecies
 #undef sSlidOffscreen
 #undef sOnscreenTimer
+
 #define tState data[0]
 #define tDestX data[1]
 #define tDestY data[2]
@@ -3040,7 +3027,6 @@ static void SurfFieldEffect_End(struct Task *task)
     }
 }
 
-
 #undef tState
 #undef tDestX
 #undef tDestY
@@ -3079,7 +3065,6 @@ static void SpriteCB_NPCFlyOut(struct Sprite *sprite)
     if (sprite->data[2] >= 0x80)
         FieldEffectStop(sprite, FLDEFF_NPCFLY_OUT);
 }
-
 
 // Task data for Task_FlyOut/FlyIn
 #define tState          data[0]
@@ -3382,7 +3367,6 @@ static void StartFlyBirdReturnToBall(u8 spriteId)
     StartFlyBirdSwoopDown(spriteId); // Reuse the swoop setup, then replace its callback.
     gSprites[spriteId].callback = SpriteCB_FlyBirdReturnToBall;
 }
-
 
 u8 FldEff_FlyIn(void)
 {
