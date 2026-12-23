@@ -1886,6 +1886,7 @@ static void SpriteCB_WaterDropHalf(struct Sprite *sprite)
 
 static void SpriteCB_WaterDrop(struct Sprite *sprite)
 {
+    // Wait for sState to be modified by Task_Scene1_WaterDrops
     if (sprite->sState != 0)
         sprite->callback = SpriteCB_WaterDrop_Slide;
 }
