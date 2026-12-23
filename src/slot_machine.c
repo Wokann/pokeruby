@@ -623,7 +623,7 @@ static const u16 sSlotMatchFlags[];
 static const u16 sSlotPayouts[];
 static const u8 *const sReelBackground_Tilemap;
 static const u32 sReelTimeGfx[];
-static const struct SpriteSheet sSlotMachineSpriteSheets[];
+static const struct SpriteSheet sSlotMachineSpriteSheets[22];
 static const struct SpritePalette sSlotMachineSpritePalettes[];
 static const u16 *const sDigitalDisplay_Pal;
 static const s16 sInitialReelPositions[NUM_REELS][2];
@@ -5217,35 +5217,25 @@ static const struct SpriteFrameImage sImageTable_ReelTimeNumbers[] =
     { gSlotMachineReelTimeNumber5, 0x80 },
 };
 
-static const struct SpriteFrameImage sImageTable_ReelTimeShadow[] = {
-    {gSlotMachineReelTimeShadow, 0x200}
+static const struct SpriteFrameImage sImageTable_ReelTimeShadow[] = { {gSlotMachineReelTimeShadow, 0x200} };
+static const struct SpriteFrameImage sImageTable_ReelTimeNumberGap[] = { {gSlotMachineReelTimeNumberGap_Gfx, 0x40} };
+
+static const struct SpriteFrameImage sImageTable_ReelTimeBolt[] =
+{
+    { gSlotMachineReelTimeBolt0, 0x100 },
+    { gSlotMachineReelTimeBolt1, 0x100 },
 };
 
-static const struct SpriteFrameImage sImageTable_ReelTimeNumberGap[] = {
-    {gSlotMachineReelTimeNumberGap_Gfx, 0x40}
+static const struct SpriteFrameImage sImageTable_ReelTimePikachuAura[] = { {gSlotMachineReelTimePikaAura, 0x400} };
+
+static const struct SpriteFrameImage sImageTable_ReelTimeExplosion[] =
+{
+    { gSlotMachineReelTimeExplosion0, 0x200 },
+    { gSlotMachineReelTimeExplosion1, 0x200 },
 };
 
-static const struct SpriteFrameImage sImageTable_ReelTimeBolt[] = {
-    {gSlotMachineReelTimeBolt0, 0x100},
-    {gSlotMachineReelTimeBolt1, 0x100}
-};
-
-static const struct SpriteFrameImage sImageTable_ReelTimePikachuAura[] = {
-    {gSlotMachineReelTimePikaAura, 0x400}
-};
-
-static const struct SpriteFrameImage sImageTable_ReelTimeExplosion[] = {
-    {gSlotMachineReelTimeExplosion0, 0x200},
-    {gSlotMachineReelTimeExplosion1, 0x200}
-};
-
-static const struct SpriteFrameImage sImageTable_ReelTimeDuck[] = {
-    {gSlotMachineReelTimeDuck, 0x20}
-};
-
-static const struct SpriteFrameImage sImageTable_ReelTimeSmoke[] = {
-    {gSlotMachineReelTimeSmoke, 0x80}
-};
+static const struct SpriteFrameImage sImageTable_ReelTimeDuck[] = { {gSlotMachineReelTimeDuck, 0x20} };
+static const struct SpriteFrameImage sImageTable_ReelTimeSmoke[] = { {gSlotMachineReelTimeSmoke, 0x80} };
 
 static const struct SpriteFrameImage sImageTable_DigitalDisplay_Reel[] = {
     {eSlotMachineGfxBuffer + 0x0000, 0x600}
@@ -5311,11 +5301,10 @@ static const struct SpriteFrameImage sImageTable_DigitalDisplay_DPad[] = {
     {eSlotMachineGfxBuffer + 0x3080, 0x180}
 };
 
-static const struct SpriteFrameImage sImageTable_PikaPowerBolt[] = {
-    {gSlotMachinePikaPowerBolt, 0x20}
-};
+static const struct SpriteFrameImage sImageTable_PikaPowerBolt[] = { {gSlotMachinePikaPowerBolt, 0x20} };
 
-static const union AnimCmd sAnim_SingleFrame[] = {
+static const union AnimCmd sAnim_SingleFrame[] =
+{
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
@@ -7140,7 +7129,7 @@ static const struct SubspriteTable *const sSubspriteTables_DigitalDisplay[NUM_DI
     [DIG_SPRITE_EMPTY]     = NULL
 };
 
-static const struct SpriteSheet sSlotMachineSpriteSheets[] =
+static const struct SpriteSheet sSlotMachineSpriteSheets[22] =
 {
     { .data = gSlotMachineReelSymbol1Tiles, .size = 0x200, .tag = GFXTAG_7_RED },
     { .data = gSlotMachineReelSymbol2Tiles, .size = 0x200, .tag = GFXTAG_7_BLUE },
@@ -7179,12 +7168,13 @@ static const u16 sLitMatchLines_Pal[] = INCGFX_U16("graphics/slot_machine/lit_ma
 static const u16 sLitMatchLines_Pal[] = INCGFX_U16("graphics/slot_machine/lit_match_lines_ruby.pal", ".gbapal");
 #endif // RS
 
-static const u16 *const sLitMatchLinePalTable[NUM_MATCH_LINES] = {
+static const u16 *const sLitMatchLinePalTable[NUM_MATCH_LINES] =
+{
     [MATCH_MIDDLE_ROW] = sLitMatchLines_Pal + 10,
-    [MATCH_TOP_ROW] = sLitMatchLines_Pal + 11,
+    [MATCH_TOP_ROW]    = sLitMatchLines_Pal + 11,
     [MATCH_BOTTOM_ROW] = sLitMatchLines_Pal + 12,
-    [MATCH_NWSE_DIAG] = sLitMatchLines_Pal + 13,
-    [MATCH_NESW_DIAG] = sLitMatchLines_Pal + 14,
+    [MATCH_NWSE_DIAG]  = sLitMatchLines_Pal + 13,
+    [MATCH_NESW_DIAG]  = sLitMatchLines_Pal + 14,
 };
 
 static const u16 *const sDarkMatchLinePalTable[NUM_MATCH_LINES] =
@@ -7210,7 +7200,7 @@ static const u8 sBetToMatchLineIds[MAX_BET][2] =
     {MATCH_TOP_ROW,    MATCH_BOTTOM_ROW}, // Bet 2
     {MATCH_NWSE_DIAG,  MATCH_NESW_DIAG},  // Bet 3
 };
-static const u8 sMatchLinesPerBet[MAX_BET] = {1, 2, 2};
+static const u8 sMatchLinesPerBet[MAX_BET] = { 1, 2, 2 };
 
 #ifdef SAPPHIRE
 static const u16 sFlashingLightsInside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_inside_sapphire.pal", ".gbapal");
@@ -7222,10 +7212,11 @@ static const u16 sFlashingLightsMiddle_Pal[] = INCGFX_U16("graphics/slot_machine
 static const u16 sFlashingLightsOutside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_outside_ruby.pal", ".gbapal");
 #endif // RS
 
-static const u16 *const sFlashingLightsPalTable[] = {
+static const u16 *const sFlashingLightsPalTable[] =
+{
     sFlashingLightsInside_Pal,
     sFlashingLightsMiddle_Pal,
-    sFlashingLightsOutside_Pal
+    sFlashingLightsOutside_Pal,
 };
 
 static const u16 *const sSlotMachineMenu_Pal = gSlotMachineMenu_Pal + 16;
@@ -7234,11 +7225,12 @@ static const u16 sPokeballShining0_Pal[] = INCGFX_U16("graphics/slot_machine/pok
 static const u16 sPokeballShining1_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_1.pal", ".gbapal");
 static const u16 sPokeballShining2_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_2.pal", ".gbapal");
 
-static const u16 *const sPokeballShiningPalTable[] = {
-    sPokeballShining0_Pal,
-    sPokeballShining1_Pal,
-    sPokeballShining2_Pal,
-    gSlotMachineDigitalDisplay_Pal
+static const u16 *const sPokeballShiningPalTable[] =
+{
+    sPokeballShining0_Pal,          // Streak on left side of ball
+    sPokeballShining1_Pal,          // Streak in middle of ball
+    sPokeballShining2_Pal,          // Streak on right side of ball
+    gSlotMachineDigitalDisplay_Pal, // Back to normal
 };
 
 static const u16 *const sDigitalDisplay_Pal = gSlotMachineDigitalDisplay_Pal;
