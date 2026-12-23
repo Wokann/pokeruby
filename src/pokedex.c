@@ -580,6 +580,7 @@ static const union AnimCmd *const sSpriteAnimTable_DexListStartMenuCursor[] =
 {
     sSpriteAnim_DexListStartMenuCursor
 };
+
 #define TAG_DEX_INTERFACE 4096 // Tile and pal tag used for all interface sprites.
 
 static const struct SpriteTemplate sScrollBarSpriteTemplate =
@@ -1819,8 +1820,7 @@ static void Task_HandleSearchResultsStartMenuInput(u8 taskId)
 
 static void Task_OpenSearchResultsInfoScreenAfterMonMovement(u8 taskId)
 {
-    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X
-     && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
+    if (gSprites[sPokedexView->selectedMonSpriteId].x == MON_PAGE_X && gSprites[sPokedexView->selectedMonSpriteId].y == MON_PAGE_Y)
     {
         sPokedexView->currentPageBackup = sPokedexView->currentPage;
         gTasks[taskId].tLoadScreenTaskId = LoadInfoScreen(&sPokedexView->pokedexList[sPokedexView->selectedPokemon], sPokedexView->selectedMonSpriteId);
@@ -1970,7 +1970,6 @@ static void LoadPokedexBgPalette(void)
 static void CreatePokedexList(u8 dexMode, u8 order)
 {
     u16 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
-
 #define temp_dexCount   vars[0]
 #define temp_isHoennDex vars[1]
 #define temp_dexNum     vars[2]
@@ -2606,7 +2605,6 @@ static void CreateInterfaceSprites(u8 page)
     // Scroll arrows
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, 4, 0);
     gSprites[spriteId].sIsDownArrow = FALSE;
-
     spriteId = CreateSprite(&sScrollArrowSpriteTemplate, 184, DISPLAY_HEIGHT - 4, 0);
     gSprites[spriteId].sIsDownArrow = TRUE;
     gSprites[spriteId].vFlip = TRUE;
@@ -2619,12 +2617,10 @@ static void CreateInterfaceSprites(u8 page)
     // Menu text
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, 48, 138, 0);
     StartSpriteAnim(&gSprites[spriteId], 3);
-
     // Select button
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, 16, 158, 0);
     StartSpriteAnim(&gSprites[spriteId], 2);
     gSprites[spriteId].data[2] = 0x80;
-
     // Search text
     spriteId = CreateSprite(&sInterfaceTextSpriteTemplate, LANG_VAL(48, 64, 48, 48, 48), 158, 0);
     StartSpriteAnim(&gSprites[spriteId], 1);
@@ -2756,7 +2752,6 @@ static void SpriteCB_PokedexListMonSprite(struct Sprite *sprite)
     else
     {
         u32 var;
-
         sprite->y2 = gSineTable[(u8)sprite->data[5]] * 76 / 256;
         var = 0x10000 / gSineTable[sprite->data[5] + 0x40];
         if (var > 0xFFFF)
@@ -3233,8 +3228,7 @@ static void Task_LoadCryScreen(u8 taskId)
         gMain.state++;
         break;
     case 5:
-        gTasks[taskId].tMonSpriteId =
-            CreateMonSpriteFromNationalDexNumber(sPokedexListItem->dexNum, MON_PAGE_X, MON_PAGE_Y, 0);
+        gTasks[taskId].tMonSpriteId = CreateMonSpriteFromNationalDexNumber(sPokedexListItem->dexNum, MON_PAGE_X, MON_PAGE_Y, 0);
         gSprites[gTasks[taskId].tMonSpriteId].oam.priority = 0;
         gDexCryScreenState = 0;
         gMain.state++;
@@ -4347,6 +4341,7 @@ void DrawFootprint(u16 dexNum, u16 charBase, u16 tileNum)
     const u8 *footprintGfx = gMonFootprintTable[NationalPokedexNumToSpecies(dexNum)];
     u16 tileIdx = 0;
     u16 i, j;
+
     for (i = 0; i < TILE_SIZE_1BPP * NUM_FOOTPRINT_TILES; i++)
     {
         u8 footprint1bpp = footprintGfx[i];
@@ -4361,7 +4356,6 @@ void DrawFootprint(u16 dexNum, u16 charBase, u16 tileNum)
                 tile |= FOOTPRINT_COLOR_IDX; // Set pixel
             if (footprint1bpp & (2 << (2 * j)))
                 tile |= FOOTPRINT_COLOR_IDX << 4; // Set pixel
-
             footprint4bpp[tileIdx] = tile;
             tileIdx++;
         }
@@ -5057,26 +5051,17 @@ static void DrawSearchMenuItemBgHighlight(u8 searchBg, bool8 unselected, bool8 d
     case SEARCH_BG_SEARCH:
     case SEARCH_BG_SHIFT:
     case SEARCH_BG_CANCEL:
-        SetSearchRectHighlight(highlightFlags,
-            sSearchMenuTopBarItems[searchBg].highlightX,
-            sSearchMenuTopBarItems[searchBg].highlightY,
-            sSearchMenuTopBarItems[searchBg].highlightWidth);
+        SetSearchRectHighlight(highlightFlags, sSearchMenuTopBarItems[searchBg].highlightX, sSearchMenuTopBarItems[searchBg].highlightY, sSearchMenuTopBarItems[searchBg].highlightWidth);
         break;
     case SEARCH_BG_NAME:
     case SEARCH_BG_COLOR:
     case SEARCH_BG_ORDER:
     case SEARCH_BG_MODE:
-        SetSearchRectHighlight(highlightFlags,
-            sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX,
-            sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY,
-            sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
+        SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
         // fall through, draw selectionBg for above
     case SEARCH_BG_TYPE_SELECTION_LEFT:
     case SEARCH_BG_TYPE_SELECTION_RIGHT:
-        SetSearchRectHighlight(highlightFlags,
-            sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgX,
-            sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgY,
-            sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgWidth);
+        SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgX, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgY, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgWidth);
         break;
     case SEARCH_BG_TYPE_TITLE:
         SetSearchRectHighlight(
@@ -5084,15 +5069,9 @@ static void DrawSearchMenuItemBgHighlight(u8 searchBg, bool8 unselected, bool8 d
         break;
     case SEARCH_BG_OK:
         if (!IsNationalPokedexEnabled())
-            SetSearchRectHighlight(highlightFlags,
-                sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX,
-                sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY - 2,
-                sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
+            SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY - 2, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
         else
-            SetSearchRectHighlight(highlightFlags,
-                sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX,
-                sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY,
-                sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
+            SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
         break;
     }
 }
@@ -5364,7 +5343,7 @@ static bool8 SearchParamCantScrollDown(u8 taskId)
         return TRUE;
 }
 
-#define sTaskId data[0]
+#define sTaskId      data[0]
 
 static void SpriteCB_SearchParameterScrollArrow(struct Sprite *sprite)
 {

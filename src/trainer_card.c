@@ -551,7 +551,6 @@ static void SetDataFromTrainerCard(void)
     sData->showMixingRecord = FALSE;
     sData->hasTrades = FALSE;
     memset(sData->badgeCount, 0, sizeof(sData->badgeCount));
-
     if (sData->trainerCard.hasPokedex)
         sData->hasPokedex++;
 

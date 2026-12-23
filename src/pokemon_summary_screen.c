@@ -871,7 +871,6 @@ static bool8 LoadGraphics(void)
 #endif
         return TRUE;
     }
-
     return FALSE;
 }
 
@@ -1136,13 +1135,11 @@ static void Task_HandleInput_MoveSelect(u8 taskId)
 static bool8 HasMoreThanOneMove(struct Pokemon *mon)
 {
     u8 i;
-
     for (i = 1; i < MAX_MON_MOVES; i++)
     {
         if (GetMonMove(mon, i))
             return TRUE;
     }
-
     return FALSE;
 }
 
@@ -1344,7 +1341,6 @@ static void SwitchToMoveSelection(u8 taskId)
     TilemapFiveMovesDisplay(0);
     PrintNewMoveDetailsOrCancelText(&sMonSummaryScreen.currentMon);
     CreateMoveSelectorSprites(SPRITE_ARR_ID_MOVE_SELECTOR1);
-
     gTasks[taskId].func = Task_HandleInput_MoveSelect;
     SetSummaryTaskToWaitForLinkRecvQueueSpace(taskId);
 }
@@ -3670,6 +3666,7 @@ static void RemoveAndCreateMonMarkingsSprite(struct Pokemon *mon)
 static void CreateCaughtBallSprite(struct Pokemon *mon)
 {
     u8 ball = ItemIdToBallId(GetMonData(mon, MON_DATA_POKEBALL));
+
     LoadBallGfx(ball);
 
     sMonSummaryScreen.ballSpriteId = CreateSprite(&gBallSpriteTemplates[ball], 6, 136, 0);

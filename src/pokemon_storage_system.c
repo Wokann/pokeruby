@@ -446,6 +446,7 @@ void ResetPokemonStorageSystem(void)
         u8 *dest = StringCopy(gPokemonStorage.boxNames[boxId], gText_Box);
         ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
     }
+
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
         gPokemonStorage.boxWallpapers[boxId] = boxId & 0x03;

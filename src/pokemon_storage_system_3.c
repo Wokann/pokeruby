@@ -375,6 +375,7 @@ void CreatePartyMonsSprites(bool8 visible)
             gPokemonStorageSystemPtr->partySprites[i] = NULL;
         }
     }
+
     if (!visible)
     {
         for (i = 0; i < count; i++)
@@ -604,6 +605,7 @@ bool8 MoveShiftingMons(void)
         gPokemonStorageSystemPtr->movingMonSprite->callback = SpriteCB_HeldMon;
         (*gPokemonStorageSystemPtr->shiftMonSpritePtr)->callback = SpriteCallbackDummy;
     }
+
     return TRUE;
 }
 
@@ -1040,6 +1042,7 @@ bool8 DoWallpaperGfxChange(void)
     case 3:
         return FALSE;
     }
+
     return TRUE;
 }
 
@@ -1451,6 +1454,7 @@ static void StopBoxScrollArrowsSlide(void)
 void AnimateBoxScrollArrows(bool8 animate)
 {
     u16 i;
+
     if (animate)
     {
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
@@ -1461,7 +1465,7 @@ void AnimateBoxScrollArrows(bool8 animate)
             gPokemonStorageSystemPtr->arrowSprites[i]->data[4] = 0;
         }
     }
-        else
+    else
     {
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->arrowSprites); i++)
         {
@@ -1540,6 +1544,7 @@ void InitCursor(void)
         sCursorArea = CURSOR_AREA_IN_BOX;
     else
         sCursorArea = CURSOR_AREA_IN_PARTY;
+
     sCursorPosition = 0;
     sIsMonBeingMoved = FALSE;
     sMovingMonOrigBoxId = 0;
@@ -1738,6 +1743,7 @@ static void SetCursorPosition(u8 newCursorArea, u8 newCursorPosition)
         gPokemonStorageSystemPtr->cursorPrevHorizPos = newCursorArea;
         gPokemonStorageSystemPtr->cursorShadowSprite->invisible = TRUE;
     }
+
     switch (newCursorArea)
     {
     case CURSOR_AREA_IN_BOX:
@@ -1973,6 +1979,7 @@ static void MoveMon(void)
     default:
         return;
     }
+
     sIsMonBeingMoved = TRUE;
 }
 
@@ -2120,6 +2127,7 @@ void ReleaseMon(void)
             boxId = TOTAL_BOXES_COUNT;
         else
             boxId = StorageGetCurrentBox();
+
         PurgeMonOrBoxMon(boxId, sCursorPosition);
     }
     TryRefreshDisplayMon();
@@ -2243,6 +2251,7 @@ s8 RunCanReleaseMon(void)
         }
         break;
     }
+
     return -1;
 }
 
@@ -2317,6 +2326,7 @@ s16 CompactPartySlots(void)
     }
     for (; last < PARTY_SIZE; last++)
         ZeroMonData(&gPlayerParty[last]);
+
     return retVal;
 }
 
@@ -2658,6 +2668,7 @@ u8 InBoxInput_Normal(void)
                 return INPUT_PLACE_MON;
             }
         }
+
         if (JOY_NEW(B_BUTTON))
             return INPUT_PRESSED_B;
         if (gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
@@ -2667,15 +2678,20 @@ u8 InBoxInput_Normal(void)
             if (JOY_HELD(R_BUTTON))
                 return INPUT_SCROLL_RIGHT;
         }
+
         if (JOY_NEW(SELECT_BUTTON))
         {
             ToggleCursorAutoAction();
             return INPUT_NONE;
         }
+
         retVal = INPUT_NONE;
+
     } while (0);
+
     if (retVal)
         SetCursorPosition(cursorArea, cursorPosition);
+
     return retVal;
 }
 
@@ -2789,6 +2805,7 @@ u8 HandleInput_InParty(void)
             ToggleCursorAutoAction();
             return INPUT_NONE;
         }
+
     } while (0);
 
     if (retVal != INPUT_NONE)
@@ -2930,6 +2947,7 @@ u8 HandleInput_OnButtons(void)
 
         if (JOY_NEW(A_BUTTON))
             return (cursorPosition == 0) ? INPUT_SHOW_PARTY : INPUT_CLOSE_BOX;
+
         if (JOY_NEW(B_BUTTON))
             return INPUT_PRESSED_B;
 
@@ -3106,7 +3124,6 @@ static void CreateCursorSprites(void)
         .size = SPRITE_SIZE(32x32),
         .priority = 1
     };
-
     static const struct OamData sOamData_CursorShadow =
     {
         .shape = SPRITE_SHAPE(16x16),
@@ -3120,19 +3137,16 @@ static void CreateCursorSprites(void)
         ANIMCMD_FRAME(16, 30),
         ANIMCMD_JUMP(0)
     };
-
     static const union AnimCmd sAnim_Cursor_Still[] =
     {
         ANIMCMD_FRAME(0, 5),
         ANIMCMD_END
     };
-
     static const union AnimCmd sAnim_Cursor_Open[] =
     {
         ANIMCMD_FRAME(32, 5),
         ANIMCMD_END
     };
-
     static const union AnimCmd sAnim_Cursor_Fist[] =
     {
         ANIMCMD_FRAME(48, 5),
@@ -3142,9 +3156,9 @@ static void CreateCursorSprites(void)
     static const union AnimCmd *const sAnims_Cursor[] =
     {
         [CURSOR_ANIM_BOUNCE] = sAnim_Cursor_Bouncing,
-        [CURSOR_ANIM_STILL] = sAnim_Cursor_Still,
-        [CURSOR_ANIM_OPEN] = sAnim_Cursor_Open,
-        [CURSOR_ANIM_FIST] = sAnim_Cursor_Fist
+        [CURSOR_ANIM_STILL]  = sAnim_Cursor_Still,
+        [CURSOR_ANIM_OPEN]   = sAnim_Cursor_Open,
+        [CURSOR_ANIM_FIST]   = sAnim_Cursor_Fist
     };
 
     static const struct SpriteTemplate sSpriteTemplate_Cursor =
