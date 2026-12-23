@@ -1771,6 +1771,7 @@ bool8 DidPlayerInputMysteryEventPhrase(void)
         if (*inputWordText != EOS || *expectedWordText != EOS)
             return FALSE;
     }
+
     return TRUE;
 }
 

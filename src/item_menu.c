@@ -536,7 +536,6 @@ static bool8 LoadBagMenu_Graphics(void)
 static void ClampBagScrollPositions(void)
 {
     u8 i;
-
     for (i = 0; i < POCKETS_COUNT; i++)
     {
         u8 lastSelectableIndex;
@@ -871,7 +870,6 @@ static void UpdateBagPocketCursorMax(u8 pocketNum)
 static void UpdateAllBagPocketCursorMax(void)
 {
     u8 i;
-
     for (i = 0; i < POCKETS_COUNT; i++)
         UpdateBagPocketCursorMax(i);
 }
