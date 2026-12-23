@@ -1,28 +1,108 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "graphics.h"
-#include "gba/m4a_internal.h"
-#include "intro.h"
-#include "data.h"
-#include "decompress.h"
-#include "hall_of_fame.h"
-#include "intro_credits_graphics.h"
-#include "libgcnmultiboot.h"
-#include "link.h"
-#include "m4a.h"
 #include "main.h"
-#include "new_game.h"
 #include "palette.h"
-#include "random.h"
-#include "save.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "constants/species.h"
+#include "scanline_effect.h"
 #include "task.h"
 #include "title_screen.h"
+#include "libgcnmultiboot.h"
+#include "link.h"
+#include "save.h"
+#include "new_game.h"
+#include "gba/m4a_internal.h"
+#include "m4a.h"
+#include "random.h"
+#include "data.h"
+#include "decompress.h"
+#include "constants/songs.h"
+#include "hall_of_fame.h"
+#include "intro_credits_graphics.h"
 #include "trig.h"
-#include "scanline_effect.h"
+#include "intro.h"
+#include "graphics.h"
+#include "sound.h"
 #include "ewram.h"
+#include "constants/species.h"
+#include "constants/rgb.h"
+
+/*
+    The intro is grouped into the following scenes
+    Scene 0. Copyright screen
+    Scene 1. GF Logo, pan up over plants, Latias or Latios silhouette goes by
+    Scene 2. Player biking on path, joined by Pokémon
+    Scene 3. Mudkip and Torchic battle Sharpedo and Duskull
+
+    After this it progresses to the title screen
+*/
+
+// Scene 1 main tasks
+static void Task_Scene1_Load(u8 taskId);
+static void Task_Scene1_FadeIn(u8 taskId);
+static void Task_Scene1_WaterDrops(u8 taskId);
+static void Task_Scene1_PanUp(u8 taskId);
+static void Task_Scene1_End(u8 taskId);
+
+// Scene 1 supplemental functions
+static void IntroResetGpuRegs(void);
+static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 blendTaskId);
+static void Task_AnimateGameFreakLogoBlend(u8);
+static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately);
+static void SpriteCB_WaterDrop(struct Sprite *sprite);
+static void SpriteCB_WaterDrop_Slide(struct Sprite *sprite);
+static void SpriteCB_WaterDrop_ReachLeafEnd(struct Sprite *sprite);
+static void SpriteCB_WaterDrop_DangleFromLeaf(struct Sprite *sprite);
+static void SpriteCB_WaterDrop_Fall(struct Sprite *sprite);
+static void SpriteCB_LogoLetter(struct Sprite *sprite);
+static void SpriteCB_LatiSilhouette(struct Sprite *sprite);
+
+// Scene 2 main tasks
+static void Task_Scene2_Load(u8 taskId);
+static void Task_Scene2_CreateSprites(u8 taskId);
+static void Task_Scene2_BikeRide(u8 taskId);
+static void Task_Scene2_End(u8 taskId);
+
+// Scene 2 supplemental functions
+static void SpriteCB_Lati(struct Sprite *);
+static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite);
+
+// Scene 3 main tasks
+static void Task_Scene3_Load(u8 taskId);
+static void Task_Scene3_SpinPokeball(u8 taskId);
+static void Task_Scene3_WaitForBattle(u8);
+static void Task_Scene3_LoadBattleStreaks(u8);
+static void Task_Scene3_InitBattleWindow(u8);
+static void Task_Scene3_NarrowWindow(u8 taskId);
+static void Task_Scene3_EndNarrowWindow(u8 taskId);
+static void Task_Scene3_StartPokemonBattle(u8);
+static void Task_Scene3_PokemonBattle(u8);
+static void Task_EndIntroMovie(u8 taskId);
+
+// Scene 3 supplemental functions
+static void SpriteCB_IntroFlyingPokeball(struct Sprite *sprite);
+static void SpriteCB_IntroBurstParticle(struct Sprite *sprite);
+static void SpriteCB_IntroAttackParticle(struct Sprite *sprite);
+static void SpriteCB_IntroAttackParticleSpawner(struct Sprite *sprite);
+static void SpriteCB_IntroOrbitingParticle(struct Sprite *sprite);
+static void SpriteCB_IntroTorchicAttackParticle(struct Sprite *sprite);
+static void SpriteCB_IntroTorchicAttackSpawner(struct Sprite *sprite);
+static void SpriteCB_IntroMudkipAttackParticle(struct Sprite *sprite);
+static void SpriteCB_IntroMudkipAttackSpawner(struct Sprite *sprite);
+static void SpriteCB_IntroBattleFlash(struct Sprite *sprite);
+static void Task_Scene3_AnimateBattleBackground(u8);
+static u16 CreateIntroBattleMonSprite(u16, s16, s16, u16, u8);
+static u8 CreateIntroTrainerSprite(u16, u16, u16, u16);
+static void SetIntroBattleBackgroundColor(u8);
+static void SpriteCB_IntroOpposingPokemon(struct Sprite *);
+static void SpriteCB_IntroTrainer(struct Sprite *);
+static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *);
+static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *);
+static void CreateIntroBurstParticles(u16, u16);
+static void CreateIntroOpposingAttackEffect(u8);
+static void CreateIntroOrbitingParticles(u8);
+static void InitIntroTorchicAttackAnim(u8);
+static void InitIntroMudkipAttackAnim(u8);
+
+static void MainCB2_EndIntro(void);
+
 extern void *const gHallOfFameGfxBufferPtrs[];
 
 enum {
@@ -31,54 +111,61 @@ enum {
     COPYRIGHT_START_INTRO,
 };
 
-enum {
-    DROP_ANIM_UPPER_HALF,
-    DROP_ANIM_LOWER_HALF,
-    DROP_ANIM_REFLECTION,
-    DROP_ANIM_RIPPLE,
-};
+#define GFXTAG_DROPS_LOGO 2000
+#define PALTAG_DROPS      2000
+#define PALTAG_LOGO       2001
 
-enum {
-    GAMEFREAK_G,
-    GAMEFREAK_A,
-    GAMEFREAK_M,
-    GAMEFREAK_E,
-    GAMEFREAK_F,
-    GAMEFREAK_R,
-    GAMEFREAK_K,
-};
+#define TAG_LATI_SILHOUETTE 2002
 
-enum {
-    PRESENTS_P,
-    PRESENTS_R,
-    PRESENTS_E,
-    PRESENTS_S,
-    PRESENTS_N,
-    PRESENTS_T,
-    PRESENTS_A,
-};
+// Used by various tasks and sprites
+#define tState data[0]
+#define sState data[0]
 
+/*
+    gIntroFrameCounter is used as a persistent timer throughout the
+    intro cinematic. At various points it's used to determine when
+    to trigger actions or progress through the cutscene.
+    The values for these are defined contiguously below.
+*/
 #define TIMER_BIG_DROP_START             76
 #define TIMER_BIG_DROP_FALLS            251
 #define TIMER_SMALL_DROP_1              368
 #define TIMER_SMALL_DROP_2              384
+#define TIMER_LOGO_APPEAR               560
+#define TIMER_START_PAN_UP              739
+#define TIMER_LATI_SILHOUETTE_APPEAR    880
 #define TIMER_END_PAN_UP                904
 #define TIMER_END_SCENE_1              1007
 #define TIMER_START_SCENE_2            1026
 #define TIMER_PLAYER_DRIFT_BACK        1109
 #define TIMER_PLAYER_MOVE_FORWARD      1214
+#define TIMER_LATI_ENTER               1394
 #define TIMER_PLAYER_MOVE_BACKWARD     1398
+#define TIMER_PLAYER_HOLD_POSITION     1586
 #define TIMER_PLAYER_EXIT              1727
+#define TIMER_END_SCENE_2              1823
 #define TIMER_START_SCENE_3            2068
-#define GFXTAG_DROPS_LOGO 2000
-#define PALTAG_DROPS      2000
-#define PALTAG_LOGO       2001
-#define TAG_LATI_SILHOUETTE 2002
-#define NUM_GF_LETTERS 9 // Letters in "Game Freak"
-#define NARROW_HEIGHT 32
-
-#define tState data[0]
-#define sState data[0]
+// timer is reset for scene 3
+#define TIMER_POKEBALL_FADE              44
+#define TIMER_START_BATTLE_STREAKS       59
+#define TIMER_SHARPEDO_ENTER             80
+#define TIMER_DUSKULL_ENTER             152
+#define TIMER_TRAINER_ENTER             219
+#define TIMER_TRAINER_THROW             304
+#define TIMER_PARTNERS_APPEAR           384
+#define TIMER_PARTNERS_FADE_IN          400
+#define TIMER_PARTNERS_MOVE             432
+#define TIMER_CLEAR_TRAINER_GROUP       462
+#define TIMER_SHARPEDO_ATTACK           463
+#define TIMER_DUSKULL_ATTACK            539
+#define TIMER_HIDE_OPPONENTS            623
+#define TIMER_MUDKIP_ATTACK             624
+#define TIMER_TORCHIC_ATTACK            700
+#define TIMER_END_PARTNER_EFFECTS       776
+#define TIMER_BATTLE_FLASH              781
+#define TIMER_BLAST_SOUND               800
+#define TIMER_FADE_OUT                  850
+#define TIMER_END_MOVIE                 946
 
 static EWRAM_DATA u16 sIntroCharacterGender = 0;
 static EWRAM_DATA u16 sIntroBattleAttackEffectsFinished = 0;
@@ -86,14 +173,10 @@ static EWRAM_DATA u16 sIntroBattleAttackEffectsFinished = 0;
 COMMON_DATA u32 gIntroFrameCounter = 0;
 COMMON_DATA struct GcmbStruct gMultibootProgramStruct = {0};
 
-//--------------------------------------------------
-// Graphics Data
-//--------------------------------------------------
-
-static const u16 sIntroDrops_Pal[] = INCGFX_U16("graphics/intro/scene_1/drops.pal", ".gbapal");
-static const u16 sIntroLogo_Pal[] = INCGFX_U16("graphics/intro/scene_1/logo.pal", ".gbapal");
+static const u16 sIntroDrops_Pal[]            = INCGFX_U16("graphics/intro/scene_1/drops.pal", ".gbapal");
+static const u16 sIntroLogo_Pal[]             = INCGFX_U16("graphics/intro/scene_1/logo.pal", ".gbapal");
 #if ENGLISH
-static const u32 gIntroDropsLogo_Gfx[] = INCGFX_U32("graphics/intro/scene_1/drops_logo.png", ".4bpp.lz");
+static const u32 gIntroDropsLogo_Gfx[]        = INCGFX_U32("graphics/intro/scene_1/drops_logo.png", ".4bpp.lz");
 #else
 extern const u32 gIntroDropsLogo_Gfx[];
 #endif
@@ -116,22 +199,22 @@ static const u16 sIntro1Bg_Pal[][16] =
     INCGFX_U16("graphics/intro/scene_1/bg_pal15.pal", ".gbapal"),
     INCGFX_U16("graphics/intro/scene_1/bg_pal16.pal", ".gbapal"),
 };
-static const u32 sIntro1Bg0_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg0_map.bin", ".lz");
-static const u32 sIntro1Bg1_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg1_map.bin", ".lz");
-static const u32 sIntro1Bg2_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg2_map.bin", ".lz");
-static const u32 sIntro1Bg3_Tilemap[] = INCGFX_U32("graphics/intro/scene_1/bg3_map.bin", ".lz");
-static const u32 sIntro1Bg_Gfx[] = INCGFX_U32("graphics/intro/scene_1/bg.png", ".4bpp.lz");
-static const u16 sIntroPokeball_Pal[] = INCGFX_U16("graphics/intro/scene_3/pokeball.png", ".gbapal");
-static const u32 sIntroPokeball_Tilemap[] = INCGFX_U32("graphics/intro/scene_3/pokeball_map.bin", ".lz");
-static const u32 sIntroPokeball_Gfx[] = INCGFX_U32("graphics/intro/scene_3/pokeball.png", ".8bpp.lz");
-static const u16 sIntroStreaks_Pal[] = INCGFX_U16("graphics/intro/scene_3/streaks.png", ".gbapal");
-static const u32 sIntroStreaks_Gfx[] = INCGFX_U32("graphics/intro/scene_3/streaks.png", ".4bpp.lz");
-static const u32 sIntroStreaks_Tilemap[] = INCGFX_U32("graphics/intro/scene_3/streaks_map.bin", ".lz");
-static const u16 sIntroBattleBurst_Pal[] = INCGFX_U16("graphics/intro/scene_3/battle_burst.pal", ".gbapal");
-static const u16 sIntroBattleAttack_Pal[] = INCGFX_U16("graphics/intro/scene_3/battle_attack.pal", ".gbapal");
-static const u32 sIntroBattleEffects_Gfx[] = INCGFX_U32("graphics/intro/scene_3/battle_effects.4bpp", ".lz");
-static const u16 sIntroLatiSilhouette_Pal[] = INCGFX_U16("graphics/intro/scene_1/lati.png", ".gbapal");
-static const u32 sIntroLati_Gfx[] = INCGFX_U32("graphics/intro/scene_1/lati.png", ".4bpp.lz");
+static const u32 sIntro1Bg0_Tilemap[]         = INCGFX_U32("graphics/intro/scene_1/bg0_map.bin", ".lz");
+static const u32 sIntro1Bg1_Tilemap[]         = INCGFX_U32("graphics/intro/scene_1/bg1_map.bin", ".lz");
+static const u32 sIntro1Bg2_Tilemap[]         = INCGFX_U32("graphics/intro/scene_1/bg2_map.bin", ".lz");
+static const u32 sIntro1Bg3_Tilemap[]         = INCGFX_U32("graphics/intro/scene_1/bg3_map.bin", ".lz");
+static const u32 sIntro1Bg_Gfx[]              = INCGFX_U32("graphics/intro/scene_1/bg.png", ".4bpp.lz");
+static const u16 sIntroPokeball_Pal[]         = INCGFX_U16("graphics/intro/scene_3/pokeball.png", ".gbapal");
+static const u32 sIntroPokeball_Tilemap[]     = INCGFX_U32("graphics/intro/scene_3/pokeball_map.bin", ".lz");
+static const u32 sIntroPokeball_Gfx[]         = INCGFX_U32("graphics/intro/scene_3/pokeball.png", ".8bpp.lz");
+static const u16 sIntroStreaks_Pal[]          = INCGFX_U16("graphics/intro/scene_3/streaks.png", ".gbapal");
+static const u32 sIntroStreaks_Gfx[]          = INCGFX_U32("graphics/intro/scene_3/streaks.png", ".4bpp.lz");
+static const u32 sIntroStreaks_Tilemap[]      = INCGFX_U32("graphics/intro/scene_3/streaks_map.bin", ".lz");
+static const u16 sIntroBattleBurst_Pal[]      = INCGFX_U16("graphics/intro/scene_3/battle_burst.pal", ".gbapal");
+static const u16 sIntroBattleAttack_Pal[]     = INCGFX_U16("graphics/intro/scene_3/battle_attack.pal", ".gbapal");
+static const u32 sIntroBattleEffects_Gfx[]    = INCGFX_U32("graphics/intro/scene_3/battle_effects.4bpp", ".lz");
+static const u16 sIntroLatiSilhouette_Pal[]   = INCGFX_U16("graphics/intro/scene_1/lati.png", ".gbapal");
+static const u32 sIntroLati_Gfx[]             = INCGFX_U32("graphics/intro/scene_1/lati.png", ".4bpp.lz");
 static const struct OamData sOamData_WaterDrop =
 {
     .y = DISPLAY_HEIGHT,
@@ -147,6 +230,12 @@ static const struct OamData sOamData_WaterDrop =
     .priority = 0,
     .paletteNum = 0,
     .affineParam = 0,
+};
+enum {
+    DROP_ANIM_UPPER_HALF,
+    DROP_ANIM_LOWER_HALF,
+    DROP_ANIM_REFLECTION,
+    DROP_ANIM_RIPPLE,
 };
 static const union AnimCmd sAnim_WaterDrop_UpperHalf[] =
 {
@@ -173,9 +262,8 @@ static const union AnimCmd *const sAnims_WaterDrop[] =
     [DROP_ANIM_UPPER_HALF] = sAnim_WaterDrop_UpperHalf,
     [DROP_ANIM_LOWER_HALF] = sAnim_WaterDrop_LowerHalf,
     [DROP_ANIM_REFLECTION] = sAnim_WaterDrop_Reflection,
-    [DROP_ANIM_RIPPLE] = sAnim_WaterDrop_Ripple,
+    [DROP_ANIM_RIPPLE]     = sAnim_WaterDrop_Ripple,
 };
-static void SpriteCB_WaterDrop(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_WaterDrop =
 {
     .tileTag = GFXTAG_DROPS_LOGO,
@@ -205,14 +293,14 @@ static const union AnimCmd sAnim_PlayerBicycle_Slow[] =
 static const union AnimCmd sAnim_PlayerBicycle_LookBack[] =
 {
     ANIMCMD_FRAME(256, 4),
-    ANIMCMD_FRAME(0x140, 4),
-    ANIMCMD_FRAME(0x180, 4),
+    ANIMCMD_FRAME(320, 4),
+    ANIMCMD_FRAME(384, 4),
     ANIMCMD_END,
 };
 static const union AnimCmd sAnim_PlayerBicycle_LookForward[] =
 {
-    ANIMCMD_FRAME(0x180, 16),
-    ANIMCMD_FRAME(0x140, 16),
+    ANIMCMD_FRAME(384, 16),
+    ANIMCMD_FRAME(320, 16),
     ANIMCMD_FRAME(256, 16),
     ANIMCMD_END,
 };
@@ -348,6 +436,24 @@ static const union AnimCmd sAnim_PresentsLetter_Extra[] =
     ANIMCMD_END,
 };
 #endif
+enum {
+    GAMEFREAK_G,
+    GAMEFREAK_A,
+    GAMEFREAK_M,
+    GAMEFREAK_E,
+    GAMEFREAK_F,
+    GAMEFREAK_R,
+    GAMEFREAK_K,
+};
+enum {
+    PRESENTS_P,
+    PRESENTS_R,
+    PRESENTS_E,
+    PRESENTS_S,
+    PRESENTS_N,
+    PRESENTS_T,
+    PRESENTS_A,
+};
 static const union AnimCmd *const sAnims_GameFreakLetter[] =
 {
     [GAMEFREAK_G] = sAnim_GameFreakLetter_G,
@@ -374,36 +480,38 @@ static const union AnimCmd *const sAnims_GameFreakLogo[] =
 {
     sAnim_GameFreakLogo,
 };
+#define NUM_GF_LETTERS 9 // Letters in "Game Freak"
 static const s16 sGameFreakLetterData[NUM_GF_LETTERS][2] =
 {
+    // Letter,   x offset
     {GAMEFREAK_G, -72},
     {GAMEFREAK_A, -56},
     {GAMEFREAK_M, -40},
     {GAMEFREAK_E, -24},
-    {GAMEFREAK_F, 8},
-    {GAMEFREAK_R, 24},
-    {GAMEFREAK_E, 40},
-    {GAMEFREAK_A, 56},
-    {GAMEFREAK_K, 72},
+    {GAMEFREAK_F,   8},
+    {GAMEFREAK_R,  24},
+    {GAMEFREAK_E,  40},
+    {GAMEFREAK_A,  56},
+    {GAMEFREAK_K,  72},
 };
 static const s16 sPresentsLetterData[][2] =
 {
+    // Letter,   x offset
     {PRESENTS_P, -28},
     {PRESENTS_R, -20},
     {PRESENTS_E, -12},
-    {PRESENTS_S, -4},
-    {PRESENTS_E, 4},
-    {PRESENTS_N, 12},
-    {PRESENTS_T, 20},
+    {PRESENTS_S,  -4},
+    {PRESENTS_E,   4},
+    {PRESENTS_N,  12},
+    {PRESENTS_T,  20},
 #if ITALIAN || SPANISH
-    {PRESENTS_A, 28},
+    {PRESENTS_A,  28},
 #elif FRENCH
-    {PRESENTS_E, 28},
+    {PRESENTS_E,  28},
 #else
-    {PRESENTS_S, 28},
+    {PRESENTS_S,  28},
 #endif
 };
-static void SpriteCB_LogoLetter(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_GameFreakLetter =
 {
     .tileTag = GFXTAG_DROPS_LOGO,
@@ -459,7 +567,6 @@ static const union AnimCmd *const sAnims_LatiSilhouette[] =
 {
     sAnim_LatiSilhouette,
 };
-static void SpriteCB_LatiSilhouette(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_LatiSilhouette =
 {
     .tileTag = TAG_LATI_SILHOUETTE,
@@ -534,7 +641,6 @@ static const union AnimCmd *const sAnims_IntroFlyingPokeball[] =
 {
     sAnim_IntroFlyingPokeball,
 };
-static void SpriteCB_IntroFlyingPokeball(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroFlyingPokeball =
 {
     .tileTag = 2002,
@@ -570,7 +676,6 @@ static const union AnimCmd *const sAnims_IntroBurstParticle[] =
 {
     sAnim_IntroBurstParticle,
 };
-static void SpriteCB_IntroBurstParticle(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroBurstParticle =
 {
     .tileTag = 2003,
@@ -606,7 +711,6 @@ static const union AnimCmd *const sAnims_IntroAttackParticle[] =
 {
     sAnim_IntroAttackParticle,
 };
-static void SpriteCB_IntroAttackParticle(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticle =
 {
     .tileTag = 2003,
@@ -617,7 +721,6 @@ static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticle =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_IntroAttackParticle,
 };
-static void SpriteCB_IntroAttackParticleSpawner(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticleSpawner =
 {
     .tileTag = 2003,
@@ -654,7 +757,6 @@ static const union AnimCmd *const sAnims_IntroOrbitingParticle[] =
 {
     sAnim_IntroOrbitingParticle,
 };
-static void SpriteCB_IntroOrbitingParticle(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroOrbitingParticle =
 {
     .tileTag = 2003,
@@ -690,7 +792,6 @@ static const union AnimCmd *const sAnims_IntroTorchicAttackParticle[] =
 {
     sAnim_IntroTorchicAttackParticle,
 };
-static void SpriteCB_IntroTorchicAttackParticle(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackParticle =
 {
     .tileTag = 2003,
@@ -702,7 +803,6 @@ static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackParticle =
     .callback = SpriteCB_IntroTorchicAttackParticle,
 };
 static const u8 sTorchicAttackParticleAngles[] = {0xE6, 0xEB, 0xE4, 0xEA, 0xE5, 0xE9, 0xE7, 0xE8};
-static void SpriteCB_IntroTorchicAttackSpawner(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackSpawner =
 {
     .tileTag = 2003,
@@ -739,7 +839,6 @@ static const union AnimCmd *const sAnims_IntroMudkipAttackParticle[] =
 {
     sAnim_IntroMudkipAttackParticle,
 };
-static void SpriteCB_IntroMudkipAttackParticle(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackParticle =
 {
     .tileTag = 2003,
@@ -750,7 +849,6 @@ static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackParticle =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_IntroMudkipAttackParticle,
 };
-static void SpriteCB_IntroMudkipAttackSpawner(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackSpawner =
 {
     .tileTag = 2003,
@@ -786,7 +884,6 @@ static const union AnimCmd *const sAnims_IntroBattleFlash[] =
 {
     sAnim_IntroBattleFlash,
 };
-static void SpriteCB_IntroBattleFlash(struct Sprite *sprite);
 static const struct SpriteTemplate sSpriteTemplate_IntroBattleFlash =
 {
     .tileTag = 2003,
@@ -823,50 +920,6 @@ const struct SpritePalette gSpritePalettes_IntroBattleEffects[] =
 // Treating this like a u8 * causes the compiler
 // to remove it at link time.
 u8 (*const ewram0arr)[32] = (u8 (*)[32])gSharedMem;
-
-static void MainCB2_EndIntro(void);
-static void Task_Scene1_Load(u8 taskId);
-static void Task_Scene1_FadeIn(u8 taskId);
-static void Task_Scene1_WaterDrops(u8 taskId);
-static void Task_Scene1_PanUp(u8 taskId);
-static void Task_Scene1_End(u8 taskId);
-static void Task_Scene2_Load(u8 taskId);
-static void Task_Scene2_CreateSprites(u8 taskId);
-static void Task_Scene2_BikeRide(u8 taskId);
-static void Task_Scene2_End(u8 taskId);
-static void Task_Scene3_Load(u8 taskId);
-static void Task_Scene3_SpinPokeball(u8 taskId);
-static void Task_Scene3_WaitForBattle(u8);
-static void Task_Scene3_LoadBattleStreaks(u8);
-static void Task_Scene3_InitBattleWindow(u8);
-static void Task_Scene3_NarrowWindow(u8 taskId);
-static void Task_Scene3_EndNarrowWindow(u8 taskId);
-static void Task_Scene3_StartPokemonBattle(u8);
-static void Task_Scene3_PokemonBattle(u8);
-static void Task_EndIntroMovie(u8 taskId);
-static void Task_Scene3_AnimateBattleBackground(u8);
-static void IntroResetGpuRegs(void);
-static void Task_AnimateGameFreakLogoBlend(u8);
-static u16 CreateIntroBattleMonSprite(u16, s16, s16, u16, u8);
-static u8 CreateIntroTrainerSprite(u16, u16, u16, u16);
-static void SetIntroBattleBackgroundColor(u8);
-static void SpriteCB_WaterDrop_Slide(struct Sprite *sprite);
-static void SpriteCB_WaterDrop_ReachLeafEnd(struct Sprite *sprite);
-static void SpriteCB_WaterDrop_DangleFromLeaf(struct Sprite *sprite);
-static void SpriteCB_WaterDrop_Fall(struct Sprite *sprite);
-static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately);
-static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite);
-static void SpriteCB_Lati(struct Sprite *);
-static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 c);
-static void SpriteCB_IntroOpposingPokemon(struct Sprite *);
-static void SpriteCB_IntroTrainer(struct Sprite *);
-static void SpriteCB_IntroOpposingPokemonBattle(struct Sprite *);
-static void SpriteCB_IntroPartnerPokemonBattle(struct Sprite *);
-static void CreateIntroBurstParticles(u16, u16);
-static void CreateIntroOpposingAttackEffect(u8);
-static void CreateIntroOrbitingParticles(u8);
-static void InitIntroTorchicAttackAnim(u8);
-static void InitIntroMudkipAttackAnim(u8);
 
 static void VBlankCB_Intro(void)
 {
@@ -1003,9 +1056,9 @@ static void Task_Scene1_Load(u8 taskId)
     sIntroCharacterGender = Random() & (GENDER_COUNT - 1);
     IntroResetGpuRegs();
     REG_BG3VOFS = 0;
-    REG_BG2VOFS = 0x50;
-    REG_BG1VOFS = 0x18;
-    REG_BG0VOFS = 0x28;
+    REG_BG2VOFS = 80;
+    REG_BG1VOFS = 24;
+    REG_BG0VOFS = 40;
     LZ77UnCompVram(sIntro1Bg_Gfx, (void *)VRAM);
     LZ77UnCompVram(sIntro1Bg0_Tilemap, BG_SCREEN_ADDR(16));
     DmaClear16(3, BG_SCREEN_ADDR(17), BG_SCREEN_SIZE);
@@ -1020,16 +1073,16 @@ static void Task_Scene1_Load(u8 taskId)
     REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(20) | BGCNT_16COLOR | BGCNT_TXT256x512;
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(18) | BGCNT_16COLOR | BGCNT_TXT256x512;
     REG_BG0CNT = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(16) | BGCNT_16COLOR | BGCNT_TXT256x512;
-    LoadCompressedSpriteSheet(&sSpriteSheet_WaterDropsAndLogo[0]);
-    LoadCompressedSpriteSheet(&gSpriteSheet_LatiSilhouette[0]);
+    LoadCompressedSpriteSheet(sSpriteSheet_WaterDropsAndLogo);
+    LoadCompressedSpriteSheet(gSpriteSheet_LatiSilhouette);
     LoadSpritePalettes(sSpritePalettes_Intro1);
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(15) + 0, PLTT_SIZEOF(16 - 0));
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(14) + 1, PLTT_SIZEOF(16 - 1));
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(13) + 2, PLTT_SIZEOF(16 - 2));
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(12) + 3, PLTT_SIZEOF(16 - 3));
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(11) + 4, PLTT_SIZEOF(16 - 4));
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(10) + 5, PLTT_SIZEOF(16 - 5));
-    CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(0), gPlttBufferUnfaded + OBJ_PLTT_ID(9) + 6, PLTT_SIZEOF(16 - 6));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(15) + 0], PLTT_SIZEOF(16 - 0));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(14) + 1], PLTT_SIZEOF(16 - 1));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(13) + 2], PLTT_SIZEOF(16 - 2));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(12) + 3], PLTT_SIZEOF(16 - 3));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(11) + 4], PLTT_SIZEOF(16 - 4));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID(10) + 5], PLTT_SIZEOF(16 - 5));
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID( 9) + 6], PLTT_SIZEOF(16 - 6));
     gTasks[taskId].sBigDropSpriteId = CreateWaterDrop(236, -14, 0x200, 1, 0x78, FALSE);
     gTasks[taskId].func = Task_Scene1_FadeIn;
 }
@@ -1045,6 +1098,7 @@ static void Task_Scene1_FadeIn(u8 taskId)
     ResetSerial();
 }
 
+// Task data for Task_Scene1_PanUp
 #define tBg2PosHi data[1]
 #define tBg2PosLo data[2]
 #define tBg1PosHi data[3]
@@ -1054,29 +1108,28 @@ static void Task_Scene1_FadeIn(u8 taskId)
 
 static void Task_Scene1_WaterDrops(u8 taskId)
 {
-    //start moving rock
     if (gIntroFrameCounter == TIMER_BIG_DROP_START)
         gSprites[gTasks[taskId].sBigDropSpriteId].sState = 1;
 
-    //drop rock
     if (gIntroFrameCounter == TIMER_BIG_DROP_FALLS)
         gSprites[gTasks[taskId].sBigDropSpriteId].sState = 2;
 
     if (gIntroFrameCounter == TIMER_SMALL_DROP_1)
         CreateWaterDrop(48, 0, 0x400, 5, 0x70, TRUE);
+
     if (gIntroFrameCounter == TIMER_SMALL_DROP_2)
         CreateWaterDrop(200, 60, 0x400, 9, 0x80, TRUE);
 
-    if (gIntroFrameCounter == 560)
+    if (gIntroFrameCounter == TIMER_LOGO_APPEAR)
         CreateGameFreakLogoSprites(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, CreateTask(Task_AnimateGameFreakLogoBlend, 0));
 
-    if (gIntroFrameCounter > 739)
+    if (gIntroFrameCounter > TIMER_START_PAN_UP)
     {
-        gTasks[taskId].tBg2PosHi = 0x50;
+        gTasks[taskId].tBg2PosHi = 80;
         gTasks[taskId].tBg2PosLo = 0;
-        gTasks[taskId].tBg1PosHi = 0x18;
+        gTasks[taskId].tBg1PosHi = 24;
         gTasks[taskId].tBg1PosLo = 0;
-        gTasks[taskId].tBg0PosHi = 0x28;
+        gTasks[taskId].tBg0PosHi = 40;
         gTasks[taskId].tBg0PosLo = 0;
         gTasks[taskId].func = Task_Scene1_PanUp;
     }
@@ -1090,33 +1143,36 @@ static void Task_Scene1_PanUp(u8 taskId)
     {
         s32 offset;
 
-        //slide backgrounds downward
+        // Slide bg 2 downward
         offset = (gTasks[taskId].tBg2PosHi << 16) + (u16)gTasks[taskId].tBg2PosLo - 0xC000;
         gTasks[taskId].tBg2PosHi = offset >> 16;
         gTasks[taskId].tBg2PosLo = offset;
         REG_BG2VOFS = gTasks[taskId].tBg2PosHi;
+
+        // Slide bg 1 downward
         offset = (gTasks[taskId].tBg1PosHi << 16) + (u16)gTasks[taskId].tBg1PosLo - 0x10000;
         gTasks[taskId].tBg1PosHi = offset >> 16;
         gTasks[taskId].tBg1PosLo = offset;
         REG_BG1VOFS = gTasks[taskId].tBg1PosHi;
+
+        // Slide bg 0 downward
         offset = (gTasks[taskId].tBg0PosHi << 16) + (u16)gTasks[taskId].tBg0PosLo - 0x18000;
         gTasks[taskId].tBg0PosHi = offset >> 16;
         gTasks[taskId].tBg0PosLo = offset;
         REG_BG0VOFS = gTasks[taskId].tBg0PosHi;
 
-        //show Lati@s sprite
-        if (gIntroFrameCounter == 880)
+        if (gIntroFrameCounter == TIMER_LATI_SILHOUETTE_APPEAR)
         {
+            // Show Latias or Latios silhouette
             u8 spriteId = CreateSprite(&sSpriteTemplate_LatiSilhouette, 200, DISPLAY_HEIGHT, 10);
-
             gSprites[spriteId].invisible = TRUE;
         }
     }
     else
     {
-        //fade to white
         if (gIntroFrameCounter > TIMER_END_SCENE_1)
         {
+            // Fade to white
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
             gTasks[taskId].func = Task_Scene1_End;
         }
@@ -1152,15 +1208,16 @@ static void Task_Scene2_Load(u8 taskId)
     gTasks[taskId].func = Task_Scene2_CreateSprites;
 }
 
-#define tBgAnimTaskId data[0]
+#define tBgAnimTaskId   data[0]
 #define tPlayerSpriteId data[1]
-#define tLatiSpriteId data[2]
-#define tLatiTimer data[3]
+#define tLatiSpriteId   data[2]
+#define tLatiTimer      data[3]
 
 static void Task_Scene2_CreateSprites(u8 taskId)
 {
     u8 spriteId;
 
+    // Load sprite sheets
     if (sIntroCharacterGender == MALE)
         LoadCompressedSpriteSheet(gSpriteSheet_CreditsBrendan);
     else
@@ -1171,14 +1228,19 @@ static void Task_Scene2_CreateSprites(u8 taskId)
 #else
     LoadCompressedSpriteSheet(gSpriteSheet_IntroLatios);
 #endif
+
+    // Load sprite palettes
     LoadSpritePalettes(gSpritePalettes_Credits);
+
+    // Create Pokémon and player sprites
     if (sIntroCharacterGender == MALE)
-        spriteId = CreateIntroBrendanSprite(0x110, 100);
+        spriteId = CreateIntroBrendanSprite(DISPLAY_WIDTH + 32, 100);
     else
-        spriteId = CreateIntroMaySprite(0x110, 100);
+        spriteId = CreateIntroMaySprite(DISPLAY_WIDTH + 32, 100);
     gSprites[spriteId].callback = SpriteCB_PlayerOnBicycle;
     gSprites[spriteId].anims = sAnims_PlayerBicycle;
     gTasks[taskId].tPlayerSpriteId = spriteId;
+
 #ifdef SAPPHIRE
     spriteId = CreateIntroLatiasSprite(-0x40, 0x3C);
 #else
@@ -1186,6 +1248,8 @@ static void Task_Scene2_CreateSprites(u8 taskId)
 #endif
     gSprites[spriteId].callback = SpriteCB_Lati;
     gTasks[taskId].tLatiSpriteId = spriteId;
+
+    // Fade in and start bike ride
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITEALPHA);
     SetVBlankCallback(VBlankCB_Intro);
 #ifdef SAPPHIRE
@@ -1202,20 +1266,24 @@ static void Task_Scene2_BikeRide(u8 taskId)
 {
     u16 offset;
 
-    if (gIntroFrameCounter > 1823)
+    if (gIntroFrameCounter > TIMER_END_SCENE_2)
     {
+        // Fade out to next scene
         BeginNormalPaletteFade(PALETTES_ALL, 16, 0, 16, RGB_WHITEALPHA);
         gTasks[taskId].func = Task_Scene2_End;
     }
+
+    // Check for updates to player and Latias or Latios sprites
+    // These states are for SpriteCB_PlayerOnBicycle and SpriteCB_Lati respectively
     if (gIntroFrameCounter == TIMER_PLAYER_DRIFT_BACK)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 1;
     if (gIntroFrameCounter == TIMER_PLAYER_MOVE_FORWARD)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 0;
-    if (gIntroFrameCounter == 1394)
+    if (gIntroFrameCounter == TIMER_LATI_ENTER)
         gSprites[gTasks[taskId].tLatiSpriteId].sState = 1;
     if (gIntroFrameCounter == TIMER_PLAYER_MOVE_BACKWARD)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 2;
-    if (gIntroFrameCounter == 1586)
+    if (gIntroFrameCounter == TIMER_PLAYER_HOLD_POSITION)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 3;
     if (gIntroFrameCounter == TIMER_PLAYER_EXIT)
         gSprites[gTasks[taskId].tPlayerSpriteId].sState = 4;
@@ -1245,8 +1313,8 @@ static void Task_Scene2_End(u8 taskId)
 #undef tLatiSpriteId
 #undef tLatiTimer
 
-#define tAlpha data[0]
-#define tZoomDiv data[1]
+#define tAlpha        data[0]
+#define tZoomDiv      data[1]
 #define tZoomDivSpeed data[2]
 
 static void Task_Scene3_Load(u8 taskId)
@@ -1283,7 +1351,7 @@ static void Task_Scene3_SpinPokeball(u8 taskId)
         gTasks[taskId].func = Task_Scene3_WaitForBattle;
     }
     PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0x10000 / gTasks[taskId].tZoomDiv, gTasks[taskId].tAlpha);
-    if (gIntroFrameCounter == 44)
+    if (gIntroFrameCounter == TIMER_POKEBALL_FADE)
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
 }
 
@@ -1293,7 +1361,7 @@ static void Task_Scene3_SpinPokeball(u8 taskId)
 
 static void Task_Scene3_WaitForBattle(u8 taskId)
 {
-    if (gIntroFrameCounter > 59)
+    if (gIntroFrameCounter > TIMER_START_BATTLE_STREAKS)
         gTasks[taskId].func = Task_Scene3_LoadBattleStreaks;
 }
 
@@ -1368,7 +1436,9 @@ static void Task_Scene3_InitBattleWindow(u8 taskId)
     gTasks[taskId].func = Task_Scene3_NarrowWindow;
 }
 
-
+// Before the battle scene starts, the black top/bottom edges of the screen
+// come inward for a more 'cinematic' look
+#define NARROW_HEIGHT 32
 static void Task_Scene3_NarrowWindow(u8 taskId)
 {
     if (gTasks[taskId].tWinPos != NARROW_HEIGHT)
@@ -1398,51 +1468,51 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
 {
     u8 spriteId;
 
-    if (gIntroFrameCounter == 80)
+    if (gIntroFrameCounter == TIMER_SHARPEDO_ENTER)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_SHARPEDO, 0xF0, 0xA0, 5, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemon;
         gSprites[spriteId].sMatrixNum = 1;
         gSprites[spriteId].sFlipX = 0;
     }
-    if (gIntroFrameCounter == 152)
+    if (gIntroFrameCounter == TIMER_DUSKULL_ENTER)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_DUSKULL, 0, 0xA0, 4, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemon;
         gSprites[spriteId].sMatrixNum = 2;
         gSprites[spriteId].sFlipX = 1;
     }
-    if (gIntroFrameCounter == 219)
+    if (gIntroFrameCounter == TIMER_TRAINER_ENTER)
     {
         SetIntroBattleBackgroundColor(0);
         spriteId = CreateIntroTrainerSprite(sIntroCharacterGender, 0x110, 0x60, 6);
         gSprites[spriteId].callback = SpriteCB_IntroTrainer;
         gTasks[taskId].tTrainerSpriteId = spriteId;
     }
-    if (gIntroFrameCounter == 304)
+    if (gIntroFrameCounter == TIMER_TRAINER_THROW)
     {
         gTasks[gTasks[taskId].tBgAnimTaskId].tState = 4;
         gSprites[gTasks[taskId].tTrainerSpriteId].sState = 2;
     }
-    if (gIntroFrameCounter == 384)
+    if (gIntroFrameCounter == TIMER_PARTNERS_APPEAR)
     {
         gTasks[gTasks[taskId].tBgAnimTaskId].tState = 0;
         gSprites[gTasks[taskId].tTrainerSpriteId].sState = 4;
     }
-    if (gIntroFrameCounter == 400)
+    if (gIntroFrameCounter == TIMER_PARTNERS_FADE_IN)
     {
         BeginNormalPaletteFade(0xFF0000, 0, 16, 0, RGB(31, 23, 31));
     }
-    if (gIntroFrameCounter == 432)
+    if (gIntroFrameCounter == TIMER_PARTNERS_MOVE)
     {
         gSprites[gTasks[taskId].tTrainerSpriteId].sState = 5;
     }
-    if (gIntroFrameCounter == 462)
+    if (gIntroFrameCounter == TIMER_CLEAR_TRAINER_GROUP)
     {
         gSprites[gTasks[taskId].tTrainerSpriteId].sState = 6;
         gTasks[gTasks[taskId].tBgAnimTaskId].tState = 2;
     }
-    if (gIntroFrameCounter == 463)
+    if (gIntroFrameCounter == TIMER_SHARPEDO_ATTACK)
     {
         SetIntroBattleBackgroundColor(1);
         spriteId = CreateIntroBattleMonSprite(SPECIES_SHARPEDO, 0xD0, 8, 5, 1);
@@ -1450,20 +1520,20 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
         gTasks[taskId].tSharpedoSpriteId = spriteId;
         CreateIntroOpposingAttackEffect(spriteId);
     }
-    if (gIntroFrameCounter == 539)
+    if (gIntroFrameCounter == TIMER_DUSKULL_ATTACK)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_DUSKULL, 0xF8, 0x10, 4, 1);
         gSprites[spriteId].callback = SpriteCB_IntroOpposingPokemonBattle;
         gTasks[taskId].tDuskullSpriteId = spriteId;
         CreateIntroOrbitingParticles(spriteId);
     }
-    if (gIntroFrameCounter == 623)
+    if (gIntroFrameCounter == TIMER_HIDE_OPPONENTS)
     {
         gSprites[gTasks[taskId].tSharpedoSpriteId].sState = 2;
         gSprites[gTasks[taskId].tDuskullSpriteId].sState = 2;
         gTasks[gTasks[taskId].tBgAnimTaskId].tState = 3;
     }
-    if (gIntroFrameCounter == 624)
+    if (gIntroFrameCounter == TIMER_MUDKIP_ATTACK)
     {
         SetIntroBattleBackgroundColor(0);
         spriteId = CreateIntroBattleMonSprite(SPECIES_MUDKIP, 0x20, 0x98, 0, 0);
@@ -1471,21 +1541,21 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
         gTasks[taskId].tMudkipSpriteId = spriteId;
         InitIntroMudkipAttackAnim(spriteId);
     }
-    if (gIntroFrameCounter == 700)
+    if (gIntroFrameCounter == TIMER_TORCHIC_ATTACK)
     {
         spriteId = CreateIntroBattleMonSprite(SPECIES_TORCHIC, -8, 0x90, 1, 0);
         gSprites[spriteId].callback = SpriteCB_IntroPartnerPokemonBattle;
         gTasks[taskId].tTorchicSpriteId = spriteId;
         InitIntroTorchicAttackAnim(spriteId);
     }
-    if (gIntroFrameCounter == 776)
+    if (gIntroFrameCounter == TIMER_END_PARTNER_EFFECTS)
     {
         sIntroBattleAttackEffectsFinished = 1;
         gSprites[gTasks[taskId].tMudkipSpriteId].sState = 2;
         gSprites[gTasks[taskId].tTorchicSpriteId].sState = 2;
         gTasks[gTasks[taskId].tBgAnimTaskId].tState = 0;
     }
-    if (gIntroFrameCounter == 781)
+    if (gIntroFrameCounter == TIMER_BATTLE_FLASH)
     {
         SetIntroBattleBackgroundColor(2);
         gSprites[gTasks[taskId].tSharpedoSpriteId].sState = 3;
@@ -1495,11 +1565,11 @@ static void Task_Scene3_PokemonBattle(u8 taskId)
         spriteId = CreateSprite(&sSpriteTemplate_IntroBattleFlash, 0x78, 0x50, 15);
         gSprites[spriteId].invisible = TRUE;
     }
-    if (gIntroFrameCounter == 800)
+    if (gIntroFrameCounter == TIMER_BLAST_SOUND)
         PlaySE(SE_INTRO_BLAST);
-    if (gIntroFrameCounter == 850)
+    if (gIntroFrameCounter == TIMER_FADE_OUT)
         BeginNormalPaletteFade(PALETTES_ALL, 4, 0, 16, RGB_WHITEALPHA);
-    if (gIntroFrameCounter == 946)
+    if (gIntroFrameCounter == TIMER_END_MOVIE)
         gTasks[taskId].func = Task_EndIntroMovie;
 }
 
@@ -1928,7 +1998,8 @@ static void SpriteCB_WaterDrop_Fall(struct Sprite *sprite)
     }
 }
 
-//Duplicate function
+// Identical to SpriteCB_WaterDrop_Fall
+// Used by the 2nd and 3rd water drops to skip the leaf slide
 static void SpriteCB_WaterDropShort(struct Sprite *sprite)
 {
     if (sprite->y < sprite->data[5])
@@ -1956,6 +2027,7 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
     u8 spriteId;
     u8 oldSpriteId;
 
+    // Create water drop reflection
     spriteId = CreateSprite(&sSpriteTemplate_WaterDrop, x, y, 0);
     gSprites[spriteId].sState = 0;
     gSprites[spriteId].data[7] = 0;
@@ -1969,11 +2041,13 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
     CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), ST_OAM_AFFINE_ERASE);
     StartSpriteAnim(&gSprites[spriteId], DROP_ANIM_REFLECTION);
     if (!fallImmediately)
-        gSprites[spriteId].callback = SpriteCB_WaterDrop;
+        gSprites[spriteId].callback = SpriteCB_WaterDrop; // Do full anim, for 1st drop that slides along the leaf
     else
-        gSprites[spriteId].callback = SpriteCB_WaterDropShort;
+        gSprites[spriteId].callback = SpriteCB_WaterDropShort; // Skip to drop falling into the water, for 2nd and 3rd drops
     oldSpriteId = spriteId;
 
+    // Create water drop upper half
+    // Implicitly anim number 0, DROP_ANIM_UPPER_HALF
     spriteId = CreateSprite(&sSpriteTemplate_WaterDrop, x, y, 0);
     gSprites[spriteId].data[7] = oldSpriteId;
     gSprites[spriteId].data[1] = d + 1;
@@ -1982,6 +2056,7 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
     CalcCenterToCornerVec(&gSprites[spriteId], SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), ST_OAM_AFFINE_ERASE);
     gSprites[spriteId].callback = SpriteCB_WaterDropHalf;
 
+    // Create water drop lower half
     spriteId = CreateSprite(&sSpriteTemplate_WaterDrop, x, y, 0);
     gSprites[spriteId].data[7] = oldSpriteId;
     gSprites[spriteId].data[1] = d + 2;
@@ -1998,42 +2073,54 @@ static u8 CreateWaterDrop(s16 x, s16 y, u16 c, u16 d, u16 e, u8 fallImmediately)
     return oldSpriteId;
 }
 
+// State is handled by Task_Scene2_BikeRide
 static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite)
 {
+    // Adjust x position
     switch (sprite->sState)
     {
     case 0:
+        // Move forwards
         StartSpriteAnimIfDifferent(sprite, 0);
         sprite->x--;
         break;
     case 1:
+        // Drift backwards slowly
         StartSpriteAnimIfDifferent(sprite, 0);
         if (gIntroFrameCounter & 7)
             return;
         sprite->x++;
         break;
     case 2:
+        // Move backwards
         StartSpriteAnimIfDifferent(sprite, 2);
         if (sprite->x <= 120 || (gIntroFrameCounter & 7))
             sprite->x++;
         break;
     case 3:
+        // Bike in place
         StartSpriteAnimIfDifferent(sprite, 3);
         break;
     case 4:
+        // Exit to the left
         StartSpriteAnimIfDifferent(sprite, 0);
         if (sprite->x > -32)
             sprite->x -= 2;
         break;
     }
+
     if (gIntroFrameCounter & 7)
         return;
+
+    // Adjust y position
     if (sprite->y2 != 0)
     {
+        // Return to neutral after wobble
         sprite->y2 = 0;
     }
     else
     {
+        // Random wobble on y axis
         switch (Random() & 3)
         {
         case 0:
@@ -2052,6 +2139,7 @@ static void SpriteCB_PlayerOnBicycle(struct Sprite *sprite)
 
 #define sSinIdx data[1]
 
+// Movement is started by setting state to 1 in Task_Scene2_BikeRide
 static void SpriteCB_Lati(struct Sprite *sprite)
 {
     switch (sprite->sState)
@@ -2104,18 +2192,23 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 blendTaskId)
     u8 spriteId;
     u16 i;
 
+    // Create "Game Freak" letters
     for (i = 0; i < NUM_GF_LETTERS; i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_GameFreakLetter, sGameFreakLetterData[i][1] + x, y - 4, 0);
         gSprites[spriteId].sBlendTaskId = blendTaskId;
         StartSpriteAnim(&gSprites[spriteId], sGameFreakLetterData[i][0]);
     }
+
+    // Create "Presents" letters
     for (i = 0; i < ARRAY_COUNT(sPresentsLetterData); i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_PresentsLetter, sPresentsLetterData[i][1] + x, y + 12, 0);
         gSprites[spriteId].sBlendTaskId = blendTaskId;
         StartSpriteAnim(&gSprites[spriteId], sPresentsLetterData[i][0]);
     }
+
+    // Create Game Freak logo
     spriteId = CreateSprite(&sSpriteTemplate_GameFreakLogo, 120, y - 4, 0);
     gSprites[spriteId].sBlendTaskId = blendTaskId;
 
