@@ -336,7 +336,7 @@ static void CB2_InitBuyMenu(void)
 
     Dma3FillLarge32_(0, (void*)OAM, OAM_SIZE);
     LZDecompressVram(gShopMenu_Gfx, (void*)(VRAM + TILE_OFFSET_4BPP(0x3E0)));
-    LZDecompressWram(gShopMenu_Tilemap, ewram18000);
+    LZDecompressWram(gShopMenu_Tilemap, eShopMenuTilemap);
     LoadCompressedPalette(gShopMenu_Pal, BG_PLTT_ID(SHOP_MENU_PALETTE_ID), PLTT_SIZE_4BPP);
     FreeAllSpritePalettes();
     ResetPaletteFade();
@@ -549,8 +549,8 @@ static void BuyMenuCopyMenuBgToBg1TilemapBuffer(void)
     
     for (i = 0; i < (s32)ARRAY_COUNT(gBGTilemapBuffers[1]); i++)
     {
-        if (ewram18000[i] != 0)
-            gBGTilemapBuffers[1][i] = ewram18000[i] + ((SHOP_MENU_PALETTE_ID << 12) | 0x3E0);
+        if (eShopMenuTilemap[i] != 0)
+            gBGTilemapBuffers[1][i] = eShopMenuTilemap[i] + ((SHOP_MENU_PALETTE_ID << 12) | 0x3E0);
     }
 }
 
@@ -568,7 +568,7 @@ static void BuyMenuDrawTextboxBG_Restore(void)
 
     for (i = 0; i < 8; i++)
         for (j = 0; j < 14; j++)
-            gBGTilemapBuffers[1][32 * (i + 12) + j] = ewram18000[0x180 + 32 * i + j] + ((SHOP_MENU_PALETTE_ID << 12) | 0x3E0);
+            gBGTilemapBuffers[1][32 * (i + 12) + j] = eShopMenuTilemap[0x180 + 32 * i + j] + ((SHOP_MENU_PALETTE_ID << 12) | 0x3E0);
 }
 
 static void Shop_PrintItemDesc(void)

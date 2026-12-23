@@ -43,7 +43,7 @@ extern u8 gSharedMem[];
 #define gBattleAnimationInfo              ((struct BattleAnimationInfo *)   (gSharedMem + 0x17840))
 #define eBattleBars                       ((struct BattleBarInfo *)(gSharedMem + 0x17850))
 
-#define eBattleAnimPalBackup_Battle     ((u16 *)(gSharedMem + 0x18000)) // also: shop.c, battle_anim.c
+#define eBattleAnimPalBackup_Battle     ((u16 *)(gSharedMem + 0x18000))
 
 // Contest
 #define eBattleAnimPalBackup_Contest    ((u16 *)(gSharedMem + 0x14800))
@@ -94,10 +94,13 @@ extern u8 gSharedMem[];
 #define sReelTimeGfxPtr                 (&gSharedMem[0x13200])
 #define sEvoInfo                        ((*(struct EvoInfo*)(gSharedMem + 0x14800)))
 
+// The shop tilemap and roulette shadows reuse the battle animation buffer.
+#define eShopMenuTilemap                ((u16 *)(gSharedMem + 0x18000))
+
 // roulette.c
-#define ewram17000                      (&gSharedMem[0x17000])
-#define ewram17E00                      ((u16 *)(gSharedMem + 0x17E00))
-#define ewram18000                      ((u16 *)(gSharedMem + 0x18000)) // also: shop.c, battle_anim.c
+#define eRouletteShroomishTaillowGfx    (&gSharedMem[0x17000])
+#define eRouletteBallGfx                ((u16 *)(gSharedMem + 0x17E00))
+#define eRouletteShadowGfx              ((u16 *)(gSharedMem + 0x18000))
 
 #define eCableCar1                      ((struct CableCar *)(gSharedMem + 0x17000))
 #define eCableCar2                      ((struct CableCarEwramStruct2 *)(gSharedMem + 0x19000))
@@ -109,7 +112,7 @@ extern u8 gSharedMem[];
 #define sMonSummaryScreen               (*(struct PokemonSummaryScreenData *)(gSharedMem + 0x18000))
 
 // roulette.c
-#define ewram18800                      ((u16 *)(gSharedMem + 0x18800))
+#define eRouletteGridTilemap            ((u16 *)(gSharedMem + 0x18800))
 #define sRoulette                       ((struct Roulette *)(gSharedMem + 0x19000))
 
 #define sCreditsData                    (*(struct CreditsData *)(gSharedMem + 0x1C000))

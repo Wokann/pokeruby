@@ -1179,7 +1179,7 @@ static void CB2_LoadRoulette(void)
     case 3:
         InitRouletteTableData();
         ClearBGTilemapBuffers();
-        LZ77UnCompWram(sGrid_Tilemap, (void *)(ewram18800));
+        LZ77UnCompWram(sGrid_Tilemap, (void *)(eRouletteGridTilemap));
         LZ77UnCompVram(sWheel_Tilemap, (void *)BG_SCREEN_ADDR(6));
         gMain.state++;
         break;
@@ -1309,21 +1309,21 @@ static void UpdateGridSelectionRect(u8 selectionId)
     case COL_MAKUHITA:
         tileX = (selectionId * 3 + 14);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x119, tileX, 7, 3, 13);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], eRouletteGridTilemap + 0x119, tileX, 7, 3, 13);
         break;
     case ROW_ORANGE:
     case ROW_GREEN:
     case ROW_PURPLE:
         tileY = ((selectionId - 1) / 5 * 3 + 10);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x140, 14, tileY, 16, 3);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], eRouletteGridTilemap + 0x140, 14, tileY, 16, 3);
         break;
     // Individual square
     default:
         tileX = (GET_COL(selectionId) * 3 + 14);
         tileY = ((selectionId - 1) / 5 * 3 + 7);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x110, tileX, tileY, 3, 3);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], eRouletteGridTilemap + 0x110, tileX, tileY, 3, 3);
         break;
     }
 }
@@ -2264,7 +2264,7 @@ static void DrawGridBackground(u8 selectionId)
     // (just buffers the highlight, it's actually drawn in VBlankCB_Roulette)
     sRoulette->updateGridHighlight = TRUE;
     ShowHideGridIcons(FALSE, 0);
-    SetTilemapRect(gBGTilemapBuffers[1], ewram18800, 14, 7, 16, 13);
+    SetTilemapRect(gBGTilemapBuffers[1], eRouletteGridTilemap, 14, 7, 16, 13);
     switch (selectionId)
     {
     case SELECTION_NONE:
@@ -2296,9 +2296,9 @@ static void DrawGridBackground(u8 selectionId)
         for (j = 0; j < 3; j++)
         {
             y = (sGridSelections[selectionIds[i]].y + j) * 32;
-            gBGTilemapBuffers[1][x + y + 0] = ewram18800[0xD0 + (tilemapOffset + j) * 3 + 0];
-            gBGTilemapBuffers[1][x + y + 1] = ewram18800[0xD0 + (tilemapOffset + j) * 3 + 1];
-            gBGTilemapBuffers[1][x + y + 2] = ewram18800[0xD0 + (tilemapOffset + j) * 3 + 2];
+            gBGTilemapBuffers[1][x + y + 0] = eRouletteGridTilemap[0xD0 + (tilemapOffset + j) * 3 + 0];
+            gBGTilemapBuffers[1][x + y + 1] = eRouletteGridTilemap[0xD0 + (tilemapOffset + j) * 3 + 1];
+            gBGTilemapBuffers[1][x + y + 2] = eRouletteGridTilemap[0xD0 + (tilemapOffset + j) * 3 + 2];
         }
     }
 }
@@ -3348,19 +3348,19 @@ static const struct OamData sOam_Ball =
 const struct SpriteFrameImage gRouletteBallImages[] =
 {
     {
-        .data = (void *)ewram17E00 + 0,
+        .data = (void *)eRouletteBallGfx + 0,
         .size = 4 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17E00 + 128,
+        .data = (void *)eRouletteBallGfx + 128,
         .size = 4 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17E00 + 0x100,
+        .data = (void *)eRouletteBallGfx + 0x100,
         .size = 4 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17E00 + 0x180,
+        .data = (void *)eRouletteBallGfx + 0x180,
         .size = 4 * TILE_SIZE_4BPP,
     }
 };
@@ -3508,31 +3508,31 @@ static const struct OamData sOam_Taillow =
 const struct SpriteFrameImage gRouletteShroomishTaillowImages[] =
 {
     {
-        .data = (void *)ewram17000 + 0,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0,
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17000 + 0x200,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0x200,
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17000 + 0x400,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0x400,
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17000 + 0x600,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0x600,
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17000 + 0x800,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0x800,
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17000 + 0xa00,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0xa00,
         .size = 16 * TILE_SIZE_4BPP,
     },
     {
-        .data = (void *)ewram17000 + 0xc00,
+        .data = (void *)eRouletteShroomishTaillowGfx + 0xc00,
         .size = 16 * TILE_SIZE_4BPP,
     }
 };
@@ -3656,7 +3656,7 @@ static const struct OamData sOam_TaillowShadow =
 const struct SpriteFrameImage gRouletteShroomishBallShadowImages[] =
 {
     {
-        .data = (void *)ewram18000 + 0,
+        .data = (void *)eRouletteShadowGfx + 0,
         .size = 4 * TILE_SIZE_4BPP,
     }
 };
@@ -3664,7 +3664,7 @@ const struct SpriteFrameImage gRouletteShroomishBallShadowImages[] =
 const struct SpriteFrameImage gRouletteUnstickMonShadowImages[] =
 {
     {
-        .data = (void *)ewram18000 + 128,
+        .data = (void *)eRouletteShadowGfx + 128,
         .size = 8 * TILE_SIZE_4BPP,
     }
 };
@@ -3747,9 +3747,9 @@ void LoadOrFreeRouletteSpritePalettesAndLoadGfx(bool8 free)
     {
         FreeAllSpritePalettes();
         LoadSpritePalettes(sSpritePalettes);
-        LZ77UnCompWram(sShroomishTaillow_Gfx, ewram17000);
-        LZ77UnCompWram(sBall_Gfx, ewram17E00);
-        LZ77UnCompWram(sShadow_Gfx, ewram18000);
+        LZ77UnCompWram(sShroomishTaillow_Gfx, eRouletteShroomishTaillowGfx);
+        LZ77UnCompWram(sBall_Gfx, eRouletteBallGfx);
+        LZ77UnCompWram(sShadow_Gfx, eRouletteShadowGfx);
     }
     else
     {
