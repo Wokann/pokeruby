@@ -269,6 +269,8 @@ const u8 gText_ContestPlayerNameColor[] = _("{COLOR RED}");
 const u8 gText_ContestNameSeparator[] = _("/");
 const u8 gText_ContestResultsTextWindowStyle[] = _("{FONT 3}{COLOR_HIGHLIGHT_SHADOW WHITE2 DARK_GRAY LIGHT_BLUE}");
 
+const u16 gContestResultsPaletteBank10_Duplicate[] = INCGFX_U16("graphics/contest/results_screen/palette_bank10_duplicate.pal", ".gbapal");
+
 static void InitContestResultsDisplay(void)
 {
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP;
