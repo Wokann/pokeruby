@@ -679,6 +679,7 @@ static void CB2_ReturnToTradeMenu(void)
             }
             break;
     }
+
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -950,6 +951,7 @@ static bool8 BufferTradeParties(void)
                 if ((species = GetMonData(mon, MON_DATA_SPECIES)) != SPECIES_NONE && species == SPECIES_SHEDINJA && GetMonData(mon, MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
                 {
                     GetMonData(mon, MON_DATA_NICKNAME, name);
+
                     if (!StringCompareWithoutExtCtrlCodes(name, sText_ShedinjaJP))
                         SetMonData(mon, MON_DATA_NICKNAME, gSpeciesNames[SPECIES_SHEDINJA]);
                 }
@@ -988,6 +990,7 @@ static void Leader_ReadLinkBuffer(u8 mpId, u8 status)
         }
         ResetBlockReceivedFlag(0);
     }
+
     if (status & 2)
     {
         switch (gBlockRecvBuffer[1][0])
@@ -1042,6 +1045,7 @@ static void Follower_ReadLinkBuffer(u8 mpId, u8 status)
         }
         ResetBlockReceivedFlag(0);
     }
+
     if (status & 2)
     {
         ResetBlockReceivedFlag(1);
@@ -1126,6 +1130,7 @@ static void CB1_UpdateLink(void)
             Follower_ReadLinkBuffer(mpId, status);
         ResetBlockReceivedFlags();
     }
+
     if (mpId == 0)
         Leader_HandleCommunication();
 }
@@ -1142,6 +1147,7 @@ static u8 GetNewCursorPosition(u8 oldPosition, u8 direction)
             break;
         }
     }
+
     return newPosition;
 }
 
@@ -1160,6 +1166,7 @@ static void TradeMenuMoveCursor(u8 *cursorPosition, u8 direction)
         gSprites[gTradeMenu->cursorSpriteId].x = sTradeMonSpriteCoords[newPosition][0] * 8 + 32;
         gSprites[gTradeMenu->cursorSpriteId].y = sTradeMonSpriteCoords[newPosition][1] * 8;
     }
+
     if (*cursorPosition != newPosition)
     {
         PlaySE(SE_SELECT);
@@ -1548,18 +1555,17 @@ static void SetSelectedMon(u8 cursorPosition)
 
 static void DrawSelectedMonScreen(u8 whichParty)
 {
-    u8 i;
     s8 nameStringWidth;
-    u8 selectedMonParty;
-    u8 partyIdx;
     u8 nickname[40];
     u8 movesString[56];
+    u8 i;
+    u8 partyIdx;
+    u8 selectedMonParty;
     u8 selectedMonIdx = gTradeMenu->selectedMonIdx[whichParty];
     selectedMonParty = TRADE_PARTNER;
     if (gTradeMenu->selectedMonIdx[whichParty] < PARTY_SIZE)
         selectedMonParty = TRADE_PLAYER;
     partyIdx = selectedMonIdx % PARTY_SIZE;
-
     nameStringWidth = 0;
     switch (gTradeMenu->drawSelectedMonState[whichParty])
     {
@@ -1619,6 +1625,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
 static u8 GetMonNicknameWidth(u8 *str, u8 whichParty, u8 partyIdx)
 {
     u8 nickname[POKEMON_NAME_LENGTH + 1];
+
     if (whichParty == TRADE_PLAYER)
     {
         GetMonData(&gPlayerParty[partyIdx], MON_DATA_NICKNAME, nickname);
@@ -1649,6 +1656,7 @@ static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
             else
                 moves[i] = GetMonData(&gEnemyParty[partyIdx], MON_DATA_MOVE1 + i, NULL);
         }
+
         StringCopy(str, sText_EmptyString);
         for (i = 0; i < MAX_MON_MOVES; i ++)
         {
@@ -1972,7 +1980,7 @@ static void ComputePartyTradeableFlags(u8 whichParty)
 {
     struct Pokemon *pokemon;
     int i;
-    
+
     switch (whichParty)
     {
         case TRADE_PLAYER:
@@ -2220,11 +2228,13 @@ static void LoadTradeMonPic(u8 whichParty, u8 state)
         mon = &gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]];
         pos = B_POSITION_OPPONENT_LEFT;
     }
+
     if (whichParty == TRADE_PARTNER)
     {
         mon = &gEnemyParty[gSelectedTradeMonPositions[TRADE_PARTNER] % PARTY_SIZE];
         pos = B_POSITION_OPPONENT_RIGHT;
     }
+
     switch (state)
     {
         case 0:

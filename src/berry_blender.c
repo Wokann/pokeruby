@@ -83,14 +83,17 @@ enum {
 #define PROGRESS_BAR_EMPTY_BOTTOM  (0x80F1 + 0x100)
 #define RPM_DIGIT                  (0x8072 + 0x100)
 
+// Tile and palette tags
 #define GFXTAG_COUNTDOWN_NUMBERS 12345
 #define GFXTAG_START             12346
 #define GFXTAG_PARTICLES         23456
 #define GFXTAG_PLAYER_ARROW      46545
 #define GFXTAG_SCORE_SYMBOLS     48888
+
 #define PALTAG_PLAYER_ARROW      12312
 #define PALTAG_MISC              46546
 
+// Last berry that an NPC can put in
 #define NUM_NPC_BERRIES ITEM_TO_BERRY(ITEM_ASPEAR_BERRY)
 
 
@@ -352,6 +355,7 @@ static const u8 sPlayerIdMap[BLENDER_MAX_PLAYERS - 1][BLENDER_MAX_PLAYERS] =
     {NO_PLAYER, 0, 1,         2}, // 3 Players
     {        0, 1, 2,         3}  // 4 Players
 };
+
 
 // Blender arrow positions:
 //
@@ -918,6 +922,7 @@ static bool8 LoadBerryBlenderGfx(void)
         gBerryBlender->loadGfxState = 0;
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -1011,20 +1016,22 @@ static void CB2_LoadBerryBlender(void)
         }
         break;
     }
+
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
 }
 
-#define sTargetY     data[0]
-#define sX           data[1]
-#define sY           data[2]
-#define sBounceSpeed data[3]
-#define sYUpSpeed    data[4]
-#define sBounces     data[5]
-#define sXSpeed      data[6]
-#define sYDownSpeed  data[7]
+#define sTargetY       data[0]
+#define sX             data[1]
+#define sY             data[2]
+#define sBounceSpeed   data[3]
+#define sYUpSpeed      data[4]
+#define sBounces       data[5]
+#define sXSpeed        data[6]
+#define sYDownSpeed    data[7]
 
+// For throwing berries into the machine
 static void SpriteCB_Berry(struct Sprite *sprite)
 {
     sprite->sX += sprite->sXSpeed;
@@ -1082,6 +1089,7 @@ static void CreateBerrySprite(u16 itemId, u8 playerId)
 static void ConvertItemToBlenderBerry(struct BlenderBerry *berry, u16 itemId)
 {
     const struct Berry *berryInfo = GetBerryInfo(ITEM_TO_BERRY(itemId));
+
     berry->itemId = itemId;
     StringCopy(berry->name, berryInfo->name);
     berry->flavors[FLAVOR_SPICY] = berryInfo->spicy;
@@ -1142,6 +1150,7 @@ void StartBlender(void)
         gBerryBlender->chosenItemId[i] = ITEM_NONE;
     }
     InitLocalPlayers(gSpecialVar_0x8004);
+
     if (gSpecialVar_0x8004 == 0)
         SetMainCallback2(CB2_StartBlenderLink);
     else
@@ -1240,6 +1249,7 @@ static void CB2_StartBlenderLink(void)
                     memcpy(&gBerryBlender->blendedBerries[i], &gBlockRecvBuffer[i][0], sizeof(struct BlenderBerry));
                     gBerryBlender->chosenItemId[i] = gBerryBlender->blendedBerries[i].itemId;
                 }
+
                 ResetBlockReceivedFlags();
                 gBerryBlender->mainState++;
             }
@@ -1396,6 +1406,7 @@ static void SetOpponentsBerryData(u16 playerBerryItemId, u8 playersNum, struct B
 {
     u16 opponentSetId = 0;
     u16 i;
+
     if (playerBerryItemId == ITEM_ENIGMA_BERRY)
     {
         for (i = 0; i < FLAVOR_COUNT; i++)
@@ -1990,6 +2001,7 @@ static u32 CalculatePokeblockColor(struct BlenderBerry *berries, s16 *_flavors, 
     for (i = 0; i <= FLAVOR_COUNT; i++)
 #endif //UBFIX
         flavors[i] = _flavors[i];
+
     j = 0;
     for (i = 0; i < FLAVOR_COUNT; i++)
     {
@@ -1998,6 +2010,7 @@ static u32 CalculatePokeblockColor(struct BlenderBerry *berries, s16 *_flavors, 
     }
     if (j == FLAVOR_COUNT || negativeFlavors > 3)
         return PBLOCK_CLR_BLACK;
+
     for (i = 0; i < numPlayers; i++)
     {
         for (j = 0; j < numPlayers; j++)
@@ -2007,6 +2020,7 @@ static u32 CalculatePokeblockColor(struct BlenderBerry *berries, s16 *_flavors, 
                     return PBLOCK_CLR_BLACK;
         }
     }
+
     numFlavors = 0;
     for (numFlavors = 0, i = 0; i < FLAVOR_COUNT; i++)
     {
@@ -2015,8 +2029,10 @@ static u32 CalculatePokeblockColor(struct BlenderBerry *berries, s16 *_flavors, 
     }
     if (numFlavors > 3)
         return PBLOCK_CLR_WHITE;
+
     if (numFlavors == 3)
         return PBLOCK_CLR_GRAY;
+
     for (i = 0; i < FLAVOR_COUNT; i++)
     {
         if (flavors[i] > 50)
@@ -2032,6 +2048,7 @@ static u32 CalculatePokeblockColor(struct BlenderBerry *berries, s16 *_flavors, 
         return PBLOCK_CLR_GREEN;
     if (numFlavors == 1 && flavors[FLAVOR_SOUR] > 0)
         return PBLOCK_CLR_YELLOW;
+
     if (numFlavors == 2)
     {
         s32 idx = 0;
@@ -2112,7 +2129,7 @@ static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *p
     sPokeblockFlavors[FLAVOR_DRY] -= sPokeblockFlavors[FLAVOR_SWEET];
     sPokeblockFlavors[FLAVOR_SWEET] -= sPokeblockFlavors[FLAVOR_BITTER];
     sPokeblockFlavors[FLAVOR_BITTER] -= sPokeblockFlavors[FLAVOR_SOUR];
-    sPokeblockFlavors[FLAVOR_SOUR] -= multiuseVar;
+    sPokeblockFlavors[FLAVOR_SOUR]   -= multiuseVar;
 
     multiuseVar = 0;
     for (i = 0; i < FLAVOR_COUNT; i++)
@@ -2134,6 +2151,7 @@ static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *p
                 sPokeblockFlavors[i] -= multiuseVar;
         }
     }
+
     for (i = 0; i < FLAVOR_COUNT; i++)
     {
         sDebug_PokeblockFactorFlavors[i] = sPokeblockFlavors[i];
@@ -2152,14 +2170,17 @@ static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *p
             flavor++;
         sPokeblockFlavors[i] = flavor;
     }
+
     for (i = 0; i < FLAVOR_COUNT; i++)
     {
         sDebug_PokeblockFactorFlavorsAfterRPM[i] = sPokeblockFlavors[i];
     }
     pokeblock->color = CalculatePokeblockColor(berries, &sPokeblockFlavors[FLAVOR_SPICY], numPlayers, numNegatives);
     sPokeblockFlavors[FLAVOR_COUNT] = (sPokeblockFlavors[FLAVOR_COUNT] / numPlayers) - numPlayers;
+
     if (sPokeblockFlavors[FLAVOR_COUNT] < 0)
         sPokeblockFlavors[FLAVOR_COUNT] = 0;
+
     if (pokeblock->color == PBLOCK_CLR_BLACK)
     {
         multiuseVar = Random() % (int)ARRAY_COUNT(sBlackPokeblockFlavorFlags);
@@ -2171,17 +2192,20 @@ static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *p
                 sPokeblockFlavors[i] = 0;
         }
     }
+
     for (i = 0; i < FLAVOR_COUNT + 1; i++)
     {
         if (sPokeblockFlavors[i] > 255)
             sPokeblockFlavors[i] = 255;
     }
-    pokeblock->spicy = sPokeblockFlavors[FLAVOR_SPICY];
-    pokeblock->dry = sPokeblockFlavors[FLAVOR_DRY];
-    pokeblock->sweet = sPokeblockFlavors[FLAVOR_SWEET];
+
+    pokeblock->spicy  = sPokeblockFlavors[FLAVOR_SPICY];
+    pokeblock->dry    = sPokeblockFlavors[FLAVOR_DRY];
+    pokeblock->sweet  = sPokeblockFlavors[FLAVOR_SWEET];
     pokeblock->bitter = sPokeblockFlavors[FLAVOR_BITTER];
-    pokeblock->sour = sPokeblockFlavors[FLAVOR_SOUR];
-    pokeblock->feel = sPokeblockFlavors[FLAVOR_COUNT];
+    pokeblock->sour   = sPokeblockFlavors[FLAVOR_SOUR];
+    pokeblock->feel   = sPokeblockFlavors[FLAVOR_COUNT];
+
     for (i = 0; i < FLAVOR_COUNT + 1; i++)
     {
         flavors[i] = sPokeblockFlavors[i];
@@ -2411,6 +2435,7 @@ static void CB2_EndBlenderGame(void)
         }
         break;
     }
+
     RestoreBgCoords();
     UpdateRPM(gBerryBlender->speed);
     ProcessLinkPlayerCmds();
@@ -2472,6 +2497,7 @@ static bool8 LinkPlayAgainHandleSaving(void)
         }
         break;
     }
+
     return FALSE;
 }
 
@@ -2724,6 +2750,7 @@ static void ProcessLinkPlayerCmds(void)
 static void DrawBlenderCenter(struct BgAffineDstData *dest)
 {
     struct BgAffineSrcData affineSrc;
+
     affineSrc.texX = (DISPLAY_WIDTH / 2) << 8;
     affineSrc.texY = (DISPLAY_HEIGHT / 2) << 8;
     affineSrc.scrX = DISPLAY_WIDTH / 2 - gBerryBlender->bg_X;
@@ -2904,6 +2931,7 @@ static void SpriteCB_CountdownNumber(struct Sprite *sprite)
         }
         break;
     }
+
     sprite->y2 = sprite->sYPos;
 }
 
@@ -3027,10 +3055,12 @@ static void RestoreBgCoords(void)
 static void BlenderLandShakeBgCoord(s16 *coord, u16 timer)
 {
     s32 strength;
+
     if (timer < 10)
         strength = 16;
     else
         strength = 8;
+
     if (*coord == 0)
         *coord = (Random() % strength) - (strength / 2);
     else
@@ -3189,6 +3219,7 @@ static bool8 PrintBlendingResults(void)
             if (gBerryBlender->chosenItemId[i] != ITEM_NONE)
                 berryIds[i] = gBerryBlender->chosenItemId[i] - FIRST_BERRY_INDEX;
         }
+
         Debug_SetStageVars();
         CalculatePokeblock(gBerryBlender->blendedBerries, &pokeblock, gBerryBlender->numPlayers, flavors, gBerryBlender->maxRPM);
         PrintMadePokeblockString(&pokeblock, gBerryBlender->stringVar);
@@ -3211,6 +3242,7 @@ static bool8 PrintBlendingResults(void)
         }
         break;
     }
+
     return FALSE;
 }
 
@@ -3363,6 +3395,7 @@ static bool8 PrintBlendingRanking(void)
         gBerryBlender->mainState = 0;
         return TRUE;
     }
+
     return FALSE;
 }
 
