@@ -3734,7 +3734,8 @@ static void Cmd_end(void)
 
 static void Cmd_end2(void)
 {
-    //not much difference between this and 3D. It's more apparent in Emerald
+    // Unlike end (0x3D), leave gMoveResultFlags intact.
+    // In Emerald, end also awards Battle Arena skill points.
     gActiveBattler = 0;
     gCurrentActionFuncId = B_ACTION_TRY_FINISH;
 }
@@ -3817,7 +3818,8 @@ static void Cmd_playanimation(void)
     }
 }
 
-static void Cmd_playanimation_var(void) // animation Id is stored in the first pointer
+// The first pointer supplies the animation ID. Skipped animations advance without a pause.
+static void Cmd_playanimation_var(void)
 {
     const u16 *argumentPtr;
     const u8 *animationIdPtr;
@@ -5856,6 +5858,7 @@ static void Cmd_tryexplosion(void)
     if (gBattleControllerExecFlags)
         return;
 
+    // Damp is the only failure condition checked by this command.
     for (gBattlerTarget = 0; gBattlerTarget < gBattlersCount; gBattlerTarget++)
     {
         if (gBattleMons[gBattlerTarget].ability == ABILITY_DAMP)
@@ -5864,12 +5867,14 @@ static void Cmd_tryexplosion(void)
 
     if (gBattlerTarget == gBattlersCount)
     {
+        // Success, no battlers with Damp. Drop user's HP bar to 0
         gActiveBattler = gBattlerAttacker;
         gBattleMoveDamage = gBattleMons[gActiveBattler].hp;
         BtlController_EmitHealthBarUpdate(B_COMM_TO_CONTROLLER, INSTANT_HP_BAR_DROP);
         MarkBattlerForControllerExec(gActiveBattler);
         gBattlescriptCurrInstr++;
 
+        // Find first target
         for (gBattlerTarget = 0; gBattlerTarget < gBattlersCount; gBattlerTarget++)
         {
             if (gBattlerTarget == gBattlerAttacker)
@@ -5880,6 +5885,7 @@ static void Cmd_tryexplosion(void)
     }
     else
     {
+        // Failed, a battler has Damp
         gLastUsedAbility = ABILITY_DAMP;
         RecordAbilityBattle(gBattlerTarget, gBattleMons[gBattlerTarget].ability);
         gBattlescriptCurrInstr = BattleScript_DampStopsExplosion;
@@ -5899,7 +5905,8 @@ static void Cmd_setatkhptozero(void)
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_jumpifnexttargetvalid(void) //used by intimidate to loop through all targets
+// Advance to the next target for Explosion, Earthquake and Magnitude.
+static void Cmd_jumpifnexttargetvalid(void)
 {
     const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 
@@ -5919,7 +5926,9 @@ static void Cmd_jumpifnexttargetvalid(void) //used by intimidate to loop through
             gBattlescriptCurrInstr = jumpPtr;
     }
     else
+    {
         gBattlescriptCurrInstr += 5;
+    }
 }
 
 static void Cmd_tryhealhalfhealth(void)
@@ -6070,7 +6079,9 @@ static void Cmd_trysetrest(void)
     gBattleMoveDamage = gBattleMons[gBattlerTarget].maxHP * (-1);
 
     if (gBattleMons[gBattlerTarget].hp == gBattleMons[gBattlerTarget].maxHP)
+    {
         gBattlescriptCurrInstr = failJump;
+    }
     else
     {
         if (gBattleMons[gBattlerTarget].status1 & ((u8)(~STATUS1_SLEEP)))
@@ -6130,8 +6141,11 @@ static void Cmd_jumpifcantmakeasleep(void)
     const u8 *jumpPtr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
 
     if (UproarWakeUpCheck(gBattlerTarget))
+    {
         gBattlescriptCurrInstr = jumpPtr;
-    else if (gBattleMons[gBattlerTarget].ability == ABILITY_INSOMNIA || gBattleMons[gBattlerTarget].ability == ABILITY_VITAL_SPIRIT)
+    }
+    else if (gBattleMons[gBattlerTarget].ability == ABILITY_INSOMNIA
+            || gBattleMons[gBattlerTarget].ability == ABILITY_VITAL_SPIRIT)
     {
         gLastUsedAbility = gBattleMons[gBattlerTarget].ability;
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_STAYED_AWAKE_USING;
@@ -6405,16 +6419,15 @@ static void Cmd_statbuffchange(void)
         gBattlescriptCurrInstr += 6;
 }
 
-static void Cmd_normalisebuffs(void) //haze
+// Haze
+static void Cmd_normalisebuffs(void)
 {
     s32 i, j;
 
     for (i = 0; i < gBattlersCount; i++)
     {
         for (j = 0; j < NUM_BATTLE_STATS; j++)
-        {
             gBattleMons[i].statStages[j] = DEFAULT_STAT_STAGE;
-        }
     }
 
     gBattlescriptCurrInstr++;
@@ -6425,7 +6438,8 @@ static void Cmd_setbide(void)
     gBattleMons[gBattlerAttacker].status2 |= STATUS2_MULTIPLETURNS;
     gLockedMoves[gBattlerAttacker] = gCurrentMove;
     gBideDmg[gBattlerAttacker] = 0;
-    gBattleMons[gBattlerAttacker].status2 |= STATUS2_BIDE_TURN(2); //2 turns
+    gBattleMons[gBattlerAttacker].status2 |= STATUS2_BIDE_TURN(2);
+
     gBattlescriptCurrInstr++;
 }
 
@@ -6745,7 +6759,8 @@ static void Cmd_tryKO(void)
     }
 }
 
-static void Cmd_damagetohalftargethp(void) //super fang
+// Super Fang
+static void Cmd_damagetohalftargethp(void)
 {
     gBattleMoveDamage = gBattleMons[gBattlerTarget].hp / 2;
     if (gBattleMoveDamage == 0)
@@ -7444,8 +7459,12 @@ static void TrySetDestinyBondToHappen(void)
 {
     u8 sideAttacker = GetBattlerSide(gBattlerAttacker);
     u8 sideTarget = GetBattlerSide(gBattlerTarget);
-    if (gBattleMons[gBattlerTarget].status2 & STATUS2_DESTINY_BOND && sideAttacker != sideTarget && !(gHitMarker & HITMARKER_GRUDGE))
+    if (gBattleMons[gBattlerTarget].status2 & STATUS2_DESTINY_BOND
+        && sideAttacker != sideTarget
+        && !(gHitMarker & HITMARKER_GRUDGE))
+    {
         gHitMarker |= HITMARKER_DESTINYBOND;
+    }
 }
 
 static void Cmd_trysetdestinybondtohappen(void)
@@ -7724,7 +7743,7 @@ static void Cmd_friendshiptodamagecalculation(void)
 {
     if (gBattleMoves[gCurrentMove].effect == EFFECT_RETURN)
         gDynamicBasePower = 10 * (gBattleMons[gBattlerAttacker].friendship) / 25;
-    else //EFFECT_FRUSTRATION
+    else // EFFECT_FRUSTRATION
         gDynamicBasePower = 10 * (MAX_FRIENDSHIP - gBattleMons[gBattlerAttacker].friendship) / 25;
 
     gBattlescriptCurrInstr++;
@@ -7883,7 +7902,8 @@ static void Cmd_setsunny(void)
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_maxattackhalvehp(void) //belly drum
+// Belly Drum
+static void Cmd_maxattackhalvehp(void)
 {
     u32 halfHp = gBattleMons[gBattlerAttacker].maxHP / 2;
 
@@ -7906,7 +7926,8 @@ static void Cmd_maxattackhalvehp(void) //belly drum
     }
 }
 
-static void Cmd_copyfoestats(void) //psych up
+// Psych Up
+static void Cmd_copyfoestats(void)
 {
     s32 i;
 
@@ -7914,7 +7935,8 @@ static void Cmd_copyfoestats(void) //psych up
     {
         gBattleMons[gBattlerAttacker].statStages[i] = gBattleMons[gBattlerTarget].statStages[i];
     }
-    gBattlescriptCurrInstr += 5; //why not 1? possible unused fail possibility?
+
+    gBattlescriptCurrInstr += 5; // Has an unused jump ptr(possibly for a failed attempt) parameter.
 }
 
 static void Cmd_rapidspinfree(void) //rapid spin
@@ -8157,14 +8179,19 @@ static void Cmd_sethail(void)
     gBattlescriptCurrInstr++;
 }
 
-static void Cmd_trymemento(void) //memento
+// Memento
+static void Cmd_trymemento(void)
 {
     if (gBattleMons[gBattlerTarget].statStages[STAT_ATK] == MIN_STAT_STAGE
         && gBattleMons[gBattlerTarget].statStages[STAT_SPATK] == MIN_STAT_STAGE
         && gBattleCommunication[MISS_TYPE] != B_MSG_PROTECTED)
-            gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    {
+        // Failed, unprotected target already has minimum Attack and Special Attack.
+        gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
     else
     {
+        // Success, drop user's HP bar to 0
         gActiveBattler = gBattlerAttacker;
         gBattleMoveDamage = gBattleMons[gActiveBattler].hp;
         BtlController_EmitHealthBarUpdate(B_COMM_TO_CONTROLLER, INSTANT_HP_BAR_DROP);
@@ -8173,7 +8200,8 @@ static void Cmd_trymemento(void) //memento
     }
 }
 
-static void Cmd_setforcedtarget(void) //follow me
+// Follow Me
+static void Cmd_setforcedtarget(void)
 {
     gSideTimers[GetBattlerSide(gBattlerAttacker)].followmeTimer = 1;
     gSideTimers[GetBattlerSide(gBattlerAttacker)].followmeTarget = gBattlerAttacker;
@@ -8214,7 +8242,9 @@ static void Cmd_cureifburnedparalyzedorpoisoned(void) //refresh
 static void Cmd_settorment(void)
 {
     if (gBattleMons[gBattlerTarget].status2 & STATUS2_TORMENT)
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
     else
     {
         gBattleMons[gBattlerTarget].status2 |= STATUS2_TORMENT;
@@ -8239,7 +8269,9 @@ static void Cmd_settaunt(void)
         gBattlescriptCurrInstr += 5;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_trysethelpinghand(void)
@@ -8336,7 +8368,8 @@ static void Cmd_tryswapitems(void)
     }
 }
 
-static void Cmd_trycopyability(void) //role play
+// Role Play
+static void Cmd_trycopyability(void)
 {
     if (gBattleMons[gBattlerTarget].ability != ABILITY_NONE
         && gBattleMons[gBattlerTarget].ability != ABILITY_WONDER_GUARD)
@@ -8346,7 +8379,9 @@ static void Cmd_trycopyability(void) //role play
         gBattlescriptCurrInstr += 5;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_trywish(void)
@@ -8379,10 +8414,13 @@ static void Cmd_trywish(void)
     }
 }
 
-static void Cmd_trysetroots(void) //ingrain
+// Ingrain
+static void Cmd_trysetroots(void)
 {
     if (gStatuses3[gBattlerAttacker] & STATUS3_ROOTED)
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
     else
     {
         gStatuses3[gBattlerAttacker] |= STATUS3_ROOTED;
@@ -8434,6 +8472,7 @@ static void Cmd_scaledamagebyhealthratio(void)
     gBattlescriptCurrInstr++;
 }
 
+// Skill Swap
 static void Cmd_tryswapabilities(void)
 {
     if ((gBattleMons[gBattlerAttacker].ability == ABILITY_NONE
@@ -8441,7 +8480,9 @@ static void Cmd_tryswapabilities(void)
      || gBattleMons[gBattlerAttacker].ability == ABILITY_WONDER_GUARD
      || gBattleMons[gBattlerTarget].ability == ABILITY_WONDER_GUARD
      || gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
-        gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+     {
+         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+     }
     else
     {
         u8 abilityAtk = gBattleMons[gBattlerAttacker].ability;
@@ -8495,7 +8536,9 @@ static void Cmd_tryimprison(void)
 static void Cmd_trysetgrudge(void)
 {
     if (gStatuses3[gBattlerAttacker] & STATUS3_GRUDGE)
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
     else
     {
         gStatuses3[gBattlerAttacker] |= STATUS3_GRUDGE;
@@ -8722,7 +8765,8 @@ static void Cmd_trycastformdatachange(void)
     }
 }
 
-static void Cmd_settypebasedhalvers(void) //water/mud sport
+// Water and Mud Sport
+static void Cmd_settypebasedhalvers(void)
 {
     bool8 worked = FALSE;
 
@@ -8735,7 +8779,7 @@ static void Cmd_settypebasedhalvers(void) //water/mud sport
             worked = TRUE;
         }
     }
-    else //water sport
+    else // Water Sport
     {
         if (!(gStatuses3[gBattlerAttacker] & STATUS3_WATERSPORT))
         {
@@ -8803,7 +8847,9 @@ static void Cmd_settypetoenvironment(void)
         gBattlescriptCurrInstr += 5;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_pursuitdoubles(void)
