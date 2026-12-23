@@ -712,6 +712,10 @@ static bool8 (*const sReelTasks[])(struct Task *task) =
     [REEL_TASK_STOP_SHAKE] = ReelTask_ShakingStop,
 };
 
+// Returns true if it is possible to match the bias symbol in the reel.
+//
+// Modifies the winnerRows and reelExtraTurns to indicate how to match the bias
+// symbol.
 static bool8 (*const sDecideStop_Bias[NUM_REELS])(void) =
 {
     DecideStop_Bias_Reel1,
@@ -817,17 +821,21 @@ static const s16 sPikachuAuraFlashDelays[] = {10, 8, 6, 4};
 
 static void (*const sInfoBoxTasks[])(struct Task *task) =
 {
+    // Go to Info screen
     InfoBox_FadeIn,
     InfoBox_WaitFade,
     InfoBox_DrawWindow,
     InfoBox_WaitFade,
+    // On Info screen
     InfoBox_WaitInput,
+    // Exit Info screen
     InfoBox_WaitFade,
     InfoBox_RestoreSlotMachineDisplay,
     InfoBox_WaitFade,
-    InfoBox_FreeTask
+    InfoBox_FreeTask,
 };
 
+// Just idles, digital display is handled by CreateDigitalDisplayScene and sprite callbacks
 static void (*const sDigitalDisplayTasks[])(struct Task *task) =
 {
     DigitalDisplay_Idle,
