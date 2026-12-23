@@ -39,7 +39,6 @@ enum
 
 static void CB2_MainMenu(void);
 static void VBlankCB_MainMenu(void);
-static void CB2_ReinitMainMenu(void);
 static u32 InitMainMenu(bool8 returningFromOptionsMenu);
 static void Task_MainMenuCheckSaveFile(u8 taskId);
 static void Task_WaitForSaveFileErrorWindow(u8 taskId);
@@ -194,7 +193,7 @@ void CB2_InitMainMenu(void)
     InitMainMenu(FALSE);
 }
 
-static void CB2_ReinitMainMenu(void)
+void CB2_ReinitMainMenu(void)
 {
     InitMainMenu(TRUE);
 }

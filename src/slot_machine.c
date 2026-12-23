@@ -2064,7 +2064,7 @@ static void AdvanceSlotReel(u8 reelIndex, s16 value)
     sSlotMachine->reelPositions[reelIndex] = SYMBOLS_PER_REEL - sSlotMachine->reelPixelOffsets[reelIndex] / REEL_SYMBOL_HEIGHT;
 }
 
-static s16 AdvanceSlotReelToNextSymbol(u8 reelIndex, s16 value)
+s16 AdvanceSlotReelToNextSymbol(u8 reelIndex, s16 value)
 {
     s16 offset = sSlotMachine->reelPixelOffsets[reelIndex] % REEL_SYMBOL_HEIGHT;
     if (offset != 0)
@@ -2084,7 +2084,7 @@ static void AdvanceReeltimeReel(s16 value)
     sSlotMachine->reeltimePosition = REELTIME_SYMBOLS - sSlotMachine->reeltimePixelOffset / REELTIME_SYMBOL_HEIGHT;
 }
 
-static s16 AdvanceReeltimeReelToNextSymbol(s16 value)
+s16 AdvanceReeltimeReelToNextSymbol(s16 value)
 {
     s16 offset = sSlotMachine->reeltimePixelOffset % REELTIME_SYMBOL_HEIGHT;
     if (offset != 0)

@@ -316,7 +316,7 @@ static const struct YesNoFuncTable sYesNoTossFunctions = {ConfirmToss, CancelTos
 
 static const struct YesNoFuncTable sYesNoSellItemFunctions = {ConfirmSell, CancelSell};
 
-static void CB2_BagMenuRun(void)
+void CB2_BagMenuRun(void)
 {
     AnimateSprites();
     BuildOamBuffer();
@@ -325,7 +325,7 @@ static void CB2_BagMenuRun(void)
     UpdatePaletteFade();
 }
 
-static void VBlankCB_BagMenuRun(void)
+void VBlankCB_BagMenuRun(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
