@@ -228,8 +228,8 @@ static const u16 sSpinningPokenav_Pal[] = INCGFX_U16("graphics/pokenav/nav_icon.
 const u8 gSpinningPokenav_Gfx[] = INCGFX_U8("graphics/pokenav/nav_icon.png", ".4bpp.lz");
 static const u8 sConditionPokeball_Gfx[] = INCGFX_U8("graphics/pokenav/condition/pokeball.png", ".4bpp");
 static const u8 sConditionPokeballPlaceholder_Gfx[] = INCGFX_U8("graphics/pokenav/condition/pokeball_placeholder.png", ".4bpp");
-static const u16 sPokenavSparkle_Pal[] = INCGFX_U16("graphics/pokenav/condition/sparkle.png", ".gbapal");
-static const u8 sPokenavSparkle_Gfx[] = INCGFX_U8("graphics/pokenav/condition/sparkle.png", ".4bpp");
+static const u16 sConditionSparkle_Pal[] = INCGFX_U16("graphics/pokenav/condition/sparkle.png", ".gbapal");
+static const u8 sConditionSparkle_Gfx[] = INCGFX_U8("graphics/pokenav/condition/sparkle.png", ".4bpp");
 static const u8 sListArrow_Gfx[] = INCGFX_U8("graphics/pokenav/list_arrows.png", ".4bpp");
 const u8 gUnknown_083E3BC0[] =  INCBIN_U8("graphics/pokenav/83E3BC0.bin");
 const u8 gTiles_083E3BE0[] = INCGFX_U8("graphics/unknown/unknown_3E3BE0.png", ".4bpp");
@@ -928,8 +928,8 @@ const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
     .callback = SpriteCallbackDummy,
 };
 
-const struct SpriteSheet gSpriteSheet_ConditionSparkle = {sPokenavSparkle_Gfx, sizeof(sPokenavSparkle_Gfx), GFXTAG_CONDITION_SPARKLE};
-const struct SpritePalette gSpritePalette_ConditionSparkle = {sPokenavSparkle_Pal, PALTAG_CONDITION_SPARKLE};
+const struct SpriteSheet gSpriteSheet_ConditionSparkle = {sConditionSparkle_Gfx, sizeof(sConditionSparkle_Gfx), GFXTAG_CONDITION_SPARKLE};
+const struct SpritePalette gSpritePalette_ConditionSparkle = {sConditionSparkle_Pal, PALTAG_CONDITION_SPARKLE};
 
 const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] =
 {
