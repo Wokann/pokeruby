@@ -594,6 +594,7 @@ const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[] =
     },
     {}
 };
+
 const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] =
 {
     {
@@ -603,15 +604,25 @@ const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[] =
     },
     {}
 };
+
 const struct CompressedSpriteSheet gSpriteSheet_IntroLatios[] =
 {
-    { .data = sLatios_Gfx, .size = 0x1000, .tag = TAG_LATIOS },
-    {},
+    {
+        .data = sLatios_Gfx,
+        .size = 0x1000,
+        .tag = TAG_LATIOS
+    },
+    {}
 };
+
 const struct CompressedSpriteSheet gSpriteSheet_IntroLatias[] =
 {
-    { .data = sLatias_Gfx, .size = 0x1000, .tag = TAG_LATIAS },
-    {},
+    {
+        .data = sLatias_Gfx,
+        .size = 0x1000,
+        .tag = TAG_LATIAS
+    },
+    {}
 };
 
 const struct SpritePalette gSpritePalettes_Credits[] =
