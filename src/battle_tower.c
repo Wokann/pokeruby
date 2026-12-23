@@ -37,7 +37,6 @@
 
 // This file's functions.
 static void ResetBattleTowerStreak(u8 levelType);
-extern void SetBattleTowerTrainerGfxId(u8 trainerId);
 static void SetTowerInterviewData(void);
 static void ValidateBattleTowerRecordChecksums(void);
 static void SaveCurrentWinStreak(void);

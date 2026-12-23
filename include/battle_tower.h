@@ -40,6 +40,7 @@ extern const u8 gTowerMaleTrainerGfxIds[30];
 extern const u8 gTowerFemaleFacilityClasses[20];
 extern const u8 gTowerFemaleTrainerGfxIds[20];
 
+void SetBattleTowerTrainerGfxId(u8 trainerId);
 void SetEReaderTrainerGfxId(void);
 void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record);
 u8 GetBattleTowerTrainerFrontSpriteId(void);
