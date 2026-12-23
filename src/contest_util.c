@@ -57,10 +57,7 @@ enum {
     SLIDING_MON_EXITED,
 };
 
-#define GET_CONTEST_WINNER_ID(i) {                                                    \
-    for ((i) = 0; (i) < CONTESTANT_COUNT && gContestFinalStandings[(i)] != 0; (i)++)  \
-        ;                                                                             \
-}
+#define GET_CONTEST_WINNER_ID(i) { for ((i) = 0; (i) < CONTESTANT_COUNT && gContestFinalStandings[(i)] != 0; (i)++); }
 
 // Gfx/pal tags for the text window sprites on the contest results screen.
 // Both types of text windows are made up of 4 individual sprites

@@ -3705,7 +3705,7 @@ static void CreateCreditPayoutNumberSprites(void)
 #define sIsPayout data[0]
 #define sDigitMin data[1]
 #define sDigitMax data[2]
-#define sCurNum data[3]
+#define sCurNum   data[3] // Only used to determine whether the sprite has already been updated to show the correct digit
 
 static void CreateCoinNumberSprite(s16 x, s16 y, bool8 isPayout, s16 digitMult)
 {
