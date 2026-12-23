@@ -542,6 +542,7 @@ static bool8 TryStartStepCountScript(void)
         ScriptContext_SetupScript(EventScript_EggHatch);
         return TRUE;
     }
+
     if (SafariZoneTakeStep() == TRUE)
         return TRUE;
     if (CountSSTidalStep(1) == TRUE)

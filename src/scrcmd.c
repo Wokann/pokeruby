@@ -1808,6 +1808,7 @@ bool8 ScrCmd_choosecontestmon(struct ScriptContext *ctx)
     return TRUE;
 }
 
+
 bool8 ScrCmd_startcontest(struct ScriptContext *ctx)
 {
     StartContest();

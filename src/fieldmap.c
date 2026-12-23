@@ -223,7 +223,6 @@ static void FillNorthConnection(const struct MapHeader *mapHeader, const struct 
     FillConnection(x, /*y*/ 0, connectedMapHeader, x2, y2, width, /*height*/ MAP_OFFSET);
 }
 
-
 static void FillWestConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)
 {
     s32 y;

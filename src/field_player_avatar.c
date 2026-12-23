@@ -352,6 +352,7 @@ static bool8 TryInterruptObjectEventSpecialAnim(struct ObjectEvent *playerObjEve
             return TRUE;
         }
     }
+
     return FALSE;
 }
 

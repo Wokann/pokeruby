@@ -1696,6 +1696,7 @@ static bool32 LoadMapInStepsLink(u8 *state)
     case 13:
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -1764,6 +1765,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 returningToContestHall)
     case 13:
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -1789,6 +1791,7 @@ static bool32 ReturnToFieldLocal(u8 *state)
     case 3:
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -1855,6 +1858,7 @@ static bool32 ReturnToFieldLink(u8 *state)
         (*state)++;
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -2151,6 +2155,7 @@ static void UpdateAllLinkPlayers(u16 *keys, s32 selfId)
 {
     struct CableClubPlayer trainer;
     s32 i;
+
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
     {
         u16 key = keys[i];
@@ -2855,6 +2860,7 @@ static void SpriteCB_LinkPlayer(struct Sprite *sprite)
         StartSpriteAnim(sprite, GetFaceDirectionAnimNum(linkDirection(objEvent)));
     else
         StartSpriteAnimIfDifferent(sprite, GetMoveDirectionAnimNum(linkDirection(objEvent)));
+
     UpdateObjectEventSpriteInvisibility(sprite, FALSE);
     if (objEvent->triggerGroundEffectsOnMove)
     {

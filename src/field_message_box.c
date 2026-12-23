@@ -25,6 +25,7 @@ void InitFieldMessageBox(void)
 static void Task_DrawFieldMessage(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
+
     switch (task->tState)
     {
     case 0:

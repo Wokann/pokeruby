@@ -153,6 +153,7 @@ static void SetWalkSlowSpriteData(struct Sprite *sprite, u8 direction);
 static bool8 UpdateWalkSlowAnim(struct Sprite *sprite);
 static u8 DoJumpSpriteMovement(struct Sprite *);
 static u8 DoJumpSpecialSpriteMovement(struct Sprite *);
+static bool8 NpcTakeStep(struct Sprite *);
 static bool8 IsElevationMismatchAt(u8 elevation, s16 x, s16 y);
 static bool8 AreElevationsCompatible(u8 z1, u8 z2);
 static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent *, struct Sprite *);
@@ -1269,7 +1270,6 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
 
     if (GetAvailableObjectEventId(template->localId, mapNum, mapGroup, &objectEventId) != 0)
         return OBJECT_EVENTS_COUNT;
-
     objectEvent = &gObjectEvents[objectEventId];
     ClearObjectEvent(objectEvent);
     initialX = template->x + MAP_OFFSET;
@@ -1297,7 +1297,6 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
     objectEvent->previousMovementDirection = gInitialMovementTypeFacingDirections[template->movementType];
     SetObjectEventDirection(objectEvent, objectEvent->previousMovementDirection);
     SetObjectEventDynamicGraphicsId(objectEvent);
-
     if (sMovementTypeHasRange[objectEvent->movementType])
     {
         // Ensure a ranged movement type has at least 1 tile of room to move.
@@ -1426,6 +1425,7 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
         gObjectEvents[objectEventId].active = FALSE;
         return OBJECT_EVENTS_COUNT;
     }
+
     sprite = &gSprites[spriteId];
     GetMapCoordsFromSpritePos(cameraDeltaX + objectEvent->currentCoords.x, cameraDeltaY + objectEvent->currentCoords.y, &sprite->x, &sprite->y);
     sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
@@ -1717,6 +1717,7 @@ void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
     } while (0);
     CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(objectEvent->graphicsId, objectEvent->movementType, &spriteTemplate, &subspriteTables);
     spriteTemplate.images = &spriteFrameImage;
+
     *(u16 *)&spriteTemplate.paletteTag = TAG_NONE;
     if (graphicsInfo->paletteSlot == PALSLOT_PLAYER)
     {
@@ -2445,7 +2446,6 @@ u16 GetObjectPaletteTag(u8 palSlot)
             return sSpecialObjectReflectionPaletteSets[i].reflectionPaletteTags[sCurrentReflectionType];
         }
     }
-
     return OBJ_EVENT_PAL_TAG_NONE;
 }
 
@@ -2487,8 +2487,9 @@ bool8 MovementType_WanderAround_Step3(struct ObjectEvent *objectEvent, struct Sp
 
 bool8 MovementType_WanderAround_Step4(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    u8 chosenDirection;
     u8 directions[4];
+    u8 chosenDirection;
+
     memcpy(directions, gStandardDirections, sizeof directions);
     chosenDirection = directions[Random() & (ARRAY_COUNT(directions) - 1)];
     SetObjectEventDirection(objectEvent, chosenDirection);
@@ -2648,8 +2649,10 @@ u8 GetLimitedVectorDirection_WestSouth(s16 dx, s16 dy, s16 absdx, s16 absdy)
     return direction;
 }
 
-u8 GetLimitedVectorDirection_EastSouth(s16 dx, s16 dy, s16 absdx, s16 absdy) {
+u8 GetLimitedVectorDirection_EastSouth(s16 dx, s16 dy, s16 absdx, s16 absdy)
+{
     u8 direction;
+
     direction = GetVectorDirection(dx, dy, absdx, absdy);
     if (direction == DIR_NORTH)
     {
@@ -2966,7 +2969,6 @@ void MovementType_BerryTreeGrowth(struct Sprite *sprite)
     }
     UpdateObjectEventCurrentMovement(objectEvent, sprite, ObjectEventCB2_BerryTree);
 }
-
 static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     return gMovementTypeFuncs_BerryTreeGrowth[sprite->sTypeFuncId](objectEvent, sprite);
@@ -3651,6 +3653,7 @@ bool8 MovementType_WalkBackAndForth_Step0(struct ObjectEvent *objectEvent, struc
 bool8 MovementType_WalkBackAndForth_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     u8 direction;
+
     direction = gInitialMovementTypeFacingDirections[objectEvent->movementType];
     if (objectEvent->directionSequenceIndex != 0)
     {
@@ -4320,7 +4323,6 @@ bool8 MovementType_Invisible_Step0(struct ObjectEvent *objectEvent, struct Sprit
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
-
 bool8 MovementType_Invisible_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
@@ -4953,8 +4955,6 @@ static void StartRunningAnim(struct ObjectEvent *objectEvent, struct Sprite *spr
     SetStepAnimHandleAlternation(objectEvent, sprite, GetRunningDirectionAnimNum(objectEvent->facingDirection));
 }
 
-static bool8 NpcTakeStep(struct Sprite *);
-
 static bool8 UpdateMovementNormal(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     if (NpcTakeStep(sprite))
@@ -5188,6 +5188,7 @@ static u8 UpdateJumpAnim(struct ObjectEvent *objectEvent, struct Sprite *sprite,
     s16 x;
     s16 y;
     u8 result;
+
     memcpy(displacements, sJumpDisplacements, sizeof sJumpDisplacements);
     result = callback(sprite);
     if (result == JUMP_HALFWAY && displacements[sprite->sDistance] != 0)
@@ -5438,6 +5439,7 @@ bool8 MovementAction_WalkFastRight_Step1(struct ObjectEvent *objectEvent, struct
     }
     return FALSE;
 }
+
 
 static void InitMoveInPlace(struct ObjectEvent *objectEvent, struct Sprite *sprite, u8 direction, u8 animNum, u16 duration)
 {
@@ -7108,7 +7110,9 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
     u16 x, y;
     s16 x2, y2;
     const struct ObjectEventGraphicsInfo *graphicsInfo;
+
     objectEvent->offScreen = FALSE;
+
     graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
     if (sprite->coordOffsetEnabled)
     {
@@ -7397,6 +7401,7 @@ static u8 ObjectEventGetNearbyReflectionType(struct ObjectEvent *objEvent)
             RETURN_REFLECTION_TYPE_AT(objEvent->previousCoords.x - j, objEvent->previousCoords.y + one + i)
         }
     }
+
     return REFL_TYPE_NONE;
 
 #undef RETURN_REFLECTION_TYPE_AT
