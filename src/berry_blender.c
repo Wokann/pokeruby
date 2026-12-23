@@ -3062,7 +3062,9 @@ static void BlenderLandShakeBgCoord(s16 *coord, u16 timer)
         strength = 8;
 
     if (*coord == 0)
+    {
         *coord = (Random() % strength) - (strength / 2);
+    }
     else
     {
         if (*coord < 0)
