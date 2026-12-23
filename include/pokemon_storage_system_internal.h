@@ -301,7 +301,7 @@ struct PokemonStorageSystemData
     u8 unusedBuffer[MON_PIC_SIZE];
 };
 
-extern u8 gPSSMenuHeaderTilemapBuffer[0xC00];
+extern u8 gStorageSystemDisplayMenuTilemapBuffer[0xC00];
 extern u8 *const gPokeStorageTextTileBuffer;
 extern struct PokemonStorageSystemData *const gPokemonStorageSystemPtr;
 

@@ -1756,33 +1756,33 @@ const u8 gHoennTrainerCardFrontLink_Tilemap[] = INCBIN_U8("graphics/trainer_card
 const u8 ALIGNED(4) gHoennTrainerCardBg_Tilemap[] = INCBIN_U8("graphics/trainer_card/bg.bin");
 
 #if GERMAN
-const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/german/header.png", ".4bpp.lz", "-num_tiles 47");
+const u8 gStorageSystemDisplayMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/german/display_menu.png", ".4bpp.lz", "-num_tiles 47");
 #elif ITALIAN
-const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/italian/header.png", ".4bpp.lz", "-num_tiles 47");
+const u8 gStorageSystemDisplayMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/italian/display_menu.png", ".4bpp.lz", "-num_tiles 47");
 #elif FRENCH
-const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/french/header.png", ".4bpp.lz", "-num_tiles 47");
+const u8 gStorageSystemDisplayMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/french/display_menu.png", ".4bpp.lz", "-num_tiles 47");
 #elif SPANISH
-const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/spanish/header.png", ".4bpp.lz", "-num_tiles 47");
+const u8 gStorageSystemDisplayMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/spanish/display_menu.png", ".4bpp.lz", "-num_tiles 47");
 #else
-const u8 gPSSMenuHeader_Gfx[] = INCGFX_U8("graphics/pokemon_storage/header.png", ".4bpp.lz", "-num_tiles 47");
+const u8 gStorageSystemDisplayMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/display_menu.png", ".4bpp.lz", "-num_tiles 47");
 #endif
-const u16 gPSSMenu1_Pal[] = INCGFX_U16("graphics/pokemon_storage/menu1.pal", ".gbapal");
-const u16 gPSSMenu2_Pal[] = INCBIN_U16("graphics/pokemon_storage/menu2.bin");
-const u8 gPSSMenuHeader_Tilemap[] = INCGFX_U8("graphics/pokemon_storage/header.bin", ".lz");
+const u16 gStorageSystemDisplayMenu_Pal[] = INCGFX_U16("graphics/pokemon_storage/display_menu.pal", ".gbapal");
+const u16 gStorageSystemPkmnDataGray_Pal[] = INCBIN_U16("graphics/pokemon_storage/pkmn_data_gray.pal.bin");
+const u32 gStorageSystemDisplayMenu_Tilemap[] = INCGFX_U32("graphics/pokemon_storage/display_menu.bin", ".lz");
 #if GERMAN
-const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/german/misc1.png", ".4bpp.lz", "-num_tiles 91");
+const u8 gStorageSystemPartyMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/german/party_menu.png", ".4bpp.lz", "-num_tiles 91");
 #elif ITALIAN
-const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/italian/misc1.png", ".4bpp.lz", "-num_tiles 91");
+const u8 gStorageSystemPartyMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/italian/party_menu.png", ".4bpp.lz", "-num_tiles 91");
 #elif FRENCH
-const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/french/misc1.png", ".4bpp.lz", "-num_tiles 91");
+const u8 gStorageSystemPartyMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/french/party_menu.png", ".4bpp.lz", "-num_tiles 91");
 #elif SPANISH
-const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/spanish/misc1.png", ".4bpp.lz", "-num_tiles 91");
+const u8 gStorageSystemPartyMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/spanish/party_menu.png", ".4bpp.lz", "-num_tiles 91");
 #else
-const u8 gPSSMenuMisc_Gfx[] = INCGFX_U8("graphics/pokemon_storage/misc1.png", ".4bpp.lz", "-num_tiles 91");
+const u8 gStorageSystemPartyMenu_Gfx[] = INCGFX_U8("graphics/pokemon_storage/party_menu.png", ".4bpp.lz", "-num_tiles 91");
 #endif
-const u16 gPSSMenu3_Pal[] = INCGFX_U16("graphics/pokemon_storage/menu3.pal", ".gbapal");
-const u16 gPSSMenu4_Pal[] = INCGFX_U16("graphics/pokemon_storage/menu4.pal", ".gbapal");
-const u8 gPSSMenuMisc_Tilemap[] = INCGFX_U8("graphics/pokemon_storage/misc1.bin", ".lz");
+const u16 gStorageSystemPartyMenu_Pal[] = INCGFX_U16("graphics/pokemon_storage/party_menu.pal", ".gbapal");
+const u16 gStorageSystemCloseBoxButton_Pal[] = INCGFX_U16("graphics/pokemon_storage/close_box_button.pal", ".gbapal");
+const u32 gStorageSystemPartyMenu_Tilemap[] = INCGFX_U32("graphics/pokemon_storage/party_menu.bin", ".lz");
 
 #if GERMAN
 const u32 gHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/german/hof.png", ".4bpp.lz", "-num_tiles 37");

@@ -2204,11 +2204,11 @@ static void ScrollBackground(void)
 
 static void InitPalettesAndSprites(void)
 {
-    LZ77UnCompVram(gPSSMenuHeader_Gfx, BG_SCREEN_ADDR(10));
-    LZ77UnCompWram(gPSSMenuHeader_Tilemap, gPSSMenuHeaderTilemapBuffer);
-    TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 0, 0, gPSSMenuHeaderTilemapBuffer, 0, 0, 10, 20);
-    LoadPalette(gPSSMenu1_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
-    LoadPalette(gPSSMenu2_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LZ77UnCompVram(gStorageSystemDisplayMenu_Gfx, BG_SCREEN_ADDR(10));
+    LZ77UnCompWram(gStorageSystemDisplayMenu_Tilemap, gStorageSystemDisplayMenuTilemapBuffer);
+    TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 0, 0, gStorageSystemDisplayMenuTilemapBuffer, 0, 0, 10, 20);
+    LoadPalette(gStorageSystemDisplayMenu_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+    LoadPalette(gStorageSystemPkmnDataGray_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(sExtraBgBlue_Pal, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
     LoadPalette(sExtraBgRed_Pal, BG_PLTT_ID(12), PLTT_SIZE_4BPP);
     LoadPalette(gSharedMenuPalette +  1, (BG_PLTT_ID(15) + 1), PLTT_SIZEOF(1));
@@ -2388,13 +2388,13 @@ static void UpdateWaveformAnimation(void)
 
     if (gPokemonStorageSystemPtr->displayMonSpecies != SPECIES_NONE)
     {
-        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 1, 0, gPSSMenuHeaderTilemapBuffer, 1, 0, 8, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 1, 0, gStorageSystemDisplayMenuTilemapBuffer, 1, 0, 8, 2);
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
             StartSpriteAnimIfDifferent(gPokemonStorageSystemPtr->waveformSprites[i], i * 2 + 1);
     }
     else
     {
-        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 1, 0, gPSSMenuHeaderTilemapBuffer, 10, 0, 8, 2);
+        TilemapRectQueue_AddCopy(BG_SCREEN_ADDR(15), 1, 0, gStorageSystemDisplayMenuTilemapBuffer, 10, 0, 8, 2);
         for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
             StartSpriteAnim(gPokemonStorageSystemPtr->waveformSprites[i], i * 2);
     }
@@ -2403,10 +2403,10 @@ static void UpdateWaveformAnimation(void)
 static void InitSupplementalTilemaps(void)
 {
     REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(15);
-    LZ77UnCompVram(gPSSMenuMisc_Gfx, BG_SCREEN_ADDR(13));
-    LZ77UnCompWram(gPSSMenuMisc_Tilemap, gPokemonStorageSystemPtr->partyMenuTilemapBuffer);
-    LoadPalette(gPSSMenu3_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
-    LoadPalette(gPSSMenu4_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+    LZ77UnCompVram(gStorageSystemPartyMenu_Gfx, BG_SCREEN_ADDR(13));
+    LZ77UnCompWram(gStorageSystemPartyMenu_Tilemap, gPokemonStorageSystemPtr->partyMenuTilemapBuffer);
+    LoadPalette(gStorageSystemPartyMenu_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+    LoadPalette(gStorageSystemCloseBoxButton_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
     DmaClear16(3, BG_SCREEN_ADDR(15), BG_SCREEN_SIZE);
     SetPartySlotTilemaps();
     if (sInPartyMenu)

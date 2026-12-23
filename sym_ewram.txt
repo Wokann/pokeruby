@@ -378,7 +378,7 @@ gBattleMonForms: /* 2024E84 */
 gTileBuffer: /* 2039360 */
 	.space 0x400
 
-gPSSMenuHeaderTilemapBuffer: /* 2039760 */
+gStorageSystemDisplayMenuTilemapBuffer: /* 2039760 */
 	.space 0xC00
 
 	.include "src/menu_cursor.o"

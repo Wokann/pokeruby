@@ -3720,14 +3720,14 @@ extern const u32 gPokedexAreaScreenAreaUnknown_Gfx[];
 extern const u16 gPokedexAreaScreenAreaUnknown_Pal[];
 
 // Pokémon Storage System
-extern const u8 gPSSMenuHeader_Gfx[];
-extern const u8 gPSSMenuHeader_Tilemap[];
-extern const u16 gPSSMenu1_Pal[];
-extern const u16 gPSSMenu2_Pal[];
-extern const u8 gPSSMenuMisc_Gfx[];
-extern const u8 gPSSMenuMisc_Tilemap[];
-extern const u16 gPSSMenu3_Pal[];
-extern const u16 gPSSMenu4_Pal[];
+extern const u8 gStorageSystemDisplayMenu_Gfx[];
+extern const u32 gStorageSystemDisplayMenu_Tilemap[];
+extern const u16 gStorageSystemDisplayMenu_Pal[];
+extern const u16 gStorageSystemPkmnDataGray_Pal[];
+extern const u8 gStorageSystemPartyMenu_Gfx[];
+extern const u32 gStorageSystemPartyMenu_Tilemap[];
+extern const u16 gStorageSystemPartyMenu_Pal[];
+extern const u16 gStorageSystemCloseBoxButton_Pal[];
 
 // Cable Car
 extern const u32 gCableCarBg_Gfx[];
