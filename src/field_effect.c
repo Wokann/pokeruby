@@ -43,11 +43,17 @@ static void PokecenterHealEffect_Init(struct Task *task);
 static void PokecenterHealEffect_WaitForBallPlacement(struct Task *task);
 static void PokecenterHealEffect_WaitForBallFlashing(struct Task *task);
 static void PokecenterHealEffect_WaitForSoundAndEnd(struct Task *task);
+static u8 CreatePokecenterMonitorSprite(s16 x, s16 y);
+static void SpriteCB_PokecenterMonitor(struct Sprite *sprite);
+
 static void Task_HallOfFameRecord(u8 taskId);
 static void HallOfFameRecordEffect_Init(struct Task *task);
 static void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task);
 static void HallOfFameRecordEffect_WaitForBallFlashing(struct Task *task);
 static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task);
+static void CreateHofMonitorSprite(s16 taskId, s16 x, s16 y, bool8 isSmallMonitor);
+static void SpriteCB_HallOfFameMonitor(struct Sprite *sprite);
+
 static u8 CreateGlowingPokeballsEffect(s16 numMons, s16 x, s16 y, bool16 playHealSe);
 static void SpriteCB_PokeballGlowEffect(struct Sprite *sprite);
 static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite);
@@ -59,14 +65,12 @@ static void PokeballGlowEffect_Dummy(struct Sprite *sprite);
 static void PokeballGlowEffect_WaitForSound(struct Sprite *sprite);
 static void PokeballGlowEffect_Idle(struct Sprite *sprite);
 static void SpriteCB_PokeballGlow(struct Sprite *sprite);
-static u8 CreatePokecenterMonitorSprite(s16 x, s16 y);
-static void SpriteCB_PokecenterMonitor(struct Sprite *sprite);
-static void CreateHofMonitorSprite(s16 taskId, s16 x, s16 y, bool8 isSmallMonitor);
-static void SpriteCB_HallOfFameMonitor(struct Sprite *sprite);
+
 static void FieldCallback_UseFly(void);
 static void Task_UseFly(u8 taskId);
 static void FieldCallback_FlyIntoMap(void);
 static void Task_FlyIntoMap(u8 taskId);
+
 static void Task_FallWarpFieldEffect(u8 taskId);
 static bool8 FallWarpEffect_Init(struct Task *task);
 static bool8 FallWarpEffect_WaitWeather(struct Task *task);
@@ -75,6 +79,7 @@ static bool8 FallWarpEffect_Fall(struct Task *task);
 static bool8 FallWarpEffect_Land(struct Task *task);
 static bool8 FallWarpEffect_CameraShake(struct Task *task);
 static bool8 FallWarpEffect_End(struct Task *task);
+
 static void Task_EscalatorWarpOut(u8 taskId);
 static bool8 EscalatorWarpOut_Init(struct Task *task);
 static bool8 EscalatorWarpOut_WaitForPlayer(struct Task *task);
@@ -96,16 +101,19 @@ static bool8 EscalatorWarpIn_Up_Init(struct Task *task);
 static bool8 EscalatorWarpIn_Up_Ride(struct Task *task);
 static bool8 EscalatorWarpIn_WaitForMovement(struct Task *task);
 static bool8 EscalatorWarpIn_End(struct Task *task);
+
 static void Task_UseWaterfall(u8 taskId);
 static bool8 WaterfallFieldEffect_Init(struct Task *task, struct ObjectEvent *objectEvent);
 static bool8 WaterfallFieldEffect_ShowMon(struct Task *task, struct ObjectEvent *objectEvent);
 static bool8 WaterfallFieldEffect_WaitForShowMon(struct Task *task, struct ObjectEvent *objectEvent);
 static bool8 WaterfallFieldEffect_RideUp(struct Task *task, struct ObjectEvent *objectEvent);
 static bool8 WaterfallFieldEffect_ContinueRideOrEnd(struct Task *task, struct ObjectEvent *objectEvent);
+
 static void Task_UseDive(u8 taskId);
 static bool8 DiveFieldEffect_Init(struct Task *task);
 static bool8 DiveFieldEffect_ShowMon(struct Task *task);
 static bool8 DiveFieldEffect_TryWarp(struct Task *task);
+
 static void Task_LavaridgeGymB1FWarp(u8 taskId);
 static bool8 LavaridgeGymB1FWarpEffect_Init(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGymB1FWarpEffect_CameraShake(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -113,35 +121,42 @@ static bool8 LavaridgeGymB1FWarpEffect_Launch(struct Task *task, struct ObjectEv
 static bool8 LavaridgeGymB1FWarpEffect_Rise(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGymB1FWarpEffect_FadeOut(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGymB1FWarpEffect_Warp(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
+
 static void FieldCB_LavaridgeGymB1FWarpExit(void);
 static void Task_LavaridgeGymB1FWarpExit(u8 taskId);
 static bool8 LavaridgeGymB1FWarpExitEffect_Init(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGymB1FWarpExitEffect_StartPopOut(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGymB1FWarpExitEffect_PopOut(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGymB1FWarpExitEffect_End(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
+
 static void Task_LavaridgeGym1FWarp(u8 taskId);
 static bool8 LavaridgeGym1FWarpEffect_Init(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGym1FWarpEffect_AshPuff(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGym1FWarpEffect_Disappear(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGym1FWarpEffect_FadeOut(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static bool8 LavaridgeGym1FWarpEffect_Warp(struct Task *task, struct ObjectEvent *objectEvent, struct Sprite *sprite);
+
 static void Task_EscapeRopeWarpOut(u8 taskId);
 static void EscapeRopeWarpOutEffect_Init(struct Task *task);
 static void EscapeRopeWarpOutEffect_Spin(struct Task *task);
+
 static void FieldCallback_EscapeRopeWarpIn(void);
 static void Task_EscapeRopeWarpIn(u8 taskId);
 static void EscapeRopeWarpInEffect_Init(struct Task *task);
 static void EscapeRopeWarpInEffect_Spin(struct Task *task);
+
 static void Task_TeleportWarpOut(u8 taskId);
 static void TeleportWarpOutFieldEffect_Init(struct Task *task);
 static void TeleportWarpOutFieldEffect_SpinGround(struct Task *task);
 static void TeleportWarpOutFieldEffect_SpinExit(struct Task *task);
 static void TeleportWarpOutFieldEffect_End(struct Task *task);
+
 static void FieldCallback_TeleportWarpIn(void);
 static void Task_TeleportWarpIn(u8 taskId);
 static void TeleportWarpInFieldEffect_Init(struct Task *task);
 static void TeleportWarpInFieldEffect_SpinEnter(struct Task *task);
 static void TeleportWarpInFieldEffect_SpinGround(struct Task *task);
+
 static void Task_FieldMoveShowMonOutdoors(u8 taskId);
 static void FieldMoveShowMonOutdoorsEffect_Init(struct Task *task);
 static void FieldMoveShowMonOutdoorsEffect_LoadGfx(struct Task *task);
@@ -152,6 +167,7 @@ static void FieldMoveShowMonOutdoorsEffect_RestoreBg(struct Task *task);
 static void FieldMoveShowMonOutdoorsEffect_End(struct Task *task);
 static void VBlankCB_FieldMoveShowMonOutdoors(void);
 static void LoadFieldMoveOutdoorStreaksTilemap(u16 offs);
+
 static void Task_FieldMoveShowMonIndoors(u8 taskId);
 static void FieldMoveShowMonIndoorsEffect_Init(struct Task *task);
 static void FieldMoveShowMonIndoorsEffect_LoadGfx(struct Task *task);
@@ -164,17 +180,21 @@ static void VBlankCB_FieldMoveShowMonIndoors(void);
 static void AnimateIndoorShowMonBg(struct Task *task);
 static bool8 SlideIndoorBannerOnscreen(struct Task *task);
 static bool8 SlideIndoorBannerOffscreen(struct Task *task);
+
 static u8 InitFieldMoveMonSprite(u32 species, u32 otId, u32 personality);
 static void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *sprite);
 static void SpriteCB_FieldMoveMonWaitAfterCry(struct Sprite *sprite);
 static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite);
+
 static void Task_SurfFieldEffect(u8 taskId);
 static void SurfFieldEffect_Init(struct Task *task);
 static void SurfFieldEffect_FieldMovePose(struct Task *task);
 static void SurfFieldEffect_ShowMon(struct Task *task);
 static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task);
 static void SurfFieldEffect_End(struct Task *task);
+
 static void SpriteCB_NPCFlyOut(struct Sprite *sprite);
+
 static void Task_FlyOut(u8 taskId);
 static void FlyOutFieldEffect_FieldMovePose(struct Task *task);
 static void FlyOutFieldEffect_ShowMon(struct Task *task);
@@ -185,12 +205,14 @@ static void FlyOutFieldEffect_JumpOnBird(struct Task *task);
 static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task);
 static void FlyOutFieldEffect_WaitFlyOff(struct Task *task);
 static void FlyOutFieldEffect_End(struct Task *task);
+
 static u8 CreateFlyBirdSprite(void);
 static u8 GetFlyBirdAnimCompleted(u8 spriteId);
 static void StartFlyBirdSwoopDown(u8 spriteId);
 static void SetFlyBirdPlayerSpriteId(u8 birdSpriteId, u8 playerSpriteId);
 static void SpriteCB_FlyBirdLeaveBall(struct Sprite *sprite);
 static void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite);
+
 static void Task_FlyIn(u8 taskId);
 static void FlyInFieldEffect_BirdSwoopDown(struct Task *task);
 static void FlyInFieldEffect_FlyInWithBird(struct Task *task);
