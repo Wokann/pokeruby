@@ -8,6 +8,7 @@ struct MysteryEventDebugDataSource
 };
 
 // start_menu_debug
+void DebugMenu_InitTestMenu(void);
 void DebugMenu_OpenMainMenu(void);
 
 // tomomichi_debug_menu
@@ -19,6 +20,7 @@ bool8 InitNoharaDebugMenu(void);
 
 // taya_debug_window
 bool8 InitTayaDebugWindow(void);
+bool8 TayaDebugMenu_OpenFlyMap(void);
 
 // kagaya_debug_menu
 bool8 InitKagayaDebugMenu(void);
@@ -57,6 +59,8 @@ extern const u8 gMysteryEventDebugDataSourceCount;
 // nakamura_debug_menu
 bool8 InitNakamuraDebugMenu(void);
 void NakaGenderTest(void);
+bool8 DebugMenu_EffortValues(void);
+bool8 DebugMenu_RandomNumberTest(void);
 
 // sogabe_debug_menu
 int InitSogabeDebugMenu(void);

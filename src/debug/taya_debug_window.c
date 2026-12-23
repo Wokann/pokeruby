@@ -1,5 +1,6 @@
 #if DEBUG
 #include "global.h"
+#include "debug.h"
 #include "constants/rgb.h"
 #include "constants/easy_chat.h"
 #include "load_save.h"
@@ -22,7 +23,6 @@
 #include "region_map.h"
 #include "overworld.h"
 bool8 TayaDebugMenu_TrendWaitForClose(void);
-bool8 TayaDebugMenu_Weather(void);
 bool8 TayaDebugMenu_LanettesPC(void);
 bool8 TayaDebugMenu_SimpleText(void);
 bool8 TayaDebugMenu_OldMan(void);

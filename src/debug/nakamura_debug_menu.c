@@ -1,5 +1,6 @@
 #if DEBUG
 #include "global.h"
+#include "debug.h"
 #include "constants/rgb.h"
 #include "constants/items.h"
 #include "constants/berry.h"

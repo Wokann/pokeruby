@@ -171,6 +171,10 @@ void SetWeatherPalStateIdle(void);
 void PreservePaletteInWeather(u8 preservedPalIndex);
 void ResetPreservedPalettesInWeather(void);
 
+#if DEBUG
+bool8 TayaDebugMenu_Weather(void);
+#endif
+
 // field_weather_effect.c
 void Clouds_InitVars(void);
 void Clouds_Main(void);
