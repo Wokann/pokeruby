@@ -1,7 +1,8 @@
-AbandonedShip_Underwater2_MapScripts:: @ 815EB37
+AbandonedShip_Underwater2_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, AbandonedShip_Underwater2_OnResume
 	.byte 0
 
-AbandonedShip_Underwater2_OnResume:: @ 815EB3D
+AbandonedShip_Underwater2_OnResume:
 	setdivewarp MAP_ABANDONED_SHIP_ROOMS_B1F, WARP_ID_NONE, 13, 7
 	end
+

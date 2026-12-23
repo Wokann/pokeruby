@@ -1,2 +1,3 @@
-AbandonedShip_Room_B1F_MapScripts:: @ 815EA66
+AbandonedShip_Room_B1F_MapScripts::
 	.byte 0
+
