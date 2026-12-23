@@ -1,22 +1,22 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/moves.h"
 #include "contest.h"
 #include "data.h"
 #include "event_data.h"
-#include "party_menu.h"
+#include "ewram.h"
 #include "field_screen_effect.h"
+#include "overworld.h"
 #include "palette.h"
+#include "party_menu.h"
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
-#include "overworld.h"
 #include "script.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
-#include "ewram.h"
+#include "constants/moves.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 static void Task_OpenPartyMenuFromScript(u8 taskId);
 static void DisplayPartyPokemonDataForContest(void);
@@ -244,7 +244,7 @@ static void DisplayPartyPokemonDataForRelearner(void)
 
     for (slot = 0; slot < gPlayerPartyCount; slot++)
     {
-        if (!GetNumberOfRelearnableMoves(&gPlayerParty[slot]))
+        if (GetNumberOfRelearnableMoves(&gPlayerParty[slot]) == 0)
             DrawMonDescriptorStatus(slot, PARTYBOX_DESC_NOT_ABLE_2);
         else
             DrawMonDescriptorStatus(slot, PARTYBOX_DESC_ABLE_2);
@@ -273,20 +273,21 @@ void HandleMoveRelearnerPartyMenu(u8 taskId)
 
 void MoveDeleterChooseMoveToForget(void)
 {
-    ShowSelectMovePokemonSummaryScreen(&gPlayerParty[0], gSpecialVar_0x8004, gPlayerPartyCount - 1, CB2_ReturnToField, MOVE_NONE);
+    ShowSelectMovePokemonSummaryScreen(gPlayerParty, gSpecialVar_0x8004, gPlayerPartyCount - 1, CB2_ReturnToField, MOVE_NONE);
     sMonSummaryScreen.mode = SUMMARY_MODE_MOVE_DELETER;
     gFieldCallback = FieldCB_ContinueScriptHandleMusic;
 }
 
-void GetNumMovesSelectedMonHas(void) // count pokemon moves
+void GetNumMovesSelectedMonHas(void)
 {
     u8 i;
 
     gSpecialVar_Result = 0;
-
-    for (i = 0; i < MAX_MON_MOVES; i++) // checks MOVE1-MOVE4
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
         if (GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_MOVE1 + i) != MOVE_NONE)
             gSpecialVar_Result++;
+    }
 }
 
 void BufferMoveDeleterNicknameAndMove(void)
@@ -325,7 +326,6 @@ void MoveDeleterForgetMove(void)
 
     SetMonMoveSlot(&gPlayerParty[gSpecialVar_0x8004], MOVE_NONE, gSpecialVar_0x8005);
     RemoveMonPPBonus(&gPlayerParty[gSpecialVar_0x8004], gSpecialVar_0x8005);
-
     for (i = gSpecialVar_0x8005; i < MAX_MON_MOVES - 1; i++)
         ShiftMoveSlot(&gPlayerParty[gSpecialVar_0x8004], i, i + 1);
 }
