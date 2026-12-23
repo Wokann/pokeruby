@@ -1,37 +1,38 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "task.h"
-#include "sprite.h"
-#include "evolution_scene.h"
-#include "evolution_graphics.h"
-#include "palette.h"
-#include "main.h"
-#include "text.h"
-#include "text_window.h"
-#include "pokemon.h"
-#include "string_util.h"
 #include "battle.h"
 #include "battle_main.h"
+#include "battle_message.h"
 #include "battle_script_commands.h"
-#include "scanline_effect.h"
 #include "data.h"
 #include "decompress.h"
+#include "evolution_scene.h"
+#include "evolution_graphics.h"
+#include "ewram.h"
 #include "m4a.h"
-#include "trade.h"
+#include "main.h"
 #include "menu.h"
+#include "menu_cursor.h"
+#include "overworld.h"
+#include "palette.h"
 #include "pokedex.h"
-#include "constants/species.h"
+#include "pokemon.h"
+#include "pokemon_summary_screen.h"
+#include "scanline_effect.h"
+#include "sound.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "text_window.h"
+#include "trade.h"
 #include "constants/battle_string_ids.h"
+#include "constants/songs.h"
+#include "constants/rgb.h"
 #include "constants/items.h"
 #include "constants/moves.h"
-#include "sound.h"
-#include "constants/songs.h"
-#include "overworld.h"
-#include "battle_message.h"
-#include "pokemon_summary_screen.h"
-#include "menu_cursor.h"
-#include "strings.h"
-#include "ewram.h"
+#include "constants/species.h"
+
 struct EvoInfo
 {
     u8 preEvoSpriteId;
@@ -62,11 +63,11 @@ struct EvoInfo
     u8 updatesLeft;                         // 0x201E8C4
 };
 
-#define sEvoCursorPos        gBattleCommunication[CURSOR_POSITION] // when learning a new move
-#define sEvoGraphicsTaskId   gBattleCommunication[2]
+COMMON_DATA MainCallback gCB2_AfterEvolution = NULL;
 
+#define sEvoCursorPos           gBattleCommunication[CURSOR_POSITION] // when learning a new move
+#define sEvoGraphicsTaskId      gBattleCommunication[2]
 
-// this file's functions
 static void Task_EvolutionScene(u8 taskId);
 static void Task_TradeEvolutionScene(u8 taskId);
 static void CB2_EvolutionSceneUpdate(void);
@@ -82,18 +83,12 @@ void EvoScene_UnusedPrototypeSetTileNibble(u32 row, u8 x);
 void EvoScene_UnusedPrototypeClearTileNibble(u32 row, u8 x);
 bool8 EvoScene_UnusedPrototypeCanUpdatePixel(int row, u8 x);
 
-// iwram common
-COMMON_DATA MainCallback gCB2_AfterEvolution = NULL;
-
-// const data
 static const u8 sText_ShedinjaJapaneseName[] = _("ヌケニン");
 static const u8 sText_DarkGrayOnWhite2[] = _("{COLOR DARK_GRAY}{HIGHLIGHT WHITE2}{SHADOW LIGHT_GRAY}");
 static const u8 sText_TopLeftArrow[] = _("▶\n ");
 static const u8 sText_BottomRightArrow[] = _("       \n▶");
 static const u8 sText_BlankArrowRows[] = _("       \n ");
 static const u8 sPadding[9] = {0};
-
-// code
 
 static void CB2_BeginEvolutionScene(void)
 {
@@ -106,8 +101,8 @@ static void CB2_BeginEvolutionScene(void)
 #define tMonPtrHi           data[2]
 #define tPreEvoSpecies      data[3]
 #define tPostEvoSpecies     data[4]
-#define tCanStop            data[5] // in first fast data[5] only checks that
-#define tBits               data[5] // in the second task, it works as a bitfield
+#define tCanStop            data[5] // Task_BeginEvolutionScene passes the cancellation flag here.
+#define tBits               data[5] // Task_EvolutionScene also tracks move learning in this slot.
 #define tLearnsFirstMove    data[6]
 #define tLearnMoveState     data[8]
 #define tLearnMoveYesState  data[9]
@@ -120,7 +115,7 @@ static void CB2_BeginEvolutionScene(void)
 
 static void Task_BeginEvolutionScene(u8 taskId)
 {
-    struct Pokemon* mon = NULL;
+    struct Pokemon *mon = NULL;
     switch (gTasks[taskId].tState)
     {
     case 0:
@@ -135,9 +130,9 @@ static void Task_BeginEvolutionScene(u8 taskId)
             u8 partyId;
 
 #if MODERN
-            mon = (struct Pokemon*)((u16)gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
+            mon = (struct Pokemon *)((u16)gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
 #else
-            mon = (struct Pokemon*)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
+            mon = (struct Pokemon *)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
 #endif
             postEvoSpecies = gTasks[taskId].tPostEvoSpecies;
             canStopEvo = gTasks[taskId].tCanStop;
@@ -171,7 +166,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     u8 id;
     SetHBlankCallback(NULL);
     SetVBlankCallback(NULL);
-    CpuFill32(0, (void*)(VRAM), VRAM_SIZE);
+    CpuFill32(0, (void *)(VRAM), VRAM_SIZE);
 
     REG_MOSAIC = 0;
     REG_WIN0H = 0;
@@ -216,7 +211,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     DecompressPicFromTable_2(&gMonFrontPicTable[currSpecies],
                              gMonFrontPicCoords[currSpecies].size,
                              gMonFrontPicCoords[currSpecies].y_offset,
-                             (void*)EWRAM_START,
+                             (void *)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], currSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(currSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
@@ -233,7 +228,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
-                             (void*)EWRAM_START,
+                             (void *)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -273,7 +268,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     const struct CompressedSpritePalette *pokePal;
     u16 postEvoSpecies;
     u32 trainerId, personality;
-    struct Pokemon* mon = &gPlayerParty[gTasks[sEvoInfo.evoTaskId].tPartyId];
+    struct Pokemon *mon = &gPlayerParty[gTasks[sEvoInfo.evoTaskId].tPartyId];
 
     postEvoSpecies = gTasks[sEvoInfo.evoTaskId].tPostEvoSpecies;
     trainerId = GetMonData(mon, MON_DATA_OT_ID);
@@ -281,7 +276,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
 
     SetHBlankCallback(NULL);
     SetVBlankCallback(NULL);
-    CpuFill32(0, (void*)(VRAM), VRAM_SIZE);
+    CpuFill32(0, (void *)(VRAM), VRAM_SIZE);
 
     REG_MOSAIC = 0;
     REG_WIN0H = 0;
@@ -313,7 +308,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
-                             (void*)EWRAM_START,
+                             (void *)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -334,7 +329,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
 
 static void CB2_TradeEvolutionSceneLoadGraphics(void)
 {
-    struct Pokemon* mon = &gPlayerParty[gTasks[sEvoInfo.evoTaskId].tPartyId];
+    struct Pokemon *mon = &gPlayerParty[gTasks[sEvoInfo.evoTaskId].tPartyId];
     u16 postEvoSpecies = gTasks[sEvoInfo.evoTaskId].tPostEvoSpecies;
 
     switch (gMain.state)
@@ -383,7 +378,7 @@ static void CB2_TradeEvolutionSceneLoadGraphics(void)
             DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                                      gMonFrontPicCoords[postEvoSpecies].size,
                                      gMonFrontPicCoords[postEvoSpecies].y_offset,
-                                     (void*)EWRAM_START,
+                                     (void *)EWRAM_START,
                                      gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
             pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
             LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -433,7 +428,7 @@ void TradeEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, u8 preEvoSprit
     DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonFrontPicCoords[postEvoSpecies].size,
                              gMonFrontPicCoords[postEvoSpecies].y_offset,
-                             (void*)EWRAM_START,
+                             (void *)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
@@ -479,14 +474,14 @@ static void CB2_TradeEvolutionSceneUpdate(void)
     RunTasks();
 }
 
-static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
+static void CreateShedinja(u16 preEvoSpecies, struct Pokemon *mon)
 {
     u32 data = 0;
 
     if (gEvolutionTable[preEvoSpecies][0].method == EVO_LEVEL_NINJASK && gPlayerPartyCount < PARTY_SIZE)
     {
         s32 i;
-        struct Pokemon* shedinja = &gPlayerParty[gPlayerPartyCount];
+        struct Pokemon *shedinja = &gPlayerParty[gPlayerPartyCount];
 
         CopyMon(shedinja, mon, sizeof(struct Pokemon));
         SetMonData(shedinja, MON_DATA_SPECIES, &gEvolutionTable[preEvoSpecies][1].targetSpecies);
@@ -515,7 +510,7 @@ static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
     }
 }
 
-// Shared state roles and IDs; Ruby's other evolution stages differ.
+// States for the main switch in Task_EvolutionScene
 enum {
     EVOSTATE_FADE_IN,
     EVOSTATE_INTRO_MSG,
@@ -541,6 +536,7 @@ enum {
     EVOSTATE_REPLACE_MOVE,
 };
 
+// States for the switch in EVOSTATE_REPLACE_MOVE
 enum {
     MVSTATE_INTRO_MSG_1,
     MVSTATE_INTRO_MSG_2,
@@ -562,15 +558,18 @@ enum {
 static void Task_EvolutionScene(u8 taskId)
 {
     u32 var;
-    struct Pokemon* mon = (struct Pokemon*)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
+    struct Pokemon *mon = (struct Pokemon *)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
 
     // check if B Button was held, so the evolution gets stopped
-    if (gMain.heldKeys == B_BUTTON && gTasks[taskId].tState == EVOSTATE_WAIT_CYCLE_MON_SPRITE && gTasks[taskId].tBits & TASK_BIT_CAN_STOP)
+    if (gMain.heldKeys == B_BUTTON
+        && gTasks[taskId].tState == EVOSTATE_WAIT_CYCLE_MON_SPRITE
+        && gTasks[taskId].tBits & TASK_BIT_CAN_STOP)
     {
         gTasks[taskId].tState = EVOSTATE_CANCEL;
         if (gTasks[sEvoGraphicsTaskId].isActive)
             gTasks[sEvoGraphicsTaskId].tEvoStopped = TRUE;
     }
+
     switch (gTasks[taskId].tState)
     {
     case EVOSTATE_FADE_IN:
@@ -578,7 +577,7 @@ static void Task_EvolutionScene(u8 taskId)
         gSprites[sEvoInfo.preEvoSpriteId].invisible = FALSE;
         gTasks[taskId].tState++;
         break;
-    case EVOSTATE_INTRO_MSG: // print 'whoa, poke is evolving!!!' msg
+    case EVOSTATE_INTRO_MSG:
         if (!gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
@@ -593,29 +592,30 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_INTRO_SOUND: // wait for cry, play tu du SE
+    case EVOSTATE_INTRO_SOUND:
         if (IsCryFinished())
         {
             PlaySE(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_START_MUSIC: // play evolution music and fade screen black
+    case EVOSTATE_START_MUSIC:
         if (!IsSEPlaying())
         {
+            // Start music, fade background to black
             PlayNewMapMusic(MUS_EVOLUTION);
             gTasks[taskId].tState++;
             BeginNormalPaletteFade(0x1C, 4, 0, 16, RGB_BLACK);
         }
         break;
-    case EVOSTATE_START_SPARKLE_SPIRAL: // after screen fade, preapre evo sparkles
+    case EVOSTATE_START_SPARKLE_SPIRAL: // after screen fade, prepare evo sparkles
         if (!gPaletteFade.active)
         {
             sEvoGraphicsTaskId = EvolutionSparkles_SpiralUpward(17);
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_SPARKLE_ARC: // another set of evo sparkles
+    case EVOSTATE_SPARKLE_ARC:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             gTasks[taskId].tState++;
@@ -630,7 +630,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_WAIT_CYCLE_MON_SPRITE: // wait for the above task to finish
+    case EVOSTATE_WAIT_CYCLE_MON_SPRITE:
         if (--sEvoInfo.delayTimer == 0)
         {
             sEvoInfo.delayTimer = 3;
@@ -638,7 +638,7 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_SPARKLE_CIRCLE: // post evo sparkles
+    case EVOSTATE_SPARKLE_CIRCLE:
         sEvoGraphicsTaskId = EvolutionSparkles_CircleInward();
         gTasks[taskId].tState++;
         break;
@@ -649,14 +649,14 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_EVO_SOUND: // play tu du sound after evolution
+    case EVOSTATE_EVO_SOUND:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             PlaySE(SE_EXP);
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_RESTORE_SCREEN: // play poke cry after evolution and return screed to pre-fade state
+    case EVOSTATE_RESTORE_SCREEN: // stop music, return screen to pre-fade state
         if (IsSEPlaying())
         {
             m4aMPlayAllStop();
@@ -666,14 +666,14 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_SET_MON_EVOLVED: // congratulations string and rename prompt
+    case EVOSTATE_SET_MON_EVOLVED:
         if (IsCryFinished() && !gPaletteFade.active)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
             Text_StartPrinter(&gSharedTextWindow, gStringVar4, 144, 2, 15);
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
-            SetMonData(mon, MON_DATA_SPECIES, (void*)(&gTasks[taskId].tPostEvoSpecies));
+            SetMonData(mon, MON_DATA_SPECIES, (void *)(&gTasks[taskId].tPostEvoSpecies));
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_SEEN);
@@ -681,7 +681,7 @@ static void Task_EvolutionScene(u8 taskId)
             IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
         }
         break;
-    case EVOSTATE_TRY_LEARN_MOVE: // check if it wants to learn a new move
+    case EVOSTATE_TRY_LEARN_MOVE:
         if (gSharedTextWindow.state == 0)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
@@ -695,21 +695,22 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState = MVSTATE_INTRO_MSG_1;
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
                 StringCopy_Nickname(gBattleTextBuff1, nickname);
-                if (var == MON_HAS_MAX_MOVES) // no place to learn it
+
+                if (var == MON_HAS_MAX_MOVES)
                     gTasks[taskId].tState = EVOSTATE_REPLACE_MOVE;
-                else if (var == MON_ALREADY_KNOWS_MOVE) // it already knows that move
+                else if (var == MON_ALREADY_KNOWS_MOVE)
                     break;
                 else
-                    gTasks[taskId].tState = EVOSTATE_LEARNED_MOVE; // has less than 4 moves, so it's been learned
+                    gTasks[taskId].tState = EVOSTATE_LEARNED_MOVE;
             }
-            else // no move to learn
+            else // no move to learn, or evolution was canceled
             {
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gTasks[taskId].tState++;
             }
         }
         break;
-    case EVOSTATE_END: // task has finished, return
+    case EVOSTATE_END:
         if (!gPaletteFade.active)
         {
             if (!(gTasks[taskId].tBits & TASK_BIT_LEARN_MOVE))
@@ -720,7 +721,7 @@ static void Task_EvolutionScene(u8 taskId)
             SetMainCallback2(gCB2_AfterEvolution);
         }
         break;
-    case EVOSTATE_CANCEL: // evolution has been canceled, stop music and re-fade palette
+    case EVOSTATE_CANCEL:
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             m4aMPlayAllStop();
@@ -735,7 +736,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_CANCEL_MSG: // after the cry, print the string 'WHOA IT DID NOT EVOLVE!!!'
+    case EVOSTATE_CANCEL_MSG:
         if (IsCryFinished())
         {
             StringExpandPlaceholders(gStringVar4, gText_PkmnStoppedEvolving);
@@ -744,7 +745,7 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         }
         break;
-    case EVOSTATE_LEARNED_MOVE: // pokemon learned a new move, print string and play a fanfare
+    case EVOSTATE_LEARNED_MOVE:
         if (gSharedTextWindow.state == 0 && !IsSEPlaying())
         {
             BufferMoveToLearnIntoBattleTextBuff2();
@@ -755,16 +756,17 @@ static void Task_EvolutionScene(u8 taskId)
             gTasks[taskId].tState++;
         }
         break;
-    case EVOSTATE_TRY_LEARN_ANOTHER_MOVE: // wait a bit and check if can learn another move
+    case EVOSTATE_TRY_LEARN_ANOTHER_MOVE:
         if (gSharedTextWindow.state == 0 && !IsSEPlaying() && --gTasks[taskId].tLearnsFirstMove == 0)
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         break;
-    case EVOSTATE_REPLACE_MOVE: // try to learn a new move
+    case EVOSTATE_REPLACE_MOVE:
         switch (gTasks[taskId].tLearnMoveState)
         {
         case MVSTATE_INTRO_MSG_1:
             if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
+                // "{mon} is trying to learn {move}"
                 BufferMoveToLearnIntoBattleTextBuff2();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
@@ -774,6 +776,7 @@ static void Task_EvolutionScene(u8 taskId)
         case MVSTATE_INTRO_MSG_2:
             if (gSharedTextWindow.state == 0 && !IsSEPlaying())
             {
+                // "But, {mon} can't learn more than four moves"
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveState++;
@@ -784,6 +787,7 @@ static void Task_EvolutionScene(u8 taskId)
                 break;
             if (!IsSEPlaying())
             {
+                // "Delete a move to make room for {move}?"
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 gTasks[taskId].tLearnMoveYesState = MVSTATE_SHOW_MOVE_SELECT;
@@ -800,8 +804,12 @@ static void Task_EvolutionScene(u8 taskId)
             }
             break;
         case MVSTATE_HANDLE_YES_NO:
+            // This Yes/No is used for both the initial "delete move?" prompt
+            // and for the "stop learning move?" prompt
+            // What Yes/No do next is determined by tLearnMoveYesState / tLearnMoveNoState
             if (JOY_NEW(DPAD_UP) && sEvoCursorPos != 0)
             {
+                // Moved onto YES
                 PlaySE(SE_SELECT);
                 BattleDestroyYesNoCursorDummy();
                 sEvoCursorPos = 0;
@@ -809,6 +817,7 @@ static void Task_EvolutionScene(u8 taskId)
             }
             if (JOY_NEW(DPAD_DOWN) && sEvoCursorPos == 0)
             {
+                // Moved onto NO
                 PlaySE(SE_SELECT);
                 BattleDestroyYesNoCursorDummy();
                 sEvoCursorPos = 1;
@@ -821,9 +830,13 @@ static void Task_EvolutionScene(u8 taskId)
                 Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
                 if (sEvoCursorPos != 0)
+                {
+                    // NO
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
+                }
                 else
                 {
+                    // YES
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveYesState;
                     if (gTasks[taskId].tLearnMoveState == MVSTATE_SHOW_MOVE_SELECT)
                         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -831,6 +844,7 @@ static void Task_EvolutionScene(u8 taskId)
             }
             if (JOY_NEW(B_BUTTON))
             {
+                // Equivalent to selecting NO
                 HideBattleYesNoMenu();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
@@ -850,14 +864,19 @@ static void Task_EvolutionScene(u8 taskId)
         case MVSTATE_HANDLE_MOVE_SELECT:
             if (!gPaletteFade.active && gMain.callback2 == CB2_EvolutionSceneUpdate)
             {
-                var = GetMoveSlotToReplace(); // moveID
+                var = GetMoveSlotToReplace();
                 if (var == MAX_MON_MOVES)
+                {
+                    // Didn't select move slot
                     gTasks[taskId].tLearnMoveState = MVSTATE_ASK_CANCEL;
+                }
                 else
                 {
+                    // Selected move to forget
                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
                     if (IsHMMove2(move))
                     {
+                        // Can't forget HMs
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
                         Text_StartPrinter(&gSharedTextWindow,
                             gDisplayedStringBattle,
@@ -868,7 +887,9 @@ static void Task_EvolutionScene(u8 taskId)
                     }
                     else
                     {
+                        // Forget move
                         PREPARE_MOVE_BUFFER(gBattleTextBuff2, move)
+
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
@@ -919,7 +940,7 @@ static void Task_EvolutionScene(u8 taskId)
     }
 }
 
-// Shared trade-state roles and IDs; preserve Ruby's other stages.
+// States for the main switch in Task_TradeEvolutionScene
 enum {
     T_EVOSTATE_INTRO_MSG,
     T_EVOSTATE_INTRO_CRY,
@@ -941,6 +962,7 @@ enum {
     T_EVOSTATE_REPLACE_MOVE,
 };
 
+// States for the switch in T_EVOSTATE_REPLACE_MOVE
 enum {
     T_MVSTATE_INTRO_MSG_1,
     T_MVSTATE_INTRO_MSG_2,
@@ -956,10 +978,11 @@ enum {
     T_MVSTATE_RETRY_AFTER_HM,
 };
 
+// Compare to Task_EvolutionScene, very similar
 static void Task_TradeEvolutionScene(u8 taskId)
 {
     u32 var;
-    struct Pokemon* mon = (struct Pokemon*)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
+    struct Pokemon *mon = (struct Pokemon *)(gTasks[taskId].tMonPtrLo | (gTasks[taskId].tMonPtrHi << 0x10));
 
     switch (gTasks[taskId].tState)
     {
@@ -1085,6 +1108,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveState = T_MVSTATE_INTRO_MSG_1;
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
                 StringCopy_Nickname(gBattleTextBuff1, nickname);
+
                 if (var == MON_HAS_MAX_MOVES)
                     gTasks[taskId].tState = T_EVOSTATE_REPLACE_MOVE;
                 else if (var == MON_ALREADY_KNOWS_MOVE)
@@ -1136,6 +1160,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         case T_MVSTATE_INTRO_MSG_1:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
+                // "{mon} is trying to learn {move}"
                 BufferMoveToLearnIntoBattleTextBuff2();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gTradeAnim->window,
@@ -1149,6 +1174,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         case T_MVSTATE_INTRO_MSG_2:
             if (gTradeAnim->window.state == 0 && !IsSEPlaying())
             {
+                // "But, {mon} can't learn more than four moves"
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
@@ -1163,6 +1189,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 break;
             if (!IsSEPlaying())
             {
+                // "Delete a move to make room for {move}?"
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gTradeAnim->window,
                     gDisplayedStringBattle,
@@ -1187,8 +1214,12 @@ static void Task_TradeEvolutionScene(u8 taskId)
             }
             break;
         case T_MVSTATE_HANDLE_YES_NO:
+            // This Yes/No is used for both the initial "delete move?" prompt
+            // and for the "stop learning move?" prompt
+            // What Yes/No do next is determined by tLearnMoveYesState / tLearnMoveNoState
             if (JOY_NEW(DPAD_UP) && sEvoCursorPos != 0)
             {
+                // Moved onto YES
                 PlaySE(SE_SELECT);
                 EvoDummyFunc2();
                 sEvoCursorPos = 0;
@@ -1196,6 +1227,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             }
             if (JOY_NEW(DPAD_DOWN) && sEvoCursorPos == 0)
             {
+                // Moved onto NO
                 PlaySE(SE_SELECT);
                 EvoDummyFunc2();
                 sEvoCursorPos = 1;
@@ -1213,9 +1245,13 @@ static void Task_TradeEvolutionScene(u8 taskId)
                     15);
                 PlaySE(SE_SELECT);
                 if (sEvoCursorPos != 0)
+                {
+                    // NO
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveNoState;
+                }
                 else
                 {
+                    // YES
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveYesState;
                     if (gTasks[taskId].tLearnMoveState == T_MVSTATE_SHOW_MOVE_SELECT)
                         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -1223,6 +1259,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
             }
             if (JOY_NEW(B_BUTTON))
             {
+                // Equivalent to selecting NO
                 Text_EraseWindowRect(&gTradeAnim->window, 0x18, 8, 0x1D, 0xD);
                 DestroyMenuCursor();
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
@@ -1247,14 +1284,19 @@ static void Task_TradeEvolutionScene(u8 taskId)
         case T_MVSTATE_HANDLE_MOVE_SELECT:
             if (!gPaletteFade.active && gMain.callback2 == CB2_TradeEvolutionSceneUpdate)
             {
-                var = GetMoveSlotToReplace(); // moveID
+                var = GetMoveSlotToReplace();
                 if (var == MAX_MON_MOVES)
+                {
+                    // Didn't select move slot
                     gTasks[taskId].tLearnMoveState = T_MVSTATE_ASK_CANCEL;
+                }
                 else
                 {
+                    // Selected move to forget
                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
                     if (IsHMMove2(move))
                     {
+                        // Can't forget HMs
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
                         Text_StartPrinter(&gTradeAnim->window,
                             gDisplayedStringBattle,
@@ -1265,7 +1307,9 @@ static void Task_TradeEvolutionScene(u8 taskId)
                     }
                     else
                     {
+                        // Forget move
                         PREPARE_MOVE_BUFFER(gBattleTextBuff2, move)
+
                         RemoveMonPPBonus(mon, var);
                         SetMonMoveSlot(mon, gMoveToLearn, var);
                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
@@ -2048,11 +2092,8 @@ bool8 EvoScene_UnusedPrototypeCanUpdatePixel(int row, u8 x)
     return FALSE;
 }
 
-// Functions below are vblank callbacks and are used
-
 static void EvoDummyFunc(void)
 {
-
 }
 
 static void VBlankCB_EvolutionScene(void)
