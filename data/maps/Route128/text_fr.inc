@@ -1,13 +1,13 @@
-Route128_Text_EvilLeaderWhatHappened::
+Route128_Text_EvilLeaderWhatHappened:
 	.string "{EVIL_LEADER}: Qu'est-il arrivé...\n"
 	.string "Quelle misérable scène...\p"
 	.string "Ai-je... commis une terrible erreur?$"
 
-Route128_Text_EvilLeaderIOnlyWanted::
+Route128_Text_EvilLeaderIOnlyWanted:
 	.string "Je...\n"
 	.string "Je voulais juste...$"
 
-Route128_Text_GoodLeaderDoYouUnderstandNow::
+Route128_Text_GoodLeaderDoYouUnderstandNow:
 	.string "{GOOD_LEADER}: Tu comprends maintenant,\n"
 	.string "{EVIL_LEADER}?\p"
 	.string "Tu vois finalement comme ton rêve a\n"
@@ -27,18 +27,18 @@ Route128_Text_GoodLeaderLeaveThingsToUs::
 	.string "Laisse-nous nous débrouiller et pars\n"
 	.string "pendant qu'il en est encore temps!$"
 
-Route128_Text_GoodLeaderThisDefiesBelief::
+Route128_Text_GoodLeaderThisDefiesBelief:
 	.string "{GOOD_LEADER}: C'est contraire à nos\n"
 	.string "croyances...\p"
 	.string "Un POKéMON très ancien...\p"
 	.string "Son pouvoir est incroyable.\n"
 	.string "Il a perturbé l'équilibre de la nature...$"
 
-Route128_Text_StevenWhatIsHappening::
+Route128_Text_StevenWhatIsHappening:
 	.string "PIERRE: {PLAYER}{KUN}!\n"
 	.string "Que se passe-t-il?$"
 
-Route128_Text_StevenWholeWorldWillDrown::
+Route128_Text_StevenWholeWorldWillDrown:
 	.string "C'est terrible...\p"
 	.string "Si ça continue, tout HOENN...\n"
 	.string "Non, le monde entier va sombrer.\p"
@@ -58,7 +58,7 @@ Route128_Text_StevenWholeWorldWillBeParched::
 	.string "Inutile d'épiloguer là-dessus ici...\n"
 	.string "Les réponses sont à ATALANOPOLIS...$"
 
-Route128_Text_StevenImGoingToSootopolis::
+Route128_Text_StevenImGoingToSootopolis:
 	.string "{PLAYER}{KUN}...\n"
 	.string "Je ne sais pas ce que tu comptes faire,\l"
 	.string "mais ne fais rien d'imprudent.\p"

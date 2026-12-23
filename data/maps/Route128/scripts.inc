@@ -1,18 +1,18 @@
-Route128_MapScripts:: @ 815211B
+Route128_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route128_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route128_OnFrame
 	.byte 0
 
-Route128_OnTransition:: @ 8152126
+Route128_OnTransition:
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetLegendaryWeather
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-Route128_OnFrame:: @ 8152135
+Route128_OnFrame:
 	map_script_2 VAR_ROUTE128_STATE, 1, Route128_EventScript_LegendaryAwakenedScene
 	.2byte 0
 
-Route128_EventScript_LegendaryAwakenedScene:: @ 815213F
+Route128_EventScript_LegendaryAwakenedScene::
 	lockall
 	delay 20
 	.ifndef SAPPHIRE
@@ -75,11 +75,11 @@ Route128_EventScript_LegendaryAwakenedScene:: @ 815213F
 	releaseall
 	end
 
-Route128_Movement_Unused1: @ 815225E
+Route128_Movement_Unused1:
 	walk_fast_left
 	step_end
 
-Route128_Movement_Unused2: @ 8152260
+Route128_Movement_Unused2:
 	walk_left
 	walk_left
 	walk_left
@@ -94,15 +94,15 @@ Route128_Movement_Unused2: @ 8152260
 	walk_up
 	step_end
 
-Route128_Movement_StevenWalkUp:: @ 815226D
+Route128_Movement_StevenWalkUp:
 	walk_up
 	step_end
 
-Route128_Movement_StevenApproachPlayer:: @ 815226F
+Route128_Movement_StevenApproachPlayer:
 	walk_fast_left
 	step_end
 
-Route128_Movement_EvilLeaderLookAround:: @ 8152271
+Route128_Movement_EvilLeaderLookAround:
 	walk_fast_down
 	walk_in_place_faster_left
 	delay_16
@@ -112,21 +112,21 @@ Route128_Movement_EvilLeaderLookAround:: @ 8152271
 	walk_in_place_faster_down
 	step_end
 
-Route128_Movement_EvilLeaderBackUp:: @ 8152279
+Route128_Movement_EvilLeaderBackUp:
 	lock_facing_direction
 	walk_slow_up
 	delay_16
 	unlock_facing_direction
 	step_end
 
-Route128_Movement_EvilLeaderRunLeft:: @ 815227E
+Route128_Movement_EvilLeaderRunLeft:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_in_place_faster_right
 	step_end
 
-Route128_Movement_EvilLeaderExit:: @ 8152283
+Route128_Movement_EvilLeaderExit:
 	delay_16
 	delay_16
 	walk_fast_up
@@ -141,17 +141,17 @@ Route128_Movement_EvilLeaderExit:: @ 8152283
 	walk_fast_up
 	step_end
 
-Route128_Movement_GoodLeaderWalkLeft:: @ 8152290
+Route128_Movement_GoodLeaderWalkLeft:
 	walk_left
 	walk_left
 	step_end
 
-Route128_Movement_GoodLeaderApproachEvilLeader:: @ 8152293
+Route128_Movement_GoodLeaderApproachEvilLeader:
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-Route128_Movement_GoodLeaderExit:: @ 8152296
+Route128_Movement_GoodLeaderExit:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -164,46 +164,46 @@ Route128_Movement_GoodLeaderExit:: @ 8152296
 	walk_fast_up
 	step_end
 
-Route128_Movement_GoodLeaderApproachPlayer:: @ 81522A1
+Route128_Movement_GoodLeaderApproachPlayer:
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-Route128_EventScript_Isaiah:: @ 81522A4
+Route128_EventScript_Isaiah::
 	trainerbattle_single TRAINER_ISAIAH_1, Route128_Text_IsaiahIntro, Route128_Text_IsaiahDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route128_EventScript_RematchIsaiah
 	msgbox Route128_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route128_EventScript_RematchIsaiah:: @ 81522CB
+Route128_EventScript_RematchIsaiah::
 	trainerbattle_rematch TRAINER_ISAIAH_1, Route128_Text_IsaiahRematchIntro, Route128_Text_IsaiahRematchDefeat
 	msgbox Route128_Text_IsaiahPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route128_EventScript_Katelyn:: @ 81522E2
+Route128_EventScript_Katelyn::
 	trainerbattle_single TRAINER_KATELYN_1, Route128_Text_KatelynIntro, Route128_Text_KatelynDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route128_EventScript_RematchKatelyn
 	msgbox Route128_Text_KatelynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route128_EventScript_RematchKatelyn:: @ 8152309
+Route128_EventScript_RematchKatelyn::
 	trainerbattle_rematch TRAINER_KATELYN_1, Route128_Text_KatelynRematchIntro, Route128_Text_KatelynRematchDefeat
 	msgbox Route128_Text_KatelynPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route128_EventScript_Alexa:: @ 8152320
+Route128_EventScript_Alexa::
 	trainerbattle_single TRAINER_ALEXA, Route128_Text_AlexaIntro, Route128_Text_AlexaDefeat
 	msgbox Route128_Text_AlexaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route128_EventScript_Ruben:: @ 8152337
+Route128_EventScript_Ruben::
 	trainerbattle_single TRAINER_RUBEN, Route128_Text_RubenIntro, Route128_Text_RubenDefeat
 	msgbox Route128_Text_RubenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route128_EventScript_Wayne:: @ 815234E
+Route128_EventScript_Wayne::
 	trainerbattle_single TRAINER_WAYNE, Route128_Text_WayneIntro, Route128_Text_WayneDefeat
 	msgbox Route128_Text_WaynePostBattle, MSGBOX_AUTOCLOSE
 	end

@@ -1,13 +1,13 @@
-Route128_Text_EvilLeaderWhatHappened::
+Route128_Text_EvilLeaderWhatHappened:
 	.string "{EVIL_LEADER}: ¿Qué ha pasado?\n"
 	.string "¿Qué significa todo esto...?\p"
 	.string "¿Me he...? ¿Me he equivocado en algo?$"
 
-Route128_Text_EvilLeaderIOnlyWanted::
+Route128_Text_EvilLeaderIOnlyWanted:
 	.string "Yo...\n"
 	.string "Yo sólo quería...$"
 
-Route128_Text_GoodLeaderDoYouUnderstandNow::
+Route128_Text_GoodLeaderDoYouUnderstandNow:
 	.string "{GOOD_LEADER}: ¿Ahora lo entiendes,\n"
 	.string "{EVIL_LEADER}?\p"
 	.string "¿Ves el enorme desastre en el que\n"
@@ -29,18 +29,18 @@ Route128_Text_GoodLeaderLeaveThingsToUs::
 	.string "¡Deja que nos ocupemos nosotros y vete\n"
 	.string "de aquí mientras aún estés a tiempo!$"
 
-Route128_Text_GoodLeaderThisDefiesBelief::
+Route128_Text_GoodLeaderThisDefiesBelief:
 	.string "{GOOD_LEADER}: Esto desafía toda lógica...\p"
 	.string "Un POKéMON más antiguo que\n"
 	.string "andar de pie...\p"
 	.string "Su fuerza es indescriptible...\n"
 	.string "Ha desequilibrado la naturaleza...$"
 
-Route128_Text_StevenWhatIsHappening::
+Route128_Text_StevenWhatIsHappening:
 	.string "MÁXIMO: ¡{PLAYER}{KUN}!\n"
 	.string "¿Qué pasa aquí?$"
 
-Route128_Text_StevenWholeWorldWillDrown::
+Route128_Text_StevenWholeWorldWillDrown:
 	.string "Es terrible...\p"
 	.string "Si no paramos esto, todo HOENN...,\n"
 	.string "no, todo el mundo quedará inundado.\p"
@@ -60,7 +60,7 @@ Route128_Text_StevenWholeWorldWillBeParched::
 	.string "Mejor nos dejamos de charlas...\n"
 	.string "ARRECÍPOLIS debe de ser la clave...$"
 
-Route128_Text_StevenImGoingToSootopolis::
+Route128_Text_StevenImGoingToSootopolis:
 	.string "{PLAYER}{KUN}...\n"
 	.string "No sé qué piensas hacer al respecto,\l"
 	.string "pero espero que no sea una locura.\p"
