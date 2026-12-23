@@ -10,7 +10,8 @@
 #include "text/contest/effect_descriptions.h"
 #endif
 
-const u8 *const gContestEffectDescriptionPointers[] = {
+const u8 *const gContestEffectDescriptionPointers[] =
+{
     [CONTEST_EFFECT_HIGHLY_APPEALING]                      = gText_HighlyAppealingMove,
     [CONTEST_EFFECT_USER_MORE_EASILY_STARTLED]             = gText_UserMoreEasilyStartled,
     [CONTEST_EFFECT_GREAT_APPEAL_BUT_NO_MORE_MOVES]        = gText_GreatAppealButNoMoreToEnd,
@@ -73,7 +74,11 @@ const u8 *const gContestEffectDescriptionPointers[] = {
 #include "text/contest/combo_move_names.h"
 #endif
 
-static const u8 *const sUnusedComboMoveNameTexts[] = {
+// Unreferenced array of pointers to move names.
+// All of the moves except Conversion are combo starters, so this may have
+// been an early list of combo starters.
+static const u8 *const sUnusedComboMoveNameTexts[] =
+{
     gText_RainDance,
     gText_RainDance,
     gText_Rage,
@@ -102,7 +107,8 @@ static const u8 *const sUnusedComboMoveNameTexts[] = {
 #include "text/contest/move_types.h"
 #endif
 
-const u8 *const gContestMoveTypeTextPointers[] = {
+const u8 *const gContestMoveTypeTextPointers[] =
+{
     [CONTEST_CATEGORY_COOL]   = gContestMoveTypeCoolText,
     [CONTEST_CATEGORY_BEAUTY] = gContestMoveTypeBeautyText,
     [CONTEST_CATEGORY_CUTE]   = gContestMoveTypeCuteText,
@@ -122,7 +128,8 @@ const u8 *const gContestMoveTypeTextPointers[] = {
 #include "text/contest/appeal_messages.h"
 #endif
 
-static const u8 *const sUnusedAppealResultTexts[] = {
+static const u8 *const sUnusedAppealResultTexts[] =
+{
     gText_ButAppealWasJammed,
     gText_FollowedAnotherMonsLead,
     gText_ButItMessedUp,
@@ -150,7 +157,9 @@ static const u8 *const sUnusedAppealResultTexts[] = {
 #include "text/contest/round_results.h"
 #endif
 
-static const u8 *const sRoundResultTexts[] = {
+// Takes the .attentionLevel of a contestant as an index. Only 0-5 are used
+static const u8 *const sRoundResultTexts[] =
+{
     gText_MonFailedToStandOutAtAll,
     gText_MonDidntStandOutVeryMuch,
     gText_MonCaughtALittleAttention,
@@ -171,7 +180,8 @@ static const u8 *const sRoundResultTexts[] = {
 #include "text/contest/round_messages.h"
 #endif
 
-static const u8 *const sUnusedRoundResultTexts[] = {
+static const u8 *const sUnusedRoundResultTexts[] =
+{
     gText_JudgesViewsOnMonHeldFirm,
     gText_MonsXChangedPerceptions,
     gText_EmptyContestString,
@@ -212,7 +222,8 @@ static const u8 *const sUnusedRoundResultTexts[] = {
 #include "text/contest/appeal_results.h"
 #endif
 
-static const u8 *const sAppealResultTexts[] = {
+static const u8 *const sAppealResultTexts[] =
+{
     [CONTEST_STRING_MORE_CONSCIOUS]            = gText_BecameMoreConsciousOfOtherMons,
     [CONTEST_STRING_NO_APPEAL]                 = gText_MonCantMakeAnAppealAfterThis,
     [CONTEST_STRING_SETTLE_DOWN]               = gText_SettledDownJustLittleBit,
@@ -289,7 +300,8 @@ static const u8 *const sAppealResultTexts[] = {
 #include "text/contest/conditions.h"
 #endif
 
-static const u8 *const sContestConditions[] = {
+static const u8 *const sContestConditions[] =
+{
     [CONTEST_CATEGORY_COOL]   = gText_Contest_Coolness,
     [CONTEST_CATEGORY_BEAUTY] = gText_Contest_Beauty,
     [CONTEST_CATEGORY_CUTE]   = gText_Contest_Cuteness,
@@ -309,7 +321,8 @@ static const u8 *const sContestConditions[] = {
 #include "text/contest/invalid_moves.h"
 #endif
 
-static const u8 *const sInvalidContestMoveNames[] = {
+static const u8 *const sInvalidContestMoveNames[] =
+{
     [CONTEST_CATEGORY_COOL]    = gText_CoolMove,
     [CONTEST_CATEGORY_BEAUTY]  = gText_BeautyMove,
     [CONTEST_CATEGORY_CUTE]    = gText_CuteMove,

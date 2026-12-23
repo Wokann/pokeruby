@@ -224,7 +224,8 @@
 #define CONTEST_OPPONENT_NICKNAME_HELEN          LANGUAGE_STRING("WOBET", "TOCTOC", "WOBET", "WOBET", "WOHINGENAU")
 #define CONTEST_OPPONENT_OTNAME_HELEN            LANGUAGE_STRING("HELEN", "ELSA", "HELEN", "ELENA", "DELIA")
 
-const struct ContestPokemon gContestOpponents[] = {
+const struct ContestPokemon gContestOpponents[] =
+{
     [CONTEST_OPPONENT_JIMMY] = {
         .species = SPECIES_POOCHYENA,
         .nickname = CONTEST_OPPONENT_NICKNAME_JIMMY,
@@ -237,7 +238,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_ROAR, MOVE_BITE, MOVE_TAKE_DOWN, MOVE_HOWL },
+        .moves =
+        {
+            MOVE_ROAR,
+            MOVE_BITE,
+            MOVE_TAKE_DOWN,
+            MOVE_HOWL
+        },
         .cool = 10,
         .beauty = 4,
         .cute = 10,
@@ -245,7 +252,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 50,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_EDITH] = {
         .species = SPECIES_ZIGZAGOON,
@@ -259,7 +266,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_REST, MOVE_TAIL_WHIP, MOVE_TACKLE, MOVE_COVET },
+        .moves =
+        {
+            MOVE_REST,
+            MOVE_TAIL_WHIP,
+            MOVE_TACKLE,
+            MOVE_COVET
+        },
         .cool = 10,
         .beauty = 10,
         .cute = 6,
@@ -267,7 +280,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 60,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_EVAN] = {
         .species = SPECIES_DUSTOX,
@@ -281,7 +294,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SILVER_WIND, MOVE_MOONLIGHT, MOVE_LIGHT_SCREEN, MOVE_GUST },
+        .moves =
+        {
+            MOVE_SILVER_WIND,
+            MOVE_MOONLIGHT,
+            MOVE_LIGHT_SCREEN,
+            MOVE_GUST
+        },
         .cool = 2,
         .beauty = 10,
         .cute = 10,
@@ -289,7 +308,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 70,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_KELSEY] = {
         .species = SPECIES_SEEDOT,
@@ -303,7 +322,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_BIDE, MOVE_SYNTHESIS, MOVE_BULLET_SEED, MOVE_GROWTH },
+        .moves =
+        {
+            MOVE_BIDE,
+            MOVE_SYNTHESIS,
+            MOVE_BULLET_SEED,
+            MOVE_GROWTH
+        },
         .cool = 3,
         .beauty = 3,
         .cute = 5,
@@ -311,7 +336,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 7,
         .sheen = 80,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MADISON] = {
         .species = SPECIES_TAILLOW,
@@ -325,7 +350,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_WING_ATTACK, MOVE_AGILITY, MOVE_AERIAL_ACE, MOVE_GROWL },
+        .moves =
+        {
+            MOVE_WING_ATTACK,
+            MOVE_AGILITY,
+            MOVE_AERIAL_ACE,
+            MOVE_GROWL
+        },
         .cool = 1,
         .beauty = 3,
         .cute = 3,
@@ -333,7 +364,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 4,
         .sheen = 90,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_RAYMOND] = {
         .species = SPECIES_NINCADA,
@@ -347,7 +378,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_LEECH_LIFE, MOVE_FALSE_SWIPE, MOVE_FURY_SWIPES, MOVE_MIND_READER },
+        .moves =
+        {
+            MOVE_LEECH_LIFE,
+            MOVE_FALSE_SWIPE,
+            MOVE_FURY_SWIPES,
+            MOVE_MIND_READER
+        },
         .cool = 5,
         .beauty = 2,
         .cute = 10,
@@ -355,7 +392,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 8,
         .sheen = 100,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_GRANT] = {
         .species = SPECIES_SHROOMISH,
@@ -369,7 +406,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_STUN_SPORE, MOVE_LEECH_SEED, MOVE_MEGA_DRAIN, MOVE_ATTRACT },
+        .moves =
+        {
+            MOVE_STUN_SPORE,
+            MOVE_LEECH_SEED,
+            MOVE_MEGA_DRAIN,
+            MOVE_ATTRACT
+        },
         .cool = 3,
         .beauty = 3,
         .cute = 10,
@@ -377,7 +420,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 50,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_PAIGE] = {
         .species = SPECIES_WINGULL,
@@ -391,7 +434,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_MIST, MOVE_WATER_GUN, MOVE_GROWL, MOVE_PURSUIT },
+        .moves =
+        {
+            MOVE_MIST,
+            MOVE_WATER_GUN,
+            MOVE_GROWL,
+            MOVE_PURSUIT
+        },
         .cool = 3,
         .beauty = 5,
         .cute = 1,
@@ -399,7 +448,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 10,
         .sheen = 60,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_ALEC] = {
         .species = SPECIES_SLAKOTH,
@@ -413,7 +462,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_STRENGTH, MOVE_COUNTER, MOVE_YAWN, MOVE_ENCORE },
+        .moves =
+        {
+            MOVE_STRENGTH,
+            MOVE_COUNTER,
+            MOVE_YAWN,
+            MOVE_ENCORE
+        },
         .cool = 10,
         .beauty = 4,
         .cute = 4,
@@ -421,7 +476,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 18,
         .sheen = 70,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_SYDNEY] = {
         .species = SPECIES_WHISMUR,
@@ -435,7 +490,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_ASTONISH, MOVE_SCREECH, MOVE_UPROAR, MOVE_HYPER_VOICE },
+        .moves =
+        {
+            MOVE_ASTONISH,
+            MOVE_SCREECH,
+            MOVE_UPROAR,
+            MOVE_HYPER_VOICE
+        },
         .cool = 2,
         .beauty = 2,
         .cute = 7,
@@ -443,7 +504,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 7,
         .sheen = 80,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MORRIS] = {
         .species = SPECIES_MAKUHITA,
@@ -457,7 +518,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_SEISMIC_TOSS, MOVE_VITAL_THROW, MOVE_TACKLE, MOVE_REVERSAL },
+        .moves =
+        {
+            MOVE_SEISMIC_TOSS,
+            MOVE_VITAL_THROW,
+            MOVE_TACKLE,
+            MOVE_REVERSAL
+        },
         .cool = 9,
         .beauty = 1,
         .cute = 1,
@@ -465,7 +532,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 1,
         .sheen = 90,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MARIAH] = {
         .species = SPECIES_ARON,
@@ -479,7 +546,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_METAL_CLAW, MOVE_IRON_DEFENSE, MOVE_HEADBUTT, MOVE_TAKE_DOWN },
+        .moves =
+        {
+            MOVE_METAL_CLAW,
+            MOVE_IRON_DEFENSE,
+            MOVE_HEADBUTT,
+            MOVE_TAKE_DOWN
+        },
         .cool = 5,
         .beauty = 10,
         .cute = 2,
@@ -487,7 +560,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 2,
         .sheen = 100,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_RUSSELL] = {
         .species = SPECIES_ZUBAT,
@@ -501,7 +574,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_HAZE, MOVE_MEAN_LOOK, MOVE_CONFUSE_RAY, MOVE_LEECH_LIFE },
+        .moves =
+        {
+            MOVE_HAZE,
+            MOVE_MEAN_LOOK,
+            MOVE_CONFUSE_RAY,
+            MOVE_LEECH_LIFE
+        },
         .cool = 4,
         .beauty = 2,
         .cute = 2,
@@ -509,7 +588,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 10,
         .sheen = 50,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MELANIE] = {
         .species = SPECIES_GULPIN,
@@ -523,7 +602,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SLUDGE, MOVE_AMNESIA, MOVE_TOXIC, MOVE_YAWN },
+        .moves =
+        {
+            MOVE_SLUDGE,
+            MOVE_AMNESIA,
+            MOVE_TOXIC,
+            MOVE_YAWN
+        },
         .cool = 1,
         .beauty = 10,
         .cute = 1,
@@ -531,7 +616,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 5,
         .sheen = 60,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CHANCE] = {
         .species = SPECIES_ELECTRIKE,
@@ -545,7 +630,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SPARK, MOVE_THUNDER_WAVE, MOVE_THUNDER, MOVE_ROAR },
+        .moves =
+        {
+            MOVE_SPARK,
+            MOVE_THUNDER_WAVE,
+            MOVE_THUNDER,
+            MOVE_ROAR
+        },
         .cool = 20,
         .beauty = 10,
         .cute = 1,
@@ -553,7 +644,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 1,
         .sheen = 70,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_KARINA] = {
         .species = SPECIES_ROSELIA,
@@ -567,7 +658,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_PETAL_DANCE, MOVE_MAGICAL_LEAF, MOVE_GRASS_WHISTLE, MOVE_INGRAIN },
+        .moves =
+        {
+            MOVE_PETAL_DANCE,
+            MOVE_MAGICAL_LEAF,
+            MOVE_GRASS_WHISTLE,
+            MOVE_INGRAIN
+        },
         .cool = 50,
         .beauty = 15,
         .cute = 75,
@@ -575,7 +672,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 20,
         .sheen = 100,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_BOBBY] = {
         .species = SPECIES_DODUO,
@@ -589,7 +686,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_PECK, MOVE_FURY_ATTACK, MOVE_RETURN, MOVE_GROWL },
+        .moves =
+        {
+            MOVE_PECK,
+            MOVE_FURY_ATTACK,
+            MOVE_RETURN,
+            MOVE_GROWL
+        },
         .cool = 15,
         .beauty = 21,
         .cute = 15,
@@ -597,7 +700,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 110,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CLAIRE] = {
         .species = SPECIES_TRAPINCH,
@@ -611,7 +714,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_BITE, MOVE_SAND_ATTACK, MOVE_DIG, MOVE_FAINT_ATTACK },
+        .moves =
+        {
+            MOVE_BITE,
+            MOVE_SAND_ATTACK,
+            MOVE_DIG,
+            MOVE_FAINT_ATTACK
+        },
         .cool = 75,
         .beauty = 25,
         .cute = 25,
@@ -619,7 +728,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 120,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_WILLIE] = {
         .species = SPECIES_CACNEA,
@@ -633,7 +742,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SPIKES, MOVE_LEER, MOVE_POISON_STING, MOVE_SAND_ATTACK },
+        .moves =
+        {
+            MOVE_SPIKES,
+            MOVE_LEER,
+            MOVE_POISON_STING,
+            MOVE_SAND_ATTACK
+        },
         .cool = 10,
         .beauty = 30,
         .cute = 25,
@@ -641,7 +756,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 130,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CASSIDY] = {
         .species = SPECIES_SANDSHREW,
@@ -655,7 +770,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_SLASH, MOVE_DEFENSE_CURL, MOVE_SWIFT, MOVE_FURY_SWIPES },
+        .moves =
+        {
+            MOVE_SLASH,
+            MOVE_DEFENSE_CURL,
+            MOVE_SWIFT,
+            MOVE_FURY_SWIPES
+        },
         .cool = 30,
         .beauty = 90,
         .cute = 30,
@@ -663,7 +784,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 140,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MORGAN] = {
         .species = SPECIES_BALTOY,
@@ -677,7 +798,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SELF_DESTRUCT, MOVE_ROCK_TOMB, MOVE_PSYBEAM, MOVE_CONFUSION },
+        .moves =
+        {
+            MOVE_SELF_DESTRUCT,
+            MOVE_ROCK_TOMB,
+            MOVE_PSYBEAM,
+            MOVE_CONFUSION
+        },
         .cool = 50,
         .beauty = 40,
         .cute = 10,
@@ -685,7 +812,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 150,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_SUMMER] = {
         .species = SPECIES_NUMEL,
@@ -699,7 +826,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_MAGNITUDE, MOVE_EARTHQUAKE, MOVE_SUNNY_DAY, MOVE_FLAMETHROWER },
+        .moves =
+        {
+            MOVE_MAGNITUDE,
+            MOVE_EARTHQUAKE,
+            MOVE_SUNNY_DAY,
+            MOVE_FLAMETHROWER
+        },
         .cool = 40,
         .beauty = 5,
         .cute = 40,
@@ -707,7 +840,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 100,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MILES] = {
         .species = SPECIES_SPINDA,
@@ -721,7 +854,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_TEETER_DANCE, MOVE_PSYCH_UP, MOVE_HYPNOSIS, MOVE_UPROAR },
+        .moves =
+        {
+            MOVE_TEETER_DANCE,
+            MOVE_PSYCH_UP,
+            MOVE_HYPNOSIS,
+            MOVE_UPROAR
+        },
         .cool = 25,
         .beauty = 75,
         .cute = 25,
@@ -729,7 +868,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 110,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_AUDREY] = {
         .species = SPECIES_SWABLU,
@@ -743,7 +882,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_MIRROR_MOVE, MOVE_PERISH_SONG, MOVE_SAFEGUARD, MOVE_MIST },
+        .moves =
+        {
+            MOVE_MIRROR_MOVE,
+            MOVE_PERISH_SONG,
+            MOVE_SAFEGUARD,
+            MOVE_MIST
+        },
         .cool = 30,
         .beauty = 30,
         .cute = 40,
@@ -751,7 +896,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 120,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_AVERY] = {
         .species = SPECIES_LINOONE,
@@ -765,7 +910,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_GROWL, MOVE_COVET, MOVE_SAND_ATTACK, MOVE_REST },
+        .moves =
+        {
+            MOVE_GROWL,
+            MOVE_COVET,
+            MOVE_SAND_ATTACK,
+            MOVE_REST
+        },
         .cool = 40,
         .beauty = 40,
         .cute = 30,
@@ -773,7 +924,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 30,
         .sheen = 130,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_ARIANA] = {
         .species = SPECIES_KECLEON,
@@ -787,7 +938,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_THIEF, MOVE_SCREECH, MOVE_ANCIENT_POWER, MOVE_BIND },
+        .moves =
+        {
+            MOVE_THIEF,
+            MOVE_SCREECH,
+            MOVE_ANCIENT_POWER,
+            MOVE_BIND
+        },
         .cool = 10,
         .beauty = 10,
         .cute = 40,
@@ -795,7 +952,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 140,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_ASHTON] = {
         .species = SPECIES_GOLDEEN,
@@ -809,7 +966,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_HORN_ATTACK, MOVE_FURY_ATTACK, MOVE_HORN_DRILL, MOVE_TAIL_WHIP },
+        .moves =
+        {
+            MOVE_HORN_ATTACK,
+            MOVE_FURY_ATTACK,
+            MOVE_HORN_DRILL,
+            MOVE_TAIL_WHIP
+        },
         .cool = 70,
         .beauty = 30,
         .cute = 5,
@@ -817,7 +980,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 25,
         .sheen = 150,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_SANDRA] = {
         .species = SPECIES_BARBOACH,
@@ -831,7 +994,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_MUD_SPORT, MOVE_WATER_SPORT, MOVE_EARTHQUAKE, MOVE_FUTURE_SIGHT },
+        .moves =
+        {
+            MOVE_MUD_SPORT,
+            MOVE_WATER_SPORT,
+            MOVE_EARTHQUAKE,
+            MOVE_FUTURE_SIGHT
+        },
         .cool = 45,
         .beauty = 45,
         .cute = 60,
@@ -839,7 +1008,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 15,
         .sheen = 100,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CARSON] = {
         .species = SPECIES_SKARMORY,
@@ -853,7 +1022,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_SWIFT, MOVE_DOUBLE_TEAM, MOVE_AGILITY, MOVE_CUT },
+        .moves =
+        {
+            MOVE_SWIFT,
+            MOVE_DOUBLE_TEAM,
+            MOVE_AGILITY,
+            MOVE_CUT
+        },
         .cool = 40,
         .beauty = 30,
         .cute = 25,
@@ -861,7 +1036,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 20,
         .sheen = 110,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_KATRINA] = {
         .species = SPECIES_LOTAD,
@@ -875,7 +1050,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_ASTONISH, MOVE_GROWL, MOVE_RAIN_DANCE, MOVE_WATER_PULSE },
+        .moves =
+        {
+            MOVE_ASTONISH,
+            MOVE_GROWL,
+            MOVE_RAIN_DANCE,
+            MOVE_WATER_PULSE
+        },
         .cool = 15,
         .beauty = 15,
         .cute = 30,
@@ -883,7 +1064,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 75,
         .sheen = 120,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_RONNIE] = {
         .species = SPECIES_LAIRON,
@@ -897,7 +1078,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_METAL_SOUND, MOVE_METAL_CLAW, MOVE_HARDEN, MOVE_TAKE_DOWN },
+        .moves =
+        {
+            MOVE_METAL_SOUND,
+            MOVE_METAL_CLAW,
+            MOVE_HARDEN,
+            MOVE_TAKE_DOWN
+        },
         .cool = 30,
         .beauty = 50,
         .cute = 35,
@@ -905,7 +1092,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 200,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CLAUDIA] = {
         .species = SPECIES_NUZLEAF,
@@ -919,7 +1106,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_GROWTH, MOVE_RAZOR_WIND, MOVE_EXPLOSION, MOVE_EXTRASENSORY },
+        .moves =
+        {
+            MOVE_GROWTH,
+            MOVE_RAZOR_WIND,
+            MOVE_EXPLOSION,
+            MOVE_EXTRASENSORY
+        },
         .cool = 75,
         .beauty = 75,
         .cute = 65,
@@ -927,7 +1120,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 210,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_ELIAS] = {
         .species = SPECIES_NINJASK,
@@ -941,7 +1134,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_SCREECH, MOVE_FURY_SWIPES, MOVE_SAND_ATTACK, MOVE_BATON_PASS },
+        .moves =
+        {
+            MOVE_SCREECH,
+            MOVE_FURY_SWIPES,
+            MOVE_SAND_ATTACK,
+            MOVE_BATON_PASS
+        },
         .cool = 30,
         .beauty = 50,
         .cute = 95,
@@ -949,7 +1148,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 220,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_JADE] = {
         .species = SPECIES_SWELLOW,
@@ -963,7 +1162,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_AGILITY, MOVE_AERIAL_ACE, MOVE_WING_ATTACK, MOVE_FLY },
+        .moves =
+        {
+            MOVE_AGILITY,
+            MOVE_AERIAL_ACE,
+            MOVE_WING_ATTACK,
+            MOVE_FLY
+        },
         .cool = 65,
         .beauty = 85,
         .cute = 35,
@@ -971,7 +1176,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 230,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_FRANCIS] = {
         .species = SPECIES_MIGHTYENA,
@@ -985,7 +1190,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_TAUNT, MOVE_THIEF, MOVE_ODOR_SLEUTH, MOVE_TAKE_DOWN },
+        .moves =
+        {
+            MOVE_TAUNT,
+            MOVE_THIEF,
+            MOVE_ODOR_SLEUTH,
+            MOVE_TAKE_DOWN
+        },
         .cool = 40,
         .beauty = 80,
         .cute = 35,
@@ -993,7 +1204,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 240,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_ALISHA] = {
         .species = SPECIES_BEAUTIFLY,
@@ -1007,7 +1218,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_MORNING_SUN, MOVE_SILVER_WIND, MOVE_STUN_SPORE, MOVE_SECRET_POWER },
+        .moves =
+        {
+            MOVE_MORNING_SUN,
+            MOVE_SILVER_WIND,
+            MOVE_STUN_SPORE,
+            MOVE_SECRET_POWER
+        },
         .cool = 40,
         .beauty = 70,
         .cute = 25,
@@ -1015,7 +1232,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 250,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_SAUL] = {
         .species = SPECIES_SEAKING,
@@ -1029,7 +1246,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_FLAIL, MOVE_SUPERSONIC, MOVE_HORN_ATTACK, MOVE_FURY_ATTACK },
+        .moves =
+        {
+            MOVE_FLAIL,
+            MOVE_SUPERSONIC,
+            MOVE_HORN_ATTACK,
+            MOVE_FURY_ATTACK
+        },
         .cool = 80,
         .beauty = 60,
         .cute = 30,
@@ -1037,7 +1260,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 200,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_FELICIA] = {
         .species = SPECIES_CAMERUPT,
@@ -1051,7 +1274,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_EARTHQUAKE, MOVE_FISSURE, MOVE_OVERHEAT, MOVE_HYPER_BEAM },
+        .moves =
+        {
+            MOVE_EARTHQUAKE,
+            MOVE_FISSURE,
+            MOVE_OVERHEAT,
+            MOVE_HYPER_BEAM
+        },
         .cool = 100,
         .beauty = 80,
         .cute = 20,
@@ -1059,7 +1288,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 65,
         .sheen = 210,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_EMILIO] = {
         .species = SPECIES_MACHOP,
@@ -1073,7 +1302,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_SEISMIC_TOSS, MOVE_FOCUS_ENERGY, MOVE_KARATE_CHOP, MOVE_SCARY_FACE },
+        .moves =
+        {
+            MOVE_SEISMIC_TOSS,
+            MOVE_FOCUS_ENERGY,
+            MOVE_KARATE_CHOP,
+            MOVE_SCARY_FACE
+        },
         .cool = 70,
         .beauty = 85,
         .cute = 25,
@@ -1081,7 +1316,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 220,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_KARLA] = {
         .species = SPECIES_LOMBRE,
@@ -1095,7 +1330,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_ATTRACT, MOVE_FLASH, MOVE_UPROAR, MOVE_GROWL },
+        .moves =
+        {
+            MOVE_ATTRACT,
+            MOVE_FLASH,
+            MOVE_UPROAR,
+            MOVE_GROWL
+        },
         .cool = 40,
         .beauty = 60,
         .cute = 90,
@@ -1103,7 +1344,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 70,
         .sheen = 230,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_DARRYL] = {
         .species = SPECIES_SEVIPER,
@@ -1117,7 +1358,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_POISON_FANG, MOVE_GLARE, MOVE_WRAP, MOVE_SCREECH },
+        .moves =
+        {
+            MOVE_POISON_FANG,
+            MOVE_GLARE,
+            MOVE_WRAP,
+            MOVE_SCREECH
+        },
         .cool = 35,
         .beauty = 50,
         .cute = 90,
@@ -1125,7 +1372,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 240,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_SELENA] = {
         .species = SPECIES_WAILMER,
@@ -1139,7 +1386,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_WATER_PULSE, MOVE_REST, MOVE_WATER_SPOUT, MOVE_SPLASH },
+        .moves =
+        {
+            MOVE_WATER_PULSE,
+            MOVE_REST,
+            MOVE_WATER_SPOUT,
+            MOVE_SPLASH
+        },
         .cool = 30,
         .beauty = 100,
         .cute = 100,
@@ -1147,7 +1400,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 30,
         .sheen = 250,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_NOEL] = {
         .species = SPECIES_MAGIKARP,
@@ -1161,7 +1414,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_TACKLE, MOVE_SPLASH, MOVE_FLAIL, MOVE_TACKLE },
+        .moves =
+        {
+            MOVE_TACKLE,
+            MOVE_SPLASH,
+            MOVE_FLAIL,
+            MOVE_TACKLE
+        },
         .cool = 30,
         .beauty = 30,
         .cute = 160,
@@ -1169,7 +1428,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_LACEY] = {
         .species = SPECIES_LUNATONE,
@@ -1183,7 +1442,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_EXPLOSION, MOVE_FUTURE_SIGHT, MOVE_PSYCHIC, MOVE_CONFUSION },
+        .moves =
+        {
+            MOVE_EXPLOSION,
+            MOVE_FUTURE_SIGHT,
+            MOVE_PSYCHIC,
+            MOVE_CONFUSION
+        },
         .cool = 50,
         .beauty = 70,
         .cute = 60,
@@ -1191,7 +1456,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 210,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CORBIN] = {
         .species = SPECIES_PELIPPER,
@@ -1205,7 +1470,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_MIST, MOVE_HAIL, MOVE_HYPER_BEAM, MOVE_WING_ATTACK },
+        .moves =
+        {
+            MOVE_MIST,
+            MOVE_HAIL,
+            MOVE_HYPER_BEAM,
+            MOVE_WING_ATTACK
+        },
         .cool = 95,
         .beauty = 80,
         .cute = 85,
@@ -1213,7 +1484,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 35,
         .sheen = 220,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_JUSTINA] = {
         .species = SPECIES_GYARADOS,
@@ -1227,7 +1498,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_HYPER_BEAM, MOVE_HYDRO_PUMP, MOVE_RAIN_DANCE, MOVE_BITE },
+        .moves =
+        {
+            MOVE_HYPER_BEAM,
+            MOVE_HYDRO_PUMP,
+            MOVE_RAIN_DANCE,
+            MOVE_BITE
+        },
         .cool = 160,
         .beauty = 200,
         .cute = 20,
@@ -1235,7 +1512,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_RALPH] = {
         .species = SPECIES_LOUDRED,
@@ -1249,7 +1526,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_HYPER_VOICE, MOVE_STOMP, MOVE_ROAR, MOVE_HOWL },
+        .moves =
+        {
+            MOVE_HYPER_VOICE,
+            MOVE_STOMP,
+            MOVE_ROAR,
+            MOVE_HOWL
+        },
         .cool = 170,
         .beauty = 50,
         .cute = 55,
@@ -1257,7 +1540,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_ROSA] = {
         .species = SPECIES_DELCATTY,
@@ -1271,7 +1554,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_ATTRACT, MOVE_ASSIST, MOVE_FAINT_ATTACK, MOVE_TAIL_WHIP },
+        .moves =
+        {
+            MOVE_ATTRACT,
+            MOVE_ASSIST,
+            MOVE_FAINT_ATTACK,
+            MOVE_TAIL_WHIP
+        },
         .cool = 40,
         .beauty = 200,
         .cute = 150,
@@ -1279,7 +1568,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 60,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_KEATON] = {
         .species = SPECIES_SLAKING,
@@ -1293,7 +1582,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_COVET, MOVE_COUNTER, MOVE_ENCORE, MOVE_SLACK_OFF },
+        .moves =
+        {
+            MOVE_COVET,
+            MOVE_COUNTER,
+            MOVE_ENCORE,
+            MOVE_SLACK_OFF
+        },
         .cool = 85,
         .beauty = 85,
         .cute = 170,
@@ -1301,7 +1596,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 150,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_MAYRA] = {
         .species = SPECIES_ALTARIA,
@@ -1315,7 +1610,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_DRAGON_DANCE, MOVE_HYPER_BEAM, MOVE_PERISH_SONG, MOVE_SAFEGUARD },
+        .moves =
+        {
+            MOVE_DRAGON_DANCE,
+            MOVE_HYPER_BEAM,
+            MOVE_PERISH_SONG,
+            MOVE_SAFEGUARD
+        },
         .cool = 170,
         .beauty = 150,
         .cute = 30,
@@ -1323,7 +1624,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 90,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_LAMAR] = {
         .species = SPECIES_KIRLIA,
@@ -1337,7 +1638,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SHOCK_WAVE, MOVE_SHADOW_BALL, MOVE_SKILL_SWAP, MOVE_RETURN },
+        .moves =
+        {
+            MOVE_SHOCK_WAVE,
+            MOVE_SHADOW_BALL,
+            MOVE_SKILL_SWAP,
+            MOVE_RETURN
+        },
         .cool = 230,
         .beauty = 60,
         .cute = 60,
@@ -1345,7 +1652,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 80,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_AUBREY] = {
         .species = SPECIES_VILEPLUME,
@@ -1359,7 +1666,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_PETAL_DANCE, MOVE_SWEET_SCENT, MOVE_STUN_SPORE, MOVE_FLASH },
+        .moves =
+        {
+            MOVE_PETAL_DANCE,
+            MOVE_SWEET_SCENT,
+            MOVE_STUN_SPORE,
+            MOVE_FLASH
+        },
         .cool = 35,
         .beauty = 200,
         .cute = 150,
@@ -1367,7 +1680,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 40,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_NIGEL] = {
         .species = SPECIES_DUSKULL,
@@ -1381,7 +1694,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_DISABLE, MOVE_FUTURE_SIGHT, MOVE_NIGHT_SHADE, MOVE_PURSUIT },
+        .moves =
+        {
+            MOVE_DISABLE,
+            MOVE_FUTURE_SIGHT,
+            MOVE_NIGHT_SHADE,
+            MOVE_PURSUIT
+        },
         .cool = 25,
         .beauty = 35,
         .cute = 230,
@@ -1389,7 +1708,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 160,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_CAMILLE] = {
         .species = SPECIES_XATU,
@@ -1403,7 +1722,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_NIGHT_SHADE, MOVE_FUTURE_SIGHT, MOVE_CONFUSE_RAY, MOVE_PSYCHIC },
+        .moves =
+        {
+            MOVE_NIGHT_SHADE,
+            MOVE_FUTURE_SIGHT,
+            MOVE_CONFUSE_RAY,
+            MOVE_PSYCHIC
+        },
         .cool = 35,
         .beauty = 35,
         .cute = 150,
@@ -1411,7 +1736,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 170,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_DEON] = {
         .species = SPECIES_SHARPEDO,
@@ -1425,7 +1750,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_AGILITY, MOVE_SWAGGER, MOVE_TAUNT, MOVE_TAKE_DOWN },
+        .moves =
+        {
+            MOVE_AGILITY,
+            MOVE_SWAGGER,
+            MOVE_TAUNT,
+            MOVE_TAKE_DOWN
+        },
         .cool = 140,
         .beauty = 70,
         .cute = 140,
@@ -1433,7 +1764,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 100,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_JANELLE] = {
         .species = SPECIES_LUVDISC,
@@ -1447,7 +1778,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_SWEET_KISS, MOVE_ATTRACT, MOVE_TAKE_DOWN, MOVE_CHARM },
+        .moves =
+        {
+            MOVE_SWEET_KISS,
+            MOVE_ATTRACT,
+            MOVE_TAKE_DOWN,
+            MOVE_CHARM
+        },
         .cool = 50,
         .beauty = 100,
         .cute = 220,
@@ -1455,7 +1792,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 190,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_HEATH] = {
         .species = SPECIES_HERACROSS,
@@ -1469,7 +1806,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_STRENGTH, MOVE_ENDURE, MOVE_REVERSAL, MOVE_ROCK_TOMB },
+        .moves =
+        {
+            MOVE_STRENGTH,
+            MOVE_ENDURE,
+            MOVE_REVERSAL,
+            MOVE_ROCK_TOMB
+        },
         .cool = 170,
         .beauty = 70,
         .cute = 110,
@@ -1477,7 +1820,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 140,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_SASHA] = {
         .species = SPECIES_ELECTRODE,
@@ -1491,7 +1834,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = FALSE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_EXPLOSION, MOVE_LIGHT_SCREEN, MOVE_SWIFT, MOVE_FLASH },
+        .moves =
+        {
+            MOVE_EXPLOSION,
+            MOVE_LIGHT_SCREEN,
+            MOVE_SWIFT,
+            MOVE_FLASH
+        },
         .cool = 200,
         .beauty = 200,
         .cute = 30,
@@ -1499,7 +1848,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 50,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_FRANKIE] = {
         .species = SPECIES_PICHU,
@@ -1513,7 +1862,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = TRUE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = FALSE,
-        .moves = { MOVE_SWEET_KISS, MOVE_ATTRACT, MOVE_REST, MOVE_TAIL_WHIP },
+        .moves =
+        {
+            MOVE_SWEET_KISS,
+            MOVE_ATTRACT,
+            MOVE_REST,
+            MOVE_TAIL_WHIP
+        },
         .cool = 25,
         .beauty = 150,
         .cute = 180,
@@ -1521,7 +1876,7 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 120,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
     [CONTEST_OPPONENT_HELEN] = {
         .species = SPECIES_WOBBUFFET,
@@ -1535,7 +1890,13 @@ const struct ContestPokemon gContestOpponents[] = {
         .aiPool_Cute = FALSE,
         .aiPool_Smart = TRUE,
         .aiPool_Tough = TRUE,
-        .moves = { MOVE_COUNTER, MOVE_MIRROR_COAT, MOVE_SAFEGUARD, MOVE_DESTINY_BOND },
+        .moves =
+        {
+            MOVE_COUNTER,
+            MOVE_MIRROR_COAT,
+            MOVE_SAFEGUARD,
+            MOVE_DESTINY_BOND
+        },
         .cool = 60,
         .beauty = 230,
         .cute = 50,
@@ -1543,6 +1904,6 @@ const struct ContestPokemon gContestOpponents[] = {
         .tough = 210,
         .sheen = 255,
         .personality = 0,
-        .otId = CONTEST_AI_TRAINER_ID
+        .otId = CONTEST_AI_TRAINER_ID,
     },
 };

@@ -1019,7 +1019,8 @@ static const s8 sContestExcitementTable[CONTEST_CATEGORIES_COUNT][CONTEST_CATEGO
 #define CONTEST_WINNER_8_NICKNAME    LANGUAGE_STRING("LOUDED", "BABOUM", "LOUDED", "LOUDED", "KEELO")
 #define CONTEST_WINNER_8_OTNAME      LANGUAGE_STRING("BRYANT", "JACO", "BERTO", "BASILIO", "ISEGRIM")
 
-const struct ContestWinner gDefaultContestWinners[] = {
+const struct ContestWinner gDefaultContestWinners[] =
+{
     [CONTEST_WINNER_NORMAL - 1] = {
         .personality = 0,
         .trainerId = CONTEST_AI_TRAINER_ID,
