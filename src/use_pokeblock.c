@@ -665,6 +665,7 @@ static s8 HandleAskUsePokeblockInput(void)
         Menu_EraseScreen();
         BasicInitMenuWindow(&gPokenavConditionWindowTemplate);
     }
+
     return menuItem;
 }
 

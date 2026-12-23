@@ -584,6 +584,7 @@ const struct CompressedSpriteSheet gSpriteSheet_CreditsBrendan[] =
     },
     {}
 };
+
 const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[] =
 {
     {
@@ -1016,8 +1017,6 @@ static void SpriteCB_Bicycle(struct Sprite *sprite)
     sprite->x2 = gSprites[sprite->sPlayerSpriteId].x2;
     sprite->y2 = gSprites[sprite->sPlayerSpriteId].y2;
 }
-
-
 
 u8 CreateIntroBrendanSprite(s16 x, s16 y)
 {

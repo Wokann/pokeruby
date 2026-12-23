@@ -691,6 +691,7 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon *mon)
         personality = GetMonData(mon, MON_DATA_PERSONALITY);
         trainerId = GetMonData(mon, MON_DATA_OT_ID);
         palette = GetMonSpritePalStructFromOtIdPersonality(species, trainerId, personality);
+
         LoadCompressedSpritePalette(palette);
         SetMultiuseSpriteTemplateToPokemon(palette->tag, B_POSITION_OPPONENT_LEFT);
         ePokeblockGfxState++;
@@ -725,6 +726,7 @@ static bool8 LoadMonAndSceneGfx(struct Pokemon *mon)
         ePokeblockGfxState = 0;
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -736,6 +738,7 @@ static void SetPokeblockSpritePal(u8 pokeblockCaseId)
 }
 
 // defines for task data fields
+
 #define tState            data[0]
 #define tHorizontalThrow  data[1]
 
@@ -853,6 +856,7 @@ static u8 CreateMonSprite(struct Pokemon *mon)
         CalcCenterToCornerVec(&gSprites[spriteId], gSprites[spriteId].oam.shape, gSprites[spriteId].oam.size, gSprites[spriteId].oam.affineMode);
         gPokeblockMonNotFlipped = FALSE;
     }
+
     return spriteId;
 }
 

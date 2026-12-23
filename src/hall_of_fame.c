@@ -854,10 +854,12 @@ static void Task_HofPC_LoadSaveData(u8 taskId)
             if (savedTeams->mon[0].species == SPECIES_NONE)
                 break;
         }
+
         if (i < HALL_OF_FAME_MAX_TEAMS)
             gTasks[taskId].tCurrTeamNo = i - 1;
         else
             gTasks[taskId].tCurrTeamNo = HALL_OF_FAME_MAX_TEAMS - 1;
+
         gTasks[taskId].tCurrPageNo = GetGameStat(GAME_STAT_ENTERED_HOF);
 
         for (i = 0, vram1 = (u16 *)(VRAM + 0x381A), vram2 = (u16 *)(VRAM + 0x385A); i <= 16; i++)
@@ -900,6 +902,7 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
         {
             u16 spriteId;
             s16 posX, posY;
+
             if (gTasks[taskId].tMonNo > PARTY_SIZE / 2)
             {
                 posX = sHallOfFame_MonFullTeamPositions[i][2];

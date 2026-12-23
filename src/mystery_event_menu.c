@@ -77,7 +77,6 @@ static bool8 GetEventLoadMessage(u8 *dest, u32 status)
 
 static void CB2_MysteryEventMenu(void)
 {
-
     switch (gMain.state)
     {
     case 0:

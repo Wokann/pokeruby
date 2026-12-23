@@ -1237,6 +1237,7 @@ static void Task_Scene2_CreateSprites(u8 taskId)
         spriteId = CreateIntroBrendanSprite(DISPLAY_WIDTH + 32, 100);
     else
         spriteId = CreateIntroMaySprite(DISPLAY_WIDTH + 32, 100);
+
     gSprites[spriteId].callback = SpriteCB_PlayerOnBicycle;
     gSprites[spriteId].anims = sAnims_PlayerBicycle;
     gTasks[taskId].tPlayerSpriteId = spriteId;
@@ -1337,10 +1338,10 @@ static void Task_Scene3_Load(u8 taskId)
     gIntroFrameCounter = 0;
     m4aSongNumStart(MUS_INTRO_BATTLE);
 }
-
 static void Task_Scene3_SpinPokeball(u8 taskId)
 {
     gTasks[taskId].tAlpha += 0x400;
+
     if (gTasks[taskId].tZoomDiv <= 0x6BF)
     {
         gTasks[taskId].tZoomDiv += gTasks[taskId].tZoomDivSpeed;
@@ -1946,7 +1947,6 @@ static void SpriteCB_WaterDrop_ReachLeafEnd(struct Sprite *sprite)
     if (sprite->data[4] != 64)
     {
         u16 sinIdx;
-
         sprite->data[4] -= 8;
         sinIdx = sprite->data[4];
         sprite->x2 = gSineTable[(u8)(sinIdx + 64)] / 64;
@@ -2217,10 +2217,10 @@ static u8 CreateGameFreakLogoSprites(s16 x, s16 y, u8 blendTaskId)
 
 #undef sBlendTaskId
 
-#define sScale data[1]
-#define sRot data[2]
-#define sPos data[3]
-#define sTimer data[7]
+#define sScale   data[1]
+#define sRot     data[2]
+#define sPos     data[3]
+#define sTimer   data[7]
 
 static void SpriteCB_LatiSilhouette(struct Sprite *sprite)
 {

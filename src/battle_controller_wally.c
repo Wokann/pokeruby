@@ -319,6 +319,7 @@ static void Intro_TryShinyAnimShowHealthbox(void)
         gBattleAnimationInfo->introAnimActive = FALSE;
         gBattlerControllerFuncs[gActiveBattler] = Intro_WaitForShinyAnimAndHealthbox;
     }
+
 }
 
 static void Intro_WaitForShinyAnimAndHealthbox(void)

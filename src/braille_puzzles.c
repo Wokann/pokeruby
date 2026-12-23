@@ -111,7 +111,6 @@ bool8 ShouldDoBrailleRegisteelEffect(void)
         if (gSaveBlock1.pos.x == 8 && gSaveBlock1.pos.y == 25)
             return TRUE;
     }
-
     return FALSE;
 }
 

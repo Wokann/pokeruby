@@ -341,6 +341,7 @@ static void CB2_LoadCableCar(void)
         StartWeather();
         for (i = 0; i < NUM_ASH_SPRITES; i++)
             gWeatherPtr->sprites.s2.ashSprites[i] = NULL;
+
         InitMapMusic();
         ResetMapMusic();
         gSpriteCoordOffsetX = gSpriteCoordOffsetY = 0;
@@ -1109,3 +1110,4 @@ static void InitGroundTilemapData(bool8 goingDown)
 
     sCableCar->groundTimer = 0;
 }
+

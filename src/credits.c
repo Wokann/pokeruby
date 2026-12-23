@@ -749,6 +749,7 @@ static void Task_UpdatePage(u8 taskId)
                     BeginNormalPaletteFade(0x300, 0, 16, 0, COLOR_DARK_GREEN);
                 return;
             }
+
             // Reached final page of Credits, end task
             gTasks[taskId].tState = 10;
             return;
@@ -789,7 +790,6 @@ static void Task_UpdatePage(u8 taskId)
             gTasks[taskId].tState = 2;
         }
         return;
-
     case 10:
         gTasks[gTasks[taskId].tMainTaskId].tEndCredits = TRUE;
         DestroyTask(taskId);

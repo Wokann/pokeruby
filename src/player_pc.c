@@ -415,7 +415,6 @@ static void ItemStorage_Withdraw(u8 taskId)
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 11, 9);
     tUsedSlots = CountUsedPCItemSlots();
-
     if (tUsedSlots != 0)
     {
         Menu_EraseWindowRect(0, 14, 29, 19);
@@ -437,7 +436,6 @@ static void ItemStorage_Toss(u8 taskId)
     Menu_DestroyCursor();
     Menu_EraseWindowRect(0, 0, 11, 9);
     tUsedSlots = CountUsedPCItemSlots();
-
     if (tUsedSlots != 0)
     {
         Menu_EraseWindowRect(0, 14, 29, 19);
