@@ -1,7 +1,7 @@
-MossdeepCity_House1_MapScripts:: @ 815A82E
+MossdeepCity_House1_MapScripts::
 	.byte 0
 
-MossdeepCity_House1_EventScript_BlackBelt:: @ 815A82F
+MossdeepCity_House1_EventScript_BlackBelt::
 	lock
 	faceplayer
 	bufferleadmonspeciesname STR_VAR_1
@@ -12,11 +12,11 @@ MossdeepCity_House1_EventScript_BlackBelt:: @ 815A82F
 	release
 	end
 
-MossdeepCity_House1_EventScript_NeutralNature:: @ 815A855
+MossdeepCity_House1_EventScript_NeutralNature::
 	msgbox MossdeepCity_House1_Text_DoesntLikeOrDislikePokeblocks, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_House1_EventScript_Woman:: @ 815A85F
+MossdeepCity_House1_EventScript_Woman::
 	msgbox MossdeepCity_House1_Text_HusbandCanTellPokeblockMonLikes, MSGBOX_NPC
 	end

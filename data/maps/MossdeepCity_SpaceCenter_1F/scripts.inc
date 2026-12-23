@@ -1,7 +1,7 @@
-MossdeepCity_SpaceCenter_1F_MapScripts:: @ 815AB8A
+MossdeepCity_SpaceCenter_1F_MapScripts::
 	.byte 0
 
-MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounter:: @ 815AB8B
+MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounter::
 	lock
 	faceplayer
 	dotimebasedevents
@@ -14,19 +14,19 @@ MossdeepCity_SpaceCenter_1F_EventScript_RocketLaunchCounter:: @ 815AB8B
 	release
 	end
 
-MossdeepCity_SpaceCenter_1F_EventScript_NoLaunchesYet:: @ 815ABBA
+MossdeepCity_SpaceCenter_1F_EventScript_NoLaunchesYet::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_RocketLaunchImminent, MSGBOX_DEFAULT
 	return
 
-MossdeepCity_SpaceCenter_1F_EventScript_ShowLaunchNumber:: @ 815ABC3
+MossdeepCity_SpaceCenter_1F_EventScript_ShowLaunchNumber::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_SuccessfulLaunchNumber, MSGBOX_DEFAULT
 	return
 
-MossdeepCity_SpaceCenter_1F_EventScript_Scientist:: @ 815ABCC
+MossdeepCity_SpaceCenter_1F_EventScript_Scientist::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_RocketLaunchDemandsPerfection, MSGBOX_NPC
 	end
 
-MossdeepCity_SpaceCenter_1F_EventScript_SunStoneMan:: @ 815ABD5
+MossdeepCity_SpaceCenter_1F_EventScript_SunStoneMan::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SUN_STONE_MOSSDEEP, MossdeepCity_SpaceCenter_1F_EventScript_GaveSunStone
@@ -38,16 +38,16 @@ MossdeepCity_SpaceCenter_1F_EventScript_SunStoneMan:: @ 815ABD5
 	release
 	end
 
-MossdeepCity_SpaceCenter_1F_EventScript_GaveSunStone:: @ 815AC0C
+MossdeepCity_SpaceCenter_1F_EventScript_GaveSunStone::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_HoennFamousForMeteorShowers, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_SpaceCenter_1F_EventScript_Woman:: @ 815AC16
+MossdeepCity_SpaceCenter_1F_EventScript_Woman::
 	msgbox MossdeepCity_SpaceCenter_1F_Text_DidPokemonComeFromSpace, MSGBOX_NPC
 	end
 
-MossdeepCity_SpaceCenter_1F_EventScript_OldMan:: @ 815AC1F
+MossdeepCity_SpaceCenter_1F_EventScript_OldMan::
 	lock
 	faceplayer
 	msgbox MossdeepCity_SpaceCenter_1F_Text_RocketsBoggleMyMind, MSGBOX_DEFAULT

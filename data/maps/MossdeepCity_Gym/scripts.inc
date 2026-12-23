@@ -1,57 +1,57 @@
-MossdeepCity_Gym_MapScripts:: @ 815A4D3
+MossdeepCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, MossdeepCity_Gym_OnLoad
 	.byte 0
 
-MossdeepCity_Gym_OnLoad:: @ 815A4D9
+MossdeepCity_Gym_OnLoad:
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_1, MossdeepCity_Gym_EventScript_SetSwitch1Metatiles
 	goto MossdeepCity_Gym_EventScript_CheckSwitch2
 	end
 
-MossdeepCity_Gym_EventScript_CheckSwitch2:: @ 815A4E8
+MossdeepCity_Gym_EventScript_CheckSwitch2::
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_2, MossdeepCity_Gym_EventScript_SetSwitch2Metatiles
 	goto MossdeepCity_Gym_EventScript_CheckSwitch3
 	end
 
-MossdeepCity_Gym_EventScript_CheckSwitch3:: @ 815A4F7
+MossdeepCity_Gym_EventScript_CheckSwitch3::
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_3, MossdeepCity_Gym_EventScript_SetSwitch3Metatiles
 	goto MossdeepCity_Gym_EventScript_CheckSwitch4
 	end
 
-MossdeepCity_Gym_EventScript_CheckSwitch4:: @ 815A506
+MossdeepCity_Gym_EventScript_CheckSwitch4::
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_4, MossdeepCity_Gym_EventScript_SetSwitch4Metatiles
 	end
 
-MossdeepCity_Gym_EventScript_SetSwitch1Metatiles:: @ 815A510
+MossdeepCity_Gym_EventScript_SetSwitch1Metatiles::
 	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
 	setmetatile 2, 7, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_CheckSwitch2
 	end
 
-MossdeepCity_Gym_EventScript_SetSwitch2Metatiles:: @ 815A528
+MossdeepCity_Gym_EventScript_SetSwitch2Metatiles::
 	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
 	setmetatile 8, 10, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_CheckSwitch3
 	end
 
-MossdeepCity_Gym_EventScript_SetSwitch3Metatiles:: @ 815A540
+MossdeepCity_Gym_EventScript_SetSwitch3Metatiles::
 	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
 	setmetatile 17, 15, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	goto MossdeepCity_Gym_EventScript_CheckSwitch4
 	end
 
-MossdeepCity_Gym_EventScript_SetSwitch4Metatiles:: @ 815A558
+MossdeepCity_Gym_EventScript_SetSwitch4Metatiles::
 	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Up, FALSE
 	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	end
 
-MossdeepCity_Gym_EventScript_TateAndLiza:: @ 815A56B
+MossdeepCity_Gym_EventScript_TateAndLiza::
 	trainerbattle_double TRAINER_TATE_AND_LIZA, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
 	msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_Gym_EventScript_TateAndLizaDefeated:: @ 815A594
+MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	message MossdeepCity_Gym_Text_ReceivedMindBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -66,7 +66,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated:: @ 815A594
 	goto MossdeepCity_Gym_EventScript_GiveCalmMind2
 	end
 
-MossdeepCity_Gym_EventScript_GiveCalmMind2:: @ 815A5C6
+MossdeepCity_Gym_EventScript_GiveCalmMind2::
 	giveitem ITEM_TM_CALM_MIND
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
@@ -74,7 +74,7 @@ MossdeepCity_Gym_EventScript_GiveCalmMind2:: @ 815A5C6
 	release
 	end
 
-MossdeepCity_Gym_EventScript_Switch1:: @ 815A5EA
+MossdeepCity_Gym_EventScript_Switch1::
 	lockall
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_1, MossdeepCity_Gym_EventScript_ClearSwitch1
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_1
@@ -84,13 +84,13 @@ MossdeepCity_Gym_EventScript_Switch1:: @ 815A5EA
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed:: @ 815A619
+MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed::
 	special DrawWholeMapView
 	playse SE_CLICK
 	releaseall
 	end
 
-MossdeepCity_Gym_EventScript_ClearSwitch1:: @ 815A621
+MossdeepCity_Gym_EventScript_ClearSwitch1::
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
 	applywaitmovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
 	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
@@ -98,7 +98,7 @@ MossdeepCity_Gym_EventScript_ClearSwitch1:: @ 815A621
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_Switch2:: @ 815A646
+MossdeepCity_Gym_EventScript_Switch2::
 	lockall
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_2, MossdeepCity_Gym_EventScript_ClearSwitch2
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_2
@@ -108,7 +108,7 @@ MossdeepCity_Gym_EventScript_Switch2:: @ 815A646
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_ClearSwitch2:: @ 815A675
+MossdeepCity_Gym_EventScript_ClearSwitch2::
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_2
 	applywaitmovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
 	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Down, FALSE
@@ -116,7 +116,7 @@ MossdeepCity_Gym_EventScript_ClearSwitch2:: @ 815A675
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_Switch3:: @ 815A69A
+MossdeepCity_Gym_EventScript_Switch3::
 	lockall
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_3, MossdeepCity_Gym_EventScript_ClearSwitch3
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_3
@@ -126,7 +126,7 @@ MossdeepCity_Gym_EventScript_Switch3:: @ 815A69A
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_ClearSwitch3:: @ 815A6C9
+MossdeepCity_Gym_EventScript_ClearSwitch3::
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3
 	applywaitmovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
 	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
@@ -134,7 +134,7 @@ MossdeepCity_Gym_EventScript_ClearSwitch3:: @ 815A6C9
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_Switch4:: @ 815A6EE
+MossdeepCity_Gym_EventScript_Switch4::
 	lockall
 	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_4, MossdeepCity_Gym_EventScript_ClearSwitch4
 	setflag FLAG_MOSSDEEP_GYM_SWITCH_4
@@ -144,7 +144,7 @@ MossdeepCity_Gym_EventScript_Switch4:: @ 815A6EE
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_ClearSwitch4:: @ 815A71D
+MossdeepCity_Gym_EventScript_ClearSwitch4::
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_4
 	applywaitmovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
 	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
@@ -152,44 +152,44 @@ MossdeepCity_Gym_EventScript_ClearSwitch4:: @ 815A71D
 	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
 	end
 
-MossdeepCity_Gym_EventScript_WarpToEntrance:: @ 815A742
+MossdeepCity_Gym_EventScript_WarpToEntrance::
 	lockall
 	warpteleport MAP_MOSSDEEP_CITY_GYM, WARP_ID_NONE, 14, 29
 	waitstate
 	releaseall
 	end
 
-MossdeepCity_Gym_EventScript_Preston:: @ 815A74E
+MossdeepCity_Gym_EventScript_Preston::
 	trainerbattle_single TRAINER_PRESTON, MossdeepCity_Gym_Text_PrestonIntro, MossdeepCity_Gym_Text_PrestonDefeat
 	msgbox MossdeepCity_Gym_Text_PrestonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_Virgil:: @ 815A765
+MossdeepCity_Gym_EventScript_Virgil::
 	trainerbattle_single TRAINER_VIRGIL, MossdeepCity_Gym_Text_VirgilIntro, MossdeepCity_Gym_Text_VirgilDefeat
 	msgbox MossdeepCity_Gym_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_Fritz:: @ 815A77C
+MossdeepCity_Gym_EventScript_Fritz::
 	trainerbattle_single TRAINER_FRITZ, MossdeepCity_Gym_Text_FritzIntro, MossdeepCity_Gym_Text_FritzDefeat
 	msgbox MossdeepCity_Gym_Text_FritzPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_Hannah:: @ 815A793
+MossdeepCity_Gym_EventScript_Hannah::
 	trainerbattle_single TRAINER_HANNAH, MossdeepCity_Gym_Text_HannahIntro, MossdeepCity_Gym_Text_HannahDefeat
 	msgbox MossdeepCity_Gym_Text_HannahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_Samantha:: @ 815A7AA
+MossdeepCity_Gym_EventScript_Samantha::
 	trainerbattle_single TRAINER_SAMANTHA, MossdeepCity_Gym_Text_SamanthaIntro, MossdeepCity_Gym_Text_SamanthaDefeat
 	msgbox MossdeepCity_Gym_Text_SamanthaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_Maura:: @ 815A7C1
+MossdeepCity_Gym_EventScript_Maura::
 	trainerbattle_single TRAINER_MAURA, MossdeepCity_Gym_Text_MauraIntro, MossdeepCity_Gym_Text_MauraDefeat
 	msgbox MossdeepCity_Gym_Text_MauraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_GymGuide:: @ 815A7D8
+MossdeepCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, MossdeepCity_Gym_EventScript_GymGuidePostVictory
@@ -197,34 +197,34 @@ MossdeepCity_Gym_EventScript_GymGuide:: @ 815A7D8
 	release
 	end
 
-MossdeepCity_Gym_EventScript_GymGuidePostVictory:: @ 815A7ED
+MossdeepCity_Gym_EventScript_GymGuidePostVictory::
 	msgbox MossdeepCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_Gym_Movement_WaitAfterSwitchUse:: @ 815A7F7
+MossdeepCity_Gym_Movement_WaitAfterSwitchUse:
 	delay_16
 	delay_16
 	step_end
 
-MossdeepCity_Gym_EventScript_LeftGymStatue:: @ 815A7FA
+MossdeepCity_Gym_EventScript_LeftGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_GymStatueCertified
 	goto MossdeepCity_Gym_EventScript_GymStatue
 	end
 
-MossdeepCity_Gym_EventScript_RightGymStatue:: @ 815A80A
+MossdeepCity_Gym_EventScript_RightGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_GymStatueCertified
 	goto MossdeepCity_Gym_EventScript_GymStatue
 	end
 
-MossdeepCity_Gym_EventScript_GymStatueCertified:: @ 815A81A
+MossdeepCity_Gym_EventScript_GymStatueCertified::
 	msgbox MossdeepCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MossdeepCity_Gym_EventScript_GymStatue:: @ 815A824
+MossdeepCity_Gym_EventScript_GymStatue::
 	msgbox MossdeepCity_Gym_Text_GymStatue, MSGBOX_DEFAULT
 	releaseall
 	end

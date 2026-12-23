@@ -1,10 +1,10 @@
-MossdeepCity_Text_WantKingsRockStevenGaveMe::
+MossdeepCity_Text_WantKingsRockStevenGaveMe:
 	.string "Me l'ha dato ROCCO, ma non so\n"
 	.string "a che cosa serva.\p"
 	.string "Penso si chiami ROCCIA di RE.\n"
 	.string "La vuoi?$"
 
-MossdeepCity_Text_YouCanKeepIt::
+MossdeepCity_Text_YouCanKeepIt:
 	.string "Perché la vuoi?\n"
 	.string "Che stranezza!\p"
 	.string "Puoi tenerla, ma non farla vedere\n"
@@ -14,11 +14,11 @@ MossdeepCity_Text_CollectingRocks::
 	.string "Non capisco cosa ci sia di così\n"
 	.string "divertente nel collezionare rocce.$"
 
-MossdeepCity_Text_WhatToDoWithWeirdRock::
+MossdeepCity_Text_WhatToDoWithWeirdRock:
 	.string "Vedo che anche tu la pensi come me.\n"
 	.string "Cosa farcene di una strana roccia?$"
 
-MossdeepCity_Text_WailmerWatching::
+MossdeepCity_Text_WailmerWatching:
 	.string "Dalle parti di VERDEAZZUPOLI,\n"
 	.string "si può osservare WAILMER selvatico.\p"
 	.string "Aspetta, come si dice...\n"
@@ -26,7 +26,7 @@ MossdeepCity_Text_WailmerWatching::
 	.string "WAI, WAI, WAI...\p"
 	.string "WAILMER avvistamenti!$"
 
-MossdeepCity_Text_SpaceCenterLaunchingRockets::
+MossdeepCity_Text_SpaceCenterLaunchingRockets:
 	.string "Il CENTRO SPAZIALE dell'isola ha \n"
 	.string "lanciato di recente dei grandi razzi.$"
 
@@ -36,12 +36,12 @@ MossdeepCity_Text_WailmerDisappeared::
 	.string "branco di WAILMER.\p"
 	.string "Mi domando che cosa sia successo.$"
 
-MossdeepCity_Text_NiceIfWorldCoveredByFlowers::
+MossdeepCity_Text_NiceIfWorldCoveredByFlowers:
 	.string "Pensa che bello!\p"
 	.string "Se tutto il mondo fosse ricoperto di\n"
 	.string "piante e fiori come quest'isola!$"
 
-MossdeepCity_Text_LifeNeedsSeaToLive::
+MossdeepCity_Text_LifeNeedsSeaToLive:
 	.string "La vita, pur stabilendo la sua dimora\n"
 	.string "sulla terraferma, necessita del mare.\p"
 	.string "Terminato il proprio corso, la vita\n"
@@ -50,14 +50,14 @@ MossdeepCity_Text_LifeNeedsSeaToLive::
 	.string "alla terra.\p"
 	.string "Proprio come questa spiaggia.$"
 
-MossdeepCity_Text_SurfExhilarating::
+MossdeepCity_Text_SurfExhilarating:
 	.string "È bello viaggiare su una nave.\p"
 	.string "Ma attraversare il mare con\n"
 	.string "un POKéMON che fa SURF...\p"
 	.string "Che viaggio emozionante sarebbe!\n"
 	.string "Non credi?$"
 
-MossdeepCity_Text_SpecialSpaceCenterRock::
+MossdeepCity_Text_SpecialSpaceCenterRock:
 	.string "Questa roccia è molto speciale per\n"
 	.string "la gente del CENTRO SPAZIALE.\p"
 	.string "In occasione dei lanci, la usano\n"
@@ -67,18 +67,18 @@ MossdeepCity_Text_SpecialSpaceCenterRock::
 	.string "Io lo scrivo sempre su un fogliettino.\n"
 	.string "Sì, proprio così.$"
 
-MossdeepCity_Text_ItsAWhiteRock::
+MossdeepCity_Text_ItsAWhiteRock:
 	.string "È una roccia bianca.$"
 
-MossdeepCity_Text_GymSign::
+MossdeepCity_Text_GymSign:
 	.string "PALESTRA POKéMON di VERDEAZZUPOLI\n"
 	.string "CAPIPALESTRA: TELL & PAT\p"
 	.string "“Un sodalizio magico!”.$"
 
-MossdeepCity_Text_CitySign::
+MossdeepCity_Text_CitySign:
 	.string "VERDEAZZUPOLI\n"
 	.string "“Il nostro slogan: ama i POKéMON!”.$"
 
-MossdeepCity_Text_SpaceCenterSign::
+MossdeepCity_Text_SpaceCenterSign:
 	.string "CENTRO SPAZIALE di VERDEAZZUPOLI\n"
 	.string "“A due passi dallo spazio”.$"

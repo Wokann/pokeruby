@@ -1,2 +1,2 @@
-MossdeepCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw:: @ 818E796
+MossdeepCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw::
 	.string "Der Kampf endet unentschieden.$"

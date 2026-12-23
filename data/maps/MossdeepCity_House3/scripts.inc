@@ -1,7 +1,7 @@
-MossdeepCity_House3_MapScripts:: @ 815A971
+MossdeepCity_House3_MapScripts::
 	.byte 0
 
-MossdeepCity_House3_EventScript_SuperRodFisherman:: @ 815A972
+MossdeepCity_House3_EventScript_SuperRodFisherman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SUPER_ROD, MossdeepCity_House3_EventScript_ReceivedSuperRod
@@ -14,12 +14,12 @@ MossdeepCity_House3_EventScript_SuperRodFisherman:: @ 815A972
 	release
 	end
 
-MossdeepCity_House3_EventScript_ReceivedSuperRod:: @ 815A9B1
+MossdeepCity_House3_EventScript_ReceivedSuperRod::
 	msgbox MossdeepCity_House3_Text_GoAfterSeafloorPokemon, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_House3_EventScript_DeclineSuperRod:: @ 815A9BB
+MossdeepCity_House3_EventScript_DeclineSuperRod::
 	msgbox MossdeepCity_House3_Text_DontYouLikeToFish, MSGBOX_DEFAULT
 	release
 	end

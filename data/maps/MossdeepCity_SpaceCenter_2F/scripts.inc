@@ -1,14 +1,14 @@
-MossdeepCity_SpaceCenter_2F_MapScripts:: @ 815AC36
+MossdeepCity_SpaceCenter_2F_MapScripts::
 	.byte 0
 
-MossdeepCity_SpaceCenter_2F_EventScript_Scientist:: @ 815AC37
+MossdeepCity_SpaceCenter_2F_EventScript_Scientist::
 	msgbox MossdeepCity_SpaceCenter_2F_Text_MossdeepIdealForRockets, MSGBOX_NPC
 	end
 
-MossdeepCity_SpaceCenter_2F_EventScript_Gentleman:: @ 815AC40
+MossdeepCity_SpaceCenter_2F_EventScript_Gentleman::
 	msgbox MossdeepCity_SpaceCenter_2F_Text_WouldveLikedToBeAstronaut, MSGBOX_NPC
 	end
 
-MossdeepCity_SpaceCenter_2F_EventScript_RichBoy:: @ 815AC49
+MossdeepCity_SpaceCenter_2F_EventScript_RichBoy::
 	msgbox MossdeepCity_SpaceCenter_2F_Text_WishOrdinaryPeopleCouldGoIntoSpace, MSGBOX_NPC
 	end

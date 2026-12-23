@@ -1,15 +1,15 @@
-MossdeepCity_House2_MapScripts:: @ 815A868
+MossdeepCity_House2_MapScripts::
 	.byte 0
 
-MossdeepCity_House2_EventScript_Man:: @ 815A869
+MossdeepCity_House2_EventScript_Man::
 	msgbox MossdeepCity_House2_Text_SisterMailsBoyfriendInFortree, MSGBOX_NPC
 	end
 
-MossdeepCity_House2_EventScript_Twin:: @ 815A872
+MossdeepCity_House2_EventScript_Twin::
 	msgbox MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth, MSGBOX_NPC
 	end
 
-MossdeepCity_House2_EventScript_Wingull:: @ 815A87B
+MossdeepCity_House2_EventScript_Wingull::
 	lock
 	faceplayer
 	waitse
@@ -25,15 +25,15 @@ MossdeepCity_House2_EventScript_Wingull:: @ 815A87B
 	release
 	end
 
-MossdeepCity_House2_EventScript_WingullExitNorth:: @ 815A8AE
+MossdeepCity_House2_EventScript_WingullExitNorth::
 	applywaitmovement LOCALID_MOSSDEEP_HOUSE_WINGULL, MossdeepCity_House2_Movement_WingullExitNorth
 	return
 
-MossdeepCity_House2_EventScript_WingullExitWest:: @ 815A8B9
+MossdeepCity_House2_EventScript_WingullExitWest::
 	applywaitmovement LOCALID_MOSSDEEP_HOUSE_WINGULL, MossdeepCity_House2_Movement_WingullExitEast
 	return
 
-MossdeepCity_House2_Movement_WingullExitNorth:: @ 815A8C4
+MossdeepCity_House2_Movement_WingullExitNorth:
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
@@ -42,7 +42,7 @@ MossdeepCity_House2_Movement_WingullExitNorth:: @ 815A8C4
 	delay_8
 	step_end
 
-MossdeepCity_House2_Movement_WingullExitEast:: @ 815A8CB
+MossdeepCity_House2_Movement_WingullExitEast:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down

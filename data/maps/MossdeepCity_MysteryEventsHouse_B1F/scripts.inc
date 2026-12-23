@@ -1,17 +1,17 @@
-MossdeepCity_MysteryEventsHouse_B1F_MapScripts:: @ 815AE55
+MossdeepCity_MysteryEventsHouse_B1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_MysteryEventsHouse_B1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_MysteryEventsHouse_B1F_OnFrame
 	.byte 0
 
-MossdeepCity_MysteryEventsHouse_B1F_OnTransition:: @ 815AE60
+MossdeepCity_MysteryEventsHouse_B1F_OnTransition::
 	special SetEReaderTrainerGfxId
 	end
 
-MossdeepCity_MysteryEventsHouse_B1F_OnFrame:: @ 815AE64
+MossdeepCity_MysteryEventsHouse_B1F_OnFrame::
 	map_script_2 VAR_TEMP_1, 0, MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer
 	.2byte 0
 
-MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer:: @ 815AE6E
+MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer::
 	lockall
 	applywaitmovement LOCALID_PLAYER, MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerEnterBasement
 	special CopyEReaderTrainerGreeting
@@ -33,26 +33,26 @@ MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleVisitingTrainer:: @ 815AE6
 	releaseall
 	end
 
-MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleTie:: @ 815AED5
+MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleTie::
 	setvar VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 3
 	msgbox MossdeepCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw, MSGBOX_DEFAULT
 	return
 
-MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleWon:: @ 815AEE3
+MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleWon::
 	setvar VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 1
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
 	return
 
-MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleLost:: @ 815AEEE
+MossdeepCity_MysteryEventsHouse_B1F_EventScript_BattleLost::
 	setvar VAR_MOSSDEEP_MYSTERY_EVENTS_STATE, 2
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
 	return
 
-MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerEnterBasement:: @ 815AEF9
+MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerEnterBasement::
 	walk_down
 	walk_down
 	walk_down
@@ -60,7 +60,7 @@ MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerEnterBasement:: @ 815AEF9
 	walk_right
 	step_end
 
-MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerExitBasement:: @ 815AEFF
+MossdeepCity_MysteryEventsHouse_B1F_Movement_PlayerExitBasement::
 	walk_left
 	walk_left
 	walk_up

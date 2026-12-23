@@ -1,4 +1,4 @@
-MossdeepCity_StevensHouse_Text_YouveEarnedHMDive::
+MossdeepCity_StevensHouse_Text_YouveEarnedHMDive:
 	.string "ROCCO: {PLAYER}{KUN}?\p"
 	.string "Sì, questa è casa mia, scusa ma è\n"
 	.string "un po' spoglia...\p"
@@ -6,7 +6,7 @@ MossdeepCity_StevensHouse_Text_YouveEarnedHMDive::
 	.string "Contiene SUB. \n"
 	.string "L'ho già insegnata al mio POKéMON.$"
 
-MossdeepCity_StevensHouse_Text_ExplainDive::
+MossdeepCity_StevensHouse_Text_ExplainDive:
 	.string "ROCCO: Mentre usi SURF, noterai\n"
 	.string "delle zone più scure nell'acqua.\p"
 	.string "Se ti imbatti in una di queste, usa SUB.\n"
@@ -15,7 +15,7 @@ MossdeepCity_StevensHouse_Text_ExplainDive::
 	.string "Ma ricorda, in alcune aree non è\n"
 	.string "possibile riemergere.$"
 
-MossdeepCity_StevensHouse_Text_UnderwateCavernBetweenMossdeepSootopolis::
+MossdeepCity_StevensHouse_Text_UnderwateCavernBetweenMossdeepSootopolis:
 	.string "ROCCO: Tra VERDEAZZUPOLI e CENERIDE\n"
 	.string "sembra esserci una grotta sommersa.\p"
 	.string "Sai, quella scoperta dal CAP. REMO\n"
@@ -24,23 +24,23 @@ MossdeepCity_StevensHouse_Text_UnderwateCavernBetweenMossdeepSootopolis::
 	.string "Laggiù ci potrebbero essere pietre\n"
 	.string "rare... Vado a fare il SUB...$"
 
-MossdeepCity_StevensHouse_Text_TakeBallContainingBeldum::
+MossdeepCity_StevensHouse_Text_TakeBallContainingBeldum:
 	.string "{PLAYER} analizza la POKé BALL.\p"
 	.string "Contiene un POKéMON\n"
 	.string "BELDUM.\p"
 	.string "Prendi la POKé BALL?$"
 
-MossdeepCity_StevensHouse_Text_ObtainedBeldum::
+MossdeepCity_StevensHouse_Text_ObtainedBeldum:
 	.string "{PLAYER} ottiene un BELDUM.$"
 
-MossdeepCity_StevensHouse_Text_NoSpaceForAnotherMon::
+MossdeepCity_StevensHouse_Text_NoSpaceForAnotherMon:
 	.string "Non hai spazio per un altro POKéMON.$"
 
-MossdeepCity_StevensHouse_Text_LeftPokeBallWhereItWas::
+MossdeepCity_StevensHouse_Text_LeftPokeBallWhereItWas:
 	.string "{PLAYER} lascia la POKé BALL dove\n"
 	.string "l'ha trovata.$"
 
-MossdeepCity_StevensHouse_Text_LetterFromSteven::
+MossdeepCity_StevensHouse_Text_LetterFromSteven:
 	.string "È una lettera.\p"
 	.string "... ... ... ... ... ...\p"
 	.string "A {PLAYER}{KUN}...\p"
@@ -76,6 +76,6 @@ MossdeepCity_StevensHouse_Text_LetterFromStevenWithDive::
 	.string "si incrocino.\p"
 	.string "ROCCO PETRI$"
 
-MossdeepCity_StevensHouse_Text_CollectionOfRareRocks::
+MossdeepCity_StevensHouse_Text_CollectionOfRareRocks:
 	.string "Collezione di rocce e pietre rare\n"
 	.string "raccolte da ROCCO.$"

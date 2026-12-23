@@ -1,4 +1,4 @@
-MossdeepCity_Gym_Text_GymGuideAdvice::
+MossdeepCity_Gym_Text_GymGuideAdvice:
 	.string "Yo, ça baigne pour toi, futur\n"
 	.string "MAITRE {PLAYER}?\p"
 	.string "Les CHAMPIONS D'ARENE de cette ville\n"
@@ -12,28 +12,28 @@ MossdeepCity_Gym_Text_GymGuideAdvice::
 	.string "démontres combien tu es proche \l"
 	.string "de tes POKéMON. En avant!$"
 
-MossdeepCity_Gym_Text_GymGuidePostVictory::
+MossdeepCity_Gym_Text_GymGuidePostVictory:
 	.string "Waouh, renversant!\n"
 	.string "Tu es un grand DRESSEUR!$"
 
-MossdeepCity_Gym_Text_PrestonIntro::
+MossdeepCity_Gym_Text_PrestonIntro:
 	.string "L'issue du combat dépend du mental!\n"
 	.string "Les faibles d'esprit ne gagnent jamais!$"
 
-MossdeepCity_Gym_Text_PrestonDefeat::
+MossdeepCity_Gym_Text_PrestonDefeat:
 	.string "J'ai perdu! Je dois renforcer mon mental!$"
 
-MossdeepCity_Gym_Text_PrestonPostBattle::
+MossdeepCity_Gym_Text_PrestonPostBattle:
 	.string "Les indécis perdent toujours.\n"
 	.string "C'est mon avertissement.$"
 
-MossdeepCity_Gym_Text_VirgilIntro::
+MossdeepCity_Gym_Text_VirgilIntro:
 	.string "Montre-moi ton talent!$"
 
-MossdeepCity_Gym_Text_VirgilDefeat::
+MossdeepCity_Gym_Text_VirgilDefeat:
 	.string "Tu as un talent spectaculaire!$"
 
-MossdeepCity_Gym_Text_VirgilPostBattle::
+MossdeepCity_Gym_Text_VirgilPostBattle:
 	.string "S'il existe au monde des prodiges,\n"
 	.string "ce sont bien nos CHAMPIONS!\p"
 	.string "Mais tu as peut-être encore plus\n"
@@ -59,51 +59,51 @@ MossdeepCity_Gym_Text_FritzPostBattle::
 	.string "Non, je ne triche pas!\n"
 	.string "Je n'ai pas soufflé dessus! Vraiment!$"
 
-MossdeepCity_Gym_Text_HannahIntro::
+MossdeepCity_Gym_Text_HannahIntro:
 	.string "Si tu perds contre moi, ne sois pas\n"
 	.string "trop sévère avec toi-même.\p"
 	.string "Ce n'est pas que tu sois faible, c'est\n"
 	.string "que je suis trop forte pour toi!$"
 
-MossdeepCity_Gym_Text_HannahDefeat::
+MossdeepCity_Gym_Text_HannahDefeat:
 	.string "T'as tout simplement un meilleur niveau!$"
 
-MossdeepCity_Gym_Text_HannahPostBattle::
+MossdeepCity_Gym_Text_HannahPostBattle:
 	.string "Je ne vais pas m'apitoyer parce que j'ai\n"
 	.string "perdu. Je vais m'entraîner davantage.\p"
 	.string "L'optimisme, c'est mon point fort!$"
 
-MossdeepCity_Gym_Text_SamanthaIntro::
+MossdeepCity_Gym_Text_SamanthaIntro:
 	.string "Je vois...\n"
 	.string "Je vois ton avenir...\p"
 	.string "Si tu réussis à me battre, je te prédis\n"
 	.string "ton avenir!$"
 
-MossdeepCity_Gym_Text_SamanthaDefeat::
+MossdeepCity_Gym_Text_SamanthaDefeat:
 	.string "Je me rends!$"
 
-MossdeepCity_Gym_Text_SamanthaPostBattle::
+MossdeepCity_Gym_Text_SamanthaPostBattle:
 	.string "Tu vas livrer un combat d'une grande\n"
 	.string "intensité à nos CHAMPIONS D'ARENES...\p"
 	.string "Résultat...\n"
 	.string "Tu ne l'entendras pas de ma bouche!$"
 
-MossdeepCity_Gym_Text_MauraIntro::
+MossdeepCity_Gym_Text_MauraIntro:
 	.string "Le chemin que tu as parcouru...\n"
 	.string "Tout ce que tu as vécu...\p"
 	.string "Fais-moi voir tout ce que tu as appris!$"
 
-MossdeepCity_Gym_Text_MauraDefeat::
+MossdeepCity_Gym_Text_MauraDefeat:
 	.string "Tu t'es frayé une voie dans la grandeur!$"
 
-MossdeepCity_Gym_Text_MauraPostBattle::
+MossdeepCity_Gym_Text_MauraPostBattle:
 	.string "Un brillant avenir attend ceux qui ont\n"
 	.string "travaillé assidûment.\p"
 	.string "Ceux qui paressent ne connaîtront\n"
 	.string "finalement que le désespoir.\p"
 	.string "Tout finit toujours par se payer...$"
 
-MossdeepCity_Gym_Text_TateAndLizaIntro::
+MossdeepCity_Gym_Text_TateAndLizaIntro:
 	.string "LEVY: Hé, hé... Ça te surprend?\n"
 	.string "TATIA: Ah, ah... Ça te surprend?\p"
 	.string "LEVY: Qu'il y ait deux CHAMPIONS?\n"
@@ -117,24 +117,24 @@ MossdeepCity_Gym_Text_TateAndLizaIntro::
 	.string "LEVY: La combinaison de nos...\n"
 	.string "TATIA: Tu peux faire face à ça?$"
 
-MossdeepCity_Gym_Text_TateAndLizaDefeat::
+MossdeepCity_Gym_Text_TateAndLizaDefeat:
 	.string "LEVY: Quoi? Notre combinaison...\n"
 	.string "TATIA: a échoué!\p"
 	.string "LEVY: Tant pis! Tu as gagné...\n"
 	.string "TATIA: Prends ça en récompense.$"
 
-MossdeepCity_Gym_Text_ReceivedMindBadge::
+MossdeepCity_Gym_Text_ReceivedMindBadge:
 	.string "{PLAYER} reçoit le BADGE ESPRIT de\n"
 	.string "la part de LEVY et TATIA.$"
 
-MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis::
+MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	.string "LEVY: Le BADGE ESPRIT augmente\n"
 	.string "l'ATQ. SPE. et la DEF. SPE. des POKéMON.\p"
 	.string "TATIA: Il permet aussi d'utiliser la CS\n"
 	.string "PLONGEE hors combat.\p"
 	.string "LEVY: Tu devrais prendre ça, aussi.$"
 
-MossdeepCity_Gym_Text_ExplainCalmMind::
+MossdeepCity_Gym_Text_ExplainCalmMind:
 	.string "LEVY: Cette CT04 contient...\n"
 	.string "TATIA: PLENITUDE!\p"
 	.string "LEVY: Elle accroît l'ATQ. SPE. et...\n"
@@ -142,7 +142,7 @@ MossdeepCity_Gym_Text_ExplainCalmMind::
 	.string "LEVY: C'est l'attaque parfaite...\n"
 	.string "TATIA: pour les POKéMON du type PSY!$"
 
-MossdeepCity_Gym_Text_TateAndLizaPostBattle::
+MossdeepCity_Gym_Text_TateAndLizaPostBattle:
 	.string "LEVY: Le lien qui te lie à tes POKéMON\n"
 	.string "semble bien plus fort que celui qui nous\l"
 	.string "lie en tant que jumeaux.\p"
@@ -150,7 +150,7 @@ MossdeepCity_Gym_Text_TateAndLizaPostBattle::
 	.string "s'est battus contre toi. On sait de quoi\l"
 	.string "on parle.$"
 
-MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons::
+MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
 	.string "LEVY: Hé, hé... Ça te surprend?\p"
 	.string "TATIA: qu'il y ait deux CHAMPIONS?\p"
 	.string "LEVY: Oups, tu n'as qu'un seul...\n"
@@ -159,10 +159,10 @@ MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons::
 	.string "TATIA: Si tu veux te mesurer à nous,\n"
 	.string "reviens avec plus de POKéMON.$"
 
-MossdeepCity_Gym_Text_GymStatue::
+MossdeepCity_Gym_Text_GymStatue:
 	.string "ARENE POKéMON d'ALGATIA$"
 
-MossdeepCity_Gym_Text_GymStatueCertified::
+MossdeepCity_Gym_Text_GymStatueCertified:
 	.string "ARENE POKéMON d'ALGATIA\p"
 	.string "NOUVEAU DRESSEUR RECONNU\n"
 	.string "PAR TATIA ET LEVY: {PLAYER}$"

@@ -1,19 +1,20 @@
-MossdeepCity_House4_Text_BrotherLikesToFindBases:: @ 818E0E3
+MossdeepCity_House4_Text_BrotherLikesToFindBases:
 	.string "My little brother says he likes to go\n"
 	.string "find people's SECRET BASES.$"
 
-MossdeepCity_House4_Text_BrotherLikesToVisitBasesAndBattle:: @ 818E125
+MossdeepCity_House4_Text_BrotherLikesToVisitBasesAndBattle:
 	.string "My little brother says he likes to\n"
 	.string "visit people's SECRET BASES and have\l"
 	.string "POKéMON battles.$"
 
-MossdeepCity_House4_Text_YouMadeSecretBaseNearX:: @ 818E17E
+MossdeepCity_House4_Text_YouMadeSecretBaseNearX:
 	.string "Was it you who made a SECRET BASE in\n"
 	.string "{STR_VAR_1}?$"
 
-MossdeepCity_House4_Text_MakeSecretBase:: @ 818E1A7
+MossdeepCity_House4_Text_MakeSecretBase:
 	.string "You should make a SECRET BASE\n"
 	.string "somewhere. I'll go find it!$"
 
-MossdeepCity_House4_Text_Skitty:: @ 818E1E1
+MossdeepCity_House4_Text_Skitty:
 	.string "DELCATTY: Miyaan?$"
+
