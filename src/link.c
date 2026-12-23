@@ -1737,25 +1737,27 @@ static void DoRecv(void)
 {
     u16 recvBuffer[MAX_LINK_PLAYERS];
     u8 i;
-
-    *(u64 *)&recvBuffer[0] = REG_SIOMLT_RECV;
-
+    u8 index;
+    *(u64 *)recvBuffer = REG_SIOMLT_RECV;
     if (gLink.sendCmdIndex == 0)
     {
         for (i = 0; i < gLink.playerCount; i++)
+        {
             if (gLink.checksum != recvBuffer[i] && sChecksumAvailable)
-                    gLink.badChecksum = TRUE;
-
+            {
+                gLink.badChecksum = TRUE;
+            }
+        }
         gLink.checksum = 0;
         sChecksumAvailable = TRUE;
     }
     else
     {
-        u8 index = gLink.recvQueue.pos + gLink.recvQueue.count;
-
+        index = gLink.recvQueue.pos + gLink.recvQueue.count;
         if (index >= QUEUE_CAPACITY)
+        {
             index -= QUEUE_CAPACITY;
-
+        }
         if (gLink.recvQueue.count < QUEUE_CAPACITY)
         {
             for (i = 0; i < gLink.playerCount; i++)
