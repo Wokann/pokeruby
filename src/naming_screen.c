@@ -170,7 +170,6 @@ static const struct SpriteSheet sSpriteSheets[];
 static const struct SpritePalette sSpritePalettes[];
 
 static void CB2_LoadNamingScreen(void);
-static void CB2_NamingScreen(void);
 static void StoreNamingScreenParameters(u8, u8 *, u16, u16, u32, MainCallback);
 static void NamingScreen_TurnOffScreen(void);
 static void NamingScreen_Init(void);
@@ -180,53 +179,57 @@ static void NamingScreen_SetUpVideoRegs(void);
 static void NamingScreen_SetUpWindow(void);
 static void NamingScreen_ResetObjects(void);
 static void NamingScreen_LoadGfxAndDrawInitialScreen(void);
-static void CreateSprites(void);
-static void CreateHelperTasks(void);
 static void NamingScreen_InitDisplayMode(void);
 static void Task_NamingScreenParameterPlaceholder(u8);
-static void LoadNamingScreenBgTilesAndPalettes(void);
-static void LoadNamingScreenSpriteResources(void);
-static void LoadNamingScreenBackgroundTilemap(void);
-static void LoadInitialKeyboardPageTilemaps(void);
-static void DrawInitialKeyboardPageKeys(void);
-static void DrawTextEntryBox(void);
-static void DrawTextEntry(void);
+static void CreateNamingScreenTask(void);
+static void Task_NamingScreen(u8 taskId);
+static bool8 MainState_FadeIn(struct Task *task);
+static bool8 MainState_WaitFadeIn(struct Task *);
+static bool8 MainState_HandleInput(struct Task *);
+static bool8 MainState_MoveToOKButton(struct Task *);
+static bool8 MainState_PressedOKButton(struct Task *task);
+static bool8 MainState_FadeOut(struct Task *task);
+static bool8 MainState_Exit(struct Task *task);
+static void DisplaySentToPCMessage(void);
+static bool8 MainState_WaitSentToPCMessage(struct Task *task);
+static bool8 MainState_StartPageSwap(struct Task *);
+static bool8 MainState_WaitPageSwap(struct Task *);
+static void StartPageSwapAnim(void);
+static void Task_HandlePageSwapAnim(u8);
+static bool8 IsPageSwapAnimNotInProgress(void);
+static void CreateButtonFlashTask(void);
+static void TryStartButtonFlash(u8 button, bool8 keepFlashing, bool8 interruptCurFlash);
+static void Task_UpdateButtonFlash(u8 taskId);
+static u16 GetButtonPalOffset(u8 button);
+static void RestoreButtonColor(u8 button);
+static void StartButtonFlash(struct Task *task, u8 button, bool8 keepFlashing);
+static void CreateSprites(void);
 static void CreateCursorSprite(void);
+static void SetCursorPos(s16, s16);
+static void GetCursorPos(s16 *x, s16 *y);
+static void MoveCursorToOKButton(void);
+static void SetCursorInvisibility(bool8 invisible);
+static void SetCursorFlashing(bool8 flashing);
+static bool8 IsCursorAnimFinished(void);
+static void SquishCursor(void);
+static u8 GetKeyRoleAtCursorPos(void);
 static void CreatePageSwapButtonSprites(void);
+static void StartPageSwapButtonAnim(void);
+static void SetPageSwapButtonGfx(u8 page, struct Sprite *text, struct Sprite *button);
 static void CreateBackOkSprites(void);
 static void CreateTextEntrySprites(void);
 static void CreateInputTargetIcon(void);
-static void CreateInputHandlerTask(void);
-static void CreateButtonFlashTask(void);
-static void CreateNamingScreenTask(void);
-static void Task_NamingScreen(u8 taskId);
-static void SetInputState(u8);
-static void SetCursorFlashing(bool8 flashing);
 static bool8 HandleKeyboardEvent(void);
-static bool8 IsCursorAnimFinished(void);
-static void MoveCursorToOKButton(void);
-static void StartPageSwapButtonAnim(void);
-static void StartPageSwapAnim(void);
-static void SetCursorInvisibility(bool8 invisible);
-static void TryStartButtonFlash(u8 button, bool8 keepFlashing, bool8 interruptCurFlash);
-static bool8 IsPageSwapAnimNotInProgress(void);
-static void LoadKeyboardPageOnDeckTilemap(void);
-static void GetCursorPos(s16 *, s16 *);
-static void SetCursorPos(s16, s16);
-static void DrawKeyboardPageOnDeckKeys(void);
-static void SaveInputText(void);
-static void DisplaySentToPCMessage(void);
-static u8 GetKeyRoleAtCursorPos(void);
 static bool8 SwapKeyboardPage(void);
-static void DeleteTextCharacter(void);
-static void CycleLastKanaDiacritics(void);
+static void CreateInputHandlerTask(void);
 static u8 GetInputEvent(void);
-static bool8 AddTextCharacter(void);
-static void SquishCursor(void);
-static void Task_HandlePageSwapAnim(u8);
-static void SetPageSwapButtonGfx(u8 page, struct Sprite *text, struct Sprite *button);
+static void SetInputState(u8);
+static void DrawTextEntryBox(void);
 static u8 GetTextEntryPosition(void);
+static void DeleteTextCharacter(void);
+static bool8 AddTextCharacter(void);
 static u8 GetCharAtKeyboardPos(s16 x, s16 y);
+static void CycleLastKanaDiacritics(void);
 static bool8 TryApplyDakutenToLastCharacter(void);
 static bool8 TryApplyHandakutenToLastCharacter(void);
 static void BufferCharacter(u8 ch);
@@ -238,12 +241,23 @@ static bool8 IsHandakutenKana(u8);
 static void RemoveHandakutenFromKana(u8, u8);
 static void ApplyDakutenToKana(u8, u8);
 static bool8 CanApplyDakutenToKana(u8);
+static void SaveInputText(void);
+static void LoadNamingScreenBgTilesAndPalettes(void);
+static void LoadNamingScreenSpriteResources(void);
 static void LoadNamingScreenBgTiles(void);
+static void CreateHelperTasks(void);
 static void LoadPalettes(void);
+static void LoadNamingScreenBackgroundTilemap(void);
+static void LoadInitialKeyboardPageTilemaps(void);
+static void LoadKeyboardPageOnDeckTilemap(void);
 static void CopyKeyboardTilemapToVram(u16 *, const u16 *);
 static void CopyBackgroundTilemapToVram();
 static void NamingScreen_Dummy(u8, u8);
+static void DrawTextEntry(void);
+static void DrawInitialKeyboardPageKeys(void);
 static void PrintKeyboardKeys(u8);
+static void DrawKeyboardPageOnDeckKeys(void);
+static void CB2_NamingScreen(void);
 
 void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 speciesOrPlayerGender, u16 monGender, u32 monPersonality, MainCallback returnCallback)
 {
@@ -483,17 +497,6 @@ static void CreateHelperTasks(void)
 //--------------------------------------------------
 // Naming screen main
 //--------------------------------------------------
-
-static bool8 MainState_FadeIn(struct Task *task);
-static bool8 MainState_WaitFadeIn(struct Task *);
-static bool8 MainState_HandleInput(struct Task *);
-static bool8 MainState_MoveToOKButton(struct Task *);
-static bool8 MainState_StartPageSwap(struct Task *);
-static bool8 MainState_WaitPageSwap(struct Task *);
-static bool8 MainState_PressedOKButton(struct Task *task);
-static bool8 MainState_WaitSentToPCMessage(struct Task *task);
-static bool8 MainState_FadeOut(struct Task *task);
-static bool8 MainState_Exit(struct Task *task);
 
 static bool8 (*const sMainStateFuncs[])(struct Task *) =
 {
@@ -923,11 +926,6 @@ static void HandleDpadMovement(struct Task *task)
 //--------------------------------------------------
 //
 //--------------------------------------------------
-
-static void Task_UpdateButtonFlash(u8 taskId);
-static u16 GetButtonPalOffset(u8 button);
-static void RestoreButtonColor(u8 button);
-static void StartButtonFlash(struct Task *task, u8 button, bool8 keepFlashing);
 
 #define tButtonId     data[0]
 #define tKeepFlashing data[1]
