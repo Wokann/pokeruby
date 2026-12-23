@@ -1,4 +1,4 @@
-Route114_LanettesHouse_Text_EverythingClutteredKeepThis::
+Route114_LanettesHouse_Text_EverythingClutteredKeepThis:
 	.string "ANNETTE: Oh! {PLAYER}{KUN}!\p"
 	.string "Je suis désolée. C'est la pagaille. Quand\n"
 	.string "je suis plongée dans mes recherches,\l"
@@ -6,14 +6,14 @@ Route114_LanettesHouse_Text_EverythingClutteredKeepThis::
 	.string "C'est très embarrassant... Si tu n'en\n"
 	.string "parles à personne, je te donne ça.$"
 
-Route114_LanettesHouse_Text_OrganizeYourBoxes::
+Route114_LanettesHouse_Text_OrganizeYourBoxes:
 	.string "Je peux te donner un conseil sur mon\n"
 	.string "programme Gestion de Stocks de\l"
 	.string "POKéMON?\p"
 	.string "Tu peux organiser tes BOITES pour\n"
 	.string "savoir quels POKéMON elles contiennent.$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage1::
+Route114_LanettesHouse_Text_ResearchNotesPage1:
 	.string "Ce sont les notes d'ANNETTE.\n"
 	.string "Il y a des informations sur les BOITES.\p"
 	.string "Concevoir des BOITES pouvant contenir\n"
@@ -22,7 +22,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage1::
 	.string "420 POKéMON sur son PC.\p"
 	.string "Continuer à lire?$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage2::
+Route114_LanettesHouse_Text_ResearchNotesPage2:
 	.string "Ajouter un système de marquage pour\n"
 	.string "faciliter l'organisation des POKéMON.\p"
 	.string "Le nom et le fond de chaque BOITE\n"
@@ -30,7 +30,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage2::
 	.string "les POKéMON stockés.\p"
 	.string "Continuer à lire?$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage3::
+Route114_LanettesHouse_Text_ResearchNotesPage3:
 	.string "Lorsqu'un POKéMON est stocké, il doit\n"
 	.string "être mis dans la dernière BOITE ouverte.\p"
 	.string "Si cette BOITE est pleine, le POKéMON\n"
@@ -39,10 +39,10 @@ Route114_LanettesHouse_Text_ResearchNotesPage3::
 	.string "devient la BOITE dans laquelle les\l"
 	.string "POKéMON seront automatiquement mis.$"
 
-Route114_LanettesHouse_Text_ClosedTheNotebook::
+Route114_LanettesHouse_Text_ClosedTheNotebook:
 	.string "{PLAYER} ferme le cahier.$"
 
-Route114_LanettesHouse_Text_EmailFromBill::
+Route114_LanettesHouse_Text_EmailFromBill:
 	.string "Il y a un e-mail sur le PC.\p"
 	.string "“... ... ... ... ... ... ...\p"
 	.string "Votre programme Gestion de Stocks\n"

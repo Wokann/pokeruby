@@ -1,4 +1,4 @@
-Route114_FossilManiacsTunnel_Text_LookInDesertForFossils::
+Route114_FossilManiacsTunnel_Text_LookInDesertForFossils:
 	.string "Sono l'ESPERTO FOSSILI...\n"
 	.string "Sono un tipo simpatico che ama i fossili.\p"
 	.string "Vorresti un fossile?\p"
@@ -10,7 +10,7 @@ Route114_FossilManiacsTunnel_Text_LookInDesertForFossils::
 	.string "nel deserto talvolta emergono\l"
 	.string "in seguito alle tempeste di sabbia...$"
 
-Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils::
+Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils:
 	.string "Hai trovato un FOSSILE, vero?\n"
 	.string "Che bello... È una cosa straordinaria...\p"
 	.string "Cosa ne farai adesso?\p"
@@ -20,6 +20,6 @@ Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils::
 	.string "Io amo i miei FOSSILI e non farei\n"
 	.string "mai una cosa del genere...$"
 
-Route114_FossilManiacsTunnel_Text_FossilsAreWonderful::
+Route114_FossilManiacsTunnel_Text_FossilsAreWonderful:
 	.string "I FOSSILI sono... meravigliosi...\n"
 	.string "Sono una cosa straordinaria...$"

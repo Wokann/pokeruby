@@ -1,4 +1,4 @@
-Route114_LanettesHouse_Text_EverythingClutteredKeepThis::
+Route114_LanettesHouse_Text_EverythingClutteredKeepThis:
 	.string "LANETTE: Oh! {PLAYER}{KUN}!\p"
 	.string "Scusa per tutto questo disordine...\n"
 	.string "ma quando sono concentrata sulle\l"
@@ -6,13 +6,13 @@ Route114_LanettesHouse_Text_EverythingClutteredKeepThis::
 	.string "Che imbarazzo... Ti prego di non dirlo\n"
 	.string "in giro, in cambio prendi questo!$"
 
-Route114_LanettesHouse_Text_OrganizeYourBoxes::
+Route114_LanettesHouse_Text_OrganizeYourBoxes:
 	.string "Posso darti qualche consiglio sul\n"
 	.string "mio Sistema Memoria POKéMON?\p"
 	.string "Dovresti organizzare i BOX in modo da\n"
 	.string "capire che POKéMON contengano.$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage1::
+Route114_LanettesHouse_Text_ResearchNotesPage1:
 	.string "Gli appunti di LANETTE!\n"
 	.string "Contengono informazioni sui BOX.\p"
 	.string "BOX da 30 POKéMON ciascuno.\p"
@@ -20,7 +20,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage1::
 	.string "420 POKéMON nel PC.\p"
 	.string "Vuoi continuare a leggere?$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage2::
+Route114_LanettesHouse_Text_ResearchNotesPage2:
 	.string "Per facilitare l'organizzazione serve un\n"
 	.string "sistema per contrassegnare i POKéMON.\p"
 	.string "Il nome e lo sfondo di ogni BOX\n"
@@ -28,7 +28,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage2::
 	.string "rallegrare i POKéMON presenti.\p"
 	.string "Vuoi continuare a leggere?$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage3::
+Route114_LanettesHouse_Text_ResearchNotesPage3:
 	.string "Quando un POKéMON viene inviato al mio\n"
 	.string "PC, viene riposto nell'ultimo BOX aperto.\p"
 	.string "Se il BOX è pieno, il POKéMON ricevuto\n"
@@ -37,10 +37,10 @@ Route114_LanettesHouse_Text_ResearchNotesPage3::
 	.string "viene automaticamente selezionato\l"
 	.string "per collocare i nuovi POKéMON.$"
 
-Route114_LanettesHouse_Text_ClosedTheNotebook::
+Route114_LanettesHouse_Text_ClosedTheNotebook:
 	.string "{PLAYER} chiude il quaderno.$"
 
-Route114_LanettesHouse_Text_EmailFromBill::
+Route114_LanettesHouse_Text_EmailFromBill:
 	.string "Qualcuno ha mandato un'e-mail nel PC.\p"
 	.string "“... ... ... ... ... ... ...\p"
 	.string "Il tuo Sistema Memoria offre maggiori\n"

@@ -1,4 +1,4 @@
-Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother:: @ 81925E1
+Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother:
 	.string "My big brother's the FOSSIL MANIAC...\n"
 	.string "He's a nice guy who loves fossils...\p"
 	.string "He loves digging holes, too...\n"
@@ -6,16 +6,17 @@ Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother:: @ 81925E1
 	.string "You can have this, so you can DIG\n"
 	.string "holes just like my big brother...$"
 
-Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance:: @ 81926AE
+Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance:
 	.string "If you make a POKéMON DIG inside a\n"
 	.string "cave, you're returned to the entrance...$"
 
-Route114_FossilManiacsHouse_Text_RocksFillDisplayCase:: @ 81926FA
+Route114_FossilManiacsHouse_Text_RocksFillDisplayCase:
 	.string "Rocks in peculiar shapes fill the\n"
 	.string "display case$"
 
-Route114_FossilManiacsHouse_Text_CrammedWithBooks:: @ 8192729
+Route114_FossilManiacsHouse_Text_CrammedWithBooks:
 	.string "THE COMPOSITION OF STRATA...\n"
 	.string "HOW RAIN SHAPES THE LAND...\l"
 	.string "STONES, SOIL, AND ROCK...\p"
 	.string "It's crammed with books.$"
+

@@ -1,4 +1,4 @@
-Route114_FossilManiacsTunnel_Text_LookInDesertForFossils::
+Route114_FossilManiacsTunnel_Text_LookInDesertForFossils:
 	.string "Je suis le MANIAQUE DES FOSSILES...\n"
 	.string "Je suis un bon garçon, passionné de\l"
 	.string "fossiles...\p"
@@ -11,7 +11,7 @@ Route114_FossilManiacsTunnel_Text_LookInDesertForFossils::
 	.string "enterrés dans le sol ressortaient\l"
 	.string "parfois pendant les tempêtes de sable...$"
 
-Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils::
+Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils:
 	.string "Tu as trouvé un FOSSILE, n'est-ce pas?\n"
 	.string "C'est génial... Ça laisse rêveur...\p"
 	.string "Qu'est-ce que tu vas faire avec ce\n"
@@ -22,6 +22,6 @@ Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils::
 	.string "J'aime tellement mes FOSSILES que je\n"
 	.string "ne ferai jamais ça...$"
 
-Route114_FossilManiacsTunnel_Text_FossilsAreWonderful::
+Route114_FossilManiacsTunnel_Text_FossilsAreWonderful:
 	.string "Les FOSSILES sont si... merveilleux...\n"
 	.string "Ils laissent rêveur...$"

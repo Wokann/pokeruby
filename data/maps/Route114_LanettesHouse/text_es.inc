@@ -1,4 +1,4 @@
-Route114_LanettesHouse_Text_EverythingClutteredKeepThis::
+Route114_LanettesHouse_Text_EverythingClutteredKeepThis:
 	.string "AREDIA: ¡Anda! ¡{PLAYER}{KUN}!\p"
 	.string "Perdona el desorden, es que estoy\n"
 	.string "en medio de una investigación vital\l"
@@ -7,13 +7,13 @@ Route114_LanettesHouse_Text_EverythingClutteredKeepThis::
 	.string "lo desastre que soy. Mira, te daré\l"
 	.string "esto en agradecimiento...$"
 
-Route114_LanettesHouse_Text_OrganizeYourBoxes::
+Route114_LanettesHouse_Text_OrganizeYourBoxes:
 	.string "¿Quieres algún consejo sobre el Sistema\n"
 	.string "de Almacenamiento de POKéMON?\p"
 	.string "Ahí va: organiza las CAJAS para que\n"
 	.string "puedas encontrar rápido cada POKéMON.$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage1::
+Route114_LanettesHouse_Text_ResearchNotesPage1:
 	.string "Son notas de investigación de AREDIA.\n"
 	.string "Contienen información sobre las CAJAS.\p"
 	.string "“Diseñar las CAJAS para que\n"
@@ -22,7 +22,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage1::
 	.string "almacenar 420 POKéMON en el PC”.\p"
 	.string "¿Sigo leyendo?$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage2::
+Route114_LanettesHouse_Text_ResearchNotesPage2:
 	.string "“Añadir un sistema de marcado que\n"
 	.string "facilite la organización de los POKéMON.\p"
 	.string "Hacer posible el cambio de nombres y\n"
@@ -30,7 +30,7 @@ Route114_LanettesHouse_Text_ResearchNotesPage2::
 	.string "para agradar a los POKéMON guardados”.\p"
 	.string "¿Sigo leyendo?$"
 
-Route114_LanettesHouse_Text_ResearchNotesPage3::
+Route114_LanettesHouse_Text_ResearchNotesPage3:
 	.string "“Cuando se guarde un POKéMON, irá\n"
 	.string "a la última CAJA inspeccionada.\p"
 	.string "Si ésta está llena, el POKéMON se\n"
@@ -39,10 +39,10 @@ Route114_LanettesHouse_Text_ResearchNotesPage3::
 	.string "pasará a ser la CAJA predeterminada\l"
 	.string "a la que se envíen los POKéMON”.$"
 
-Route114_LanettesHouse_Text_ClosedTheNotebook::
+Route114_LanettesHouse_Text_ClosedTheNotebook:
 	.string "{PLAYER} cerró el cuaderno.$"
 
-Route114_LanettesHouse_Text_EmailFromBill::
+Route114_LanettesHouse_Text_EmailFromBill:
 	.string "Alguien ha enviado un correo\n"
 	.string "electrónico al PC...\p"
 	.string "“¡Hola!\p"
