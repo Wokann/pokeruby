@@ -4057,6 +4057,7 @@ static void UNUSED BattleIntroSwitchInPlayerMons(void)
         gBattleStruct->switchInAbilitiesCounter = 0;
         gBattleStruct->switchInItemsCounter = 0;
         gBattleStruct->overworldWeatherDone = FALSE;
+
         gBattleMainFunc = TryDoEventsBeforeFirstTurn;
     }
 }
@@ -4322,7 +4323,6 @@ enum
     STATE_WAIT_SET_BEFORE_ACTION,
     STATE_SELECTION_SCRIPT_MAY_RUN
 };
-
 
 static void HandleTurnActionSelectionState(void)
 {

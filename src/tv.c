@@ -408,7 +408,6 @@ u8 GetRandomActiveShowIdx(void)
 u8 FindAnyTVShowOnTheAir(void)
 {
     u8 slot = GetRandomActiveShowIdx();
-
     if (slot == 0xFF)
         return 0xFF;
     if (gSaveBlock1.outbreakPokemonSpecies != SPECIES_NONE && gSaveBlock1.tvShows[slot].common.kind == TVSHOW_MASS_OUTBREAK)

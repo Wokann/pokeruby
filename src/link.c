@@ -516,6 +516,7 @@ static void ProcessRecvCmds(u8 unusedParam)
                 else
                 {
                     u16 j;
+
                     for (j = 0; j < CMD_LENGTH - 1; j++)
                         gBlockRecvBuffer[i][(sBlockRecv[i].pos / sizeof(u16)) + j] = gRecvCmds[j + 1][i];
                 }
@@ -622,12 +623,9 @@ static void BuildSendCmd(u16 command)
         case LINKCMD_SEND_0xEE:
         {
             u8 i;
-
             gSendCmd[0] = LINKCMD_SEND_0xEE;
-
             for (i = 0; i < 5; i++)
                 gSendCmd[i + 1] = 0xEE;
-
             break;
         }
         case LINKCMD_INIT_BLOCK:
@@ -652,6 +650,7 @@ static void BuildSendCmd(u16 command)
         case LINKCMD_SEND_HELD_KEYS:
             if (gHeldKeyCodeToSend == LINK_KEY_CODE_NULL || gLinkTransferringData)
                 break;
+
             gSendCmd[0] = LINKCMD_SEND_HELD_KEYS;
             gSendCmd[1] = gHeldKeyCodeToSend;
             break;

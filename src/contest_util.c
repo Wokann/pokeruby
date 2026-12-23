@@ -689,6 +689,7 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
     case 0:
         gBattle_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
         gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2);
+
         GET_CONTEST_WINNER_ID(i);
         species = gContestMons[i].species;
         personality = gContestMons[i].personality;
@@ -716,6 +717,7 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             gTasks[taskId].tCounter += 2;
             if (gTasks[taskId].tCounter > 32)
                 gTasks[taskId].tCounter = 32;
+
             counter = gTasks[taskId].tCounter;
             gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2 - counter, DISPLAY_HEIGHT / 2 + counter);
             if (counter == 32)
@@ -745,6 +747,7 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             top += 2;
             if (top > DISPLAY_HEIGHT / 2)
                 top = DISPLAY_HEIGHT / 2;
+
             gBattle_WIN0V = WIN_RANGE(top, DISPLAY_HEIGHT - top);
             if (top == DISPLAY_HEIGHT / 2)
                 gTasks[taskId].tState++;
