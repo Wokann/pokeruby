@@ -1,4 +1,4 @@
-AquaHideout_1F_Text_OurBossIsSnatchingSomething:: @ 8196AFD
+AquaHideout_1F_Text_OurBossIsSnatchingSomething:
 	.string "What? What? What do you want with \n"
 	.string "TEAM {EVIL_TEAM}?\p"
 	.string "Our BOSS isn't here! He's gone off to\n"
@@ -8,7 +8,7 @@ AquaHideout_1F_Text_OurBossIsSnatchingSomething:: @ 8196AFD
 	.string "Wahaha! Do you really think I'd tell\n"
 	.string "you something that crucial?$"
 
-AquaHideout_1F_Text_BossWentToJackASubmarine:: @ 8196BC5
+AquaHideout_1F_Text_BossWentToJackASubmarine:
 	.string "What? What? What do you want with \n"
 	.string "TEAM {EVIL_TEAM}?\p"
 	.string "Our BOSS isn't here!\n"
@@ -18,7 +18,7 @@ AquaHideout_1F_Text_BossWentToJackASubmarine:: @ 8196BC5
 	.string "Wahaha! Do you really think I'd tell\n"
 	.string "you something that crucial?$"
 
-AquaHideout_1F_Text_BossIsOnRoute122:: @ 8196C83
+AquaHideout_1F_Text_BossIsOnRoute122:
 	.string "What? What? What do you want with \n"
 	.string "TEAM {EVIL_TEAM}?\p"
 	.string "Our BOSS isn't here! He's on his way to\n"
@@ -28,7 +28,7 @@ AquaHideout_1F_Text_BossIsOnRoute122:: @ 8196C83
 	.string "Wahaha! Do you really think I'd tell\n"
 	.string "you something that crucial?$"
 
-AquaHideout_1F_Text_BossIsInSlateportCity:: @ 8196D46
+AquaHideout_1F_Text_BossIsInSlateportCity:
 	.string "What? What? What do you want with\n"
 	.string "TEAM {EVIL_TEAM}?\p"
 	.string "Our BOSS isn't here!\n"
@@ -38,14 +38,15 @@ AquaHideout_1F_Text_BossIsInSlateportCity:: @ 8196D46
 	.string "Wahaha! Do you really think I'd tell\n"
 	.string "you something that crucial?$"
 
-AquaHideout_1F_Text_Grunt1Intro:: @ 8196E01
+AquaHideout_1F_Text_Grunt1Intro:
 	.string "Ayiyiyi!\n"
 	.string "Suspicious character spotted!$"
 
-AquaHideout_1F_Text_Grunt1Defeat:: @ 8196E28
+AquaHideout_1F_Text_Grunt1Defeat:
 	.string "Grrrrr...\n"
 	.string "I lost it!$"
 
-AquaHideout_1F_Text_Grunt1PostBattle:: @ 8196E3D
+AquaHideout_1F_Text_Grunt1PostBattle:
 	.string "I took the loss for the TEAM, but\n"
 	.string "I did my job...$"
+

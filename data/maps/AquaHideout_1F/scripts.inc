@@ -1,13 +1,14 @@
-AquaHideout_1F_MapScripts:: @ 815D7C2
+AquaHideout_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, AquaHideout_1F_OnTransition
 	.byte 0
 
-AquaHideout_1F_OnTransition:: @ 815D7C8
+AquaHideout_1F_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-AquaHideout_1F_EventScript_HideoutEntranceGrunt1:: @ 815D7CE
-MagmaHideout_1F_EventScript_HideoutEntranceGrunt1:: @ 815D7CE
+@ The below two entrance guards give hints about what to do to progress the story
+AquaHideout_1F_EventScript_HideoutEntranceGrunt1::
+MagmaHideout_1F_EventScript_HideoutEntranceGrunt1::
 	lock
 	faceplayer
 	goto_if_set FLAG_MT_PYRE_ORB_STOLEN, AquaHideout_1F_EventScript_SlateportHint1
@@ -15,13 +16,13 @@ MagmaHideout_1F_EventScript_HideoutEntranceGrunt1:: @ 815D7CE
 	release
 	end
 
-AquaHideout_1F_EventScript_SlateportHint1:: @ 815D7E3
+AquaHideout_1F_EventScript_SlateportHint1::
 	msgbox AquaHideout_1F_Text_BossWentToJackASubmarine, MSGBOX_DEFAULT
 	release
 	end
 
-AquaHideout_1F_EventScript_HideoutEntranceGrunt2:: @ 815D7ED
-MagmaHideout_1F_EventScript_HideoutEntranceGrunt2:: @ 815D7ED
+AquaHideout_1F_EventScript_HideoutEntranceGrunt2::
+MagmaHideout_1F_EventScript_HideoutEntranceGrunt2::
 	lock
 	faceplayer
 	goto_if_set FLAG_MT_PYRE_ORB_STOLEN, AquaHideout_1F_EventScript_SlateportHint2
@@ -29,18 +30,18 @@ MagmaHideout_1F_EventScript_HideoutEntranceGrunt2:: @ 815D7ED
 	release
 	end
 
-AquaHideout_1F_EventScript_SlateportHint2:: @ 815D802
+AquaHideout_1F_EventScript_SlateportHint2::
 	msgbox AquaHideout_1F_Text_BossIsInSlateportCity, MSGBOX_DEFAULT
 	release
 	end
 
-AquaHideout_1F_EventScript_Grunt1:: @ 815D80C
-MagmaHideout_1F_EventScript_Grunt1:: @ 815D80C
+AquaHideout_1F_EventScript_Grunt1::
+MagmaHideout_1F_EventScript_Grunt1::
 	trainerbattle_single TRAINER_HIDEOUT_1F_GRUNT, AquaHideout_1F_Text_Grunt1Intro, AquaHideout_1F_Text_Grunt1Defeat, AquaHideout_1F_EventScript_Grunt1Defeated
 	msgbox AquaHideout_1F_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-AquaHideout_1F_EventScript_Grunt1Defeated:: @ 815D827
+AquaHideout_1F_EventScript_Grunt1Defeated::
 	msgbox AquaHideout_1F_Text_Grunt1PostBattle, MSGBOX_DEFAULT
 	release
 	end

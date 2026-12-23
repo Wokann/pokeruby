@@ -1,2 +1,2 @@
-MagmaHideout_1F_MapScripts:: @ 815F2A7
+MagmaHideout_1F_MapScripts::
 	.byte 0

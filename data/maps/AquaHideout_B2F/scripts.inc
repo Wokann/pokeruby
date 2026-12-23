@@ -1,13 +1,13 @@
-AquaHideout_B2F_MapScripts:: @ 815D8B1
+AquaHideout_B2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, AquaHideout_B2F_OnTransition
 	.byte 0
 
-AquaHideout_B2F_OnTransition:: @ 815D8B7
+AquaHideout_B2F_OnTransition:
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-AquaHideout_B2F_EventScript_MattNoticePlayer:: @ 815D8BD
-MagmaHideout_B2F_EventScript_TabithaNoticePlayer:: @ 815D8BD
+AquaHideout_B2F_EventScript_MattNoticePlayer::
+MagmaHideout_B2F_EventScript_TabithaNoticePlayer::
 	lockall
 	.ifdef SAPPHIRE
 	setvar VAR_0x8008, LOCALID_AQUA_HIDEOUT_MATT
@@ -26,14 +26,14 @@ MagmaHideout_B2F_EventScript_TabithaNoticePlayer:: @ 815D8BD
 	releaseall
 	end
 
-AquaHideout_B2F_EventScript_Matt:: @ 815D8E1
-MagmaHideout_B2F_EventScript_Tabitha:: @ 815D8E1
+AquaHideout_B2F_EventScript_Matt::
+MagmaHideout_B2F_EventScript_Tabitha::
 	trainerbattle_single TRAINER_HIDEOUT_B2F_ADMIN, AquaHideout_B2F_Text_AdminIntro, AquaHideout_B2F_Text_AdminDefeat, AquaHideout_B2F_EventScript_SubmarineEscape
 	msgbox AquaHideout_B2F_Text_AdminPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
+AquaHideout_B2F_EventScript_SubmarineEscape::
 	.ifdef SAPPHIRE
 	setvar VAR_0x8008, LOCALID_AQUA_HIDEOUT_MATT
 	.else
@@ -74,33 +74,33 @@ AquaHideout_B2F_EventScript_SubmarineEscape:: @ 815D8FD
 	release
 	end
 
-AquaHideout_B2F_Movement_SumbarineDepartLeft:: @ 815D958
+AquaHideout_B2F_Movement_SumbarineDepartLeft:
 	walk_left
 	walk_left
 	walk_left
 	walk_left
 	step_end
 
-AquaHideout_B2F_Movement_SumbarineDepartRight:: @ 815D95D
+AquaHideout_B2F_Movement_SumbarineDepartRight:
 	walk_right
 	walk_right
 	walk_right
 	walk_right
 	step_end
 
-AquaHideout_B2F_EventScript_Grunt4:: @ 815D962
-MagmaHideout_B2F_EventScript_Grunt4:: @ 815D962
+AquaHideout_B2F_EventScript_Grunt4::
+MagmaHideout_B2F_EventScript_Grunt4::
 	trainerbattle_single TRAINER_HIDEOUT_B2F_GRUNT_2, AquaHideout_B2F_Text_Grunt4Intro, AquaHideout_B2F_Text_Grunt4Defeat, AquaHideout_B2F_EventScript_Grunt4Defeated
 	msgbox AquaHideout_B2F_Text_Grunt4PostBattle, MSGBOX_AUTOCLOSE
 	end
 
-AquaHideout_B2F_EventScript_Grunt4Defeated:: @ 815D97D
+AquaHideout_B2F_EventScript_Grunt4Defeated::
 	msgbox AquaHideout_B2F_Text_Grunt4PostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-AquaHideout_B2F_EventScript_Grunt6:: @ 815D987
-MagmaHideout_B2F_EventScript_Grunt6:: @ 815D987
+AquaHideout_B2F_EventScript_Grunt6::
+MagmaHideout_B2F_EventScript_Grunt6::
 	trainerbattle_single TRAINER_HIDEOUT_B2F_GRUNT_3, AquaHideout_B2F_Text_Grunt6Intro, AquaHideout_B2F_Text_Grunt6Defeat
 	msgbox AquaHideout_B2F_Text_Grunt6PostBattle, MSGBOX_AUTOCLOSE
 	end

@@ -1,4 +1,4 @@
-AquaHideout_1F_Text_OurBossIsSnatchingSomething::
+AquaHideout_1F_Text_OurBossIsSnatchingSomething:
 	.string "Quoi? Quoi? Qu'est-ce que tu veux\n"
 	.string "à la TEAM {EVIL_TEAM}?\p"
 	.string "Notre CHEF n'est pas là! Il est parti\n"
@@ -8,7 +8,7 @@ AquaHideout_1F_Text_OurBossIsSnatchingSomething::
 	.string "Aaaaah! Tu crois vraiment que je vais\n"
 	.string "te dire quelque chose d'aussi vital?$"
 
-AquaHideout_1F_Text_BossWentToJackASubmarine::
+AquaHideout_1F_Text_BossWentToJackASubmarine:
 	.string "Quoi? Quoi? Qu'est-ce que tu veux\n"
 	.string "à la TEAM {EVIL_TEAM}?\p"
 	.string "Notre CHEF n'est pas là! Il est parti\n"
@@ -18,7 +18,7 @@ AquaHideout_1F_Text_BossWentToJackASubmarine::
 	.string "Aaaaah! Tu crois vraiment que je vais\n"
 	.string "te dire quelque chose d'aussi vital?$"
 
-AquaHideout_1F_Text_BossIsOnRoute122::
+AquaHideout_1F_Text_BossIsOnRoute122:
 	.string "Quoi? Quoi? Qu'est-ce que tu veux\n"
 	.string "à la TEAM {EVIL_TEAM}?\p"
 	.string "Notre CHEF n'est pas là!\n"
@@ -29,7 +29,7 @@ AquaHideout_1F_Text_BossIsOnRoute122::
 	.string "Aaaaah! Tu crois vraiment que je vais\n"
 	.string "te dire quelque chose d'aussi vital?$"
 
-AquaHideout_1F_Text_BossIsInSlateportCity::
+AquaHideout_1F_Text_BossIsInSlateportCity:
 	.string "Quoi? Quoi? Qu'est-ce que tu veux\n"
 	.string "à la TEAM {EVIL_TEAM}?\p"
 	.string "Notre CHEF n'est pas là! Il est parti\n"
@@ -39,14 +39,14 @@ AquaHideout_1F_Text_BossIsInSlateportCity::
 	.string "Aaaaah! Tu crois vraiment que je vais\n"
 	.string "te dire quelque chose d'aussi vital?$"
 
-AquaHideout_1F_Text_Grunt1Intro::
+AquaHideout_1F_Text_Grunt1Intro:
 	.string "Ayaya!\n"
 	.string "Personnage louche repéré!$"
 
-AquaHideout_1F_Text_Grunt1Defeat::
+AquaHideout_1F_Text_Grunt1Defeat:
 	.string "Arrrrg...\n"
 	.string "Je l'ai perdu!$"
 
-AquaHideout_1F_Text_Grunt1PostBattle::
+AquaHideout_1F_Text_Grunt1PostBattle:
 	.string "J'admets la défaite de la TEAM, mais\n"
 	.string "j'ai fait mon boulot...$"

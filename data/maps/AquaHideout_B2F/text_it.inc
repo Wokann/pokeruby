@@ -12,7 +12,7 @@ AquaHideout_B2F_Text_AdminDefeat::
 	.string "Eheheh...\n"
 	.string "Hai vinto persino contro di me...$"
 
-AquaHideout_B2F_Text_OurBossGotThroughHisPreparations::
+AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
 	.string "Eheheh!\p"
 	.string "Mentre me la spassavo con te,\n"
 	.string "il nostro CAPO ha finito i preparativi!$"
@@ -27,19 +27,19 @@ AquaHideout_B2F_Text_AdminPostBattle::
 	.string "Ma credi veramente di riuscire a\n"
 	.string "trovarlo? Eheheh!$"
 
-AquaHideout_B2F_Text_Grunt4Intro::
+AquaHideout_B2F_Text_Grunt4Intro:
 	.string "Ahahah, mi sono stufato di aspettare!\n"
 	.string "E mi devi pure una lotta!$"
 
-AquaHideout_B2F_Text_Grunt4Defeat::
+AquaHideout_B2F_Text_Grunt4Defeat:
 	.string "Meglio girarsi i pollici...\n"
 	.string "che perdere così miseramente...$"
 
-AquaHideout_B2F_Text_Grunt4PostBattle::
+AquaHideout_B2F_Text_Grunt4PostBattle:
 	.string "CAPO...\n"
 	.string "ti ho deluso?$"
 
-AquaHideout_B2F_Text_Grunt6Intro::
+AquaHideout_B2F_Text_Grunt6Intro:
 	.string "I pannelli di teletrasferimento sono\n"
 	.string "l'orgoglio del nostro RIFUGIO!\p"
 	.string "Non hai la più pallida idea di dove\n"
@@ -47,11 +47,11 @@ AquaHideout_B2F_Text_Grunt6Intro::
 	.string "Confondi e sfinisci il nemico, e poi vai\n"
 	.string "a segno! Questa è la nostra strategia!$"
 
-AquaHideout_B2F_Text_Grunt6Defeat::
+AquaHideout_B2F_Text_Grunt6Defeat:
 	.string "Ma chi sei?\n"
 	.string "Non conosci la fatica!$"
 
-AquaHideout_B2F_Text_Grunt6PostBattle::
+AquaHideout_B2F_Text_Grunt6PostBattle:
 	.string "A proposito... non ricordo più\n"
 	.string "dove ho messo la MASTER BALL.\p"
 	.string "Se la perdo di vista, il nostro CAPO\n"

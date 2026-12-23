@@ -1,4 +1,4 @@
-AquaHideout_B2F_Text_AdminIntro:: @ 8197093
+AquaHideout_B2F_Text_AdminIntro::
 	.string "Hehehe...\p"
 	.string "Got here already, did you?\n"
 	.string "We underestimated you!\p"
@@ -8,16 +8,16 @@ AquaHideout_B2F_Text_AdminIntro:: @ 8197093
 	.string "I'm not stalling for time. I'm going\n"
 	.string "to pulverize you!$"
 
-AquaHideout_B2F_Text_AdminDefeat:: @ 8197145
+AquaHideout_B2F_Text_AdminDefeat::
 	.string "Hehehe...\n"
 	.string "So, I lost, too...$"
 
-AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:: @ 8197162
+AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
 	.string "Hehehe!\p"
 	.string "While I was toying with you, our BOSS\n"
 	.string "got through his preparations!$"
 
-AquaHideout_B2F_Text_AdminPostBattle:: @ 81971AE
+AquaHideout_B2F_Text_AdminPostBattle::
 	.string "Hehehe!\p"
 	.string "Our BOSS has already gone on his way to\n"
 	.string "some cave under the sea!\p"
@@ -27,19 +27,19 @@ AquaHideout_B2F_Text_AdminPostBattle:: @ 81971AE
 	.string "But will you find it then?\n"
 	.string "Hehehe!$"
 
-AquaHideout_B2F_Text_Grunt4Intro:: @ 8197270
+AquaHideout_B2F_Text_Grunt4Intro:
 	.string "Wahahah, I grew weary of waiting!\n"
 	.string "You owe me a battle, too!$"
 
-AquaHideout_B2F_Text_Grunt4Defeat:: @ 81972AC
+AquaHideout_B2F_Text_Grunt4Defeat:
 	.string "Tired of waiting...\n"
 	.string "Lost and dazed...$"
 
-AquaHideout_B2F_Text_Grunt4PostBattle:: @ 81972D2
+AquaHideout_B2F_Text_Grunt4PostBattle:
 	.string "BOSS...\n"
 	.string "Is this good enough?$"
 
-AquaHideout_B2F_Text_Grunt6Intro:: @ 81972EF
+AquaHideout_B2F_Text_Grunt6Intro:
 	.string "Warp panels, the HIDEOUT's pride\n"
 	.string "and joy!\p"
 	.string "You're clueless about where you are,\n"
@@ -47,11 +47,11 @@ AquaHideout_B2F_Text_Grunt6Intro:: @ 81972EF
 	.string "Fluster and tire out the enemy, then\n"
 	.string "lower the boom! That's our plan!$"
 
-AquaHideout_B2F_Text_Grunt6Defeat:: @ 8197390
+AquaHideout_B2F_Text_Grunt6Defeat:
 	.string "What's wrong with you?\n"
 	.string "You're not tired at all!$"
 
-AquaHideout_B2F_Text_Grunt6PostBattle:: @ 81973C0
+AquaHideout_B2F_Text_Grunt6PostBattle:
 	.string "That reminds me... I can't remember\n"
 	.string "where I put the MASTER BALL.\p"
 	.string "If I fail to guard it, our BOSS will\n"

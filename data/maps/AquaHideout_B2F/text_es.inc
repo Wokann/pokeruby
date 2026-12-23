@@ -12,7 +12,7 @@ AquaHideout_B2F_Text_AdminDefeat::
 	.string "Jo, jo, jo...\n"
 	.string "Yo tampoco lo he logrado...$"
 
-AquaHideout_B2F_Text_OurBossGotThroughHisPreparations::
+AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
 	.string "¡Jo, jo, jo!\p"
 	.string "¡Mientras me divertía contigo, nuestro\n"
 	.string "JEFE terminó los preparativos!$"
@@ -27,18 +27,18 @@ AquaHideout_B2F_Text_AdminPostBattle::
 	.string "¿Pero acaso podrás encontrar\n"
 	.string "siquiera el mar? ¡Jo, jo, jo!$"
 
-AquaHideout_B2F_Text_Grunt4Intro::
+AquaHideout_B2F_Text_Grunt4Intro:
 	.string "¡Jua, jua, jua! ¡Estoy harto de esperar!\n"
 	.string "¡Me debes un combate!$"
 
-AquaHideout_B2F_Text_Grunt4Defeat::
+AquaHideout_B2F_Text_Grunt4Defeat:
 	.string "Total, podía haberme quedado\n"
 	.string "esperando...$"
 
-AquaHideout_B2F_Text_Grunt4PostBattle::
+AquaHideout_B2F_Text_Grunt4PostBattle:
 	.string "El JEFE no va a estar satisfecho...$"
 
-AquaHideout_B2F_Text_Grunt6Intro::
+AquaHideout_B2F_Text_Grunt6Intro:
 	.string "Baldosas teletransportadoras:\n"
 	.string "¡el orgullo de la GUARIDA!\p"
 	.string "No tienes ni idea de dónde estás,\n"
@@ -46,11 +46,11 @@ AquaHideout_B2F_Text_Grunt6Intro::
 	.string "Aturullar al enemigo para luego caer\n"
 	.string "sobre ellos. ¡Ése es nuestro plan!$"
 
-AquaHideout_B2F_Text_Grunt6Defeat::
+AquaHideout_B2F_Text_Grunt6Defeat:
 	.string "¿Y tú qué desayunas?\n"
 	.string "¿Cómo es que no te cansas?$"
 
-AquaHideout_B2F_Text_Grunt6PostBattle::
+AquaHideout_B2F_Text_Grunt6PostBattle:
 	.string "Esto me recuerda... que no me acuerdo\n"
 	.string "de dónde puse la MASTER BALL.\p"
 	.string "Si no la protejo bien, el JEFE me va\n"

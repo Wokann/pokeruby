@@ -1,4 +1,4 @@
-AquaHideout_1F_Text_OurBossIsSnatchingSomething::
+AquaHideout_1F_Text_OurBossIsSnatchingSomething:
 	.string "¿Qué haces aquí? ¿Por qué vienes a\n"
 	.string "dar la lata al EQUIPO {EVIL_TEAM}?\p"
 	.string "¡Nuestro JEFE no está aquí! ¡Ha ido a\n"
@@ -8,7 +8,7 @@ AquaHideout_1F_Text_OurBossIsSnatchingSomething::
 	.string "¡Jua, jua, jua! ¿Pero tú crees que te\n"
 	.string "diría algo tan sumamente importante?$"
 
-AquaHideout_1F_Text_BossWentToJackASubmarine::
+AquaHideout_1F_Text_BossWentToJackASubmarine:
 	.string "¿Qué haces aquí? ¿Por qué vienes a\n"
 	.string "dar la lata al EQUIPO {EVIL_TEAM}?\p"
 	.string "¡Nuestro JEFE no está aquí! ¡Ha ido a\n"
@@ -18,7 +18,7 @@ AquaHideout_1F_Text_BossWentToJackASubmarine::
 	.string "¡Jua, jua, jua! ¿Pero tú crees que te\n"
 	.string "diría algo tan sumamente importante?$"
 
-AquaHideout_1F_Text_BossIsOnRoute122::
+AquaHideout_1F_Text_BossIsOnRoute122:
 	.string "¿Qué haces aquí? ¿Por qué vienes a\n"
 	.string "dar la lata al EQUIPO {EVIL_TEAM}?\p"
 	.string "¡Nuestro JEFE no está aquí! ¡Está en\n"
@@ -28,7 +28,7 @@ AquaHideout_1F_Text_BossIsOnRoute122::
 	.string "¡Jua, jua, jua! ¿Pero tú crees que te\n"
 	.string "diría algo tan sumamente importante?$"
 
-AquaHideout_1F_Text_BossIsInSlateportCity::
+AquaHideout_1F_Text_BossIsInSlateportCity:
 	.string "¿Qué haces aquí? ¿Por qué vienes a\n"
 	.string "dar la lata al EQUIPO {EVIL_TEAM}?\p"
 	.string "¡Nuestro JEFE no está aquí! ¡Está\n"
@@ -38,13 +38,13 @@ AquaHideout_1F_Text_BossIsInSlateportCity::
 	.string "¡Jua, jua, jua! ¿Pero tú crees que te\n"
 	.string "diría algo tan sumamente importante?$"
 
-AquaHideout_1F_Text_Grunt1Intro::
+AquaHideout_1F_Text_Grunt1Intro:
 	.string "¡Personaje sospechoso a la vista!$"
 
-AquaHideout_1F_Text_Grunt1Defeat::
+AquaHideout_1F_Text_Grunt1Defeat:
 	.string "Brrr...\n"
 	.string "¡He perdido!$"
 
-AquaHideout_1F_Text_Grunt1PostBattle::
+AquaHideout_1F_Text_Grunt1PostBattle:
 	.string "El EQUIPO no estará satisfecho, pero\n"
 	.string "yo he hecho lo que he podido...$"
