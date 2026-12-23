@@ -1,8 +1,6 @@
 #ifndef GUARD_POKEMON_STORAGE_SYSTEM_H
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
-#ifndef __ASSEMBLER__
-
 #define TOTAL_BOXES_COUNT       14
 #define IN_BOX_ROWS             5 // Number of rows, 6 Pokémon per row
 #define IN_BOX_COLUMNS          6 // Number of columns, 5 Pokémon per column
@@ -46,7 +44,5 @@ void CopyTilemapRectFixedWidth(u8 *dest, u16 dLeft, u16 dTop, const u8 *src, u16
 void Debug_OpenPokeStorageForMon(struct Pokemon *mon, void (*returnCallback)(void));
 void Debug_InitFirstStorageBoxMon(void);
 #endif
-
-#endif // !__ASSEMBLER__
 
 #endif // GUARD_POKEMON_STORAGE_SYSTEM_H

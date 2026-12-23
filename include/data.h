@@ -1,11 +1,9 @@
 #ifndef GUARD_DATA_H
 #define GUARD_DATA_H
 
-#ifndef __ASSEMBLER__
 #include "constants/moves.h"
 #include "sprite.h"
 #include "battle.h"
-#endif
 
 #define SPECIES_SHINY_TAG 500
 
@@ -17,7 +15,6 @@
 
 #define MAX_TRAINER_PIC_FRAMES 4
 
-#ifndef __ASSEMBLER__
 enum {
     BATTLER_AFFINE_NORMAL,
     BATTLER_AFFINE_EMERGE,
@@ -31,18 +28,11 @@ struct MonCoords
     u8 size; // u8 width:4, height:4;
     u8 y_offset;
 };
-#endif
 
-// Assembly operands are nonnegative pixel dimensions.
-#ifdef __ASSEMBLER__
-#define MON_COORDS_SIZE(width, height) ((((width) + 7) / 8) << 4 | (((height) + 7) / 8))
-#else
 #define MON_COORDS_SIZE(width, height) (DIV_ROUND_UP(width, 8) << 4 | DIV_ROUND_UP(height, 8))
-#endif
 #define GET_MON_COORDS_WIDTH(size) ((size >> 4) * 8)
 #define GET_MON_COORDS_HEIGHT(size) ((size & 0xF) * 8)
 
-#ifndef __ASSEMBLER__
 struct TrainerMonNoItemDefaultMoves
 {
     u16 iv;
@@ -137,7 +127,5 @@ extern const u8 gTrainerClassNames[][13];
 extern const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1];
 extern const u8 gMoveNames[MOVES_COUNT][MOVE_NAME_LENGTH + 1];
 extern u8 *const gMonSpriteGfxPtrs[MAX_BATTLERS_COUNT];
-
-#endif // !__ASSEMBLER__
 
 #endif // GUARD_DATA_H
