@@ -1,64 +1,64 @@
-SecretBase_Text_AllDecorationsWillBeReturned: @ 81A38FB
+SecretBase_Text_AllDecorationsWillBeReturned:
 	.string "All decorations and furniture in your\n"
 	.string "SECRET BASE will be returned to your PC.\p"
 	.string "Is that okay?$"
 
-SecretBase_Text_WantToRegisterSecretBase: @ 81A3958
+SecretBase_Text_WantToRegisterSecretBase:
 	.string "Do you want to register\n"
 	.string "{STR_VAR_1}'s SECRET BASE?$"
 
-SecretBase_Text_AlreadyRegisteredDelete: @ 81A3982
+SecretBase_Text_AlreadyRegisteredDelete:
 	.string "This data is already registered.\n"
 	.string "Would you like to delete it?$"
 
-SecretBase_Text_TooManyBasesDeleteSome: @ 81A39C0
+SecretBase_Text_TooManyBasesDeleteSome:
 	.string "Up to 10 locations can be registered.\p"
 	.string "Delete a location if you want to\n"
 	.string "register another location.$"
 
-SecretBase_Text_RegistrationCompleted: @ 81A3A22
+SecretBase_Text_RegistrationCompleted:
 	.string "Registration completed.$"
 
-SecretBase_Text_DataUnregistered: @ 81A3A3A
+SecretBase_Text_DataUnregistered:
 	.string "Data has been unregistered.$"
 
-SecretBase_Text_ThereAreNoDecorations: @ 81A3A56
+SecretBase_Text_ThereAreNoDecorations:
 	.string "There are no decorations...$"
 
-SecretBase_Text_BootUpPC: @ 81A3A72
+SecretBase_Text_BootUpPC:
 	.string "{PLAYER} booted up the PC.$"
 
-SecretBase_Text_WhatWouldYouLikeToDo: @ 81A3A87
+SecretBase_Text_WhatWouldYouLikeToDo:
 	.string "What would you like to do?$"
 
-SecretBase_Text_RegistryInfo: @ 81A3AA2
+SecretBase_Text_RegistryInfo:
 	.string "The registered SECRET BASE will remain\n"
 	.string "unless the owner moves away.\p"
 	.string "If it is removed from the registry,\n"
 	.string "another SECRET BASE may take its place.\p"
 	.string "Up to ten locations can be registered.{PAUSE_UNTIL_PRESS}$"
 
-SecretBase_Text_BattleTowerShield: @ 81A3B5B
+SecretBase_Text_BattleTowerShield:
 	.string "A shield of {STR_VAR_2} that marks winning\n"
 	.string "{STR_VAR_1} times in a row at the BATTLE TOWER.$"
 
-SecretBase_Text_ToyTV: @ 81A3BA4
+SecretBase_Text_ToyTV:
 	.string "A realistic toy TV. It could be easily\n"
 	.string "mistaken for the real thing.$"
 
-SecretBase_Text_SeedotTV: @ 81A3BE8
+SecretBase_Text_SeedotTV:
 	.string "A toy TV shaped like a SEEDOT.\n"
 	.string "It looks ready to roll away on its own...$"
 
-SecretBase_Text_SkittyTV: @ 81A3C31
+SecretBase_Text_SkittyTV:
 	.string "A toy TV shaped like a SKITTY.\n"
 	.string "It looks ready to stroll away...$"
 
-SecretBase_Text_WouldYouLikeToMoveBases: @ 81A3C71
+SecretBase_Text_WouldYouLikeToMoveBases:
 	.string "You may only make one SECRET BASE.\p"
 	.string "Would you like to move from the SECRET\n"
 	.string "BASE near {STR_VAR_1}?$"
 
-SecretBase_Text_MovingCompletedUseSecretPower: @ 81A3CC9
+SecretBase_Text_MovingCompletedUseSecretPower:
 	.string "Moving completed.\p"
 	.string "Would you like to use the SECRET POWER?$"

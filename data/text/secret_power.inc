@@ -1,29 +1,29 @@
-SecretBase_Text_TreeCanBeClimbed: @ 81A1948
+SecretBase_Text_TreeCanBeClimbed:
 	.string "If some vines drop down, this tree can\n"
 	.string "be climbed.$"
 
-SecretBase_Text_TreeUseSecretPower: @ 81A197B
+SecretBase_Text_TreeUseSecretPower:
 	.string "If some vines drop down, this tree can\n"
 	.string "be climbed.\p"
 	.string "Use the SECRET POWER?$"
 
-SecretBase_Text_VineDroppedDown: @ 81A19C4
+SecretBase_Text_VineDroppedDown:
 	.string "A thick vine dropped down!$"
 
-SecretBase_Text_MakeBaseHere1: @ 81A19DF
+SecretBase_Text_MakeBaseHere1:
 	.string "Want to make your SECRET BASE here?$"
 
-SecretBase_Text_ClumpOfGrass: @ 81A1A03
+SecretBase_Text_ClumpOfGrass:
 	.string "If this clump of grass can be moved,\n"
 	.string "it might be possible to go inside.$"
 
-SecretBase_Text_ClumpUseSecretPower: @ 81A1A4B
+SecretBase_Text_ClumpUseSecretPower:
 	.string "If this clump of grass can be moved,\n"
 	.string "it might be possible to go inside.\p"
 	.string "Use the SECRET POWER?$"
 
-SecretBase_Text_DiscoveredSmallEntrance: @ 81A1AA9
+SecretBase_Text_DiscoveredSmallEntrance:
 	.string "Discovered a small entrance!$"
 
-SecretBase_Text_MakeBaseHere2: @ 81A1AC6
+SecretBase_Text_MakeBaseHere2:
 	.string "Want to make your SECRET BASE here?$"

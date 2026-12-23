@@ -1,4 +1,4 @@
-SecretBase_EventScript_CheckEntrance:: @ 81A2C51
+SecretBase_EventScript_CheckEntrance::
 	special GetSecretBaseTypeInFrontOfPlayer
 	special CheckPlayerHasSecretBase
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_AlreadyHasSecretBase
@@ -26,7 +26,7 @@ SecretBase_EventScript_Cave::
 	goto SecretBase_EventScript_CaveEnter
 	end
 
-SecretBase_EventScript_CaveUseSecretPower:: @ 81A2CE6
+SecretBase_EventScript_CaveUseSecretPower::
 	lockall
 	dofieldeffect FLDEFF_USE_SECRET_POWER_CAVE
 	waitstate
@@ -55,7 +55,7 @@ SecretBase_EventScript_Tree::
 	goto SecretBase_EventScript_TreeEnter
 	end
 
-SecretBase_EventScript_TreeUseSecretPower:: @ 81A2D3E
+SecretBase_EventScript_TreeUseSecretPower::
 	lockall
 	dofieldeffect FLDEFF_USE_SECRET_POWER_TREE
 	waitstate
@@ -84,7 +84,7 @@ SecretBase_EventScript_Shrub::
 	goto SecretBase_EventScript_ShrubEnter
 	end
 
-SecretBase_EventScript_ShrubUseSecretPower:: @ 81A2D96
+SecretBase_EventScript_ShrubUseSecretPower::
 	lockall
 	dofieldeffect FLDEFF_USE_SECRET_POWER_SHRUB
 	waitstate
@@ -114,7 +114,7 @@ SecretBase_EventScript_InitSecretBase::
 	waitstate
 	end
 
-SecretBase_EventScript_FirstEntrance:: @ 81A2DDE
+SecretBase_EventScript_FirstEntrance::
 	applywaitmovement LOCALID_PLAYER, SecretBase_Movement_EnterBase
 	setvar VAR_INIT_SECRET_BASE, 1
 	msgbox SecretBase_Text_WantToMakeYourSecretBaseHere, MSGBOX_YESNO
@@ -124,18 +124,18 @@ SecretBase_EventScript_FirstEntrance:: @ 81A2DDE
 	special ClearAndLeaveSecretBase
 	end
 
-SecretBase_EventScript_SetAsBase:: @ 81A2E08
+SecretBase_EventScript_SetAsBase::
 	closemessage
 	setflag FLAG_RECEIVED_SECRET_POWER
 	special EnterNewlyCreatedSecretBase
 	end
 
-SecretBase_Movement_EnterBase: @ 81A2E11
+SecretBase_Movement_EnterBase:
 	walk_up
 	walk_up
 	step_end
 
-SecretBase_EventScript_Enter:: @ 81A2E14
+SecretBase_EventScript_Enter::
 	lockall
 	setvar VAR_INIT_SECRET_BASE, 1
 	playse SE_EXIT
@@ -199,7 +199,7 @@ SecretBase_EventScript_CancelOnEntrance::
 	releaseall
 	end
 
-SecretBase_EventScript_SetDecorationFlags:: @ 81A2F3D
+SecretBase_EventScript_SetDecorationFlags::
 	setflag FLAG_DECORATION_1
 	setflag FLAG_DECORATION_2
 	setflag FLAG_DECORATION_3
@@ -216,14 +216,14 @@ SecretBase_EventScript_SetDecorationFlags:: @ 81A2F3D
 	setflag FLAG_DECORATION_14
 	return
 
-SecretBase_EventScript_InitDecorations:: @ 81A2F68
+SecretBase_EventScript_InitDecorations::
 	setvar VAR_0x8004, 0
 	setvar VAR_0x8005, 0
 	special InitSecretBaseDecorationSprites
 	setvar VAR_SECRET_BASE_INITIALIZED, 1
 	end
 
-SecretBase_EventScript_SetDecoration:: @ 81A2F7B
+SecretBase_EventScript_SetDecoration::
 	setvar VAR_0x8005, 0
 	goto SecretBase_EventScript_SetDecoration2
 	end
@@ -232,7 +232,7 @@ SecretBase_EventScript_SetDecoration2::
 	special SetDecoration
 	end
 
-SecretBase_EventScript_PutAwayDecoration:: @ 81A2F8A
+SecretBase_EventScript_PutAwayDecoration::
 	setvar VAR_0x8004, 0
 	goto SecretBase_EventScript_PutAwayDecorationLoop
 	end
@@ -243,14 +243,14 @@ SecretBase_EventScript_PutAwayDecorationLoop::
 	addvar VAR_0x8004, 1
 	goto_if_eq VAR_0x8005, 0, SecretBase_EventScript_PutAwayDecorationLoop
 	removeobject VAR_0x8006
-	setflag VAR_0x8005
+	setflag VAR_0x8005  @ UB: VAR_0x8005 is set to a flag by PutAwayDecorationIteration, but ScrCmd_setflag doesn't use VarGet
 	goto SecretBase_EventScript_PutAwayDecorationLoop
 	end
 
 SecretBase_EventScript_PutAwayDecorationEnd::
 	end
 
-SecretBase_EventScript_RecordMixTrainer:: @ 81A2FC0
+SecretBase_EventScript_RecordMixTrainer::
 	special GetSecretBaseOwnerAndState
 	goto_if_eq VAR_0x8004, 0, SecretBase_EventScript_Trainer0
 	goto_if_eq VAR_0x8004, 1, SecretBase_EventScript_Trainer1
@@ -264,7 +264,8 @@ SecretBase_EventScript_RecordMixTrainer:: @ 81A2FC0
 	goto_if_eq VAR_0x8004, 9, SecretBase_EventScript_Trainer9
 	end
 
-SecretBase_EventScript_Trainer0:: @ 81A3032
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer0::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer0PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer0PostBattle
 	lock
@@ -280,22 +281,23 @@ SecretBase_EventScript_Trainer0:: @ 81A3032
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer0PreChampion:: @ 81A3086
+SecretBase_EventScript_Trainer0PreChampion::
 	msgbox SecretBase_Text_Trainer0PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer0DeclineBattle:: @ 81A308F
+SecretBase_EventScript_Trainer0DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer0DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer0PostBattle:: @ 81A30A5
+SecretBase_EventScript_Trainer0PostBattle::
 	msgbox SecretBase_Text_Trainer0PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer1:: @ 81A30AE
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer1::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer1PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer1PostBattle
 	lock
@@ -311,22 +313,23 @@ SecretBase_EventScript_Trainer1:: @ 81A30AE
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer1PreChampion:: @ 81A3102
+SecretBase_EventScript_Trainer1PreChampion::
 	msgbox SecretBase_Text_Trainer1PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer1DeclineBattle:: @ 81A310B
+SecretBase_EventScript_Trainer1DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer1DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer1PostBattle:: @ 81A3121
+SecretBase_EventScript_Trainer1PostBattle::
 	msgbox SecretBase_Text_Trainer1PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer2:: @ 81A312A
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer2::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer2PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer2PostBattle
 	lock
@@ -342,22 +345,23 @@ SecretBase_EventScript_Trainer2:: @ 81A312A
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer2PreChampion:: @ 81A317E
+SecretBase_EventScript_Trainer2PreChampion::
 	msgbox SecretBase_Text_Trainer2PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer2DeclineBattle:: @ 81A3187
+SecretBase_EventScript_Trainer2DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer2DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer2PostBattle:: @ 81A319D
+SecretBase_EventScript_Trainer2PostBattle::
 	msgbox SecretBase_Text_Trainer2PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer3:: @ 81A31A6
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer3::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer3PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer3PostBattle
 	lock
@@ -373,22 +377,23 @@ SecretBase_EventScript_Trainer3:: @ 81A31A6
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer3PreChampion:: @ 81A31FA
+SecretBase_EventScript_Trainer3PreChampion::
 	msgbox SecretBase_Text_Trainer3PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer3DeclineBattle:: @ 81A3203
+SecretBase_EventScript_Trainer3DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer3DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer3PostBattle:: @ 81A3219
+SecretBase_EventScript_Trainer3PostBattle::
 	msgbox SecretBase_Text_Trainer3PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer4:: @ 81A3222
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer4::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer4PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer4PostBattle
 	lock
@@ -404,22 +409,23 @@ SecretBase_EventScript_Trainer4:: @ 81A3222
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer4PreChampion:: @ 81A3276
+SecretBase_EventScript_Trainer4PreChampion::
 	msgbox SecretBase_Text_Trainer4PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer4DeclineBattle:: @ 81A327F
+SecretBase_EventScript_Trainer4DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer4DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer4PostBattle:: @ 81A3295
+SecretBase_EventScript_Trainer4PostBattle::
 	msgbox SecretBase_Text_Trainer4PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer5:: @ 81A329E
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer5::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer5PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer5PostBattle
 	lock
@@ -435,22 +441,23 @@ SecretBase_EventScript_Trainer5:: @ 81A329E
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer5PreChampion:: @ 81A32F2
+SecretBase_EventScript_Trainer5PreChampion::
 	msgbox SecretBase_Text_Trainer5PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer5DeclineBattle:: @ 81A32FB
+SecretBase_EventScript_Trainer5DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer5DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer5PostBattle:: @ 81A3311
+SecretBase_EventScript_Trainer5PostBattle::
 	msgbox SecretBase_Text_Trainer5PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer6:: @ 81A331A
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer6::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer6PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer6PostBattle
 	lock
@@ -466,22 +473,23 @@ SecretBase_EventScript_Trainer6:: @ 81A331A
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer6PreChampion:: @ 81A336E
+SecretBase_EventScript_Trainer6PreChampion::
 	msgbox SecretBase_Text_Trainer6PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer6DeclineBattle:: @ 81A3377
+SecretBase_EventScript_Trainer6DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer6DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer6PostBattle:: @ 81A338D
+SecretBase_EventScript_Trainer6PostBattle::
 	msgbox SecretBase_Text_Trainer6PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer7:: @ 81A3396
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer7::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer7PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer7PostBattle
 	lock
@@ -497,22 +505,23 @@ SecretBase_EventScript_Trainer7:: @ 81A3396
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer7PreChampion:: @ 81A33EA
+SecretBase_EventScript_Trainer7PreChampion::
 	msgbox SecretBase_Text_Trainer7PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer7DeclineBattle:: @ 81A33F3
+SecretBase_EventScript_Trainer7DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer7DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer7PostBattle:: @ 81A3409
+SecretBase_EventScript_Trainer7PostBattle::
 	msgbox SecretBase_Text_Trainer7PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer8:: @ 81A3412
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer8::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer8PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer8PostBattle
 	lock
@@ -528,22 +537,23 @@ SecretBase_EventScript_Trainer8:: @ 81A3412
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer8PreChampion:: @ 81A3466
+SecretBase_EventScript_Trainer8PreChampion::
 	msgbox SecretBase_Text_Trainer8PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer8DeclineBattle:: @ 81A346F
+SecretBase_EventScript_Trainer8DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer8DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer8PostBattle:: @ 81A3485
+SecretBase_EventScript_Trainer8PostBattle::
 	msgbox SecretBase_Text_Trainer8PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer9:: @ 81A348E
+@ VAR_RESULT is initially set by GetSecretBaseOwnerAndState
+SecretBase_EventScript_Trainer9::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, SecretBase_EventScript_Trainer9PreChampion
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_Trainer9PostBattle
 	lock
@@ -559,22 +569,22 @@ SecretBase_EventScript_Trainer9:: @ 81A348E
 	goto SecretBase_EventScript_BattleTrainer
 	end
 
-SecretBase_EventScript_Trainer9PreChampion:: @ 81A34E2
+SecretBase_EventScript_Trainer9PreChampion::
 	msgbox SecretBase_Text_Trainer9PreChampion, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer9DeclineBattle:: @ 81A34EB
+SecretBase_EventScript_Trainer9DeclineBattle::
 	setvar VAR_RESULT, FALSE
 	special SetBattledOwnerFromResult
 	erasebox 0, 0, 15, 10
 	msgbox SecretBase_Text_Trainer9DeclineBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_Trainer9PostBattle:: @ 81A3501
+SecretBase_EventScript_Trainer9PostBattle::
 	msgbox SecretBase_Text_Trainer9PostBattle, MSGBOX_NPC
 	end
 
-SecretBase_EventScript_BattleTrainer:: @ 81A350A
+SecretBase_EventScript_BattleTrainer::
 	special PrepSecretBaseBattle
 	setvar VAR_0x8004, SPECIAL_BATTLE_SECRET_BASE
 	setvar VAR_0x8005, 0

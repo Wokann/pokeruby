@@ -1,4 +1,4 @@
-SecretBase_Text_Trainer0Intro: @ 81A1AEA
+SecretBase_Text_Trainer0Intro:
 	.string "Hast du dir schon eine GEHEIMBASIS\n"
 	.string "eingerichtet?\p"
 	.string "Ich bin hier und dort, überall hin-\n"
@@ -7,23 +7,23 @@ SecretBase_Text_Trainer0Intro: @ 81A1AEA
 	.string "Da du schon mal hier bist... Hast du\n"
 	.string "Lust zu kämpfen?$"
 
-SecretBase_Text_Trainer0AcceptBattle: @ 81A1B83
+SecretBase_Text_Trainer0AcceptBattle:
 	.string "Okay!\n"
 	.string "Jetzt kommen wir!$"
 
-SecretBase_Text_Trainer0DeclineBattle: @ 81A1B97
+SecretBase_Text_Trainer0DeclineBattle:
 	.string "Wie? Was? Wo?\n"
 	.string "Du kannst doch nicht...$"
 
-SecretBase_Text_Trainer0Defeated:: @ 81A1BB2
+SecretBase_Text_Trainer0Defeated::
 	.string "Ahaaargh! Du bist zu stark für mich! Ich\n"
 	.string "habe verloren, aber verrate das nicht!$"
 
-SecretBase_Text_Trainer0PostBattle: @ 81A1BF8
+SecretBase_Text_Trainer0PostBattle:
 	.string "Was hältst du von meiner GEHEIMBASIS?\n"
 	.string "Komm mich doch morgen wieder besuchen!$"
 
-SecretBase_Text_Trainer0PreChampion: @ 81A1C3B
+SecretBase_Text_Trainer0PreChampion:
 	.string "Hast du dir schon eine GEHEIMBASIS\n"
 	.string "eingerichtet?\p"
 	.string "Ich bin hier und dort, überall hin-\n"
@@ -31,36 +31,36 @@ SecretBase_Text_Trainer0PreChampion: @ 81A1C3B
 	.string "Ort entschieden habe.\p"
 	.string "Schau dich ruhig in aller Ruhe um.$"
 
-SecretBase_Text_Trainer5Intro: @ 81A1CB2
+SecretBase_Text_Trainer5Intro:
 	.string "Es gibt eine Menge Orte, an denen man\n"
 	.string "eine GEHEIMBASIS einrichten kann.\p"
 	.string "Aber dieser hier gefällt mir am besten.\n"
 	.string "Findest du es nicht auch nett hier?\p"
 	.string "Oh, hast du Lust auf einen Kampf?$"
 
-SecretBase_Text_Trainer5AcceptBattle: @ 81A1D48
+SecretBase_Text_Trainer5AcceptBattle:
 	.string "Okay, los geht's!$"
 
-SecretBase_Text_Trainer5DeclineBattle: @ 81A1D59
+SecretBase_Text_Trainer5DeclineBattle:
 	.string "Oh...\n"
 	.string "Du hast gerade keine Zeit.$"
 
-SecretBase_Text_Trainer5Defeated:: @ 81A1D74
+SecretBase_Text_Trainer5Defeated::
 	.string "Hmm... Das ist unsere Niederlage...\n"
 	.string "Aber erzähl das bloß nicht weiter!\l"
 	.string "Das ist ein streng geheimes Geheimnis!$"
 
-SecretBase_Text_Trainer5PostBattle: @ 81A1DC0
+SecretBase_Text_Trainer5PostBattle:
 	.string "Wenn du wieder mal in der Nähe bist,\n"
 	.string "komm mich doch besuchen!$"
 
-SecretBase_Text_Trainer5PreChampion: @ 81A1DF6
+SecretBase_Text_Trainer5PreChampion:
 	.string "Es gibt eine Menge Orte, an denen man\n"
 	.string "eine GEHEIMBASIS einrichten kann.\p"
 	.string "Aber dieser hier gefällt mir am besten.\n"
 	.string "Findest du es nicht auch nett hier?$"
 
-SecretBase_Text_Trainer1Intro: @ 81A1E67
+SecretBase_Text_Trainer1Intro:
 	.string "Dies ist ein beliebter Platz.\n"
 	.string "Er ist eigentlich immer besetzt.\p"
 	.string "Ach, du wolltest dich hier auch\n"
@@ -68,82 +68,82 @@ SecretBase_Text_Trainer1Intro: @ 81A1E67
 	.string "Ich sag dir was: Du kannst den Platz\n"
 	.string "haben, wenn du mich besiegen kannst.$"
 
-SecretBase_Text_Trainer1AcceptBattle: @ 81A1F04
+SecretBase_Text_Trainer1AcceptBattle:
 	.string "Okay! Ich werde meine\n"
 	.string "GEHEIMBASIS verteidigen!$"
 
-SecretBase_Text_Trainer1DeclineBattle: @ 81A1F2E
+SecretBase_Text_Trainer1DeclineBattle:
 	.string "Was? Stimmt das? Du hast gar\n"
 	.string "kein Interesse an diesem Platz?!?$"
 
-SecretBase_Text_Trainer1Defeated:: @ 81A1F67
+SecretBase_Text_Trainer1Defeated::
 	.string "Ich kann nicht mehr!\n"
 	.string "Ich gebe mich geschlagen!$"
 
-SecretBase_Text_Trainer1PostBattle: @ 81A1F88
+SecretBase_Text_Trainer1PostBattle:
 	.string "Okay, wenn ich eines Tages von hier\n"
 	.string "fortziehe, kannst du den Platz haben.$"
 
-SecretBase_Text_Trainer1PreChampion: @ 81A1FBD
+SecretBase_Text_Trainer1PreChampion:
 	.string "Dies ist ein beliebter Platz.\n"
 	.string "Er ist eigentlich immer besetzt.\p"
 	.string "Ich habe ewig gewartet, bis er wieder\n"
 	.string "frei wurde. Endlich ist es soweit!$"
 
-SecretBase_Text_Trainer6Intro: @ 81A2026
+SecretBase_Text_Trainer6Intro:
 	.string "Willkommen in meinem POKéMON-LABOR.\p"
 	.string "Ich forsche, indem ich im Geheimen\n"
 	.string "kämpfe.\p"
 	.string "Möchtest du sehen, wie stark ich bin?$"
 
-SecretBase_Text_Trainer6AcceptBattle: @ 81A2095
+SecretBase_Text_Trainer6AcceptBattle:
 	.string "Das war ja wohl nichts!$"
 
-SecretBase_Text_Trainer6DeclineBattle: @ 81A20AE
+SecretBase_Text_Trainer6DeclineBattle:
 	.string "Oh.\n"
 	.string "Ein anderes Mal vielleicht...$"
 
-SecretBase_Text_Trainer6Defeated:: @ 81A20C9
+SecretBase_Text_Trainer6Defeated::
 	.string "Hm... Ich muss noch viel lernen.\n"
 	.string "Ich muss fleißiger studieren.$"
 
-SecretBase_Text_Trainer6PostBattle: @ 81A2109
+SecretBase_Text_Trainer6PostBattle:
 	.string "Danke, dass du mit mir gekämpft hast.\n"
 	.string "Komm doch bitte morgen wieder.$"
 
-SecretBase_Text_Trainer6PreChampion: @ 81A2147
+SecretBase_Text_Trainer6PreChampion:
 	.string "Willkommen in meinem POKéMON-LABOR.\p"
 	.string "Ich forsche, indem ich im Geheimen\n"
 	.string "kämpfe.$"
 
-SecretBase_Text_Trainer2Intro: @ 81A218F
+SecretBase_Text_Trainer2Intro:
 	.string "Ein großes Anwesen ist natürlich auch\n"
 	.string "ganz nett, aber hier ist es schöner.\p"
 	.string "Viele Leute kommen mich besuchen.\p"
 	.string "So. Wie wäre es mit einem Kampf?$"
 
-SecretBase_Text_Trainer2AcceptBattle: @ 81A2220
+SecretBase_Text_Trainer2AcceptBattle:
 	.string "Genauso muss es laufen!$"
 
-SecretBase_Text_Trainer2DeclineBattle: @ 81A2230
+SecretBase_Text_Trainer2DeclineBattle:
 	.string "Wenn du bereit bist, sag Bescheid.$"
 
-SecretBase_Text_Trainer2Defeated:: @ 81A2254
+SecretBase_Text_Trainer2Defeated::
 	.string "Ooch! Ich hab's vergeigt!\n"
 	.string "Aber es hat sehr viel Spaß gemacht!$"
 
-SecretBase_Text_Trainer2PostBattle: @ 81A2280
+SecretBase_Text_Trainer2PostBattle:
 	.string "Egal. Ich sollte mir auf jeden Fall einige\n"
 	.string "Dekorationen und Möbel zulegen.\p"
 	.string "Ich möchte, dass sich auch andere in\n"
 	.string "meiner GEHEIMBASIS wohl fühlen.$"
 
-SecretBase_Text_Trainer2PreChampion: @ 81A22FA
+SecretBase_Text_Trainer2PreChampion:
 	.string "Ein großes Anwesen ist natürlich auch\n"
 	.string "ganz nett, aber hier ist es schöner.\p"
 	.string "Viele Leute kommen mich besuchen.$"
 
-SecretBase_Text_Trainer7Intro: @ 81A236A
+SecretBase_Text_Trainer7Intro:
 	.string "Ich liebe es, Dekorationen und Möbel\n"
 	.string "zu kaufen!!!\p"
 	.string "Ich liebe es genauso, POKéMON aufzu-\n"
@@ -151,54 +151,54 @@ SecretBase_Text_Trainer7Intro: @ 81A236A
 	.string "Wärest du so nett, mit meinen\n"
 	.string "POKéMON zu kämpfen?$"
 
-SecretBase_Text_Trainer7AcceptBattle: @ 81A2405
+SecretBase_Text_Trainer7AcceptBattle:
 	.string "Danke schön.\n"
 	.string "Bist du bereit?$"
 
-SecretBase_Text_Trainer7DeclineBattle: @ 81A2420
+SecretBase_Text_Trainer7DeclineBattle:
 	.string "Oh.\n"
 	.string "Was für eine Enttäuschung.$"
 
-SecretBase_Text_Trainer7Defeated:: @ 81A2439
+SecretBase_Text_Trainer7Defeated::
 	.string "Ich kapituliere...$"
 
-SecretBase_Text_Trainer7PostBattle: @ 81A2446
+SecretBase_Text_Trainer7PostBattle:
 	.string "Das war vielleicht ein Spaß! Und nun\n"
 	.string "sollte ich mich dem Einkaufen widmen.$"
 
-SecretBase_Text_Trainer7PreChampion: @ 81A2480
+SecretBase_Text_Trainer7PreChampion:
 	.string "Ich liebe es, Dekorationen und Möbel\n"
 	.string "zu kaufen!!!\p"
 	.string "Ich liebe es genauso, POKéMON aufzu-\n"
 	.string "ziehen!$"
 
-SecretBase_Text_Trainer3Intro: @ 81A24E1
+SecretBase_Text_Trainer3Intro:
 	.string "Einige Leute richten ihre GEHEIMBASIS\n"
 	.string "an gut versteckten Orten ein.\l"
 	.string "Wollen sie sich nicht mehr sehen lassen?\p"
 	.string "Da du mich gefunden hast, lass uns\n"
 	.string "doch gleich mal kämpfen.$"
 
-SecretBase_Text_Trainer3AcceptBattle: @ 81A256F
+SecretBase_Text_Trainer3AcceptBattle:
 	.string "Ich bin nicht einfach zu besiegen!$"
 
-SecretBase_Text_Trainer3DeclineBattle: @ 81A258A
+SecretBase_Text_Trainer3DeclineBattle:
 	.string "Oh. Sag bloß, du bist müde von der Suche\n"
 	.string "nach diesem Platz?$"
 
-SecretBase_Text_Trainer3Defeated:: @ 81A25C3
+SecretBase_Text_Trainer3Defeated::
 	.string "Ich bin untergegangen...$"
 
-SecretBase_Text_Trainer3PostBattle: @ 81A25D2
+SecretBase_Text_Trainer3PostBattle:
 	.string "Wo ist deine GEHEIMBASIS?\n"
 	.string "Ich sollte dich dort mal besuchen.$"
 
-SecretBase_Text_Trainer3PreChampion: @ 81A2609
+SecretBase_Text_Trainer3PreChampion:
 	.string "Einige Leute richten ihre GEHEIMBASIS\n"
 	.string "an gut versteckten Orten ein.\l"
 	.string "Wollen sie sich nicht mehr sehen lassen?$"
 
-SecretBase_Text_Trainer8Intro: @ 81A2663
+SecretBase_Text_Trainer8Intro:
 	.string "Einige Leute haben mir erzählt, dass man\n"
 	.string "auf verschiedene Arten an Deko-\l"
 	.string "rationen kommen kann.\p"
@@ -206,30 +206,30 @@ SecretBase_Text_Trainer8Intro: @ 81A2663
 	.string "stalten, wer die schönsten Dinge hat.\p"
 	.string "Aber zuerst lass uns kämpfen.$"
 
-SecretBase_Text_Trainer8AcceptBattle: @ 81A2710
+SecretBase_Text_Trainer8AcceptBattle:
 	.string "Das ist meine GEHEIMBASIS.\n"
 	.string "Ich kann hier gar nicht verlieren!$"
 
-SecretBase_Text_Trainer8DeclineBattle: @ 81A2736
+SecretBase_Text_Trainer8DeclineBattle:
 	.string "Ich kämpfe jederzeit mit dir.$"
 
-SecretBase_Text_Trainer8Defeated:: @ 81A2754
+SecretBase_Text_Trainer8Defeated::
 	.string "Wie?\n"
 	.string "Ich habe doch verloren?$"
 
-SecretBase_Text_Trainer8PostBattle: @ 81A276A
+SecretBase_Text_Trainer8PostBattle:
 	.string "Ich werde den Wettbewerb um die\n"
 	.string "schönsten Dekorationen nicht ver-\l"
 	.string "lieren. Überzeuge dich selbst!$"
 
-SecretBase_Text_Trainer8PreChampion: @ 81A27A4
+SecretBase_Text_Trainer8PreChampion:
 	.string "Einige Leute haben mir erzählt, dass man\n"
 	.string "auf verschiedene Arten an Deko-\l"
 	.string "rationen kommen kann.\p"
 	.string "Wir sollten einen Wettbewerb veran-\n"
 	.string "stalten, wer die schönsten Dinge hat.$"
 
-SecretBase_Text_Trainer4Intro: @ 81A2830
+SecretBase_Text_Trainer4Intro:
 	.string "Ich habe einen Ort gefunden, der mir\n"
 	.string "gefällt und den ich mit meinen Lieblings-\l"
 	.string "dekorationen ausgestattet habe.\p"
@@ -238,23 +238,23 @@ SecretBase_Text_Trainer4Intro: @ 81A2830
 	.string "Genau das mache ich.\n"
 	.string "Möchtest du mit mir kämpfen?$"
 
-SecretBase_Text_Trainer4AcceptBattle: @ 81A28D7
+SecretBase_Text_Trainer4AcceptBattle:
 	.string "Zeig mir, aus welchem Holz du\n"
 	.string "geschnitzt bist.$"
 
-SecretBase_Text_Trainer4DeclineBattle: @ 81A28F4
+SecretBase_Text_Trainer4DeclineBattle:
 	.string "Ich glaube, es gibt immer wieder Zeiten,\n"
 	.string "in denen man nicht so gut drauf ist.$"
 
-SecretBase_Text_Trainer4Defeated:: @ 81A2925
+SecretBase_Text_Trainer4Defeated::
 	.string "Ich weiß jetzt genau, aus welchem Holz\n"
 	.string "du geschnitzt bist.$"
 
-SecretBase_Text_Trainer4PostBattle: @ 81A294D
+SecretBase_Text_Trainer4PostBattle:
 	.string "Wir können beide noch stärker werden!\n"
 	.string "Das macht doch Mut!$"
 
-SecretBase_Text_Trainer4PreChampion: @ 81A297C
+SecretBase_Text_Trainer4PreChampion:
 	.string "Ich habe einen Ort gefunden, der mir\n"
 	.string "gefällt und den ich mit meinen Lieblings-\l"
 	.string "dekorationen ausgestattet habe.\p"
@@ -262,7 +262,7 @@ SecretBase_Text_Trainer4PreChampion: @ 81A297C
 	.string "auf und werde mit ihnen stärker.\p"
 	.string "Jeder Tag ist mein Lieblingstag.$"
 
-SecretBase_Text_Trainer9Intro: @ 81A2A13
+SecretBase_Text_Trainer9Intro:
 	.string "Man lernt viel über den Geschmack und\n"
 	.string "den Stil von Menschen, wenn man sich\l"
 	.string "ihre Dekorationen und den Platz, auf\l"
@@ -271,22 +271,22 @@ SecretBase_Text_Trainer9Intro: @ 81A2A13
 	.string "Bist du sprachlos? Hihihi...\p"
 	.string "Willst du mal meinen Kampfstil sehen?$"
 
-SecretBase_Text_Trainer9AcceptBattle: @ 81A2AE2
+SecretBase_Text_Trainer9AcceptBattle:
 	.string "Es gibt kein Zurück mehr.$"
 
-SecretBase_Text_Trainer9DeclineBattle: @ 81A2AFB
+SecretBase_Text_Trainer9DeclineBattle:
 	.string "Ich zeige dir gerne jederzeit wieder \n"
 	.string "meinen erlesenen Kampfstil!$"
 
-SecretBase_Text_Trainer9Defeated:: @ 81A2B2A
+SecretBase_Text_Trainer9Defeated::
 	.string "Du bist hoch talentiert! Deine Stärke\n"
 	.string "scheint grenzenlos zu sein.$"
 
-SecretBase_Text_Trainer9PostBattle: @ 81A2B69
+SecretBase_Text_Trainer9PostBattle:
 	.string "Was hältst du von meinem Stil?\n"
 	.string "Ich muss ihn noch mehr aufpolieren.$"
 
-SecretBase_Text_Trainer9PreChampion: @ 81A2BA4
+SecretBase_Text_Trainer9PreChampion:
 	.string "Man lernt viel über den Geschmack und\n"
 	.string "den Stil von Menschen, wenn man sich\l"
 	.string "ihre Dekorationen und den Platz, auf\l"
