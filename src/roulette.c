@@ -877,7 +877,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_G_AZURILL
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -887,7 +887,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_P_SKITTY
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -897,7 +897,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_O_MAKUHITA
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -907,7 +907,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_G_WYNAUT
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -917,7 +917,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_P_AZURILL
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -927,7 +927,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_O_SKITTY
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -937,7 +937,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_G_MAKUHITA
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -947,7 +947,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_P_WYNAUT
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -957,7 +957,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_O_AZURILL
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -967,7 +967,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_G_SKITTY
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -977,7 +977,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_COLOR_P_MAKUHITA
         .color = FLASHUTIL_USE_EXISTING_COLOR,
@@ -987,7 +987,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 8,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     { // F_FLASH_OUTER_EDGES
         .color = RGB(22, 30, 29),
@@ -997,7 +997,7 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
         .unk6 = -1,
         .numFadeCycles = 14,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
 };
 
@@ -1013,7 +1013,7 @@ static const struct RouletteFlashSettings sFlashData_PokeIcons[NUM_BOARD_COLORS]
         .unk6 = -1,
         .numFadeCycles = 14,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     [GET_ROW_IDX(ROW_GREEN)] = {
         .color = RGB(27, 31, 31),
@@ -1023,7 +1023,7 @@ static const struct RouletteFlashSettings sFlashData_PokeIcons[NUM_BOARD_COLORS]
         .unk6 = -1,
         .numFadeCycles = 14,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     },
     [GET_ROW_IDX(ROW_PURPLE)] = {
         .color = RGB(31, 27, 31),
@@ -1033,7 +1033,7 @@ static const struct RouletteFlashSettings sFlashData_PokeIcons[NUM_BOARD_COLORS]
         .unk6 = -1,
         .numFadeCycles = 14,
         .unk7_5 = -2,
-        .colorDeltaDir = FALSE,
+        .colorDeltaDir = 0,
     }
 };
 
