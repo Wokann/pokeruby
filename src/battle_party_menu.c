@@ -148,18 +148,21 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
 static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flankId, u32 battler)
 {
     u8 partyIndexes[PARTY_SIZE];
-    int i, rightBattler;
+    int i, pos;
+    u8 leftBattler;
+    u8 rightBattler;
 
     if (GetBattlerSide(battler) == B_SIDE_PLAYER)
     {
-        i = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        leftBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
         rightBattler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
     }
     else
     {
-        i = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        leftBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
         rightBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
     }
+
     if (IsLinkDoubleBattle() == TRUE)
     {
         if (flankId != 0)
@@ -178,8 +181,8 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
     }
     else if (IsDoubleBattle() == FALSE)
     {
-        int pos = 1;
-        partyIndexes[0] = gBattlerPartyIndexes[i];
+        pos = 1;
+        partyIndexes[0] = gBattlerPartyIndexes[leftBattler];
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (i != partyIndexes[0])
@@ -191,8 +194,8 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
     }
     else
     {
-        int pos = 2;
-        partyIndexes[0] = gBattlerPartyIndexes[i];
+        pos = 2;
+        partyIndexes[0] = gBattlerPartyIndexes[leftBattler];
         partyIndexes[1] = gBattlerPartyIndexes[rightBattler];
         for (i = 0; i < PARTY_SIZE; i++)
         {
@@ -213,12 +216,12 @@ void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2)
     u8 partyIds[PARTY_SIZE];
     u8 tempSlot = 0;
     s32 i, j;
+    u8 *partyBattleOrder;
     u8 partyIdBuffer;
 
     if (IsLinkDoubleBattle())
     {
-        u8 *partyBattleOrder = gBattleStruct->battlerPartyOrders[battler];
-
+        partyBattleOrder = gBattleStruct->battlerPartyOrders[battler];
         for (i = j = 0; i < PARTY_SIZE / 2; j++, i++)
         {
             partyIds[j] = partyBattleOrder[i] >> 4;
@@ -238,7 +241,6 @@ void SwitchPartyOrderLinkMulti(u8 battler, u8 slot, u8 slot2)
         if (i != PARTY_SIZE)
         {
             partyIds[slot2] = tempSlot;
-
             partyBattleOrder[0] = (partyIds[0] << 4) | partyIds[1];
             partyBattleOrder[1] = (partyIds[2] << 4) | partyIds[3];
             partyBattleOrder[2] = (partyIds[4] << 4) | partyIds[5];
@@ -261,7 +263,7 @@ u8 GetPartyIdFromBattleSlot(u8 slot)
 
 static void SetPartyIdAtBattleSlot(u8 slot, u8 setVal)
 {
-    u8 modResult = slot & 1;
+    bool32 modResult = slot & 1;
 
     slot /= 2;
     if (modResult != 0)
