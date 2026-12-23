@@ -179,24 +179,24 @@ static const struct OutbreakPokemon sPokeOutbreakSpeciesList[5] =
 
 
 static const u8 *const sPokeNewsTextGroup_Upcoming[NUM_POKENEWS_TYPES + 1] = {
-    [POKENEWS_NONE] = NULL,
-    [POKENEWS_SLATEPORT] = gPokeNewsTextSlateport_Upcoming,
+    [POKENEWS_NONE]        = NULL,
+    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Upcoming,
     [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Upcoming,
-    [POKENEWS_LILYCOVE] = gPokeNewsTextLilycove_Upcoming,
+    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Upcoming
 };
 
 static const u8 *const sPokeNewsTextGroup_Ongoing[NUM_POKENEWS_TYPES + 1] = {
-    [POKENEWS_NONE] = NULL,
-    [POKENEWS_SLATEPORT] = gPokeNewsTextSlateport_Ongoing,
+    [POKENEWS_NONE]        = NULL,
+    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Ongoing,
     [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Ongoing,
-    [POKENEWS_LILYCOVE] = gPokeNewsTextLilycove_Ongoing,
+    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Ongoing
 };
 
 static const u8 *const sPokeNewsTextGroup_Ending[NUM_POKENEWS_TYPES + 1] = {
-    [POKENEWS_NONE] = NULL,
-    [POKENEWS_SLATEPORT] = gPokeNewsTextSlateport_Ending,
+    [POKENEWS_NONE]        = NULL,
+    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Ending,
     [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Ending,
-    [POKENEWS_LILYCOVE] = gPokeNewsTextLilycove_Ending,
+    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Ending
 };
 
 u8 *const gTVStringVarPtrs[] = {
@@ -222,7 +222,7 @@ static const u8 *const sTVRecentHappeningsTextGroup[] = {
     gTVRecentHappeningsText02,
     gTVRecentHappeningsText03,
     gTVRecentHappeningsText04,
-    gTVRecentHappeningsText05,
+    gTVRecentHappeningsText05
 };
 
 static const u8 *const sTVFanClubOpinionsTextGroup[] = {
@@ -277,7 +277,7 @@ static const u8 *const sTVBravoTrainerTextGroup[] = {
     gTVBravoTrainerText05,
     gTVBravoTrainerText06,
     gTVBravoTrainerText07,
-    gTVBravoTrainerText08,
+    gTVBravoTrainerText08
 };
 
 static const u8 *const sTVBravoTrainerBattleTowerTextGroup[] = {
@@ -317,7 +317,7 @@ static const u8 *const sTVNameRaterTextGroup[] = {
     gTVNameRaterText15,
     gTVNameRaterText16,
     gTVNameRaterText17,
-    gTVNameRaterText18,
+    gTVNameRaterText18
 };
 
 static const u8 *const sTVPokemonTodayFailedTextGroup[] = {
