@@ -1,20 +1,16 @@
 #include "constants/mauville_old_man.h"
 
-MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan:: @ 81AE744
+MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan::
 	special Script_GetCurrentMauvilleMan
 	switch VAR_RESULT
-	case MAUVILLE_MAN_BARD,        MauvilleCity_PokemonCenter_1F_EventScript_Bard
-	case MAUVILLE_MAN_HIPSTER,     MauvilleCity_PokemonCenter_1F_EventScript_Hipster
-	case MAUVILLE_MAN_TRADER,      MauvilleCity_PokemonCenter_1F_EventScript_Trader
+	case MAUVILLE_MAN_BARD, MauvilleCity_PokemonCenter_1F_EventScript_Bard
+	case MAUVILLE_MAN_HIPSTER, MauvilleCity_PokemonCenter_1F_EventScript_Hipster
+	case MAUVILLE_MAN_TRADER, MauvilleCity_PokemonCenter_1F_EventScript_Trader
 	case MAUVILLE_MAN_STORYTELLER, MauvilleCity_PokemonCenter_1F_EventScript_Storyteller
-	case MAUVILLE_MAN_GIDDY,       MauvilleCity_PokemonCenter_1F_EventScript_Giddy
+	case MAUVILLE_MAN_GIDDY, MauvilleCity_PokemonCenter_1F_EventScript_Giddy
 	end
 
-
-@-------------------------------------------------------------------------------
 @ Bard
-@-------------------------------------------------------------------------------
-
 MauvilleCity_PokemonCenter_1F_EventScript_Bard::
 	lock
 	faceplayer
@@ -24,7 +20,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_Bard::
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_PlaySong::
-	setvar VAR_0x8004, FALSE
+	setvar VAR_0x8004, FALSE  @ Play his current song
 	@ Give the player ear rape
 	special PlayBardSong
 	delay 60
@@ -53,12 +49,12 @@ MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics::
 	faceplayer
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics
 	msgbox MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou, MSGBOX_DEFAULT
-	setvar VAR_0x8004, TRUE
+	setvar VAR_0x8004, TRUE  @ Play the new song
 	@ Give the player ear rape again
 	special PlayBardSong
 	delay 60
 	msgbox MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics		@ Keep looping until player responds YES
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_WriteLyrics		@ Try again unless the player cancels writing lyrics
 	special SaveBardSongLyrics
 	msgbox MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile, MSGBOX_DEFAULT
 	release
@@ -69,11 +65,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_DeclineWritingLyrics::
 	release
 	end
 
-
-@-------------------------------------------------------------------------------
 @ Hipster
-@-------------------------------------------------------------------------------
-
 MauvilleCity_PokemonCenter_1F_EventScript_Hipster::
 	lock
 	faceplayer
@@ -98,11 +90,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_TeachWord::
 	release
 	end
 
-
-@-------------------------------------------------------------------------------
 @ Trader
-@-------------------------------------------------------------------------------
-
 .ifdef ITALIAN
 	.include "data/text/italian/mauville_man_trader.inc"
 .else
@@ -198,11 +186,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_NoRoomForDecor::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis, MSGBOX_NPC
 	end
 
-
-@-------------------------------------------------------------------------------
 @ Storyteller
-@-------------------------------------------------------------------------------
-
 .ifdef ITALIAN
 	.include "data/text/italian/mauville_man_storyteller.inc"
 .else
@@ -244,9 +228,11 @@ MauvilleCity_PokemonCenter_1F_EventScript_ChooseStory:
 	specialvar VAR_RESULT, StorytellerUpdateStat
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales
 	goto MauvilleCity_PokemonCenter_1F_EventScript_TellPlayersTale
+
 MauvilleCity_PokemonCenter_1F_EventScript_CancelStorySelection::
 	goto_if_eq VAR_0x8008, FALSE, MauvilleCity_PokemonCenter_1F_EventScript_DeclineStoryteller
 	goto MauvilleCity_PokemonCenter_1F_EventScript_CheckCanRecordStory
+
 MauvilleCity_PokemonCenter_1F_EventScript_AreThereOtherTales::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends, MSGBOX_DEFAULT
 	msgbox MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale, MSGBOX_YESNO
@@ -257,6 +243,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_CheckCanRecordStory:
 	specialvar VAR_RESULT, StorytellerGetFreeStorySlot
 	goto_if_eq VAR_RESULT, NUM_STORYTELLER_TALES, MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory		@ story list is full
 	goto MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales
+
 MauvilleCity_PokemonCenter_1F_EventScript_KnowNoTales::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales, MSGBOX_DEFAULT
 MauvilleCity_PokemonCenter_1F_EventScript_DoYouHaveAnyTales::
@@ -287,11 +274,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_CantRecordStory:
 	release
 	end
 
-
-@-------------------------------------------------------------------------------
 @ Giddy
-@-------------------------------------------------------------------------------
-
 .ifdef ITALIAN
 	.include "data/text/italian/mauville_man_giddy.inc"
 .else
@@ -335,6 +318,8 @@ MauvilleCity_PokemonCenter_1F_EventScript_GiddyStartNewTale::
 	goto MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale
 	end
 
+@ Giddy will continue to tell stories regardless of whether yes or no is selected below.
+@ Each story there is a 10% chance it will be his last. Otherwise he will stop at 10 stories.
 MauvilleCity_PokemonCenter_1F_EventScript_GiddyTellTale::
 	special GenerateGiddyLine
 	special ShowFieldMessageStringVar4
