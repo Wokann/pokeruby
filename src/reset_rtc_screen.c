@@ -698,22 +698,25 @@ void Debug_StartResetRtcScreen(void)
     SetMainCallback2(CB2_InitResetRtcScreen);
 }
 
+#define tState data[0]
+#define tSubTaskId data[1]
+
 void Task_DebugSetRtcTime(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (tState)
     {
     case 0:
-        data[1] = CreateTask(Task_ResetRtc_Init, 80);
-        data[0]++;
+        tSubTaskId = CreateTask(Task_ResetRtc_Init, 80);
+        tState++;
         break;
     case 1:
-        if (gTasks[data[1]].tFinished != FALSE)
+        if (gTasks[tSubTaskId].tFinished != FALSE)
         {
-            if (gTasks[data[1]].tSetTime == TRUE)
+            if (gTasks[tSubTaskId].tSetTime == TRUE)
                 RtcCalcLocalTimeOffset(gLocalTime.days, gLocalTime.hours, gLocalTime.minutes, gLocalTime.seconds);
-            DestroyTask(data[1]);
+            DestroyTask(tSubTaskId);
             Menu_EraseScreen();
             UnlockPlayerFieldControls();
             DestroyTask(taskId);
@@ -721,6 +724,9 @@ void Task_DebugSetRtcTime(u8 taskId)
         break;
     }
 }
+
+#undef tState
+#undef tSubTaskId
 
 void Debug_StartSetRtcTime(void)
 {
@@ -741,15 +747,18 @@ static const u8 sDebugText_Time[] = DTR("じかん", "time");
 static const u8 sDebugText_GameTime[] = DTR("ゲームない　じかん", "game time");
 static const u8 sDebugText_RTCTime[] = DTR("RTC　じかん", "RTC time");
 
+#define tState   data[0]
+#define tCounter data[1]
+
 void Task_DebugDisplayRtcInfo(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u8 *str = gStringVar4;
 
-    switch (data[0])
+    switch (tState)
     {
     case 0:
-        data[0]++;
+        tState++;
         break;
     case 1:
         Menu_DrawStdWindowFrame(0, 9, 29, 19);
@@ -759,7 +768,7 @@ void Task_DebugDisplayRtcInfo(u8 taskId)
         Menu_PrintText(sDebugText_Time, 20, 12);
         Menu_PrintText(sDebugText_RTCTime, 1, 14);
         Menu_PrintText(sDebugText_GameTime, 1, 16);
-        data[0]++;
+        tState++;
         break;
     case 2:
         RtcCalcLocalTime();
@@ -774,9 +783,10 @@ void Task_DebugDisplayRtcInfo(u8 taskId)
             Menu_PrintText(str + 40, 20, 16);
             Menu_PrintText(str + 60, 12, 16);
         }
-        if (data[1] > 19)  // Did you mean < 19?
+        // CreateTask clears this counter, and only this branch increments it.
+        if (tCounter > 19)  // Did you mean < 19?
         {
-            data[1]++;
+            tCounter++;
         }
         else
         {
@@ -790,4 +800,7 @@ void Task_DebugDisplayRtcInfo(u8 taskId)
         break;
     }
 }
+
+#undef tState
+#undef tCounter
 #endif

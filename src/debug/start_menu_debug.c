@@ -591,6 +591,8 @@ void DebugMenu_InitTestMenu(void)
 }
 
 // Handles input for the test menu
+#define tPage data[0]
+
 void Task_DebugMenuTestMenuInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -605,20 +607,20 @@ void Task_DebugMenuTestMenuInput(u8 taskId)
     case MENU_NOTHING_CHOSEN:
         if (JOY_NEW(DPAD_LEFT))
         {
-            if (data[0] == 0)
-                data[0] = (s32)ARRAY_COUNT(gDebugTestMenuPageActionOrders) - 1;
+            if (tPage == 0)
+                tPage = (s32)ARRAY_COUNT(gDebugTestMenuPageActionOrders) - 1;
             else
-                data[0]--;
-            DebugMenu_DrawTestMenuPage(data[0]);
+                tPage--;
+            DebugMenu_DrawTestMenuPage(tPage);
             PlaySE(SE_SELECT);
         }
         else if (JOY_NEW(DPAD_RIGHT))
         {
-            if (data[0] == (s32)ARRAY_COUNT(gDebugTestMenuPageActionOrders) - 1)
-                data[0] = 0;
+            if (tPage == (s32)ARRAY_COUNT(gDebugTestMenuPageActionOrders) - 1)
+                tPage = 0;
             else
-                data[0]++;
-            DebugMenu_DrawTestMenuPage(data[0]);
+                tPage++;
+            DebugMenu_DrawTestMenuPage(tPage);
             PlaySE(SE_SELECT);
         }
         break;
@@ -627,6 +629,8 @@ void Task_DebugMenuTestMenuInput(u8 taskId)
         break;
     }
 }
+
+#undef tPage
 
 u8 DebugMenu_OpenBattlePartyEditor(void)
 {
@@ -720,16 +724,18 @@ u8 DebugMenu_OpenResetRtcScreen(void)
     return FALSE;
 }
 
+#define tState data[0]
+
 void Task_DebugMenuConfirmRtcReset(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (tState)
     {
     case 0:
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gDebugText_RtcResetPrompt, 2, 15);
-        data[0]++;
+        tState++;
         break;
     case 1:
         if (JOY_NEW(A_BUTTON))
@@ -738,7 +744,7 @@ void Task_DebugMenuConfirmRtcReset(u8 taskId)
             Menu_PrintText(gDebugText_RtcResetSuccess, 2, 15);
             PlaySE(SE_DING_DONG);
             RtcReset();
-            data[0]++;
+            tState++;
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -767,12 +773,12 @@ void Task_DebugMenuConfirmSaveConversion(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (tState)
     {
         case 0:
             Menu_DisplayDialogueFrame();
             Menu_PrintText(gDebugText_SaveConversionPrompt, 2, 15);
-            data[0]++;
+            tState++;
             break;
         case 1:
             if (JOY_NEW(A_BUTTON))
@@ -781,7 +787,7 @@ void Task_DebugMenuConfirmSaveConversion(u8 taskId)
                 DebugFixSaveChecksums();
                 Menu_PrintText(gDebugText_SaveConversionSuccess, 2, 15);
                 PlaySE(SE_DING_DONG);
-                data[0]++;
+                tState++;
             }
             else if (JOY_NEW(B_BUTTON))
             {
@@ -798,6 +804,8 @@ void Task_DebugMenuConfirmSaveConversion(u8 taskId)
             break;
     }
 }
+
+#undef tState
 
 u8 DebugMenu_OpenSaveConverter(void)
 {
@@ -1786,12 +1794,15 @@ u8 DebugMenu_MakeItems()
     return TRUE;
 }
 
+#define tItemId   data[1]
+#define tQuantity data[2]
+
 void DebugMenu_OpenItemGrantMenu(void)
 {
     u8 taskId = CreateTask(Task_DebugMenuInitItemGrant, 80);
     Menu_EraseScreen();
-    gTasks[taskId].data[1] = ITEM_MASTER_BALL;
-    gTasks[taskId].data[2] = 1;
+    gTasks[taskId].tItemId = ITEM_MASTER_BALL;
+    gTasks[taskId].tQuantity = 1;
 }
 
 void DebugMenu_PrintItemGrantSelection(u16 itemId, u16 quantity)
@@ -1811,7 +1822,7 @@ void Task_DebugMenuInitItemGrant(u8 taskId)
     struct Task *task = gTasks + taskId;
     Menu_DisplayDialogueFrame();
     Menu_PrintText(gDebugText_WhichItem, 2, 15);
-    DebugMenu_PrintItemGrantSelection(task->data[1], task->data[2]);
+    DebugMenu_PrintItemGrantSelection(task->tItemId, task->tQuantity);
     task->func = Task_DebugMenuSelectItem;
 }
 
@@ -1824,16 +1835,16 @@ void Task_DebugMenuSelectItem(u8 taskId)
     {
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gDebugText_ItemQuantity, 2, 15);
-        DebugMenu_PrintItemGrantSelection(task->data[1], task->data[2]);
+        DebugMenu_PrintItemGrantSelection(task->tItemId, task->tQuantity);
         task->func = Task_DebugMenuSelectItemQuantity;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         task->func = Task_DebugMenuCloseItemGrant;
     }
-    else if (DebugMenu_AdjustValue(task->data + 1, ITEM_MASTER_BALL, ITEMS_COUNT - 1, gMain.newAndRepeatedKeys) == TRUE)
+    else if (DebugMenu_AdjustValue(&task->tItemId, ITEM_MASTER_BALL, ITEMS_COUNT - 1, gMain.newAndRepeatedKeys) == TRUE)
     {
-        DebugMenu_PrintItemGrantSelection(task->data[1], task->data[2]);
+        DebugMenu_PrintItemGrantSelection(task->tItemId, task->tQuantity);
     }
 }
 
@@ -1842,7 +1853,7 @@ void Task_DebugMenuSelectItemQuantity(u8 taskId)
     struct Task *task = gTasks + taskId;
     if (JOY_NEW(A_BUTTON))
     {
-        if (AddBagItem(task->data[1], task->data[2]) == TRUE)
+        if (AddBagItem(task->tItemId, task->tQuantity) == TRUE)
             PlaySE(SE_SELECT);
         task->func = Task_DebugMenuInitItemGrant;
     }
@@ -1850,11 +1861,14 @@ void Task_DebugMenuSelectItemQuantity(u8 taskId)
     {
         task->func = Task_DebugMenuInitItemGrant;
     }
-    else if (DebugMenu_AdjustValue(task->data + 2, 1, 99, gMain.newAndRepeatedKeys) == TRUE)
+    else if (DebugMenu_AdjustValue(&task->tQuantity, 1, 99, gMain.newAndRepeatedKeys) == TRUE)
     {
-        DebugMenu_PrintItemGrantSelection(task->data[1], task->data[2]);
+        DebugMenu_PrintItemGrantSelection(task->tItemId, task->tQuantity);
     }
 }
+
+#undef tItemId
+#undef tQuantity
 
 void Task_DebugMenuCloseItemGrant(u8 taskId)
 {
@@ -1924,24 +1938,28 @@ void Task_DebugMenuCloseContestWinnerInfo(u8 taskId)
     }
 }
 
+#define tWinnerNumber data[0]
+
 void Task_DebugMenuSelectContestWinner(u8 taskId)
 {
     struct Task *task = gTasks + taskId;
 
-    if (task->data[0] == 0)
-        task->data[0]++;
+    if (task->tWinnerNumber == 0)
+        task->tWinnerNumber++;
     else if (JOY_NEW(A_BUTTON))
     {
-        DebugMenu_DrawContestWinnerInfo(task->data[0]);
+        DebugMenu_DrawContestWinnerInfo(task->tWinnerNumber);
         task->func = Task_DebugMenuCloseContestWinnerInfo;
         return;
     }
-    else if (!DebugMenu_AdjustValue(task->data + 0, 1, 13, JOY_REPEAT(DPAD_UP | DPAD_DOWN)))
+    else if (!DebugMenu_AdjustValue(&task->tWinnerNumber, 1, 13, JOY_REPEAT(DPAD_UP | DPAD_DOWN)))
         return;
     Menu_BlankWindowRect(4, 17, 22, 18);
-    ConvertIntToDecimalStringN(gStringVar1, task->data[0], STR_CONV_MODE_RIGHT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar1, task->tWinnerNumber, STR_CONV_MODE_RIGHT_ALIGN, 3);
     Menu_PrintText(gStringVar1, 4, 17);
 }
+
+#undef tWinnerNumber
 
 u8 DebugMenu_ViewPortraits(void)
 {
@@ -1995,22 +2013,25 @@ void DebugMenu_ShowMirageIslandRandomNumber(u16 randomNumber)
     Menu_PrintTextWithStdFrame(gDebugText_MirageIslandRandomNumber);
 }
 
+#define tState      data[0]
+#define tMirageRndH data[1]
+
 void Task_DebugMenuEditMirageIslandRandomNumber(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (tState)
     {
         case 0:
-            data[1] = VarGet(VAR_MIRAGE_RND_H);
-            DebugMenu_ShowMirageIslandRandomNumber(data[1]);
-            data[0]++;
+            tMirageRndH = VarGet(VAR_MIRAGE_RND_H);
+            DebugMenu_ShowMirageIslandRandomNumber(tMirageRndH);
+            tState++;
             break;
         case 1:
             if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_DING_DONG);
-                *GetVarPointer(VAR_MIRAGE_RND_H) = data[1];
+                *GetVarPointer(VAR_MIRAGE_RND_H) = tMirageRndH;
                 Menu_EraseScreen();
                 DestroyTask(taskId);
                 UnlockPlayerFieldControls();
@@ -2021,11 +2042,14 @@ void Task_DebugMenuEditMirageIslandRandomNumber(u8 taskId)
                 DestroyTask(taskId);
                 UnlockPlayerFieldControls();
             }
-            else if (DebugMenu_AdjustValue(data + 1, 0, 0xFFFF, gMain.newAndRepeatedKeys) == TRUE)
-                DebugMenu_ShowMirageIslandRandomNumber(data[1]);
+            else if (DebugMenu_AdjustValue(&tMirageRndH, 0, 0xFFFF, gMain.newAndRepeatedKeys) == TRUE)
+                DebugMenu_ShowMirageIslandRandomNumber(tMirageRndH);
             break;
     }
 }
+
+#undef tState
+#undef tMirageRndH
 
 u8 DebugMenu_OpenMirageIslandRandomNumberEditor(void)
 {
@@ -2251,42 +2275,45 @@ void DebugMenu_PrintGameStat(u16 gameStat)
     Menu_PrintText(gDebugText_GameStatValue, 2, 15);
 }
 
+#define tState    data[0]
+#define tGameStat data[1]
+
 bool32 DebugMenu_HandleGameStatInput(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (tState)
     {
         case 0:
-            DebugMenu_PrintGameStat(data[1]);
-            data[0]++;
+            DebugMenu_PrintGameStat(tGameStat);
+            tState++;
             return FALSE;
         case 1:
             if (JOY_NEW(A_BUTTON))
             {
-                data[0]--;
+                tState--;
                 return TRUE;
             }
             if (JOY_NEW(B_BUTTON))
             {
-                data[0]++;
+                tState++;
                 return FALSE;
             }
             if (JOY_REPEAT(DPAD_UP))
             {
-                data[1]++;
-                if (data[1] == NUM_GAME_STATS)
-                    data[1] = 0;
+                tGameStat++;
+                if (tGameStat == NUM_GAME_STATS)
+                    tGameStat = 0;
             }
             else if (JOY_REPEAT(DPAD_DOWN))
             {
-                data[1]--;
-                if (data[1] < 0)
-                    data[1] = NUM_GAME_STATS - 1;
+                tGameStat--;
+                if (tGameStat < 0)
+                    tGameStat = NUM_GAME_STATS - 1;
             }
             else
                 return FALSE;
-            DebugMenu_PrintGameStat(data[1]);
+            DebugMenu_PrintGameStat(tGameStat);
             return FALSE;
         case 2:
             Menu_EraseScreen();
@@ -2306,7 +2333,7 @@ void Task_DebugMenuSetGameStatNearMax(u8 taskId)
 {
     if (DebugMenu_HandleGameStatInput(taskId))
     {
-        u8 gameStat = gTasks[taskId].data[1];
+        u8 gameStat = gTasks[taskId].tGameStat;
         if (gDebugGameStatInfo[gameStat].maxVal != 0)
         {
             SetGameStat(gameStat, gDebugGameStatInfo[gameStat].maxVal - 1);
@@ -2319,7 +2346,7 @@ void Task_DebugMenuClearGameStat(u8 taskId)
 {
     if (DebugMenu_HandleGameStatInput(taskId))
     {
-        u8 gameStat = gTasks[taskId].data[1];
+        u8 gameStat = gTasks[taskId].tGameStat;
         if (gDebugGameStatInfo[gameStat].maxVal != 0)
         {
             SetGameStat(gameStat, 0);
@@ -2327,6 +2354,9 @@ void Task_DebugMenuClearGameStat(u8 taskId)
         }
     }
 }
+
+#undef tState
+#undef tGameStat
 
 bool8 DebugMenu_OpenGameStatTask(TaskFunc taskFunc)
 {
@@ -2388,17 +2418,19 @@ void DebugMenu_BuildCellInfoText(void)
     StringExpandPlaceholders(gStringVar4, gDebugText_CellInfo);
 }
 
+#define tState data[0]
+
 void Task_DebugMenuShowCellInfo(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         case 0:
             Menu_DisplayDialogueFrame();
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
         case 1:
             Menu_PrintText(gStringVar4, 2, 15);
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
         case 2:
             if (JOY_NEW(A_BUTTON))
@@ -2410,6 +2442,8 @@ void Task_DebugMenuShowCellInfo(u8 taskId)
             break;
     }
 }
+
+#undef tState
 
 u8 DebugMenu_CellInfo(void)
 {
@@ -2457,13 +2491,16 @@ void DebugMenu_PrintBattleTowerStage(u16 stage)
     Menu_PrintText(gStringVar1, 9, 17);
 }
 
+#define tLevelMode data[0]
+#define tStage     data[1]
+
 void Task_DebugMenuInitBattleTowerStageEditor(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
-    data[0] = BATTLE_TOWER_LVL_50;
-    data[1] = gSaveBlock2.battleTower.curStreakChallengesNum[BATTLE_TOWER_LVL_50];
+    tLevelMode = BATTLE_TOWER_LVL_50;
+    tStage = gSaveBlock2.battleTower.curStreakChallengesNum[BATTLE_TOWER_LVL_50];
     DebugMenu_PrintBattleTowerStagePrompt();
-    DebugMenu_PrintBattleTowerLevelMode(data[0]);
+    DebugMenu_PrintBattleTowerLevelMode(tLevelMode);
     gTasks[taskId].func = Task_DebugMenuSelectBattleTowerLevel;
 }
 
@@ -2472,13 +2509,13 @@ void Task_DebugMenuSelectBattleTowerLevel(u8 taskId)
     s16 * data = gTasks[taskId].data;
     if (JOY_NEW(DPAD_UP | DPAD_DOWN))
     {
-        data[0] = data[0] == BATTLE_TOWER_LVL_50 ? BATTLE_TOWER_LVL_100 : BATTLE_TOWER_LVL_50;
-        DebugMenu_PrintBattleTowerLevelMode(data[0]);
+        tLevelMode = tLevelMode == BATTLE_TOWER_LVL_50 ? BATTLE_TOWER_LVL_100 : BATTLE_TOWER_LVL_50;
+        DebugMenu_PrintBattleTowerLevelMode(tLevelMode);
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        data[1] = gSaveBlock2.battleTower.curStreakChallengesNum[data[0]];
-        DebugMenu_PrintBattleTowerStage(data[1]);
+        tStage = gSaveBlock2.battleTower.curStreakChallengesNum[tLevelMode];
+        DebugMenu_PrintBattleTowerStage(tStage);
         gTasks[taskId].func = Task_DebugMenuEditBattleTowerStage;
     }
     else if (JOY_NEW(B_BUTTON))
@@ -2490,23 +2527,26 @@ void Task_DebugMenuSelectBattleTowerLevel(u8 taskId)
 void Task_DebugMenuEditBattleTowerStage(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
-    if (DebugMenu_AdjustValue(data + 1, 0, 2000, gMain.newAndRepeatedKeys) == TRUE)
+    if (DebugMenu_AdjustValue(&tStage, 0, 2000, gMain.newAndRepeatedKeys) == TRUE)
     {
-        DebugMenu_PrintBattleTowerStage(data[1]);
+        DebugMenu_PrintBattleTowerStage(tStage);
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        gSaveBlock2.battleTower.curStreakChallengesNum[data[0]] = data[1];
+        gSaveBlock2.battleTower.curStreakChallengesNum[tLevelMode] = tStage;
         PlaySE(SE_DING_DONG);
         gTasks[taskId].func = Task_DebugMenuCloseBattleTowerStageEditor;
     }
     else if (JOY_NEW(B_BUTTON))
     {
         DebugMenu_PrintBattleTowerStagePrompt();
-        DebugMenu_PrintBattleTowerLevelMode(data[0]);
+        DebugMenu_PrintBattleTowerLevelMode(tLevelMode);
         gTasks[taskId].func = Task_DebugMenuSelectBattleTowerLevel;
     }
 }
+
+#undef tLevelMode
+#undef tStage
 
 void Task_DebugMenuCloseBattleTowerStageEditor(u8 taskId)
 {
@@ -2583,15 +2623,18 @@ void DebugMenu_FillPokeblockCase(void)
     }
 }
 
+#define tState          data[0]
+#define tPokeblockGroup data[1]
+
 void Task_DebugMenuSelectPokeblockGroup(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
-    switch (data[0])
+    switch (tState)
     {
         case 0:
-            DebugMenu_ShowPokeblockGroup(data[1]);
-            data[0]++;
+            DebugMenu_ShowPokeblockGroup(tPokeblockGroup);
+            tState++;
             break;
         case 1:
             if (JOY_NEW(A_BUTTON))
@@ -2608,13 +2651,16 @@ void Task_DebugMenuSelectPokeblockGroup(u8 taskId)
                 DestroyTask(taskId);
                 UnlockPlayerFieldControls();
             }
-            else if (DebugMenu_AdjustValue(data + 1, 0, 4, gMain.newAndRepeatedKeys) == TRUE)
+            else if (DebugMenu_AdjustValue(&tPokeblockGroup, 0, 4, gMain.newAndRepeatedKeys) == TRUE)
             {
-                DebugMenu_ShowPokeblockGroup(data[1]);
+                DebugMenu_ShowPokeblockGroup(tPokeblockGroup);
             }
             break;
     }
 }
+
+#undef tState
+#undef tPokeblockGroup
 
 u8 DebugMenu_OpenPokeblockCaseTest()
 {
@@ -2761,21 +2807,26 @@ const struct DebugPlayTimeField gDebugPlayTimeFieldInfo[] = {
     {0, SECONDS_PER_MINUTE - 1, 9, 3}
 };
 
-void DebugMenu_DrawPlayTimeCursor(s16 * taskData)
+#define tSelection data[0]
+#define tHours     data[1]
+#define tMinutes   data[2]
+#define tSeconds   data[3]
+
+void DebugMenu_DrawPlayTimeCursor(s16 *data)
 {
     Menu_BlankWindowRect(2, 15, 22, 16);
-    Menu_PrintChar(CHAR_V, gDebugPlayTimeFieldInfo[*taskData].cursorX, 15);
+    Menu_PrintChar(CHAR_V, gDebugPlayTimeFieldInfo[tSelection].cursorX, 15);
 }
 
-void DebugMenu_DrawPlayTime(s16 * taskData)
+void DebugMenu_DrawPlayTime(s16 *data)
 {
-    ConvertIntToDecimalStringN(gStringVar1, taskData[1], STR_CONV_MODE_RIGHT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar1, tHours, STR_CONV_MODE_RIGHT_ALIGN, 3);
     Menu_PrintText(gStringVar1, 2, 17);
     Menu_PrintChar(CHAR_COLON, 5, 17);
-    ConvertIntToDecimalStringN(gStringVar1, taskData[2], STR_CONV_MODE_LEADING_ZEROS, 2);
+    ConvertIntToDecimalStringN(gStringVar1, tMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 6, 17);
     Menu_PrintChar(CHAR_COLON, 8, 17);
-    ConvertIntToDecimalStringN(gStringVar1, taskData[3], STR_CONV_MODE_LEADING_ZEROS, 2);
+    ConvertIntToDecimalStringN(gStringVar1, tSeconds, STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 9, 17);
 }
 
@@ -2783,10 +2834,10 @@ void Task_DebugMenuInitPlayTimeEditor(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
-    data[0] = 0;
-    data[1] = gSaveBlock2.playTimeHours;
-    data[2] = gSaveBlock2.playTimeMinutes;
-    data[3] = gSaveBlock2.playTimeSeconds;
+    tSelection = 0;
+    tHours = gSaveBlock2.playTimeHours;
+    tMinutes = gSaveBlock2.playTimeMinutes;
+    tSeconds = gSaveBlock2.playTimeSeconds;
 
     Menu_DisplayDialogueFrame();
     DebugMenu_DrawPlayTime(data);
@@ -2800,9 +2851,9 @@ void Task_DebugMenuEditPlayTime(u8 taskId)
 
     if (JOY_NEW(A_BUTTON))
     {
-        gSaveBlock2.playTimeHours = data[1];
-        gSaveBlock2.playTimeMinutes = data[2];
-        gSaveBlock2.playTimeSeconds = data[3];
+        gSaveBlock2.playTimeHours = tHours;
+        gSaveBlock2.playTimeMinutes = tMinutes;
+        gSaveBlock2.playTimeSeconds = tSeconds;
         PlaySE(SE_DING_DONG);
         gTasks[taskId].func = Task_DebugMenuClosePlayTimeEditor;
     }
@@ -2812,27 +2863,32 @@ void Task_DebugMenuEditPlayTime(u8 taskId)
     }
     else if (JOY_NEW(DPAD_LEFT))
     {
-        if ((u16)data[0] > 0)
+        if ((u16)tSelection > 0)
         {
-            data[0]--;
+            tSelection--;
             DebugMenu_DrawPlayTimeCursor(data);
         }
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        if ((u16)data[0] < (s32)ARRAY_COUNT(gDebugPlayTimeFieldInfo) - 1)
+        if ((u16)tSelection < (s32)ARRAY_COUNT(gDebugPlayTimeFieldInfo) - 1)
         {
-            data[0]++;
+            tSelection++;
             DebugMenu_DrawPlayTimeCursor(data);
         }
     }
     else
     {
-        const struct DebugPlayTimeField *field = gDebugPlayTimeFieldInfo + data[0];
+        const struct DebugPlayTimeField *field = gDebugPlayTimeFieldInfo + tSelection;
         if (DebugMenu_AdjustValue(data + field->taskDataIndex, field->minValue, field->maxValue, gMain.newAndRepeatedKeys) == TRUE)
             DebugMenu_DrawPlayTime(data);
     }
 }
+
+#undef tSelection
+#undef tHours
+#undef tMinutes
+#undef tSeconds
 
 void Task_DebugMenuClosePlayTimeEditor(u8 taskId)
 {
@@ -2855,9 +2911,11 @@ const u8 gDebugText_MurakawaPrompt[] = _("switch DISP mode");
 const u8 gDebugText_MurakawaPrompt[] = _("Set FLASH ERR");
 #endif
 
+#define tState data[0]
+
 void Task_DebugMenuMurakawa(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         case 0:
 #if (ENGLISH && REVISION == 0)
@@ -2866,12 +2924,12 @@ void Task_DebugMenuMurakawa(u8 taskId)
             gDebugForceFlashError = FALSE;
 #endif
             Menu_DisplayDialogueFrame();
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
         case 1:
             Menu_PrintText(gDebugText_MurakawaPrompt, 4, 15);
             DisplayYesNoMenu(20, 8, 1);
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
         case 2:
             switch (Menu_ProcessInputNoWrap_())
@@ -2903,6 +2961,8 @@ void Task_DebugMenuMurakawa(u8 taskId)
     }
 }
 
+#undef tState
+
 u8 DebugMenu_OpenMurakawa(void)
 {
     CloseMenu();
@@ -2927,17 +2987,19 @@ const u8 gDebugText_KiwaFontTest[] = _(
     "をんゃゅょアイウエオカキクケサシスルレロワ,");
 #endif
 
+#define tState data[0]
+
 void Task_DebugMenuShowKiwaFontTest(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
         case 0:
             Menu_DisplayDialogueFrame();
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
         case 1:
             MenuPrintMessage(gDebugText_KiwaFontTest, 2, 15);
-            gTasks[taskId].data[0]++;
+            gTasks[taskId].tState++;
             break;
         case 2:
             if (Menu_UpdateWindowText() && JOY_NEW(A_BUTTON))
@@ -2949,6 +3011,8 @@ void Task_DebugMenuShowKiwaFontTest(u8 taskId)
             break;
     }
 }
+
+#undef tState
 
 u8 DebugMenu_OpenKiwa(void)
 {

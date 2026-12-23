@@ -156,17 +156,19 @@ u8 DebugMenu_StartDmaTimingTest(void)
     return TRUE;
 }
 
+#define tState data[0]
+
 void Task_DebugDmaTimingTest(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u16 savedIme;
     s32 i;
 
-    switch (data[0])
+    switch (tState)
     {
     case 0:
         m4aSoundVSyncOff();
-        data[0]++;
+        tState++;
         break;
     case 1:
         savedIme = REG_IME;
@@ -188,7 +190,7 @@ void Task_DebugDmaTimingTest(u8 taskId)
         REG_IME = savedIme;
         sDmaTimingTestIterations = i;
         m4aSoundVSyncOn();
-        data[0]++;
+        tState++;
         break;
     case 2:
         PlaySE(SE_PIN);
@@ -196,7 +198,7 @@ void Task_DebugDmaTimingTest(u8 taskId)
         ConvertIntToDecimalStringN(gStringVar2, sDmaTimingTestTimerTicks, STR_CONV_MODE_RIGHT_ALIGN, 8);
         Menu_DisplayDialogueFrame();
         Menu_PrintText(gDebugText_ExecutionCountAndTime, 2, 15);
-        data[0]++;
+        tState++;
         break;
     case 3:
         if (JOY_NEW(A_BUTTON))
@@ -208,6 +210,8 @@ void Task_DebugDmaTimingTest(u8 taskId)
         break;
     }
 }
+
+#undef tState
 
 void Debug_StartDmaTimingTest(void)
 {
