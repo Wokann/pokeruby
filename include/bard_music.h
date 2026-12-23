@@ -7,8 +7,7 @@
 // The number of pitch tables there are for each pitch table size (see sPitchTables).
 #define NUM_BARD_PITCH_TABLES_PER_SIZE 5
 
-enum
-{
+enum {
     SOUND_STATE_START_OR_PLAY,
     SOUND_STATE_SET_BASE,
     SOUND_STATE_END = 0xFE,

@@ -5,8 +5,7 @@
 
 struct Sprite;
 
-enum
-{
+enum {
     FRAMEID_GENERAL_2x3,
     FRAMEID_MAIL,
     FRAMEID_INTERVIEW_SHOW_PERSON,
