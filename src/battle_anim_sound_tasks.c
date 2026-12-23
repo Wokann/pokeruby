@@ -137,13 +137,16 @@ void SoundTask_PlayCryWithMode(u8 taskId)
 {
     u16 species = SPECIES_NONE;
     s8 pan = BattleAnimAdjustPanning(SOUND_PAN_ATTACKER);
-
     if (IsContest())
     {
         if (gBattleAnimArgs[0] == ANIM_ATTACKER)
             species = gContestResources__moveAnim.species;
+    // Destroying the task twice (here and at end of function)
+    // results in an incorrect value for gAnimVisualTaskCount
+    #ifndef BUGFIX
         else
             DestroyAnimVisualTask(taskId);
+    #endif
     }
     else
     {
