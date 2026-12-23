@@ -2,21 +2,28 @@
 #include "graphics.h"
 #include "main.h"
 #include "menu_cursor.h"
-#include "text_window.h"
+#include "mon_markings.h"
 #include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
-#include "mon_markings.h"
+#include "text_window.h"
 
 #define ANIM_CURSOR (NUM_MON_MARKINGS * 2)
 #define ANIM_TEXT   (ANIM_CURSOR + 1)
+
 #define SELECTION_OK NUM_MON_MARKINGS
 #define SELECTION_CANCEL (SELECTION_OK + 1)
 
 #define MENU_TEXT_SPRITE_X_OFFSET LANG_VAL(32, 24, 24, 24, 24)
 
+static void CreateMonMarkingsMenuSprites(s16, s16, u16, u16);
+static void SpriteCB_Dummy(struct Sprite *);
+static void SpriteCB_Marking(struct Sprite *);
+static void SpriteCB_Cursor(struct Sprite *);
+static struct Sprite *CreateMarkingComboSprite(u16, u16, const u16 *, u16);
+
 static const u16 sMonMarkings_Pal[] = INCGFX_U16("graphics/interface/mon_markings.png", ".gbapal");
-static const ALIGNED(4) u8 sMonMarkings_Gfx[] = INCGFX_U8("graphics/interface/mon_markings.png", ".4bpp");
+static const ALIGNED(4) u8 sMonMarkings_Gfx[] = INCGFX_U8("graphics/interface/mon_markings.png", ".4bpp"); // Alignment needed for dma copy
 
 static const struct OamData sOamData_MenuWindow =
 {
@@ -35,6 +42,7 @@ static const struct OamData sOamData_MenuWindow =
     .affineParam = 0,
 };
 
+// Used for the markings and OK/Cancel text. The cursor uses separate outline sprites.
 static const struct OamData sOamData_8x8 =
 {
     .y = 0,
@@ -279,12 +287,6 @@ static const union AnimCmd *const sAnims_MarkingCombo[] =
 
 static EWRAM_DATA struct MonMarkingsMenu *sMenu = NULL;
 
-static void CreateMonMarkingsMenuSprites(s16, s16, u16, u16);
-static void SpriteCB_Dummy(struct Sprite *);
-static void SpriteCB_Marking(struct Sprite *);
-static void SpriteCB_Cursor(struct Sprite *);
-static struct Sprite *CreateMarkingComboSprite(u16, u16, const u16 *, u16);
-
 void InitMonMarkingsMenu(struct MonMarkingsMenu *ptr)
 {
     sMenu = ptr;
@@ -310,27 +312,24 @@ static bool8 BufferMenuFrameTiles(void)
     case 0:
         CpuFastCopy(sMenu->frameTiles, dest, TILE_SIZE_4BPP);
         for (i = 0; i < 6; i++)
-        {
             CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP, dest + TILE_SIZE_4BPP * (i + 1), TILE_SIZE_4BPP);
-        }
+
         CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 2, dest + TILE_SIZE_4BPP * 7, TILE_SIZE_4BPP);
         sMenu->tileLoadState++;
         break;
     default:
         CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 3, dest, TILE_SIZE_4BPP);
         for (i = 0; i < 6; i++)
-        {
             CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 4, dest + TILE_SIZE_4BPP * (i + 1), TILE_SIZE_4BPP);
-        }
+
         CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 5, dest + TILE_SIZE_4BPP * 7, TILE_SIZE_4BPP);
         sMenu->tileLoadState++;
         break;
     case 13:
         CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 6, dest, TILE_SIZE_4BPP);
         for (i = 0; i < 6; i++)
-        {
             CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 7, dest + TILE_SIZE_4BPP * (i + 1), TILE_SIZE_4BPP);
-        }
+
         CpuFastCopy(sMenu->frameTiles + TILE_SIZE_4BPP * 8, dest + TILE_SIZE_4BPP * 7, TILE_SIZE_4BPP);
         sMenu->tileLoadState++;
         return FALSE;
@@ -344,8 +343,7 @@ static bool8 BufferMenuFrameTiles(void)
 void BufferMonMarkingsMenuTiles(void)
 {
     BufferMenuWindowTiles();
-    while (BufferMenuFrameTiles())
-        ;
+    while (BufferMenuFrameTiles());
 }
 
 void OpenMonMarkingsMenu(u8 markings, s16 x, s16 y)
@@ -409,20 +407,16 @@ bool8 HandleMonMarkingsMenuInput(void)
 
     if (JOY_NEW(DPAD_UP))
     {
-        s8 pos;
         PlaySE(SE_SELECT);
-        pos = --sMenu->cursorPos;
-        if (pos < 0)
+        if (--sMenu->cursorPos < 0)
             sMenu->cursorPos = SELECTION_CANCEL;
         return TRUE;
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
-        s8 pos;
         PlaySE(SE_SELECT);
-        pos = ++sMenu->cursorPos;
-        if (pos > SELECTION_CANCEL)
+        if (++sMenu->cursorPos > SELECTION_CANCEL)
             sMenu->cursorPos = 0;
         return TRUE;
     }
@@ -478,19 +472,20 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
 
     struct SpriteTemplate template =
     {
-        baseTileTag,
-        basePaletteTag,
-        &sOamData_MenuWindow,
-        sAnims_MenuWindow,
-        NULL,
-        gDummySpriteAffineAnimTable,
-        SpriteCB_Dummy,
+        .tileTag = baseTileTag,
+        .paletteTag = basePaletteTag,
+        .oam = &sOamData_MenuWindow,
+        .anims = sAnims_MenuWindow,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCB_Dummy,
     };
 
     sMenu->spriteSheetLoadRequired = TRUE;
     AllocTilesForSpriteSheets(sheets);
     LoadSpritePalettes(palettes);
 
+    // Create window sprites
     for (i = 0; i < ARRAY_COUNT(sMenu->windowSprites); i++)
     {
         spriteId = CreateSprite(&template, x + 32, y + 32, 2);
@@ -505,15 +500,14 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
             return;
         }
     }
-
     sMenu->windowSprites[1]->y = y + 96;
 
+    // Create marking sprites
     template.tileTag++;
     template.paletteTag++;
     template.anims = sAnims_MenuSprite;
     template.callback = SpriteCB_Marking;
     template.oam = &sOamData_8x8;
-
     for (i = 0; i < NUM_MON_MARKINGS; i++)
     {
         spriteId = CreateSprite(&template, x + 32, y + 16 + 16 * i, 1);
@@ -529,10 +523,9 @@ static void CreateMonMarkingsMenuSprites(s16 x, s16 y, u16 baseTileTag, u16 base
         }
     }
 
+    // Create OK/Cancel text sprite
     template.callback = SpriteCallbackDummy;
-
     spriteId = CreateSprite(&template, 0, 0, 1);
-
     if (spriteId != MAX_SPRITES)
     {
         sMenu->textSprite = &gSprites[spriteId];
@@ -561,18 +554,19 @@ static void SpriteCB_Dummy(struct Sprite *sprite)
 static void SpriteCB_Marking(struct Sprite *sprite)
 {
     if (sMenu->markingsArray[sprite->sMarkingId])
-        StartSpriteAnim(sprite, 2 * sprite->sMarkingId + 1);
+        StartSpriteAnim(sprite, 2 * sprite->sMarkingId + 1); // Set marking 'on'
     else
-        StartSpriteAnim(sprite, 2 * sprite->sMarkingId);
+        StartSpriteAnim(sprite, 2 * sprite->sMarkingId); // Set marking 'off'
 }
 
 #undef sMarkingId
 
 static void SpriteCB_Cursor(struct Sprite *sprite)
 {
-    sprite->y = 16 * sMenu->cursorPos + sMenu->cursorBaseY;
+    sprite->y = (16 * sMenu->cursorPos) + sMenu->cursorBaseY;
 }
 
+// Creates a mon marking combination sprite with a spritesheet that holds every possible combination, used by the summary screen / Pokénav
 struct Sprite *CreateMonMarkingAllCombosSprite(u16 tileTag, u16 paletteTag, const u16 *palette)
 {
     if (!palette)
@@ -580,6 +574,7 @@ struct Sprite *CreateMonMarkingAllCombosSprite(u16 tileTag, u16 paletteTag, cons
     return CreateMarkingComboSprite(tileTag, paletteTag, palette, 1 << NUM_MON_MARKINGS);
 }
 
+// Creates a mon marking combination sprite with a spritesheet that holds only one combination, used for the currently selected PC mon
 struct Sprite *CreateMonMarkingComboSprite(u16 tileTag, u16 paletteTag, const u16 *palette)
 {
     if (!palette)
@@ -609,11 +604,12 @@ static struct Sprite *CreateMarkingComboSprite(u16 tileTag, u16 paletteTag, cons
 
     spriteId = CreateSprite(&template, 0, 0, 0);
     if (spriteId != MAX_SPRITES)
-        return  &gSprites[spriteId];
+        return &gSprites[spriteId];
     else
         return NULL;
 }
 
+// Update what combination is shown, used for sprites created with CreateMonMarkingComboSprite
 void UpdateMonMarkingTiles(u8 markings, void *dest)
 {
     DmaCopy16Defvars(3, sMonMarkings_Gfx + markings * (TILE_SIZE_4BPP * 4), dest, (TILE_SIZE_4BPP * 4));
