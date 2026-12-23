@@ -98,7 +98,6 @@ extern void HandleInputChooseAction(void);
 #endif
 
 extern const u8 gText_DebugFlyingMonHeight[];
-extern const struct MonCoords gCastformFrontSpriteCoords[];
 extern const u8 gText_DebugFlyingMonLoadConfirm[];
 extern const u8 gText_DebugFlyingMonSaveConfirm[];
 extern u8 sUnusedBattlersArray[];
@@ -3164,6 +3163,8 @@ void SpriteCB_Flicker(struct Sprite *sprite)
 
 #undef sNumFlickers
 #undef sDelay
+
+extern const struct MonCoords gCastformFrontSpriteCoords[];
 
 void SpriteCB_FaintOpponentMon(struct Sprite *sprite)
 {
