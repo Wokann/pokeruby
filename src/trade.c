@@ -369,173 +369,173 @@ static void CB2_CreateTradeMenu(void)
 
     switch (gMain.state)
     {
-        case  0:
-            gTradeMenu = &eTradeSharedMem.tradeMenu;
-            InitTradeMenuActionQueue();
-            ResetSpriteData();
-            FreeAllSpritePalettes();
-            ResetTasks();
-            InitTradeTilemapBuffer(&gTradeMenu->tilemapState, BG_SCREEN_ADDR(5));
-            SetVBlankCallback(VBlankCB_TradeMenu);
-            InitMenuWindow(&gMenuTextWindowTemplate);
-            Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
-            Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
-            gTradeMenu->textWindowBaseTileNum = TextWindow_SetBaseTileNum(20);
-            TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
-            Menu_EraseScreen();
-            LoadMonIconPalettes();
-            gTradeMenu->bufferPartyState = 0;
-            gTradeMenu->callbackId = CB_MAIN_MENU;
-            gTradeMenu->menuCursorPosition = 0;
-            gTradeMenu->drawSelectedMonState[TRADE_PLAYER] = 0;
-            gTradeMenu->drawSelectedMonState[TRADE_PARTNER] = 0;
-            gTradeMenu->playerConfirmStatus = STATUS_NONE;
-            gTradeMenu->partnerConfirmStatus = STATUS_NONE;
+    case  0:
+        gTradeMenu = &eTradeSharedMem.tradeMenu;
+        InitTradeMenuActionQueue();
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        ResetTasks();
+        InitTradeTilemapBuffer(&gTradeMenu->tilemapState, BG_SCREEN_ADDR(5));
+        SetVBlankCallback(VBlankCB_TradeMenu);
+        InitMenuWindow(&gMenuTextWindowTemplate);
+        Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+        Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
+        gTradeMenu->textWindowBaseTileNum = TextWindow_SetBaseTileNum(20);
+        TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
+        Menu_EraseScreen();
+        LoadMonIconPalettes();
+        gTradeMenu->bufferPartyState = 0;
+        gTradeMenu->callbackId = CB_MAIN_MENU;
+        gTradeMenu->menuCursorPosition = 0;
+        gTradeMenu->drawSelectedMonState[TRADE_PLAYER] = 0;
+        gTradeMenu->drawSelectedMonState[TRADE_PARTNER] = 0;
+        gTradeMenu->playerConfirmStatus = STATUS_NONE;
+        gTradeMenu->partnerConfirmStatus = STATUS_NONE;
+        gTradeMenu->timer = 0;
+        gUnknown_03000508[0] = 0;
+        gMain.state ++;
+        PrintTradeMessage(MSG_STANDBY);
+        CpuFill16(0, eTradeSharedMem.tileBuffers, sizeof(eTradeSharedMem.tileBuffers));
+        for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
+            sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
+        break;
+    case  1:
+        gLinkType = LINKTYPE_TRADE_CONNECTING;
+        OpenLink();
+        for (i = 0; i < PARTY_SIZE; i ++)
+            CreateMon(&gEnemyParty[i], SPECIES_NONE, 0, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        gMain.state ++;
+        gTradeMenu->timer = 0;
+        CreateTask(Task_WaitForLinkPlayerConnection, 1);
+        break;
+    case  2:
+        gTradeMenu->timer ++;
+        if (gTradeMenu->timer > 11)
+        {
             gTradeMenu->timer = 0;
-            gUnknown_03000508[0] = 0;
             gMain.state ++;
-            PrintTradeMessage(MSG_STANDBY);
-            CpuFill16(0, eTradeSharedMem.tileBuffers, sizeof(eTradeSharedMem.tileBuffers));
-            for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
-                sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
-            break;
-        case  1:
-            gLinkType = LINKTYPE_TRADE_CONNECTING;
-            OpenLink();
-            for (i = 0; i < PARTY_SIZE; i ++)
-                CreateMon(&gEnemyParty[i], SPECIES_NONE, 0, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
-            gMain.state ++;
-            gTradeMenu->timer = 0;
-            CreateTask(Task_WaitForLinkPlayerConnection, 1);
-            break;
-        case  2:
-            gTradeMenu->timer ++;
-            if (gTradeMenu->timer > 11)
+        }
+        break;
+    case  3:
+        if (GetLinkPlayerCount_2() >= GetSavedPlayerCount())
+        {
+            if (IsLinkMaster())
             {
-                gTradeMenu->timer = 0;
-                gMain.state ++;
-            }
-            break;
-        case  3:
-            if (GetLinkPlayerCount_2() >= GetSavedPlayerCount())
-            {
-                if (IsLinkMaster())
+                if (++gTradeMenu->timer > 30)
                 {
-                    if (++gTradeMenu->timer > 30)
-                    {
-                        CheckShouldAdvanceLinkState();
-                        gMain.state ++;
-                    }
-                }
-                else
+                    CheckShouldAdvanceLinkState();
                     gMain.state ++;
+                }
             }
-            break;
-        case  4:
-            if (gReceivedRemoteLinkPlayers == TRUE && IsLinkPlayerDataExchangeComplete() == TRUE)
-            {
-                CalculatePlayerPartyCount();
+            else
                 gMain.state ++;
-            }
-            break;
-        case  5:
-            if (BufferTradeParties())
-            {
-                SaveTradeGiftRibbons();
-                gMain.state ++;
-            }
-            break;
-        case  6:
-            CalculateEnemyPartyCount();
-            Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, 0, 0, 29, 19);
-            REG_DISPCNT = 0;
-            gTradeMenu->partyCounts[TRADE_PLAYER] = gPlayerPartyCount;
-            gTradeMenu->partyCounts[TRADE_PARTNER] = gEnemyPartyCount;
-            for (i = 0; i < gTradeMenu->partyCounts[TRADE_PLAYER]; i ++)
-                gTradeMenu->partySpriteIds[TRADE_PLAYER][i] = CreateMonIcon(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG), SpriteCB_MonIcon, sTradeMonSpriteCoords[i][0] * 8 + 14, sTradeMonSpriteCoords[i][1] * 8 - 12, TRUE, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
-            for (i = 0; i < gTradeMenu->partyCounts[TRADE_PARTNER]; i ++)
-                gTradeMenu->partySpriteIds[TRADE_PARTNER][i] = CreateMonIcon(GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG, NULL), SpriteCB_MonIcon, sTradeMonSpriteCoords[PARTY_SIZE + i][0] * 8 + 14, sTradeMonSpriteCoords[PARTY_SIZE + i][1] * 8 - 12, TRUE, GetMonData(&gEnemyParty[i], MON_DATA_PERSONALITY));
-            DummyTradeSetupMessage(2, 0);
+        }
+        break;
+    case  4:
+        if (gReceivedRemoteLinkPlayers == TRUE && IsLinkPlayerDataExchangeComplete() == TRUE)
+        {
+            CalculatePlayerPartyCount();
             gMain.state ++;
-            break;
-        case  7:
-            LoadHeldItemIcons();
-            DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 0);
+        }
+        break;
+    case  5:
+        if (BufferTradeParties())
+        {
+            SaveTradeGiftRibbons();
             gMain.state ++;
-            break;
-        case  8:
-            DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 1);
+        }
+        break;
+    case  6:
+        CalculateEnemyPartyCount();
+        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, 0, 0, 29, 19);
+        REG_DISPCNT = 0;
+        gTradeMenu->partyCounts[TRADE_PLAYER] = gPlayerPartyCount;
+        gTradeMenu->partyCounts[TRADE_PARTNER] = gEnemyPartyCount;
+        for (i = 0; i < gTradeMenu->partyCounts[TRADE_PLAYER]; i ++)
+            gTradeMenu->partySpriteIds[TRADE_PLAYER][i] = CreateMonIcon(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG), SpriteCB_MonIcon, sTradeMonSpriteCoords[i][0] * 8 + 14, sTradeMonSpriteCoords[i][1] * 8 - 12, TRUE, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
+        for (i = 0; i < gTradeMenu->partyCounts[TRADE_PARTNER]; i ++)
+            gTradeMenu->partySpriteIds[TRADE_PARTNER][i] = CreateMonIcon(GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG, NULL), SpriteCB_MonIcon, sTradeMonSpriteCoords[PARTY_SIZE + i][0] * 8 + 14, sTradeMonSpriteCoords[PARTY_SIZE + i][1] * 8 - 12, TRUE, GetMonData(&gEnemyParty[i], MON_DATA_PERSONALITY));
+        DummyTradeSetupMessage(2, 0);
+        gMain.state ++;
+        break;
+    case  7:
+        LoadHeldItemIcons();
+        DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 0);
+        gMain.state ++;
+        break;
+    case  8:
+        DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 1);
+        gMain.state ++;
+        break;
+    case  9:
+        BufferTradeMenuText();
+        gMain.state ++;
+        gTradeMenu->timer = 0;
+        break;
+    case 10:
+        DummyTradeSetupMessage(4, 0);
+        if (LoadUISpriteGfx())
             gMain.state ++;
-            break;
-        case  9:
-            BufferTradeMenuText();
-            gMain.state ++;
-            gTradeMenu->timer = 0;
-            break;
-        case 10:
-            DummyTradeSetupMessage(4, 0);
-            if (LoadUISpriteGfx())
-                gMain.state ++;
-            break;
-        case 11:
-            CreateTradeMenuNameSprites();
-            gMain.state ++;
-            break;
-        case 12:
-            CreateTradeMenuActionTextSprites();
-            gTradeMenu->cursorSpriteId = CreateSprite(&sSpriteTemplate_Cursor, sTradeMonSpriteCoords[0][0] * 8 + 32, sTradeMonSpriteCoords[0][1] * 8, 2);
-            gTradeMenu->cursorPosition = 0;
-            gMain.state ++;
-            DummyTradeSetupMessage(6, 0);
-            break;
-        case 13:
-            ComputePartyTradeableFlags(TRADE_PLAYER);
-            PrintPartyNicknames(TRADE_PLAYER);
-            gTradeMenu->bg2hofs = 0;
-            gTradeMenu->bg3hofs = 0;
-            SetActiveMenuOptions();
-            gMain.state ++;
-            DummyTradeSetupMessage(7, 0);
-            PlayBGM(MUS_SCHOOL);
-            break;
-        case 14:
-            ComputePartyTradeableFlags(TRADE_PARTNER);
-            PrintPartyNicknames(TRADE_PARTNER);
-            gMain.state ++;
-            // fallthrough
-        case 15:
-            LoadTradeBgGfx(0);
-            gMain.state ++;
-            break;
-        case 16:
-            LoadTradeBgGfx(1);
-            gMain.state ++;
-            break;
-        case 17:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            gMain.state ++;
-            break;
-        case 18:
-            REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
-            gMain.state ++;
-            break;
-        case 19:
-            ComputePartyHPBarLevels(TRADE_PLAYER);
-            gMain.state ++;
-            break;
-        case 20:
-            ComputePartyHPBarLevels(TRADE_PARTNER);
-            SetTradePartyHPBarSprites();
-            gMain.state ++;
-            break;
-        case 21:
-            if (!gPaletteFade.active)
-            {
-                gMain.callback1 = CB1_UpdateLink;
-                SetMainCallback2(CB2_TradeMenu);
-                gUnknown_03000508[0] = 0;
-            }
-            break;
+        break;
+    case 11:
+        CreateTradeMenuNameSprites();
+        gMain.state ++;
+        break;
+    case 12:
+        CreateTradeMenuActionTextSprites();
+        gTradeMenu->cursorSpriteId = CreateSprite(&sSpriteTemplate_Cursor, sTradeMonSpriteCoords[0][0] * 8 + 32, sTradeMonSpriteCoords[0][1] * 8, 2);
+        gTradeMenu->cursorPosition = 0;
+        gMain.state ++;
+        DummyTradeSetupMessage(6, 0);
+        break;
+    case 13:
+        ComputePartyTradeableFlags(TRADE_PLAYER);
+        PrintPartyNicknames(TRADE_PLAYER);
+        gTradeMenu->bg2hofs = 0;
+        gTradeMenu->bg3hofs = 0;
+        SetActiveMenuOptions();
+        gMain.state ++;
+        DummyTradeSetupMessage(7, 0);
+        PlayBGM(MUS_SCHOOL);
+        break;
+    case 14:
+        ComputePartyTradeableFlags(TRADE_PARTNER);
+        PrintPartyNicknames(TRADE_PARTNER);
+        gMain.state ++;
+        // fallthrough
+    case 15:
+        LoadTradeBgGfx(0);
+        gMain.state ++;
+        break;
+    case 16:
+        LoadTradeBgGfx(1);
+        gMain.state ++;
+        break;
+    case 17:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gMain.state ++;
+        break;
+    case 18:
+        REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
+        gMain.state ++;
+        break;
+    case 19:
+        ComputePartyHPBarLevels(TRADE_PLAYER);
+        gMain.state ++;
+        break;
+    case 20:
+        ComputePartyHPBarLevels(TRADE_PARTNER);
+        SetTradePartyHPBarSprites();
+        gMain.state ++;
+        break;
+    case 21:
+        if (!gPaletteFade.active)
+        {
+            gMain.callback1 = CB1_UpdateLink;
+            SetMainCallback2(CB2_TradeMenu);
+            gUnknown_03000508[0] = 0;
+        }
+        break;
     }
     RunTasks();
     AnimateSprites();
@@ -550,134 +550,134 @@ static void CB2_ReturnToTradeMenu(void)
 
     switch (gMain.state)
     {
-        case  0:
-            gTradeMenu = &eTradeSharedMem.tradeMenu;
-            ResetSpriteData();
-            FreeAllSpritePalettes();
-            ResetTasks();
-            InitTradeTilemapBuffer(&gTradeMenu->tilemapState, BG_SCREEN_ADDR(5));
-            SetVBlankCallback(VBlankCB_TradeMenu);
-            InitMenuWindow(&gMenuTextWindowTemplate);
-            Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
-            Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
-            gTradeMenu->textWindowBaseTileNum = TextWindow_SetBaseTileNum(20);
-            TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
-            Menu_EraseScreen();
-            LoadMonIconPalettes();
-            gTradeMenu->bufferPartyState = 0;
-            gTradeMenu->callbackId = CB_MAIN_MENU;
-            gTradeMenu->menuCursorPosition = 0;
-            gTradeMenu->drawSelectedMonState[TRADE_PLAYER] = 0;
-            gTradeMenu->drawSelectedMonState[TRADE_PARTNER] = 0;
-            gTradeMenu->playerConfirmStatus = STATUS_NONE;
-            gTradeMenu->partnerConfirmStatus = STATUS_NONE;
-            gTradeMenu->timer = 0;
+    case  0:
+        gTradeMenu = &eTradeSharedMem.tradeMenu;
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        ResetTasks();
+        InitTradeTilemapBuffer(&gTradeMenu->tilemapState, BG_SCREEN_ADDR(5));
+        SetVBlankCallback(VBlankCB_TradeMenu);
+        InitMenuWindow(&gMenuTextWindowTemplate);
+        Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+        Text_InitWindowWithTemplate(&gTradeMenu->window, &gTradeAndHatchMessageWindowTemplate);
+        gTradeMenu->textWindowBaseTileNum = TextWindow_SetBaseTileNum(20);
+        TextWindow_LoadStdFrameGraphics(&gTradeMenu->window);
+        Menu_EraseScreen();
+        LoadMonIconPalettes();
+        gTradeMenu->bufferPartyState = 0;
+        gTradeMenu->callbackId = CB_MAIN_MENU;
+        gTradeMenu->menuCursorPosition = 0;
+        gTradeMenu->drawSelectedMonState[TRADE_PLAYER] = 0;
+        gTradeMenu->drawSelectedMonState[TRADE_PARTNER] = 0;
+        gTradeMenu->playerConfirmStatus = STATUS_NONE;
+        gTradeMenu->partnerConfirmStatus = STATUS_NONE;
+        gTradeMenu->timer = 0;
+        gUnknown_03000508[0] = 0;
+        gMain.state ++;
+        for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
+            sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
+        break;
+    case  1:
+        gMain.state ++;
+        gTradeMenu->timer = 0;
+        break;
+    case  2:
+        gMain.state ++;
+        break;
+    case  3:
+        gMain.state ++;
+        break;
+    case  4:
+        CalculatePlayerPartyCount();
+        gMain.state ++;
+        break;
+    case  5:
+        gMain.state ++;
+        break;
+    case  6:
+        CalculateEnemyPartyCount();
+        REG_DISPCNT = 0;
+        gTradeMenu->partyCounts[TRADE_PLAYER] = gPlayerPartyCount;
+        gTradeMenu->partyCounts[TRADE_PARTNER] = gEnemyPartyCount;
+        PrintPartyNicknames(TRADE_PLAYER);
+        PrintPartyNicknames(TRADE_PARTNER);
+        for (i = 0; i < gTradeMenu->partyCounts[TRADE_PLAYER]; i ++)
+            gTradeMenu->partySpriteIds[TRADE_PLAYER][i] = CreateMonIcon(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL), SpriteCB_MonIcon, sTradeMonSpriteCoords[i][0] * 8 + 14, sTradeMonSpriteCoords[i][1] * 8 - 12, TRUE, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
+        for (i = 0; i < gTradeMenu->partyCounts[TRADE_PARTNER]; i ++)
+            gTradeMenu->partySpriteIds[TRADE_PARTNER][i] = CreateMonIcon(GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG, NULL), SpriteCB_MonIcon, sTradeMonSpriteCoords[PARTY_SIZE + i][0] * 8 + 14, sTradeMonSpriteCoords[PARTY_SIZE + i][1] * 8 - 12, TRUE, GetMonData(&gEnemyParty[i], MON_DATA_PERSONALITY));
+        DummyTradeSetupMessage(2, 0);
+        gMain.state ++;
+        break;
+    case  7:
+        LoadHeldItemIcons();
+        DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 0);
+        gMain.state ++;
+        break;
+    case  8:
+        DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 1);
+        gMain.state ++;
+        break;
+    case  9:
+        BufferTradeMenuText();
+        gMain.state ++;
+        gTradeMenu->timer = 0;
+        break;
+    case 10:
+        DummyTradeSetupMessage(4, 0);
+        if (LoadUISpriteGfx())
+        {
+            gMain.state ++;
+        }
+        break;
+    case 11:
+        CreateTradeMenuNameSprites();
+        gMain.state ++;
+        break;
+    case 12:
+        CreateTradeMenuActionTextSprites();
+        summaryCursorState = &eTradeSharedMem.summaryCursor;
+        if (gTradeMenu->cursorPosition < 6)
+            gTradeMenu->cursorPosition = summaryCursorState->curMonIndex;
+        else
+            gTradeMenu->cursorPosition = summaryCursorState->curMonIndex + PARTY_SIZE;
+        gTradeMenu->cursorSpriteId = CreateSprite(&sSpriteTemplate_Cursor, sTradeMonSpriteCoords[gTradeMenu->cursorPosition][0] * 8 + 32, sTradeMonSpriteCoords[gTradeMenu->cursorPosition][1] * 8, 2);
+        gMain.state = 15;
+        DummyTradeSetupMessage(6, 0);
+        break;
+    case 15:
+        LoadTradeBgGfx(0);
+        gMain.state ++;
+        break;
+    case 16:
+        LoadTradeBgGfx(1);
+        gTradeMenu->bg2hofs = 0;
+        gTradeMenu->bg3hofs = 0;
+        SetActiveMenuOptions();
+        DummyTradeSetupMessage(7, 0);
+        gMain.state ++;
+        break;
+    case 17:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gMain.state ++;
+        break;
+    case 18:
+        REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
+        gMain.state ++;
+        break;
+    case 19:
+        gMain.state ++;
+        break;
+    case 20:
+        SetTradePartyHPBarSprites();
+        gMain.state ++;
+        break;
+    case 21:
+        if (!gPaletteFade.active)
+        {
+            SetMainCallback2(CB2_TradeMenu);
             gUnknown_03000508[0] = 0;
-            gMain.state ++;
-            for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
-                sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
-            break;
-        case  1:
-            gMain.state ++;
-            gTradeMenu->timer = 0;
-            break;
-        case  2:
-            gMain.state ++;
-            break;
-        case  3:
-            gMain.state ++;
-            break;
-        case  4:
-            CalculatePlayerPartyCount();
-            gMain.state ++;
-            break;
-        case  5:
-            gMain.state ++;
-            break;
-        case  6:
-            CalculateEnemyPartyCount();
-            REG_DISPCNT = 0;
-            gTradeMenu->partyCounts[TRADE_PLAYER] = gPlayerPartyCount;
-            gTradeMenu->partyCounts[TRADE_PARTNER] = gEnemyPartyCount;
-            PrintPartyNicknames(TRADE_PLAYER);
-            PrintPartyNicknames(TRADE_PARTNER);
-            for (i = 0; i < gTradeMenu->partyCounts[TRADE_PLAYER]; i ++)
-                gTradeMenu->partySpriteIds[TRADE_PLAYER][i] = CreateMonIcon(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG, NULL), SpriteCB_MonIcon, sTradeMonSpriteCoords[i][0] * 8 + 14, sTradeMonSpriteCoords[i][1] * 8 - 12, TRUE, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
-            for (i = 0; i < gTradeMenu->partyCounts[TRADE_PARTNER]; i ++)
-                gTradeMenu->partySpriteIds[TRADE_PARTNER][i] = CreateMonIcon(GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG, NULL), SpriteCB_MonIcon, sTradeMonSpriteCoords[PARTY_SIZE + i][0] * 8 + 14, sTradeMonSpriteCoords[PARTY_SIZE + i][1] * 8 - 12, TRUE, GetMonData(&gEnemyParty[i], MON_DATA_PERSONALITY));
-            DummyTradeSetupMessage(2, 0);
-            gMain.state ++;
-            break;
-        case  7:
-            LoadHeldItemIcons();
-            DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 0);
-            gMain.state ++;
-            break;
-        case  8:
-            DrawHeldItemIconsForTrade(&gTradeMenu->partyCounts[TRADE_PLAYER], gTradeMenu->partySpriteIds[TRADE_PLAYER], 1);
-            gMain.state ++;
-            break;
-        case  9:
-            BufferTradeMenuText();
-            gMain.state ++;
-            gTradeMenu->timer = 0;
-            break;
-        case 10:
-            DummyTradeSetupMessage(4, 0);
-            if (LoadUISpriteGfx())
-            {
-                gMain.state ++;
-            }
-            break;
-        case 11:
-            CreateTradeMenuNameSprites();
-            gMain.state ++;
-            break;
-        case 12:
-            CreateTradeMenuActionTextSprites();
-            summaryCursorState = &eTradeSharedMem.summaryCursor;
-            if (gTradeMenu->cursorPosition < 6)
-                gTradeMenu->cursorPosition = summaryCursorState->curMonIndex;
-            else
-                gTradeMenu->cursorPosition = summaryCursorState->curMonIndex + PARTY_SIZE;
-            gTradeMenu->cursorSpriteId = CreateSprite(&sSpriteTemplate_Cursor, sTradeMonSpriteCoords[gTradeMenu->cursorPosition][0] * 8 + 32, sTradeMonSpriteCoords[gTradeMenu->cursorPosition][1] * 8, 2);
-            gMain.state = 15;
-            DummyTradeSetupMessage(6, 0);
-            break;
-        case 15:
-            LoadTradeBgGfx(0);
-            gMain.state ++;
-            break;
-        case 16:
-            LoadTradeBgGfx(1);
-            gTradeMenu->bg2hofs = 0;
-            gTradeMenu->bg3hofs = 0;
-            SetActiveMenuOptions();
-            DummyTradeSetupMessage(7, 0);
-            gMain.state ++;
-            break;
-        case 17:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            gMain.state ++;
-            break;
-        case 18:
-            REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
-            gMain.state ++;
-            break;
-        case 19:
-            gMain.state ++;
-            break;
-        case 20:
-            SetTradePartyHPBarSprites();
-            gMain.state ++;
-            break;
-        case 21:
-            if (!gPaletteFade.active)
-            {
-                SetMainCallback2(CB2_TradeMenu);
-                gUnknown_03000508[0] = 0;
-            }
-            break;
+        }
+        break;
     }
 
     RunTasks();
@@ -743,35 +743,35 @@ static void LoadTradeBgGfx(u8 state)
 
     switch (state)
     {
-        case 0:
-            for (i = 0; i < (int)(3 * PLTT_SIZE_4BPP / sizeof(u16)); i ++)
-            {
-                gPlttBufferUnfaded[i] = *(gTradeMenu_Pal + i);
-                gPlttBufferFaded[i] = *(gTradeMenu_Pal + i);
-            }
-            DmaCopyLarge16(3, gTradeMenu_Gfx, (void *)BG_VRAM, 0x1280, 0x1000);
-            for (i = 0; i < (int)ARRAY_COUNT(gTradeMenu->tilemapState.tilemapBuffer); i ++)
-                gTradeMenu->tilemapState.tilemapBuffer[i] = gTradeMenu_Tilemap[i];
-            DmaCopy16Defvars(3, sTradeStripesBG2Tilemap, BG_SCREEN_ADDR(6), BG_SCREEN_SIZE);
-            break;
-        case 1:
-            DmaCopy16Defvars(3, sTradeStripesBG3Tilemap, BG_SCREEN_ADDR(7), BG_SCREEN_SIZE);
-            PrintPartyLevelsAndGenders(TRADE_PLAYER);
-            PrintPartyLevelsAndGenders(TRADE_PARTNER);
-            MarkTradeTilemapForUpload(&gTradeMenu->tilemapState);
-            REG_BG0CNT &= ~0x03; // BGCNT_PRIORITY(0)
-            REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(5);
-            REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(6);
-            REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_SCREENBASE(7);
-            REG_BG0HOFS = 0;
-            REG_BG1HOFS = 0;
-            REG_BG2HOFS = 0;
-            REG_BG3HOFS = 0;
-            REG_BG0VOFS = 0;
-            REG_BG1VOFS = 0;
-            REG_BG2VOFS = 0;
-            REG_BG3VOFS = 0;
-            break;
+    case 0:
+        for (i = 0; i < (int)(3 * PLTT_SIZE_4BPP / sizeof(u16)); i ++)
+        {
+            gPlttBufferUnfaded[i] = *(gTradeMenu_Pal + i);
+            gPlttBufferFaded[i] = *(gTradeMenu_Pal + i);
+        }
+        DmaCopyLarge16(3, gTradeMenu_Gfx, (void *)BG_VRAM, 0x1280, 0x1000);
+        for (i = 0; i < (int)ARRAY_COUNT(gTradeMenu->tilemapState.tilemapBuffer); i ++)
+            gTradeMenu->tilemapState.tilemapBuffer[i] = gTradeMenu_Tilemap[i];
+        DmaCopy16Defvars(3, sTradeStripesBG2Tilemap, BG_SCREEN_ADDR(6), BG_SCREEN_SIZE);
+        break;
+    case 1:
+        DmaCopy16Defvars(3, sTradeStripesBG3Tilemap, BG_SCREEN_ADDR(7), BG_SCREEN_SIZE);
+        PrintPartyLevelsAndGenders(TRADE_PLAYER);
+        PrintPartyLevelsAndGenders(TRADE_PARTNER);
+        MarkTradeTilemapForUpload(&gTradeMenu->tilemapState);
+        REG_BG0CNT &= ~0x03; // BGCNT_PRIORITY(0)
+        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(5);
+        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(6);
+        REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_SCREENBASE(7);
+        REG_BG0HOFS = 0;
+        REG_BG1HOFS = 0;
+        REG_BG2HOFS = 0;
+        REG_BG3HOFS = 0;
+        REG_BG0VOFS = 0;
+        REG_BG1VOFS = 0;
+        REG_BG2VOFS = 0;
+        REG_BG3VOFS = 0;
+        break;
     }
 }
 
@@ -835,129 +835,129 @@ static bool8 BufferTradeParties(void)
     SetLinkDebugValues(gTradeMenu->bufferPartyState / 100, gTradeMenu->bufferPartyState % 100);
     switch (gTradeMenu->bufferPartyState)
     {
-        case  0:
-            Trade_Memcpy(gBlockSendBuffer, &gPlayerParty[0], 2 * sizeof(struct Pokemon));
-            gTradeMenu->bufferPartyState ++;
-            break;
-        case  1:
-            if (IsLinkTaskFinished())
+    case  0:
+        Trade_Memcpy(gBlockSendBuffer, &gPlayerParty[0], 2 * sizeof(struct Pokemon));
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case  1:
+        if (IsLinkTaskFinished())
+        {
+            if (GetBlockReceivedStatus() == 0)
             {
-                if (GetBlockReceivedStatus() == 0)
-                {
-                    gTradeMenu->bufferPartyState ++;
-                }
-                else
-                {
-                    ResetBlockReceivedFlags();
-                    gTradeMenu->bufferPartyState ++;
-                }
+                gTradeMenu->bufferPartyState ++;
             }
-            break;
-        case  2:
-            if (id == 0)
+            else
             {
-                SendBlockRequest(BLOCK_REQ_SIZE_200);
-            }
-            gTradeMenu->bufferPartyState ++;
-            break;
-        case  3:
-            if (GetBlockReceivedStatus() == 3)
-            {
-                Trade_Memcpy(&gEnemyParty[0], gBlockRecvBuffer[id ^ 1], 2 * sizeof(struct Pokemon));
                 ResetBlockReceivedFlags();
                 gTradeMenu->bufferPartyState ++;
             }
-            break;
-        case  4:
-            Trade_Memcpy(gBlockSendBuffer, &gPlayerParty[2], 2 * sizeof(struct Pokemon));
+        }
+        break;
+    case  2:
+        if (id == 0)
+        {
+            SendBlockRequest(BLOCK_REQ_SIZE_200);
+        }
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case  3:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            Trade_Memcpy(&gEnemyParty[0], gBlockRecvBuffer[id ^ 1], 2 * sizeof(struct Pokemon));
+            ResetBlockReceivedFlags();
             gTradeMenu->bufferPartyState ++;
-            break;
-        case  5:
-            if (id == 0)
-            {
-                SendBlockRequest(BLOCK_REQ_SIZE_200);
-            }
+        }
+        break;
+    case  4:
+        Trade_Memcpy(gBlockSendBuffer, &gPlayerParty[2], 2 * sizeof(struct Pokemon));
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case  5:
+        if (id == 0)
+        {
+            SendBlockRequest(BLOCK_REQ_SIZE_200);
+        }
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case  6:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            Trade_Memcpy(&gEnemyParty[2], gBlockRecvBuffer[id ^ 1],  2 * sizeof(struct Pokemon));
+            ResetBlockReceivedFlags();
             gTradeMenu->bufferPartyState ++;
-            break;
-        case  6:
-            if (GetBlockReceivedStatus() == 3)
-            {
-                Trade_Memcpy(&gEnemyParty[2], gBlockRecvBuffer[id ^ 1],  2 * sizeof(struct Pokemon));
-                ResetBlockReceivedFlags();
-                gTradeMenu->bufferPartyState ++;
-            }
-            break;
-        case  7:
-            Trade_Memcpy(gBlockSendBuffer, &gPlayerParty[4], 2 * sizeof(struct Pokemon));
+        }
+        break;
+    case  7:
+        Trade_Memcpy(gBlockSendBuffer, &gPlayerParty[4], 2 * sizeof(struct Pokemon));
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case  8:
+        if (id == 0)
+        {
+            SendBlockRequest(BLOCK_REQ_SIZE_200);
+        }
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case  9:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            Trade_Memcpy(&gEnemyParty[4], gBlockRecvBuffer[id ^ 1], 2 * sizeof(struct Pokemon));
+            ResetBlockReceivedFlags();
             gTradeMenu->bufferPartyState ++;
-            break;
-        case  8:
-            if (id == 0)
-            {
-                SendBlockRequest(BLOCK_REQ_SIZE_200);
-            }
+        }
+        break;
+    case 10:
+        Trade_Memcpy(gBlockSendBuffer, &gSaveBlock1.mail[0], PARTY_SIZE * sizeof(struct Mail) + 4);
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case 11:
+        if (id == 0)
+        {
+            SendBlockRequest(BLOCK_REQ_SIZE_220);
+        }
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case 12:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            Trade_Memcpy(&gTradeMail[0], gBlockRecvBuffer[id ^ 1], PARTY_SIZE * sizeof(struct Mail));
+            ResetBlockReceivedFlags();
             gTradeMenu->bufferPartyState ++;
-            break;
-        case  9:
-            if (GetBlockReceivedStatus() == 3)
-            {
-                Trade_Memcpy(&gEnemyParty[4], gBlockRecvBuffer[id ^ 1], 2 * sizeof(struct Pokemon));
-                ResetBlockReceivedFlags();
-                gTradeMenu->bufferPartyState ++;
-            }
-            break;
-        case 10:
-            Trade_Memcpy(gBlockSendBuffer, &gSaveBlock1.mail[0], PARTY_SIZE * sizeof(struct Mail) + 4);
+        }
+        break;
+    case 13:
+        Trade_Memcpy(gBlockSendBuffer, gSaveBlock1.giftRibbons, sizeof(gTradeMenu->giftRibbons));
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case 14:
+        if (id == 0)
+        {
+            SendBlockRequest(BLOCK_REQ_SIZE_40);
+        }
+        gTradeMenu->bufferPartyState ++;
+        break;
+    case 15:
+        if (GetBlockReceivedStatus() == 3)
+        {
+            Trade_Memcpy(gTradeMenu->giftRibbons, gBlockRecvBuffer[id ^ 1], sizeof(gTradeMenu->giftRibbons));
+            ResetBlockReceivedFlags();
             gTradeMenu->bufferPartyState ++;
-            break;
-        case 11:
-            if (id == 0)
+        }
+        break;
+    case 16:
+        mon = gEnemyParty;
+        for (i = 0; i < PARTY_SIZE; i ++)
+        {
+            if ((species = GetMonData(mon, MON_DATA_SPECIES)) != SPECIES_NONE && species == SPECIES_SHEDINJA && GetMonData(mon, MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
             {
-                SendBlockRequest(BLOCK_REQ_SIZE_220);
-            }
-            gTradeMenu->bufferPartyState ++;
-            break;
-        case 12:
-            if (GetBlockReceivedStatus() == 3)
-            {
-                Trade_Memcpy(&gTradeMail[0], gBlockRecvBuffer[id ^ 1], PARTY_SIZE * sizeof(struct Mail));
-                ResetBlockReceivedFlags();
-                gTradeMenu->bufferPartyState ++;
-            }
-            break;
-        case 13:
-            Trade_Memcpy(gBlockSendBuffer, gSaveBlock1.giftRibbons, sizeof(gTradeMenu->giftRibbons));
-            gTradeMenu->bufferPartyState ++;
-            break;
-        case 14:
-            if (id == 0)
-            {
-                SendBlockRequest(BLOCK_REQ_SIZE_40);
-            }
-            gTradeMenu->bufferPartyState ++;
-            break;
-        case 15:
-            if (GetBlockReceivedStatus() == 3)
-            {
-                Trade_Memcpy(gTradeMenu->giftRibbons, gBlockRecvBuffer[id ^ 1], sizeof(gTradeMenu->giftRibbons));
-                ResetBlockReceivedFlags();
-                gTradeMenu->bufferPartyState ++;
-            }
-            break;
-        case 16:
-            mon = gEnemyParty;
-            for (i = 0; i < PARTY_SIZE; i ++)
-            {
-                if ((species = GetMonData(mon, MON_DATA_SPECIES)) != SPECIES_NONE && species == SPECIES_SHEDINJA && GetMonData(mon, MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
-                {
-                    GetMonData(mon, MON_DATA_NICKNAME, name);
+                GetMonData(mon, MON_DATA_NICKNAME, name);
 
-                    if (!StringCompareWithoutExtCtrlCodes(name, sText_ShedinjaJP))
-                        SetMonData(mon, MON_DATA_NICKNAME, gSpeciesNames[SPECIES_SHEDINJA]);
-                }
-                mon ++;
+                if (!StringCompareWithoutExtCtrlCodes(name, sText_ShedinjaJP))
+                    SetMonData(mon, MON_DATA_NICKNAME, gSpeciesNames[SPECIES_SHEDINJA]);
             }
-            return TRUE;
+            mon ++;
+        }
+        return TRUE;
     }
     return FALSE;
 }
@@ -975,18 +975,18 @@ static void Leader_ReadLinkBuffer(u8 mpId, u8 status)
     {
         switch (gBlockRecvBuffer[mpId][0])
         {
-            case LINKCMD_REQUEST_CANCEL:
-                gTradeMenu->playerSelectStatus = STATUS_CANCEL;
-                break;
-            case LINKCMD_READY_TO_TRADE:
-                gTradeMenu->playerSelectStatus = STATUS_READY;
-                break;
-            case LINKCMD_INIT_BLOCK:
-                gTradeMenu->playerConfirmStatus = STATUS_READY;
-                break;
-            case LINKCMD_READY_CANCEL_TRADE:
-                gTradeMenu->playerConfirmStatus = STATUS_CANCEL;
-                break;
+        case LINKCMD_REQUEST_CANCEL:
+            gTradeMenu->playerSelectStatus = STATUS_CANCEL;
+            break;
+        case LINKCMD_READY_TO_TRADE:
+            gTradeMenu->playerSelectStatus = STATUS_READY;
+            break;
+        case LINKCMD_INIT_BLOCK:
+            gTradeMenu->playerConfirmStatus = STATUS_READY;
+            break;
+        case LINKCMD_READY_CANCEL_TRADE:
+            gTradeMenu->playerConfirmStatus = STATUS_CANCEL;
+            break;
         }
         ResetBlockReceivedFlag(0);
     }
@@ -995,19 +995,19 @@ static void Leader_ReadLinkBuffer(u8 mpId, u8 status)
     {
         switch (gBlockRecvBuffer[1][0])
         {
-            case LINKCMD_REQUEST_CANCEL:
-                gTradeMenu->partnerSelectStatus = STATUS_CANCEL;
-                break;
-            case LINKCMD_READY_TO_TRADE:
-                gTradeMenu->partnerCursorPosition = gBlockRecvBuffer[1][1] + PARTY_SIZE;
-                gTradeMenu->partnerSelectStatus = STATUS_READY;
-                break;
-            case LINKCMD_INIT_BLOCK:
-                gTradeMenu->partnerConfirmStatus = STATUS_READY;
-                break;
-            case LINKCMD_READY_CANCEL_TRADE:
-                gTradeMenu->partnerConfirmStatus = STATUS_CANCEL;
-                break;
+        case LINKCMD_REQUEST_CANCEL:
+            gTradeMenu->partnerSelectStatus = STATUS_CANCEL;
+            break;
+        case LINKCMD_READY_TO_TRADE:
+            gTradeMenu->partnerCursorPosition = gBlockRecvBuffer[1][1] + PARTY_SIZE;
+            gTradeMenu->partnerSelectStatus = STATUS_READY;
+            break;
+        case LINKCMD_INIT_BLOCK:
+            gTradeMenu->partnerConfirmStatus = STATUS_READY;
+            break;
+        case LINKCMD_READY_CANCEL_TRADE:
+            gTradeMenu->partnerConfirmStatus = STATUS_CANCEL;
+            break;
         }
         ResetBlockReceivedFlag(1);
     }
@@ -1019,29 +1019,29 @@ static void Follower_ReadLinkBuffer(u8 mpId, u8 status)
     {
         switch (gBlockRecvBuffer[0][0])
         {
-            case LINKCMD_BOTH_CANCEL_TRADE:
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-                PrintTradeMessage(MSG_WAITING_FOR_FRIEND);
-                gTradeMenu->callbackId = CB_INIT_EXIT_CANCELED_TRADE;
-                break;
-            case LINKCMD_PARTNER_CANCEL_TRADE:
-                PrintTradeMessage(MSG_FRIEND_WANTS_TO_TRADE);
-                gTradeMenu->callbackId = CB_HANDLE_TRADE_CANCELED;
-                break;
-            case LINKCMD_SET_MONS_TO_TRADE:
-                gTradeMenu->partnerCursorPosition = gBlockRecvBuffer[0][1] + PARTY_SIZE;
-                SetSelectedMon(gTradeMenu->cursorPosition);
-                SetSelectedMon(gTradeMenu->partnerCursorPosition);
-                gTradeMenu->callbackId = CB_PRINT_IS_THIS_OKAY;
-                break;
-            case LINKCMD_START_TRADE:
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-                gTradeMenu->callbackId = CB_WAIT_TO_START_TRADE;
-                break;
-            case LINKCMD_PLAYER_CANCEL_TRADE:
-                PrintTradeMessage(MSG_CANCELED);
-                gTradeMenu->callbackId = CB_HANDLE_TRADE_CANCELED;
-                break;
+        case LINKCMD_BOTH_CANCEL_TRADE:
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            PrintTradeMessage(MSG_WAITING_FOR_FRIEND);
+            gTradeMenu->callbackId = CB_INIT_EXIT_CANCELED_TRADE;
+            break;
+        case LINKCMD_PARTNER_CANCEL_TRADE:
+            PrintTradeMessage(MSG_FRIEND_WANTS_TO_TRADE);
+            gTradeMenu->callbackId = CB_HANDLE_TRADE_CANCELED;
+            break;
+        case LINKCMD_SET_MONS_TO_TRADE:
+            gTradeMenu->partnerCursorPosition = gBlockRecvBuffer[0][1] + PARTY_SIZE;
+            SetSelectedMon(gTradeMenu->cursorPosition);
+            SetSelectedMon(gTradeMenu->partnerCursorPosition);
+            gTradeMenu->callbackId = CB_PRINT_IS_THIS_OKAY;
+            break;
+        case LINKCMD_START_TRADE:
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTradeMenu->callbackId = CB_WAIT_TO_START_TRADE;
+            break;
+        case LINKCMD_PLAYER_CANCEL_TRADE:
+            PrintTradeMessage(MSG_CANCELED);
+            gTradeMenu->callbackId = CB_HANDLE_TRADE_CANCELED;
+            break;
         }
         ResetBlockReceivedFlag(0);
     }
@@ -1495,51 +1495,51 @@ static void RunTradeMenuCallback(void)
 {
     switch (gTradeMenu->callbackId)
     {
-        case CB_MAIN_MENU:
-            CB_ProcessMenuInput();
-            break;
-        case CB_SELECTED_MON:
-            CB_ProcessSelectedMonInput();
-            break;
-        case CB_SHOW_MON_SUMMARY:
-            CB_ShowTradeMonSummaryScreen();
-            break;
-        case CB_CONFIRM_TRADE_PROMPT:
-            CB_ProcessConfirmTradeInput();
-            break;
-        case CB_CANCEL_TRADE_PROMPT:
-            CB_ProcessCancelTradeInput();
-            break;
-        case CB_SET_SELECTED_MONS:
-            CB_SetSelectedMons();
-            break;
-        case CB_PRINT_IS_THIS_OKAY:
-            CB_PrintIsThisTradeOkay();
-            break;
-        case CB_HANDLE_TRADE_CANCELED:
-            CB_HandleTradeCanceled();
-            break;
-        case CB_FADE_TO_START_TRADE:
-            CB_FadeToStartTrade();
-            break;
-        case CB_WAIT_TO_START_TRADE:
-            CB_WaitToStartTrade();
-            break;
-        case CB_INIT_EXIT_CANCELED_TRADE:
-            CB_InitExitCanceledTrade();
-            break;
-        case CB_EXIT_CANCELED_TRADE:
-            CB_ExitCanceledTrade();
-            break;
-        case CB_START_LINK_TRADE:
-            CB_StartLinkTrade();
-            break;
-        case CB_INIT_CONFIRM_TRADE_PROMPT:
-            CB_InitConfirmTradePrompt();
-            break;
-        case CB_UNUSED_CLOSE_MSG:
-            CB_ChooseMonAfterButtonPress();
-            break;
+    case CB_MAIN_MENU:
+        CB_ProcessMenuInput();
+        break;
+    case CB_SELECTED_MON:
+        CB_ProcessSelectedMonInput();
+        break;
+    case CB_SHOW_MON_SUMMARY:
+        CB_ShowTradeMonSummaryScreen();
+        break;
+    case CB_CONFIRM_TRADE_PROMPT:
+        CB_ProcessConfirmTradeInput();
+        break;
+    case CB_CANCEL_TRADE_PROMPT:
+        CB_ProcessCancelTradeInput();
+        break;
+    case CB_SET_SELECTED_MONS:
+        CB_SetSelectedMons();
+        break;
+    case CB_PRINT_IS_THIS_OKAY:
+        CB_PrintIsThisTradeOkay();
+        break;
+    case CB_HANDLE_TRADE_CANCELED:
+        CB_HandleTradeCanceled();
+        break;
+    case CB_FADE_TO_START_TRADE:
+        CB_FadeToStartTrade();
+        break;
+    case CB_WAIT_TO_START_TRADE:
+        CB_WaitToStartTrade();
+        break;
+    case CB_INIT_EXIT_CANCELED_TRADE:
+        CB_InitExitCanceledTrade();
+        break;
+    case CB_EXIT_CANCELED_TRADE:
+        CB_ExitCanceledTrade();
+        break;
+    case CB_START_LINK_TRADE:
+        CB_StartLinkTrade();
+        break;
+    case CB_INIT_CONFIRM_TRADE_PROMPT:
+        CB_InitConfirmTradePrompt();
+        break;
+    case CB_UNUSED_CLOSE_MSG:
+        CB_ChooseMonAfterButtonPress();
+        break;
     }
 }
 
@@ -1569,56 +1569,56 @@ static void DrawSelectedMonScreen(u8 whichParty)
     nameStringWidth = 0;
     switch (gTradeMenu->drawSelectedMonState[whichParty])
     {
-        case 1:
-            for (i = 0; i < gTradeMenu->partyCounts[whichParty]; i ++)
-            {
-                gSprites[gTradeMenu->partySpriteIds[selectedMonParty][i]].invisible = TRUE;
-            }
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].invisible = FALSE;
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].data[0] = 20;
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].data[2] = (sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][0] + sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + 1][0]) / 2 * 8 + 14;
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].data[4] = sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][1] * 8 - 12;
-            StoreSpriteCallbackInData6(&gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]], SpriteCB_MonIcon);
-            gTradeMenu->drawSelectedMonState[whichParty] ++;
-            Trade_MoveSelectedMonToTarget(&gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]]);
-            Menu_DestroyCursor();
-            Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, sTradePartyWindowColumnBounds[selectedMonParty][0], 0, sTradePartyWindowColumnBounds[selectedMonParty][1], 19);
-            CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * whichParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
-            if (selectedMonParty == TRADE_PLAYER)
-            {
-                PrintTradePartnerPartyNicknames();
-            }
-            break;
-        case 2:
-            if (gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].callback == SpriteCB_MonIcon)
-            {
-                gTradeMenu->drawSelectedMonState[whichParty] = 3;
-            }
-            break;
-        case 3:
-            CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * selectedMonParty, 0, sTradeMovesBoxTilemap, 15, 17, 0);
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].x = (sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][0] + sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + 1][0]) / 2 * 8 + 14;
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].y = sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][1] * 8 - 12;
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].x2 = 0;
-            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].y2 = 0;
-            nameStringWidth = GetMonNicknameWidth(nickname + 6, selectedMonParty, partyIdx);
-            nickname[0] = EXT_CTRL_CODE_BEGIN;
-            nickname[1] = EXT_CTRL_CODE_FONT;
-            nickname[2] = 0x04;
-            nickname[3] = EXT_CTRL_CODE_BEGIN;
-            nickname[4] = EXT_CTRL_CODE_CLEAR;
-            nickname[5] = (64 - nameStringWidth) / 2;
-            Text_InitWindowAndPrintText(&gTradeMenu->window, nickname, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32, sTradeSelectedMonTextCoords[selectedMonParty * 2][0], sTradeSelectedMonTextCoords[selectedMonParty * 2][1]);
-            BufferMovesString(movesString, selectedMonParty, partyIdx);
-            Text_InitWindowAndPrintText(&gTradeMenu->window, gText_TradeMovesEmpty, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 32, sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][0], sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][1] + 1);
-            Text_InitWindowAndPrintText(&gTradeMenu->window, movesString, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 38, sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][0], sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][1] + 1);
-            gTradeMenu->drawSelectedMonState[whichParty] ++;
-            break;
-        case 4:
-            DrawBottomRowText(sActionTexts[TEXT_PRESS_B_TO_EXIT], OBJ_VRAM0 + TILE_SIZE_4BPP * gTradeMenu->bottomTextTileStart, 20);
-            PrintLevelAndGender(whichParty, partyIdx, sSelectedMonLevelGenderCoords[whichParty][0] + 4, sSelectedMonLevelGenderCoords[whichParty][1] + 1, sSelectedMonLevelGenderCoords[whichParty][0], sSelectedMonLevelGenderCoords[whichParty][1]);
-            gTradeMenu->drawSelectedMonState[whichParty] ++;
-            break;
+    case 1:
+        for (i = 0; i < gTradeMenu->partyCounts[whichParty]; i ++)
+        {
+            gSprites[gTradeMenu->partySpriteIds[selectedMonParty][i]].invisible = TRUE;
+        }
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].invisible = FALSE;
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].data[0] = 20;
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].data[2] = (sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][0] + sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + 1][0]) / 2 * 8 + 14;
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].data[4] = sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][1] * 8 - 12;
+        StoreSpriteCallbackInData6(&gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]], SpriteCB_MonIcon);
+        gTradeMenu->drawSelectedMonState[whichParty] ++;
+        Trade_MoveSelectedMonToTarget(&gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]]);
+        Menu_DestroyCursor();
+        Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, sTradePartyWindowColumnBounds[selectedMonParty][0], 0, sTradePartyWindowColumnBounds[selectedMonParty][1], 19);
+        CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * whichParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
+        if (selectedMonParty == TRADE_PLAYER)
+        {
+            PrintTradePartnerPartyNicknames();
+        }
+        break;
+    case 2:
+        if (gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].callback == SpriteCB_MonIcon)
+        {
+            gTradeMenu->drawSelectedMonState[whichParty] = 3;
+        }
+        break;
+    case 3:
+        CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * selectedMonParty, 0, sTradeMovesBoxTilemap, 15, 17, 0);
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].x = (sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][0] + sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty + 1][0]) / 2 * 8 + 14;
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].y = sTradeMonSpriteCoords[PARTY_SIZE * selectedMonParty][1] * 8 - 12;
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].x2 = 0;
+        gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].y2 = 0;
+        nameStringWidth = GetMonNicknameWidth(nickname + 6, selectedMonParty, partyIdx);
+        nickname[0] = EXT_CTRL_CODE_BEGIN;
+        nickname[1] = EXT_CTRL_CODE_FONT;
+        nickname[2] = 0x04;
+        nickname[3] = EXT_CTRL_CODE_BEGIN;
+        nickname[4] = EXT_CTRL_CODE_CLEAR;
+        nickname[5] = (64 - nameStringWidth) / 2;
+        Text_InitWindowAndPrintText(&gTradeMenu->window, nickname, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32, sTradeSelectedMonTextCoords[selectedMonParty * 2][0], sTradeSelectedMonTextCoords[selectedMonParty * 2][1]);
+        BufferMovesString(movesString, selectedMonParty, partyIdx);
+        Text_InitWindowAndPrintText(&gTradeMenu->window, gText_TradeMovesEmpty, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 32, sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][0], sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][1] + 1);
+        Text_InitWindowAndPrintText(&gTradeMenu->window, movesString, gTradeMenu->textWindowBaseTileNum + selectedMonParty * PARTY_SIZE * 32 + 38, sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][0], sTradeSelectedMonTextCoords[selectedMonParty * 2 + 1][1] + 1);
+        gTradeMenu->drawSelectedMonState[whichParty] ++;
+        break;
+    case 4:
+        DrawBottomRowText(sActionTexts[TEXT_PRESS_B_TO_EXIT], OBJ_VRAM0 + TILE_SIZE_4BPP * gTradeMenu->bottomTextTileStart, 20);
+        PrintLevelAndGender(whichParty, partyIdx, sSelectedMonLevelGenderCoords[whichParty][0] + 4, sSelectedMonLevelGenderCoords[whichParty][1] + 1, sSelectedMonLevelGenderCoords[whichParty][0], sSelectedMonLevelGenderCoords[whichParty][1]);
+        gTradeMenu->drawSelectedMonState[whichParty] ++;
+        break;
     }
 }
 
@@ -1916,24 +1916,24 @@ static void DoQueuedActions(void)
             }
             switch (gTradeMenu->queuedActions[i].actionId)
             {
-                case QUEUE_SEND_DATA:
-                    Trade_SendData(gTradeMenu);
-                    break;
-                case QUEUE_STANDBY:
-                    PrintTradeMessage(MSG_STANDBY);
-                    break;
-                case QUEUE_ONLY_MON1:
-                    PrintTradeMessage(MSG_ONLY_MON1);
-                    break;
-                case QUEUE_FRIENDS_MON_CANT_BE_TRADED_1:
-                    PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
-                    break;
-                case QUEUE_FRIENDS_MON_CANT_BE_TRADED_2:
-                    PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
-                    break;
-                case QUEUE_FRIENDS_MON_CANT_BE_TRADED_3:
-                    PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
-                    break;
+            case QUEUE_SEND_DATA:
+                Trade_SendData(gTradeMenu);
+                break;
+            case QUEUE_STANDBY:
+                PrintTradeMessage(MSG_STANDBY);
+                break;
+            case QUEUE_ONLY_MON1:
+                PrintTradeMessage(MSG_ONLY_MON1);
+                break;
+            case QUEUE_FRIENDS_MON_CANT_BE_TRADED_1:
+                PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
+                break;
+            case QUEUE_FRIENDS_MON_CANT_BE_TRADED_2:
+                PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
+                break;
+            case QUEUE_FRIENDS_MON_CANT_BE_TRADED_3:
+                PrintTradeMessage(MSG_FRIENDS_MON_CANT_BE_TRADED);
+                break;
             }
             gTradeMenu->queuedActions[i].active = FALSE;
         }
@@ -1944,29 +1944,29 @@ static bool8 LoadUISpriteGfx(void)
 {
     switch (gTradeMenu->timer)
     {
-        case GFXTAG_CHOOSE_PKMN_L:
-            gTradeMenu->bottomTextTileStart = LoadSpriteSheet(&sTradeMenuTextSpriteSheets[gTradeMenu->timer]);
-            gTradeMenu->timer ++;
-            return FALSE;
-        case NUM_MENU_TEXT_SPRITES:
-            LoadSpritePalette(&sSpritePalette_MenuText);
-            gTradeMenu->timer ++;
-            return FALSE;
-        case NUM_MENU_TEXT_SPRITES + 1:
-            LoadSpritePalette(&sCursor_SpritePalette);
-            gTradeMenu->timer ++;
-            return FALSE;
-        case NUM_MENU_TEXT_SPRITES + 2:
-            LoadSpriteSheet(&sCursor_SpriteSheet);
-            gTradeMenu->timer ++;
-            // fallthrough
-        case NUM_MENU_TEXT_SPRITES + 3:
-            gTradeMenu->timer = 0;
-            return TRUE;
-        default:
-            LoadSpriteSheet(&sTradeMenuTextSpriteSheets[gTradeMenu->timer]);
-            gTradeMenu->timer ++;
-            return FALSE;
+    case GFXTAG_CHOOSE_PKMN_L:
+        gTradeMenu->bottomTextTileStart = LoadSpriteSheet(&sTradeMenuTextSpriteSheets[gTradeMenu->timer]);
+        gTradeMenu->timer ++;
+        return FALSE;
+    case NUM_MENU_TEXT_SPRITES:
+        LoadSpritePalette(&sSpritePalette_MenuText);
+        gTradeMenu->timer ++;
+        return FALSE;
+    case NUM_MENU_TEXT_SPRITES + 1:
+        LoadSpritePalette(&sCursor_SpritePalette);
+        gTradeMenu->timer ++;
+        return FALSE;
+    case NUM_MENU_TEXT_SPRITES + 2:
+        LoadSpriteSheet(&sCursor_SpriteSheet);
+        gTradeMenu->timer ++;
+        // fallthrough
+    case NUM_MENU_TEXT_SPRITES + 3:
+        gTradeMenu->timer = 0;
+        return TRUE;
+    default:
+        LoadSpriteSheet(&sTradeMenuTextSpriteSheets[gTradeMenu->timer]);
+        gTradeMenu->timer ++;
+        return FALSE;
     }
 }
 
@@ -1983,48 +1983,48 @@ static void ComputePartyTradeableFlags(u8 whichParty)
 
     switch (whichParty)
     {
-        case TRADE_PLAYER:
-            for (i = 0; i < gTradeMenu->partyCounts[whichParty]; i++)
+    case TRADE_PLAYER:
+        for (i = 0; i < gTradeMenu->partyCounts[whichParty]; i++)
+        {
+            pokemon = &gPlayerParty[i];
+            if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE)
             {
-                pokemon = &gPlayerParty[i];
-                if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE)
-                {
-                    gTradeMenu->isLiveMon[whichParty][i] = FALSE;
-                    gTradeMenu->isEgg[whichParty][i] = TRUE;
-                }
-                else if (GetMonData(pokemon, MON_DATA_HP) == 0)
-                {
-                    gTradeMenu->isLiveMon[whichParty][i] = FALSE;
-                    gTradeMenu->isEgg[whichParty][i] = FALSE;
-                }
-                else
-                {
-                    gTradeMenu->isLiveMon[whichParty][i] = TRUE;
-                    gTradeMenu->isEgg[whichParty][i] = FALSE;
-                }
+                gTradeMenu->isLiveMon[whichParty][i] = FALSE;
+                gTradeMenu->isEgg[whichParty][i] = TRUE;
             }
-            break;
-        case TRADE_PARTNER:
-            for (i = 0; i < gTradeMenu->partyCounts[whichParty]; i++)
+            else if (GetMonData(pokemon, MON_DATA_HP) == 0)
             {
-                pokemon = &gEnemyParty[i];
-                if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE)
-                {
-                    gTradeMenu->isLiveMon[whichParty][i] = FALSE;
-                    gTradeMenu->isEgg[whichParty][i] = TRUE;
-                }
-                else if (GetMonData(pokemon, MON_DATA_HP) == 0)
-                {
-                    gTradeMenu->isLiveMon[whichParty][i] = FALSE;
-                    gTradeMenu->isEgg[whichParty][i] = FALSE;
-                }
-                else
-                {
-                    gTradeMenu->isLiveMon[whichParty][i] = TRUE;
-                    gTradeMenu->isEgg[whichParty][i] = FALSE;
-                }
+                gTradeMenu->isLiveMon[whichParty][i] = FALSE;
+                gTradeMenu->isEgg[whichParty][i] = FALSE;
             }
-            break;
+            else
+            {
+                gTradeMenu->isLiveMon[whichParty][i] = TRUE;
+                gTradeMenu->isEgg[whichParty][i] = FALSE;
+            }
+        }
+        break;
+    case TRADE_PARTNER:
+        for (i = 0; i < gTradeMenu->partyCounts[whichParty]; i++)
+        {
+            pokemon = &gEnemyParty[i];
+            if (GetMonData(pokemon, MON_DATA_IS_EGG) == TRUE)
+            {
+                gTradeMenu->isLiveMon[whichParty][i] = FALSE;
+                gTradeMenu->isEgg[whichParty][i] = TRUE;
+            }
+            else if (GetMonData(pokemon, MON_DATA_HP) == 0)
+            {
+                gTradeMenu->isLiveMon[whichParty][i] = FALSE;
+                gTradeMenu->isEgg[whichParty][i] = FALSE;
+            }
+            else
+            {
+                gTradeMenu->isLiveMon[whichParty][i] = TRUE;
+                gTradeMenu->isEgg[whichParty][i] = FALSE;
+            }
+        }
+        break;
     }
 }
 
@@ -2035,22 +2035,22 @@ static void ComputePartyHPBarLevels(u8 whichParty)
     u16 maxHp;
     switch (whichParty)
     {
-        case TRADE_PLAYER:
-            for (i = 0; i < gTradeMenu->partyCounts[TRADE_PLAYER]; i ++)
-            {
-                curHp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
-                maxHp = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
-                gTradeMenu->hpBarLevels[TRADE_PLAYER][i] = GetHPBarLevel(curHp, maxHp);
-            }
-            break;
-        case TRADE_PARTNER:
-            for (i = 0; i < gTradeMenu->partyCounts[TRADE_PARTNER]; i ++)
-            {
-                curHp = GetMonData(&gEnemyParty[i], MON_DATA_HP);
-                maxHp = GetMonData(&gEnemyParty[i], MON_DATA_MAX_HP);
-                gTradeMenu->hpBarLevels[TRADE_PARTNER][i] = GetHPBarLevel(curHp, maxHp);
-            }
-            break;
+    case TRADE_PLAYER:
+        for (i = 0; i < gTradeMenu->partyCounts[TRADE_PLAYER]; i ++)
+        {
+            curHp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
+            maxHp = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
+            gTradeMenu->hpBarLevels[TRADE_PLAYER][i] = GetHPBarLevel(curHp, maxHp);
+        }
+        break;
+    case TRADE_PARTNER:
+        for (i = 0; i < gTradeMenu->partyCounts[TRADE_PARTNER]; i ++)
+        {
+            curHp = GetMonData(&gEnemyParty[i], MON_DATA_HP);
+            maxHp = GetMonData(&gEnemyParty[i], MON_DATA_MAX_HP);
+            gTradeMenu->hpBarLevels[TRADE_PARTNER][i] = GetHPBarLevel(curHp, maxHp);
+        }
+        break;
     }
 }
 
@@ -2237,19 +2237,19 @@ static void LoadTradeMonPic(u8 whichParty, u8 state)
 
     switch (state)
     {
-        case 0:
-            species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-            personality = GetMonData(mon, MON_DATA_PERSONALITY);
-            HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gSharedMem, gMonSpriteGfxPtrs[whichParty * 2 + B_POSITION_OPPONENT_LEFT], species, personality);
-            LoadCompressedSpritePalette(GetMonSpritePalStruct(mon));
-            gTradeAnim->monSpecies[whichParty] = species;
-            break;
-        case 1:
-            SetMultiuseSpriteTemplateToPokemon(GetMonSpritePalStruct(mon)->tag, pos);
-            gTradeAnim->monSpriteIds[whichParty] = CreateSprite(&gMultiuseSpriteTemplate, 0x78, 0x3c, 0x6);
-            gSprites[gTradeAnim->monSpriteIds[whichParty]].invisible = TRUE;
-            gSprites[gTradeAnim->monSpriteIds[whichParty]].callback = SpriteCallbackDummy;
-            break;
+    case 0:
+        species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        personality = GetMonData(mon, MON_DATA_PERSONALITY);
+        HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gSharedMem, gMonSpriteGfxPtrs[whichParty * 2 + B_POSITION_OPPONENT_LEFT], species, personality);
+        LoadCompressedSpritePalette(GetMonSpritePalStruct(mon));
+        gTradeAnim->monSpecies[whichParty] = species;
+        break;
+    case 1:
+        SetMultiuseSpriteTemplateToPokemon(GetMonSpritePalStruct(mon)->tag, pos);
+        gTradeAnim->monSpriteIds[whichParty] = CreateSprite(&gMultiuseSpriteTemplate, 0x78, 0x3c, 0x6);
+        gSprites[gTradeAnim->monSpriteIds[whichParty]].invisible = TRUE;
+        gSprites[gTradeAnim->monSpriteIds[whichParty]].callback = SpriteCallbackDummy;
+        break;
     }
 }
 
@@ -2321,114 +2321,114 @@ void CB2_LinkTrade(void)
 {
     switch (gMain.state)
     {
-        case 0:
-            REG_DISPCNT = 0;
-            ResetTasks();
-            CloseLink();
-            gTradeAnim = &eTradeSharedMem.tradeAnim;
-            ResetSpriteData();
-            FreeAllSpritePalettes();
-            SetVBlankCallback(VBlankCB_TradeAnim);
-            ClearLinkTimeoutTimer();
-            Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
-            Text_InitWindowWithTemplate(&gTradeAnim->window, &gTradeAndHatchMessageWindowTemplate);
-            gTradeAnim->textWindowBaseTileNum = TextWindow_SetBaseTileNum(2);
-            TextWindow_LoadStdFrameGraphics(&gTradeAnim->window);
-            Menu_EraseScreen();
-            gLinkType = LINKTYPE_TRADE_DISCONNECTED;
-            gMain.state++;
-            // Keep this block so agbcc does not hoist the zero used to reset the trade state.
-            do
-            {
-                LZDecompressVram(gBattleTextboxTiles, BG_CHAR_ADDR(0));
-            } while (0);
-            CpuCopy16(gBattleTextboxTilemap, gSharedMem, 0x1000);
-            DmaCopy16Defvars(3, gSharedMem, BG_SCREEN_ADDR(5), 0x500);
-            LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
-            gTradeAnim->neverRead_B6 = 0;
-            gTradeAnim->state = STATE_START;
-            gTradeAnim->isLinkTrade = TRUE;
-            gTradeAnim->texX = 0x40;
-            gTradeAnim->texY = 0x40;
-            gTradeAnim->neverRead_108 = 0;
-            gTradeAnim->neverRead_10A = 0;
-            gTradeAnim->scrX = DISPLAY_WIDTH / 2;
-            gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
-            gTradeAnim->sXY = Q_8_8(1);
-            gTradeAnim->alpha = 0;
-            break;
-        case 1:
-            OpenLink();
-            gMain.state ++;
+    case 0:
+        REG_DISPCNT = 0;
+        ResetTasks();
+        CloseLink();
+        gTradeAnim = &eTradeSharedMem.tradeAnim;
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        SetVBlankCallback(VBlankCB_TradeAnim);
+        ClearLinkTimeoutTimer();
+        Text_LoadWindowTemplate(&gTradeAndHatchMessageWindowTemplate);
+        Text_InitWindowWithTemplate(&gTradeAnim->window, &gTradeAndHatchMessageWindowTemplate);
+        gTradeAnim->textWindowBaseTileNum = TextWindow_SetBaseTileNum(2);
+        TextWindow_LoadStdFrameGraphics(&gTradeAnim->window);
+        Menu_EraseScreen();
+        gLinkType = LINKTYPE_TRADE_DISCONNECTED;
+        gMain.state++;
+        // Keep this block so agbcc does not hoist the zero used to reset the trade state.
+        do
+        {
+            LZDecompressVram(gBattleTextboxTiles, BG_CHAR_ADDR(0));
+        } while (0);
+        CpuCopy16(gBattleTextboxTilemap, gSharedMem, 0x1000);
+        DmaCopy16Defvars(3, gSharedMem, BG_SCREEN_ADDR(5), 0x500);
+        LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+        gTradeAnim->neverRead_B6 = 0;
+        gTradeAnim->state = STATE_START;
+        gTradeAnim->isLinkTrade = TRUE;
+        gTradeAnim->texX = 0x40;
+        gTradeAnim->texY = 0x40;
+        gTradeAnim->neverRead_108 = 0;
+        gTradeAnim->neverRead_10A = 0;
+        gTradeAnim->scrX = DISPLAY_WIDTH / 2;
+        gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
+        gTradeAnim->sXY = Q_8_8(1);
+        gTradeAnim->alpha = 0;
+        break;
+    case 1:
+        OpenLink();
+        gMain.state ++;
+        gTradeAnim->timer = 0;
+        break;
+    case 2:
+        if (++ gTradeAnim->timer > 60)
+        {
             gTradeAnim->timer = 0;
-            break;
-        case 2:
-            if (++ gTradeAnim->timer > 60)
+            gMain.state ++;
+        }
+        break;
+    case 3:
+        if (IsLinkMaster())
+        {
+            if (GetLinkPlayerCount_2() >= GetSavedPlayerCount() && ++ gTradeAnim->timer > 30)
             {
-                gTradeAnim->timer = 0;
+                CheckShouldAdvanceLinkState();
                 gMain.state ++;
             }
-            break;
-        case 3:
-            if (IsLinkMaster())
-            {
-                if (GetLinkPlayerCount_2() >= GetSavedPlayerCount() && ++ gTradeAnim->timer > 30)
-                {
-                    CheckShouldAdvanceLinkState();
-                    gMain.state ++;
-                }
-            }
-            else
-            {
-                gMain.state ++;
-            }
-            break;
-        case 4:
-            CheckForLinkTimeout();
-            if (gReceivedRemoteLinkPlayers == TRUE && IsLinkPlayerDataExchangeComplete() == TRUE) gMain.state ++;
-            break;
-        case 5:
-            gTradeAnim->playerFinishStatus = STATUS_NONE;
-            gTradeAnim->partnerFinishStatus = STATUS_NONE;
-            gTradeAnim->scheduleLinkTransfer = 0;
-            LoadTradeMonPic(TRADE_PLAYER, 0);
+        }
+        else
+        {
             gMain.state ++;
-            break;
-        case 6:
-            LoadTradeMonPic(TRADE_PLAYER, 1);
-            gMain.state ++;
-            break;
-        case 7:
-            LoadTradeMonPic(TRADE_PARTNER, 0);
-            gMain.state ++;
-            break;
-        case 8:
-            LoadTradeMonPic(TRADE_PARTNER, 1);
-            gMain.state ++;
-            break;
-        case 9:
-            LoadTradeSequenceSpriteSheetsAndPalettes();
-            LoadSpriteSheet(&sPokeBallSpriteSheet);
-            LoadSpritePalette(&sPokeBallSpritePalette);
-            REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(5);
-            gMain.state ++;
-            break;
-        case 10:
-            gMain.state ++;
-            // fallthrough
-        case 11:
-            SetTradeSequenceBgGpuRegs(5);
-            SetTradeSequenceBgGpuRegs(0);
-            BufferTradeSceneStrings();
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            gMain.state ++;
-            break;
-        case 12:
-            if (!gPaletteFade.active)
-            {
-                SetMainCallback2(CB2_UpdateLinkTrade);
-            }
-            break;
+        }
+        break;
+    case 4:
+        CheckForLinkTimeout();
+        if (gReceivedRemoteLinkPlayers == TRUE && IsLinkPlayerDataExchangeComplete() == TRUE) gMain.state ++;
+        break;
+    case 5:
+        gTradeAnim->playerFinishStatus = STATUS_NONE;
+        gTradeAnim->partnerFinishStatus = STATUS_NONE;
+        gTradeAnim->scheduleLinkTransfer = 0;
+        LoadTradeMonPic(TRADE_PLAYER, 0);
+        gMain.state ++;
+        break;
+    case 6:
+        LoadTradeMonPic(TRADE_PLAYER, 1);
+        gMain.state ++;
+        break;
+    case 7:
+        LoadTradeMonPic(TRADE_PARTNER, 0);
+        gMain.state ++;
+        break;
+    case 8:
+        LoadTradeMonPic(TRADE_PARTNER, 1);
+        gMain.state ++;
+        break;
+    case 9:
+        LoadTradeSequenceSpriteSheetsAndPalettes();
+        LoadSpriteSheet(&sPokeBallSpriteSheet);
+        LoadSpritePalette(&sPokeBallSpritePalette);
+        REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(5);
+        gMain.state ++;
+        break;
+    case 10:
+        gMain.state ++;
+        // fallthrough
+    case 11:
+        SetTradeSequenceBgGpuRegs(5);
+        SetTradeSequenceBgGpuRegs(0);
+        BufferTradeSceneStrings();
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gMain.state ++;
+        break;
+    case 12:
+        if (!gPaletteFade.active)
+        {
+            SetMainCallback2(CB2_UpdateLinkTrade);
+        }
+        break;
     }
     RunTasks();
     AnimateSprites();
@@ -2442,78 +2442,78 @@ void CB2_InitInGameTrade(void)
     u8 otName[TRAINER_NAME_LENGTH + 1];
     switch (gMain.state)
     {
-        case 0:
-            gSelectedTradeMonPositions[TRADE_PLAYER] = gSpecialVar_0x8005;
-            gSelectedTradeMonPositions[TRADE_PARTNER] = PARTY_SIZE;
-            StringCopy(gLinkPlayers[0].name, gSaveBlock2.playerName);
-            GetMonData(&gEnemyParty[0], MON_DATA_OT_NAME, otName);
-            StringCopy(gLinkPlayers[1].name, otName);
-            REG_DISPCNT = 0;
-            ResetTasks();
-            gTradeAnim = &eTradeSharedMem.tradeAnim;
-            ResetSpriteData();
-            FreeAllSpritePalettes();
-            SetVBlankCallback(VBlankCB_TradeAnim);
-            ClearLinkTimeoutTimer();
-            Text_LoadWindowTemplate(&gInGameTradeWindowTemplate);
-            Text_InitWindowWithTemplate(&gTradeAnim->window, &gInGameTradeWindowTemplate);
-            gTradeAnim->textWindowBaseTileNum = TextWindow_SetBaseTileNum(2);
-            TextWindow_LoadStdFrameGraphics(&gTradeAnim->window);
-            Menu_EraseScreen();
-            gLinkType = LINKTYPE_TRADE_DISCONNECTED;
-            gTradeAnim->isLinkTrade = FALSE;
-            gTradeAnim->neverRead_B6 = 0;
-            gTradeAnim->state = STATE_START;
-            gTradeAnim->texX = 0x40;
-            gTradeAnim->texY = 0x40;
-            gTradeAnim->neverRead_108 = 0;
-            gTradeAnim->neverRead_10A = 0;
-            gTradeAnim->scrX = DISPLAY_WIDTH / 2;
-            gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
-            gTradeAnim->sXY = Q_8_8(1);
-            gTradeAnim->alpha = 0;
-            gTradeAnim->timer = 0;
-            gMain.state = 5;
-            break;
-        case 5:
-            LoadTradeMonPic(TRADE_PLAYER, 0);
-            gMain.state ++;
-            break;
-        case 6:
-            LoadTradeMonPic(TRADE_PLAYER, 1);
-            gMain.state ++;
-            break;
-        case 7:
-            LoadTradeMonPic(TRADE_PARTNER, 0);
-            gMain.state ++;
-            break;
-        case 8:
-            LoadTradeMonPic(TRADE_PARTNER, 1);
-            gMain.state ++;
-            break;
-        case 9:
-            LoadTradeSequenceSpriteSheetsAndPalettes();
-            LoadSpriteSheet(&sPokeBallSpriteSheet);
-            LoadSpritePalette(&sPokeBallSpritePalette);
-            REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(5);
-            gMain.state ++;
-            break;
-        case 10:
-            gMain.state ++;
-            // fallthrough
-        case 11:
-            SetTradeSequenceBgGpuRegs(5);
-            SetTradeSequenceBgGpuRegs(0);
-            BufferTradeSceneStrings();
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            gMain.state ++;
-            break;
-        case 12:
-            if (!gPaletteFade.active)
-            {
-                SetMainCallback2(CB2_InGameTrade);
-            }
-            break;
+    case 0:
+        gSelectedTradeMonPositions[TRADE_PLAYER] = gSpecialVar_0x8005;
+        gSelectedTradeMonPositions[TRADE_PARTNER] = PARTY_SIZE;
+        StringCopy(gLinkPlayers[0].name, gSaveBlock2.playerName);
+        GetMonData(&gEnemyParty[0], MON_DATA_OT_NAME, otName);
+        StringCopy(gLinkPlayers[1].name, otName);
+        REG_DISPCNT = 0;
+        ResetTasks();
+        gTradeAnim = &eTradeSharedMem.tradeAnim;
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        SetVBlankCallback(VBlankCB_TradeAnim);
+        ClearLinkTimeoutTimer();
+        Text_LoadWindowTemplate(&gInGameTradeWindowTemplate);
+        Text_InitWindowWithTemplate(&gTradeAnim->window, &gInGameTradeWindowTemplate);
+        gTradeAnim->textWindowBaseTileNum = TextWindow_SetBaseTileNum(2);
+        TextWindow_LoadStdFrameGraphics(&gTradeAnim->window);
+        Menu_EraseScreen();
+        gLinkType = LINKTYPE_TRADE_DISCONNECTED;
+        gTradeAnim->isLinkTrade = FALSE;
+        gTradeAnim->neverRead_B6 = 0;
+        gTradeAnim->state = STATE_START;
+        gTradeAnim->texX = 0x40;
+        gTradeAnim->texY = 0x40;
+        gTradeAnim->neverRead_108 = 0;
+        gTradeAnim->neverRead_10A = 0;
+        gTradeAnim->scrX = DISPLAY_WIDTH / 2;
+        gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
+        gTradeAnim->sXY = Q_8_8(1);
+        gTradeAnim->alpha = 0;
+        gTradeAnim->timer = 0;
+        gMain.state = 5;
+        break;
+    case 5:
+        LoadTradeMonPic(TRADE_PLAYER, 0);
+        gMain.state ++;
+        break;
+    case 6:
+        LoadTradeMonPic(TRADE_PLAYER, 1);
+        gMain.state ++;
+        break;
+    case 7:
+        LoadTradeMonPic(TRADE_PARTNER, 0);
+        gMain.state ++;
+        break;
+    case 8:
+        LoadTradeMonPic(TRADE_PARTNER, 1);
+        gMain.state ++;
+        break;
+    case 9:
+        LoadTradeSequenceSpriteSheetsAndPalettes();
+        LoadSpriteSheet(&sPokeBallSpriteSheet);
+        LoadSpritePalette(&sPokeBallSpritePalette);
+        REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(5);
+        gMain.state ++;
+        break;
+    case 10:
+        gMain.state ++;
+        // fallthrough
+    case 11:
+        SetTradeSequenceBgGpuRegs(5);
+        SetTradeSequenceBgGpuRegs(0);
+        BufferTradeSceneStrings();
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gMain.state ++;
+        break;
+    case 12:
+        if (!gPaletteFade.active)
+        {
+            SetMainCallback2(CB2_InGameTrade);
+        }
+        break;
     }
     RunTasks();
     AnimateSprites();
@@ -2570,16 +2570,16 @@ static void HandleLinkDataSend(void)
 {
     switch (gTradeAnim->scheduleLinkTransfer)
     {
-        case 1:
-            if (IsLinkTaskFinished())
-            {
-                Trade_SendData(gTradeAnim);
-                gTradeAnim->scheduleLinkTransfer ++;
-            }
-            // fallthrough
-        case 2:
-            gTradeAnim->scheduleLinkTransfer = 0;
-            break;
+    case 1:
+        if (IsLinkTaskFinished())
+        {
+            Trade_SendData(gTradeAnim);
+            gTradeAnim->scheduleLinkTransfer ++;
+        }
+        // fallthrough
+    case 2:
+        gTradeAnim->scheduleLinkTransfer = 0;
+        break;
     }
 }
 
@@ -2598,86 +2598,86 @@ static void SetTradeSequenceBgGpuRegs(u8 state)
     u16 *buffer;
     switch (state)
     {
-        case 0:
-            LoadPalette(gTradeGba2_Pal, BG_PLTT_ID(1), sizeof(gTradeGba2_Pal));
-            DmaCopyLarge16(3, gTradeGba_Gfx, BG_CHAR_ADDR(1), 0x1300, 0x1000);
-            DmaCopy16Defvars(3, gTradePlatform_Tilemap, BG_SCREEN_ADDR(18), 0x1000);
-            gTradeAnim->bg2vofs = 0;
-            gTradeAnim->bg2hofs = 0xb4;
-            REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(18) | BGCNT_TXT512x256;
-            break;
-        case 1:
-            gTradeAnim->bg1hofs = 0;
-            gTradeAnim->bg1vofs = 0x15c;
-            REG_BG1VOFS = 0x15c;
-            REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(5) | BGCNT_TXT256x512;
+    case 0:
+        LoadPalette(gTradeGba2_Pal, BG_PLTT_ID(1), sizeof(gTradeGba2_Pal));
+        DmaCopyLarge16(3, gTradeGba_Gfx, BG_CHAR_ADDR(1), 0x1300, 0x1000);
+        DmaCopy16Defvars(3, gTradePlatform_Tilemap, BG_SCREEN_ADDR(18), 0x1000);
+        gTradeAnim->bg2vofs = 0;
+        gTradeAnim->bg2hofs = 0xb4;
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(18) | BGCNT_TXT512x256;
+        break;
+    case 1:
+        gTradeAnim->bg1hofs = 0;
+        gTradeAnim->bg1vofs = 0x15c;
+        REG_BG1VOFS = 0x15c;
+        REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(5) | BGCNT_TXT256x512;
 
-            DmaCopy16Defvars(3, sGbaMapCable, BG_SCREEN_ADDR(5), sizeof(sGbaMapCable));
-            DmaCopyLarge16(3, gTradeGba_Gfx, BG_CHAR_ADDR(0), 0x1300, 0x1000);
-            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
-            break;
-        case 2:
-            gTradeAnim->bg1vofs = 0;
-            gTradeAnim->bg1hofs = 0;
-            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
-            DmaCopy16Defvars(3, sCableCloseup_Map, BG_SCREEN_ADDR(5), sizeof(sCableCloseup_Map));
-            break;
-        case 3:
-            REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
-            gTradeAnim->texX = 0x40;
-            gTradeAnim->texY = 0x40;
-            gTradeAnim->scrX = DISPLAY_WIDTH / 2;
-            gTradeAnim->scrY = -0x46;
-            gTradeAnim->alpha = 0;
-            DmaCopyLarge16(3, sPokeballSymbol_Gfx, BG_CHAR_ADDR(1), sizeof(sPokeballSymbol_Gfx), 0x1000);
-            DmaCopy16Defvars(3, sPokeballSymbol_Map, BG_SCREEN_ADDR(18), sizeof(sPokeballSymbol_Map));
-            break;
-        case 4:
-            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            REG_BG2CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(18);
-            gTradeAnim->texX = 0x40;
-            gTradeAnim->texY = 0x5c;
-            gTradeAnim->sXY = Q_8_8(0.125);
-            gTradeAnim->gbaScale = Q_8_8(4);
-            gTradeAnim->alpha = 0;
-            DmaCopyLarge16(3, sGbaAffine_Gfx, BG_CHAR_ADDR(1), sizeof(sGbaAffine_Gfx), 0x1000);
-            DmaCopy16Defvars(3, sGbaAffineMapCable, BG_SCREEN_ADDR(18), sizeof(sGbaAffineMapCable));
-            break;
-        case 5:
-            gTradeAnim->bg1vofs = 0;
-            gTradeAnim->bg1hofs = 0;
-            REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(5);
-            LZDecompressVram(gBattleTextboxTiles, BG_CHAR_ADDR(0));
-            CpuCopy16(gBattleTextboxTilemap, buffer = (u16 *)gSharedMem, 0x1000);
-            LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-            FillPalette(0, 0, 2);
-            for (i = 0; i < 0x280; i ++)
-                buffer[i] |= 0x7000;
-            DmaCopy16Defvars(3, gSharedMem, BG_SCREEN_ADDR(5), 0x500);
-            Menu_EraseWindowRect(2, 15, 27, 18);
-            break;
-        case 6:
-            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            REG_BG2CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(18);
-            gTradeAnim->texX = 0x40;
-            gTradeAnim->texY = 0x5c;
-            gTradeAnim->sXY = Q_8_8(1);
-            gTradeAnim->gbaScale = Q_8_8(0.5);
-            gTradeAnim->scrX = DISPLAY_WIDTH / 2;
-            gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
-            gTradeAnim->alpha = 0;
-            DmaCopyLarge16(3, sGbaAffine_Gfx, BG_CHAR_ADDR(1), sizeof(sGbaAffine_Gfx), 0x1000);
-            DmaCopy16Defvars(3, sGbaAffineMapCable, BG_SCREEN_ADDR(18), sizeof(sGbaAffineMapCable));
-            break;
-        case 7:
-            gTradeAnim->bg2vofs = 0;
-            gTradeAnim->bg2hofs = 0;
-            REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(18) | BGCNT_TXT512x256;
-            LoadPalette(gTradeGba2_Pal, BG_PLTT_ID(1), sizeof(gTradeGba2_Pal));
-            DmaCopyLarge16(3, gTradeGba_Gfx, BG_CHAR_ADDR(1), 0x1300, 0x1000);
-            DmaCopy16Defvars(3, gTradePlatform_Tilemap, BG_SCREEN_ADDR(18), 0x1000);
-            break;
+        DmaCopy16Defvars(3, sGbaMapCable, BG_SCREEN_ADDR(5), sizeof(sGbaMapCable));
+        DmaCopyLarge16(3, gTradeGba_Gfx, BG_CHAR_ADDR(0), 0x1300, 0x1000);
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
+        break;
+    case 2:
+        gTradeAnim->bg1vofs = 0;
+        gTradeAnim->bg1hofs = 0;
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
+        DmaCopy16Defvars(3, sCableCloseup_Map, BG_SCREEN_ADDR(5), sizeof(sCableCloseup_Map));
+        break;
+    case 3:
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_OBJ_ON;
+        gTradeAnim->texX = 0x40;
+        gTradeAnim->texY = 0x40;
+        gTradeAnim->scrX = DISPLAY_WIDTH / 2;
+        gTradeAnim->scrY = -0x46;
+        gTradeAnim->alpha = 0;
+        DmaCopyLarge16(3, sPokeballSymbol_Gfx, BG_CHAR_ADDR(1), sizeof(sPokeballSymbol_Gfx), 0x1000);
+        DmaCopy16Defvars(3, sPokeballSymbol_Map, BG_SCREEN_ADDR(18), sizeof(sPokeballSymbol_Map));
+        break;
+    case 4:
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        REG_BG2CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(18);
+        gTradeAnim->texX = 0x40;
+        gTradeAnim->texY = 0x5c;
+        gTradeAnim->sXY = Q_8_8(0.125);
+        gTradeAnim->gbaScale = Q_8_8(4);
+        gTradeAnim->alpha = 0;
+        DmaCopyLarge16(3, sGbaAffine_Gfx, BG_CHAR_ADDR(1), sizeof(sGbaAffine_Gfx), 0x1000);
+        DmaCopy16Defvars(3, sGbaAffineMapCable, BG_SCREEN_ADDR(18), sizeof(sGbaAffineMapCable));
+        break;
+    case 5:
+        gTradeAnim->bg1vofs = 0;
+        gTradeAnim->bg1hofs = 0;
+        REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(5);
+        LZDecompressVram(gBattleTextboxTiles, BG_CHAR_ADDR(0));
+        CpuCopy16(gBattleTextboxTilemap, buffer = (u16 *)gSharedMem, 0x1000);
+        LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
+        FillPalette(0, 0, 2);
+        for (i = 0; i < 0x280; i ++)
+            buffer[i] |= 0x7000;
+        DmaCopy16Defvars(3, gSharedMem, BG_SCREEN_ADDR(5), 0x500);
+        Menu_EraseWindowRect(2, 15, 27, 18);
+        break;
+    case 6:
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        REG_BG2CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_256COLOR | BGCNT_SCREENBASE(18);
+        gTradeAnim->texX = 0x40;
+        gTradeAnim->texY = 0x5c;
+        gTradeAnim->sXY = Q_8_8(1);
+        gTradeAnim->gbaScale = Q_8_8(0.5);
+        gTradeAnim->scrX = DISPLAY_WIDTH / 2;
+        gTradeAnim->scrY = DISPLAY_HEIGHT / 2;
+        gTradeAnim->alpha = 0;
+        DmaCopyLarge16(3, sGbaAffine_Gfx, BG_CHAR_ADDR(1), sizeof(sGbaAffine_Gfx), 0x1000);
+        DmaCopy16Defvars(3, sGbaAffineMapCable, BG_SCREEN_ADDR(18), sizeof(sGbaAffineMapCable));
+        break;
+    case 7:
+        gTradeAnim->bg2vofs = 0;
+        gTradeAnim->bg2hofs = 0;
+        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(18) | BGCNT_TXT512x256;
+        LoadPalette(gTradeGba2_Pal, BG_PLTT_ID(1), sizeof(gTradeGba2_Pal));
+        DmaCopyLarge16(3, gTradeGba_Gfx, BG_CHAR_ADDR(1), 0x1300, 0x1000);
+        DmaCopy16Defvars(3, gTradePlatform_Tilemap, BG_SCREEN_ADDR(18), 0x1000);
+        break;
     }
 }
 
@@ -2745,446 +2745,446 @@ static bool8 DoTradeAnim(void)
 
     switch (gTradeAnim->state)
     {
-        case STATE_START:
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = -0xb4;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 = gMonFrontPicCoords[gTradeAnim->monSpecies[TRADE_PLAYER]].y_offset;
-            gTradeAnim->state ++;
-            gTradeAnim->cachedMapMusic = GetCurrentMapMusic();
-            PlayBGM(MUS_EVOLUTION);
-            break;
-        case STATE_MON_SLIDE_IN:
-            if (gTradeAnim->bg2hofs > 0)
-            {
-                gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 += 3;
-                gTradeAnim->bg2hofs -= 3;
-            }
-            else
-            {
-                gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = 0;
-                gTradeAnim->bg2hofs = 0;
-                gTradeAnim->state = STATE_SEND_MSG;
-            }
-            break;
+    case STATE_START:
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = -0xb4;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 = gMonFrontPicCoords[gTradeAnim->monSpecies[TRADE_PLAYER]].y_offset;
+        gTradeAnim->state ++;
+        gTradeAnim->cachedMapMusic = GetCurrentMapMusic();
+        PlayBGM(MUS_EVOLUTION);
+        break;
+    case STATE_MON_SLIDE_IN:
+        if (gTradeAnim->bg2hofs > 0)
+        {
+            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 += 3;
+            gTradeAnim->bg2hofs -= 3;
+        }
+        else
+        {
+            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 = 0;
+            gTradeAnim->bg2hofs = 0;
+            gTradeAnim->state = STATE_SEND_MSG;
+        }
+        break;
 
-        case STATE_SEND_MSG:
-            StringExpandPlaceholders(gStringVar4, gText_XWillBeSentToY);
+    case STATE_SEND_MSG:
+        StringExpandPlaceholders(gStringVar4, gText_XWillBeSentToY);
+        Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
+        gTradeAnim->state = STATE_BYE_BYE;
+        gTradeAnim->timer = 0;
+        break;
+    case STATE_BYE_BYE:
+        if (++gTradeAnim->timer == 80)
+        {
+            gTradeAnim->releasePokeballSpriteId = CreateTradePokeballSprite(gTradeAnim->monSpriteIds[TRADE_PLAYER], gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 0x78, 0x20, 0x2, 0x1, 0x14, 0xfffff);
+            gTradeAnim->state ++;
+            Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
+            StringExpandPlaceholders(gStringVar4, gText_ByeByeVar1);
             Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
-            gTradeAnim->state = STATE_BYE_BYE;
-            gTradeAnim->timer = 0;
-            break;
-        case STATE_BYE_BYE:
-            if (++gTradeAnim->timer == 80)
-            {
-                gTradeAnim->releasePokeballSpriteId = CreateTradePokeballSprite(gTradeAnim->monSpriteIds[TRADE_PLAYER], gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 0x78, 0x20, 0x2, 0x1, 0x14, 0xfffff);
-                gTradeAnim->state ++;
-                Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
-                StringExpandPlaceholders(gStringVar4, gText_ByeByeVar1);
-                Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
-            }
-            break;
-        case STATE_POKEBALL_DEPART:
-            if (gSprites[gTradeAnim->releasePokeballSpriteId].callback == SpriteCallbackDummy && Text_UpdateWindow(&gTradeAnim->window) == TRUE)
-            {
-                gTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 0x78, 0x20, 0);
-                gSprites[gTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballDepart;
-                DestroySprite(&gSprites[gTradeAnim->releasePokeballSpriteId]);
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_POKEBALL_DEPART_WAIT:
-            // The game waits here for the sprite to finish its animation sequence.
-            break;
-        case STATE_FADE_OUT_TO_GBA_SEND:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            gTradeAnim->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
-            break;
+        }
+        break;
+    case STATE_POKEBALL_DEPART:
+        if (gSprites[gTradeAnim->releasePokeballSpriteId].callback == SpriteCallbackDummy && Text_UpdateWindow(&gTradeAnim->window) == TRUE)
+        {
+            gTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 0x78, 0x20, 0);
+            gSprites[gTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballDepart;
+            DestroySprite(&gSprites[gTradeAnim->releasePokeballSpriteId]);
+            gTradeAnim->state ++;
+        }
+        break;
+    case STATE_POKEBALL_DEPART_WAIT:
+        // The game waits here for the sprite to finish its animation sequence.
+        break;
+    case STATE_FADE_OUT_TO_GBA_SEND:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTradeAnim->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
+        break;
 
-        case STATE_WAIT_FADE_OUT_TO_GBA_SEND:
-            if (!gPaletteFade.active)
-            {
-                SetTradeSequenceBgGpuRegs(4);
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_FADE_IN_TO_GBA_SEND:
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+    case STATE_WAIT_FADE_OUT_TO_GBA_SEND:
+        if (!gPaletteFade.active)
+        {
+            SetTradeSequenceBgGpuRegs(4);
             gTradeAnim->state ++;
-            break;
-        case STATE_WAIT_FADE_IN_TO_GBA_SEND:
-            if (!gPaletteFade.active)
-            {
-                gTradeAnim->state = STATE_GBA_ZOOM_OUT;
-            }
-            break;
-        case STATE_GBA_ZOOM_OUT:
-            if (gTradeAnim->gbaScale > Q_8_8(1))
-            {
-                gTradeAnim->gbaScale -= 0x34;
-            }
-            else
-            {
-                SetTradeSequenceBgGpuRegs(1);
-                gTradeAnim->gbaScale = Q_8_8(0.5);
-                gTradeAnim->state ++;
-                gTradeAnim->timer = 0;
-            }
-            gTradeAnim->sXY = 0x8000 / gTradeAnim->gbaScale;
-            break;
-        case STATE_GBA_FLASH_SEND:
-            if (++ gTradeAnim->timer > 20)
-            {
-                SetTradeSequenceBgGpuRegs(3);
-                SetTradeBGAffine();
-                gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 0x78, 0x50, 0);
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_GBA_STOP_FLASH_SEND:
-            if (gSprites[gTradeAnim->connectionSpriteId2].animEnded)
-            {
-                DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
-                REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2;
-                REG_BLDALPHA = BLDALPHA_BLEND(12, 4);
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_PAN_AWAY_GBA:
-            if (-- gTradeAnim->bg1vofs == 0x13C)
-            {
-                gTradeAnim->state ++;
-            }
-            if (gTradeAnim->bg1vofs == 0x148)
-            {
-                gTradeAnim->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 0x80, 0x41, 0);
-            }
-            break;
-        case STATE_CREATE_LINK_MON_LEAVING:
-            gTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 0x80, 0x50, 3);
-            gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x80, 0x50, 0);
-            StartSpriteAnim(&gSprites[gTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
+        }
+        break;
+    case STATE_FADE_IN_TO_GBA_SEND:
+        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        gTradeAnim->state ++;
+        break;
+    case STATE_WAIT_FADE_IN_TO_GBA_SEND:
+        if (!gPaletteFade.active)
+        {
+            gTradeAnim->state = STATE_GBA_ZOOM_OUT;
+        }
+        break;
+    case STATE_GBA_ZOOM_OUT:
+        if (gTradeAnim->gbaScale > Q_8_8(1))
+        {
+            gTradeAnim->gbaScale -= 0x34;
+        }
+        else
+        {
+            SetTradeSequenceBgGpuRegs(1);
+            gTradeAnim->gbaScale = Q_8_8(0.5);
             gTradeAnim->state ++;
-            break;
-        case STATE_LINK_MON_TRAVEL_OUT:
-            if ((gTradeAnim->bg1vofs -= 2) == 0xA6)
-            {
-                gTradeAnim->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
-            }
-            UpdateTradeBGAffinePan(0);
-            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            break;
-        case STATE_LINK_MON_TRAVEL_OFFSCREEN:
-            gSprites[gTradeAnim->connectionSpriteId1].y -= 2;
-            gSprites[gTradeAnim->connectionSpriteId2].y -= 2;
-            UpdateTradeBGAffinePan(0);
-            if (gSprites[gTradeAnim->connectionSpriteId1].y < -8)
-            {
-                gTradeAnim->state = STATE_FADE_OUT_TO_CROSSING;
-            }
-            break;
-        case STATE_FADE_OUT_TO_CROSSING:
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
-            gTradeAnim->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
-            break;
-        case STATE_WAIT_FADE_OUT_TO_CROSSING:
-            if (!gPaletteFade.active)
-            {
-                DestroySprite(&gSprites[gTradeAnim->connectionSpriteId1]);
-                DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
-                SetTradeSequenceBgGpuRegs(2);
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_FADE_IN_TO_CROSSING:
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-            gTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x6f, 0xaa, 0);
-            gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x81, -0xa, 0);
+            gTradeAnim->timer = 0;
+        }
+        gTradeAnim->sXY = 0x8000 / gTradeAnim->gbaScale;
+        break;
+    case STATE_GBA_FLASH_SEND:
+        if (++ gTradeAnim->timer > 20)
+        {
+            SetTradeSequenceBgGpuRegs(3);
+            SetTradeBGAffine();
+            gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 0x78, 0x50, 0);
             gTradeAnim->state ++;
-            break;
-        case STATE_WAIT_FADE_IN_TO_CROSSING:
-            if (!gPaletteFade.active)
-            {
-                PlaySE(SE_WARP_OUT);
-                gTradeAnim->state ++;
-            }
-            gSprites[gTradeAnim->connectionSpriteId1].y2 -= 3;
-            gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
-            break;
-        case STATE_CROSSING_LINK_MONS_ENTER:
-            gSprites[gTradeAnim->connectionSpriteId1].y2 -= 3;
-            gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
-            if (gSprites[gTradeAnim->connectionSpriteId1].y2 <= -0x5a)
-            {
-                gSprites[gTradeAnim->connectionSpriteId1].data[1] = 1;
-                gSprites[gTradeAnim->connectionSpriteId2].data[1] = 1;
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_CROSSING_BLEND_WHITE_1:
-            BlendPalettes(0x1, 16, RGB_WHITEALPHA);
+        }
+        break;
+    case STATE_GBA_STOP_FLASH_SEND:
+        if (gSprites[gTradeAnim->connectionSpriteId2].animEnded)
+        {
+            DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
+            REG_BLDCNT = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2;
+            REG_BLDALPHA = BLDALPHA_BLEND(12, 4);
             gTradeAnim->state ++;
-            break;
-        case STATE_CROSSING_BLEND_WHITE_2:
-            BlendPalettes(0x1,  0, RGB_WHITEALPHA);
+        }
+        break;
+    case STATE_PAN_AWAY_GBA:
+        if (-- gTradeAnim->bg1vofs == 0x13C)
+        {
             gTradeAnim->state ++;
-            break;
-        case STATE_CROSSING_BLEND_WHITE_3:
-            BlendPalettes(0x1, 16, RGB_WHITEALPHA);
-            gTradeAnim->state ++;
-            break;
-        case STATE_CROSSING_CREATE_MON_PICS:
-            if (!IsMonSpriteNotFlipped(gTradeAnim->monSpecies[TRADE_PLAYER]))
-            {
-                gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].affineAnims = sAffineAnims_CrossingMonPics;
-                gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-                CalcCenterToCornerVec(&gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]], SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
-                StartSpriteAffineAnim(&gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
-            }
-            else
-            {
-                StartSpriteAffineAnim(&gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
-            }
-            StartSpriteAffineAnim(&gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x = 0x3c;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 0xb4;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y = 0xc0;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y = -0x20;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = FALSE;
-            gTradeAnim->state ++;
-            break;
-        case STATE_CROSSING_MON_PICS_MOVE:
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 -= 3;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 += 3;
-            if (-DISPLAY_HEIGHT > gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 && gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 >= -DISPLAY_HEIGHT - 3)
-            {
-                PlaySE(SE_WARP_IN);
-            }
-            if (gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 < -0xde)
-            {
-                gSprites[gTradeAnim->connectionSpriteId1].data[1] = 0;
-                gSprites[gTradeAnim->connectionSpriteId2].data[1] = 0;
-                gTradeAnim->state ++;
-                gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = TRUE;
-                gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = TRUE;
-                BlendPalettes(0x1, 0, RGB_WHITEALPHA);
-            }
-            break;
-        case STATE_CROSSING_LINK_MONS_EXIT:
-            gSprites[gTradeAnim->connectionSpriteId1].y2 -= 3;
-            gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
-            if (gSprites[gTradeAnim->connectionSpriteId1].y2 <= -0xde)
-            {
-                BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
-                gTradeAnim->state ++;
-                DestroySprite(&gSprites[gTradeAnim->connectionSpriteId1]);
-                DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
-            }
-            break;
-        case STATE_CREATE_LINK_MON_ARRIVING:
-            if (!gPaletteFade.active)
-            {
-                gTradeAnim->state ++;
-                SetTradeSequenceBgGpuRegs(1);
-                gTradeAnim->bg1vofs = 0xa6;
-                gTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 0x80, -0x14, 3);
-                gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x80, -0x14, 0);
-                StartSpriteAnim(&gSprites[gTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
-            }
-            break;
-        case STATE_FADE_OUT_TO_GBA_RECV:
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-            gTradeAnim->state ++;
-            break;
-        case STATE_WAIT_FADE_OUT_TO_GBA_RECV:
-            REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            UpdateTradeBGAffinePan(1);
-            if (!gPaletteFade.active)
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_LINK_MON_TRAVEL_IN:
-            UpdateTradeBGAffinePan(1);
-            gSprites[gTradeAnim->connectionSpriteId1].y2 += 3;
-            gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
-            if (gSprites[gTradeAnim->connectionSpriteId1].y2 + gSprites[gTradeAnim->connectionSpriteId1].y == 64)
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_PAN_TO_GBA:
-            UpdateTradeBGAffinePan(1);
-            if ((gTradeAnim->bg1vofs += 2) > 0x13c)
-            {
-                gTradeAnim->bg1vofs = 0x13c;
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_DESTROY_LINK_MON:
+        }
+        if (gTradeAnim->bg1vofs == 0x148)
+        {
+            gTradeAnim->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 0x80, 0x41, 0);
+        }
+        break;
+    case STATE_CREATE_LINK_MON_LEAVING:
+        gTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 0x80, 0x50, 3);
+        gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x80, 0x50, 0);
+        StartSpriteAnim(&gSprites[gTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
+        gTradeAnim->state ++;
+        break;
+    case STATE_LINK_MON_TRAVEL_OUT:
+        if ((gTradeAnim->bg1vofs -= 2) == 0xA6)
+        {
+            gTradeAnim->state = STATE_LINK_MON_TRAVEL_OFFSCREEN;
+        }
+        UpdateTradeBGAffinePan(0);
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        break;
+    case STATE_LINK_MON_TRAVEL_OFFSCREEN:
+        gSprites[gTradeAnim->connectionSpriteId1].y -= 2;
+        gSprites[gTradeAnim->connectionSpriteId2].y -= 2;
+        UpdateTradeBGAffinePan(0);
+        if (gSprites[gTradeAnim->connectionSpriteId1].y < -8)
+        {
+            gTradeAnim->state = STATE_FADE_OUT_TO_CROSSING;
+        }
+        break;
+    case STATE_FADE_OUT_TO_CROSSING:
+        BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+        gTradeAnim->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
+        break;
+    case STATE_WAIT_FADE_OUT_TO_CROSSING:
+        if (!gPaletteFade.active)
+        {
             DestroySprite(&gSprites[gTradeAnim->connectionSpriteId1]);
             DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
+            SetTradeSequenceBgGpuRegs(2);
             gTradeAnim->state ++;
-            gTradeAnim->timer = 0;
-            break;
-        case STATE_LINK_MON_ARRIVED_DELAY:
-            if (++ gTradeAnim->timer == 10)
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_MOVE_GBA_TO_CENTER:
-            if (++ gTradeAnim->bg1vofs > 0x15c)
-            {
-                gTradeAnim->bg1vofs = 0x15c;
-                gTradeAnim->state ++;
-            }
-            if (gTradeAnim->bg1vofs == 0x148)
-                gTradeAnim->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 0x80, 0x41, 0);
-            gSprites[gTradeAnim->cableEndSpriteId].callback = SpriteCB_CableEndReceiving;
-            break;
-        case STATE_GBA_FLASH_RECV:
-            gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 0x78, 0x50, 0);
-            gTradeAnim->state = STATE_GBA_STOP_FLASH_RECV;
-            break;
+        }
+        break;
+    case STATE_FADE_IN_TO_CROSSING:
+        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        gTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x6f, 0xaa, 0);
+        gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x81, -0xa, 0);
+        gTradeAnim->state ++;
+        break;
+    case STATE_WAIT_FADE_IN_TO_CROSSING:
+        if (!gPaletteFade.active)
+        {
+            PlaySE(SE_WARP_OUT);
+            gTradeAnim->state ++;
+        }
+        gSprites[gTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
+        break;
+    case STATE_CROSSING_LINK_MONS_ENTER:
+        gSprites[gTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[gTradeAnim->connectionSpriteId1].y2 <= -0x5a)
+        {
+            gSprites[gTradeAnim->connectionSpriteId1].data[1] = 1;
+            gSprites[gTradeAnim->connectionSpriteId2].data[1] = 1;
+            gTradeAnim->state ++;
+        }
+        break;
+    case STATE_CROSSING_BLEND_WHITE_1:
+        BlendPalettes(0x1, 16, RGB_WHITEALPHA);
+        gTradeAnim->state ++;
+        break;
+    case STATE_CROSSING_BLEND_WHITE_2:
+        BlendPalettes(0x1,  0, RGB_WHITEALPHA);
+        gTradeAnim->state ++;
+        break;
+    case STATE_CROSSING_BLEND_WHITE_3:
+        BlendPalettes(0x1, 16, RGB_WHITEALPHA);
+        gTradeAnim->state ++;
+        break;
+    case STATE_CROSSING_CREATE_MON_PICS:
+        if (!IsMonSpriteNotFlipped(gTradeAnim->monSpecies[TRADE_PLAYER]))
+        {
+            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].affineAnims = sAffineAnims_CrossingMonPics;
+            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+            CalcCenterToCornerVec(&gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]], SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), ST_OAM_AFFINE_DOUBLE);
+            StartSpriteAffineAnim(&gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
+        }
+        else
+        {
+            StartSpriteAffineAnim(&gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]], 0);
+        }
+        StartSpriteAffineAnim(&gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].x = 0x3c;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 0xb4;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y = 0xc0;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y = -0x20;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = FALSE;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = FALSE;
+        gTradeAnim->state ++;
+        break;
+    case STATE_CROSSING_MON_PICS_MOVE:
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 -= 3;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 += 3;
+        if (-DISPLAY_HEIGHT > gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 && gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 >= -DISPLAY_HEIGHT - 3)
+        {
+            PlaySE(SE_WARP_IN);
+        }
+        if (gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].y2 < -0xde)
+        {
+            gSprites[gTradeAnim->connectionSpriteId1].data[1] = 0;
+            gSprites[gTradeAnim->connectionSpriteId2].data[1] = 0;
+            gTradeAnim->state ++;
+            gSprites[gTradeAnim->monSpriteIds[TRADE_PLAYER]].invisible = TRUE;
+            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].invisible = TRUE;
+            BlendPalettes(0x1, 0, RGB_WHITEALPHA);
+        }
+        break;
+    case STATE_CROSSING_LINK_MONS_EXIT:
+        gSprites[gTradeAnim->connectionSpriteId1].y2 -= 3;
+        gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[gTradeAnim->connectionSpriteId1].y2 <= -0xde)
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+            gTradeAnim->state ++;
+            DestroySprite(&gSprites[gTradeAnim->connectionSpriteId1]);
+            DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
+        }
+        break;
+    case STATE_CREATE_LINK_MON_ARRIVING:
+        if (!gPaletteFade.active)
+        {
+            gTradeAnim->state ++;
+            SetTradeSequenceBgGpuRegs(1);
+            gTradeAnim->bg1vofs = 0xa6;
+            gTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonGlow, 0x80, -0x14, 3);
+            gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 0x80, -0x14, 0);
+            StartSpriteAnim(&gSprites[gTradeAnim->connectionSpriteId2], ANIM_LINKMON_SMALL);
+        }
+        break;
+    case STATE_FADE_OUT_TO_GBA_RECV:
+        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        gTradeAnim->state ++;
+        break;
+    case STATE_WAIT_FADE_OUT_TO_GBA_RECV:
+        REG_DISPCNT = DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        UpdateTradeBGAffinePan(1);
+        if (!gPaletteFade.active)
+        {
+            gTradeAnim->state ++;
+        }
+        break;
+    case STATE_LINK_MON_TRAVEL_IN:
+        UpdateTradeBGAffinePan(1);
+        gSprites[gTradeAnim->connectionSpriteId1].y2 += 3;
+        gSprites[gTradeAnim->connectionSpriteId2].y2 += 3;
+        if (gSprites[gTradeAnim->connectionSpriteId1].y2 + gSprites[gTradeAnim->connectionSpriteId1].y == 64)
+        {
+            gTradeAnim->state ++;
+        }
+        break;
+    case STATE_PAN_TO_GBA:
+        UpdateTradeBGAffinePan(1);
+        if ((gTradeAnim->bg1vofs += 2) > 0x13c)
+        {
+            gTradeAnim->bg1vofs = 0x13c;
+            gTradeAnim->state ++;
+        }
+        break;
+    case STATE_DESTROY_LINK_MON:
+        DestroySprite(&gSprites[gTradeAnim->connectionSpriteId1]);
+        DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
+        gTradeAnim->state ++;
+        gTradeAnim->timer = 0;
+        break;
+    case STATE_LINK_MON_ARRIVED_DELAY:
+        if (++ gTradeAnim->timer == 10)
+        {
+            gTradeAnim->state ++;
+        }
+        break;
+    case STATE_MOVE_GBA_TO_CENTER:
+        if (++ gTradeAnim->bg1vofs > 0x15c)
+        {
+            gTradeAnim->bg1vofs = 0x15c;
+            gTradeAnim->state ++;
+        }
+        if (gTradeAnim->bg1vofs == 0x148)
+            gTradeAnim->cableEndSpriteId = CreateSprite(&sSpriteTemplate_CableEnd, 0x80, 0x41, 0);
+        gSprites[gTradeAnim->cableEndSpriteId].callback = SpriteCB_CableEndReceiving;
+        break;
+    case STATE_GBA_FLASH_RECV:
+        gTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_GbaScreenFlash_Long, 0x78, 0x50, 0);
+        gTradeAnim->state = STATE_GBA_STOP_FLASH_RECV;
+        break;
 
-        case STATE_GBA_STOP_FLASH_RECV:
-            if (gSprites[gTradeAnim->connectionSpriteId2].animEnded)
-            {
-                DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
-                SetTradeSequenceBgGpuRegs(6);
-                gTradeAnim->state ++;
-                PlaySE(SE_M_SAND_ATTACK);
-            }
-            break;
-        case STATE_GBA_ZOOM_IN:
-            if (gTradeAnim->gbaScale < Q_8_8(4))
-            {
-                gTradeAnim->gbaScale += 0x34;
-            }
-            else
-            {
-                gTradeAnim->gbaScale = Q_8_8(4);
-                gTradeAnim->state ++;
-            }
-            gTradeAnim->sXY = 0x8000 / gTradeAnim->gbaScale;
-            break;
-        case STATE_FADE_OUT_TO_NEW_MON:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            gTradeAnim->state = STATE_WAIT_FADE_OUT_TO_NEW_MON;
-            break;
+    case STATE_GBA_STOP_FLASH_RECV:
+        if (gSprites[gTradeAnim->connectionSpriteId2].animEnded)
+        {
+            DestroySprite(&gSprites[gTradeAnim->connectionSpriteId2]);
+            SetTradeSequenceBgGpuRegs(6);
+            gTradeAnim->state ++;
+            PlaySE(SE_M_SAND_ATTACK);
+        }
+        break;
+    case STATE_GBA_ZOOM_IN:
+        if (gTradeAnim->gbaScale < Q_8_8(4))
+        {
+            gTradeAnim->gbaScale += 0x34;
+        }
+        else
+        {
+            gTradeAnim->gbaScale = Q_8_8(4);
+            gTradeAnim->state ++;
+        }
+        gTradeAnim->sXY = 0x8000 / gTradeAnim->gbaScale;
+        break;
+    case STATE_FADE_OUT_TO_NEW_MON:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTradeAnim->state = STATE_WAIT_FADE_OUT_TO_NEW_MON;
+        break;
 
-        case STATE_WAIT_FADE_OUT_TO_NEW_MON:
-            if (!gPaletteFade.active)
-            {
-                SetTradeSequenceBgGpuRegs(5);
-                SetTradeSequenceBgGpuRegs(7);
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_FADE_IN_TO_NEW_MON:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    case STATE_WAIT_FADE_OUT_TO_NEW_MON:
+        if (!gPaletteFade.active)
+        {
+            SetTradeSequenceBgGpuRegs(5);
+            SetTradeSequenceBgGpuRegs(7);
             gTradeAnim->state ++;
-            break;
-        case STATE_WAIT_FADE_IN_TO_NEW_MON:
-            REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-            if (!gPaletteFade.active)
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_POKEBALL_ARRIVE:
-            gTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 0x78, -0x8, 0);
-            gSprites[gTradeAnim->bouncingPokeballSpriteId].data[3] = 0x4a;
-            gSprites[gTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballArrive;
-            StartSpriteAnim(&gSprites[gTradeAnim->bouncingPokeballSpriteId], 1);
-            StartSpriteAffineAnim(&gSprites[gTradeAnim->bouncingPokeballSpriteId], 2);
-            BlendPalettes(1 << (16 + gSprites[gTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 16, RGB_WHITEALPHA);
+        }
+        break;
+    case STATE_FADE_IN_TO_NEW_MON:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        gTradeAnim->state ++;
+        break;
+    case STATE_WAIT_FADE_IN_TO_NEW_MON:
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        if (!gPaletteFade.active)
+        {
             gTradeAnim->state ++;
-            gTradeAnim->timer = 0;
-            break;
-        case STATE_FADE_POKEBALL_TO_NORMAL:
-            BeginNormalPaletteFade(1 << (16 + gSprites[gTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
+        }
+        break;
+    case STATE_POKEBALL_ARRIVE:
+        gTradeAnim->bouncingPokeballSpriteId = CreateSprite(&sSpriteTemplate_Pokeball, 0x78, -0x8, 0);
+        gSprites[gTradeAnim->bouncingPokeballSpriteId].data[3] = 0x4a;
+        gSprites[gTradeAnim->bouncingPokeballSpriteId].callback = SpriteCB_BouncingPokeballArrive;
+        StartSpriteAnim(&gSprites[gTradeAnim->bouncingPokeballSpriteId], 1);
+        StartSpriteAffineAnim(&gSprites[gTradeAnim->bouncingPokeballSpriteId], 2);
+        BlendPalettes(1 << (16 + gSprites[gTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 16, RGB_WHITEALPHA);
+        gTradeAnim->state ++;
+        gTradeAnim->timer = 0;
+        break;
+    case STATE_FADE_POKEBALL_TO_NORMAL:
+        BeginNormalPaletteFade(1 << (16 + gSprites[gTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
+        gTradeAnim->state ++;
+        break;
+    case STATE_POKEBALL_ARRIVE_WAIT:
+        if (gSprites[gTradeAnim->bouncingPokeballSpriteId].callback == SpriteCallbackDummy)
+        {
             gTradeAnim->state ++;
-            break;
-        case STATE_POKEBALL_ARRIVE_WAIT:
-            if (gSprites[gTradeAnim->bouncingPokeballSpriteId].callback == SpriteCallbackDummy)
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_SHOW_NEW_MON:
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 0x78;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y = gMonFrontPicCoords[gTradeAnim->monSpecies[TRADE_PARTNER]].y_offset + 60;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].x2 = 0;
-            gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 = 0;
-            CreatePokeballSpriteToReleaseMon(gTradeAnim->monSpriteIds[TRADE_PARTNER], gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 0x78, 0x54, 2, 1, 0x14, 0xfffff);
-            FreeSpriteOamMatrix(&gSprites[gTradeAnim->bouncingPokeballSpriteId]);
-            DestroySprite(&gSprites[gTradeAnim->bouncingPokeballSpriteId]);
+        }
+        break;
+    case STATE_SHOW_NEW_MON:
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].x = 0x78;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y = gMonFrontPicCoords[gTradeAnim->monSpecies[TRADE_PARTNER]].y_offset + 60;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].x2 = 0;
+        gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 = 0;
+        CreatePokeballSpriteToReleaseMon(gTradeAnim->monSpriteIds[TRADE_PARTNER], gSprites[gTradeAnim->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 0x78, 0x54, 2, 1, 0x14, 0xfffff);
+        FreeSpriteOamMatrix(&gSprites[gTradeAnim->bouncingPokeballSpriteId]);
+        DestroySprite(&gSprites[gTradeAnim->bouncingPokeballSpriteId]);
+        gTradeAnim->state ++;
+        break;
+    case STATE_NEW_MON_MSG:
+        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
+        Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
+        StringExpandPlaceholders(gStringVar4, gText_XSentOverY);
+        Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
+        gTradeAnim->state ++;
+        gTradeAnim->timer = 0;
+        break;
+    case STATE_TAKE_CARE_OF_MON:
+        if (++ gTradeAnim->timer == 4)
+        {
+            PlayFanfare(MUS_EVOLVED);
+        }
+        if (gTradeAnim->timer == 0xf0)
+        {
             gTradeAnim->state ++;
-            break;
-        case STATE_NEW_MON_MSG:
-            REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
             Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
-            StringExpandPlaceholders(gStringVar4, gText_XSentOverY);
+            StringExpandPlaceholders(gStringVar4, gText_TakeGoodCareOfX);
             Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
-            gTradeAnim->state ++;
             gTradeAnim->timer = 0;
-            break;
-        case STATE_TAKE_CARE_OF_MON:
-            if (++ gTradeAnim->timer == 4)
-            {
-                PlayFanfare(MUS_EVOLVED);
-            }
-            if (gTradeAnim->timer == 0xf0)
-            {
-                gTradeAnim->state ++;
-                Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
-                StringExpandPlaceholders(gStringVar4, gText_TakeGoodCareOfX);
-                Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
-                gTradeAnim->timer = 0;
-            }
-            break;
-        case STATE_AFTER_NEW_MON_DELAY: // OneHand
-            if (++ gTradeAnim->timer == 60)
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_CHECK_RIBBONS:
-            CheckPartnersMonForRibbons();
+        }
+        break;
+    case STATE_AFTER_NEW_MON_DELAY: // OneHand
+        if (++ gTradeAnim->timer == 60)
+        {
             gTradeAnim->state ++;
-            break;
-        case STATE_END_LINK_TRADE:
-            if (gTradeAnim->isLinkTrade)
-            {
-                return TRUE;
-            }
-            else if (JOY_NEW(A_BUTTON))
-            {
-                gTradeAnim->state ++;
-            }
-            break;
-        case STATE_TRY_EVOLUTION: // Only if in-game trade
-            TradeMons(gSpecialVar_0x8005, 0);
-            gCB2_AfterEvolution = CB2_InGameTrade;
-            evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
-            if (evoTarget != SPECIES_NONE)
-                TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
+        }
+        break;
+    case STATE_CHECK_RIBBONS:
+        CheckPartnersMonForRibbons();
+        gTradeAnim->state ++;
+        break;
+    case STATE_END_LINK_TRADE:
+        if (gTradeAnim->isLinkTrade)
+        {
+            return TRUE;
+        }
+        else if (JOY_NEW(A_BUTTON))
+        {
             gTradeAnim->state ++;
-            break;
-        case STATE_FADE_OUT_END:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            gTradeAnim->state ++;
-            break;
-        case STATE_WAIT_FADE_OUT_END:
-            if (!gPaletteFade.active)
-            {
-                PlayBGM(gTradeAnim->cachedMapMusic);
-                SetMainCallback2(CB2_ReturnToField);
-                BufferInGameTradeMonName();
-            }
-            break;
+        }
+        break;
+    case STATE_TRY_EVOLUTION: // Only if in-game trade
+        TradeMons(gSpecialVar_0x8005, 0);
+        gCB2_AfterEvolution = CB2_InGameTrade;
+        evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
+        if (evoTarget != SPECIES_NONE)
+            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
+        gTradeAnim->state ++;
+        break;
+    case STATE_FADE_OUT_END:
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTradeAnim->state ++;
+        break;
+    case STATE_WAIT_FADE_OUT_END:
+        if (!gPaletteFade.active)
+        {
+            PlayBGM(gTradeAnim->cachedMapMusic);
+            SetMainCallback2(CB2_ReturnToField);
+            BufferInGameTradeMonName();
+        }
+        break;
     }
     return FALSE;
 }
@@ -3194,19 +3194,19 @@ static void CB2_TryLinkTradeEvolution(void)
     u16 evoTarget;
     switch (gMain.state)
     {
-        case 0:
-            gMain.state = 4;
-            gSoftResetDisabled = TRUE;
-            break;
-        case 4:
-            gCB2_AfterEvolution = CB2_SaveAndEndTrade;
-            evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
-            if (evoTarget != SPECIES_NONE)
-                TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
-            else
-                SetMainCallback2(CB2_SaveAndEndTrade);
-            gSelectedTradeMonPositions[TRADE_PLAYER] = 255;
-            break;
+    case 0:
+        gMain.state = 4;
+        gSoftResetDisabled = TRUE;
+        break;
+    case 4:
+        gCB2_AfterEvolution = CB2_SaveAndEndTrade;
+        evoTarget = GetEvolutionTargetSpecies(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], EVO_MODE_TRADE, ITEM_NONE);
+        if (evoTarget != SPECIES_NONE)
+            TradeEvolutionScene(&gPlayerParty[gSelectedTradeMonPositions[TRADE_PLAYER]], evoTarget, gTradeAnim->monSpriteIds[TRADE_PARTNER], gSelectedTradeMonPositions[TRADE_PLAYER]);
+        else
+            SetMainCallback2(CB2_SaveAndEndTrade);
+        gSelectedTradeMonPositions[TRADE_PLAYER] = 255;
+        break;
     }
     if (!HasLinkErrorOccurred())
         RunTasks();
@@ -3457,123 +3457,123 @@ static void CB2_SaveAndEndTrade(void)
 {
     switch (gMain.state)
     {
-        case 0:
-            gTradeAnim = &eTradeSharedMem.tradeAnim;
+    case 0:
+        gTradeAnim = &eTradeSharedMem.tradeAnim;
+        gMain.state ++;
+        Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
+        StringExpandPlaceholders(gStringVar4, gText_CommunicationStandby5);
+        Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
+        break;
+    case 1:
+        SetLinkStandbyCallback();
+        gMain.state = 100;
+        gTradeAnim->timer = 0;
+        break;
+    case 100:
+        if (++ gTradeAnim->timer > 180)
+        {
+            gMain.state = 101;
+            gTradeAnim->timer = 0;
+        }
+        if (IsLinkTaskFinished())
+        {
+            gMain.state = 2;
+        }
+        break;
+    case 101:
+        if (IsLinkTaskFinished())
+        {
+            gMain.state = 2;
+        }
+        break;
+    case 2:
+        gMain.state = 50;
+        Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
+        Text_InitWindowAndPrintText(&gTradeAnim->window, gText_SavingDontTurnOffPower, gTradeAnim->textWindowBaseTileNum, 2, 15);
+        break;
+    case 50:
+        SetContinueGameWarpStatusToDynamicWarp();
+        IncrementGameStat(GAME_STAT_POKEMON_TRADES);
+        LinkFullSave_Init();
+        gMain.state ++;
+        gTradeAnim->timer = 0;
+        break;
+    case 51:
+        if (++ gTradeAnim->timer == 5)
+        {
             gMain.state ++;
-            Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
-            StringExpandPlaceholders(gStringVar4, gText_CommunicationStandby5);
-            Text_InitWindowAndPrintText(&gTradeAnim->window, gStringVar4, gTradeAnim->textWindowBaseTileNum, 2, 15);
-            break;
-        case 1:
-            SetLinkStandbyCallback();
-            gMain.state = 100;
+        }
+        break;
+    case 52:
+        if (LinkFullSave_WriteSector())
+        {
+            ClearContinueGameWarpStatus2();
+            gMain.state = 4;
+        }
+        else
+        {
             gTradeAnim->timer = 0;
-            break;
-        case 100:
-            if (++ gTradeAnim->timer > 180)
-            {
-                gMain.state = 101;
-                gTradeAnim->timer = 0;
-            }
-            if (IsLinkTaskFinished())
-            {
-                gMain.state = 2;
-            }
-            break;
-        case 101:
-            if (IsLinkTaskFinished())
-            {
-                gMain.state = 2;
-            }
-            break;
-        case 2:
-            gMain.state = 50;
-            Text_EraseWindowRect(&gTradeAnim->window, 0, 0, 29, 19);
-            Text_InitWindowAndPrintText(&gTradeAnim->window, gText_SavingDontTurnOffPower, gTradeAnim->textWindowBaseTileNum, 2, 15);
-            break;
-        case 50:
-            SetContinueGameWarpStatusToDynamicWarp();
-            IncrementGameStat(GAME_STAT_POKEMON_TRADES);
-            LinkFullSave_Init();
+            gMain.state = 51;
+        }
+        break;
+    case 4:
+        LinkFullSave_ReplaceLastSector();
+        gMain.state = 40;
+        gTradeAnim->timer = 0;
+        break;
+    case 40:
+        if (++ gTradeAnim->timer > 50)
+        {
+            gTradeAnim->timer = 0;
+            gMain.state = 41;
+        }
+        break;
+    case 41:
+        SetLinkStandbyCallback();
+        gMain.state = 42;
+        break;
+    case 42:
+        if (IsLinkTaskFinished())
+        {
+            LinkFullSave_SetLastSectorSignature();
+            gSoftResetDisabled = FALSE;
+            gMain.state = 5;
+        }
+        break;
+    case 5:
+        if (++ gTradeAnim->timer > 60)
+        {
             gMain.state ++;
-            gTradeAnim->timer = 0;
-            break;
-        case 51:
-            if (++ gTradeAnim->timer == 5)
-            {
-                gMain.state ++;
-            }
-            break;
-        case 52:
-            if (LinkFullSave_WriteSector())
-            {
-                ClearContinueGameWarpStatus2();
-                gMain.state = 4;
-            }
-            else
-            {
-                gTradeAnim->timer = 0;
-                gMain.state = 51;
-            }
-            break;
-        case 4:
-            LinkFullSave_ReplaceLastSector();
-            gMain.state = 40;
-            gTradeAnim->timer = 0;
-            break;
-        case 40:
-            if (++ gTradeAnim->timer > 50)
-            {
-                gTradeAnim->timer = 0;
-                gMain.state = 41;
-            }
-            break;
-        case 41:
             SetLinkStandbyCallback();
-            gMain.state = 42;
-            break;
-        case 42:
-            if (IsLinkTaskFinished())
-            {
-                LinkFullSave_SetLastSectorSignature();
-                gSoftResetDisabled = FALSE;
-                gMain.state = 5;
-            }
-            break;
-        case 5:
-            if (++ gTradeAnim->timer > 60)
-            {
-                gMain.state ++;
-                SetLinkStandbyCallback();
-            }
-            break;
-        case 6:
-            if (IsLinkTaskFinished())
-            {
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-                gMain.state ++;
-            }
-            break;
-        case 7:
-            if (!gPaletteFade.active)
-            {
-                FadeOutBGM(3);
-                gMain.state ++;
-            }
-            break;
-        case 8:
-            if (IsBGMStopped() == TRUE)
-            {
-                SetCloseLinkCallback();
-                gMain.state ++;
-            }
-            break;
-        case 9:
-            if (!gReceivedRemoteLinkPlayers)
-            {
-                SetMainCallback2(CB2_ReturnToTradeMenuAfterLinkTrade);
-            }
-            break;
+        }
+        break;
+    case 6:
+        if (IsLinkTaskFinished())
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gMain.state ++;
+        }
+        break;
+    case 7:
+        if (!gPaletteFade.active)
+        {
+            FadeOutBGM(3);
+            gMain.state ++;
+        }
+        break;
+    case 8:
+        if (IsBGMStopped() == TRUE)
+        {
+            SetCloseLinkCallback();
+            gMain.state ++;
+        }
+        break;
+    case 9:
+        if (!gReceivedRemoteLinkPlayers)
+        {
+            SetMainCallback2(CB2_ReturnToTradeMenuAfterLinkTrade);
+        }
+        break;
     }
     if (!HasLinkErrorOccurred())
     {
