@@ -304,7 +304,7 @@ struct PokenavState
     /*0xCED4*/ struct Sprite *trainerEyesNameSprites[5];
     /*0xCEE8*/ struct TrainerEyesEntry trainerEyesEntries[TRAINER_EYES_COUNT];
     /*0xD110*/ const u8 *trainerEyeDescriptionLines[CHECK_PAGE_ENTRY_COUNT];
-    /*0xD120*/ u8 fillerD114[0x18];
+    /*0xD120*/ u8 fillerD120[0x18];
     /*0xD138*/ u8 trainerEyesLocationTextBuffer[0x20];
     /*0xD158*/ u16 numRegistered;
     /*0xD15A*/ s16 trainerEyesPortraitXOffset;
@@ -314,7 +314,7 @@ struct PokenavState
     /*0xD160*/ u16 setupStep;
     /*0xD162*/ u8 unkD162;
     /*0xD164*/ struct UsePokeblockSession info;
-    /*0xD1D4*/ u8 fillerD1D6[0x2];
+    /*0xD1D4*/ u8 fillerD1D4[0x2];
     /*0xD1D6*/ u16 conditionMonSpecies[CONDITION_MONS_LOADED];
     /*0xD1DC*/ u16 portraitPaletteOffset;
     /*0xD1DE*/ u16 portraitTileStart;
