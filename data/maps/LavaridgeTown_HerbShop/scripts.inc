@@ -1,7 +1,7 @@
-LavaridgeTown_HerbShop_MapScripts:: @ 8153628
+LavaridgeTown_HerbShop_MapScripts::
 	.byte 0
 
-LavaridgeTown_HerbShop_EventScript_Clerk:: @ 8153629
+LavaridgeTown_HerbShop_EventScript_Clerk::
 	lock
 	faceplayer
 	message LavaridgeTown_HerbShop_Text_WelcomeToHerbShop
@@ -12,18 +12,18 @@ LavaridgeTown_HerbShop_EventScript_Clerk:: @ 8153629
 	end
 
 	.align 2
-LavaridgeTown_HerbShop_Pokemart:: @ 8153640
+LavaridgeTown_HerbShop_Pokemart:
 	.2byte ITEM_ENERGY_POWDER
 	.2byte ITEM_ENERGY_ROOT
 	.2byte ITEM_HEAL_POWDER
 	.2byte ITEM_REVIVAL_HERB
 	pokemartlistend
 
-LavaridgeTown_HerbShop_EventScript_ExpertM:: @ 815364C
+LavaridgeTown_HerbShop_EventScript_ExpertM::
 	msgbox LavaridgeTown_HerbShop_Text_HerbalMedicineWorksButMonWillDislike, MSGBOX_NPC
 	end
 
-LavaridgeTown_HerbShop_EventScript_OldMan:: @ 8153655
+LavaridgeTown_HerbShop_EventScript_OldMan::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_CHARCOAL, LavaridgeTown_HerbShop_EventScript_ExplainCharcoal
@@ -34,7 +34,7 @@ LavaridgeTown_HerbShop_EventScript_OldMan:: @ 8153655
 	release
 	end
 
-LavaridgeTown_HerbShop_EventScript_ExplainCharcoal:: @ 8153684
+LavaridgeTown_HerbShop_EventScript_ExplainCharcoal::
 	msgbox LavaridgeTown_HerbShop_Text_ExplainCharcoal, MSGBOX_DEFAULT
 	release
 	end

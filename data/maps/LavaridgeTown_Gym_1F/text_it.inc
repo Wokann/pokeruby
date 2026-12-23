@@ -1,4 +1,4 @@
-LavaridgeTown_Gym_1F_Text_GymGuideAdvice::
+LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "Ehi, come va futuro CAMPIONE,\n"
 	.string "{PLAYER}?\p"
 	.string "Il CAPOPALESTRA di CUORDILAVA,\n"
@@ -8,31 +8,31 @@ LavaridgeTown_Gym_1F_Text_GymGuideAdvice::
 	.string "Se ti avvicini troppo, ti brucerai!\n"
 	.string "Getta acqua sul fuoco!$"
 
-LavaridgeTown_Gym_1F_Text_GymGuidePostVictory::
+LavaridgeTown_Gym_1F_Text_GymGuidePostVictory:
 	.string "Wow! Questa sì che è stata una lotta \n"
 	.string "infuocata!$"
 
-LavaridgeTown_Gym_1F_Text_ColeIntro::
+LavaridgeTown_Gym_1F_Text_ColeIntro:
 	.string "Ohohohoh!\n"
 	.string "Ahi, come scotta!$"
 
-LavaridgeTown_Gym_1F_Text_ColeDefeat::
+LavaridgeTown_Gym_1F_Text_ColeDefeat:
 	.string "Il sudore negli occhi mi acceca...$"
 
-LavaridgeTown_Gym_1F_Text_ColePostBattle::
+LavaridgeTown_Gym_1F_Text_ColePostBattle:
 	.string "Le insabbiature favoriscono\n"
 	.string "la circolazione.\p"
 	.string "Fanno bene per le articolazioni\n"
 	.string "doloranti.$"
 
-LavaridgeTown_Gym_1F_Text_AxleIntro::
+LavaridgeTown_Gym_1F_Text_AxleIntro:
 	.string "Sto cercando di alleviare lo stress.\n"
 	.string "Non venire a peggiorare la situazione!$"
 
-LavaridgeTown_Gym_1F_Text_AxleDefeat::
+LavaridgeTown_Gym_1F_Text_AxleDefeat:
 	.string "Spero che FIAMMETTA ti rosoli per bene!$"
 
-LavaridgeTown_Gym_1F_Text_AxlePostBattle::
+LavaridgeTown_Gym_1F_Text_AxlePostBattle:
 	.string "Ahaaa... che caldo...\p"
 	.string "Se passi troppo tempo nella sabbia\n"
 	.string "bollente, ti assale la stanchezza...$"
@@ -78,7 +78,7 @@ LavaridgeTown_Gym_1F_Text_SadiePostBattle::
 	.string "Diventerò bella e forte proprio come\n"
 	.string "FIAMMETTA.$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryIntro::
+LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "Allora mi hai raggiunto... no, aspetta!\p"
 	.string "ALLENATORE in erba, che bello vedere\n"
 	.string "che hai trovato la strada fin qui!\p"
@@ -93,7 +93,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryIntro::
 	.string "ehm, ti mostrerò mosse di fuoco\l"
 	.string "assai raffinate!$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryDefeat::
+LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "Oh...\n"
 	.string "Allora sei più forte di me...\p"
 	.string "Io... sono diventata CAPOPALESTRA\n"
@@ -105,11 +105,11 @@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat::
 	.string "Grazie per avermelo insegnato. Ti\n"
 	.string "regalo questo in segno di gratitudine.$"
 
-LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge::
+LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "{PLAYER} riceve la MEDAGLIA FIAMMA\n"
 	.string "da FIAMMETTA.$"
 
-LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis::
+LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
 	.string "Con la MEDAGLIA FIAMMA ti obbediranno\n"
 	.string "tutti i POKéMON fino al livello 50, anche\l"
 	.string "quelli ottenuti da uno scambio.\p"
@@ -118,7 +118,7 @@ LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis::
 	.string "Ecco il segno della mia gratitudine.\n"
 	.string "Sono felice di averti conosciuto!$"
 
-LavaridgeTown_Gym_1F_Text_ExplainOverheat::
+LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "La MT50 contiene VAMPATA.\p"
 	.string "Questa mossa infligge un duro colpo\n"
 	.string "all'avversario.\p"
@@ -126,15 +126,15 @@ LavaridgeTown_Gym_1F_Text_ExplainOverheat::
 	.string "del POKéMON che la usa. Non è molto\l"
 	.string "adatta a lotte prolungate.$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryPostBattle::
+LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "La tua forza mi ricorda qualcuno...\p"
 	.string "Oh! Ora ho capito! Lotti come NORMAN,\n"
 	.string "il CAPOPALESTRA di PETALIPOLI.$"
 
-LavaridgeTown_Gym_1F_Text_GymStatue::
+LavaridgeTown_Gym_1F_Text_GymStatue:
 	.string "PALESTRA POKéMON di CUORDILAVA$"
 
-LavaridgeTown_Gym_1F_Text_GymStatueCertified::
+LavaridgeTown_Gym_1F_Text_GymStatueCertified:
 	.string "PALESTRA POKéMON di CUORDILAVA\p"
 	.string "ALLENATORE CERTIFICATO da FIAMMETTA:\n"
 	.string "{PLAYER}$"

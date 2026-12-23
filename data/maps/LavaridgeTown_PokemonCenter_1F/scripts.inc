@@ -1,13 +1,13 @@
-LavaridgeTown_PokemonCenter_1F_MapScripts:: @ 815390C
+LavaridgeTown_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LavaridgeTown_PokemonCenter_1F_OnTransition
 	.byte 0
 
-LavaridgeTown_PokemonCenter_1F_OnTransition:: @ 8153912
+LavaridgeTown_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_LAVARIDGE_TOWN
 	call Common_EventScript_UpdateBrineyLocation
 	end
 
-LavaridgeTown_PokemonCenter_1F_EventScript_Nurse:: @ 815391B
+LavaridgeTown_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_LAVARIDGE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -15,14 +15,14 @@ LavaridgeTown_PokemonCenter_1F_EventScript_Nurse:: @ 815391B
 	release
 	end
 
-LavaridgeTown_PokemonCenter_1F_EventScript_Youngster:: @ 8153929
+LavaridgeTown_PokemonCenter_1F_EventScript_Youngster::
 	msgbox LavaridgeTown_PokemonCenter_1F_Text_RedPokeblockMakesMonCooler, MSGBOX_NPC
 	end
 
-LavaridgeTown_PokemonCenter_1F_EventScript_Woman:: @ 8153932
+LavaridgeTown_PokemonCenter_1F_EventScript_Woman::
 	msgbox LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether, MSGBOX_NPC
 	end
 
-LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman:: @ 815393B
+LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman::
 	msgbox LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo, MSGBOX_NPC
 	end

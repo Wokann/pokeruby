@@ -1,7 +1,7 @@
-LavaridgeTown_Mart_MapScripts:: @ 81538CA
+LavaridgeTown_Mart_MapScripts::
 	.byte 0
 
-LavaridgeTown_Mart_EventScript_Clerk:: @ 81538CB
+LavaridgeTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -12,7 +12,7 @@ LavaridgeTown_Mart_EventScript_Clerk:: @ 81538CB
 	end
 
 	.align 2
-LavaridgeTown_Mart_Pokemart:: @ 81538E4
+LavaridgeTown_Mart_Pokemart:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
@@ -24,10 +24,10 @@ LavaridgeTown_Mart_Pokemart:: @ 81538E4
 	.2byte ITEM_X_SPEED
 	pokemartlistend
 
-LavaridgeTown_Mart_EventScript_ExpertM:: @ 81538FA
+LavaridgeTown_Mart_EventScript_ExpertM::
 	msgbox LavaridgeTown_Mart_Text_XSpeedFirstStrike, MSGBOX_NPC
 	end
 
-LavaridgeTown_Mart_EventScript_OldWoman:: @ 8153903
+LavaridgeTown_Mart_EventScript_OldWoman::
 	msgbox LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney, MSGBOX_NPC
 	end

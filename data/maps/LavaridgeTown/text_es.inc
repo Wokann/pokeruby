@@ -1,4 +1,4 @@
-LavaridgeTown_Text_MayNiceBadgesTakeThis::
+LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "AURA: ¡{PLAYER}{KUN}, cuánto tiempo!\p"
 	.string "¡Anda! Mientras yo estaba en los baños\n"
 	.string "termales, tú has ganado la MEDALLA\l"
@@ -8,7 +8,7 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis::
 	.string "bien que los has entrenado tú?\p"
 	.string "Creo que te mereces esto...$"
 
-LavaridgeTown_Text_MayExplainGoGogglesChallengeDad::
+LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "AURA: Con estas GAFAS AISLANTES,\n"
 	.string "no tendrás problemas para atravesar el\l"
 	.string "desierto que hay cerca de la RUTA 111.\p"
@@ -20,7 +20,7 @@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad::
 	.string "a tu padre al GIMNASIO de PETALIA.\p"
 	.string "¡Nos vemos!$"
 
-LavaridgeTown_Text_BrendanNiceBadgesTakeThis::
+LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 	.string "BRUNO: ¡{PLAYER}! ¡Ya hace un tiempo\n"
 	.string "que no nos vemos! ¿Qué tal te va?\p"
 	.string "Ajá...\n"
@@ -28,7 +28,7 @@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis::
 	.string "Muy bien, te lo has ganado.\n"
 	.string "Te voy a dar esto...$"
 
-LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad::
+LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "BRUNO: Póntelas si piensas acercarte\n"
 	.string "al desierto que hay por la RUTA 111.\p"
 	.string "Algunos POKéMON viven exclusivamente\n"
@@ -40,7 +40,7 @@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad::
 	.string "sí que parece un tipo duro.\p"
 	.string "¡Ya nos veremos!$"
 
-LavaridgeTown_Text_HaveEggWillYouTakeIt::
+LavaridgeTown_Text_HaveEggWillYouTakeIt:
 	.string "Tengo un HUEVO.\p"
 	.string "Pensé que cubriéndolo con arena\n"
 	.string "caliente en los baños termales se\l"
@@ -52,28 +52,28 @@ LavaridgeTown_Text_HaveEggWillYouTakeIt::
 	.string "Así que ¿qué me dices?\n"
 	.string "¿Llevarías este HUEVO contigo?$"
 
-LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg::
+LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg:
 	.string "¡Bien! ¡Espero que corras muchas\n"
 	.string "aventuras junto a mi HUEVO!$"
 
-LavaridgeTown_Text_ReceivedTheEgg::
+LavaridgeTown_Text_ReceivedTheEgg:
 	.string "{PLAYER} recibió un HUEVO.$"
 
-LavaridgeTown_Text_NoRoomForThisEgg::
+LavaridgeTown_Text_NoRoomForThisEgg:
 	.string "Oooh... Tienes demasiados POKéMON.\n"
 	.string "No te queda sitio para este HUEVO...$"
 
-LavaridgeTown_Text_AsYouWishThen::
+LavaridgeTown_Text_AsYouWishThen:
 	.string "Como desees...\p"
 	.string "Pero si cambias de opinión sobre el\n"
 	.string "HUEVO, ven a verme.$"
 
-LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare::
+LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare:
 	.string "De vez en cuando, aparece un HUEVO\n"
 	.string "en la GUARDERÍA POKéMON.\p"
 	.string "Vamos, eso dicen por ahí...$"
 
-LavaridgeTown_Text_HotSpringsNeverRunDry::
+LavaridgeTown_Text_HotSpringsNeverRunDry:
 	.string "Extraemos toda el agua caliente que\n"
 	.string "necesitamos, pero la fuente no se seca.\p"
 	.string "¿A que parece magia?\p"
@@ -82,7 +82,7 @@ LavaridgeTown_Text_HotSpringsNeverRunDry::
 	.string "subterránea se calientan con el\l"
 	.string "magma y luego salen a la superficie.$"
 
-LavaridgeTown_Text_PokemonNippedBackside::
+LavaridgeTown_Text_PokemonNippedBackside:
 	.string "Aquí enterradito en la arena caliente\n"
 	.string "estoy tan..., ay...\p"
 	.string "Tan calentito, tan a gustito...\p"
@@ -90,41 +90,41 @@ LavaridgeTown_Text_PokemonNippedBackside::
 	.string "¡Un POKéMON me ha dado un pellizco\n"
 	.string "en el trasero!$"
 
-LavaridgeTown_Text_OhYouLikeHotSprings::
+LavaridgeTown_Text_OhYouLikeHotSprings:
 	.string "¿A ti también te gustan los baños\n"
 	.string "termales?\p"
 	.string "Es curioso, la gente joven no suele\n"
 	.string "interesarse por esto...$"
 
-LavaridgeTown_Text_BatheInHotSpringsEveryDay::
+LavaridgeTown_Text_BatheInHotSpringsEveryDay:
 	.string "Yo me baño en las aguas termales\n"
 	.string "cada día del año.\p"
 	.string "Son tan benéficas que sin duda me\n"
 	.string "convertirán en una LÍDER de GIMNASIO\l"
 	.string "tan fuerte como CANDELA.$"
 
-LavaridgeTown_Text_IfPokemonInHotSprings::
+LavaridgeTown_Text_IfPokemonInHotSprings:
 	.string "Imagínate que la gente metiera a los\n"
 	.string "POKéMON en los baños termales...\p"
 	.string "¡Tendríamos baños eléctricos, baños\n"
 	.string "de burbujas, baños de lava...!$"
 
-LavaridgeTown_Text_HotSpringsClaims::
+LavaridgeTown_Text_HotSpringsClaims:
 	.string "Aseguran que estos baños termales\n"
 	.string "son buenos para los nervios, los dolores\l"
 	.string "musculares, los problemas amorosos,\l"
 	.string "los granos, los bolsillos sin blanca...$"
 
-LavaridgeTown_Text_TownSign::
+LavaridgeTown_Text_TownSign:
 	.string "PUEBLO LAVACALDA\p"
 	.string "BAÑOS TERMALES del CENTRO POKéMON\n"
 	.string "“¡No hay nada más relajante!”.$"
 
-LavaridgeTown_Text_GymSign::
+LavaridgeTown_Text_GymSign:
 	.string "GIMNASIO POKéMON de PUEBLO LAVACALDA\n"
 	.string "LÍDER: CANDELA\l"
 	.string "“¡No te acerques mucho, que quemo!”.$"
 
-LavaridgeTown_Text_HerbShopSign::
+LavaridgeTown_Text_HerbShopSign:
 	.string "HERBOLARIO POKéMON\n"
 	.string "“Sabe fatal, pero te sienta genial”.$"

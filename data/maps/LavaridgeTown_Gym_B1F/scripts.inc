@@ -1,2 +1,2 @@
-LavaridgeTown_Gym_B1F_MapScripts:: @ 81538AC
+LavaridgeTown_Gym_B1F_MapScripts::
 	.byte 0

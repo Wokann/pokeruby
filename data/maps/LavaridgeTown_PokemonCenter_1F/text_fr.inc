@@ -1,4 +1,4 @@
-LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether::
+LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether:
 	.string "Je crois que les POKéMON deviennent\n"
 	.string "plus proches de leurs DRESSEURS s'ils\l"
 	.string "passent du temps ensemble.\p"
@@ -12,7 +12,7 @@ LavaridgeTown_PokemonCenter_1F_Text_RedPokeblockMakesMonCooler::
 	.string "Hmm...\n"
 	.string "Je devrais manger un {POKEBLOCK} ROUGE.$"
 
-LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo::
+LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo:
 	.string "Ho ho! Hé, tu sais que tu peux accéder\n"
 	.string "aux sources chaudes par ici?\p"
 	.string "Puisque les POKéMON se reposent, les\n"

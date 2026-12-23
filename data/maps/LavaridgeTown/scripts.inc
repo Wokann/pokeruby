@@ -1,9 +1,9 @@
-LavaridgeTown_MapScripts:: @ 814E4A3
+LavaridgeTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LavaridgeTown_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LavaridgeTown_OnFrame
 	.byte 0
 
-LavaridgeTown_OnTransition:: @ 814E4AE
+LavaridgeTown_OnTransition:
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
 	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyPeople
 	call Common_EventScript_SetupRivalGfxId
@@ -11,20 +11,20 @@ LavaridgeTown_OnTransition:: @ 814E4AE
 	call_if_eq VAR_LAVARIDGE_RIVAL_STATE, 2, LavaridgeTown_EventScript_SetRivalPos
 	end
 
-LavaridgeTown_EventScript_SetRivalPos:: @ 814E4D0
+LavaridgeTown_EventScript_SetRivalPos::
 	setobjectxyperm LOCALID_LAVARIDGE_RIVAL, 11, 9
 	setobjectxyperm LOCALID_LAVARIDGE_RIVAL_ON_BIKE, 11, 9
 	return
 
-LavaridgeTown_EventScript_ShowMtChimneyPeople:: @ 814E4DF
+LavaridgeTown_EventScript_ShowMtChimneyPeople::
 	clearflag FLAG_HIDE_MT_CHIMNEY_PEOPLE
 	return
 
-LavaridgeTown_OnFrame:: @ 814E4E3
+LavaridgeTown_OnFrame:
 	map_script_2 VAR_LAVARIDGE_RIVAL_STATE, 1, LavaridgeTown_EventScript_RivalGiveGoGoggles
 	.2byte 0
 
-LavaridgeTown_EventScript_RivalGiveGoGoggles:: @ 814E4ED
+LavaridgeTown_EventScript_RivalGiveGoGoggles::
 	lockall
 	setvar VAR_0x8008, 1
 	opendoor 12, 15
@@ -47,15 +47,15 @@ LavaridgeTown_EventScript_RivalGiveGoGoggles:: @ 814E4ED
 	goto_if_eq VAR_RESULT, FEMALE, LavaridgeTown_EventScript_BrendanGiveGoGoggles
 	end
 
-LavaridgeTown_EventScript_PlayMayMusic:: @ 814E56B
+LavaridgeTown_EventScript_PlayMayMusic::
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	return
 
-LavaridgeTown_EventScript_PlayBrendanMusic:: @ 814E570
+LavaridgeTown_EventScript_PlayBrendanMusic::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	return
 
-LavaridgeTown_EventScript_RivalGiveGoGogglesOnInteraction:: @ 814E575
+LavaridgeTown_EventScript_RivalGiveGoGogglesOnInteraction::
 	lock
 	faceplayer
 	setvar VAR_0x8008, 0
@@ -67,7 +67,7 @@ LavaridgeTown_EventScript_RivalGiveGoGogglesOnInteraction:: @ 814E575
 	goto_if_eq VAR_RESULT, FEMALE, LavaridgeTown_EventScript_BrendanGiveGoGoggles
 	end
 
-LavaridgeTown_EventScript_MayGiveGoGoggles:: @ 814E5AB
+LavaridgeTown_EventScript_MayGiveGoGoggles::
 	msgbox LavaridgeTown_Text_MayNiceBadgesTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_GO_GOGGLES
 	setflag FLAG_RECEIVED_GO_GOGGLES
@@ -75,7 +75,7 @@ LavaridgeTown_EventScript_MayGiveGoGoggles:: @ 814E5AB
 	goto LavaridgeTown_EventScript_RivalExit
 	end
 
-LavaridgeTown_EventScript_BrendanGiveGoGoggles:: @ 814E5D0
+LavaridgeTown_EventScript_BrendanGiveGoGoggles::
 	msgbox LavaridgeTown_Text_BrendanNiceBadgesTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_GO_GOGGLES
 	setflag FLAG_RECEIVED_GO_GOGGLES
@@ -83,7 +83,7 @@ LavaridgeTown_EventScript_BrendanGiveGoGoggles:: @ 814E5D0
 	goto LavaridgeTown_EventScript_RivalExit
 	end
 
-LavaridgeTown_EventScript_RivalExit:: @ 814E5F5
+LavaridgeTown_EventScript_RivalExit::
 	closemessage
 	call_if_eq VAR_0x8008, 1, LavaridgeTown_EventScript_SetRivalBikePosAfterHerbShop
 	call_if_eq VAR_0x8008, 0, LavaridgeTown_EventScript_SetRivalBikeFacingPlayer
@@ -100,61 +100,61 @@ LavaridgeTown_EventScript_RivalExit:: @ 814E5F5
 	releaseall
 	end
 
-LavaridgeTown_EventScript_FinishRivalInteraction:: @ 814E644
+LavaridgeTown_EventScript_FinishRivalInteraction::
 	release
 	end
 
-LavaridgeTown_EventScript_SetRivalBikePosAfterHerbShop:: @ 814E646
+LavaridgeTown_EventScript_SetRivalBikePosAfterHerbShop::
 	setobjectxyperm LOCALID_LAVARIDGE_RIVAL_ON_BIKE, 6, 16
 	return
 
-LavaridgeTown_EventScript_SetRivalBikeFacingPlayer:: @ 814E64E
+LavaridgeTown_EventScript_SetRivalBikeFacingPlayer::
 	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_SetRivalBikeFacingSouth
 	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_SetRivalBikeFacingNorth
 	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_SetRivalBikeFacingEast
 	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_SetRivalBikeFacingWest
 	return
 
-LavaridgeTown_EventScript_SetRivalBikeFacingSouth:: @ 814E67B
+LavaridgeTown_EventScript_SetRivalBikeFacingSouth::
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_DOWN
 	return
 
-LavaridgeTown_EventScript_SetRivalBikeFacingNorth:: @ 814E680
+LavaridgeTown_EventScript_SetRivalBikeFacingNorth::
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_UP
 	return
 
-LavaridgeTown_EventScript_SetRivalBikeFacingEast:: @ 814E685
+LavaridgeTown_EventScript_SetRivalBikeFacingEast::
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-LavaridgeTown_EventScript_SetRivalBikeFacingWest:: @ 814E68A
+LavaridgeTown_EventScript_SetRivalBikeFacingWest::
 	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_LEFT
 	return
 
-LavaridgeTown_EventScript_RivalApproachPlayerFromHerbShop:: @ 814E68F
+LavaridgeTown_EventScript_RivalApproachPlayerFromHerbShop::
 	applywaitmovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_Movement_RivalApproachPlayer2
 	return
 
-LavaridgeTown_EventScript_RivalExit2:: @ 814E69A
+LavaridgeTown_EventScript_RivalExit2::
 	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit2
 	return
 
-LavaridgeTown_EventScript_RivalExitAfterInteraction:: @ 814E6A5
+LavaridgeTown_EventScript_RivalExitAfterInteraction::
 	call_if_eq VAR_FACING, DIR_NORTH, LavaridgeTown_EventScript_RivalExitEast
 	call_if_eq VAR_FACING, DIR_SOUTH, LavaridgeTown_EventScript_RivalExitEast
 	call_if_eq VAR_FACING, DIR_WEST, LavaridgeTown_EventScript_RivalExit1
 	call_if_eq VAR_FACING, DIR_EAST, LavaridgeTown_EventScript_RivalExitEast
 	return
 
-LavaridgeTown_EventScript_RivalExitEast:: @ 814E6D2
+LavaridgeTown_EventScript_RivalExitEast::
 	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExitEast
 	return
 
-LavaridgeTown_EventScript_RivalExit1:: @ 814E6DD
+LavaridgeTown_EventScript_RivalExit1::
 	applywaitmovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, LavaridgeTown_Movement_RivalExit1
 	return
 
-LavaridgeTown_Movement_RivalApproachPlayer2:: @ 814E6E8
+LavaridgeTown_Movement_RivalApproachPlayer2:
 	walk_left
 	walk_left
 	walk_left
@@ -163,7 +163,7 @@ LavaridgeTown_Movement_RivalApproachPlayer2:: @ 814E6E8
 	walk_left
 	step_end
 
-LavaridgeTown_Movement_RivalExit2:: @ 814E6EF
+LavaridgeTown_Movement_RivalExit2:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -176,7 +176,7 @@ LavaridgeTown_Movement_RivalExit2:: @ 814E6EF
 	walk_fast_up
 	step_end
 
-LavaridgeTown_Movement_RivalExitEast:: @ 814E6FA
+LavaridgeTown_Movement_RivalExitEast::
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -187,7 +187,7 @@ LavaridgeTown_Movement_RivalExitEast:: @ 814E6FA
 	walk_fast_right
 	step_end
 
-LavaridgeTown_Movement_RivalExit1:: @ 814E703
+LavaridgeTown_Movement_RivalExit1:
 	walk_fast_down
 	walk_fast_right
 	walk_fast_right
@@ -200,44 +200,44 @@ LavaridgeTown_Movement_RivalExit1:: @ 814E703
 	walk_fast_right
 	step_end
 
-LavaridgeTown_Movement_RivalExitHerbShop:: @ 814E70E
+LavaridgeTown_Movement_RivalExitHerbShop:
 	walk_down
 	step_end
 
-LavaridgeTown_EventScript_HotSpringsTrigger:: @ 814E710
+LavaridgeTown_EventScript_HotSpringsTrigger::
 	specialvar VAR_RESULT, GetPlayerFacingDirection
 	goto_if_eq VAR_RESULT, DIR_SOUTH, LavaridgeTown_EventScript_EnteredHotSprings
 	end
 
-LavaridgeTown_EventScript_EnteredHotSprings:: @ 814E721
+LavaridgeTown_EventScript_EnteredHotSprings::
 	incrementgamestat GAME_STAT_ENTERED_HOT_SPRINGS
 	end
 
-LavaridgeTown_EventScript_ExpertM:: @ 814E724
+LavaridgeTown_EventScript_ExpertM::
 	msgbox LavaridgeTown_Text_HotSpringsNeverRunDry, MSGBOX_NPC
 	end
 
-LavaridgeTown_EventScript_OldMan:: @ 814E72D
+LavaridgeTown_EventScript_OldMan::
 	msgbox LavaridgeTown_Text_PokemonNippedBackside, MSGBOX_SIGN
 	end
 
-LavaridgeTown_EventScript_Twin:: @ 814E736
+LavaridgeTown_EventScript_Twin::
 	msgbox LavaridgeTown_Text_BatheInHotSpringsEveryDay, MSGBOX_NPC
 	end
 
-LavaridgeTown_EventScript_HotSpringsOldWoman1:: @ 814E73F
+LavaridgeTown_EventScript_HotSpringsOldWoman1::
 	msgbox LavaridgeTown_Text_IfPokemonInHotSprings, MSGBOX_NPC
 	end
 
-LavaridgeTown_EventScript_HotSpringsOldWoman2:: @ 814E748
+LavaridgeTown_EventScript_HotSpringsOldWoman2::
 	msgbox LavaridgeTown_Text_HotSpringsClaims, MSGBOX_NPC
 	end
 
-LavaridgeTown_EventScript_ExpertF:: @ 814E751
+LavaridgeTown_EventScript_ExpertF::
 	msgbox LavaridgeTown_Text_OhYouLikeHotSprings, MSGBOX_NPC
 	end
 
-LavaridgeTown_EventScript_EggWoman:: @ 814E75A
+LavaridgeTown_EventScript_EggWoman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_LAVARIDGE_EGG, LavaridgeTown_EventScript_ReceivedEgg
@@ -255,33 +255,33 @@ LavaridgeTown_EventScript_EggWoman:: @ 814E75A
 	release
 	end
 
-LavaridgeTown_EventScript_ReceivedEgg:: @ 814E79E
+LavaridgeTown_EventScript_ReceivedEgg::
 	msgbox LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare, MSGBOX_DEFAULT
 	release
 	end
 
-LavaridgeTown_EventScript_NoRoomForEgg:: @ 814E7A8
+LavaridgeTown_EventScript_NoRoomForEgg::
 	msgbox LavaridgeTown_Text_NoRoomForThisEgg, MSGBOX_DEFAULT
 	release
 	end
 
-LavaridgeTown_EventScript_DeclineEgg:: @ 814E7B2
+LavaridgeTown_EventScript_DeclineEgg::
 	msgbox LavaridgeTown_Text_AsYouWishThen, MSGBOX_DEFAULT
 	release
 	end
 
-LavaridgeTown_EventScript_TownSign:: @ 814E7BC
+LavaridgeTown_EventScript_TownSign::
 	msgbox LavaridgeTown_Text_TownSign, MSGBOX_SIGN
 	end
 
-LavaridgeTown_EventScript_GymSign:: @ 814E7C5
+LavaridgeTown_EventScript_GymSign::
 	msgbox LavaridgeTown_Text_GymSign, MSGBOX_SIGN
 	end
 
-@ 814E7CE
+@ Duplicate of LavaridgeTown_EventScript_HerbShopSign below.
 	msgbox LavaridgeTown_Text_HerbShopSign, MSGBOX_SIGN
 	end
 
-LavaridgeTown_EventScript_HerbShopSign:: @ 814E7D7
+LavaridgeTown_EventScript_HerbShopSign::
 	msgbox LavaridgeTown_Text_HerbShopSign, MSGBOX_SIGN
 	end

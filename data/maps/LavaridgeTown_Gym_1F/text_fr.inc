@@ -1,4 +1,4 @@
-LavaridgeTown_Gym_1F_Text_GymGuideAdvice::
+LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "Hé, comment ça va, futur MAITRE\n"
 	.string "{PLAYER}?\p"
 	.string "ADRIANE, CHAMPION D'ARENE de\n"
@@ -9,31 +9,31 @@ LavaridgeTown_Gym_1F_Text_GymGuideAdvice::
 	.string "te brûler! Arrose-la avec de l'eau et\l"
 	.string "attaque-la sans pitié!$"
 
-LavaridgeTown_Gym_1F_Text_GymGuidePostVictory::
+LavaridgeTown_Gym_1F_Text_GymGuidePostVictory:
 	.string "Et ben! Quelle bataille flamboyante!$"
 
-LavaridgeTown_Gym_1F_Text_ColeIntro::
+LavaridgeTown_Gym_1F_Text_ColeIntro:
 	.string "Ouille ouille ouille!\n"
 	.string "Bon sang, c'est brûlant!$"
 
-LavaridgeTown_Gym_1F_Text_ColeDefeat::
+LavaridgeTown_Gym_1F_Text_ColeDefeat:
 	.string "J'ai été aveuglé par la sueur qui me\n"
 	.string "coulait dans les yeux...$"
 
-LavaridgeTown_Gym_1F_Text_ColePostBattle::
+LavaridgeTown_Gym_1F_Text_ColePostBattle:
 	.string "S'enterrer dans le sable chaud est\n"
 	.string "excellent pour la circulation sanguine.\p"
 	.string "C'est très efficace contre les\n"
 	.string "rhumatismes.$"
 
-LavaridgeTown_Gym_1F_Text_AxleIntro::
+LavaridgeTown_Gym_1F_Text_AxleIntro:
 	.string "J'essaie de libérer mon stress. J'espère\n"
 	.string "que tu ne viens pas pour me stresser!$"
 
-LavaridgeTown_Gym_1F_Text_AxleDefeat::
+LavaridgeTown_Gym_1F_Text_AxleDefeat:
 	.string "J'espère qu'ADRIANE va te rôtir!$"
 
-LavaridgeTown_Gym_1F_Text_AxlePostBattle::
+LavaridgeTown_Gym_1F_Text_AxlePostBattle:
 	.string "Haaah... Pffiou...\p"
 	.string "C'est crevant de rester trop longtemps\n"
 	.string "enterré dans le sable chaud...$"
@@ -80,7 +80,7 @@ LavaridgeTown_Gym_1F_Text_SadiePostBattle::
 	.string "En tant que DRESSEUR, je vais devenir\n"
 	.string "jolie et puissante, comme ADRIANE.$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryIntro::
+LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "Bienvenue... Heu, non, attends.\p"
 	.string "Misérable DRESSEUR, je suis contente de\n"
 	.string "voir que tu as réussi à arriver ici!\p"
@@ -95,7 +95,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryIntro::
 	.string "grand-père, je vais te prouver, heu...\l"
 	.string "que mes attaques sont puissantes!$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryDefeat::
+LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "Oh non...\n"
 	.string "Je suppose que j'ai été prétentieuse...\p"
 	.string "Je... Je ne suis devenue CHAMPION\n"
@@ -107,11 +107,11 @@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat::
 	.string "Merci pour cette leçon.\n"
 	.string "Tu as bien mérité ceci.$"
 
-LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge::
+LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "{PLAYER} reçoit le BADGE CHALEUR\n"
 	.string "de la part d'ADRIANE.$"
 
-LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis::
+LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
 	.string "Avec le BADGE CHALEUR, tous les \n"
 	.string "POKéMON jusqu'au niveau 50 t'obéiront\l"
 	.string "sans discuter, même ceux que tu as\l"
@@ -121,7 +121,7 @@ LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis::
 	.string "C'est un gage de ma sympathie.\n"
 	.string "Ne sois pas timide. Prends-le!$"
 
-LavaridgeTown_Gym_1F_Text_ExplainOverheat::
+LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "La CT50 contient SURCHAUFFE.\p"
 	.string "Cette attaque inflige de sérieux\n"
 	.string "dégâts à l'adversaire.\p"
@@ -130,15 +130,15 @@ LavaridgeTown_Gym_1F_Text_ExplainOverheat::
 	.string "qui l'utilise. Il faut éviter de l'utiliser\l"
 	.string "lors des longs combats.$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryPostBattle::
+LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "Ta technique me rappelle quelqu'un...\p"
 	.string "Oh, je sais! Tu te bats comme NORMAN,\n"
 	.string "le CHAMPION D'ARENE de CLEMENTI-VILLE.$"
 
-LavaridgeTown_Gym_1F_Text_GymStatue::
+LavaridgeTown_Gym_1F_Text_GymStatue:
 	.string "ARENE POKéMON de VERMILAVA$"
 
-LavaridgeTown_Gym_1F_Text_GymStatueCertified::
+LavaridgeTown_Gym_1F_Text_GymStatueCertified:
 	.string "ARENE POKéMON de VERMILAVA\p"
 	.string "NOUVEAU DRESSEUR RECONNU PAR ADRIANE:\n"
 	.string "{PLAYER}$"

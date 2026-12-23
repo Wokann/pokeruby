@@ -1,4 +1,4 @@
-LavaridgeTown_Gym_1F_Text_GymGuideAdvice::
+LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "Eh, ¿cómo lo llevas, {PLAYER}?\n"
 	.string "¿Camino del CAMPEONATO?\p"
 	.string "CANDELA, la LÍDER del GIMNASIO de\n"
@@ -10,31 +10,31 @@ LavaridgeTown_Gym_1F_Text_GymGuideAdvice::
 	.string "no quieres salir ardiendo!\p"
 	.string "¡Bájale los humos! ¡Ve a por ella!$"
 
-LavaridgeTown_Gym_1F_Text_GymGuidePostVictory::
+LavaridgeTown_Gym_1F_Text_GymGuidePostVictory:
 	.string "¡Guau! ¡Ha sido un combate al rojo vivo!$"
 
-LavaridgeTown_Gym_1F_Text_ColeIntro::
+LavaridgeTown_Gym_1F_Text_ColeIntro:
 	.string "¡Jo, jo, jo, jo!\n"
 	.string "¡Esto está que arde!$"
 
-LavaridgeTown_Gym_1F_Text_ColeDefeat::
+LavaridgeTown_Gym_1F_Text_ColeDefeat:
 	.string "He acabado chamuscado...$"
 
-LavaridgeTown_Gym_1F_Text_ColePostBattle::
+LavaridgeTown_Gym_1F_Text_ColePostBattle:
 	.string "Si te entierras en arena caliente,\n"
 	.string "mejoras la circulación de la sangre.\p"
 	.string "También es muy bueno para curar\n"
 	.string "el dolor de las articulaciones.$"
 
-LavaridgeTown_Gym_1F_Text_AxleIntro::
+LavaridgeTown_Gym_1F_Text_AxleIntro:
 	.string "Estoy intentando quitarme el estrés.\n"
 	.string "¡Deja de estresarme con tu presencia!$"
 
-LavaridgeTown_Gym_1F_Text_AxleDefeat::
+LavaridgeTown_Gym_1F_Text_AxleDefeat:
 	.string "¡Espero que CANDELA te queme\n"
 	.string "bien por los dos lados!$"
 
-LavaridgeTown_Gym_1F_Text_AxlePostBattle::
+LavaridgeTown_Gym_1F_Text_AxlePostBattle:
 	.string "Aaaah... Oooooh...\p"
 	.string "Después de estar enterrado en arena\n"
 	.string "caliente un rato, te quedas en la gloria.$"
@@ -80,7 +80,7 @@ LavaridgeTown_Gym_1F_Text_SadiePostBattle::
 	.string "Yo de mayor quiero ser tan fuerte\n"
 	.string "y magnífica como CANDELA.$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryIntro::
+LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "Hola... No, espera...\p"
 	.string "¡Me alegra ver que alguien tan\n"
 	.string "enclenque ha llegado tan lejos!\p"
@@ -95,7 +95,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryIntro::
 	.string "mi abuelo, yo, esto... ¡demostraré que\l"
 	.string "nuestra ardiente técnica no tiene par!$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryDefeat::
+LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "Ooooh...\n"
 	.string "Creo que no estaba preparada...\p"
 	.string "Yo... soy LÍDER de GIMNASIO desde\n"
@@ -107,11 +107,11 @@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat::
 	.string "Gracias por enseñarme eso.\n"
 	.string "A cambio quiero darte algo.$"
 
-LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge::
+LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "{PLAYER} recibió la MEDALLA CALOR\n"
 	.string "de CANDELA.$"
 
-LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis::
+LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
 	.string "Con la MEDALLA CALOR te obedecerán\n"
 	.string "todos los POKéMON hasta el nivel 50,\l"
 	.string "incluso los que has intercambiado.\p"
@@ -120,7 +120,7 @@ LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis::
 	.string "Esto otro es una muestra de mi\n"
 	.string "aprecio. ¡No lo rechaces!$"
 
-LavaridgeTown_Gym_1F_Text_ExplainOverheat::
+LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "La MT50 contiene SOFOCO.\p"
 	.string "Este movimiento inflige un gran\n"
 	.string "daño al oponente.\p"
@@ -128,15 +128,15 @@ LavaridgeTown_Gym_1F_Text_ExplainOverheat::
 	.string "POKéMON que lo use. Puede no ser\l"
 	.string "adecuado para combates largos.$"
 
-LavaridgeTown_Gym_1F_Text_FlanneryPostBattle::
+LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "Tu fuerza me recuerda a alguien...\p"
 	.string "¡Ah, ya sé! Luchas como NORMAN, el\n"
 	.string "LÍDER del GIMNASIO de PETALIA.$"
 
-LavaridgeTown_Gym_1F_Text_GymStatue::
+LavaridgeTown_Gym_1F_Text_GymStatue:
 	.string "GIMNASIO POKéMON de PUEBLO LAVACALDA$"
 
-LavaridgeTown_Gym_1F_Text_GymStatueCertified::
+LavaridgeTown_Gym_1F_Text_GymStatueCertified:
 	.string "GIMNASIO POKéMON de PUEBLO LAVACALDA\p"
 	.string "NUEVOS ENTRENADORES CERTIFICADOS:\n"
 	.string "{PLAYER}$"
