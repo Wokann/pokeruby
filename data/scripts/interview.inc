@@ -1,10 +1,11 @@
-Interview_EventScript_EndInterview:: @ 81ADE46
+Interview_EventScript_EndInterview::
 	special InterviewAfter
 	incrementgamestat GAME_STAT_GOT_INTERVIEWED
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ReporterNoNickname:: @ 81ADE4D
+@ Shares reporter object with TVSHOW_PKMN_FAN_CLUB_OPINIONS
+SlateportCity_PokemonFanClub_EventScript_ReporterNoNickname::
 	setvar VAR_0x8005, TVSHOW_FAN_CLUB_LETTER
 	special InterviewBefore
 	goto_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed2
@@ -14,7 +15,7 @@ SlateportCity_PokemonFanClub_EventScript_ReporterNoNickname:: @ 81ADE4D
 	goto_if_eq VAR_RESULT, NO, SlateportCity_PokemonFanClub_EventScript_DeclineInterview2
 	end
 
-SlateportCity_PokemonFanClub_EventScript_AcceptInterview2:: @ 81ADE84
+SlateportCity_PokemonFanClub_EventScript_AcceptInterview2::
 	msgbox SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_INTERVIEW
 	copyvar VAR_0x8005, VAR_0x8009
@@ -26,23 +27,23 @@ SlateportCity_PokemonFanClub_EventScript_AcceptInterview2:: @ 81ADE84
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_PokemonFanClub_EventScript_DeclineInterview2
 	end
 
-SlateportCity_PokemonFanClub_EventScript_DeclineInterview2:: @ 81ADEB9
+SlateportCity_PokemonFanClub_EventScript_DeclineInterview2::
 	msgbox SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_SubmitResponse2:: @ 81ADEC3
+SlateportCity_PokemonFanClub_EventScript_SubmitResponse2::
 	msgbox SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TVSHOW_FAN_CLUB_LETTER
 	goto Interview_EventScript_EndInterview
 	end
 
-SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed2:: @ 81ADED6
+SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed2::
 	msgbox SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_OceanicMuseum_1F_EventScript_Reporter:: @ 81ADEE0
+SlateportCity_OceanicMuseum_1F_EventScript_Reporter::
 	lock
 	faceplayer
 	setvar VAR_0x8005, TVSHOW_RECENT_HAPPENINGS
@@ -56,13 +57,13 @@ SlateportCity_OceanicMuseum_1F_EventScript_Reporter:: @ 81ADEE0
 	goto_if_eq VAR_RESULT, NO, SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview
 	end
 
-SlateportCity_OceanicMuseum_1F_EventScript_RequestInterviewShort:: @ 81ADF25
+SlateportCity_OceanicMuseum_1F_EventScript_RequestInterviewShort::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview
 	goto_if_eq VAR_RESULT, NO, SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview
 	end
 
-SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview:: @ 81ADF44
+SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_INTERVIEW
 	copyvar VAR_0x8005, VAR_0x8009
@@ -74,23 +75,23 @@ SlateportCity_OceanicMuseum_1F_EventScript_AcceptInterview:: @ 81ADF44
 	goto_if_eq VAR_RESULT, FALSE, SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview
 	end
 
-SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview:: @ 81ADF79
+SlateportCity_OceanicMuseum_1F_EventScript_DeclineInterview::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_OceanicMuseum_1F_EventScript_SubmitResponse:: @ 81ADF83
+SlateportCity_OceanicMuseum_1F_EventScript_SubmitResponse::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview, MSGBOX_DEFAULT
 	setvar VAR_0x8005, TVSHOW_RECENT_HAPPENINGS
 	goto Interview_EventScript_EndInterview
 	end
 
-SlateportCity_OceanicMuseum_1F_EventScript_AlreadyInterviewed:: @ 81ADF96
+SlateportCity_OceanicMuseum_1F_EventScript_AlreadyInterviewed::
 	msgbox SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_Reporter:: @ 81ADFA0
+SlateportCity_PokemonFanClub_EventScript_Reporter::
 	lock
 	faceplayer
 	specialvar VAR_RESULT, IsLeadMonNicknamedForInterview
@@ -104,7 +105,7 @@ SlateportCity_PokemonFanClub_EventScript_Reporter:: @ 81ADFA0
 	goto_if_eq VAR_RESULT, NO, SlateportCity_PokemonFanClub_EventScript_DeclineInterview
 	end
 
-SlateportCity_PokemonFanClub_EventScript_AcceptInterview:: @ 81ADFE9
+SlateportCity_PokemonFanClub_EventScript_AcceptInterview::
 	msgbox SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers, MSGBOX_DEFAULT
 	random 3
 	copyvar VAR_0x800A, VAR_RESULT
@@ -114,22 +115,22 @@ SlateportCity_PokemonFanClub_EventScript_AcceptInterview:: @ 81ADFE9
 	case 2, SlateportCity_PokemonFanClub_EventScript_RandomQuestion3
 	end
 
-SlateportCity_PokemonFanClub_EventScript_RandomQuestion1:: @ 81AE020
+SlateportCity_PokemonFanClub_EventScript_RandomQuestion1::
 	msgbox SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon, MSGBOX_DEFAULT
 	goto SlateportCity_PokemonFanClub_EventScript_ContinueInterview
 	end
 
-SlateportCity_PokemonFanClub_EventScript_RandomQuestion2:: @ 81AE02E
+SlateportCity_PokemonFanClub_EventScript_RandomQuestion2::
 	msgbox SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike, MSGBOX_DEFAULT
 	goto SlateportCity_PokemonFanClub_EventScript_ContinueInterview
 	end
 
-SlateportCity_PokemonFanClub_EventScript_RandomQuestion3:: @ 81AE03C
+SlateportCity_PokemonFanClub_EventScript_RandomQuestion3::
 	msgbox SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon, MSGBOX_DEFAULT
 	goto SlateportCity_PokemonFanClub_EventScript_ContinueInterview
 	end
 
-SlateportCity_PokemonFanClub_EventScript_ContinueInterview:: @ 81AE04A
+SlateportCity_PokemonFanClub_EventScript_ContinueInterview::
 	setvar VAR_0x8004, EASY_CHAT_TYPE_FAN_CLUB
 	copyvar VAR_0x8005, VAR_0x8009
 	setvar VAR_0x8006, 0
@@ -149,20 +150,20 @@ SlateportCity_PokemonFanClub_EventScript_ContinueInterview:: @ 81AE04A
 	goto Interview_EventScript_EndInterview
 	end
 
-SlateportCity_PokemonFanClub_EventScript_DeclineInterview:: @ 81AE0A2
+SlateportCity_PokemonFanClub_EventScript_DeclineInterview::
 	msgbox SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe, MSGBOX_DEFAULT
 	release
 	end
 
-SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed:: @ 81AE0AC
+SlateportCity_PokemonFanClub_EventScript_AlreadyInterviewed::
 	msgbox SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews, MSGBOX_DEFAULT
 	release
 	end
 
-FallarborTown_ContestLobby_EventScript_Reporter:: @ 81AE0B6
-LilycoveCity_ContestLobby_EventScript_Reporter:: @ 81AE0B6
-SlateportCity_ContestLobby_EventScript_Reporter:: @ 81AE0B6
-VerdanturfTown_ContestLobby_EventScript_Reporter:: @ 81AE0B6
+FallarborTown_ContestLobby_EventScript_Reporter::
+LilycoveCity_ContestLobby_EventScript_Reporter::
+SlateportCity_ContestLobby_EventScript_Reporter::
+VerdanturfTown_ContestLobby_EventScript_Reporter::
 	lock
 	faceplayer
 	goto_if_set FLAG_TEMP_2, ContestLobby_EventScript_AlreadyInterviewed
@@ -175,7 +176,7 @@ VerdanturfTown_ContestLobby_EventScript_Reporter:: @ 81AE0B6
 	goto_if_eq VAR_RESULT, NO, ContestLobby_EventScript_DeclineInterview
 	end
 
-ContestLobby_EventScript_AcceptInterview:: @ 81AE0F8
+ContestLobby_EventScript_AcceptInterview::
 	msgbox ContestLobby_Text_DescribeContest, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_CONTEST_INTERVIEW
 	copyvar VAR_0x8005, VAR_0x8009
@@ -187,12 +188,12 @@ ContestLobby_EventScript_AcceptInterview:: @ 81AE0F8
 	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_DeclineInterview
 	end
 
-ContestLobby_EventScript_DeclineInterview:: @ 81AE12D
+ContestLobby_EventScript_DeclineInterview::
 	msgbox ContestLobby_Text_PleaseDoShareStoryWithMe, MSGBOX_DEFAULT
 	release
 	end
 
-ContestLobby_EventScript_SubmitResponse:: @ 81AE137
+ContestLobby_EventScript_SubmitResponse::
 	setvar VAR_0x8004, 24
 	special SetContestCategoryStringVarForInterview
 	msgbox ContestLobby_Text_WhatImageWhenYouHearX, MSGBOX_DEFAULT
@@ -209,15 +210,15 @@ ContestLobby_EventScript_SubmitResponse:: @ 81AE137
 	goto Interview_EventScript_EndInterview
 	end
 
-ContestLobby_EventScript_AlreadyInterviewed:: @ 81AE17E
+ContestLobby_EventScript_AlreadyInterviewed::
 	msgbox ContestLobby_Text_LookingForwardToNextContest, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
-FallarborTown_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
-SlateportCity_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
-LilycoveCity_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
+VerdanturfTown_ContestLobby_EventScript_TryShowContestReporter::
+FallarborTown_ContestLobby_EventScript_TryShowContestReporter::
+SlateportCity_ContestLobby_EventScript_TryShowContestReporter::
+LilycoveCity_ContestLobby_EventScript_TryShowContestReporter::
 	goto_if_ne VAR_CONTEST_HALL_STATE, 2, ContestLobby_EventScript_DontShowContestReporter
 	setvar VAR_0x8005, TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE
 	special InterviewBefore
@@ -231,30 +232,30 @@ LilycoveCity_ContestLobby_EventScript_TryShowContestReporter:: @ 81AE188
 	case CONTEST_TYPE_LINK, ContestLobby_EventScript_DontShowContestReporter
 	end
 
-ContestLobby_EventScript_ShowFallarborContestReporter:: @ 81AE1EE
+ContestLobby_EventScript_ShowFallarborContestReporter::
 	clearflag FLAG_HIDE_FALLARBOR_TOWN_CONTEST_REPORTER
 	return
 
-ContestLobby_EventScript_ShowVerdanturfContestReporter:: @ 81AE1F2
+ContestLobby_EventScript_ShowVerdanturfContestReporter::
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_CONTEST_REPORTER
 	return
 
-ContestLobby_EventScript_ShowSlateportContestReporter:: @ 81AE1F6
+ContestLobby_EventScript_ShowSlateportContestReporter::
 	clearflag FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER
 	return
 
-ContestLobby_EventScript_ShowLilycoveContestReporter:: @ 81AE1FA
+ContestLobby_EventScript_ShowLilycoveContestReporter::
 	clearflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
 	return
 
-VerdanturfTown_ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
-FallarborTown_ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
-SlateportCity_ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
-LilycoveCity_ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
-ContestLobby_EventScript_DontShowContestReporter:: @ 81AE1FE
+VerdanturfTown_ContestLobby_EventScript_DontShowContestReporter::
+FallarborTown_ContestLobby_EventScript_DontShowContestReporter::
+SlateportCity_ContestLobby_EventScript_DontShowContestReporter::
+LilycoveCity_ContestLobby_EventScript_DontShowContestReporter::
+ContestLobby_EventScript_DontShowContestReporter::
 	return
 
-BattleTower_Lobby_EventScript_Reporter:: @ 81AE1FF
+BattleTower_Lobby_EventScript_Reporter::
 	lock
 	faceplayer
 	goto_if_set FLAG_TEMP_2, BattleTower_Lobby_EventScript_AlreadyInterviewed
@@ -267,7 +268,7 @@ BattleTower_Lobby_EventScript_Reporter:: @ 81AE1FF
 	goto_if_eq VAR_RESULT, NO, BattleTower_Lobby_EventScript_DeclineInterview
 	end
 
-BattleTower_Lobby_EventScript_AcceptInterview:: @ 81AE241
+BattleTower_Lobby_EventScript_AcceptInterview::
 	message BattleTower_Lobby_Text_HowDidBattleTowerTurnOut
 	waitmessage
 	multichoice 19, 8, MULTI_SATISFACTION, TRUE
@@ -284,20 +285,20 @@ BattleTower_Lobby_EventScript_AcceptInterview:: @ 81AE241
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_CancelInterview
 	end
 
-BattleTower_Lobby_EventScript_DeclineInterview:: @ 81AE297
+BattleTower_Lobby_EventScript_DeclineInterview::
 	msgbox BattleTower_Lobby_Text_SorryWeDisturbedYou, MSGBOX_DEFAULT
 	release
 	end
 
-BattleTower_Lobby_EventScript_Satisfied:: @ 81AE2A1
+BattleTower_Lobby_EventScript_Satisfied::
 	msgbox BattleTower_Lobby_Text_ObviousYouHadGreatBattle, MSGBOX_DEFAULT
 	return
 
-BattleTower_Lobby_EventScript_Dissatisfied:: @ 81AE2AA
+BattleTower_Lobby_EventScript_Dissatisfied::
 	msgbox BattleTower_Lobby_Text_DifficultToMakeBattleTurnOutAsPlanned, MSGBOX_DEFAULT
 	return
 
-BattleTower_Lobby_EventScript_SubmitResponse:: @ 81AE2B3
+BattleTower_Lobby_EventScript_SubmitResponse::
 	goto_if_eq VAR_RESULT, FALSE, BattleTower_Lobby_EventScript_CancelInterview
 	msgbox BattleTower_Lobby_Text_ThatsGreatLine, MSGBOX_DEFAULT
 	setflag FLAG_TEMP_2
@@ -306,17 +307,17 @@ BattleTower_Lobby_EventScript_SubmitResponse:: @ 81AE2B3
 	goto Interview_EventScript_EndInterview
 	end
 
-BattleTower_Lobby_EventScript_CancelInterview:: @ 81AE2D9
+BattleTower_Lobby_EventScript_CancelInterview::
 	msgbox BattleTower_Lobby_Text_SilentType, MSGBOX_DEFAULT
 	release
 	end
 
-BattleTower_Lobby_EventScript_AlreadyInterviewed:: @ 81AE2E3
+BattleTower_Lobby_EventScript_AlreadyInterviewed::
 	msgbox BattleTower_Lobby_Text_LookingForwardToNextBattle, MSGBOX_DEFAULT
 	release
 	end
 
-BattleTower_Lobby_EventScript_ShowOrHideReporter:: @ 81AE2ED
+BattleTower_Lobby_EventScript_ShowOrHideReporter::
 	goto_if_eq VAR_BRAVO_TRAINER_BATTLE_TOWER_ON, FALSE, BattleTower_Lobby_EventScript_HideReporter
 	setvar VAR_0x8005, TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE
 	special InterviewBefore
@@ -324,6 +325,6 @@ BattleTower_Lobby_EventScript_ShowOrHideReporter:: @ 81AE2ED
 	clearflag FLAG_HIDE_BATTLE_TOWER_REPORTER
 	return
 
-BattleTower_Lobby_EventScript_HideReporter:: @ 81AE30F
+BattleTower_Lobby_EventScript_HideReporter::
 	setflag FLAG_HIDE_BATTLE_TOWER_REPORTER
 	return
