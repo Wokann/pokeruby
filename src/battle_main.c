@@ -115,7 +115,7 @@ static void SpriteCB_Idle(struct Sprite *sprite);
 static void BattleIntroPrepareBackgroundSlide(void);
 static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
 void SetActionsAndBattlersTurnOrder(void);
-static void TurnValuesCleanUp(bool8);
+static void TurnValuesCleanUp(bool8 partialCleanup);
 static void RunTurnActionsFunctions(void);
 static void FreeResetData_ReturnToOvOrDoEvolutions(void);
 static void TryEvolvePokemon(void);

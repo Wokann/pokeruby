@@ -197,13 +197,6 @@ struct PokedexView
 };
 
 // this file's functions
-static void SpriteCB_Scrollbar(struct Sprite *);
-static void SpriteCB_ScrollArrow(struct Sprite *);
-static void SpriteCB_DexListInterfaceText(struct Sprite *);
-static void SpriteCB_RotatingPokeBall(struct Sprite *);
-static void SpriteCB_SeenOwnInfo(struct Sprite *);
-static void SpriteCB_DexListStartMenuCursor(struct Sprite *);
-static void _SpriteCB_Dummy(struct Sprite *);
 static void CB2_Pokedex(void);
 static void Task_OpenPokedexMainPage(u8 taskId);
 static void Task_HandlePokedexInput(u8 taskId);
@@ -238,8 +231,14 @@ static u16 GetPokemonSpriteToDisplay(u16 species);
 static u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y);
 static void CreateInterfaceSprites(u8 page);
 static void SpriteCB_MoveMonForInfoScreen(struct Sprite *sprite);
+static void SpriteCB_Scrollbar(struct Sprite *sprite);
+static void SpriteCB_ScrollArrow(struct Sprite *sprite);
+static void SpriteCB_DexListInterfaceText(struct Sprite *sprite);
+static void SpriteCB_RotatingPokeBall(struct Sprite *sprite);
+static void SpriteCB_SeenOwnInfo(struct Sprite *sprite);
+static void SpriteCB_DexListStartMenuCursor(struct Sprite *sprite);
 static void SpriteCB_PokedexListMonSprite(struct Sprite *sprite);
-static u8 LoadInfoScreen(struct PokedexListItem *, u8);
+static u8 LoadInfoScreen(struct PokedexListItem *, u8 monSpriteId);
 static bool8 IsInfoScreenScrolling(u8 taskId);
 static u8 StartInfoScreenScroll(struct PokedexListItem *, u8);
 static void Task_LoadInfoScreen(u8 taskId);
@@ -263,7 +262,7 @@ static void HighlightSubmenuScreenSelectBarItem(u8 selectedScreen, u16 screenBas
 static void Task_DisplayCaughtMonDexPage(u8);
 static void Task_HandleCaughtMonPageInput(u8);
 static void Task_ExitCaughtMonPage(u8);
-static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *);
+static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite);
 static void TogglePokedexDescriptionPage(void);
 static void ResetOtherVideoRegisters(u16);
 static void PrintEntryScreenDexNum(u16 dexNum, u8, u8);
@@ -274,6 +273,7 @@ static void PrintMonHeight(u16 height, u8 left, u8 top);
 static void PrintMonWeight(u16 weight, u8 left, u8 top);
 static void RS_DrawFootprint(u16 offset, u16 tileNum);
 static u16 GetNextPosition(u8 direction, u16 position, u16 min, u16 max);
+static void _SpriteCB_Dummy(struct Sprite *sprite);
 static u8 LoadSearchMenu(void);
 static void Task_LoadSearchMenu(u8 taskId);
 static void Task_SwitchToSearchMenuTopBar(u8 taskId);

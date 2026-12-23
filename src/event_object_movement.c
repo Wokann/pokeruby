@@ -156,7 +156,7 @@ static u8 DoJumpSpecialSpriteMovement(struct Sprite *);
 static bool8 NpcTakeStep(struct Sprite *);
 static bool8 IsElevationMismatchAt(u8 elevation, s16 x, s16 y);
 static bool8 AreElevationsCompatible(u8 z1, u8 z2);
-static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent *, struct Sprite *);
+static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 static void Step1(struct Sprite *sprite, u8 direction);
 static void Step2(struct Sprite *sprite, u8 direction);
 static void Step3(struct Sprite *sprite, u8 direction);
