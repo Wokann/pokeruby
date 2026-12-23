@@ -1,12 +1,14 @@
 #include "global.h"
 #include "debug.h"
-#include "roamer.h"
 #include "pokemon.h"
 #include "random.h"
 #include "region_map.h"
+#include "roamer.h"
 #include "constants/species.h"
 #include "constants/maps.h"
 
+// Despite having a variable to track it, the roamer is
+// hard-coded to only ever be in map group 0
 #define ROAMER_MAP_GROUP 0
 
 enum
@@ -20,8 +22,20 @@ enum
 EWRAM_DATA static u8 sLocationHistory[3][2] = {0};
 EWRAM_DATA static u8 sRoamerLocation[2] = {0};
 
-#define ___ MAP_NUM(MAP_UNDEFINED)
+#define ___ MAP_NUM(MAP_UNDEFINED) // For empty spots in the location table
 
+// Note: There are two potential softlocks that can occur with this table if its maps are
+//       changed in particular ways. They can be avoided by ensuring the following:
+//       - There must be at least 2 location sets that start with a different map,
+//         i.e. every location set cannot start with the same map. This is because of
+//         the while loop in RoamerMoveToOtherLocationSet.
+//       - Each location set must have at least 3 unique maps. This is because of
+//         the while loop in RoamerMove. In this loop the first map in the set is
+//         ignored, and an additional map is ignored if the player was there recently.
+//       - Additionally, while not a softlock, it's worth noting that if for any
+//         map in the location table there is not a location set that starts with
+//         that map then the roamer will be significantly less likely to move away
+//         from that map when it lands there.
 static const u8 sRoamerLocations[][6] =
 {
     { MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE134), ___ },
@@ -152,7 +166,7 @@ void RoamerMove(void)
                 while (1)
                 {
                     // Choose a new map (excluding the first) within this set
-                    // Also exclude a map if the roamer was there 2 moves ago
+                    // Also exclude a map if the player was there two location updates ago
                     mapNum = sRoamerLocations[locSet][(Random() % (NUM_LOCATIONS_PER_SET - 1)) + 1];
                     if (!(sLocationHistory[2][MAP_GRP] == ROAMER_MAP_GROUP
                        && sLocationHistory[2][MAP_NUM] == mapNum)
@@ -169,7 +183,6 @@ void RoamerMove(void)
 
 bool8 IsRoamerAt(u8 mapGroup, u8 mapNum)
 {
-
     if (ROAMER->active && mapGroup == sRoamerLocation[MAP_GRP] && mapNum == sRoamerLocation[MAP_NUM])
         return TRUE;
     else
@@ -180,6 +193,8 @@ void CreateRoamerMonInstance(void)
 {
     struct Pokemon *mon = &gEnemyParty[0];
     CreateMonWithIVsPersonality(mon, ROAMER->species, ROAMER->level, ROAMER->ivs, ROAMER->personality);
+// The roamer's status field is u8, but SetMonData expects status to be u32, so will set the roamer's status
+// using the status field and the following 3 bytes (cool, beauty, and cute).
     SetMonData(mon, MON_DATA_STATUS, &ROAMER->status);
     SetMonData(mon, MON_DATA_HP, &ROAMER->hp);
     SetMonData(mon, MON_DATA_COOL, &ROAMER->cool);
