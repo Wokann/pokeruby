@@ -1,8 +1,8 @@
-MauvilleCity_Gym_MapScripts:: @ 8156450
+MauvilleCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_Gym_OnLoad
 	.byte 0
 
-MauvilleCity_Gym_OnLoad:: @ 8156456
+MauvilleCity_Gym_OnLoad:
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_DeactivatePuzzle
 	switch VAR_MAUVILLE_GYM_STATE
 	case 0, MauvilleCity_Gym_EventScript_UpdateBarriers
@@ -11,11 +11,11 @@ MauvilleCity_Gym_OnLoad:: @ 8156456
 	case 3, MauvilleCity_Gym_EventScript_Switch3Pressed
 	end
 
-MauvilleCity_Gym_EventScript_UpdateBarriers:: @ 8156491
+MauvilleCity_Gym_EventScript_UpdateBarriers::
 	goto_if_set FLAG_MAUVILLE_GYM_BARRIERS_STATE, MauvilleCity_Gym_EventScript_SetAltBarriers
 	end
 
-MauvilleCity_Gym_EventScript_SetAltBarriers:: @ 815649B
+MauvilleCity_Gym_EventScript_SetAltBarriers::
 	setmetatile 4, 7, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
 	setmetatile 4, 8, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
 	setmetatile 5, 7, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
@@ -43,29 +43,29 @@ MauvilleCity_Gym_EventScript_SetAltBarriers:: @ 815649B
 	setmetatile 5, 14, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
 	end
 
-MauvilleCity_Gym_EventScript_Switch1Pressed:: @ 815657D
+MauvilleCity_Gym_EventScript_Switch1Pressed::
 	setvar VAR_0x8004, 0
 	special MauvilleGymPressSwitch
 	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	end
 
-MauvilleCity_Gym_EventScript_Switch2Pressed:: @ 815658B
+MauvilleCity_Gym_EventScript_Switch2Pressed::
 	setvar VAR_0x8004, 1
 	special MauvilleGymPressSwitch
 	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	end
 
-MauvilleCity_Gym_EventScript_Switch3Pressed:: @ 8156599
+MauvilleCity_Gym_EventScript_Switch3Pressed::
 	setvar VAR_0x8004, 2
 	special MauvilleGymPressSwitch
 	goto MauvilleCity_Gym_EventScript_UpdateBarriers
 	end
 
-MauvilleCity_Gym_EventScript_DeactivatePuzzle:: @ 81565A7
+MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 	special MauvilleGymDeactivatePuzzle
 	end
 
-MauvilleCity_Gym_EventScript_Wattson:: @ 81565AB
+MauvilleCity_Gym_EventScript_Wattson::
 	trainerbattle_single TRAINER_WATTSON, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
@@ -73,7 +73,7 @@ MauvilleCity_Gym_EventScript_Wattson:: @ 81565AB
 	release
 	end
 
-MauvilleCity_Gym_EventScript_WattsonDefeated:: @ 81565DB
+MauvilleCity_Gym_EventScript_WattsonDefeated::
 	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -90,7 +90,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated:: @ 81565DB
 	goto MauvilleCity_Gym_EventScript_GiveShockWave2
 	end
 
-MauvilleCity_Gym_EventScript_GiveShockWave2:: @ 815661D
+MauvilleCity_Gym_EventScript_GiveShockWave2::
 	giveitem ITEM_TM_SHOCK_WAVE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
@@ -98,12 +98,12 @@ MauvilleCity_Gym_EventScript_GiveShockWave2:: @ 815661D
 	release
 	end
 
-MauvilleCity_Gym_EventScript_CompletedNewMauville:: @ 8156641
+MauvilleCity_Gym_EventScript_CompletedNewMauville::
 	msgbox MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
 	release
 	end
 
-MauvilleCity_Gym_EventScript_Switch1:: @ 815664B
+MauvilleCity_Gym_EventScript_Switch1::
 	lockall
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	goto_if_eq VAR_MAUVILLE_GYM_STATE, 1, MauvilleCity_Gym_EventScript_SwitchDoNothing
@@ -112,7 +112,7 @@ MauvilleCity_Gym_EventScript_Switch1:: @ 815664B
 	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	end
 
-MauvilleCity_Gym_EventScript_Switch2:: @ 8156670
+MauvilleCity_Gym_EventScript_Switch2::
 	lockall
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	goto_if_eq VAR_MAUVILLE_GYM_STATE, 2, MauvilleCity_Gym_EventScript_SwitchDoNothing
@@ -121,7 +121,7 @@ MauvilleCity_Gym_EventScript_Switch2:: @ 8156670
 	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	end
 
-MauvilleCity_Gym_EventScript_Switch3:: @ 8156695
+MauvilleCity_Gym_EventScript_Switch3::
 	lockall
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_SwitchDoNothing
 	goto_if_eq VAR_MAUVILLE_GYM_STATE, 3, MauvilleCity_Gym_EventScript_SwitchDoNothing
@@ -130,7 +130,7 @@ MauvilleCity_Gym_EventScript_Switch3:: @ 8156695
 	goto MauvilleCity_Gym_EventScript_PressFloorSwitch
 	end
 
-MauvilleCity_Gym_EventScript_PressFloorSwitch:: @ 81566BA
+MauvilleCity_Gym_EventScript_PressFloorSwitch::
 	special MauvilleGymSetDefaultBarriers
 	special MauvilleGymPressSwitch
 	special DrawWholeMapView
@@ -140,41 +140,41 @@ MauvilleCity_Gym_EventScript_PressFloorSwitch:: @ 81566BA
 	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_SwitchDoNothing:: @ 81566DA
+MauvilleCity_Gym_EventScript_SwitchDoNothing::
 	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_SetBarriersAltState:: @ 81566DC
+MauvilleCity_Gym_EventScript_SetBarriersAltState::
 	setflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
 	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_ClearBarriersAltState:: @ 81566E1
+MauvilleCity_Gym_EventScript_ClearBarriersAltState::
 	clearflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
 	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_Kirk:: @ 81566E6
+MauvilleCity_Gym_EventScript_Kirk::
 	trainerbattle_single TRAINER_KIRK, MauvilleCity_Gym_Text_KirkIntro, MauvilleCity_Gym_Text_KirkDefeat
 	msgbox MauvilleCity_Gym_Text_KirkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MauvilleCity_Gym_EventScript_Shawn:: @ 81566FD
+MauvilleCity_Gym_EventScript_Shawn::
 	trainerbattle_single TRAINER_SHAWN, MauvilleCity_Gym_Text_ShawnIntro, MauvilleCity_Gym_Text_ShawnDefeat
 	msgbox MauvilleCity_Gym_Text_ShawnPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MauvilleCity_Gym_EventScript_Ben:: @ 8156714
+MauvilleCity_Gym_EventScript_Ben::
 	trainerbattle_single TRAINER_BEN, MauvilleCity_Gym_Text_BenIntro, MauvilleCity_Gym_Text_BenDefeat
 	msgbox MauvilleCity_Gym_Text_BenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MauvilleCity_Gym_EventScript_Vivian:: @ 815672B
+MauvilleCity_Gym_EventScript_Vivian::
 	trainerbattle_single TRAINER_VIVIAN, MauvilleCity_Gym_Text_VivianIntro, MauvilleCity_Gym_Text_VivianDefeat
 	msgbox MauvilleCity_Gym_Text_VivianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MauvilleCity_Gym_EventScript_GymGuide:: @ 8156742
+MauvilleCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_GymGuidePostVictory
@@ -182,29 +182,29 @@ MauvilleCity_Gym_EventScript_GymGuide:: @ 8156742
 	release
 	end
 
-MauvilleCity_Gym_EventScript_GymGuidePostVictory:: @ 8156757
+MauvilleCity_Gym_EventScript_GymGuidePostVictory::
 	msgbox MauvilleCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
 	release
 	end
 
-MauvilleCity_Gym_EventScript_LeftGymStatue:: @ 8156761
+MauvilleCity_Gym_EventScript_LeftGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE03_GET, MauvilleCity_Gym_EventScript_GymStatueCertified
 	goto MauvilleCity_Gym_EventScript_GymStatue
 	end
 
-MauvilleCity_Gym_EventScript_RightGymStatue:: @ 8156771
+MauvilleCity_Gym_EventScript_RightGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE03_GET, MauvilleCity_Gym_EventScript_GymStatueCertified
 	goto MauvilleCity_Gym_EventScript_GymStatue
 	end
 
-MauvilleCity_Gym_EventScript_GymStatueCertified:: @ 8156781
+MauvilleCity_Gym_EventScript_GymStatueCertified::
 	msgbox MauvilleCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MauvilleCity_Gym_EventScript_GymStatue:: @ 815678B
+MauvilleCity_Gym_EventScript_GymStatue::
 	msgbox MauvilleCity_Gym_Text_GymStatue, MSGBOX_DEFAULT
 	releaseall
 	end

@@ -1,4 +1,4 @@
-MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
+MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats:
 	.string "Hay objetos que aumentan de forma\n"
 	.string "temporal las habilidades de los\l"
 	.string "POKéMON.\p"
@@ -7,7 +7,7 @@ MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
 	.string "Pero creo que hay más objetos\n"
 	.string "por el estilo.$"
 
-MauvilleCity_Mart_Text_DecisionsDetermineBattle::
+MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "Usar un determinado movimiento o\n"
 	.string "algún objeto concreto...\p"
 	.string "Todas las decisiones que toman los\n"

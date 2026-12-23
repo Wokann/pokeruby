@@ -1,7 +1,7 @@
-MauvilleCity_Mart_MapScripts:: @ 81573BD
+MauvilleCity_Mart_MapScripts::
 	.byte 0
 
-MauvilleCity_Mart_EventScript_Clerk:: @ 81573BE
+MauvilleCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -12,7 +12,7 @@ MauvilleCity_Mart_EventScript_Clerk:: @ 81573BE
 	end
 
 	.align 2
-MauvilleCity_Mart_Pokemart:: @ 81573D8
+MauvilleCity_Mart_Pokemart:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_SUPER_POTION
@@ -27,10 +27,10 @@ MauvilleCity_Mart_Pokemart:: @ 81573D8
 	.2byte ITEM_X_ACCURACY
 	pokemartlistend
 
-MauvilleCity_Mart_EventScript_ExpertM:: @ 81573F4
+MauvilleCity_Mart_EventScript_ExpertM::
 	msgbox MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats, MSGBOX_NPC
 	end
 
-MauvilleCity_Mart_EventScript_Man:: @ 81573FD
+MauvilleCity_Mart_EventScript_Man::
 	msgbox MauvilleCity_Mart_Text_DecisionsDetermineBattle, MSGBOX_NPC
 	end

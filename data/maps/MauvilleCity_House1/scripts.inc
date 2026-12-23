@@ -1,7 +1,7 @@
-MauvilleCity_House1_MapScripts:: @ 81569FC
+MauvilleCity_House1_MapScripts::
 	.byte 0
 
-MauvilleCity_House1_EventScript_RockSmashDude:: @ 81569FD
+MauvilleCity_House1_EventScript_RockSmashDude::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, MauvilleCity_House1_EventScript_ReceivedRockSmash
@@ -12,7 +12,7 @@ MauvilleCity_House1_EventScript_RockSmashDude:: @ 81569FD
 	release
 	end
 
-MauvilleCity_House1_EventScript_ReceivedRockSmash:: @ 8156A29
+MauvilleCity_House1_EventScript_ReceivedRockSmash::
 	msgbox MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock, MSGBOX_DEFAULT
 	release
 	end

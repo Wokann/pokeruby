@@ -1,20 +1,20 @@
-MauvilleCity_BikeShop_Text_RydelGreeting::
+MauvilleCity_BikeShop_Text_RydelGreeting:
 	.string "Bueno, bueno, bueno, ¿a quién tenemos\n"
 	.string "aquí? ¡Una personita con muchos bríos!\p"
 	.string "¿Mi nombre? Me llaman ANACLETO y soy\n"
 	.string "el propietario de esta tienda de bicis.$"
 
-MauvilleCity_BikeShop_Text_DidYouComeFromFarAway::
+MauvilleCity_BikeShop_Text_DidYouComeFromFarAway:
 	.string "ANACLETO: Esas DEPORTIVAS\n"
 	.string "están que dan asquito...\p"
 	.string "¿Vienes de muy lejos?$"
 
-MauvilleCity_BikeShop_Text_GuessYouDontNeedBike::
+MauvilleCity_BikeShop_Text_GuessYouDontNeedBike:
 	.string "ANACLETO: ¿De veras?\p"
 	.string "Entonces supongo que no necesitas\n"
 	.string "ninguna BICI...$"
 
-MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne::
+MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
 	.string "ANACLETO: Ajá, ajá, entiendo...\n"
 	.string "Sí, sí, ya veo...\p"
 	.string "Así que has venido nada menos que\n"
@@ -37,37 +37,37 @@ MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne::
 	.string "elegir la que más te mole.\p"
 	.string "¿Cuál te llevas?$"
 
-MauvilleCity_BikeShop_Text_ChoseMachBike::
+MauvilleCity_BikeShop_Text_ChoseMachBike:
 	.string "{PLAYER} eligió la BICI CARRERA.$"
 
-MauvilleCity_BikeShop_Text_ChoseAcroBike::
+MauvilleCity_BikeShop_Text_ChoseAcroBike:
 	.string "{PLAYER} eligió la BICI ACROBÁTICA.$"
 
-MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes::
+MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:
 	.string "ANACLETO: Si de repente te apetece\n"
 	.string "cambiar de BICI, ven a verme.$"
 
-MauvilleCity_BikeShop_Text_WantToSwitchBikes::
+MauvilleCity_BikeShop_Text_WantToSwitchBikes:
 	.string "ANACLETO: ¡Hola! ¿Vienes a cambiar\n"
 	.string "de BICI?$"
 
-MauvilleCity_BikeShop_Text_IllSwitchBikes::
+MauvilleCity_BikeShop_Text_IllSwitchBikes:
 	.string "ANACLETO: ¡No hay problema! Te la cambio\n"
 	.string "en un momentín.$"
 
-MauvilleCity_BikeShop_Text_ExchangedMachForAcro::
+MauvilleCity_BikeShop_Text_ExchangedMachForAcro:
 	.string "{PLAYER} cambió la BICI CARRERA por\n"
 	.string "la BICI ACROBÁTICA.$"
 
-MauvilleCity_BikeShop_Text_ExchangedAcroForMach::
+MauvilleCity_BikeShop_Text_ExchangedAcroForMach:
 	.string "{PLAYER} cambió la BICI ACROBÁTICA por\n"
 	.string "la BICI CARRERA.$"
 
-MauvilleCity_BikeShop_Text_HappyYouLikeIt::
+MauvilleCity_BikeShop_Text_HappyYouLikeIt:
 	.string "ANACLETO: Bien, bien.\n"
 	.string "Me alegro de que te guste.$"
 
-MauvilleCity_BikeShop_Text_OhYourBikeIsInPC::
+MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:
 	.string "¿Eh? ¿Qué le ha pasado a la BICI\n"
 	.string "que te he dado?\p"
 	.string "Ah, ya, la has guardado en tu PC.\p"
@@ -76,18 +76,18 @@ MauvilleCity_BikeShop_Text_OhYourBikeIsInPC::
 	.string "¡Espero que cuando viajes el viento\n"
 	.string "siempre te venga de espalda!$"
 
-MauvilleCity_BikeShop_Text_HandbooksAreInBack::
+MauvilleCity_BikeShop_Text_HandbooksAreInBack:
 	.string "Trabajar aquí me está enseñando\n"
 	.string "un montón sobre BICIS.\p"
 	.string "Si quieres saber todos los secretos\n"
 	.string "de tu BICI, echa un vistazo a los\l"
 	.string "manuales que hay ahí detrás.$"
 
-MauvilleCity_BikeShop_Text_MachHandbookWhichPage::
+MauvilleCity_BikeShop_Text_MachHandbookWhichPage:
 	.string "Es un manual sobre la BICI CARRERA.\p"
 	.string "¿Qué capítulo quieres leer?$"
 
-MauvilleCity_BikeShop_Text_HowToRideMachBike::
+MauvilleCity_BikeShop_Text_HowToRideMachBike:
 	.string "La BICI se mueve en la dirección que\n"
 	.string "eliges en el + Panel de Control.\p"
 	.string "Irá cogiendo velocidad poco a poco.\p"
@@ -96,7 +96,7 @@ MauvilleCity_BikeShop_Text_HowToRideMachBike::
 	.string "gradualmente hasta detenerse.\p"
 	.string "¿Quieres leer otro capítulo?$"
 
-MauvilleCity_BikeShop_Text_HowToTurnMachBike::
+MauvilleCity_BikeShop_Text_HowToTurnMachBike:
 	.string "La BICI CARRERA es muy rápida, pero\n"
 	.string "tarda un poco en detenerse.\p"
 	.string "Doblar las esquinas puede resultar\n"
@@ -106,7 +106,7 @@ MauvilleCity_BikeShop_Text_HowToTurnMachBike::
 	.string "reducir la velocidad.\p"
 	.string "¿Quieres leer otro capítulo?$"
 
-MauvilleCity_BikeShop_Text_SandySlopes::
+MauvilleCity_BikeShop_Text_SandySlopes:
 	.string "Por toda la región de HOENN hay\n"
 	.string "pequeñas pendientes arenosas.\p"
 	.string "La consistencia de la arena dificulta\n"
@@ -115,11 +115,11 @@ MauvilleCity_BikeShop_Text_SandySlopes::
 	.string "CARRERA, puedes subir sin problemas.\p"
 	.string "¿Quieres leer otro capítulo?$"
 
-MauvilleCity_BikeShop_Text_AcroHandbookWhichPage::
+MauvilleCity_BikeShop_Text_AcroHandbookWhichPage:
 	.string "Es un manual sobre la BICI ACROBÁTICA.\p"
 	.string "¿Qué capítulo quieres leer?$"
 
-MauvilleCity_BikeShop_Text_Wheelies::
+MauvilleCity_BikeShop_Text_Wheelies:
 	.string "Pulsa el Botón B mientras estás en la\n"
 	.string "BICI para elevar la rueda delantera.\p"
 	.string "Usa el + Panel de Control para dar\n"
@@ -127,7 +127,7 @@ MauvilleCity_BikeShop_Text_Wheelies::
 	.string "Esta técnica se llama “el caballito”.\p"
 	.string "¿Quieres leer otro capítulo?$"
 
-MauvilleCity_BikeShop_Text_BunnyHops::
+MauvilleCity_BikeShop_Text_BunnyHops:
 	.string "Mantén pulsado el Botón B mientras\n"
 	.string "la BICI está parada y empezará a dar\l"
 	.string "saltos en el sitio.\p"
@@ -136,7 +136,7 @@ MauvilleCity_BikeShop_Text_BunnyHops::
 	.string "Control, puedes moverte dando saltos.\p"
 	.string "¿Quieres leer otro capítulo?$"
 
-MauvilleCity_BikeShop_Text_Jumps::
+MauvilleCity_BikeShop_Text_Jumps:
 	.string "Pulsa el Botón B y el + Panel de Control\n"
 	.string "al mismo tiempo para saltar.\p"
 	.string "Pulsa el + Panel de Control hacia los\n"

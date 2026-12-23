@@ -1,18 +1,18 @@
-MauvilleCity_PokemonCenter_1F_MapScripts:: @ 8157351
+MauvilleCity_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_PokemonCenter_1F_OnTransition
 	.byte 0
 
-MauvilleCity_PokemonCenter_1F_OnTransition:: @ 8157357
+MauvilleCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_MAUVILLE_CITY
 	call Common_EventScript_UpdateBrineyLocation
 	goto MauvilleCity_PokemonCenter_1F_EventScript_SetMauvilleOldManGfx
 	end
 
-MauvilleCity_PokemonCenter_1F_EventScript_SetMauvilleOldManGfx:: @ 8157365
+MauvilleCity_PokemonCenter_1F_EventScript_SetMauvilleOldManGfx::
 	special SetMauvilleOldManObjEventGfx
 	end
 
-MauvilleCity_PokemonCenter_1F_EventScript_Nurse:: @ 8157369
+MauvilleCity_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_MAUVILLE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -20,14 +20,14 @@ MauvilleCity_PokemonCenter_1F_EventScript_Nurse:: @ 8157369
 	release
 	end
 
-MauvilleCity_PokemonCenter_1F_EventScript_Woman1:: @ 8157377
+MauvilleCity_PokemonCenter_1F_EventScript_Woman1::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings, MSGBOX_NPC
 	end
 
-MauvilleCity_PokemonCenter_1F_EventScript_Woman2:: @ 8157380
+MauvilleCity_PokemonCenter_1F_EventScript_Woman2::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner, MSGBOX_NPC
 	end
 
-MauvilleCity_PokemonCenter_1F_EventScript_Youngster:: @ 8157389
+MauvilleCity_PokemonCenter_1F_EventScript_Youngster::
 	msgbox MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun, MSGBOX_NPC
 	end

@@ -1,4 +1,4 @@
-MauvilleCity_PokemonCenter_2F_Text_Youngster::
+MauvilleCity_PokemonCenter_2F_Text_Youngster:
 	.string "¿Sabes que puedes luchar contra un\n"
 	.string "amigo en el COLISEO?\p"
 	.string "Cuando consigues un récord, lo ponen\n"

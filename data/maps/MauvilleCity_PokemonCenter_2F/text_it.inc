@@ -1,4 +1,4 @@
-MauvilleCity_PokemonCenter_2F_Text_Youngster::
+MauvilleCity_PokemonCenter_2F_Text_Youngster:
 	.string "Sapevi che nel COLOSSEO puoi giocare\n"
 	.string "via cavo?\p"
 	.string "I risultati sono appesi al muro:\n"

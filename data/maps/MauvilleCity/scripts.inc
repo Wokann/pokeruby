@@ -1,8 +1,8 @@
-MauvilleCity_MapScripts:: @ 814C032
+MauvilleCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
 	.byte 0
 
-MauvilleCity_OnTransition:: @ 814C038
+MauvilleCity_OnTransition:
 	setflag FLAG_VISITED_MAUVILLE_CITY
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
 	setflag FLAG_SYS_TV_START
@@ -11,44 +11,44 @@ MauvilleCity_OnTransition:: @ 814C038
 	call_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_MoveWattsonBackToGym
 	end
 
-MauvilleCity_EventScript_MoveWattsonBackToGym:: @ 814C053
+MauvilleCity_EventScript_MoveWattsonBackToGym::
 	clearflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
 	setflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
 	return
 
-MauvilleCity_EventScript_Boy:: @ 814C05A
+MauvilleCity_EventScript_Boy::
 	msgbox MauvilleCity_Text_NurseHurtMonBackToHealth, MSGBOX_NPC
 	end
 
-MauvilleCity_EventScript_Maniac:: @ 814C063
+MauvilleCity_EventScript_Maniac::
 	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
 	end
 
-MauvilleCity_EventScript_Woman:: @ 814C06C
+MauvilleCity_EventScript_Woman::
 	msgbox MauvilleCity_Text_RydelVeryGenerous, MSGBOX_NPC
 	end
 
-MauvilleCity_EventScript_RichBoy:: @ 814C075
+MauvilleCity_EventScript_RichBoy::
 	msgbox MauvilleCity_Text_PokemonCanJumpYouOnBike, MSGBOX_NPC
 	end
 
-MauvilleCity_EventScript_CitySign:: @ 814C07E
+MauvilleCity_EventScript_CitySign::
 	msgbox MauvilleCity_Text_CitySign, MSGBOX_SIGN
 	end
 
-MauvilleCity_EventScript_GymSign:: @ 814C087
+MauvilleCity_EventScript_GymSign::
 	msgbox MauvilleCity_Text_GymSign, MSGBOX_SIGN
 	end
 
-MauvilleCity_EventScript_BikeShopSign:: @ 814C090
+MauvilleCity_EventScript_BikeShopSign::
 	msgbox MauvilleCity_Text_BikeShopSign, MSGBOX_SIGN
 	end
 
-MauvilleCity_EventScript_GameCornerSign:: @ 814C099
+MauvilleCity_EventScript_GameCornerSign::
 	msgbox MauvilleCity_Text_GameCornerSign, MSGBOX_SIGN
 	end
 
-MauvilleCity_EventScript_SchoolKidM:: @ 814C0A2
+MauvilleCity_EventScript_SchoolKidM::
 	lock
 	faceplayer
 	goto_if_set FLAG_TV_EXPLAINED, MauvilleCity_EventScript_TVExplained
@@ -57,12 +57,12 @@ MauvilleCity_EventScript_SchoolKidM:: @ 814C0A2
 	release
 	end
 
-MauvilleCity_EventScript_TVExplained:: @ 814C0BA
+MauvilleCity_EventScript_TVExplained::
 	msgbox MauvilleCity_Text_BeenCheckingOutTV, MSGBOX_DEFAULT
 	release
 	end
 
-MauvilleCity_EventScript_WallysUncle:: @ 814C0C4
+MauvilleCity_EventScript_WallysUncle::
 	lock
 	faceplayer
 	goto_if_set FLAG_DECLINED_WALLY_BATTLE_MAUVILLE, MauvilleCity_EventScript_UncleAskPlayerToBattleWally
@@ -72,14 +72,14 @@ MauvilleCity_EventScript_WallysUncle:: @ 814C0C4
 	release
 	end
 
-MauvilleCity_EventScript_UncleAskPlayerToBattleWally:: @ 814C0E4
+MauvilleCity_EventScript_UncleAskPlayerToBattleWally::
 	msgbox MauvilleCity_Text_UncleCanYouBattleWally, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement LOCALID_MAUVILLE_WALLYS_UNCLE, Common_Movement_FaceOriginalDirection
 	release
 	end
 
-MauvilleCity_EventScript_Wally:: @ 814C0F9
+MauvilleCity_EventScript_Wally::
 	lockall
 	goto_if_set FLAG_DECLINED_WALLY_BATTLE_MAUVILLE, MauvilleCity_EventScript_WallyRequestBattleAgain
 	applywaitmovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
@@ -94,7 +94,7 @@ MauvilleCity_EventScript_Wally:: @ 814C0F9
 	goto MauvilleCity_EventScript_BattleWallyPrompt
 	end
 
-MauvilleCity_EventScript_BattleWallyPrompt:: @ 814C154
+MauvilleCity_EventScript_BattleWallyPrompt::
 	call_if_eq VAR_RESULT, YES, MauvilleCity_EventScript_BattleWally
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_EventScript_DeclineWallyBattle
 	closemessage
@@ -103,7 +103,7 @@ MauvilleCity_EventScript_BattleWallyPrompt:: @ 814C154
 	case DIR_EAST, MauvilleCity_EventScript_WallyAndUncleExitEast
 	end
 
-MauvilleCity_EventScript_WallyAndUncleExitNorth:: @ 814C187
+MauvilleCity_EventScript_WallyAndUncleExitNorth::
 	applymovement LOCALID_MAUVILLE_WALLY, MauvilleCity_Movement_WallyExitNorth1
 	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleExitNorth1
 	waitmovement LOCALID_NONE
@@ -119,7 +119,7 @@ MauvilleCity_EventScript_WallyAndUncleExitNorth:: @ 814C187
 	goto MauvilleCity_EventScript_DefeatedWally
 	end
 
-MauvilleCity_EventScript_WallyAndUncleExitEast:: @ 814C1D9
+MauvilleCity_EventScript_WallyAndUncleExitEast::
 	applymovement LOCALID_MAUVILLE_WALLY, MauvilleCity_Movement_WallyExitEast1
 	applymovement LOCALID_MAUVILLE_WALLYS_UNCLE, MauvilleCity_Movement_WallysUncleExitEast1
 	waitmovement LOCALID_NONE
@@ -135,7 +135,7 @@ MauvilleCity_EventScript_WallyAndUncleExitEast:: @ 814C1D9
 	goto MauvilleCity_EventScript_DefeatedWally
 	end
 
-MauvilleCity_EventScript_DefeatedWally:: @ 814C22B
+MauvilleCity_EventScript_DefeatedWally::
 	removeobject LOCALID_MAUVILLE_WALLY
 	removeobject LOCALID_MAUVILLE_WALLYS_UNCLE
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
@@ -144,7 +144,7 @@ MauvilleCity_EventScript_DefeatedWally:: @ 814C22B
 	releaseall
 	end
 
-MauvilleCity_EventScript_BattleWally:: @ 814C23C
+MauvilleCity_EventScript_BattleWally::
 	msgbox MauvilleCity_Text_WallyHereICome, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLY_MAUVILLE, MauvilleCity_Text_WallyDefeat
 	applywaitmovement LOCALID_MAUVILLE_WALLY, Common_Movement_WalkInPlaceFasterRight
@@ -155,19 +155,19 @@ MauvilleCity_EventScript_BattleWally:: @ 814C23C
 	msgbox MauvilleCity_Text_UncleNoNeedToBeDown, MSGBOX_DEFAULT
 	return
 
-MauvilleCity_EventScript_DeclineWallyBattle:: @ 814C285
+MauvilleCity_EventScript_DeclineWallyBattle::
 	setflag FLAG_DECLINED_WALLY_BATTLE_MAUVILLE
 	msgbox MauvilleCity_Text_WallyMyUncleWontKnowImStrong, MSGBOX_DEFAULT
 	release
 	end
 
-MauvilleCity_EventScript_WallyRequestBattleAgain:: @ 814C292
+MauvilleCity_EventScript_WallyRequestBattleAgain::
 	applywaitmovement LOCALID_MAUVILLE_WALLY, Common_Movement_FacePlayer
 	msgbox MauvilleCity_Text_WallyPleaseBattleMe, MSGBOX_YESNO
 	goto MauvilleCity_EventScript_BattleWallyPrompt
 	end
 
-MauvilleCity_Movement_WallyExitNorth1:: @ 814C2AA
+MauvilleCity_Movement_WallyExitNorth1:
 	walk_left
 	walk_left
 	walk_down
@@ -175,7 +175,7 @@ MauvilleCity_Movement_WallyExitNorth1:: @ 814C2AA
 	walk_left
 	step_end
 
-MauvilleCity_Movement_WallyExitEast1:: @ 814C2B0
+MauvilleCity_Movement_WallyExitEast1:
 	walk_down
 	walk_down
 	walk_left
@@ -183,7 +183,7 @@ MauvilleCity_Movement_WallyExitEast1:: @ 814C2B0
 	walk_left
 	step_end
 
-MauvilleCity_Movement_WallyExitNorth2:: @ 814C2B6
+MauvilleCity_Movement_WallyExitNorth2:
 	delay_16
 	delay_16
 	walk_left
@@ -196,7 +196,7 @@ MauvilleCity_Movement_WallyExitNorth2:: @ 814C2B6
 	walk_left
 	step_end
 
-MauvilleCity_Movement_WallyExitEast2:: @ 814C2C1
+MauvilleCity_Movement_WallyExitEast2:
 	delay_16
 	delay_16
 	walk_left
@@ -209,7 +209,7 @@ MauvilleCity_Movement_WallyExitEast2:: @ 814C2C1
 	walk_left
 	step_end
 
-MauvilleCity_Movement_WallysUncleExitNorth1:: @ 814C2CC
+MauvilleCity_Movement_WallysUncleExitNorth1:
 	walk_left
 	walk_left
 	walk_left
@@ -217,7 +217,7 @@ MauvilleCity_Movement_WallysUncleExitNorth1:: @ 814C2CC
 	walk_down
 	step_end
 
-MauvilleCity_Movement_WallysUncleExitEast1:: @ 814C2D2
+MauvilleCity_Movement_WallysUncleExitEast1:
 	walk_left
 	walk_down
 	walk_down
@@ -225,18 +225,18 @@ MauvilleCity_Movement_WallysUncleExitEast1:: @ 814C2D2
 	walk_left
 	step_end
 
-MauvilleCity_Movement_WallysUncleApproachPlayerNorth:: @ 814C2D8
+MauvilleCity_Movement_WallysUncleApproachPlayerNorth:
 	walk_right
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-MauvilleCity_Movement_WallysUncleApproachPlayerEast:: @ 814C2DC
+MauvilleCity_Movement_WallysUncleApproachPlayerEast:
 	walk_right
 	walk_up
 	step_end
 
-MauvilleCity_Movement_WallysUncleExitNorth2:: @ 814C2DF
+MauvilleCity_Movement_WallysUncleExitNorth2:
 	walk_left
 	walk_left
 	walk_left
@@ -247,7 +247,7 @@ MauvilleCity_Movement_WallysUncleExitNorth2:: @ 814C2DF
 	walk_left
 	step_end
 
-MauvilleCity_Movement_WallysUncleExitEast2:: @ 814C2E8
+MauvilleCity_Movement_WallysUncleExitEast2:
 	walk_down
 	walk_left
 	walk_left
@@ -259,7 +259,7 @@ MauvilleCity_Movement_WallysUncleExitEast2:: @ 814C2E8
 	walk_left
 	step_end
 
-MauvilleCity_EventScript_Wattson:: @ 814C2F2
+MauvilleCity_EventScript_Wattson::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_ReceivedThunderbolt
@@ -272,12 +272,12 @@ MauvilleCity_EventScript_Wattson:: @ 814C2F2
 	release
 	end
 
-MauvilleCity_EventScript_BegunNewMauville:: @ 814C332
+MauvilleCity_EventScript_BegunNewMauville::
 	msgbox MauvilleCity_Text_WattsonWontBeChallenge, MSGBOX_DEFAULT
 	release
 	end
 
-MauvilleCity_EventScript_CompletedNewMauville:: @ 814C33C
+MauvilleCity_EventScript_CompletedNewMauville::
 	msgbox MauvilleCity_Text_WattsonThanksTakeTM, MSGBOX_DEFAULT
 	giveitem ITEM_TM_THUNDERBOLT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
@@ -286,7 +286,7 @@ MauvilleCity_EventScript_CompletedNewMauville:: @ 814C33C
 	release
 	end
 
-MauvilleCity_EventScript_ReceivedThunderbolt:: @ 814C368
+MauvilleCity_EventScript_ReceivedThunderbolt::
 	msgbox MauvilleCity_Text_WattsonYoungTakeCharge, MSGBOX_DEFAULT
 	release
 	end

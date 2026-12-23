@@ -1,4 +1,4 @@
-MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
+MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats:
 	.string "Alcuni strumenti migliorano per un po'\n"
 	.string "le statistiche dei POKéMON.\p"
 	.string "Conosco ATTACCO X e DIFESA X\n"
@@ -6,7 +6,7 @@ MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
 	.string "Ma credo che ci siano altri strumenti\n"
 	.string "altrettanto efficaci.$"
 
-MauvilleCity_Mart_Text_DecisionsDetermineBattle::
+MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "Puoi usare una certa mossa oppure\n"
 	.string "uno strumento...\p"
 	.string "Credo che le decisioni dell'ALLENATORE\n"

@@ -1,4 +1,4 @@
-MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
+MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats:
 	.string "Certains objets augmentent de façon\n"
 	.string "temporaire les stats d'un POKéMON.\p"
 	.string "Ceux qu'on utilise au combat sont\n"
@@ -6,7 +6,7 @@ MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats::
 	.string "Je crois qu'il y en a encore \n"
 	.string "d'autres comme ça.$"
 
-MauvilleCity_Mart_Text_DecisionsDetermineBattle::
+MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "Utilise une certaine capacité ou sinon,\n"
 	.string "utilise un objet à la place...\p"
 	.string "A mon avis, les décisions des DRESSEURS\n"

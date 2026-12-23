@@ -1,20 +1,20 @@
-MauvilleCity_BikeShop_Text_RydelGreeting:: @ 8180F9F
+MauvilleCity_BikeShop_Text_RydelGreeting:
 	.string "Well, well, what have we here?\n"
 	.string "A most energetic customer!\p"
 	.string "Me? You may call me RYDEL.\n"
 	.string "I'm the owner of this cycle shop.$"
 
-MauvilleCity_BikeShop_Text_DidYouComeFromFarAway:: @ 8181016
+MauvilleCity_BikeShop_Text_DidYouComeFromFarAway:
 	.string "RYDEL: Your RUNNING SHOES...\n"
 	.string "They're awfully filthy.\p"
 	.string "Did you come from far away?$"
 
-MauvilleCity_BikeShop_Text_GuessYouDontNeedBike:: @ 8181067
+MauvilleCity_BikeShop_Text_GuessYouDontNeedBike:
 	.string "RYDEL: Is that right?\p"
 	.string "Then, I guess you have no need for\n"
 	.string "any of my BIKES.$"
 
-MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:: @ 81810B1
+MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
 	.string "RYDEL: Hm, hm... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
 	.string "You're saying that you came all this\n"
@@ -39,37 +39,37 @@ MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:: @ 81810B1
 	.string "have whichever one you like!\p"
 	.string "Which one will you choose?$"
 
-MauvilleCity_BikeShop_Text_ChoseMachBike:: @ 8181332
+MauvilleCity_BikeShop_Text_ChoseMachBike:
 	.string "{PLAYER} chose the MACH BIKE.$"
 
-MauvilleCity_BikeShop_Text_ChoseAcroBike:: @ 818134A
+MauvilleCity_BikeShop_Text_ChoseAcroBike:
 	.string "{PLAYER} chose the ACRO BIKE.$"
 
-MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:: @ 8181362
+MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:
 	.string "RYDEL: If you get the urge to switch\n"
 	.string "BIKES, just come see me!$"
 
-MauvilleCity_BikeShop_Text_WantToSwitchBikes:: @ 81813A0
+MauvilleCity_BikeShop_Text_WantToSwitchBikes:
 	.string "RYDEL: Oh? Were you thinking about\n"
 	.string "switching BIKES?$"
 
-MauvilleCity_BikeShop_Text_IllSwitchBikes:: @ 81813D4
+MauvilleCity_BikeShop_Text_IllSwitchBikes:
 	.string "RYDEL: Okay, no problem!\n"
 	.string "I'll switch BIKES for you!$"
 
-MauvilleCity_BikeShop_Text_ExchangedMachForAcro:: @ 8181408
+MauvilleCity_BikeShop_Text_ExchangedMachForAcro:
 	.string "{PLAYER} got the MACH BIKE exchanged\n"
 	.string "for an ACRO BIKE.$"
 
-MauvilleCity_BikeShop_Text_ExchangedAcroForMach:: @ 8181439
+MauvilleCity_BikeShop_Text_ExchangedAcroForMach:
 	.string "{PLAYER} got the ACRO BIKE exchanged\n"
 	.string "for a MACH BIKE.$"
 
-MauvilleCity_BikeShop_Text_HappyYouLikeIt:: @ 8181469
+MauvilleCity_BikeShop_Text_HappyYouLikeIt:
 	.string "RYDEL: Good, good!\n"
 	.string "I'm happy that you like it!$"
 
-MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:: @ 8181498
+MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:
 	.string "Oh? What happened to that BIKE I\n"
 	.string "gave you?\p"
 	.string "Oh, I get it, you stored it using your PC.\p"
@@ -78,18 +78,18 @@ MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:: @ 8181498
 	.string "May the wind always be at your back\n"
 	.string "on your adventure!$"
 
-MauvilleCity_BikeShop_Text_HandbooksAreInBack:: @ 8181568
+MauvilleCity_BikeShop_Text_HandbooksAreInBack:
 	.string "I'm learning about BIKES while\n"
 	.string "I work here.\p"
 	.string "If you need advice on how to ride your\n"
 	.string "BIKE, there're a couple handbooks in\l"
 	.string "the back.$"
 
-MauvilleCity_BikeShop_Text_MachHandbookWhichPage:: @ 81815EA
+MauvilleCity_BikeShop_Text_MachHandbookWhichPage:
 	.string "It's a handbook on the MACH BIKE.\p"
 	.string "Which page do you want to read?$"
 
-MauvilleCity_BikeShop_Text_HowToRideMachBike:: @ 818162C
+MauvilleCity_BikeShop_Text_HowToRideMachBike:
 	.string "A BIKE moves in the direction that\n"
 	.string "the + Control Pad is pressed.\p"
 	.string "It will speed up once it gets rolling.\p"
@@ -97,7 +97,7 @@ MauvilleCity_BikeShop_Text_HowToRideMachBike:: @ 818162C
 	.string "The BIKE will slow to a stop.\p"
 	.string "Want to read a different page?$"
 
-MauvilleCity_BikeShop_Text_HowToTurnMachBike:: @ 81816F5
+MauvilleCity_BikeShop_Text_HowToTurnMachBike:
 	.string "A MACH BIKE is speedy, but it can't\n"
 	.string "stop very quickly.\p"
 	.string "It gets a little tricky to get around\n"
@@ -106,7 +106,7 @@ MauvilleCity_BikeShop_Text_HowToTurnMachBike:: @ 81816F5
 	.string "before the corner and slow down.\p"
 	.string "Want to read a different page?$"
 
-MauvilleCity_BikeShop_Text_SandySlopes:: @ 81817BF
+MauvilleCity_BikeShop_Text_SandySlopes:
 	.string "There are small sandy slopes throughout\n"
 	.string "the HOENN region.\p"
 	.string "The loose, crumbly sand makes it\n"
@@ -115,11 +115,11 @@ MauvilleCity_BikeShop_Text_SandySlopes:: @ 81817BF
 	.string "zip up a sandy slope.\p"
 	.string "Want to read a different page?$"
 
-MauvilleCity_BikeShop_Text_AcroHandbookWhichPage:: @ 8181892
+MauvilleCity_BikeShop_Text_AcroHandbookWhichPage:
 	.string "It's a handbook on the ACRO BIKE.\p"
 	.string "Which page do you want to read?$"
 
-MauvilleCity_BikeShop_Text_Wheelies:: @ 81818D4
+MauvilleCity_BikeShop_Text_Wheelies:
 	.string "Press the B Button while riding, and the\n"
 	.string "front wheel lifts up.\p"
 	.string "You can zip around with the front\n"
@@ -127,14 +127,14 @@ MauvilleCity_BikeShop_Text_Wheelies:: @ 81818D4
 	.string "This technique is called a wheelie.\p"
 	.string "Want to read a different page?$"
 
-MauvilleCity_BikeShop_Text_BunnyHops:: @ 818199A
+MauvilleCity_BikeShop_Text_BunnyHops:
 	.string "Keeping the B Button pressed, your\n"
 	.string "BIKE can hop on the spot.\p"
 	.string "This technique is called a bunny hop.\p"
 	.string "You can ride while hopping, too.\p"
 	.string "Want to read a different page?$"
 
-MauvilleCity_BikeShop_Text_Jumps:: @ 8181A3D
+MauvilleCity_BikeShop_Text_Jumps:
 	.string "Press the B Button and the + Control\n"
 	.string "Pad at the same time to jump.\p"
 	.string "Press the + Control Pad to the side\n"
@@ -142,3 +142,4 @@ MauvilleCity_BikeShop_Text_Jumps:: @ 8181A3D
 	.string "Press it backwards to make the BIKE\n"
 	.string "change directions while jumping.\p"
 	.string "Want to read a different page?$"
+
