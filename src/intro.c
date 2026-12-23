@@ -117,6 +117,12 @@ enum {
 
 #define TAG_LATI_SILHOUETTE 2002
 
+#define TAG_BATTLE_POKEBALL 2002
+
+#define GFXTAG_BATTLE_EFFECTS 2003
+#define PALTAG_BATTLE_BURST   2003
+#define PALTAG_BATTLE_ATTACK  2004
+
 // Used by various tasks and sprites
 #define tState data[0]
 #define sState data[0]
@@ -643,8 +649,8 @@ static const union AnimCmd *const sAnims_IntroFlyingPokeball[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroFlyingPokeball =
 {
-    .tileTag = 2002,
-    .paletteTag = 2002,
+    .tileTag = TAG_BATTLE_POKEBALL,
+    .paletteTag = TAG_BATTLE_POKEBALL,
     .oam = &sOamData_IntroFlyingPokeball,
     .anims = sAnims_IntroFlyingPokeball,
     .images = NULL,
@@ -678,8 +684,8 @@ static const union AnimCmd *const sAnims_IntroBurstParticle[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroBurstParticle =
 {
-    .tileTag = 2003,
-    .paletteTag = 2003,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_BURST,
     .oam = &sOamData_IntroBurstParticle,
     .anims = sAnims_IntroBurstParticle,
     .images = NULL,
@@ -713,8 +719,8 @@ static const union AnimCmd *const sAnims_IntroAttackParticle[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticle =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroAttackParticle,
     .anims = sAnims_IntroAttackParticle,
     .images = NULL,
@@ -723,8 +729,8 @@ static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticle =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroAttackParticleSpawner =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroAttackParticle,
     .anims = sAnims_IntroAttackParticle,
     .images = NULL,
@@ -759,8 +765,8 @@ static const union AnimCmd *const sAnims_IntroOrbitingParticle[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroOrbitingParticle =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroOrbitingParticle,
     .anims = sAnims_IntroOrbitingParticle,
     .images = NULL,
@@ -794,8 +800,8 @@ static const union AnimCmd *const sAnims_IntroTorchicAttackParticle[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackParticle =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroTorchicAttackParticle,
     .anims = sAnims_IntroTorchicAttackParticle,
     .images = NULL,
@@ -805,8 +811,8 @@ static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackParticle =
 static const u8 sTorchicAttackParticleAngles[] = {0xE6, 0xEB, 0xE4, 0xEA, 0xE5, 0xE9, 0xE7, 0xE8};
 static const struct SpriteTemplate sSpriteTemplate_IntroTorchicAttackSpawner =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroTorchicAttackParticle,
     .anims = sAnims_IntroTorchicAttackParticle,
     .images = NULL,
@@ -841,8 +847,8 @@ static const union AnimCmd *const sAnims_IntroMudkipAttackParticle[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackParticle =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroMudkipAttackParticle,
     .anims = sAnims_IntroMudkipAttackParticle,
     .images = NULL,
@@ -851,8 +857,8 @@ static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackParticle =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroMudkipAttackSpawner =
 {
-    .tileTag = 2003,
-    .paletteTag = 2004,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_ATTACK,
     .oam = &sOamData_IntroMudkipAttackParticle,
     .anims = sAnims_IntroMudkipAttackParticle,
     .images = NULL,
@@ -886,8 +892,8 @@ static const union AnimCmd *const sAnims_IntroBattleFlash[] =
 };
 static const struct SpriteTemplate sSpriteTemplate_IntroBattleFlash =
 {
-    .tileTag = 2003,
-    .paletteTag = 2003,
+    .tileTag = GFXTAG_BATTLE_EFFECTS,
+    .paletteTag = PALTAG_BATTLE_BURST,
     .oam = &sOamData_IntroBattleFlash,
     .anims = sAnims_IntroBattleFlash,
     .images = NULL,
@@ -896,23 +902,23 @@ static const struct SpriteTemplate sSpriteTemplate_IntroBattleFlash =
 };
 const struct CompressedSpriteSheet gSpriteSheet_IntroBattlePokeball[] =
 {
-    {gBallGfx_Poke, 0x100, 2002},
+    {gBallGfx_Poke, 0x100, TAG_BATTLE_POKEBALL},
     {NULL},
 };
 const struct CompressedSpriteSheet gSpriteSheet_IntroBattleEffects[] =
 {
-    {sIntroBattleEffects_Gfx, 0xa00, 2003},
+    {sIntroBattleEffects_Gfx, 0xa00, GFXTAG_BATTLE_EFFECTS},
     {NULL},
 };
 const struct CompressedSpritePalette gSpritePalette_IntroBattlePokeball[] =
 {
-    {gBallPal_Poke, 2002},
+    {gBallPal_Poke, TAG_BATTLE_POKEBALL},
     {NULL},
 };
 const struct SpritePalette gSpritePalettes_IntroBattleEffects[] =
 {
-    {sIntroBattleBurst_Pal, 2003},
-    {sIntroBattleAttack_Pal, 2004},
+    {sIntroBattleBurst_Pal, PALTAG_BATTLE_BURST},
+    {sIntroBattleAttack_Pal, PALTAG_BATTLE_ATTACK},
     {NULL},
 };
 
