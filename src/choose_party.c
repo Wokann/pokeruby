@@ -1,28 +1,28 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "battle_main.h"
 #include "battle_tower.h"
 #include "event_data.h"
+#include "ewram.h"
 #include "field_screen_effect.h"
+#include "field_weather.h"
+#include "international_string_util.h"
 #include "main.h"
 #include "menu.h"
 #include "menu_helpers.h"
-#include "international_string_util.h"
+#include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
-#include "field_weather.h"
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
-#include "overworld.h"
 #include "script.h"
-#include "constants/songs.h"
-#include "constants/items.h"
 #include "sound.h"
-#include "strings.h"
 #include "string_util.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
-#include "ewram.h"
+#include "constants/items.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 enum {
     SELECT_HALF_PARTY,
@@ -48,6 +48,7 @@ static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId);
 static void Task_HandleDaycareStoragePopup(u8 taskId);
 static void Task_WaitPartyMenuExitFade(u8 taskId);
 static void FieldCallback_FadeFromPartyMenu(void);
+static void Task_PartyMenuWaitForFade(u8 taskId);
 
 void InitChooseHalfPartyForBattle(void)
 {
@@ -158,8 +159,8 @@ bool8 SetupBattleTowerPartyMenu(void)
 
 static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
 {
-    u16 species;
     s32 i = 0;
+    u16 species;
 
     if (GetMonData(mon, MON_DATA_IS_EGG))
         return FALSE;
@@ -172,17 +173,16 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
             return TRUE;
     }
 
-    if ((gSaveBlock2.battleTower.battleTowerLevelType) == 0
-     && GetMonData(mon, MON_DATA_LEVEL) > 50)
+    if (gSaveBlock2.battleTower.battleTowerLevelType == BATTLE_TOWER_LVL_50
+        && GetMonData(mon, MON_DATA_LEVEL) > BATTLE_TOWER_MAX_LEVEL_50)
         return FALSE;
 
     // Check if the pkmn is in the ban list
     species = GetMonData(mon, MON_DATA_SPECIES);
-    while (gBattleTowerBannedSpecies[i] != 0xFFFF)
+    for (; gBattleTowerBannedSpecies[i] != 0xFFFF; i++)
     {
         if (gBattleTowerBannedSpecies[i] == species)
             return FALSE;
-        i++;
     }
     return TRUE;
 }
@@ -193,7 +193,7 @@ static u8 CheckBattleEntriesAndGetMessage(void)
 
     if (ePartyMenu2.battleTowerSelectionMode == SELECT_HALF_PARTY)
         return PARTY_MSG_NONE;
-    if (gSelectedOrderFromParty[2] == 0)
+    if (gSelectedOrderFromParty[BATTLE_TOWER_PARTY_SIZE - 1] == 0)
         return PARTY_MSG_THREE_MONS_ARE_NEEDED;
     for (i = 0; i < ARRAY_COUNT(gSelectedOrderFromParty) - 1; i++)
     {
@@ -253,7 +253,6 @@ static const struct PartyPopupMenu sBattleTowerEntryMenu[] =
     [ACTIONS_TOWER_NO_ENTRY] = {ARRAY_COUNT(sPartyMenuAction_NoEntrySummaryCancel), 9, sPartyMenuAction_NoEntrySummaryCancel},
     [ACTIONS_TOWER_SUMMARY_ONLY] = {ARRAY_COUNT(sBattleTowerEntryActions_Ineligible), 9, sBattleTowerEntryActions_Ineligible},
 };
-
 
 static bool8 HasPartySlotAlreadyBeenSelected(u8 slot)
 {
@@ -365,7 +364,7 @@ static void Task_HandleBattleTowerEntryPopup(u8 taskId)
     }
 }
 
-// Return from menu?
+// Return to the saved callback after the party menu fades out.
 static void Task_ExitPartyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -407,7 +406,7 @@ static void Task_ValidateChosenHalfParty(u8 taskId)
     }
 }
 
-// CB2 for menu?
+// Restore the selected slot and reopen the entry menu after viewing the summary.
 static void CB2_ReturnToBattleTowerPartyMenu(void)
 {
     while (TRUE)
@@ -447,7 +446,7 @@ static void Task_OpenBattleTowerSummary(u8 taskId)
     }
 }
 
-// Summary callback?
+// Fade out before opening the summary screen.
 static void BattleTowerEntryMenuCallback_Summary(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -648,11 +647,13 @@ static void PrintLinkMultiBattlePlayerPartyInfo(void)
     }
 }
 
+#define tXPos  data[0]
+
 void Task_InitMultiPartnerPartySlideIn(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        gTasks[taskId].data[0] = 30;
+        gTasks[taskId].tXPos = 30;
         StartLinkMultiBattlePartnerMonIconSlide(taskId, gMultiPartnerParty[0].species, 0);
         StartLinkMultiBattlePartnerMonIconSlide(taskId, gMultiPartnerParty[1].species, 1);
         StartLinkMultiBattlePartnerMonIconSlide(taskId, gMultiPartnerParty[2].species, 2);
@@ -664,13 +665,15 @@ void Task_InitMultiPartnerPartySlideIn(u8 taskId)
 static void Task_MultiPartnerPartySlideIn(u8 taskId)
 {
     UpdateLinkMultiBattlePartnerPartyBackgrounds(taskId, gMultiPartnerParty[1].species, gMultiPartnerParty[2].species);
-    if (gTasks[taskId].data[0] == 0)
+    if (gTasks[taskId].tXPos == 0)
     {
         gTasks[taskId].func = Task_PrintLinkMultiPartnerPartyInfo;
         ePartyMenu2.backgroundRedrawState = 2;
-        PlaySE(SE_M_HARDEN);
+        PlaySE(SE_M_HARDEN); // The Harden SE plays once the partners party mons have slid on screen
     }
 }
+
+#undef tXPos
 
 static void Task_PrintLinkMultiPartnerPartyInfo(u8 taskId)
 {
@@ -706,8 +709,8 @@ static void Task_PrintLinkMultiPartnerPartyInfo(u8 taskId)
 
 static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId)
 {
-    gTasks[taskId].data[0]++;
-    if (gTasks[taskId].data[0] == 256)
+    // data[0] used as a timer afterwards rather than the x pos
+    if (++gTasks[taskId].data[0] == 256)
     {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_ExitPartyMenu;
@@ -969,11 +972,8 @@ static void Task_WaitPartyMenuExitFade(u8 taskId)
     }
 }
 
-// Do these last two functions really belong in here?
-
-static void Task_PartyMenuWaitForFade(u8 taskId);
-
-void FieldCallback_FadeFromPartyMenu(void)
+// Resume the field script after the party menu fades back to the field.
+static void FieldCallback_FadeFromPartyMenu(void)
 {
     FadeInFromBlack();
     CreateTask(Task_PartyMenuWaitForFade, 10);
