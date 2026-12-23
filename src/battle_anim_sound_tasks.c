@@ -178,7 +178,7 @@ void SoundTask_PlayCryWithMode(u8 taskId)
     if (species != SPECIES_NONE)
     {
         s16 mode = gBattleAnimArgs[1];
-        if (mode == 0xFF)
+        if (mode == ANIM_CRY_GROWL)
             PlayCry_Normal(species, pan);
         else
             PlayCry_ByMode(species, pan, mode);

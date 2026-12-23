@@ -5008,7 +5008,7 @@ RoarEffect:
 
 Move_GROWL:
 	loadspritegfx ANIM_TAG_NOISE_LINE
-	createvisualtask SoundTask_PlayCryWithMode, 2, ANIM_ATTACKER, 255
+	createvisualtask SoundTask_PlayCryWithMode, 2, ANIM_ATTACKER, ANIM_CRY_GROWL
 	call RoarEffect
 	delay 10
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 1, 0, 9, 1

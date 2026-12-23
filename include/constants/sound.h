@@ -21,6 +21,9 @@
 #define CRY_MODE_HYPER_VOICE   4 // Used by Hyper Voice; not reversed in Ruby/Sapphire
 #define CRY_MODE_FAINT         5 // Used when a Pokémon faints
 
+// Growl asks SoundTask_PlayCryWithMode to call PlayCry_Normal directly.
+#define ANIM_CRY_GROWL 255
+
 #define CRY_PRIORITY_NORMAL 10
 #define CRY_PRIORITY_AMBIENT 1
 
