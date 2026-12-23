@@ -119,7 +119,6 @@ static const struct SecretBaseEntranceMetatiles sSecretBaseEntranceMetatiles[] =
     {.closedMetatileId = METATILE_Fortree_SecretBase_Shrub,     .openMetatileId = METATILE_Fortree_SecretBase_ShrubOpen},
 };
 
-
 // mapNum, warpId, x, y
 // x, y positions are for when the player warps in for the first time (in front of the computer)
 static const u8 sSecretBaseEntrancePositions[NUM_SECRET_BASE_GROUPS * 4] =
@@ -432,6 +431,7 @@ static void SetSecretBaseWarpDestination(void)
 static void Task_EnterSecretBase(u8 taskId)
 {
     u16 secretBaseIdx;
+
     switch (gTasks[taskId].tState)
     {
     case 0:
@@ -546,6 +546,7 @@ void InitSecretBaseAppearance(bool8 hidePC)
                     gSaveBlock1.secretBases[secretBaseIdx].decorations[x]);
             }
         }
+
         if (secretBaseIdx != 0)
         {
             // Another player's secret base. Change PC type to the "Register" PC.
@@ -584,6 +585,7 @@ void InitSecretBaseDecorationSprites(void)
         decorationPositions = gSaveBlock1.secretBases[secretBaseIdx].decorationPositions;
         numDecorations = DECOR_MAX_SECRET_BASE;
     }
+
     for (i = 0; i < numDecorations; i++)
     {
         if (decorations[i] != DECOR_NONE)
@@ -829,6 +831,7 @@ static void ClosePlayerSecretBaseEntrance(void)
 void MoveOutOfSecretBaseFromOutside(void)
 {
     u16 temp;
+
     ClosePlayerSecretBaseEntrance();
     IncrementGameStat(GAME_STAT_MOVED_SECRET_BASE);
 
@@ -904,7 +907,6 @@ static void Task_ShowSecretBaseRegistryMenu(u8 taskId)
 
         Menu_EraseWindowRect(0, 0, 29, 19);
         FinalizeRegistryMenu(taskId);
-
         gTasks[taskId].func = HandleRegistryMenuInput;
     }
     else
@@ -1452,7 +1454,6 @@ static void SortSecretBasesByRegistryStatus(void)
 static void TrySaveFriendsSecretBases(struct SecretBase *secretBases, u8 registryStatus)
 {
     u16 i;
-
     for (i = 1; i < SECRET_BASES_COUNT; i++)
     {
         if (secretBases[i].registryStatus == registryStatus)
@@ -1682,7 +1683,6 @@ void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
         }
 
         SortSecretBasesByRegistryStatus();
-
         for (i = 1; i < SECRET_BASES_COUNT; i++)
         {
             // Unmark "new" bases, they've been saved now and are no longer important

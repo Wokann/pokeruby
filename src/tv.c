@@ -413,6 +413,7 @@ u8 FindAnyTVShowOnTheAir(void)
         return 0xff;
     if (gSaveBlock1.outbreakPokemonSpecies != SPECIES_NONE && gSaveBlock1.tvShows[slot].common.kind == TVSHOW_MASS_OUTBREAK)
         return FindFirstActiveTVShowThatIsNotAMassOutbreak();
+
     return slot;
 }
 
@@ -485,6 +486,7 @@ u8 GetNextActiveShowIfMassOutbreak(void)
     tvShow = &gSaveBlock1.tvShows[gSpecialVar_0x8004];
     if (tvShow->common.kind == TVSHOW_MASS_OUTBREAK && gSaveBlock1.outbreakPokemonSpecies)
         return FindFirstActiveTVShowThatIsNotAMassOutbreak();
+
     return gSpecialVar_0x8004;
 }
 
@@ -1127,6 +1129,7 @@ void RecordFishingAttemptForTV(bool8 caughtFish)
         oppositeStreakCount = sPokemonAnglerAttemptCounters >> 8;
         if (oppositeStreakCount > 4)
             TryPutFishingAdviceOnAir();
+
         sPokemonAnglerAttemptCounters &= 0xFF;
         currentStreakCount = sPokemonAnglerAttemptCounters & 0xFF;
         if (currentStreakCount != 0xFF)
@@ -1137,6 +1140,7 @@ void RecordFishingAttemptForTV(bool8 caughtFish)
         oppositeStreakCount = sPokemonAnglerAttemptCounters & 0xFF;
         if (oppositeStreakCount > 4)
             TryPutFishingAdviceOnAir();
+
         sPokemonAnglerAttemptCounters &= 0xFF00;
         currentStreakCount = sPokemonAnglerAttemptCounters >> 8;
         if (currentStreakCount != 0xFF)
@@ -1180,6 +1184,7 @@ static void ResolveWorldOfMastersShow(u16 days)
             TryPutWorldOfMastersOnAir();
     }
 }
+
 static void TryPutWorldOfMastersOnAir(void)
 {
     struct TVShowWorldOfMasters *worldOfMastersSrc = &gSaveBlock1.tvShows[LAST_TVSHOW_IDX].worldOfMasters;
@@ -1321,6 +1326,7 @@ bool8 IsPokeNewsActive(u8 newsKind)
 
     if (newsKind == POKENEWS_NONE)
         return FALSE;
+
     for (i = 0; i < POKE_NEWS_COUNT; i++)
     {
         if (gSaveBlock1.pokeNews[i].kind == newsKind)
@@ -1532,7 +1538,6 @@ static void SortPurchasesByQuantity(void)
 static void TryReplaceOldTVShowOfKind(u8 kind)
 {
     u8 i;
-
     for (i = 0; i < NUM_NORMAL_TVSHOW_SLOTS; i++)
     {
         if (gSaveBlock1.tvShows[i].common.kind == kind)
@@ -1552,6 +1557,7 @@ static void TryReplaceOldTVShowOfKind(u8 kind)
             return;
         }
     }
+
     // Old TV show doesn't exist, just get new slot
     Script_FindFirstEmptyNormalTVShowSlot();
 }
@@ -1729,6 +1735,7 @@ void CompactTVShowArray(TVShow shows[])
             }
         }
     }
+
     // Compact Record Mix TV shows
     for (showIdx = NUM_NORMAL_TVSHOW_SLOTS; showIdx < LAST_TVSHOW_IDX; showIdx++)
     {
@@ -1767,6 +1774,7 @@ static u16 GetRandomDifferentSpeciesSeenByPlayer(u16 excludedSpecies)
             species = NUM_SPECIES - 1;
         else
             species--;
+
         if (species == initSpecies)
         {
             species = excludedSpecies;
@@ -1944,6 +1952,7 @@ bool8 TryPutNameRaterShowOnTheAir(void)
     GetMonData(&(gPlayerParty[gSpecialVar_0x8004]), MON_DATA_NICKNAME, gStringVar1);
     if (!StringCompareWithoutExtCtrlCodes(gStringVar3, gStringVar1))
         return FALSE;
+
     PutNameRaterShowOnTheAir();
     return TRUE;
 }
@@ -2146,7 +2155,7 @@ static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SH
                 {
                     sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(tvShows[(i + j + 1) % sTVShowMixingNumPlayers][0]);
                     if (sCurTVShowSlot != -1
-                     && TryMixTVShow(&tvShows[(i + j + 1) % sTVShowMixingNumPlayers][0], &tvShows[i][0], (i + j + 1) % sTVShowMixingNumPlayers) == 1)
+                        && TryMixTVShow(&tvShows[(i + j + 1) % sTVShowMixingNumPlayers][0], &tvShows[i][0], (i + j + 1) % sTVShowMixingNumPlayers) == 1)
                         break;
                 }
                 if (j == sTVShowMixingNumPlayers - 1)
@@ -2194,8 +2203,10 @@ static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx)
 {
     u32 linkTrainerId = GetLinkPlayerTrainerId(idx);
 
-    if ((linkTrainerId & 0xFF) == src->common.trainerIdLo && ((linkTrainerId >> 8) & 0xFF) == src->common.trainerIdHi)
+    if ((linkTrainerId & 0xFF) == src->common.trainerIdLo
+    && ((linkTrainerId >> 8) & 0xFF) == src->common.trainerIdHi)
         return FALSE;
+
     src->common.trainerIdLo = src->common.srcTrainerIdLo;
     src->common.trainerIdHi = src->common.srcTrainerIdHi;
     src->common.srcTrainerIdLo = linkTrainerId & 0xFF;
@@ -2208,10 +2219,15 @@ static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx)
 static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx)
 {
     u32 linkTrainerId = GetLinkPlayerTrainerId(idx);
-    if ((linkTrainerId & 0xFF) == src->common.srcTrainerIdLo && ((linkTrainerId >> 8) & 0xFF) == src->common.srcTrainerIdHi)
+
+    if ((linkTrainerId & 0xFF) == src->common.srcTrainerIdLo
+    && ((linkTrainerId >> 8) & 0xFF) == src->common.srcTrainerIdHi)
         return FALSE;
-    if ((linkTrainerId & 0xFF) == src->common.trainerIdLo && ((linkTrainerId >> 8) & 0xFF) == src->common.trainerIdHi)
+
+    if ((linkTrainerId & 0xFF) == src->common.trainerIdLo
+    && ((linkTrainerId >> 8) & 0xFF) == src->common.trainerIdHi)
         return FALSE;
+
     src->common.srcTrainerIdLo = src->common.srcTrainerId2Lo;
     src->common.srcTrainerIdHi = src->common.srcTrainerId2Hi;
     src->common.srcTrainerId2Lo = linkTrainerId & 0xFF;
@@ -2224,8 +2240,11 @@ static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx)
 static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx)
 {
     u32 linkTrainerId = GetLinkPlayerTrainerId(idx);
-    if ((linkTrainerId & 0xFF) == src->common.trainerIdLo && ((linkTrainerId >> 8) & 0xFF) == src->common.trainerIdHi)
+
+    if ((linkTrainerId & 0xFF) == src->common.trainerIdLo
+    && ((linkTrainerId >> 8) & 0xFF) == src->common.trainerIdHi)
         return FALSE;
+
     src->common.trainerIdLo = src->common.srcTrainerIdLo;
     src->common.trainerIdHi = src->common.srcTrainerIdHi;
     src->common.srcTrainerIdLo = linkTrainerId & 0xFF;
@@ -2239,6 +2258,7 @@ static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx)
 static s8 FindInactiveShowInArray(TVShow tvShows[])
 {
     u8 i;
+
     for (i = 0; i < LAST_TVSHOW_IDX; i++)
     {
         if (tvShows[i].common.active == FALSE && (u8)(tvShows[i].common.kind - 1) < TVGROUP_OUTBREAK_END)

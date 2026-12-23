@@ -143,10 +143,9 @@ static void Task_RecordMixing_SoundEffect(u8 taskId)
 
 #undef tCounter
 
-
 #define tTimer       data[8]
 #define tLinkTaskId  data[10]
-#define tSoundTaskId  data[15]
+#define tSoundTaskId data[15]
 
 // Note: gSpecialVar_0x8005 here contains the player's spot id.
 void Task_RecordMixing_Main(u8 taskId)
@@ -244,7 +243,6 @@ static void Task_MixingRecordsRecv(u8 taskId)
     case 101:
         {
             u8 players = GetLinkPlayerCount_2();
-
             if (IsLinkMaster() == TRUE)
             {
                 if (players == GetSavedPlayerCount())
@@ -315,7 +313,6 @@ static void Task_MixingRecordsRecv(u8 taskId)
 static void Task_SendPacket(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-
     switch (task->tState)
     {
     case 0: // Copy record data chunk to send buffer
@@ -378,6 +375,7 @@ static void Task_CopyReceiveBuffer(u8 taskId)
         }
         gTasks[task->tParentTaskId].tState++;
     }
+
     if (handledPlayers == GetLinkPlayerCount())
         DestroyTask(taskId);
 }
@@ -672,6 +670,7 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
         SeedRng(oldSeed);
     }
 }
+
 
 static void ReceiveGiftItem(u16 *item, u8 multiplayerId)
 {
