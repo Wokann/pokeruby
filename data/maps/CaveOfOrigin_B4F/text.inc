@@ -1,18 +1,18 @@
-CaveOfOrigin_B4F_Text_BlueOrbGlows: @ 81B4F03
+CaveOfOrigin_B4F_Text_BlueOrbGlows:
 	.string "{PLAYER}'s BLUE ORB suddenly began\n"
 	.string "glowing!$"
 
-CaveOfOrigin_B4F_Text_KyogreSettlesIntoSleep: @ 81B4F29
+CaveOfOrigin_B4F_Text_KyogreSettlesIntoSleep:
 	.string "KYOGRE appears to have settled\n"
 	.string "into sleep again...$"
 
 	.include "data/text/archie_farewell.inc"
 
-CaveOfOrigin_B4F_Text_RedOrbGlows:: @ 81B4FE4
+CaveOfOrigin_B4F_Text_RedOrbGlows::
 	.string "{PLAYER}'s RED ORB suddenly began\n"
 	.string "glowing!$"
 
-CaveOfOrigin_B4F_Text_GroudonSettlesIntoSleep:: @ 81B5009
+CaveOfOrigin_B4F_Text_GroudonSettlesIntoSleep::
 	.string "GROUDON appears to have settled\n"
 	.string "into sleep again...$"
 

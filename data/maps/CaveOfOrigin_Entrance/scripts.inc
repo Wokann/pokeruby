@@ -1,2 +1,2 @@
-CaveOfOrigin_Entrance_MapScripts:: @ 815DD6B
+CaveOfOrigin_Entrance_MapScripts::
 	.byte 0

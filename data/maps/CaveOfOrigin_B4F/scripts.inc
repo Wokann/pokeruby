@@ -1,17 +1,17 @@
-CaveOfOrigin_B4F_MapScripts:: @ 815DDAC
+CaveOfOrigin_B4F_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, CaveOfOrigin_B4F_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, CaveOfOrigin_B4F_OnTransition
 	.byte 0
 
-CaveOfOrigin_B4F_OnResume:: @ 815DDB7
+CaveOfOrigin_B4F_OnResume::
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, CaveOfOrigin_B4F_EventScript_RemoveLegendary
 	end
 
-CaveOfOrigin_B4F_EventScript_RemoveLegendary:: @ 815DDC1
+CaveOfOrigin_B4F_EventScript_RemoveLegendary::
 	removeobject LOCALID_CAVE_OF_ORIGIN_LEGENDARY
 	return
 
-CaveOfOrigin_B4F_OnTransition:: @ 815DDC5
+CaveOfOrigin_B4F_OnTransition::
 	.ifdef SAPPHIRE
 	setmaplayoutindex LAYOUT_CAVE_OF_ORIGIN_B4F
 	.else
@@ -21,7 +21,7 @@ CaveOfOrigin_B4F_OnTransition:: @ 815DDC5
 	call_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, CaveOfOrigin_EventScript_DisableTriggers
 	end
 
-CaveOfOrigin_B4F_EventScript_LegendaryBattle:: @ 815DDD7
+CaveOfOrigin_B4F_EventScript_LegendaryBattle::
 	lockall
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	.ifdef SAPPHIRE
@@ -71,7 +71,7 @@ CaveOfOrigin_B4F_EventScript_LegendaryBattle:: @ 815DDD7
 	releaseall
 	end
 
-CaveOfOrigin_B4F_EventScript_LegendarySettlesIntoSleep:: @ 815DE73
+CaveOfOrigin_B4F_EventScript_LegendarySettlesIntoSleep::
 	.ifdef SAPPHIRE
 	msgbox CaveOfOrigin_B4F_Text_KyogreSettlesIntoSleep, MSGBOX_DEFAULT
 	.else
@@ -80,7 +80,7 @@ CaveOfOrigin_B4F_EventScript_LegendarySettlesIntoSleep:: @ 815DE73
 	closemessage
 	return
 
-CaveOfOrigin_B4F_Movement_LegendaryApproachPlayer:: @ 815DE7D
+CaveOfOrigin_B4F_Movement_LegendaryApproachPlayer::
 	init_affine_anim
 	walk_down_start_affine
 	delay_16

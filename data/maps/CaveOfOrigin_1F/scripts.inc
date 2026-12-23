@@ -1,7 +1,7 @@
-CaveOfOrigin_1F_MapScripts:: @ 815DD6C
+CaveOfOrigin_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, CaveOfOrigin_1F_OnTransition
 	.byte 0
 
-CaveOfOrigin_1F_OnTransition:: @ 815DD72
+CaveOfOrigin_1F_OnTransition:
 	call_if_set FLAG_LEGENDARY_BATTLE_COMPLETED, CaveOfOrigin_EventScript_DisableTriggers
 	end
