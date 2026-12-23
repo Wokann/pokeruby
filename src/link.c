@@ -1029,7 +1029,7 @@ static void LinkCB_RequestPlayerDataExchange(void)
     gLinkCallback = NULL;
 }
 
-void Task_PrintTestData(u8 taskId)
+static void Task_PrintTestData(u8 taskId)
 {
     s32 i;
 
@@ -1576,7 +1576,7 @@ static void EnqueueSendCmd(u16 *sendCmd)
     gLastSendQueueCount = gLink.sendQueue.count;
 }
 
-void DequeueRecvCmds(u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS])
+static void DequeueRecvCmds(u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS])
 {
     u8 i;
     u8 j;

@@ -79,7 +79,7 @@ static void SpriteCB_PlayerIconMapFull(struct Sprite *sprite);
 static void SpriteCB_PlayerIcon(struct Sprite *sprite);
 static void VBlankCB_FlyMap(void);
 static void CB2_FlyMap(void);
-void SetFlyMapCallback(void callback(void));
+static void SetFlyMapCallback(void callback(void));
 static void DrawFlyDestTextWindow(void);
 static void LoadFlyDestIcons(void);
 static void CreateFlyDestIcons(void);
@@ -1465,7 +1465,7 @@ static void CB2_FlyMap(void)
     BuildOamBuffer();
 }
 
-void SetFlyMapCallback(void callback(void))
+static void SetFlyMapCallback(void callback(void))
 {
     gRegionMapState->callback = callback;
     gRegionMapState->state = 0;

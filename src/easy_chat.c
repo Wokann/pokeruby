@@ -158,7 +158,7 @@ static void InitEasyChatScreenStruct(void);
 static void SetUnlockedEasyChatGroups(void);
 void InitAlphabetKeyboardGroupIds(void);
 void InitEasyChatPromptText(void);
-void StartEasyChatFunction(void (*)(void));
+static void StartEasyChatFunction(void (*)(void));
 void ShowEasyChatTitleAndPortrait(void);
 static void VBlankCB_EasyChatScreen(void);
 static void CB2_EasyChatScreen(void);
@@ -586,7 +586,7 @@ void InitEasyChatPhrases(void)
         gSaveBlock1.unlockedTrendySayings[i] = 0;
 }
 
-void StartEasyChatFunction(void (*func)(void))
+static void StartEasyChatFunction(void (*func)(void))
 {
     gEasyChatScreen->screenCallback = func;
     gEasyChatScreen->funcState = 0;

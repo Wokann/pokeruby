@@ -200,7 +200,6 @@ TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *me
 void SetPartyMenuItemUseContext(u8 taskId, u16 itemId, TaskFunc callback);
 void Task_UpdateHeldItemSpriteAndResumeParent(u8 taskId);
 void DisplayGaveHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen);
-void DisplayTookHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen);
 void Task_TryLearnTMMove(u8 taskId);
 void Task_LearnNextMoveOrResumeParent(u8 taskId);
 void Task_AnimatePartyMenuHpRestore(u8 taskId);

@@ -112,6 +112,7 @@ static u8 GetMonIconSpriteId(u8 taskId, u8 monIndex);
 static void SpriteCB_UpdatePartyMonIcon(struct Sprite *sprite);
 static void SpriteCB_BouncePartyMonIcon(struct Sprite *sprite);
 void SpriteCB_UpdateHeldItemIconPosition(struct Sprite *sprite);
+static void DisplayTookHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen);
 static void ReturnToUseOnWhichMon(u8 taskId);
 static void SetSelectedMoveForPPItem(u8 taskId);
 static void TryUsePPItem(u8 taskId);
@@ -2559,7 +2560,7 @@ void SetPartyMenuItemUseContext(u8 taskId, u16 itemId, TaskFunc callback)
     gPartyMenu.pokemon = &gPlayerParty[gPartyMenu.primarySelectedMonIndex];
 }
 
-bool8 GiveItemToMon(struct Pokemon *mon, u16 item)
+static bool8 GiveItemToMon(struct Pokemon *mon, u16 item)
 {
     u8 itemBytes[2];
 
@@ -2753,7 +2754,7 @@ void PartyMenuTryTakeMonHeldItem(u8 taskId, TaskFunc func)
     }
 }
 
-void DisplayTookHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
+static void DisplayTookHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
 {
     GetMonNickname(&gPlayerParty[monIndex], gStringVar1);
     CopyItemName(item, gStringVar2);

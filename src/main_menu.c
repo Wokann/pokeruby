@@ -210,7 +210,7 @@ void CB2_ReinitMainMenu(void)
 #define tMenuType data[0]
 #define tCurrItem data[1]
 
-u32 InitMainMenu(bool8 returningFromOptionsMenu)
+static u32 InitMainMenu(bool8 returningFromOptionsMenu)
 {
     u16 savedIme;
     u8 taskId;
