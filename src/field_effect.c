@@ -1399,7 +1399,7 @@ static void Task_FallWarpFieldEffect(u8 taskId)
     while (sFallWarpFieldEffectFuncs[task->tState](task)); // return code signifies whether to continue blocking here
 }
 
-static bool8 FallWarpEffect_Init(struct Task *task) // sFallWarpFieldEffectFuncs[0]
+static bool8 FallWarpEffect_Init(struct Task *task)
 {
     struct ObjectEvent *playerObject;
     struct Sprite *playerSprite;
@@ -1425,7 +1425,7 @@ static bool8 FallWarpEffect_WaitWeather(struct Task *task)
     return FALSE;
 }
 
-static bool8 FallWarpEffect_StartFall(struct Task *task) // sFallWarpFieldEffectFuncs[2]
+static bool8 FallWarpEffect_StartFall(struct Task *task)
 {
     struct Sprite *sprite;
     s16 centerToCornerVecY;

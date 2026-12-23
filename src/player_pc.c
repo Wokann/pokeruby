@@ -1114,7 +1114,6 @@ static void Mailbox_DrawMailboxMenu(u8 taskId)
     InitMenu(0, 0x15, 2, eMailboxInfo.pageItems, eMailboxInfo.cursorPos, 8);
 }
 
-// Mailbox_ProcessInput
 static void Mailbox_ProcessInput(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -1199,7 +1198,7 @@ static void Mailbox_TurnOff(u8 taskId)
     gTasks[taskId].func = Mailbox_ReturnToPlayerPC;
 }
 
-static void Mailbox_PrintMailOptions(u8 taskId) // Mailbox_PrintMailOptions
+static void Mailbox_PrintMailOptions(u8 taskId)
 {
     Menu_DrawStdWindowFrame(0, 0, 0xC, 0x9);
     PrintMenuActionTextsAtPos(1, 1, ARRAY_COUNT(gMailboxMailOptions), (struct MenuAction *)gMailboxMailOptions);
@@ -1306,7 +1305,7 @@ static void Mailbox_DoMailMoveToBag(u8 taskId)
     }
 }
 
-static void Mailbox_CancelMoveToBag(u8 taskId) // Mailbox_CancelMoveToBag
+static void Mailbox_CancelMoveToBag(u8 taskId)
 {
     Menu_EraseWindowRect(0x14, 0x8, 0x1A, 0xD);
     Mailbox_DrawMailMenuAndDoProcessInput(taskId);
@@ -1325,7 +1324,7 @@ static void Mailbox_Give(u8 taskId)
     }
 }
 
-static void Mailbox_DoGiveMailPokeMenu(u8 taskId) // Mailbox_DoGiveMailPokeMenu
+static void Mailbox_DoGiveMailPokeMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {

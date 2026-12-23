@@ -251,7 +251,8 @@ static u8 TryWriteSector(u8 sector, u8 *data)
     }
 }
 
-static u32 RestoreSaveBackupVarsAndIncrement(const struct SaveSectorLocation *locations) // locations are unused
+// The locations parameter is unused.
+static u32 RestoreSaveBackupVarsAndIncrement(const struct SaveSectorLocation *locations)
 {
     gReadWriteSector = gSaveDataBuffer;
     gLastKnownGoodSector = gLastWrittenSector;
@@ -264,7 +265,8 @@ static u32 RestoreSaveBackupVarsAndIncrement(const struct SaveSectorLocation *lo
     return 0;
 }
 
-static u32 RestoreSaveBackupVars(const struct SaveSectorLocation *locations) // locations are unused
+// The locations parameter is unused.
+static u32 RestoreSaveBackupVars(const struct SaveSectorLocation *locations)
 {
     gReadWriteSector = gSaveDataBuffer;
     gLastKnownGoodSector = gLastWrittenSector;

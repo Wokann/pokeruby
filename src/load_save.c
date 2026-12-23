@@ -54,13 +54,15 @@ void SetContinueGameWarpStatus(void)
     gSaveBlock2.specialSaveWarp = TRUE;
 }
 
-void SetContinueGameWarpStatusToDynamicWarp(void) // note: no other function sets specialSaveWarp to values other than 0 or 1, hence clear and set distinctions.
+// Ruby and Sapphire use specialSaveWarp as a boolean.
+void SetContinueGameWarpStatusToDynamicWarp(void)
 {
     SetContinueGameWarpToDynamicWarp(0); // the function doesn't use the parameter passed to it, but this is necessary to match.
     gSaveBlock2.specialSaveWarp = TRUE;
 }
 
-void ClearContinueGameWarpStatus2(void) // duplicate function
+// Same as ClearContinueGameWarpStatus.
+void ClearContinueGameWarpStatus2(void)
 {
     gSaveBlock2.specialSaveWarp = FALSE;
 }
