@@ -7974,28 +7974,30 @@ static void Cmd_recoverbasedonsunlight(void)
 
 static void Cmd_hiddenpowercalc(void)
 {
-	u8 powerBits = ((gBattleMons[gBattlerAttacker].hpIV & 2) >> 1) |
-	           ((gBattleMons[gBattlerAttacker].attackIV & 2)) |
-	           ((gBattleMons[gBattlerAttacker].defenseIV & 2) << 1) |
-	           ((gBattleMons[gBattlerAttacker].speedIV & 2) << 2) |
-	           ((gBattleMons[gBattlerAttacker].spAttackIV & 2) << 3) |
-	           ((gBattleMons[gBattlerAttacker].spDefenseIV & 2) << 4);
-	u8 typeBits = ((gBattleMons[gBattlerAttacker].hpIV & 1)) |
-	          ((gBattleMons[gBattlerAttacker].attackIV & 1) << 1) |
-	          ((gBattleMons[gBattlerAttacker].defenseIV & 1) << 2) |
-	          ((gBattleMons[gBattlerAttacker].speedIV & 1) << 3) |
-	          ((gBattleMons[gBattlerAttacker].spAttackIV & 1) << 4) |
-	          ((gBattleMons[gBattlerAttacker].spDefenseIV & 1) << 5);
+    u8 powerBits = ((gBattleMons[gBattlerAttacker].hpIV & 2) >> 1)
+                 | ((gBattleMons[gBattlerAttacker].attackIV & 2) << 0)
+                 | ((gBattleMons[gBattlerAttacker].defenseIV & 2) << 1)
+                 | ((gBattleMons[gBattlerAttacker].speedIV & 2) << 2)
+                 | ((gBattleMons[gBattlerAttacker].spAttackIV & 2) << 3)
+                 | ((gBattleMons[gBattlerAttacker].spDefenseIV & 2) << 4);
 
-	gDynamicBasePower = 30 + (powerBits * 40 / 63);
+    u8 typeBits  = ((gBattleMons[gBattlerAttacker].hpIV & 1) << 0)
+                 | ((gBattleMons[gBattlerAttacker].attackIV & 1) << 1)
+                 | ((gBattleMons[gBattlerAttacker].defenseIV & 1) << 2)
+                 | ((gBattleMons[gBattlerAttacker].speedIV & 1) << 3)
+                 | ((gBattleMons[gBattlerAttacker].spAttackIV & 1) << 4)
+                 | ((gBattleMons[gBattlerAttacker].spDefenseIV & 1) << 5);
 
-	gBattleStruct->dynamicMoveType = ((typeBits * 15) / 63) + 1;
-	if (gBattleStruct->dynamicMoveType >= TYPE_MYSTERY)
-		gBattleStruct->dynamicMoveType++;
+    gDynamicBasePower = (40 * powerBits) / 63 + 30;
 
-	gBattleStruct->dynamicMoveType |= (F_DYNAMIC_TYPE_IGNORE_PHYSICALITY | F_DYNAMIC_TYPE_SET);
+    // Subtract 3 instead of 1 below because 2 types are excluded (TYPE_NORMAL and TYPE_MYSTERY)
+    // The final + 1 skips past Normal, and the following conditional skips TYPE_MYSTERY
+    gBattleStruct->dynamicMoveType = ((NUMBER_OF_MON_TYPES - 3) * typeBits) / 63 + 1;
+    if (gBattleStruct->dynamicMoveType >= TYPE_MYSTERY)
+        gBattleStruct->dynamicMoveType++;
+    gBattleStruct->dynamicMoveType |= F_DYNAMIC_TYPE_IGNORE_PHYSICALITY | F_DYNAMIC_TYPE_SET;
 
-	gBattlescriptCurrInstr++;
+    gBattlescriptCurrInstr++;
 }
 
 static void Cmd_selectfirstvalidtarget(void)
