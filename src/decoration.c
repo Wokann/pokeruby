@@ -895,6 +895,7 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
     u16 j;
     u16 k;
     u16 count;
+
     count = 0;
     for (i = 0; i < DECOR_MAX_SECRET_BASE; i++)
     {
@@ -923,6 +924,7 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
             }
         }
     }
+
     count = 0;
     for (i = 0; i < DECOR_MAX_PLAYERS_HOUSE; i++)
     {
@@ -986,6 +988,7 @@ bool8 IsSelectedDecorInThePC(void)
             return FALSE;
         }
     }
+
     return TRUE;
 }
 
@@ -1557,6 +1560,7 @@ static void PlaceDecoration(u8 taskId)
         sCurDecorMapY = gTasks[taskId].tCursorY - MAP_OFFSET;
         ScriptContext_SetupScript(SecretBase_EventScript_SetDecoration);
     }
+
     gSprites[sDecor_CameraSpriteObjectIdx1].y += 2;
     CancelDecorating_(taskId);
 }
@@ -1680,6 +1684,7 @@ static bool8 ApplyCursorMovement_IsInvalid(u8 taskId)
         tCursorX--;
         return FALSE;
     }
+
     return TRUE;
 }
 
@@ -1741,11 +1746,13 @@ static void Task_SelectLocation(u8 taskId)
             gSprites[sDecor_CameraSpriteObjectIdx1].data[3] =  0;
             gTasks[taskId].tCursorX++;
         }
+
         if (!IsHoldingDirection() || !ApplyCursorMovement_IsInvalid(taskId))
         {
             ResetCursorMovement();
         }
     }
+
     if (sDecorationLastDirectionMoved)
     {
         gSprites[sDecor_CameraSpriteObjectIdx1].data[4]++;
@@ -1805,6 +1812,7 @@ void CopyTile(u8 *dest, u16 tile)
     u8 buffer[TILE_SIZE_4BPP];
     u16 mode;
     u16 i;
+
     mode = tile >> 10;
     if (tile != 0)
     {
@@ -2012,6 +2020,7 @@ void ClearRearrangementNonSprites(void)
                     MapGridSetMetatileEntryAt(posX + MAP_OFFSET + x, posY + MAP_OFFSET - y, ((u16 *)gMapHeader.mapLayout->map)[(posX + x) + gMapHeader.mapLayout->width * (posY - y)] | 0x3000);
                 }
             }
+
             ClearDecorationContextIndex(sDecorRearrangementDataBuffer[i].idx);
         }
     }
@@ -2061,6 +2070,7 @@ static bool8 HasDecorationsInUse(u8 taskId)
             return TRUE;
         }
     }
+
     return FALSE;
 }
 
@@ -2088,6 +2098,7 @@ void SetUpPuttingAwayDecorationPlayerAvatar(void)
 static void Task_ContinuePuttingAwayDecorations(u8 taskId)
 {
     s16 *data;
+
     data = gTasks[taskId].data;
     switch (tState)
     {
@@ -2258,6 +2269,7 @@ bool8 DecorationIsUnderCursor(u8 taskId, u8 idx, struct DecorRearrangementDataBu
         SetCameraSpritePosition(data->width - (x - xOff + 1), yOff - y);
         return TRUE;
     }
+
     return FALSE;
 }
 
