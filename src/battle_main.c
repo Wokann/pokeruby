@@ -155,12 +155,12 @@ static const struct ScanlineEffectParams sIntroScanlineParams16Bit =
 
 const struct LinkResultWindow gLinkResultWindows[] =
 {
-    {&gBattleWindowBg1, 0x20, 19, 16, (u8 *)(BG_VRAM + 0xE104)},
-    {&gBattleWindowBg2, 0x40, 19, 16, (u8 *)(BG_VRAM + 0xF104)},
-    {&gBattleWindowBg1, 0x60, 19, 48, (u8 *)(BG_VRAM + 0xE204)},
-    {&gBattleWindowBg2, 0x80, 19, 48, (u8 *)(BG_VRAM + 0xF204)},
-    {&gBattleWindowBg1, 0x20, 19, 24, (u8 *)(BG_VRAM + 0xE1C4)},
-    {&gBattleWindowBg2, 0x40, 19, 24, (u8 *)(BG_VRAM + 0xF1C4)},
+    {&gBattleWindowBg1, 0x20, 19, 16, (u8 *)(BG_SCREEN_ADDR(28) + 0x104)},
+    {&gBattleWindowBg2, 0x40, 19, 16, (u8 *)(BG_SCREEN_ADDR(30) + 0x104)},
+    {&gBattleWindowBg1, 0x60, 19, 48, (u8 *)(BG_SCREEN_ADDR(28) + 0x204)},
+    {&gBattleWindowBg2, 0x80, 19, 48, (u8 *)(BG_SCREEN_ADDR(30) + 0x204)},
+    {&gBattleWindowBg1, 0x20, 19, 24, (u8 *)(BG_SCREEN_ADDR(28) + 0x1C4)},
+    {&gBattleWindowBg2, 0x40, 19, 24, (u8 *)(BG_SCREEN_ADDR(30) + 0x1C4)},
 };
 
 static const u8 sText_ShedinjaJpnName[] = _("ヌケニン"); // Nukenin

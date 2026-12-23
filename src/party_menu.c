@@ -279,7 +279,7 @@ bool8 InitPartyMenu(void)
     {
     case 0:
         SetVBlankCallback(NULL);
-        DmaFillLarge16(3, 0, (void *)(VRAM + 0x0), VRAM_SIZE, 0x1000);
+        DmaFillLarge16(3, 0, (void *)VRAM, VRAM_SIZE, 0x1000);
         DmaClear32(3, OAM, OAM_SIZE);
         DmaClear16(3, PLTT, PLTT_SIZE);
         gPaletteFade.bufferTransferDisabled = TRUE;
@@ -370,7 +370,7 @@ bool8 InitPartyMenu(void)
         SetVBlankCallback(VBlankCB_PartyMenu);
 #if DEBUG
         if (gLinkOpen == TRUE)
-            InitDebugHexPrinter((void *)(VRAM + 0xE5E0), 0x8000, (void *)(VRAM + 0x7800), 2);
+            InitDebugHexPrinter(BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x32F), 2 * BG_CHAR_SIZE, BG_SCREEN_ADDR(15), 2);
 #endif
         return TRUE;
     }
@@ -424,7 +424,7 @@ void ReDrawPartyMonBackgrounds(void)
 {
     if (ePartyMenu2.backgroundRedrawState)
     {
-        DmaCopy16Defvars(3, gBGTilemapBuffers[2], (void *)(BG_VRAM + 6 * BG_SCREEN_SIZE), BG_SCREEN_SIZE);
+        DmaCopy16Defvars(3, gBGTilemapBuffers[2], BG_SCREEN_ADDR(6), BG_SCREEN_SIZE);
 
         if (ePartyMenu2.backgroundRedrawState == 2)
             ePartyMenu2.backgroundRedrawState = 0;
@@ -758,7 +758,7 @@ void DrawBattleTowerOkButton(u8 paletteNum)
         0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
         0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F,
     };
-    u16 *vramPtr = (u16 *)(BG_VRAM + 0x3C30);
+    u16 *vramPtr = (u16 *)(BG_SCREEN_ADDR(7) + 0x430);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
@@ -775,7 +775,7 @@ void DrawPartyMenuCancelButton(u8 paletteNum)
         0x2A, 0x0B, 0x0C, 0x0D, 0x0E, 0x2F,
         0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
     };
-    u16 *vramPtr = (u16 *)(BG_VRAM + 0x3CB0);
+    u16 *vramPtr = (u16 *)(BG_SCREEN_ADDR(7) + 0x4B0);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
@@ -1864,7 +1864,7 @@ static bool8 LoadPartyMenuGraphics(u8 loadStep)
         LZDecompressVram(gPartyMenuBg_Gfx, (void *)BG_VRAM);
 
     if (loadStep == 2 || loadStep == 0)
-        LZDecompressVram(gPartyMenuBg_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
+        LZDecompressVram(gPartyMenuBg_Tilemap, BG_SCREEN_ADDR(7));
 
     if (loadStep == 3 || loadStep == 0)
         LoadCompressedPalette(gPartyMenuBg_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
@@ -1876,13 +1876,13 @@ static bool8 LoadPartyMenuGraphics(u8 loadStep)
     }
 
     if (loadStep == 5 || loadStep == 0)
-        LZDecompressVram(gPartyMenuHpBar_Gfx, (void *)(BG_VRAM + 0x6000));
+        LZDecompressVram(gPartyMenuHpBar_Gfx, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(0x100));
 
     if (loadStep == 6 || loadStep == 0)
-        LZDecompressVram(gPartyMenuOrderText_Gfx, (void *)(BG_VRAM + 0x6180));
+        LZDecompressVram(gPartyMenuOrderText_Gfx, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(0x10C));
 
     if (loadStep == 7 || loadStep == 0)
-        LZDecompressVram(gStatusGfx_Icons, (void *)(BG_VRAM + 0x7180));
+        LZDecompressVram(gStatusGfx_Icons, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(0x18C));
 
     if (loadStep == 8 || loadStep == 0)
     {
@@ -2257,7 +2257,7 @@ void PartyMenuPutStatusTilemap(u8 monIndex, u8 menuLayout, u8 status)
     u8 i;
     u8 x = sPartyMenuMonTextTileCoords[menuLayout][monIndex].x - 1;
     u8 y = sPartyMenuMonTextTileCoords[menuLayout][monIndex].y + 1;
-    u16 *vramPtr = (u16*)(VRAM + 0xF000) + (x + y * 32);
+    u16 *vramPtr = PARTY_TILEMAP(x, y);
     u8 statusTileOffset = status * 4;
 
     for (i = 0; i < 4; i++)
@@ -2280,14 +2280,14 @@ static void PartyMenuClearLevelStatusTilemap(u8 monIndex)
     x = sPartyMenuMonTextTileCoords[menuLayout][monIndex].x - 1;
     y = sPartyMenuMonTextTileCoords[menuLayout][monIndex].y + 1;
 
-    vramPtr = (u16*)(VRAM + 0xF000) + (x + y * 32);
+    vramPtr = PARTY_TILEMAP(x, y);
     for (i = 0; i < 4; i++)
         vramPtr[i] = 0;
 }
 
 static void PartyMenuWriteTilemap(u8 tileOffset, u8 x, u8 y)
 {
-    u16 *vramPtr = (u16*)(VRAM + 0xF000) + (x + y * 32);
+    u16 *vramPtr = PARTY_TILEMAP(x, y);
     *vramPtr = tileOffset + 0x10C;
 }
 

@@ -135,7 +135,7 @@ void CB2_InitOptionMenu(void)
         break;
     case 5:
         LoadPalette(sOptionMenuText_Pal, BG_PLTT_ID(8), sizeof(sOptionMenuText_Pal));
-        CpuCopy16(sEqualSignGfx, (void *)(VRAM + 0xBEE0), sizeof(sEqualSignGfx));
+        CpuCopy16(sEqualSignGfx, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x1F7), sizeof(sEqualSignGfx));
         gMain.state++;
         break;
     case 6:

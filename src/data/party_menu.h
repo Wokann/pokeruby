@@ -128,11 +128,13 @@ static const struct UCoords8 sPartyMenuMonTextTileCoords[12][PARTY_SIZE] = {
     {{7,  5}, {26,  3}, {26,  6}, { 7, 12}, {26, 10}, {26, 13}},
 };
 
+#define PARTY_TILEMAP(x, y) ((u16 *)BG_SCREEN_ADDR(30) + ((x) + (y) * 32))
+
 static u16 *const sPartyMenuHpBarTilemapPtrs[PARTY_LAYOUT_COUNT][PARTY_SIZE] = {
-    {(u16*)(BG_VRAM + 0xF1C8), (u16*)(BG_VRAM + 0xF0AE), (u16*)(BG_VRAM + 0xF16E), (u16*)(BG_VRAM + 0xF22E), (u16*)(BG_VRAM + 0xF2EE), (u16*)(BG_VRAM + 0xF3AE)}, // PARTY_LAYOUT_SINGLE
-    {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF0AE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF3AE)}, // PARTY_LAYOUT_DOUBLE
-    {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF0EE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF36E)}, // PARTY_LAYOUT_MULTI
-    {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF0EE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF36E)}, // PARTY_LAYOUT_MULTI_SHOWCASE
+    {PARTY_TILEMAP( 4,  7), PARTY_TILEMAP(23,  2), PARTY_TILEMAP(23,  5), PARTY_TILEMAP(23,  8), PARTY_TILEMAP(23, 11), PARTY_TILEMAP(23, 14)}, // PARTY_LAYOUT_SINGLE
+    {PARTY_TILEMAP( 4,  5), PARTY_TILEMAP( 4, 12), PARTY_TILEMAP(23,  2), PARTY_TILEMAP(23,  6), PARTY_TILEMAP(23, 10), PARTY_TILEMAP(23, 14)}, // PARTY_LAYOUT_DOUBLE
+    {PARTY_TILEMAP( 4,  5), PARTY_TILEMAP( 4, 12), PARTY_TILEMAP(23,  3), PARTY_TILEMAP(23,  6), PARTY_TILEMAP(23, 10), PARTY_TILEMAP(23, 13)}, // PARTY_LAYOUT_MULTI
+    {PARTY_TILEMAP( 4,  5), PARTY_TILEMAP(23,  3), PARTY_TILEMAP(23,  6), PARTY_TILEMAP( 4, 12), PARTY_TILEMAP(23, 10), PARTY_TILEMAP(23, 13)}, // PARTY_LAYOUT_MULTI_SHOWCASE
 };
 
 static const struct UCoords8 sPartyMenuCursorCoords[3][PARTY_SIZE + 2] = {
@@ -142,8 +144,8 @@ static const struct UCoords8 sPartyMenuCursorCoords[3][PARTY_SIZE + 2] = {
 };
 
 static u16 *const sPartyMenuDescriptorStatusTilemapPtrs[2][PARTY_SIZE] = {
-    {(u16*)(BG_VRAM + 0xF1C6), (u16*)(BG_VRAM + 0xF06C), (u16*)(BG_VRAM + 0xF12C), (u16*)(BG_VRAM + 0xF1EC), (u16*)(BG_VRAM + 0xF2AC), (u16*)(BG_VRAM + 0xF36C)},
-    {(u16*)(BG_VRAM + 0xF148), (u16*)(BG_VRAM + 0xF308), (u16*)(BG_VRAM + 0xF0AE), (u16*)(BG_VRAM + 0xF1AE), (u16*)(BG_VRAM + 0xF2AE), (u16*)(BG_VRAM + 0xF3AE)},
+    {PARTY_TILEMAP( 3,  7), PARTY_TILEMAP(22,  1), PARTY_TILEMAP(22,  4), PARTY_TILEMAP(22,  7), PARTY_TILEMAP(22, 10), PARTY_TILEMAP(22, 13)},
+    {PARTY_TILEMAP( 4,  5), PARTY_TILEMAP( 4, 12), PARTY_TILEMAP(23,  2), PARTY_TILEMAP(23,  6), PARTY_TILEMAP(23, 10), PARTY_TILEMAP(23, 14)},
 };
 
 static const struct PartyMenuWindowCoords sPartyMenuMonTextWindowCoords[2][PARTY_SIZE] = {

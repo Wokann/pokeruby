@@ -875,7 +875,7 @@ static bool8 LoadBerryBlenderGfx(void)
         gBerryBlender->loadGfxState++;
         break;
     case 2:
-        DmaCopyLarge16(3, eBerryBlenderGfxBuffer, (void *)(VRAM + 0x0), 0x2000, 0x1000);
+        DmaCopyLarge16(3, eBerryBlenderGfxBuffer, BG_CHAR_ADDR(0), 0x2000, 0x1000);
         gBerryBlender->loadGfxState++;
         break;
     case 3:
@@ -887,11 +887,11 @@ static bool8 LoadBerryBlenderGfx(void)
         gBerryBlender->loadGfxState++;
         break;
     case 5:
-        DmaCopy16Defvars(3, eBerryBlenderGfxBuffer + 0x0000, (void *)(VRAM + 0xE000), 0x1000);
+        DmaCopy16Defvars(3, eBerryBlenderGfxBuffer + 0x0000, BG_CHAR_ADDR(3) + TILE_OFFSET_4BPP(0x100), 0x1000);
         gBerryBlender->loadGfxState++;
         break;
     case 6:
-		DmaCopy16Defvars(3, eBerryBlenderGfxBuffer + 0x1000, (void *)(VRAM + 0xF000), 0x1000);
+        DmaCopy16Defvars(3, eBerryBlenderGfxBuffer + 0x1000, BG_CHAR_ADDR(3) + TILE_OFFSET_4BPP(0x180), 0x1000);
         gBerryBlender->loadGfxState++;
         break;
     case 7:
