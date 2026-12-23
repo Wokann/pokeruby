@@ -1,4 +1,4 @@
-EverGrandeCity_SidneysRoom_Text_IntroSpeech::
+EverGrandeCity_SidneysRoom_Text_IntroSpeech:
 	.string "¡Te doy la bienvenida!\n"
 	.string "Soy SIXTO, del ALTO MANDO.\p"
 	.string "Me gusta esa mirada que tienes...\n"
@@ -8,11 +8,11 @@ EverGrandeCity_SidneysRoom_Text_IntroSpeech::
 	.string "de un gran combate al más puro\l"
 	.string "estilo LIGA POKéMON.$"
 
-EverGrandeCity_SidneysRoom_Text_Defeat::
+EverGrandeCity_SidneysRoom_Text_Defeat:
 	.string "Bueno, ¿qué te parece? He perdido...\n"
 	.string "Pero al menos me lo he pasado bien.$"
 
-EverGrandeCity_SidneysRoom_Text_PostBattleSpeech::
+EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
 	.string "Escucha lo que tengo que decirte...\p"
 	.string "Tienes lo que necesitas para llegar\n"
 	.string "lejos. Ahora ve a la siguiente sala\l"

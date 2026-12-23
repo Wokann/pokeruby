@@ -1,4 +1,4 @@
-EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions::
+EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions:
 	.string "PIERRE: Cette pièce...\p"
 	.string "C'est là que les performances des\n"
 	.string "POKéMON qui remportent les combats\l"
@@ -6,7 +6,7 @@ EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions::
 	.string "C'est ici que les MAITRES de la LIGUE\n"
 	.string "POKéMON sont honorés.$"
 
-EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames::
+EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames:
 	.string "PIERRE: Viens inscrire ton nom et\n"
 	.string "ceux de tes partenaires de combat. On\l"
 	.string "te reconnaîtra comme un des glorieux\l"

@@ -1,4 +1,4 @@
-EverGrandeCity_PhoebesRoom_Text_IntroSpeech:: @ 81908F5
+EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
 	.string "Ahahaha!\p"
 	.string "I'm PHOEBE of the ELITE FOUR.\n"
 	.string "I did my training on MT. PYRE.\p"
@@ -9,11 +9,11 @@ EverGrandeCity_PhoebesRoom_Text_IntroSpeech:: @ 81908F5
 	.string "So, come on, just try and see if you can\n"
 	.string "even inflict damage on my POKéMON!$"
 
-EverGrandeCity_PhoebesRoom_Text_Defeat:: @ 8190A0C
+EverGrandeCity_PhoebesRoom_Text_Defeat:
 	.string "Oh, darn.\n"
 	.string "I've gone and lost.$"
 
-EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:: @ 8190A2A
+EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
 	.string "There's a definite bond between you\n"
 	.string "and your POKéMON, too.\p"
 	.string "I didn't recognize it, so it's only\n"
@@ -21,3 +21,4 @@ EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:: @ 8190A2A
 	.string "Yup, I'd like to see how far your bond\n"
 	.string "will carry you.\p"
 	.string "Go ahead, move on to the next room.$"
+

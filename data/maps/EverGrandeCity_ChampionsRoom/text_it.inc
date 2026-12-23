@@ -1,4 +1,4 @@
-EverGrandeCity_ChampionsRoom_Text_IntroSpeech::
+EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	.string "ROCCO: Salve, {PLAYER}{KUN}.\p"
 	.string "Speravo di incontrarti qui un giorno.\p"
 	.string "Tu... che cosa hai visto nel tuo\n"
@@ -9,13 +9,13 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech::
 	.string "Voglio che tu dia il meglio!\p"
 	.string "Dammi una bella dimostrazione, ora!$"
 
-EverGrandeCity_ChampionsRoom_Text_Defeat::
+EverGrandeCity_ChampionsRoom_Text_Defeat:
 	.string "Io, il CAMPIONE, sono stato sconfitto...\p"
 	.string "Gloria a te, {PLAYER}{KUN}!\p"
 	.string "Sei un ALLENATORE di POKéMON\n"
 	.string "di grande nobiltà d'animo!$"
 
-EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech::
+EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
 	.string "ROCCO: Congratulazioni!\p"
 	.string "La sintonia che hai saputo instaurare\n"
 	.string "con i POKéMON...\p"
@@ -28,28 +28,28 @@ EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech::
 	.string "Sei a pieno diritto il nuovo CAMPIONE\n"
 	.string "della regione di HOENN.$"
 
-EverGrandeCity_ChampionsRoom_Text_MayAdvice::
+EverGrandeCity_ChampionsRoom_Text_MayAdvice:
 	.string "VERA: {PLAYER}{KUN}!\p"
 	.string "Eccoti qualche utile consiglio prima\n"
 	.string "di sfidare il CAMPIONE...$"
 
-EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver::
+EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver:
 	.string "VERA: Uh? Che cosa?\p"
 	.string "{PLAYER}{KUN}...\n"
 	.string "Non può essere vero...\l"
 	.string "È già tutto finito?$"
 
-EverGrandeCity_ChampionsRoom_Text_BrendanAdvice::
+EverGrandeCity_ChampionsRoom_Text_BrendanAdvice:
 	.string "BRENDON: {PLAYER}!\p"
 	.string "Vuoi qualche dritta prima della\n"
 	.string "supersfida con il CAMPIONE...?$"
 
-EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon::
+EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon:
 	.string "BRENDON: {PLAYER}...\p"
 	.string "Non mi dirai...\n"
 	.string "che hai già sfidato il CAMPIONE?$"
 
-EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex::
+EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
 	.string "PROF. BIRCH: Ecco!\n"
 	.string "Proprio come pensavo, {RIVAL}!\p"
 	.string "Non ti avevo detto che {PLAYER}{KUN}\n"
@@ -66,23 +66,23 @@ EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex::
 	.string "A che punto è il tuo POKéDEX?\n"
 	.string "Fammi vedere.$"
 
-EverGrandeCity_ChampionsRoom_Text_BirchCongratulations::
+EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "PROF. BIRCH: Congratulazioni vivissime!\p"
 	.string "Ora entra a testa alta nella sala finale!$"
 
-EverGrandeCity_ChampionsRoom_Text_StevenComeWithMe::
+EverGrandeCity_ChampionsRoom_Text_StevenComeWithMe:
 	.string "ROCCO: {PLAYER}{KUN}...\p"
 	.string "Anzi, nuovo CAMPIONE!\p"
 	.string "Seguimi.$"
 
-EverGrandeCity_ChampionsRoom_Text_StevenWaitOutside::
+EverGrandeCity_ChampionsRoom_Text_StevenWaitOutside:
 	.string "ROCCO: Spiacente, ma...\p"
 	.string "solo gli ALLENATORI CAMPIONI\n"
 	.string "possono procedere oltre.\p"
 	.string "Devi aspettare fuori con\n"
 	.string "il PROFESSORE.$"
 
-EverGrandeCity_ChampionsRoom_Text_MayCongratulations::
+EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	.string "VERA: Uffi...\p"
 	.string "... ... ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
@@ -91,7 +91,7 @@ EverGrandeCity_ChampionsRoom_Text_MayCongratulations::
 	.string "{PLAYER}{KUN}!\n"
 	.string "Congratulazioni vivissime!$"
 
-EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations::
+EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations:
 	.string "BRENDON: ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
 	.string "Capisco, non sono ammessi\n"

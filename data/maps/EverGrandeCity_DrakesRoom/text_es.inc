@@ -1,4 +1,4 @@
-EverGrandeCity_DrakesRoom_Text_IntroSpeech::
+EverGrandeCity_DrakesRoom_Text_IntroSpeech:
 	.string "Soy el último miembro del ALTO MANDO\n"
 	.string "de la LIGA POKéMON. Soy DRACÓN, el gran\l"
 	.string "experto en los POKéMON DRAGÓN.\p"
@@ -12,10 +12,10 @@ EverGrandeCity_DrakesRoom_Text_IntroSpeech::
 	.string "Pues si no lo sabes..., ¡nunca podrás\n"
 	.string "derrotarme!$"
 
-EverGrandeCity_DrakesRoom_Text_Defeat::
+EverGrandeCity_DrakesRoom_Text_Defeat:
 	.string "Ha sido grandioso, debo reconocerlo.$"
 
-EverGrandeCity_DrakesRoom_Text_PostBattleSpeech::
+EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
 	.string "Mereces todo mi reconocimiento por\n"
 	.string "haber llegado tan lejos entrenando\l"
 	.string "POKéMON.\p"

@@ -1,13 +1,13 @@
-EverGrandeCity_PokemonCenter_1F_MapScripts:: @ 815BC66
+EverGrandeCity_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_PokemonCenter_1F_OnTransition
 	.byte 0
 
-EverGrandeCity_PokemonCenter_1F_OnTransition:: @ 815BC6C
+EverGrandeCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY
 	end
 
-EverGrandeCity_PokemonCenter_1F_EventScript_Nurse:: @ 815BC70
-SootopolisCity_PokemonCenter_1F_EventScript_Nurse:: @ 815BC70
+EverGrandeCity_PokemonCenter_1F_EventScript_Nurse::
+SootopolisCity_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_EVER_GRANDE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -15,10 +15,10 @@ SootopolisCity_PokemonCenter_1F_EventScript_Nurse:: @ 815BC70
 	release
 	end
 
-EverGrandeCity_PokemonCenter_1F_EventScript_Woman:: @ 815BC7E
+EverGrandeCity_PokemonCenter_1F_EventScript_Woman::
 	msgbox EverGrandeCity_PokemonCenter_1F_Text_LeagueAfterVictoryRoad, MSGBOX_NPC
 	end
 
-EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM:: @ 815BC87
+EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM::
 	msgbox EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon, MSGBOX_NPC
 	end

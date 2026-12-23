@@ -1,4 +1,4 @@
-EverGrandeCity_ChampionsRoom_Text_IntroSpeech::
+EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	.string "PIERRE: Bienvenue, {PLAYER}{KUN}.\p"
 	.string "J'espérais vivement te voir ici un jour.\p"
 	.string "Tu... Qu'as-tu constaté durant ton\n"
@@ -9,13 +9,13 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech::
 	.string "Fais ressortir tout ça en m'affrontant!\p"
 	.string "Maintenant, c'est parti!$"
 
-EverGrandeCity_ChampionsRoom_Text_Defeat::
+EverGrandeCity_ChampionsRoom_Text_Defeat:
 	.string "Moi, le MAITRE, j'accepte la défaite...\p"
 	.string "Gloire à toi, {PLAYER}{KUN}!\p"
 	.string "Tu es un DRESSEUR de POKéMON\n"
 	.string "de grande noblesse!$"
 
-EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech::
+EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech:
 	.string "PIERRE: Félicitations!\p"
 	.string "Les sentiments que tu as pour tes\n"
 	.string "POKéMON...\p"
@@ -28,28 +28,28 @@ EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech::
 	.string "De toute la région de HOENN,\n"
 	.string "tu es à juste titre le nouveau...$"
 
-EverGrandeCity_ChampionsRoom_Text_MayAdvice::
+EverGrandeCity_ChampionsRoom_Text_MayAdvice:
 	.string "FLORA: {PLAYER}{KUN}!\p"
 	.string "Voici un petit conseil avant que tu\n"
 	.string "n'affrontes le MAITRE...$"
 
-EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver::
+EverGrandeCity_ChampionsRoom_Text_MayItsAlreadyOver:
 	.string "FLORA: Hum? Quoi, quoi, quoi?\p"
 	.string "{PLAYER}{KUN}...\n"
 	.string "Il se pourrait que...\p"
 	.string "C'est déjà fait?$"
 
-EverGrandeCity_ChampionsRoom_Text_BrendanAdvice::
+EverGrandeCity_ChampionsRoom_Text_BrendanAdvice:
 	.string "BRICE: {PLAYER}!\p"
 	.string "Tu veux un conseil avant d'affronter\n"
 	.string "le MAITRE...?$"
 
-EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon::
+EverGrandeCity_ChampionsRoom_Text_BrendanYouveWon:
 	.string "BRICE: {PLAYER}...\p"
 	.string "Serais-tu en train de me dire...\n"
 	.string "que tu as battu le MAITRE?$"
 
-EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex::
+EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex:
 	.string "PROF. SEKO: Tu as vu?\n"
 	.string "Qu'est-ce que je t'avais dit, {RIVAL}?\p"
 	.string "Ne t'avais-je pas dit de ne pas te faire\n"
@@ -65,24 +65,24 @@ EverGrandeCity_ChampionsRoom_Text_BirchArriveRatePokedex::
 	.string "Qu'est-il advenu de ton POKéDEX?\n"
 	.string "Laisse-moi voir.$"
 
-EverGrandeCity_ChampionsRoom_Text_BirchCongratulations::
+EverGrandeCity_ChampionsRoom_Text_BirchCongratulations:
 	.string "PROF. SEKO: Quoi qu'il en soit,\n"
 	.string "félicitations!\p"
 	.string "Entre fièrement dans l'ultime pièce!$"
 
-EverGrandeCity_ChampionsRoom_Text_StevenComeWithMe::
+EverGrandeCity_ChampionsRoom_Text_StevenComeWithMe:
 	.string "PIERRE: {PLAYER}{KUN}...\p"
 	.string "Le nouveau MAITRE!\p"
 	.string "Suis-moi.$"
 
-EverGrandeCity_ChampionsRoom_Text_StevenWaitOutside::
+EverGrandeCity_ChampionsRoom_Text_StevenWaitOutside:
 	.string "PIERRE: Je suis désolé, mais...\p"
 	.string "Jusqu'ici, seuls les DRESSEURS qui sont\n"
 	.string "devenus MAITRES ont pu entrer.\p"
 	.string "Vous allez devoir attendre à l'extérieur\n"
 	.string "avec le PROFESSEUR.$"
 
-EverGrandeCity_ChampionsRoom_Text_MayCongratulations::
+EverGrandeCity_ChampionsRoom_Text_MayCongratulations:
 	.string "FLORA: gémissement...\p"
 	.string "... ... ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
@@ -91,7 +91,7 @@ EverGrandeCity_ChampionsRoom_Text_MayCongratulations::
 	.string "{PLAYER}{KUN}!\n"
 	.string "Sincères félicitations!$"
 
-EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations::
+EverGrandeCity_ChampionsRoom_Text_BrendanCongratulations:
 	.string "BRICE: ... ... ... ... ... ...\n"
 	.string "... ... ... ... ... ... ... ...\p"
 	.string "Si c'est le règlement...\p"

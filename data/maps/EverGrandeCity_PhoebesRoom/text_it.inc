@@ -1,4 +1,4 @@
-EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
+EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
 	.string "Ahahaha!\p"
 	.string "Sono ESTER dei SUPERQUATTRO.\n"
 	.string "Mi sono allenata sul MONTE PIRA.\p"
@@ -9,11 +9,11 @@ EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
 	.string "Dai, forza, vediamo se sai dare del filo\n"
 	.string "da torcere ai miei POKéMON!$"
 
-EverGrandeCity_PhoebesRoom_Text_Defeat::
+EverGrandeCity_PhoebesRoom_Text_Defeat:
 	.string "Oh, accipicchia.\n"
 	.string "Questa volta ho perso...$"
 
-EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech::
+EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
 	.string "Il legame che esiste fra te e i tuoi\n"
 	.string "POKéMON è fuori discussione.\p"
 	.string "L'ho sottovalutato e quindi è naturale\n"

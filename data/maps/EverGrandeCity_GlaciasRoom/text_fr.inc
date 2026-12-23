@@ -1,4 +1,4 @@
-EverGrandeCity_GlaciasRoom_Text_IntroSpeech::
+EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
 	.string "Bienvenue. Je suis GLACIA du\n"
 	.string "CONSEIL 4.\p"
 	.string "J'ai fait le chemin jusqu'à HOENN\n"
@@ -9,7 +9,7 @@ EverGrandeCity_GlaciasRoom_Text_IntroSpeech::
 	.string "Ça me ferait extrêmement plaisir de\n"
 	.string "me donner à fond contre toi!$"
 
-EverGrandeCity_GlaciasRoom_Text_Defeat::
+EverGrandeCity_GlaciasRoom_Text_Defeat:
 	.string "Tes POKéMON et toi... Une telle chaleur\n"
 	.string "se dégage de vos esprits!\p"
 	.string "Ce débordement de chaleur est\n"
@@ -17,7 +17,7 @@ EverGrandeCity_GlaciasRoom_Text_Defeat::
 	.string "Je comprends pourquoi je n'ai pas\n"
 	.string "réussi à vous affecter avec la glace.$"
 
-EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech::
+EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech:
 	.string "Avance jusqu'à la prochaine pièce.\p"
 	.string "Et là, tu comprendras pourquoi la\n"
 	.string "LIGUE POKéMON est si redoutable.$"

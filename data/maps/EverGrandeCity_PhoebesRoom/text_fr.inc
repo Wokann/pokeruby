@@ -1,4 +1,4 @@
-EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
+EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
 	.string "Ah, ah, ah!\p"
 	.string "Je suis SPECTRA du CONSEIL 4.\n"
 	.string "Je me suis entraînée au MONT MEMORIA.\p"
@@ -9,11 +9,11 @@ EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
 	.string "Viens! On verra si tu arrives à infliger\n"
 	.string "des dommages à mes POKéMON!$"
 
-EverGrandeCity_PhoebesRoom_Text_Defeat::
+EverGrandeCity_PhoebesRoom_Text_Defeat:
 	.string "Oh, non!\n"
 	.string "J'ai lancé le défi et j'ai perdu...$"
 
-EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech::
+EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
 	.string "Toi aussi, un lien fort t'unit\n"
 	.string "à tes POKéMON.\p"
 	.string "Je n'ai pas voulu le reconnaître et\n"

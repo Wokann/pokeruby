@@ -1,4 +1,4 @@
-EverGrandeCity_DrakesRoom_Text_IntroSpeech::
+EverGrandeCity_DrakesRoom_Text_IntroSpeech:
 	.string "Sono DRAKE, maestro del tipo DRAGO e\n"
 	.string "tuo ultimo sfidante dei SUPERQUATTRO\l"
 	.string "della LEGA POKéMON!\p"
@@ -12,10 +12,10 @@ EverGrandeCity_DrakesRoom_Text_IntroSpeech::
 	.string "Beh, se non lo sai non potrai mai\n"
 	.string "battermi!$"
 
-EverGrandeCity_DrakesRoom_Text_Defeat::
+EverGrandeCity_DrakesRoom_Text_Defeat:
 	.string "Superbo, non c'è che dire.$"
 
-EverGrandeCity_DrakesRoom_Text_PostBattleSpeech::
+EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
 	.string "Ho molta stima di te: hai fatto tanta\n"
 	.string "strada come ALLENATORE di POKéMON.\p"
 	.string "Sicuramente sai che cosa ci vuole\n"

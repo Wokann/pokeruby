@@ -1,4 +1,4 @@
-EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
+EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
 	.string "¡Ja, ja, ja!\p"
 	.string "Soy FÁTIMA, del ALTO MANDO.\n"
 	.string "Me he entrenado en el MONTE PÍRICO.\p"
@@ -9,11 +9,11 @@ EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
 	.string "¡Así que, adelante, prueba a ver si\n"
 	.string "puedes debilitar a mis POKéMON!$"
 
-EverGrandeCity_PhoebesRoom_Text_Defeat::
+EverGrandeCity_PhoebesRoom_Text_Defeat:
 	.string "Qué palo...\n"
 	.string "Me han derrotado...$"
 
-EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech::
+EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
 	.string "Está claro que tú también tienes un\n"
 	.string "estrecho vínculo con tus POKéMON.\p"
 	.string "No supe verlo, por eso he perdido.\p"

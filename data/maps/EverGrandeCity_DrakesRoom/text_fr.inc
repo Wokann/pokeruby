@@ -1,4 +1,4 @@
-EverGrandeCity_DrakesRoom_Text_IntroSpeech::
+EverGrandeCity_DrakesRoom_Text_IntroSpeech:
 	.string "Je suis le dernier du CONSEIL 4,\n"
 	.string "ARAGON, le maître DRAGON.\p"
 	.string "A l'état naturel, les POKéMON sont des\n"
@@ -11,10 +11,10 @@ EverGrandeCity_DrakesRoom_Text_IntroSpeech::
 	.string "Si tu ne le sais pas, alors tu ne pourras\n"
 	.string "jamais me dominer!$"
 
-EverGrandeCity_DrakesRoom_Text_Defeat::
+EverGrandeCity_DrakesRoom_Text_Defeat:
 	.string "Superbe! Ça vaut la peine d'être dit!$"
 
-EverGrandeCity_DrakesRoom_Text_PostBattleSpeech::
+EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
 	.string "Quel mérite d'avoir fait tout ce chemin\n"
 	.string "en tant que DRESSEUR de POKéMON!\p"
 	.string "Tu dois sûrement savoir ce qu'il faut.\p"

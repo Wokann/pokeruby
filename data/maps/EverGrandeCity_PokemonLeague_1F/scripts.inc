@@ -1,19 +1,19 @@
-EverGrandeCity_PokemonLeague_1F_MapScripts:: @ 815BA75
+EverGrandeCity_PokemonLeague_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_PokemonLeague_1F_OnTransition
 	.byte 0
 
-EverGrandeCity_PokemonLeague_1F_OnTransition:: @ 815BA7B
+EverGrandeCity_PokemonLeague_1F_OnTransition:
 	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 	call_if_unset FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
 	end
 
-EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor:: @ 815BA8B
+EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor::
 	setobjectxyperm LOCALID_LEAGUE_GUARD_1, 9, 2
 	setobjectxyperm LOCALID_LEAGUE_GUARD_2, 10, 2
 	return
 
-EverGrandeCity_PokemonLeague_1F_EventScript_Nurse:: @ 815BA9A
+EverGrandeCity_PokemonLeague_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_LEAGUE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -21,7 +21,7 @@ EverGrandeCity_PokemonLeague_1F_EventScript_Nurse:: @ 815BA9A
 	release
 	end
 
-EverGrandeCity_PokemonLeague_1F_EventScript_Clerk:: @ 815BAA8
+EverGrandeCity_PokemonLeague_1F_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -32,7 +32,7 @@ EverGrandeCity_PokemonLeague_1F_EventScript_Clerk:: @ 815BAA8
 	end
 
 	.align 2
-EverGrandeCity_PokemonLeague_1F_Pokemart:: @ 815BAC0
+EverGrandeCity_PokemonLeague_1F_Pokemart:
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_MAX_POTION
@@ -42,7 +42,9 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:: @ 815BAC0
 	.2byte ITEM_MAX_REPEL
 	pokemartlistend
 
-EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard:: @ 815BAD2
+@ The door guards only check for FLAG_BADGE06_GET because Winonas badge is the only one that can be skipped
+@ Its assumed the player has the remaining badges
+EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	lockall
 	goto_if_set FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
@@ -68,21 +70,21 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard:: @ 815BAD2
 	releaseall
 	end
 
-EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight:: @ 815BB34
+EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight::
 	applywaitmovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight
 	return
 
-EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft:: @ 815BB3F
+EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft::
 	applywaitmovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft
 	return
 
-EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges:: @ 815BB4A
+EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges::
 	playse SE_FAILURE
 	msgbox EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges, MSGBOX_DEFAULT
 	releaseall
 	end
 
-EverGrandeCity_PokemonLeague_1F_EventScript_GoForth:: @ 815BB57
+EverGrandeCity_PokemonLeague_1F_EventScript_GoForth::
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	msgbox EverGrandeCity_PokemonLeague_1F_Text_GoForth, MSGBOX_DEFAULT
 	closemessage
@@ -90,24 +92,24 @@ EverGrandeCity_PokemonLeague_1F_EventScript_GoForth:: @ 815BB57
 	releaseall
 	end
 
-EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight:: @ 815BB76
+EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight:
 	walk_down
 	walk_left
 	walk_in_place_faster_up
 	step_end
 
-EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft:: @ 815BB7A
+EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft:
 	walk_down
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay:: @ 815BB7E
+EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay:
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:: @ 815BB81
+EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:
 	walk_right
 	walk_in_place_faster_down
 	step_end

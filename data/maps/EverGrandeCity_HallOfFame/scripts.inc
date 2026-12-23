@@ -1,21 +1,21 @@
-EverGrandeCity_HallOfFame_MapScripts:: @ 815BB84
+EverGrandeCity_HallOfFame_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_HallOfFame_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, EverGrandeCity_HallOfFame_OnWarp
 	.byte 0
 
-EverGrandeCity_HallOfFame_OnWarp:: @ 815BB8F
+EverGrandeCity_HallOfFame_OnWarp:
 	map_script_2 VAR_TEMP_1, 0, EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth
 	.2byte 0
 
-EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth:: @ 815BB99
+EverGrandeCity_HallOfFame_EventScript_TurnPlayerNorth::
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	end
 
-EverGrandeCity_HallOfFame_OnFrame:: @ 815BB9E
+EverGrandeCity_HallOfFame_OnFrame:
 	map_script_2 VAR_TEMP_1, 0, EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame
 	.2byte 0
 
-EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame:: @ 815BBA8
+EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 	lockall
 	applymovement LOCALID_HALL_OF_FAME_STEVEN, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
 	applymovement LOCALID_PLAYER, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
@@ -48,21 +48,21 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame:: @ 815BBA8
 	goto_if_eq VAR_RESULT, FEMALE, EverGrandeCity_HallOfFame_EventScript_GameClearFemale
 	end
 
-EverGrandeCity_HallOfFame_EventScript_GameClearMale:: @ 815BC41
+EverGrandeCity_HallOfFame_EventScript_GameClearMale::
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	releaseall
 	end
 
-EverGrandeCity_HallOfFame_EventScript_GameClearFemale:: @ 815BC4D
+EverGrandeCity_HallOfFame_EventScript_GameClearFemale::
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	releaseall
 	end
 
-EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1:: @ 815BC59
+EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1:
 	walk_up
 	walk_up
 	walk_up
@@ -71,7 +71,7 @@ EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1:: @ 815BC59
 	walk_up
 	step_end
 
-EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2:: @ 815BC60
+EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2:
 	walk_up
 	walk_up
 	walk_up
