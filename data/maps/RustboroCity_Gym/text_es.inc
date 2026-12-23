@@ -1,4 +1,4 @@
-RustboroCity_Gym_Text_GymGuideAdvice::
+RustboroCity_Gym_Text_GymGuideAdvice:
 	.string "Eh, ¿qué tal vamos?\p"
 	.string "¡Escucha algo que te va a interesar!\n"
 	.string "¿Vas camino del CAMPEONATO?\p"
@@ -20,7 +20,7 @@ RustboroCity_Gym_Text_GymGuideAdvice::
 	.string "Si derrotas a la LÍDER, ven a verme.\p"
 	.string "Venga, ¡valor y al toro!$"
 
-RustboroCity_Gym_Text_GymGuidePostVictory::
+RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "¡Guau, vaya pedazo de victoria!\n"
 	.string "¡Seguro que ha sido por todo lo que\l"
 	.string "te he animado desde aquí!\p"
@@ -33,30 +33,30 @@ RustboroCity_Gym_Text_GymGuidePostVictory::
 	.string "a la cima!\p"
 	.string "¡Tiene que ser superemocionante!$"
 
-RustboroCity_Gym_Text_JoshIntro::
+RustboroCity_Gym_Text_JoshIntro:
 	.string "A los ENTRENADORES no debes tomarnos\n"
 	.string "a la ligera... ¡Ahora verás por qué!$"
 
-RustboroCity_Gym_Text_JoshDefeat::
+RustboroCity_Gym_Text_JoshDefeat:
 	.string "Me has dejado a cuadros...$"
 
-RustboroCity_Gym_Text_JoshPostBattle::
+RustboroCity_Gym_Text_JoshPostBattle:
 	.string "¡Todavía no has visto ni una pizca del\n"
 	.string "terrible poder del tipo ROCA!$"
 
-RustboroCity_Gym_Text_TommyIntro::
+RustboroCity_Gym_Text_TommyIntro:
 	.string "¡Si no puedes vencerme a mí, ya puedes\n"
 	.string "olvidarte de derrotar a PETRA!$"
 
-RustboroCity_Gym_Text_TommyDefeat::
+RustboroCity_Gym_Text_TommyDefeat:
 	.string "Vaya, se diría que tienes potencial...$"
 
-RustboroCity_Gym_Text_TommyPostBattle::
+RustboroCity_Gym_Text_TommyPostBattle:
 	.string "Pero PETRA es mucho más fuerte\n"
 	.string "que yo de aquí a Lima.\p"
 	.string "¡Mejor no te confíes!$"
 
-RustboroCity_Gym_Text_RoxanneIntro::
+RustboroCity_Gym_Text_RoxanneIntro:
 	.string "Hola, soy PETRA, la LÍDER del\n"
 	.string "GIMNASIO POKéMON de CIUDAD FÉRRICA.\p"
 	.string "Me convertí en LÍDER para poder\n"
@@ -65,7 +65,7 @@ RustboroCity_Gym_Text_RoxanneIntro::
 	.string "¿Me harías el favor de enseñarme tus\n"
 	.string "POKéMON y tus técnicas de combate?$"
 
-RustboroCity_Gym_Text_RoxanneDefeat::
+RustboroCity_Gym_Text_RoxanneDefeat:
 	.string "Pues...\n"
 	.string "he perdido...\p"
 	.string "Parece que aún no he aprendido\n"
@@ -77,18 +77,18 @@ RustboroCity_Gym_Text_RoxanneDefeat::
 	.string "Te entrego la MEDALLA PIEDRA oficial\n"
 	.string "de la LIGA POKéMON.$"
 
-RustboroCity_Gym_Text_ReceivedStoneBadge::
+RustboroCity_Gym_Text_ReceivedStoneBadge:
 	.string "{PLAYER} recibió la MEDALLA PIEDRA\n"
 	.string "de PETRA.$"
 
-RustboroCity_Gym_Text_StoneBadgeInfoTakeThis::
+RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
 	.string "La MEDALLA PIEDRA potencia el poder\n"
 	.string "de ATAQUE de tus POKéMON.\p"
 	.string "También les permite usar la MO CORTE\n"
 	.string "fuera del combate.\p"
 	.string "Además, quiero darte esto.$"
 
-RustboroCity_Gym_Text_ExplainRockTomb::
+RustboroCity_Gym_Text_ExplainRockTomb:
 	.string "La MT39 contiene TUMBA ROCAS.\p"
 	.string "No sólo inflige daño al lanzar rocas\n"
 	.string "a tu rival, sino que también reduce\l"
@@ -98,16 +98,16 @@ RustboroCity_Gym_Text_ExplainRockTomb::
 	.string "¡Pero recuerda que sólo la podrás\n"
 	.string "usar una vez y ya está!$"
 
-RustboroCity_Gym_Text_RoxannePostBattle::
+RustboroCity_Gym_Text_RoxannePostBattle:
 	.string "Ya que eres tan fuerte, deberías\n"
 	.string "desafiar a otros LÍDERES.\p"
 	.string "Pero antes lucha contra muchos\n"
 	.string "ENTRENADORES para ganar experiencia.$"
 
-RustboroCity_Gym_Text_GymStatue::
+RustboroCity_Gym_Text_GymStatue:
 	.string "GIMNASIO POKéMON de CIUDAD FÉRRICA$"
 
-RustboroCity_Gym_Text_GymStatueCertified::
+RustboroCity_Gym_Text_GymStatueCertified:
 	.string "GIMNASIO POKéMON de CIUDAD FÉRRICA\p"
 	.string "NUEVOS ENTRENADORES CERTIFICADOS:\n"
 	.string "{PLAYER}$"

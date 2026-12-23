@@ -1,4 +1,4 @@
-RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor::
+RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor:
 	.string "Je suis M. ROCHARD, le DIRECTEUR\n"
 	.string "de DEVON.\p"
 	.string "On vient de me parler de toi.\p"
@@ -13,14 +13,14 @@ RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor::
 	.string "Je pensais que tu pourrais remettre une\n"
 	.string "LETTRE à PIERRE au VILLAGE MYOKARA.$"
 
-RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis::
+RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis:
 	.string "M. ROCHARD: Maintenant, tu dois savoir\n"
 	.string "que je suis un grand DIRECTEUR.\p"
 	.string "Je ne suis donc pas radin au point de\n"
 	.string "demander un service sans contrepartie.\p"
 	.string "Alors j'aimerais que tu prennes ça!$"
 
-RustboroCity_DevonCorp_3F_Text_ReceivedPokenav::
+RustboroCity_DevonCorp_3F_Text_ReceivedPokenav:
 	.string "{PLAYER} reçoit un POKéNAV.$"
 
 RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenav::
@@ -33,16 +33,16 @@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenav::
 	.string "Tu pourras facilement voir où se\n"
 	.string "situent MYOKARA et POIVRESSEL.$"
 
-RustboroCity_DevonCorp_3F_Text_CountingOnYou::
+RustboroCity_DevonCorp_3F_Text_CountingOnYou:
 	.string "M. ROCHARD: Je compte sur toi!$"
 
-RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter::
+RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter:
 	.string "M. ROCHARD: Tu as livré ma LETTRE?\n"
 	.string "Merci beaucoup!\p"
 	.string "C'est ma façon de te remercier. Ça\n"
 	.string "devrait t'aider, en tant que DRESSEUR.$"
 
-RustboroCity_DevonCorp_3F_Text_ExplainExpShare::
+RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
 	.string "M. ROCHARD: Un POKéMON qui porte\n"
 	.string "MULTI EXP se verra attribuer certains\l"
 	.string "des points EXP obtenus au combat.\p"
@@ -51,7 +51,7 @@ RustboroCity_DevonCorp_3F_Text_ExplainExpShare::
 	.string "Je trouve le MULTI EXP très utile pour\n"
 	.string "faire progresser les POKéMON faibles.$"
 
-RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends::
+RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "M. ROCHARD: Toute ma jeunesse, je me\n"
 	.string "suis plongé dans le travail.\p"
 	.string "Alors tu sais, je ne connais pas trop\n"
@@ -59,7 +59,7 @@ RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends::
 	.string "Mais, les jeunes désirent-ils tous être\n"
 	.string "DRESSEURS à la LIGUE POKéMON?$"
 
-RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere::
+RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere:
 	.string "C'est le deuxième étage du siège\n"
 	.string "de DEVON.\p"
 	.string "Le BUREAU du DIRECTEUR s'y trouve.\p"
@@ -76,24 +76,24 @@ RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere::
 	.string "Oh, c'est vrai!\n"
 	.string "Tu pourrais attendre ici un instant?$"
 
-RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe::
+RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe:
 	.string "Notre DIRECTEUR aimerait te dire\n"
 	.string "un mot.\p"
 	.string "Si tu veux bien me suivre...$"
 
-RustboroCity_DevonCorp_3F_Text_PleaseGoAhead::
+RustboroCity_DevonCorp_3F_Text_PleaseGoAhead:
 	.string "Après toi, je t'en prie.$"
 
-RustboroCity_DevonCorp_3F_Text_VisitCaptSternShipyard::
+RustboroCity_DevonCorp_3F_Text_VisitCaptSternShipyard:
 	.string "Si tu vas au CHANTIER NAVAL de\n"
 	.string "POIVRESSEL, tu devrais aller voir le\l"
 	.string "CAPT. POUPE.$"
 
-RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular::
+RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular:
 	.string "Les nouvelles productions de DEVON,\n"
 	.string "la BIS BALL et la CHRONO BALL, sont\l"
 	.string "très appréciées des DRESSEURS.$"
 
-RustboroCity_DevonCorp_3F_Text_RareRocksDisplay::
+RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "C'est une collection de roches et de\n"
 	.string "pierres rares réunies par le DIRECTEUR.$"

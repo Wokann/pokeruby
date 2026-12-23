@@ -1,13 +1,13 @@
-RustboroCity_PokemonSchool_MapScripts:: @ 81579E1
+RustboroCity_PokemonSchool_MapScripts::
 	.byte 0
 
-RustboroCity_PokemonSchool_EventScript_Blackboard:: @ 81579E2
+RustboroCity_PokemonSchool_EventScript_Blackboard::
 	lockall
 	msgbox RustboroCity_PokemonSchool_Text_BlackboardListsStatusChanges, MSGBOX_DEFAULT
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	end
 
-RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic:: @ 81579F1
+RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic::
 	message RustboroCity_PokemonSchool_Text_ReadWhichTopic
 	waitmessage
 	multichoicegrid 8, 1, MULTI_STATUS_INFO, 3, FALSE
@@ -21,60 +21,60 @@ RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic:: @ 81579F1
 	case MULTI_B_PRESSED, RustboroCity_PokemonSchool_EventScript_ExitTopicSelect
 	end
 
-RustboroCity_PokemonSchool_EventScript_Poison:: @ 8157A50
+RustboroCity_PokemonSchool_EventScript_Poison::
 	msgbox RustboroCity_PokemonSchool_Text_ExplainPoison, MSGBOX_DEFAULT
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	end
 
-RustboroCity_PokemonSchool_EventScript_Paralysis:: @ 8157A5E
+RustboroCity_PokemonSchool_EventScript_Paralysis::
 	msgbox RustboroCity_PokemonSchool_Text_ExplainParalysis, MSGBOX_DEFAULT
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	end
 
-RustboroCity_PokemonSchool_EventScript_Sleep:: @ 8157A6C
+RustboroCity_PokemonSchool_EventScript_Sleep::
 	msgbox RustboroCity_PokemonSchool_Text_ExplainSleep, MSGBOX_DEFAULT
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	end
 
-RustboroCity_PokemonSchool_EventScript_Burn:: @ 8157A7A
+RustboroCity_PokemonSchool_EventScript_Burn::
 	msgbox RustboroCity_PokemonSchool_Text_ExplainBurn, MSGBOX_DEFAULT
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	end
 
-RustboroCity_PokemonSchool_EventScript_Freeze:: @ 8157A88
+RustboroCity_PokemonSchool_EventScript_Freeze::
 	msgbox RustboroCity_PokemonSchool_Text_ExplainFreeze, MSGBOX_DEFAULT
 	goto RustboroCity_PokemonSchool_EventScript_ChooseBlackboardTopic
 	end
 
-RustboroCity_PokemonSchool_EventScript_ExitTopicSelect:: @ 8157A96
+RustboroCity_PokemonSchool_EventScript_ExitTopicSelect::
 	releaseall
 	end
 
-RustboroCity_PokemonSchool_EventScript_GameboyKid1:: @ 8157A98
+RustboroCity_PokemonSchool_EventScript_GameboyKid1::
 	msgbox RustboroCity_PokemonSchool_Text_TradingRightNow, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonSchool_EventScript_GameboyKid2:: @ 8157AA1
+RustboroCity_PokemonSchool_EventScript_GameboyKid2::
 	msgbox RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonSchool_EventScript_RichBoy:: @ 8157AAA
+RustboroCity_PokemonSchool_EventScript_RichBoy::
 	msgbox RustboroCity_PokemonSchool_Text_PokemontCantUseManMadeItems, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonSchool_EventScript_Lass:: @ 8157AB3
+RustboroCity_PokemonSchool_EventScript_Lass::
 	msgbox RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonSchool_EventScript_SchoolKidM:: @ 8157ABC
+RustboroCity_PokemonSchool_EventScript_SchoolKidM::
 	msgbox RustboroCity_PokemonSchool_Text_PokemonHealItselfWithBerry, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonSchool_EventScript_StudentNotebook:: @ 8157AC5
+RustboroCity_PokemonSchool_EventScript_StudentNotebook::
 	msgbox RustboroCity_PokemonSchool_Text_StudentsNotes, MSGBOX_SIGN
 	end
 
-RustboroCity_PokemonSchool_EventScript_Teacher:: @ 8157ACE
+RustboroCity_PokemonSchool_EventScript_Teacher::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_QUICK_CLAW, RustboroCity_PokemonSchool_EventScript_GaveQuickClaw
@@ -89,22 +89,22 @@ RustboroCity_PokemonSchool_EventScript_Teacher:: @ 8157ACE
 	release
 	end
 
-RustboroCity_PokemonSchool_EventScript_TeacherCheckOnStudentsEast:: @ 8157B1E
+RustboroCity_PokemonSchool_EventScript_TeacherCheckOnStudentsEast::
 	applywaitmovement VAR_LAST_TALKED, RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsEast
 	return
 
-RustboroCity_PokemonSchool_EventScript_TeacherCheckOnStudentsWest:: @ 8157B29
+RustboroCity_PokemonSchool_EventScript_TeacherCheckOnStudentsWest::
 	applywaitmovement VAR_LAST_TALKED, RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsWest
 	return
 
-RustboroCity_PokemonSchool_EventScript_GaveQuickClaw:: @ 8157B34
+RustboroCity_PokemonSchool_EventScript_GaveQuickClaw::
 	msgbox RustboroCity_PokemonSchool_Text_ExplainQuickClaw, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	release
 	end
 
-RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsWest:: @ 8157B49
+RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsWest:
 	walk_left
 	walk_down
 	walk_down
@@ -129,7 +129,7 @@ RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsWest:: @ 8157B49
 	walk_right
 	step_end
 
-RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsEast:: @ 8157B60
+RustboroCity_PokemonSchool_Movement_TeacherCheckOnStudentsEast:
 	walk_right
 	walk_right
 	walk_down

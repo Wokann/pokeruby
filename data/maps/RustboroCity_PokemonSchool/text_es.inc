@@ -1,12 +1,12 @@
-RustboroCity_PokemonSchool_Text_BlackboardListsStatusChanges::
+RustboroCity_PokemonSchool_Text_BlackboardListsStatusChanges:
 	.string "En la pizarra hay notas sobre los\n"
 	.string "cambios de estado que pueden afectar\l"
 	.string "a los POKéMON durante un combate.$"
 
-RustboroCity_PokemonSchool_Text_ReadWhichTopic::
+RustboroCity_PokemonSchool_Text_ReadWhichTopic:
 	.string "¿Sobre qué tema te gustaría leer?$"
 
-RustboroCity_PokemonSchool_Text_ExplainPoison::
+RustboroCity_PokemonSchool_Text_ExplainPoison:
 	.string "Si un POKéMON está envenenado,\n"
 	.string "irá perdiendo PS continuamente.\p"
 	.string "Los efectos del veneno se dejan sentir\n"
@@ -16,7 +16,7 @@ RustboroCity_PokemonSchool_Text_ExplainPoison::
 	.string "Para curar un caso de envenenamiento,\n"
 	.string "usa un ANTÍDOTO.$"
 
-RustboroCity_PokemonSchool_Text_ExplainParalysis::
+RustboroCity_PokemonSchool_Text_ExplainParalysis:
 	.string "Si un POKéMON está paralizado, su\n"
 	.string "VELOCIDAD cae en picado.\p"
 	.string "Es posible que incluso quede\n"
@@ -24,7 +24,7 @@ RustboroCity_PokemonSchool_Text_ExplainParalysis::
 	.string "La parálisis permanece después del\n"
 	.string "combate. Usa ANTIPARALIZACIÓN.$"
 
-RustboroCity_PokemonSchool_Text_ExplainSleep::
+RustboroCity_PokemonSchool_Text_ExplainSleep:
 	.string "Si un POKéMON se duerme, no podrá\n"
 	.string "atacar a su rival.\p"
 	.string "Un POKéMON puede despertarse por\n"
@@ -32,25 +32,25 @@ RustboroCity_PokemonSchool_Text_ExplainSleep::
 	.string "mientras está dormido, seguirá así.\p"
 	.string "Despiértalo usando DESPERTAR.$"
 
-RustboroCity_PokemonSchool_Text_ExplainBurn::
+RustboroCity_PokemonSchool_Text_ExplainBurn:
 	.string "Una quemadura reduce el poder de\n"
 	.string "ATAQUE y los PS de la víctima.\p"
 	.string "Sus efectos continúan tras el\n"
 	.string "combate. Usa ANTIQUEMAR.$"
 
-RustboroCity_PokemonSchool_Text_ExplainFreeze::
+RustboroCity_PokemonSchool_Text_ExplainFreeze:
 	.string "Si un POKéMON está congelado,\n"
 	.string "queda completamente indefenso.\p"
 	.string "Continuará congelado tras el combate.\n"
 	.string "Descongélalo usando ANTIHIELO.$"
 
-RustboroCity_PokemonSchool_Text_StudentsWhoDontStudyGetQuickClaw::
+RustboroCity_PokemonSchool_Text_StudentsWhoDontStudyGetQuickClaw:
 	.string "Cuando un alumno no estudia nada,\n"
 	.string "le doy jarabe de GARRA RÁPIDA.\p"
 	.string "Tu aplicación en el estudio se verá por\n"
 	.string "la manera en que uses este objeto.$"
 
-RustboroCity_PokemonSchool_Text_ExplainQuickClaw::
+RustboroCity_PokemonSchool_Text_ExplainQuickClaw:
 	.string "Un POKéMON que tiene GARRA RÁPIDA\n"
 	.string "a veces ganará velocidad y se moverá\l"
 	.string "antes que su rival.\p"
@@ -58,20 +58,20 @@ RustboroCity_PokemonSchool_Text_ExplainQuickClaw::
 	.string "pueden dar a los POKéMON.\p"
 	.string "Sólo eso da para estudiar un montón.$"
 
-RustboroCity_PokemonSchool_Text_TradingRightNow::
+RustboroCity_PokemonSchool_Text_TradingRightNow:
 	.string "Voy a intercambiar un POKéMON con\n"
 	.string "mi amigo ahora mismo.$"
 
-RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot::
+RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot:
 	.string "Siempre he querido un SEEDOT y por\n"
 	.string "fin voy a conseguir uno.$"
 
-RustboroCity_PokemonSchool_Text_PokemontCantUseManMadeItems::
+RustboroCity_PokemonSchool_Text_PokemontCantUseManMadeItems:
 	.string "Los POKéMON pueden llevar objetos,\n"
 	.string "pero no saben qué hacer con las\l"
 	.string "POCIONES y los ANTÍDOTOS, por ejemplo.$"
 
-RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself::
+RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself:
 	.string "¿Sabes que algunos movimientos\n"
 	.string "pueden confundir a un POKéMON?\p"
 	.string "Un POKéMON confuso puede hacerse\n"
@@ -79,14 +79,14 @@ RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself::
 	.string "Pero cuando acaba el combate, se\n"
 	.string "pasa el efecto.$"
 
-RustboroCity_PokemonSchool_Text_PokemonHealItselfWithBerry::
+RustboroCity_PokemonSchool_Text_PokemonHealItselfWithBerry:
 	.string "Un POKéMON que tiene una BAYA\n"
 	.string "puede curarse a sí mismo.\p"
 	.string "Hay muchos tipos de objeto que se\n"
 	.string "pueden dar a los POKéMON.\p"
 	.string "Uf, qué cansado es coger apuntes...$"
 
-RustboroCity_PokemonSchool_Text_StudentsNotes::
+RustboroCity_PokemonSchool_Text_StudentsNotes:
 	.string "Es un cuaderno de un alumno...\p"
 	.string "Se atrapa a los POKéMON usando\n"
 	.string "las POKé BALLS.\p"

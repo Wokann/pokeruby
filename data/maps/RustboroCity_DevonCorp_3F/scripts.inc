@@ -1,31 +1,31 @@
-RustboroCity_DevonCorp_3F_MapScripts:: @ 8157711
+RustboroCity_DevonCorp_3F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_DevonCorp_3F_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, RustboroCity_DevonCorp_3F_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCity_DevonCorp_3F_OnFrame
 	.byte 0
 
-RustboroCity_DevonCorp_3F_OnTransition:: @ 8157721
+RustboroCity_DevonCorp_3F_OnTransition:
 	call_if_eq VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos
 	end
 
-RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos:: @ 815772D
+RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos::
 	setobjectxyperm LOCALID_DEVON_CORP_3F_EMPLOYEE, 3, 2
 	setobjectmovementtype LOCALID_DEVON_CORP_3F_EMPLOYEE, MOVEMENT_TYPE_FACE_LEFT
 	return
 
-RustboroCity_DevonCorp_3F_OnWarp:: @ 8157739
+RustboroCity_DevonCorp_3F_OnWarp:
 	map_script_2 VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast
 	.2byte 0
 
-RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast:: @ 8157743
+RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast::
 	turnobject LOCALID_PLAYER, DIR_EAST
 	end
 
-RustboroCity_DevonCorp_3F_OnFrame:: @ 8157748
+RustboroCity_DevonCorp_3F_OnFrame:
 	map_script_2 VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_MeetPresident
 	.2byte 0
 
-RustboroCity_DevonCorp_3F_EventScript_MeetPresident:: @ 8157752
+RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
 	lockall
 	msgbox RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere, MSGBOX_DEFAULT
 	closemessage
@@ -65,8 +65,6 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident:: @ 8157752
 	releaseall
 	end
 
-@ 81577FE
-@ Unused
 RustboroCity_DevonCorp_3F_Movement_Unused:
 	walk_up
 	walk_up
@@ -74,7 +72,7 @@ RustboroCity_DevonCorp_3F_Movement_Unused:
 	walk_in_place_faster_left
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident:: @ 8157803
+RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident:
 	walk_right
 	walk_right
 	walk_right
@@ -91,12 +89,12 @@ RustboroCity_DevonCorp_3F_Movement_LeadPlayerToPresident:: @ 8157803
 	walk_in_place_faster_left
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_EmployeeFaceDesk:: @ 8157812
+RustboroCity_DevonCorp_3F_Movement_EmployeeFaceDesk:
 	delay_16
 	walk_in_place_faster_down
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen:: @ 8157815
+RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen:
 	walk_right
 	walk_right
 	walk_right
@@ -107,7 +105,7 @@ RustboroCity_DevonCorp_3F_Movement_EmployeeWalkOffscreen:: @ 8157815
 	walk_right
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer:: @ 815781E
+RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer:
 	walk_left
 	walk_left
 	walk_left
@@ -118,7 +116,7 @@ RustboroCity_DevonCorp_3F_Movement_EmployeeReturnToPlayer:: @ 815781E
 	walk_left
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident:: @ 8157827
+RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident:
 	walk_right
 	walk_right
 	walk_right
@@ -134,7 +132,7 @@ RustboroCity_DevonCorp_3F_Movement_PlayerFollowToPresident:: @ 8157827
 	walk_right
 	step_end
 
-RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:: @ 8157835
+RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:
 	delay_16
 	delay_16
 	walk_down
@@ -142,7 +140,7 @@ RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:: @ 8157835
 	walk_in_place_faster_right
 	step_end
 
-RustboroCity_DevonCorp_3F_EventScript_MrStone:: @ 815783B
+RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
@@ -153,7 +151,7 @@ RustboroCity_DevonCorp_3F_EventScript_MrStone:: @ 815783B
 	release
 	end
 
-RustboroCity_DevonCorp_3F_EventScript_GiveExpShare:: @ 8157864
+RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	msgbox RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter, MSGBOX_DEFAULT
 	giveitem ITEM_EXP_SHARE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
@@ -164,14 +162,14 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare:: @ 8157864
 	release
 	end
 
-RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor:: @ 815789B
+RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
 	msgbox RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
-RustboroCity_DevonCorp_3F_EventScript_Employee:: @ 81578B0
+RustboroCity_DevonCorp_3F_EventScript_Employee::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_REPEAT_BALL, RustboroCity_DevonCorp_3F_EventScript_EmployeeBalls
@@ -179,11 +177,11 @@ RustboroCity_DevonCorp_3F_EventScript_Employee:: @ 81578B0
 	release
 	end
 
-RustboroCity_DevonCorp_3F_EventScript_EmployeeBalls:: @ 81578C5
+RustboroCity_DevonCorp_3F_EventScript_EmployeeBalls::
 	msgbox RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay:: @ 81578CF
+RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay::
 	msgbox RustboroCity_DevonCorp_3F_Text_RareRocksDisplay, MSGBOX_SIGN
 	end

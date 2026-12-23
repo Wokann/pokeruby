@@ -1,4 +1,4 @@
-RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse::
+RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse:
 	.string "Ton air déterminé...\n"
 	.string "La souplesse de tes mouvements...\p"
 	.string "Tes POKéMON bien entraînés...\n"
@@ -10,7 +10,7 @@ RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse::
 	.string "Ne sois pas modeste ni timide!\n"
 	.string "Allez, prends-la!$"
 
-RustboroCity_CuttersHouse_Text_ExplainCut::
+RustboroCity_CuttersHouse_Text_ExplainCut:
 	.string "Cette CS, c'est COUPE.\p"
 	.string "Une CS, c'est une capacité qui peut être\n"
 	.string "utilisée en dehors d'un combat.\p"
@@ -20,7 +20,7 @@ RustboroCity_CuttersHouse_Text_ExplainCut::
 	.string "Et contrairement à la CT, la CS peut\n"
 	.string "s'utiliser plusieurs fois.$"
 
-RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees::
+RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
 	.string "Quand ils ont agrandi MEROUVILLE,\n"
 	.string "mon papa les a aidés.\p"
 	.string "Il a fait utiliser COUPE à son POKéMON\n"

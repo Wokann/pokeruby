@@ -1,15 +1,16 @@
-RustboroCity_House3_MapScripts:: @ 8157DEC
+RustboroCity_House3_MapScripts::
 	.byte 0
 
-RustboroCity_House3_EventScript_OldMan:: @ 8157DED
+RustboroCity_House3_EventScript_OldMan::
 	msgbox RustboroCity_House3_Text_IGivePerfectlySuitedNicknames, MSGBOX_NPC
 	end
 
-RustboroCity_House3_EventScript_OldWoman:: @ 8157DF6
+RustboroCity_House3_EventScript_OldWoman::
 	msgbox RustboroCity_House3_Text_NamingPikachuPekachu, MSGBOX_NPC
 	end
 
-RustboroCity_House3_EventScript_Pekachu:: @ 8157DFF
+@ Misspelling on purpose, see nickname
+RustboroCity_House3_EventScript_Pekachu::
 	lock
 	faceplayer
 	waitse

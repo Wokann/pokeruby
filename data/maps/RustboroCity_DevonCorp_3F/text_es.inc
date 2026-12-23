@@ -1,4 +1,4 @@
-RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor::
+RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor:
 	.string "Soy el SR. PEÑAS, el PRESIDENTE\n"
 	.string "de DEVON S.A.\p"
 	.string "¿Puedo hablar contigo un segundo?\p"
@@ -14,14 +14,14 @@ RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor::
 	.string "Te agradecería que le entregaras una\n"
 	.string "CARTA a MÁXIMO en AZULIZA.$"
 
-RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis::
+RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis:
 	.string "SR. PEÑAS: No sé si lo sabrás,\n"
 	.string "pero soy un gran PRESIDENTE.\p"
 	.string "Nunca me he aprovechado de nadie y\n"
 	.string "siempre devuelvo los favores.\p"
 	.string "¡Por eso quiero darte esto!$"
 
-RustboroCity_DevonCorp_3F_Text_ReceivedPokenav::
+RustboroCity_DevonCorp_3F_Text_ReceivedPokenav:
 	.string "{PLAYER} recibió un POKéNAV.$"
 
 RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenav::
@@ -35,16 +35,16 @@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenav::
 	.string "AZULIZA y CIUDAD PORTUAL en un\l"
 	.string "abrir y cerrar de ojos.$"
 
-RustboroCity_DevonCorp_3F_Text_CountingOnYou::
+RustboroCity_DevonCorp_3F_Text_CountingOnYou:
 	.string "SR. PEÑAS: ¡Cuento contigo!$"
 
-RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter::
+RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter:
 	.string "SR. PEÑAS: ¿Has entregado mi\n"
 	.string "CARTA? ¡Muchas gracias!\p"
 	.string "Y también quiero agradecértelo así.\n"
 	.string "Como entrenas POKéMON, te vendrá bien.$"
 
-RustboroCity_DevonCorp_3F_Text_ExplainExpShare::
+RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
 	.string "SR. PEÑAS: Si un POKéMON tiene\n"
 	.string "REPARTIR EXP, obtendrá algunos de los\l"
 	.string "puntos de EXPERIENCIA del combate...\p"
@@ -52,7 +52,7 @@ RustboroCity_DevonCorp_3F_Text_ExplainExpShare::
 	.string "REPARTIR EXP es de lo más\n"
 	.string "útil para fortalecer POKéMON débiles.$"
 
-RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends::
+RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "SR. PEÑAS: Desde que era un chaval,\n"
 	.string "siempre he trabajado de sol a sol.\p"
 	.string "Eso no me ha dejado mucho tiempo\n"
@@ -60,7 +60,7 @@ RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends::
 	.string "¿Todos los jóvenes de ahora quieren\n"
 	.string "ser ENTRENADORES en la LIGA POKéMON?$"
 
-RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere::
+RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere:
 	.string "Éste es el segundo piso de DEVON S.A.\p"
 	.string "Aquí está el DESPACHO de nuestro\n"
 	.string "PRESIDENTE.\p"
@@ -77,25 +77,25 @@ RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere::
 	.string "¡Qué bien!\n"
 	.string "¿Puedes esperar un segundo aquí?$"
 
-RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe::
+RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe:
 	.string "Nuestro PRESIDENTE querría hablar\n"
 	.string "un momento contigo.\p"
 	.string "Acompáñame, por favor.$"
 
-RustboroCity_DevonCorp_3F_Text_PleaseGoAhead::
+RustboroCity_DevonCorp_3F_Text_PleaseGoAhead:
 	.string "Aquí es. Adelante.$"
 
-RustboroCity_DevonCorp_3F_Text_VisitCaptSternShipyard::
+RustboroCity_DevonCorp_3F_Text_VisitCaptSternShipyard:
 	.string "Si visitas los ASTILLEROS de\n"
 	.string "CIUDAD PORTUAL, no olvides visitar al\l"
 	.string "CAPITÁN BABOR.$"
 
-RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular::
+RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular:
 	.string "Los nuevos productos de DEVON, la\n"
 	.string "ACOPIO BALL y la TURNO BALL, están\l"
 	.string "haciendo furor entre los ENTRENADORES.$"
 
-RustboroCity_DevonCorp_3F_Text_RareRocksDisplay::
+RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 	.string "Se trata de una colección de libros\n"
 	.string "raros y rocas poco comunes que ha\l"
 	.string "reunido el PRESIDENTE.$"

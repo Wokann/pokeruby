@@ -1,4 +1,4 @@
-RustboroCity_House1_Text_IllTradeIfYouWant::
+RustboroCity_House1_Text_IllTradeIfYouWant:
 	.string "Il tuo POKéMON ha un soprannome?\n"
 	.string "Al mio ho dato un nome mitico!\p"
 	.string "Ma quando chiamo il mio POKéMON\n"
@@ -20,7 +20,7 @@ RustboroCity_House1_Text_WontYouGetCurious::
 	.string "Non stuzzica la tua curiosità sapere\n"
 	.string "come gli altri chiamano i loro POKéMON?$"
 
-RustboroCity_House1_Text_AllSortsOfPlaces::
+RustboroCity_House1_Text_AllSortsOfPlaces:
 	.string "In tutti i luoghi vivono persone e\n"
 	.string "POKéMON di ogni tipo.\p"
 	.string "È così affascinante, per questo\n"

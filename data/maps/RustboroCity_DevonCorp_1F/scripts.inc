@@ -1,17 +1,17 @@
-RustboroCity_DevonCorp_1F_MapScripts:: @ 8157406
+RustboroCity_DevonCorp_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_DevonCorp_1F_OnTransition
 	.byte 0
 
-RustboroCity_DevonCorp_1F_OnTransition:: @ 815740C
+RustboroCity_DevonCorp_1F_OnTransition:
 	call_if_unset FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_BlockStairs
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_BlockStairs:: @ 8157416
+RustboroCity_DevonCorp_1F_EventScript_BlockStairs::
 	setobjectxyperm LOCALID_DEVON_CORP_STAIR_GUARD, 14, 2
 	setobjectmovementtype LOCALID_DEVON_CORP_STAIR_GUARD, MOVEMENT_TYPE_FACE_DOWN
 	return
 
-RustboroCity_DevonCorp_1F_EventScript_Employee:: @ 8157422
+RustboroCity_DevonCorp_1F_EventScript_Employee::
 	lock
 	faceplayer
 	goto_if_set FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered
@@ -20,17 +20,17 @@ RustboroCity_DevonCorp_1F_EventScript_Employee:: @ 8157422
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_RobberWasntBright:: @ 8157440
+RustboroCity_DevonCorp_1F_EventScript_RobberWasntBright::
 	msgbox RustboroCity_DevonCorp_1F_Text_RobberWasntVeryBright, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered:: @ 815744A
+RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered::
 	msgbox RustboroCity_DevonCorp_1F_Text_SoundsLikeStolenGoodsRecovered, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_StairGuard:: @ 8157454
+RustboroCity_DevonCorp_1F_EventScript_StairGuard::
 	lock
 	faceplayer
 	goto_if_set FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome
@@ -40,17 +40,17 @@ RustboroCity_DevonCorp_1F_EventScript_StairGuard:: @ 8157454
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome:: @ 815747B
+RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome::
 	msgbox RustboroCity_DevonCorp_1F_Text_YoureAlwaysWelcomeHere, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_GotRobbed:: @ 8157485
+RustboroCity_DevonCorp_1F_EventScript_GotRobbed::
 	msgbox RustboroCity_DevonCorp_1F_Text_HowCouldWeGetRobbed, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_Greeter:: @ 815748F
+RustboroCity_DevonCorp_1F_EventScript_Greeter::
 	lock
 	faceplayer
 	goto_if_set FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_WelcomeToDevonCorp
@@ -60,12 +60,12 @@ RustboroCity_DevonCorp_1F_EventScript_Greeter:: @ 815748F
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_WelcomeToDevonCorp:: @ 81574B6
+RustboroCity_DevonCorp_1F_EventScript_WelcomeToDevonCorp::
 	msgbox RustboroCity_DevonCorp_1F_Text_WelcomeToDevonCorp, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed:: @ 81574C0
+RustboroCity_DevonCorp_1F_EventScript_StaffGotRobbed::
 	msgbox RustboroCity_DevonCorp_1F_Text_StaffGotRobbed, MSGBOX_DEFAULT
 	release
 	end

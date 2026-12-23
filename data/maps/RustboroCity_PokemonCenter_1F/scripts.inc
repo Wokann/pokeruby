@@ -1,13 +1,13 @@
-RustboroCity_PokemonCenter_1F_MapScripts:: @ 8157B79
+RustboroCity_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_PokemonCenter_1F_OnTransition
 	.byte 0
 
-RustboroCity_PokemonCenter_1F_OnTransition:: @ 8157B7F
+RustboroCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_RUSTBORO_CITY
 	call Common_EventScript_UpdateBrineyLocation
 	end
 
-RustboroCity_PokemonCenter_1F_EventScript_Nurse:: @ 8157B88
+RustboroCity_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_RUSTBORO_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -15,14 +15,14 @@ RustboroCity_PokemonCenter_1F_EventScript_Nurse:: @ 8157B88
 	release
 	end
 
-RustboroCity_PokemonCenter_1F_EventScript_Man:: @ 8157B96
+RustboroCity_PokemonCenter_1F_EventScript_Man::
 	msgbox RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonCenter_1F_EventScript_Boy:: @ 8157B9F
+RustboroCity_PokemonCenter_1F_EventScript_Boy::
 	msgbox RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon, MSGBOX_NPC
 	end
 
-RustboroCity_PokemonCenter_1F_EventScript_Girl:: @ 8157BA8
+RustboroCity_PokemonCenter_1F_EventScript_Girl::
 	msgbox RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor, MSGBOX_NPC
 	end

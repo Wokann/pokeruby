@@ -1,4 +1,4 @@
-RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard::
+RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard:
 	.string "Oh, c'est chaque jour si difficile...\p"
 	.string "Ce qui est difficile?\n"
 	.string "Tu me le demandes?\p"

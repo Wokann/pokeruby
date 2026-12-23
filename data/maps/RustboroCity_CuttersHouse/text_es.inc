@@ -1,4 +1,4 @@
-RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse::
+RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse:
 	.string "Esa expresión decidida...\n"
 	.string "Esa manera de caminar...\l"
 	.string "Esos POKéMON tan bien entrenados...\p"
@@ -10,7 +10,7 @@ RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse::
 	.string "Nada de falsa modestia...\n"
 	.string "Anda, toma.$"
 
-RustboroCity_CuttersHouse_Text_ExplainCut::
+RustboroCity_CuttersHouse_Text_ExplainCut:
 	.string "Esta MO es CORTE.\p"
 	.string "Un movimiento de MO es aquel que un\n"
 	.string "POKéMON puede usar fuera del combate.\p"
@@ -21,7 +21,7 @@ RustboroCity_CuttersHouse_Text_ExplainCut::
 	.string "las MT, las MO se pueden usar más\l"
 	.string "de una vez.$"
 
-RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees::
+RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
 	.string "Mi padre colaboró en las obras de\n"
 	.string "expansión de CIUDAD FÉRRICA.\p"
 	.string "Hizo que sus POKéMON usaran CORTE\n"

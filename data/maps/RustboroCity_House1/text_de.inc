@@ -1,4 +1,4 @@
-RustboroCity_House1_Text_IllTradeIfYouWant:: @ 8184EBA
+RustboroCity_House1_Text_IllTradeIfYouWant:
 	.string "Gibst du deinen POKéMON Kosenamen?\n"
 	.string "Ich habe meinem einen coolen Namen\l"
 	.string "gegeben.\p"
@@ -7,21 +7,21 @@ RustboroCity_House1_Text_IllTradeIfYouWant:: @ 8184EBA
 	.string "Hast du Lust, dein {STR_VAR_1} gegen\n"
 	.string "mein {STR_VAR_2} zu tauschen?$"
 
-RustboroCity_House1_Text_ThisIsSoExciting:: @ 8184F6B
+RustboroCity_House1_Text_ThisIsSoExciting::
 	.string "Hihihihihi, oooh, ist das aufregend!$"
 
-RustboroCity_House1_Text_ThatIsNoMon:: @ 8184F8F
+RustboroCity_House1_Text_ThatIsNoMon::
 	.string "Aber das ist kein {STR_VAR_1}.\n"
 	.string "Tse, wie enttäuschend.$"
 
-RustboroCity_House1_Text_AwwItsAGoodMon:: @ 8184FC1
+RustboroCity_House1_Text_AwwItsAGoodMon::
 	.string "Ooh, das ist ein gutes POKéMON...$"
 
-RustboroCity_House1_Text_WontYouGetCurious:: @ 8184FDD
+RustboroCity_House1_Text_WontYouGetCurious::
 	.string "Willst du nicht wissen, wie andere\n"
 	.string "Leute ihre POKéMON nennen?$"
 
-RustboroCity_House1_Text_AllSortsOfPlaces:: @ 8185020
+RustboroCity_House1_Text_AllSortsOfPlaces:
 	.string "An allen Orten gibt es alle Sorten von\n"
 	.string "POKéMON und Menschen.\p"
 	.string "Ich finde das faszinierend, daher\n"

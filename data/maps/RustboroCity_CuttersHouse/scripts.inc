@@ -1,7 +1,7 @@
-RustboroCity_CuttersHouse_MapScripts:: @ 8157D26
+RustboroCity_CuttersHouse_MapScripts::
 	.byte 0
 
-RustboroCity_CuttersHouse_EventScript_Cutter:: @ 8157D27
+RustboroCity_CuttersHouse_EventScript_Cutter::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_HM_CUT, RustboroCity_CuttersHouse_EventScript_ExplainCut
@@ -12,11 +12,11 @@ RustboroCity_CuttersHouse_EventScript_Cutter:: @ 8157D27
 	release
 	end
 
-RustboroCity_CuttersHouse_EventScript_ExplainCut:: @ 8157D53
+RustboroCity_CuttersHouse_EventScript_ExplainCut::
 	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_CuttersHouse_EventScript_Lass:: @ 8157D5D
+RustboroCity_CuttersHouse_EventScript_Lass::
 	msgbox RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees, MSGBOX_NPC
 	end
