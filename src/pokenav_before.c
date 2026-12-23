@@ -141,7 +141,7 @@ const u16 gPokenavRibbonsMonFrame_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/m
 
 const u16 gUnknown_083E0164[] = INCBIN_U16("graphics/pokenav/83E0164.bin");//?
 
-const u8 gPokenavOptions_Tilemap[] = INCBIN_U8("graphics/pokenav/options/options.bin");
+const u16 gPokenavOptions_Tilemap[] = INCBIN_U16("graphics/pokenav/options/options.bin");
 const u8 gUsePokeblockNatureWin_Tilemap[] = INCBIN_U8("graphics/pokeblock/use_screen/nature.bin");
 const u16 gConditionGraphData_Pal[] = INCGFX_U16("graphics/pokenav/condition/graph_data.pal", ".gbapal");
 const u16 gMonRibbonListFramePal[] = INCGFX_U16("graphics/pokenav/ribbons/list_bg.pal", ".gbapal");

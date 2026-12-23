@@ -2860,7 +2860,7 @@ extern const u32 gBerryPalette_Enigma[];
 extern const u16 gPokenavCondition_Pal[];
 extern const u32 gPokenavCondition_Gfx[];
 extern const u32 gPokenavCondition_Tilemap[];
-extern const u8 gPokenavOptions_Tilemap[];
+extern const u16 gPokenavOptions_Tilemap[];
 extern const u8 gPokenavOptions_Gfx[];
 extern const u16 gPokenavOptions_Pal[];
 extern const u16 gPokenavLeftHeader_Pal[];

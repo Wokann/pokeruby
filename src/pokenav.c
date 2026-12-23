@@ -869,7 +869,7 @@ bool8 LoadConditionGraphScreenStep(void)
         break;
     case 9:
         if (gPokenavState->inSearchMode == 1)
-            WriteRectCpu(BG_SCREEN_ADDR(30), 0, 5, (const u16 *)gPokenavOptions_Tilemap, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(30), 0, 5, gPokenavOptions_Tilemap, 0, 0, 9, 4, 9);
         break;
     case 10:
         LZ77UnCompVram(gGraphData_Tilemap, BG_SCREEN_ADDR(23));
