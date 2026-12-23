@@ -603,7 +603,7 @@ static void Task_DisplayGaveMailFromPartyMessage(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        DisplayGiveHeldItemMessage(gMonMenuSelection, gSpecialVar_ItemId, FALSE);
+        DisplayGaveHeldItemMessage(gMonMenuSelection, gSpecialVar_ItemId, FALSE);
         gTasks[taskId].func = Task_UpdateHeldItemSprite;
     }
 }
@@ -1189,7 +1189,7 @@ static void Task_DisplayGaveMailFromBagMessage(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        DisplayGiveHeldItemMessage(gMonMenuSelection, gSpecialVar_ItemId, TRUE);
+        DisplayGaveHeldItemMessage(gMonMenuSelection, gSpecialVar_ItemId, TRUE);
         gTasks[taskId].func = Task_ClosePartyMenuAndReturnToBagAfterText;
     }
 }

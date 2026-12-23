@@ -2559,7 +2559,7 @@ void SetPartyMenuItemUseContext(u8 taskId, u16 itemId, TaskFunc callback)
     gPartyMenu.pokemon = &gPlayerParty[gPartyMenu.primarySelectedMonIndex];
 }
 
-bool8 PartyMenuUpdateMonHeldItem(struct Pokemon *mon, u16 item)
+bool8 GiveItemToMon(struct Pokemon *mon, u16 item)
 {
     u8 itemBytes[2];
 
@@ -2609,7 +2609,7 @@ void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc returnTask)
     }
     else
     {
-        PartyMenuUpdateMonHeldItem(gPartyMenu.pokemon, newItem);
+        GiveItemToMon(gPartyMenu.pokemon, newItem);
         RemoveBagItem(newItem, 1);
         if (ItemIsMail(newItem))
         {
@@ -2617,7 +2617,7 @@ void PartyMenuTryGiveMonHeldItem(u8 taskId, u16 newItem, TaskFunc returnTask)
         }
         else
         {
-            DisplayGiveHeldItemMessage(gPartyMenu.primarySelectedMonIndex, newItem, TRUE);
+            DisplayGaveHeldItemMessage(gPartyMenu.primarySelectedMonIndex, newItem, TRUE);
             CreateTask(Task_UpdateHeldItemSpriteAndResumeParent, 5);
         }
     }
@@ -2646,10 +2646,10 @@ static void Task_HandleSwitchItemsYesNoInput(u8 taskId)
         RemoveBagItem(gPartyMenu.secondarySelectedIndex, 1);
         if (AddBagItem(currentItem, 1) == TRUE)
         {
-            PartyMenuUpdateMonHeldItem(gPartyMenu.pokemon, gPartyMenu.secondarySelectedIndex);
+            GiveItemToMon(gPartyMenu.pokemon, gPartyMenu.secondarySelectedIndex);
             if (ItemIsMail(gPartyMenu.secondarySelectedIndex))
             {
-                DisplayTakeHeldItemMessage(gPartyMenu.primarySelectedMonIndex, currentItem, TRUE);
+                DisplayTookHeldItemMessage(gPartyMenu.primarySelectedMonIndex, currentItem, TRUE);
             }
             else
             {
@@ -2684,7 +2684,7 @@ static void Task_SwitchItemsYesNo(u8 taskId)
     }
 }
 
-void DisplayGiveHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
+void DisplayGaveHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
 {
     GetMonNickname(&gPlayerParty[monIndex], gStringVar1);
     CopyItemName(item, gStringVar2);
@@ -2742,7 +2742,7 @@ void PartyMenuTryTakeMonHeldItem(u8 taskId, TaskFunc func)
         {
             if (ItemIsMail(currentItem) == TRUE)
                 TakeMailFromMon(gPartyMenu.pokemon);
-            DisplayTakeHeldItemMessage(gPartyMenu.primarySelectedMonIndex, currentItem, FALSE);
+            DisplayTookHeldItemMessage(gPartyMenu.primarySelectedMonIndex, currentItem, FALSE);
             SetMonData(gPartyMenu.pokemon, MON_DATA_HELD_ITEM, itemData);
         }
         else
@@ -2753,7 +2753,7 @@ void PartyMenuTryTakeMonHeldItem(u8 taskId, TaskFunc func)
     }
 }
 
-void DisplayTakeHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
+void DisplayTookHeldItemMessage(u8 monIndex, u16 item, bool8 keepOpen)
 {
     GetMonNickname(&gPlayerParty[monIndex], gStringVar1);
     CopyItemName(item, gStringVar2);
@@ -3308,7 +3308,7 @@ static void GetMedicineItemEffectMessage(u16 item)
     }
 }
 
-bool8 IsMedicineIneffective(struct Pokemon *pkmn, u16 item)
+bool8 IsUsingHPEVItemOnShedinja(struct Pokemon *pkmn, u16 item)
 {
     if (GetItemEffectType(item) == ITEM_EFFECT_HP_EV
      && GetMonData(pkmn, MON_DATA_SPECIES) == SPECIES_SHEDINJA)
@@ -3334,7 +3334,7 @@ void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task)
     gTasks[taskId].func = TaskDummy;
     itemEffectTaskId = CreateTask(TaskDummy, 5);
     SetPartyMenuItemUseContext(taskId, itemId, task);
-    if (!IsMedicineIneffective(gPartyMenu.pokemon, itemId))
+    if (!IsUsingHPEVItemOnShedinja(gPartyMenu.pokemon, itemId))
     {
         canHeal = IsHPRecoveryItem(itemId);
         if (canHeal == TRUE)
