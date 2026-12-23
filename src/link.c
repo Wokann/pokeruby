@@ -1298,8 +1298,9 @@ void CB2_LinkError(void)
 
 static void CB2_PrintErrorMessage(void)
 {
-    u8 array[32] __attribute__((unused)); // unused
-    u8 array2[32] __attribute__((unused)); // unused
+    // Debug builds display the link status and the send and receive queue counts.
+    u8 array[32] __attribute__((unused));
+    u8 array2[32] __attribute__((unused));
 
     switch (gMain.state)
     {
