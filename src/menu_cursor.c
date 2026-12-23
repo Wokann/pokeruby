@@ -76,7 +76,7 @@ u8 CreateOutlineCursor(u8 subpriority, u16 paletteTag, u8 colorIndex, u16 color,
     return sOutlineCursorSpriteId;
 }
 
-// unused
+// Called only by CreateOutlineCursorWithPaletteColor, which has no callers.
 u8 CreateOutlineCursorWithPaletteNum(u8 subpriority, u8 palNum, u8 colorIndex, u8 rowWidth)
 {
     u8 result;
@@ -381,7 +381,7 @@ void SetBlendedOutlineCursorPosition(u8 x, u8 y)
     return;
 }
 
-void HideBlendedOutlineCursor()
+void HideBlendedOutlineCursor(void)
 {
     struct Sprite *sprite;
     if (sBlendedOutlineCursorSpriteId != MAX_SPRITES)
