@@ -1,20 +1,20 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "gba/flash_internal.h"
-#include "m4a.h"
+#include "text.h"
 #include "main.h"
-#include "menu.h"
+#include "m4a.h"
 #include "palette.h"
+#include "sprite.h"
+#include "task.h"
+#include "menu.h"
 #include "save.h"
 #include "start_menu.h"
-#include "sprite.h"
 #include "starter_choose.h"
 #include "strings.h"
-#include "task.h"
-#include "text.h"
+#include "gba/flash_internal.h"
 #include "ewram.h"
-// In English 1.0, the text window is too small, causing text to overflow.
+#include "constants/rgb.h"
 
+// In English 1.0, the text window is too small, causing text to overflow.
 #ifdef BUGFIX_SAVEFAILEDSCREEN1
 #define MSG_WIN_TOP 10
 #else
@@ -23,6 +23,7 @@
 
 #define CLOCK_WIN_TOP (MSG_WIN_TOP - 4)
 
+// sClockInfo enum
 enum
 {
     CLOCK_RUNNING,
@@ -64,7 +65,6 @@ static const u8 sClockFrames[8][3] =
 static const u8 sSaveFailedClockPal[] = INCGFX_U8("graphics/misc/clock_small.png", ".gbapal");
 static const u32 sSaveFailedClockGfx[] = INCGFX_U32("graphics/misc/clock_small.png", ".4bpp.lz");
 
-static void VBlankCB(void);
 static void CB2_SaveFailedScreen(void);
 static void CB2_WipeSave(void);
 static void CB2_GameplayCannotBeContinued(void);
@@ -72,7 +72,6 @@ static void CB2_FadeAndReturnToTitleScreen(void);
 static void CB2_ReturnToTitleScreen(void);
 static void VBlankCB_UpdateClockGraphics(void);
 static bool8 VerifySectorWipe(u16 sector);
-static bool8 WipeSector(u16 sector);
 static bool8 WipeSectors(u32 sectorBits);
 
 void DoSaveFailedScreen(u8 saveType)
@@ -158,8 +157,8 @@ static void CB2_WipeSave(void)
     sClockInfo[CLOCK_RUNNING] = TRUE;
 
 #if (DEBUG && !(ENGLISH && REVISION == 0))
-	if (gDebugForceFlashError != FALSE)
-		gDamagedSaveSectors = 1;
+    if (gDebugForceFlashError != FALSE)
+        gDamagedSaveSectors = 1;
 #endif
 
     while (gDamagedSaveSectors != 0 && wipeTries < 3) // while there are still attempts left, keep trying to fix the save sectors.
@@ -279,14 +278,16 @@ static bool8 VerifySectorWipe(u16 sector)
 
     ReadFlash(sector, 0, (u8 *)ptr, SECTOR_SIZE);
 
-#if (DEBUG && !(ENGLISH && REVISION == 0))  // Don't verify the sector wipe?
+#if (DEBUG && !(ENGLISH && REVISION == 0))
+    // Read the sector, but use the forced error flag instead of checking its contents.
     for (i = 0; i < SECTOR_SIZE / sizeof(u32); i++, ptr++)
-		;
+        ;
     return gDebugForceFlashError;
 #else
-	for (i = 0; i < SECTOR_SIZE / sizeof(u32); i++, ptr++)
+    for (i = 0; i < SECTOR_SIZE / sizeof(u32); i++, ptr++)
         if (*ptr)
-            return TRUE;
+            return TRUE; // Sector has nonzero data, failed
+
     return FALSE;
 #endif
 }
@@ -296,6 +297,7 @@ static bool8 WipeSector(u16 sector)
     u16 i, j;
     bool8 failed = TRUE;
 
+    // Attempt to wipe sector with an arbitrary attempt limit of 130
     for (i = 0; failed && i < 130; i++)
     {
         for (j = 0; j < SECTOR_SIZE; j++)
