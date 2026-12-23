@@ -464,7 +464,7 @@ static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite);
 static void SpriteCB_TaillowShadow_FlyIn(struct Sprite *sprite);
 static void SpriteCB_Taillow(struct Sprite *sprite);
 
-static const u16 sWheel_Pal[] = INCGFX_U16("graphics/roulette/wheel.pal", ".gbapal");
+static const u16 sWheel_Pal[] = INCGFX_U16("graphics/roulette/wheel.pal", ".gbapal"); // also palette for grid
 static const u32 sGrid_Tilemap[] = INCGFX_U32("graphics/roulette/grid.bin", ".lz");
 static const u32 sWheel_Tilemap[] = INCGFX_U32("graphics/roulette/wheel.bin", ".lz");
 
@@ -2654,70 +2654,22 @@ static const u32 sCursor_Gfx[] = INCGFX_U32("graphics/roulette/cursor.png", ".4b
 
 static const struct SpritePalette sSpritePalettes[] =
 {
-    {
-        .data = gShadow_Pal,
-        .tag = PALTAG_SHADOW,
-    },
-    {
-        .data = gBall_Pal,
-        .tag = PALTAG_BALL,
-    },
-    {
-        .data = gBallCounter_Pal,
-        .tag = PALTAG_BALL_COUNTER,
-    },
-    {
-        .data = gCursor_Pal,
-        .tag = PALTAG_CURSOR,
-    },
-    {
-        .data = gCredit_Pal,
-        .tag = PALTAG_INTERFACE,
-    },
-    {
-        .data = gShroomish_Pal,
-        .tag = PALTAG_SHROOMISH,
-    },
-    {
-        .data = gTaillow_Pal,
-        .tag = PALTAG_TAILLOW,
-    },
-    {
-        .data = gGridIcons_Pal,
-        .tag = PALTAG_GRID_ICONS,
-    },
-    {
-        .data = gWynaut_Pal,
-        .tag = PALTAG_WYNAUT,
-    },
-    {
-        .data = gAzurill_Pal,
-        .tag = PALTAG_AZURILL,
-    },
-    {
-        .data = gSkitty_Pal,
-        .tag = PALTAG_SKITTY,
-    },
-    {
-        .data = gMakuhita_Pal,
-        .tag = PALTAG_MAKUHITA,
-    },
-    {
-        .data = gRouletteExtra1_Pal,
-        .tag = PALTAG_EXTRA_1,
-    },
-    {
-        .data = gRouletteExtra2_Pal,
-        .tag = PALTAG_EXTRA_2,
-    },
-    {
-        .data = gRouletteExtra3_Pal,
-        .tag = PALTAG_EXTRA_3,
-    },
-    {
-        .data = gRouletteExtra4_Pal,
-        .tag = PALTAG_EXTRA_4,
-    },
+    { .data = gShadow_Pal,      .tag = PALTAG_SHADOW },
+    { .data = gBall_Pal,        .tag = PALTAG_BALL },
+    { .data = gBallCounter_Pal, .tag = PALTAG_BALL_COUNTER },
+    { .data = gCursor_Pal,      .tag = PALTAG_CURSOR },
+    { .data = gCredit_Pal,      .tag = PALTAG_INTERFACE },
+    { .data = gShroomish_Pal,   .tag = PALTAG_SHROOMISH },
+    { .data = gTaillow_Pal,     .tag = PALTAG_TAILLOW },
+    { .data = gGridIcons_Pal,   .tag = PALTAG_GRID_ICONS },
+    { .data = gWynaut_Pal,      .tag = PALTAG_WYNAUT },
+    { .data = gAzurill_Pal,     .tag = PALTAG_AZURILL },
+    { .data = gSkitty_Pal,      .tag = PALTAG_SKITTY },
+    { .data = gMakuhita_Pal,    .tag = PALTAG_MAKUHITA },
+    { .data = gRouletteExtra1_Pal, .tag = PALTAG_EXTRA_1 },
+    { .data = gRouletteExtra2_Pal, .tag = PALTAG_EXTRA_2 },
+    { .data = gRouletteExtra3_Pal, .tag = PALTAG_EXTRA_3 },
+    { .data = gRouletteExtra4_Pal, .tag = PALTAG_EXTRA_4 },
     {}
 };
 
