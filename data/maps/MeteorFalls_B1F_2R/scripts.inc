@@ -1,2 +1,3 @@
-MeteorFalls_B1F_2R_MapScripts:: @ 815C744
+MeteorFalls_B1F_2R_MapScripts::
 	.byte 0
+

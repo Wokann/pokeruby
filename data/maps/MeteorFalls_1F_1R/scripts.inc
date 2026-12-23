@@ -1,12 +1,12 @@
-MeteorFalls_1F_1R_MapScripts:: @ 815C490
+MeteorFalls_1F_1R_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MeteorFalls_1F_1R_OnTransition
 	.byte 0
 
-MeteorFalls_1F_1R_OnTransition:: @ 815C496
+MeteorFalls_1F_1R_OnTransition::
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-MeteorFalls_1F_1R_EventScript_EvilTeamStealsMeteoriteScene:: @ 815C49C
+MeteorFalls_1F_1R_EventScript_EvilTeamStealsMeteoriteScene::
 	lockall
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	delay 30
@@ -74,26 +74,12 @@ MeteorFalls_1F_1R_EventScript_EvilTeamStealsMeteoriteScene:: @ 815C49C
 	releaseall
 	end
 
-MeteorFalls_1F_1R_Movement_EvilGruntApproachPlayer:: @ 815C5EE
+MeteorFalls_1F_1R_Movement_EvilGruntApproachPlayer:
 	walk_right
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_EvilGrunt1Exit:: @ 815C5F1
-	walk_fast_up
-	walk_fast_up
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	step_end
-
-MeteorFalls_1F_1R_Movement_EvilGrunt2Exit:: @ 815C5FC
-	walk_fast_up
+MeteorFalls_1F_1R_Movement_EvilGrunt1Exit:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_right
@@ -106,7 +92,21 @@ MeteorFalls_1F_1R_Movement_EvilGrunt2Exit:: @ 815C5FC
 	walk_fast_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodLeaderArrive:: @ 815C608
+MeteorFalls_1F_1R_Movement_EvilGrunt2Exit:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+MeteorFalls_1F_1R_Movement_GoodLeaderArrive:
 	walk_right
 	walk_right
 	walk_right
@@ -115,7 +115,7 @@ MeteorFalls_1F_1R_Movement_GoodLeaderArrive:: @ 815C608
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodGrunt1Arrive:: @ 815C60F
+MeteorFalls_1F_1R_Movement_GoodGrunt1Arrive:
 	delay_16
 	delay_16
 	walk_right
@@ -125,7 +125,7 @@ MeteorFalls_1F_1R_Movement_GoodGrunt1Arrive:: @ 815C60F
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodGrunt2Arrive:: @ 815C617
+MeteorFalls_1F_1R_Movement_GoodGrunt2Arrive:
 	delay_16
 	delay_16
 	walk_right
@@ -135,7 +135,7 @@ MeteorFalls_1F_1R_Movement_GoodGrunt2Arrive:: @ 815C617
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodLeaderExit:: @ 815C61F
+MeteorFalls_1F_1R_Movement_GoodLeaderExit:
 	walk_right
 	walk_right
 	walk_right
@@ -146,7 +146,7 @@ MeteorFalls_1F_1R_Movement_GoodLeaderExit:: @ 815C61F
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodLeaderApproachPlayer:: @ 815C628
+MeteorFalls_1F_1R_Movement_GoodLeaderApproachPlayer:
 	walk_right
 	walk_right
 	walk_up
@@ -154,7 +154,7 @@ MeteorFalls_1F_1R_Movement_GoodLeaderApproachPlayer:: @ 815C628
 	walk_in_place_faster_left
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodGrunt1Exit:: @ 815C62E
+MeteorFalls_1F_1R_Movement_GoodGrunt1Exit:
 	walk_up
 	walk_up
 	walk_right
@@ -167,14 +167,14 @@ MeteorFalls_1F_1R_Movement_GoodGrunt1Exit:: @ 815C62E
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodGrunt1ApproachGoodLeader:: @ 815C639
+MeteorFalls_1F_1R_Movement_GoodGrunt1ApproachGoodLeader:
 	walk_right
 	walk_right
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodGrunt2Exit:: @ 815C63E
+MeteorFalls_1F_1R_Movement_GoodGrunt2Exit:
 	walk_up
 	walk_up
 	walk_up
@@ -188,14 +188,14 @@ MeteorFalls_1F_1R_Movement_GoodGrunt2Exit:: @ 815C63E
 	walk_right
 	step_end
 
-MeteorFalls_1F_1R_Movement_GoodGrunt2ApproachGoodLeader:: @ 815C64A
+MeteorFalls_1F_1R_Movement_GoodGrunt2ApproachGoodLeader:
 	walk_right
 	walk_right
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-MeteorFalls_1F_1R_Movement_PushPlayerOutOfWay:: @ 815C64F
+MeteorFalls_1F_1R_Movement_PushPlayerOutOfWay:
 	walk_in_place_faster_down
 	delay_4
 	walk_in_place_faster_right
@@ -204,7 +204,7 @@ MeteorFalls_1F_1R_Movement_PushPlayerOutOfWay:: @ 815C64F
 	unlock_facing_direction
 	step_end
 
-MeteorFalls_1F_1R_EventScript_ProfCozmo:: @ 815C656
+MeteorFalls_1F_1R_EventScript_ProfCozmo::
 	lock
 	faceplayer
 	goto_if_set FLAG_MET_PROF_COZMO, MeteorFalls_1F_1R_EventScript_MetCozmo
@@ -213,7 +213,7 @@ MeteorFalls_1F_1R_EventScript_ProfCozmo:: @ 815C656
 	release
 	end
 
-MeteorFalls_1F_1R_EventScript_MetCozmo:: @ 815C66E
+MeteorFalls_1F_1R_EventScript_MetCozmo::
 	msgbox MeteorFalls_1F_1R_Text_WhatsEvilTeamDoingAtMtChimney, MSGBOX_DEFAULT
 	release
 	end

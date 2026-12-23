@@ -1,19 +1,19 @@
-MeteorFalls_1F_1R_Text_WithThisMeteorite::
+MeteorFalls_1F_1R_Text_WithThisMeteorite:
 	.string "Eheheh!\p"
 	.string "Con questo METEORITE, il MONTE CAMINO...$"
 
-MeteorFalls_1F_1R_Text_DontExpectMercyFromEvilTeam::
+MeteorFalls_1F_1R_Text_DontExpectMercyFromEvilTeam:
 	.string "Eh?\p"
 	.string "Non so chi tu sia, ma se metti i bastoni\n"
 	.string "tra le ruote al TEAM {EVIL_TEAM}, non ti\l"
 	.string "aspettare alcuna misericordia!$"
 
-MeteorFalls_1F_1R_Text_HoldItRightThereEvilTeam::
+MeteorFalls_1F_1R_Text_HoldItRightThereEvilTeam:
 	.string "Un attimo, TEAM {EVIL_TEAM}!\p"
 	.string "Noi, TEAM {GOOD_TEAM}, non vi permetteremo\n"
 	.string "di farla franca con i vostri misfatti!$"
 
-MeteorFalls_1F_1R_Text_BeSeeingYouGoodTeam::
+MeteorFalls_1F_1R_Text_BeSeeingYouGoodTeam:
 	.string "Eheheh!\n"
 	.string "Ci è venuto a far visita il TEAM {GOOD_TEAM}!\p"
 	.string "Non mi voglio scomodare per liquidarvi\n"
@@ -54,22 +54,22 @@ MeteorFalls_1F_1R_Text_ArchieIntroducesTeamAqua::
 	.string "Noi del TEAM IDRO amiamo il mare!\n"
 	.string "Il TEAM MAGMA è il nostro nemico giurato!$"
 
-MeteorFalls_1F_1R_Text_BossWeShouldChaseEvilTeam::
+MeteorFalls_1F_1R_Text_BossWeShouldChaseEvilTeam:
 	.string "{GOOD_LEADER}, dobbiamo stare alle costole\n"
 	.string "del TEAM {EVIL_TEAM}...$"
 
-MeteorFalls_1F_1R_Text_GoodLeaderYesNoTellingWhatEvilTeamWillDo::
+MeteorFalls_1F_1R_Text_GoodLeaderYesNoTellingWhatEvilTeamWillDo:
 	.string "{GOOD_LEADER}: Sì, sì, dobbiamo sbrigarci!\n"
 	.string "Non abbiamo un minuto da perdere.\p"
 	.string "Chissà cosa combinerà il TEAM {EVIL_TEAM}\n"
 	.string "sul MONTE CAMINO!$"
 
-MeteorFalls_1F_1R_Text_GoodLeaderFarewell::
+MeteorFalls_1F_1R_Text_GoodLeaderFarewell:
 	.string "{GOOD_LEADER}: {PLAYER}{KUN}, anche tu dovresti\n"
 	.string "tenere sott'occhio il TEAM {EVIL_TEAM}.\p"
 	.string "Addio!$"
 
-MeteorFalls_1F_1R_Text_MeetProfCozmo::
+MeteorFalls_1F_1R_Text_MeetProfCozmo:
 	.string "Sono un PROFESSORE...\n"
 	.string "Mi chiamo COSMI...\p"
 	.string "Di solito studio METEORITI\n"
@@ -86,7 +86,7 @@ MeteorFalls_1F_1R_Text_MeetProfCozmo::
 	.string "ma che cosa ci farà con quel METEORITE\n"
 	.string "sul MONTE CAMINO?$"
 
-MeteorFalls_1F_1R_Text_WhatsEvilTeamDoingAtMtChimney::
+MeteorFalls_1F_1R_Text_WhatsEvilTeamDoingAtMtChimney:
 	.string "PROF. COSMI: Quel TEAM {EVIL_TEAM}...\p"
 	.string "ma che cosa ci farà con quel\n"
 	.string "METEORITE sul MONTE CAMINO?$"
