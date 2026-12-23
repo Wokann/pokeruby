@@ -173,7 +173,8 @@ static const struct YesNoFuncTable sDeleteRegistryYesNoFuncs =
     .noFunc = DeleteRegistry_No,
 };
 
-static const u8 sSecretBaseOwnerGfxIds[] = {
+static const u8 sSecretBaseOwnerGfxIds[10] =
+{
     // Male
     OBJ_EVENT_GFX_YOUNGSTER,
     OBJ_EVENT_GFX_BUG_CATCHER,
@@ -187,7 +188,6 @@ static const u8 sSecretBaseOwnerGfxIds[] = {
     OBJ_EVENT_GFX_PICNICKER,
     OBJ_EVENT_GFX_WOMAN_5,
 };
-
 
 static void ClearSecretBase(struct SecretBase *secretBase)
 {
