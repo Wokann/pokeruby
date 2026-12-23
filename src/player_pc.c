@@ -179,13 +179,13 @@ static const struct MenuAction sItemStorage_MenuActions[] =
     [MENU_EXIT]     = { gText_Exit,         {ItemStorage_Exit} }
 };
 
-static const struct YesNoFuncTable ItemTossYesNoFuncs = // ItemTossYesNoFuncs
+static const struct YesNoFuncTable ItemTossYesNoFuncs =
 {
     ItemStorage_TossItemYes,
     ItemStorage_TossItemNo
 };
 
-static const struct YesNoFuncTable ResumeFromWithdrawYesNoFuncList = // ResumeFromWithdrawYesNoFuncList
+static const struct YesNoFuncTable sMailboxMoveToBagYesNoFuncs =
 {
     Mailbox_DoMailMoveToBag,
     Mailbox_CancelMoveToBag
@@ -737,7 +737,7 @@ static void ItemStorage_DoItemToss(u8 taskId)
         ConvertIntToDecimalStringN(gStringVar2, tQuantity, STR_CONV_MODE_LEFT_ALIGN, 3);
         ItemStorage_PrintItemPcResponse(MSG_OKAY_TO_THROW_AWAY);
         DisplayYesNoMenu(7, 6, 1);
-        DoYesNoFuncWithChoice(taskId, (struct YesNoFuncTable *)&ItemTossYesNoFuncs);
+        DoYesNoFuncWithChoice(taskId, &ItemTossYesNoFuncs);
     }
     else
     {
@@ -1270,14 +1270,14 @@ static void Mailbox_MoveToBag(u8 taskId)
 {
     Menu_DestroyCursor();
     StringCopy(gStringVar1, gText_MoveToBag);
-    Menu_PrintText(gHighlightedMoveToBagFormatText, 1, 3); // gHighlightedMoveToBagFormatText
+    Menu_PrintText(gHighlightedMoveToBagFormatText, 1, 3);
     DisplayItemMessageOnField(taskId, gText_MessageWillBeLost, Mailbox_AskConfirmMoveToBag, 0);
 }
 
 static void Mailbox_AskConfirmMoveToBag(u8 taskId)
 {
     DisplayYesNoMenu(0x14, 0x8, 0x1);
-    DoYesNoFuncWithChoice(taskId, (struct YesNoFuncTable *)&ResumeFromWithdrawYesNoFuncList);
+    DoYesNoFuncWithChoice(taskId, &sMailboxMoveToBagYesNoFuncs);
 }
 
 static void Mailbox_DoMailMoveToBag(u8 taskId)
