@@ -1,2 +1,2 @@
-SkyPillar_Outside_MapScripts:: @ 815F2C7
+SkyPillar_Outside_MapScripts::
 	.byte 0

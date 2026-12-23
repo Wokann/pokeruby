@@ -1,16 +1,16 @@
-SkyPillar_Top_MapScripts:: @ 815F302
+SkyPillar_Top_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SkyPillar_Top_OnResume
 	.byte 0
 
-SkyPillar_Top_OnResume:: @ 815F308
+SkyPillar_Top_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SkyPillar_Top_EventScript_RemoveRayquaza
 	end
 
-SkyPillar_Top_EventScript_RemoveRayquaza:: @ 815F312
+SkyPillar_Top_EventScript_RemoveRayquaza::
 	removeobject VAR_LAST_TALKED
 	return
 
-SkyPillar_Top_EventScript_Rayquaza:: @ 815F316
+SkyPillar_Top_EventScript_Rayquaza::
 	lock
 	faceplayer
 	setwildbattle SPECIES_RAYQUAZA, 70, ITEM_NONE

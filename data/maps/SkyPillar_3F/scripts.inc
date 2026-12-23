@@ -1,2 +1,2 @@
-SkyPillar_3F_MapScripts:: @ 815F2E4
+SkyPillar_3F_MapScripts::
 	.byte 0
