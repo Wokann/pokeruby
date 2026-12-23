@@ -3116,6 +3116,7 @@ bool8 IsMoveHm(u16 move)
 #define tMaxHP   data[10]
 #define tStartHP data[11]
 #define tHPToAdd data[12]
+#define tShowReviveMsg data[14]
 
 s16 UpdatePartyMenuHpBarAnimation(u8 taskId, struct PartyMenuHpBarInfo *barInfo, s8 hpChangeDirection)
 {
@@ -3156,7 +3157,7 @@ void Task_AnimatePartyMenuHpRestore(u8 taskId)
         gBattleMoveDamage = -hp;
         GetMonNickname(gPartyMenu.pokemon, gStringVar1);
         ConvertIntToDecimalStringN(gStringVar2, hp, STR_CONV_MODE_LEFT_ALIGN, 3);
-        if (gTasks[taskId].data[14] == 0)
+        if (gTasks[taskId].tShowReviveMsg == FALSE)
             StringExpandPlaceholders(gStringVar4, gText_PkmnHPRestoredByVar2);
         else
             StringExpandPlaceholders(gStringVar4, gText_PkmnRegainhedHealth);
@@ -3382,9 +3383,9 @@ void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task)
             gTasks[itemEffectTaskId].tHPToAdd = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - gTasks[itemEffectTaskId].tStartHP;
             gPartyMenu.hpBarAnimationState = -32768;
             if (gTasks[itemEffectTaskId].tStartHP == 0)
-                gTasks[itemEffectTaskId].data[14] = 1;
+                gTasks[itemEffectTaskId].tShowReviveMsg = TRUE;
             else
-                gTasks[itemEffectTaskId].data[14] = 0;
+                gTasks[itemEffectTaskId].tShowReviveMsg = FALSE;
             gPartyMenu.afterHpAnimationCallback = gPartyMenu.followupCallback;
             gTasks[itemEffectTaskId].func = Task_AnimatePartyMenuHpRestore;
             ePartyMenu2.pmPartyMenuHpBarValue = gTasks[itemEffectTaskId].tStartHP;
@@ -3456,7 +3457,7 @@ static void UseSacredAsh(u8 taskId)
             DrawPartyMenuMonBackgroundAt(&sPartyMenuMonBackgroundCoords[IsDoubleBattle() * (PARTY_SIZE * 2) + gPartyMenu.primarySelectedMonIndex * 2], 9);
             ePartyMenu2.backgroundRedrawState = 2;
             tHPToAdd = GetMonData(gPartyMenu.pokemon, MON_DATA_HP) - tStartHP;
-            data[14] = 1;
+            tShowReviveMsg = TRUE;
             ePartyMenu2.pmSacredAshRestoreInProgress = 1;
             ePartyMenu2.pmSacredAshHadEffect = TRUE;
             ePartyMenu2.pmPartyMenuHpBarValue = tStartHP;
@@ -3504,6 +3505,7 @@ static void Task_SacredAshLoop(u8 taskId)
 #undef tMaxHP
 #undef tStartHP
 #undef tHPToAdd
+#undef tShowReviveMsg
 
 static void ShowMoveSelectWindow(u8 partyMonIndex)
 {
@@ -3546,6 +3548,8 @@ static void Task_HandleWhichMoveInput(u8 taskId)
     }
 }
 
+#define tMoveSlot data[11]
+
 void ItemUseCB_PPRecovery(u8 taskId, u16 itemId, TaskFunc task)
 {
     const u8 *itemEffect;
@@ -3560,7 +3564,7 @@ void ItemUseCB_PPRecovery(u8 taskId, u16 itemId, TaskFunc task)
     SetPartyMenuItemUseContext(taskId, itemId, task);
     if (!(itemEffect[4] & ITEM4_HEAL_PP_ONE))
     {
-        gTasks[taskId2].data[11] = 0;
+        gTasks[taskId2].tMoveSlot = 0;
         TryUsePPItem(taskId2);
     }
     else
@@ -3578,7 +3582,7 @@ static void SetSelectedMoveForPPItem(u8 taskId)
     Menu_DestroyCursor();
     Menu_EraseWindowRect(19, 10, DISPLAY_TILE_WIDTH - 1, DISPLAY_TILE_HEIGHT - 1);
     PartyMenuEraseMsgBoxAndFrame();
-    gTasks[taskId].data[11] = Menu_GetCursorPos();
+    gTasks[taskId].tMoveSlot = Menu_GetCursorPos();
     TryUsePPItem(taskId);
 }
 
@@ -3598,7 +3602,7 @@ static void TryUsePPItem(u8 taskId)
 {
     u16 move = MOVE_NONE;
 
-    if (ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, gPartyMenu.secondarySelectedIndex, gTasks[taskId].data[11]))
+    if (ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, gPartyMenu.secondarySelectedIndex, gTasks[taskId].tMoveSlot))
     {
         gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
         PlaySE(SE_SELECT);
@@ -3609,13 +3613,15 @@ static void TryUsePPItem(u8 taskId)
         gPartyMenuActionResult = PARTY_MENU_RESULT_SUCCESS;
         PlaySE(SE_USE_ITEM);
         RemoveBagItem(gPartyMenu.secondarySelectedIndex, 1);
-        move = GetMonData(gPartyMenu.pokemon, MON_DATA_MOVE1 + gTasks[taskId].data[11]);
+        move = GetMonData(gPartyMenu.pokemon, MON_DATA_MOVE1 + gTasks[taskId].tMoveSlot);
         StringCopy(gStringVar1, gMoveNames[move]);
         GetMedicineItemEffectMessage(gPartyMenu.secondarySelectedIndex);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
     }
     gTasks[taskId].func = Task_WaitForPartyMenuMessage;
 }
+
+#undef tMoveSlot
 
 void ItemUseCB_PPUp(u8 taskId, u16 itemId, TaskFunc task)
 {
