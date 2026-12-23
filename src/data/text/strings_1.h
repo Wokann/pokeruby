@@ -71,8 +71,9 @@ const u8 gSystemText_NewPara[] = _("\p");
 
 const u8 gText_5MarksPokemon[] = _("            ????? POKéMON");
 const u8 gText_UnkHeight[] = _("{CLEAR_TO 0x0C}??'??”");
-const u8 gText_UnkWeight[] = _("????.? lbs.$"); // extra terminator?
-const u8 gText_CryOf[] = _("{CLEAR_TO 2}CRY OF$"); // extra terminator?
+// Both strings end in two EOS bytes: the explicit '$' and the one added by _().
+const u8 gText_UnkWeight[] = _("????.? lbs.$");
+const u8 gText_CryOf[] = _("{CLEAR_TO 2}CRY OF$");
 const u8 gText_SizeComparedTo[] = _("SIZE COMPARED TO ");
 const u8 gText_PokedexRegistration[] = _("POKéDEX registration completed.");
 const u8 gText_SearchingPleaseWait[] = _("Searching...\nPlease wait.");
