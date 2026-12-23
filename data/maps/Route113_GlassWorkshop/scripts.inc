@@ -1,4 +1,4 @@
-Route113_GlassWorkshop_MapScripts:: @ 816354A
+Route113_GlassWorkshop_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route113_GlassWorkshop_OnTransition
 	.byte 0
 
@@ -11,16 +11,16 @@ Route113_GlassWorkshop_MapScripts:: @ 816354A
 	.set PRETTY_DESK_PRICE,  8000
 	.set LOWEST_ASH_PRICE,   BLUE_FLUTE_PRICE
 
-Route113_GlassWorkshop_OnTransition:: @ 8163550
+Route113_GlassWorkshop_OnTransition:
 	setflag FLAG_LANDMARK_GLASS_WORKSHOP
 	call_if_eq VAR_GLASS_WORKSHOP_STATE, 1, Route113_GlassWorkshop_EventScript_ReenterWorkshopAfterSootSack
 	end
 
-Route113_GlassWorkshop_EventScript_ReenterWorkshopAfterSootSack:: @ 816355F
+Route113_GlassWorkshop_EventScript_ReenterWorkshopAfterSootSack::
 	setvar VAR_GLASS_WORKSHOP_STATE, 2
 	return
 
-Route113_GlassWorkshop_EventScript_GlassWorker:: @ 8163565
+Route113_GlassWorkshop_EventScript_GlassWorker::
 	lock
 	faceplayer
 	goto_if_ge VAR_GLASS_WORKSHOP_STATE, 10, Route113_GlassWorkshop_EventScript_GiveItemAfterNoRoom
@@ -33,13 +33,13 @@ Route113_GlassWorkshop_EventScript_GlassWorker:: @ 8163565
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_ExplainSootSack:: @ 81635AB
+Route113_GlassWorkshop_EventScript_ExplainSootSack::
 	msgbox Route113_GlassWorkshop_Text_ExplainSootSack, MSGBOX_DEFAULT
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_CheckCollectedAsh:: @ 81635B5
-	checkitem ITEM_SOOT_SACK, 1
+Route113_GlassWorkshop_EventScript_CheckCollectedAsh::
+	checkitem ITEM_SOOT_SACK
 	goto_if_eq VAR_RESULT, FALSE, Route113_GlassWorkshop_EventScript_SootSackNotInBag
 	msgbox Route113_GlassWorkshop_Text_LetsSeeCollectedAshes, MSGBOX_DEFAULT
 	goto_if_lt VAR_ASH_GATHER_COUNT, LOWEST_ASH_PRICE, Route113_GlassWorkshop_EventScript_NotEnoughAsh
@@ -48,12 +48,12 @@ Route113_GlassWorkshop_EventScript_CheckCollectedAsh:: @ 81635B5
 	goto Route113_GlassWorkshop_EventScript_ChooseGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_SootSackNotInBag:: @ 81635E4
+Route113_GlassWorkshop_EventScript_SootSackNotInBag::
 	msgbox Route113_GlassWorkshop_Text_HaventGotYourSootSack, MSGBOX_DEFAULT
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_ChooseGlassItem:: @ 81635EE
+Route113_GlassWorkshop_EventScript_ChooseGlassItem::
 	setvar VAR_0x8009, 0
 	special ShowGlassWorkshopMenu
 	waitstate
@@ -69,7 +69,7 @@ Route113_GlassWorkshop_EventScript_ChooseGlassItem:: @ 81635EE
 	case MULTI_B_PRESSED, Route113_GlassWorkshop_EventScript_CancelGlassItemSelect
 	end
 
-Route113_GlassWorkshop_EventScript_BlueFlute:: @ 8163660
+Route113_GlassWorkshop_EventScript_BlueFlute::
 	setvar VAR_0x8008, ITEM_BLUE_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	setvar VAR_0x800A, BLUE_FLUTE_PRICE
@@ -81,7 +81,7 @@ Route113_GlassWorkshop_EventScript_BlueFlute:: @ 8163660
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_YellowFlute:: @ 816369C
+Route113_GlassWorkshop_EventScript_YellowFlute::
 	setvar VAR_0x8008, ITEM_YELLOW_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	setvar VAR_0x800A, YELLOW_FLUTE_PRICE
@@ -93,7 +93,7 @@ Route113_GlassWorkshop_EventScript_YellowFlute:: @ 816369C
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_RedFlute:: @ 81636D8
+Route113_GlassWorkshop_EventScript_RedFlute::
 	setvar VAR_0x8008, ITEM_RED_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	setvar VAR_0x800A, RED_FLUTE_PRICE
@@ -105,7 +105,7 @@ Route113_GlassWorkshop_EventScript_RedFlute:: @ 81636D8
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_WhiteFlute:: @ 8163714
+Route113_GlassWorkshop_EventScript_WhiteFlute::
 	setvar VAR_0x8008, ITEM_WHITE_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	setvar VAR_0x800A, WHITE_FLUTE_PRICE
@@ -117,7 +117,7 @@ Route113_GlassWorkshop_EventScript_WhiteFlute:: @ 8163714
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_BlackFlute:: @ 8163750
+Route113_GlassWorkshop_EventScript_BlackFlute::
 	setvar VAR_0x8008, ITEM_BLACK_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	setvar VAR_0x800A, BLACK_FLUTE_PRICE
@@ -129,7 +129,7 @@ Route113_GlassWorkshop_EventScript_BlackFlute:: @ 8163750
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_PrettyChair:: @ 816378C
+Route113_GlassWorkshop_EventScript_PrettyChair::
 	setvar VAR_0x8009, 1
 	setvar VAR_0x8008, DECOR_PRETTY_CHAIR
 	bufferdecorationname STR_VAR_1, VAR_0x8008
@@ -142,7 +142,7 @@ Route113_GlassWorkshop_EventScript_PrettyChair:: @ 816378C
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_PrettyDesk:: @ 81637CD
+Route113_GlassWorkshop_EventScript_PrettyDesk::
 	setvar VAR_0x8009, 1
 	setvar VAR_0x8008, DECOR_PRETTY_DESK
 	bufferdecorationname STR_VAR_1, VAR_0x8008
@@ -155,12 +155,12 @@ Route113_GlassWorkshop_EventScript_PrettyDesk:: @ 81637CD
 	goto Route113_GlassWorkshop_EventScript_MakeGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_CancelGlassItemSelect:: @ 816380E
+Route113_GlassWorkshop_EventScript_CancelGlassItemSelect::
 	msgbox Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything, MSGBOX_DEFAULT
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_NotEnoughAsh:: @ 8163818
+Route113_GlassWorkshop_EventScript_NotEnoughAsh::
 	setvar VAR_0x800A, LOWEST_ASH_PRICE
 	subvar VAR_0x800A, VAR_ASH_GATHER_COUNT
 	buffernumberstring STR_VAR_1, VAR_0x800A
@@ -168,7 +168,7 @@ Route113_GlassWorkshop_EventScript_NotEnoughAsh:: @ 8163818
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_NotEnoughAshForItem:: @ 8163830
+Route113_GlassWorkshop_EventScript_NotEnoughAshForItem::
 	subvar VAR_0x800A, VAR_ASH_GATHER_COUNT
 	buffernumberstring STR_VAR_2, VAR_0x800A
 	message Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem
@@ -176,13 +176,13 @@ Route113_GlassWorkshop_EventScript_NotEnoughAshForItem:: @ 8163830
 	goto Route113_GlassWorkshop_EventScript_ChooseGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_ChooseDifferentItem:: @ 8163845
+Route113_GlassWorkshop_EventScript_ChooseDifferentItem::
 	message Route113_GlassWorkshop_Text_WhichWouldYouLike
 	waitmessage
 	goto Route113_GlassWorkshop_EventScript_ChooseGlassItem
 	end
 
-Route113_GlassWorkshop_EventScript_MakeGlassItem:: @ 8163851
+Route113_GlassWorkshop_EventScript_MakeGlassItem::
 	msgbox Route113_GlassWorkshop_Text_IllMakeItemForYou, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -196,29 +196,29 @@ Route113_GlassWorkshop_EventScript_MakeGlassItem:: @ 8163851
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_GiveGlassFlute:: @ 8163889
+Route113_GlassWorkshop_EventScript_GiveGlassFlute::
 	giveitem VAR_0x8008
 	goto_if_eq VAR_RESULT, FALSE, Route113_GlassWorkshop_EventScript_NoRoomForFlute
 	return
 
-Route113_GlassWorkshop_EventScript_GiveGlassDecor:: @ 81638A1
+Route113_GlassWorkshop_EventScript_GiveGlassDecor::
 	givedecoration VAR_0x8008
 	goto_if_eq VAR_RESULT, FALSE, Route113_GlassWorkshop_EventScript_NoRoomForDecor
 	return
 
-Route113_GlassWorkshop_EventScript_NoRoomForFlute:: @ 81638B4
+Route113_GlassWorkshop_EventScript_NoRoomForFlute::
 	call Common_EventScript_BagIsFull
 	msgbox Route113_GlassWorkshop_Text_NoRoomInBag, MSGBOX_DEFAULT
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_NoRoomForDecor:: @ 81638C3
+Route113_GlassWorkshop_EventScript_NoRoomForDecor::
 	call Common_EventScript_NoRoomForDecor
 	msgbox Route113_GlassWorkshop_Text_NoRoomInPC, MSGBOX_DEFAULT
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_GiveItemAfterNoRoom:: @ 81638D2
+Route113_GlassWorkshop_EventScript_GiveItemAfterNoRoom::
 	switch VAR_GLASS_WORKSHOP_STATE
 	case 10, Route113_GlassWorkshop_EventScript_GiveBlueFlute
 	case 11, Route113_GlassWorkshop_EventScript_GiveYellowFlute
@@ -229,56 +229,56 @@ Route113_GlassWorkshop_EventScript_GiveItemAfterNoRoom:: @ 81638D2
 	case 16, Route113_GlassWorkshop_EventScript_GivePrettyDesk
 	end
 
-Route113_GlassWorkshop_EventScript_GiveBlueFlute:: @ 8163925
+Route113_GlassWorkshop_EventScript_GiveBlueFlute::
 	setvar VAR_0x8009, 0
 	setvar VAR_0x8008, ITEM_BLUE_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_GiveYellowFlute:: @ 8163939
+Route113_GlassWorkshop_EventScript_GiveYellowFlute::
 	setvar VAR_0x8009, 0
 	setvar VAR_0x8008, ITEM_YELLOW_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_GiveRedFlute:: @ 816394D
+Route113_GlassWorkshop_EventScript_GiveRedFlute::
 	setvar VAR_0x8009, 0
 	setvar VAR_0x8008, ITEM_RED_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_GiveWhiteFlute:: @ 8163961
+Route113_GlassWorkshop_EventScript_GiveWhiteFlute::
 	setvar VAR_0x8009, 0
 	setvar VAR_0x8008, ITEM_WHITE_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_GiveBlackFlute:: @ 8163975
+Route113_GlassWorkshop_EventScript_GiveBlackFlute::
 	setvar VAR_0x8009, 0
 	setvar VAR_0x8008, ITEM_BLACK_FLUTE
 	bufferitemname STR_VAR_1, VAR_0x8008
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_GivePrettyChair:: @ 8163989
+Route113_GlassWorkshop_EventScript_GivePrettyChair::
 	setvar VAR_0x8009, 1
 	setvar VAR_0x8008, DECOR_PRETTY_CHAIR
 	bufferdecorationname STR_VAR_1, DECOR_PRETTY_CHAIR
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_GivePrettyDesk:: @ 816399D
+Route113_GlassWorkshop_EventScript_GivePrettyDesk::
 	setvar VAR_0x8009, 1
 	setvar VAR_0x8008, DECOR_PRETTY_DESK
 	bufferdecorationname STR_VAR_1, DECOR_PRETTY_DESK
 	goto Route113_GlassWorkshop_EventScript_TryGiveItemAgain
 	end
 
-Route113_GlassWorkshop_EventScript_TryGiveItemAgain:: @ 81639B1
+Route113_GlassWorkshop_EventScript_TryGiveItemAgain::
 	msgbox Route113_GlassWorkshop_Text_IveFinishedGlassItem, MSGBOX_DEFAULT
 	call_if_eq VAR_0x8009, 0, Route113_GlassWorkshop_EventScript_GiveGlassFlute
 	call_if_eq VAR_0x8009, 1, Route113_GlassWorkshop_EventScript_GiveGlassDecor
@@ -286,6 +286,6 @@ Route113_GlassWorkshop_EventScript_TryGiveItemAgain:: @ 81639B1
 	release
 	end
 
-Route113_GlassWorkshop_EventScript_NinjaBoy:: @ 81639D6
+Route113_GlassWorkshop_EventScript_NinjaBoy::
 	msgbox Route113_GlassWorkshop_Text_FunToBlowGlassFlute, MSGBOX_NPC
 	end
