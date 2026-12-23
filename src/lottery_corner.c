@@ -138,12 +138,15 @@ static u8 GetMatchingDigits(u16 winNumber, u16 otId)
             matchingDigits++;
         }
         else
+        {
             break;
+        }
     }
     return matchingDigits;
 }
 
-// lottery numbers go from 0 to 99999, not 65535 (0xFFFF). interestingly enough, the function that calls GetLotteryNumber shifts to u16, so it cant be anything above 65535 anyway.
+// The draw is stored as a 32-bit value, but RetrieveLotteryNumber keeps only
+// the low 16 bits, so the five-digit ticket number cannot exceed 65535.
 void SetLotteryNumber(u32 lotteryNum)
 {
     u16 high = lotteryNum >> 16;
@@ -161,7 +164,8 @@ u32 GetLotteryNumber(void)
     return (high << 16) | low;
 }
 
-// interestingly, this may have been the original lottery number set function, but GF tried to change it to 32-bit later but didnt finish changing all calls as one GetLotteryNumber still shifts to u16.
+// The Taya debug menu uses this 16-bit setter. Was it the original setter
+// before the lottery number was stored in two variables?
 void SetLotteryNumber16(u16 lotteryNum)
 {
     SetLotteryNumber(lotteryNum);
