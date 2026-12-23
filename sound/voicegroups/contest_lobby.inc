@@ -127,3 +127,4 @@ voice_group contest_lobby
 	voice_directsound 60, 0, DirectSoundWaveData_unknown_10, 255, 255, 255, 127
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tr909_hand_clap, 255, 255, 255, 127
 	voice_noise_alt 60, 0, 0, 0, 1, 0, 0
+

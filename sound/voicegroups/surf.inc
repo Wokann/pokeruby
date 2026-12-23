@@ -90,3 +90,4 @@ voice_group surf
 	voice_square_2_alt 60, 0, 1, 1, 2, 6, 2
 	voice_square_1_alt 60, 0, 0, 1, 1, 2, 6, 2
 	voice_square_1_alt 60, 0, 0, 1, 0, 0, 6, 2
+

@@ -83,3 +83,4 @@ voice_group fallarbor
 	voice_square_2_alt 60, 0, 2, 0, 1, 4, 2
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_1, 0, 7, 6, 4
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_1, 0, 2, 6, 1
+

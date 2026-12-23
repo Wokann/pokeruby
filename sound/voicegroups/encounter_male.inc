@@ -82,3 +82,4 @@ voice_group encounter_male
 	voice_square_2 60, 0, 2, 0, 2, 0, 0
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_6, 0, 7, 15, 0
 	voice_square_2 60, 0, 3, 0, 4, 0, 0
+

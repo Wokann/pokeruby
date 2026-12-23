@@ -64,3 +64,4 @@ voice_group petalburg_drumset
 	voice_directsound_no_resample 72, 194, DirectSoundWaveData_sc88pro_mute_high_conga, 255, 0, 255, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound_no_resample 72, 190, DirectSoundWaveData_sc88pro_open_low_conga, 255, 0, 255, 0
+

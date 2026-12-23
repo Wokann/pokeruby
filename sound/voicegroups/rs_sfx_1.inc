@@ -127,3 +127,4 @@ voice_group rs_sfx_1
 	voice_noise_alt 60, 0, 0, 0, 2, 0, 0
 	voice_noise_alt 60, 0, 0, 0, 1, 0, 0
 	voice_noise_alt 60, 0, 0, 0, 1, 0, 1
+

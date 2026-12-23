@@ -1,5 +1,5 @@
 	.align 2
-gCryTable:: @ 8452590
+gCryTable::
 	cry Cry_Bulbasaur
 	cry Cry_Ivysaur
 	cry Cry_Venusaur
@@ -390,7 +390,7 @@ gCryTable:: @ 8452590
 	cry Cry_Chimecho
 
 	.align 2
-gCryTable_Reverse:: @ 84537C0
+gCryTable_Reverse::
 	cry_reverse Cry_Bulbasaur
 	cry_reverse Cry_Ivysaur
 	cry_reverse Cry_Venusaur

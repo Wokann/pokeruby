@@ -88,3 +88,4 @@ voice_group oceanic_museum
 	voice_square_1_alt 60, 0, 0, 3, 0, 1, 7, 0
 	voice_square_1_alt 60, 0, 0, 2, 0, 0, 7, 0
 	voice_square_1_alt 60, 0, 0, 3, 0, 0, 7, 0
+

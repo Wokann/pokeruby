@@ -85,3 +85,4 @@ voice_group vs_champion
 	voice_square_2 60, 0, 0, 0, 1, 7, 1
 	voice_square_1 60, 0, 0, 0, 0, 1, 7, 1
 	voice_square_1 60, 0, 0, 0, 0, 0, 7, 1
+

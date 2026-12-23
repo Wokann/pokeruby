@@ -127,3 +127,4 @@ voice_group mt_chimney
 	voice_noise_alt 60, 0, 0, 0, 1, 9, 4
 	voice_noise_alt 60, 0, 0, 3, 1, 10, 0
 	voice_noise_alt 60, 0, 0, 0, 2, 0, 0
+

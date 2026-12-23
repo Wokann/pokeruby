@@ -84,3 +84,4 @@ voice_group b_tower_rs
 	voice_square_1_alt 60, 0, 0, 3, 0, 1, 6, 1
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 0
 	voice_square_1_alt 60, 0, 0, 3, 0, 0, 6, 1
+

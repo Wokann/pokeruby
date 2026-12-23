@@ -1,2023 +1,2023 @@
 	.align 2
-DirectSoundWaveData_sc88pro_glockenspiel:: @ 8456330
+DirectSoundWaveData_sc88pro_glockenspiel::
 	.incbin "sound/direct_sound_samples/sc88pro_glockenspiel.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_organ2:: @ 84569D4
+DirectSoundWaveData_sc88pro_organ2::
 	.incbin "sound/direct_sound_samples/sc88pro_organ2.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_fretless_bass:: @ 84571CC
+DirectSoundWaveData_sc88pro_fretless_bass::
 	.incbin "sound/direct_sound_samples/sc88pro_fretless_bass.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_slap_bass:: @ 8457D98
+DirectSoundWaveData_sc88pro_slap_bass::
 	.incbin "sound/direct_sound_samples/sc88pro_slap_bass.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_synth_bass:: @ 8458CD0
+DirectSoundWaveData_sc88pro_synth_bass::
 	.incbin "sound/direct_sound_samples/sc88pro_synth_bass.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_timpani:: @ 8459944
+DirectSoundWaveData_sc88pro_timpani::
 	.incbin "sound/direct_sound_samples/sc88pro_timpani.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_rnd_kick:: @ 845AE14
+DirectSoundWaveData_sc88pro_rnd_kick::
 	.incbin "sound/direct_sound_samples/sc88pro_rnd_kick.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_rnd_snare:: @ 845B2B4
+DirectSoundWaveData_sc88pro_rnd_snare::
 	.incbin "sound/direct_sound_samples/sc88pro_rnd_snare.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_tr909_hand_clap:: @ 845B9A8
+DirectSoundWaveData_sc88pro_tr909_hand_clap::
 	.incbin "sound/direct_sound_samples/sc88pro_tr909_hand_clap.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_orchestra_snare:: @ 845C238
+DirectSoundWaveData_sc88pro_orchestra_snare::
 	.incbin "sound/direct_sound_samples/sc88pro_orchestra_snare.bin"
 
 	.align 2
-DirectSoundWaveData_unused_sc55_tom:: @ 845CAB0
+DirectSoundWaveData_unused_sc55_tom::
 	.incbin "sound/direct_sound_samples/unused_sc55_tom.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_close_hihat:: @ 845DAF0
+DirectSoundWaveData_unknown_close_hihat::
 	.incbin "sound/direct_sound_samples/unknown_close_hihat.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_open_hihat:: @ 845DF04
+DirectSoundWaveData_unknown_open_hihat::
 	.incbin "sound/direct_sound_samples/unknown_open_hihat.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_bell:: @ 845ED34
+DirectSoundWaveData_unknown_bell::
 	.incbin "sound/direct_sound_samples/unknown_bell.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_tambourine:: @ 845FCC8
+DirectSoundWaveData_sc88pro_tambourine::
 	.incbin "sound/direct_sound_samples/sc88pro_tambourine.bin"
 
 	.align 2
-DirectSoundWaveData_trinity_cymbal_crash:: @ 846057C
+DirectSoundWaveData_trinity_cymbal_crash::
 	.incbin "sound/direct_sound_samples/trinity_cymbal_crash.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_orchestra_cymbal_crash:: @ 8460E60
+DirectSoundWaveData_sc88pro_orchestra_cymbal_crash::
 	.incbin "sound/direct_sound_samples/sc88pro_orchestra_cymbal_crash.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_mute_high_conga:: @ 8461D8C
+DirectSoundWaveData_sc88pro_mute_high_conga::
 	.incbin "sound/direct_sound_samples/sc88pro_mute_high_conga.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_open_low_conga:: @ 84622A4
+DirectSoundWaveData_sc88pro_open_low_conga::
 	.incbin "sound/direct_sound_samples/sc88pro_open_low_conga.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_piano1_48:: @ 846286C
+DirectSoundWaveData_sc88pro_piano1_48::
 	.incbin "sound/direct_sound_samples/sc88pro_piano1_48.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_piano1_60:: @ 84637CC
+DirectSoundWaveData_sc88pro_piano1_60::
 	.incbin "sound/direct_sound_samples/sc88pro_piano1_60.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_piano1_72:: @ 8464E2C
+DirectSoundWaveData_sc88pro_piano1_72::
 	.incbin "sound/direct_sound_samples/sc88pro_piano1_72.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_piano1_84:: @ 8466388
+DirectSoundWaveData_sc88pro_piano1_84::
 	.incbin "sound/direct_sound_samples/sc88pro_piano1_84.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_string_ensemble_60:: @ 8466F14
+DirectSoundWaveData_sc88pro_string_ensemble_60::
 	.incbin "sound/direct_sound_samples/sc88pro_string_ensemble_60.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_string_ensemble_72:: @ 846A4B8
+DirectSoundWaveData_sc88pro_string_ensemble_72::
 	.incbin "sound/direct_sound_samples/sc88pro_string_ensemble_72.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_string_ensemble_84:: @ 846C7D4
+DirectSoundWaveData_sc88pro_string_ensemble_84::
 	.incbin "sound/direct_sound_samples/sc88pro_string_ensemble_84.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_trumpet_60:: @ 846FEA0
+DirectSoundWaveData_sc88pro_trumpet_60::
 	.incbin "sound/direct_sound_samples/sc88pro_trumpet_60.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_trumpet_72:: @ 84711F0
+DirectSoundWaveData_sc88pro_trumpet_72::
 	.incbin "sound/direct_sound_samples/sc88pro_trumpet_72.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_trumpet_84:: @ 8472700
+DirectSoundWaveData_sc88pro_trumpet_84::
 	.incbin "sound/direct_sound_samples/sc88pro_trumpet_84.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_tuba_39:: @ 8473B20
+DirectSoundWaveData_sc88pro_tuba_39::
 	.incbin "sound/direct_sound_samples/sc88pro_tuba_39.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_tuba_51:: @ 8474BBC
+DirectSoundWaveData_sc88pro_tuba_51::
 	.incbin "sound/direct_sound_samples/sc88pro_tuba_51.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_french_horn_60:: @ 8475C18
+DirectSoundWaveData_sc88pro_french_horn_60::
 	.incbin "sound/direct_sound_samples/sc88pro_french_horn_60.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_french_horn_72:: @ 847CBAC
+DirectSoundWaveData_sc88pro_french_horn_72::
 	.incbin "sound/direct_sound_samples/sc88pro_french_horn_72.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_nylon_str_guitar:: @ 8481130
+DirectSoundWaveData_sc88pro_nylon_str_guitar::
 	.incbin "sound/direct_sound_samples/sc88pro_nylon_str_guitar.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_flute:: @ 84830A0
+DirectSoundWaveData_sc88pro_flute::
 	.incbin "sound/direct_sound_samples/sc88pro_flute.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_fingered_bass:: @ 8483804
+DirectSoundWaveData_sc88pro_fingered_bass::
 	.incbin "sound/direct_sound_samples/sc88pro_fingered_bass.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_timpani_with_snare:: @ 8485454
+DirectSoundWaveData_sc88pro_timpani_with_snare::
 	.incbin "sound/direct_sound_samples/sc88pro_timpani_with_snare.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_synth_snare:: @ 8486924
+DirectSoundWaveData_unknown_synth_snare::
 	.incbin "sound/direct_sound_samples/unknown_synth_snare.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_square_wave:: @ 8487330
+DirectSoundWaveData_sc88pro_square_wave::
 	.incbin "sound/direct_sound_samples/sc88pro_square_wave.bin"
 
 	.align 2
-DirectSoundWaveData_bicycle_bell:: @ 8488F44
+DirectSoundWaveData_bicycle_bell::
 	.incbin "sound/direct_sound_samples/bicycle_bell.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_1:: @ 848A8A4
+DirectSoundWaveData_unknown_1::
 	.incbin "sound/direct_sound_samples/unknown_01.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_pizzicato_strings:: @ 848BD68
+DirectSoundWaveData_sc88pro_pizzicato_strings::
 	.incbin "sound/direct_sound_samples/sc88pro_pizzicato_strings.bin"
 
 	.align 2
-DirectSoundWaveData_machine_sound2:: @ 848C4A4
+DirectSoundWaveData_machine_sound2::
 	.incbin "sound/direct_sound_samples/machine_sound2.bin"
 
 	.align 2
-DirectSoundWaveData_machine_sound1:: @ 848E094
+DirectSoundWaveData_machine_sound1::
 	.incbin "sound/direct_sound_samples/machine_sound1.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_4:: @ 848F448
+DirectSoundWaveData_unknown_4::
 	.incbin "sound/direct_sound_samples/unknown_04.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_wind:: @ 8491ACC
+DirectSoundWaveData_sc88pro_wind::
 	.incbin "sound/direct_sound_samples/sc88pro_wind.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_bubbles:: @ 8492D10
+DirectSoundWaveData_sc88pro_bubbles::
 	.incbin "sound/direct_sound_samples/sc88pro_bubbles.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_5:: @ 8493D20
+DirectSoundWaveData_unknown_5::
 	.incbin "sound/direct_sound_samples/unknown_05.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_6:: @ 8495028
+DirectSoundWaveData_unknown_6::
 	.incbin "sound/direct_sound_samples/unknown_06.bin"
 
 	.align 2
-DirectSoundWaveData_trinity_30303_mega_bass:: @ 8497134
+DirectSoundWaveData_trinity_30303_mega_bass::
 	.incbin "sound/direct_sound_samples/trinity_30303_mega_bass.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_7:: @ 8499110
+DirectSoundWaveData_unknown_7::
 	.incbin "sound/direct_sound_samples/unknown_07.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_8:: @ 849B320
+DirectSoundWaveData_unknown_8::
 	.incbin "sound/direct_sound_samples/unknown_08.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_tubular_bell:: @ 849BAEC
+DirectSoundWaveData_sc88pro_tubular_bell::
 	.incbin "sound/direct_sound_samples/sc88pro_tubular_bell.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_9:: @ 849D45C
+DirectSoundWaveData_unknown_9::
 	.incbin "sound/direct_sound_samples/unknown_09.bin"
 
 	.align 2
-DirectSoundWaveData_trinity_big_boned:: @ 849F40C
+DirectSoundWaveData_trinity_big_boned::
 	.incbin "sound/direct_sound_samples/trinity_big_boned.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_harp:: @ 84A26EC
+DirectSoundWaveData_sc88pro_harp::
 	.incbin "sound/direct_sound_samples/sc88pro_harp.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_xylophone:: @ 84A311C
+DirectSoundWaveData_sc88pro_xylophone::
 	.incbin "sound/direct_sound_samples/sc88pro_xylophone.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_10:: @ 84A3B50
+DirectSoundWaveData_unknown_10::
 	.incbin "sound/direct_sound_samples/unknown_10.bin"
 
 	.align 2
-DirectSoundWaveData_unknown_11:: @ 84A5690
+DirectSoundWaveData_unknown_11::
 	.incbin "sound/direct_sound_samples/unknown_11.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_accordion:: @ 84A5F58
+DirectSoundWaveData_sc88pro_accordion::
 	.incbin "sound/direct_sound_samples/sc88pro_accordion.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel1:: @ 84A7328
+DirectSoundWaveData_Phoneme_Vowel1::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_1.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel2:: @ 84A7F38
+DirectSoundWaveData_Phoneme_Vowel2::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_2.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel3:: @ 84A8AC8
+DirectSoundWaveData_Phoneme_Vowel3::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_3.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel4:: @ 84A9564
+DirectSoundWaveData_Phoneme_Vowel4::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_4.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel5:: @ 84A9EAC
+DirectSoundWaveData_Phoneme_Vowel5::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_5.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel6:: @ 84AA8F4
+DirectSoundWaveData_Phoneme_Vowel6::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_6.bin"
 
 	.align 2
-Cry_Bulbasaur:: @ 84AB57C
+Cry_Bulbasaur::
 	.incbin "sound/direct_sound_samples/cries/bulbasaur.bin"
 
 	.align 2
-Cry_Ivysaur:: @ 84AC608
+Cry_Ivysaur::
 	.incbin "sound/direct_sound_samples/cries/ivysaur.bin"
 
 	.align 2
-Cry_Venusaur:: @ 84AD698
+Cry_Venusaur::
 	.incbin "sound/direct_sound_samples/cries/venusaur.bin"
 
 	.align 2
-Cry_Charmander:: @ 84AE9F0
+Cry_Charmander::
 	.incbin "sound/direct_sound_samples/cries/charmander.bin"
 
 	.align 2
-Cry_Charmeleon:: @ 84AF860
+Cry_Charmeleon::
 	.incbin "sound/direct_sound_samples/cries/charmeleon.bin"
 
 	.align 2
-Cry_Charizard:: @ 84B06E0
+Cry_Charizard::
 	.incbin "sound/direct_sound_samples/cries/charizard.bin"
 
 	.align 2
-Cry_Squirtle:: @ 84B1A28
+Cry_Squirtle::
 	.incbin "sound/direct_sound_samples/cries/squirtle.bin"
 
 	.align 2
-Cry_Wartortle:: @ 84B289C
+Cry_Wartortle::
 	.incbin "sound/direct_sound_samples/cries/wartortle.bin"
 
 	.align 2
-Cry_Blastoise:: @ 84B39DC
+Cry_Blastoise::
 	.incbin "sound/direct_sound_samples/cries/blastoise.bin"
 
 	.align 2
-Cry_Caterpie:: @ 84B4D24
+Cry_Caterpie::
 	.incbin "sound/direct_sound_samples/cries/caterpie.bin"
 
 	.align 2
-Cry_Metapod:: @ 84B557C
+Cry_Metapod::
 	.incbin "sound/direct_sound_samples/cries/metapod.bin"
 
 	.align 2
-Cry_Butterfree:: @ 84B6CCC
+Cry_Butterfree::
 	.incbin "sound/direct_sound_samples/cries/butterfree.bin"
 
 	.align 2
-Cry_Weedle:: @ 84B76D4
+Cry_Weedle::
 	.incbin "sound/direct_sound_samples/cries/weedle.bin"
 
 	.align 2
-Cry_Kakuna:: @ 84B8718
+Cry_Kakuna::
 	.incbin "sound/direct_sound_samples/cries/kakuna.bin"
 
 	.align 2
-Cry_Beedrill:: @ 84B9954
+Cry_Beedrill::
 	.incbin "sound/direct_sound_samples/cries/beedrill.bin"
 
 	.align 2
-Cry_Pidgey:: @ 84BACB0
+Cry_Pidgey::
 	.incbin "sound/direct_sound_samples/cries/pidgey.bin"
 
 	.align 2
-Cry_Pidgeotto:: @ 84BB098
+Cry_Pidgeotto::
 	.incbin "sound/direct_sound_samples/cries/pidgeotto.bin"
 
 	.align 2
-Cry_Pidgeot:: @ 84BBFA0
+Cry_Pidgeot::
 	.incbin "sound/direct_sound_samples/cries/pidgeot.bin"
 
 	.align 2
-Cry_Rattata:: @ 84BD0D4
+Cry_Rattata::
 	.incbin "sound/direct_sound_samples/cries/rattata.bin"
 
 	.align 2
-Cry_Raticate:: @ 84BD8B4
+Cry_Raticate::
 	.incbin "sound/direct_sound_samples/cries/raticate.bin"
 
 	.align 2
-Cry_Spearow:: @ 84BE238
+Cry_Spearow::
 	.incbin "sound/direct_sound_samples/cries/spearow.bin"
 
 	.align 2
-Cry_Fearow:: @ 84BF3DC
+Cry_Fearow::
 	.incbin "sound/direct_sound_samples/cries/fearow.bin"
 
 	.align 2
-Cry_Ekans:: @ 84C0518
+Cry_Ekans::
 	.incbin "sound/direct_sound_samples/cries/ekans.bin"
 
 	.align 2
-Cry_Arbok:: @ 84C1864
+Cry_Arbok::
 	.incbin "sound/direct_sound_samples/cries/arbok.bin"
 
 	.align 2
-Cry_Pikachu:: @ 84C2BBC
+Cry_Pikachu::
 	.incbin "sound/direct_sound_samples/cries/pikachu.bin"
 
 	.align 2
-Cry_Raichu:: @ 84C3C64
+Cry_Raichu::
 	.incbin "sound/direct_sound_samples/cries/raichu.bin"
 
 	.align 2
-Cry_Sandshrew:: @ 84C5424
+Cry_Sandshrew::
 	.incbin "sound/direct_sound_samples/cries/sandshrew.bin"
 
 	.align 2
-Cry_Sandslash:: @ 84C5D78
+Cry_Sandslash::
 	.incbin "sound/direct_sound_samples/cries/sandslash.bin"
 
 	.align 2
-Cry_NidoranF:: @ 84C6B08
+Cry_NidoranF::
 	.incbin "sound/direct_sound_samples/cries/nidoran_f.bin"
 
 	.align 2
-Cry_Nidorina:: @ 84C74B8
+Cry_Nidorina::
 	.incbin "sound/direct_sound_samples/cries/nidorina.bin"
 
 	.align 2
-Cry_Nidoqueen:: @ 84C8180
+Cry_Nidoqueen::
 	.incbin "sound/direct_sound_samples/cries/nidoqueen.bin"
 
 	.align 2
-Cry_NidoranM:: @ 84C9260
+Cry_NidoranM::
 	.incbin "sound/direct_sound_samples/cries/nidoran_m.bin"
 
 	.align 2
-Cry_Nidorino:: @ 84C9CC8
+Cry_Nidorino::
 	.incbin "sound/direct_sound_samples/cries/nidorino.bin"
 
 	.align 2
-Cry_Nidoking:: @ 84CA8DC
+Cry_Nidoking::
 	.incbin "sound/direct_sound_samples/cries/nidoking.bin"
 
 	.align 2
-Cry_Clefairy:: @ 84CC148
+Cry_Clefairy::
 	.incbin "sound/direct_sound_samples/cries/clefairy.bin"
 
 	.align 2
-Cry_Clefable:: @ 84CC9B8
+Cry_Clefable::
 	.incbin "sound/direct_sound_samples/cries/clefable.bin"
 
 	.align 2
-Cry_Vulpix:: @ 84CD448
+Cry_Vulpix::
 	.incbin "sound/direct_sound_samples/cries/vulpix.bin"
 
 	.align 2
-Cry_Ninetales:: @ 84CEC18
+Cry_Ninetales::
 	.incbin "sound/direct_sound_samples/cries/ninetales.bin"
 
 	.align 2
-Cry_Jigglypuff:: @ 84D0484
+Cry_Jigglypuff::
 	.incbin "sound/direct_sound_samples/cries/jigglypuff.bin"
 
 	.align 2
-Cry_Wigglytuff:: @ 84D09E8
+Cry_Wigglytuff::
 	.incbin "sound/direct_sound_samples/cries/wigglytuff.bin"
 
 	.align 2
-Cry_Zubat:: @ 84D10B0
+Cry_Zubat::
 	.incbin "sound/direct_sound_samples/cries/zubat.bin"
 
 	.align 2
-Cry_Golbat:: @ 84D241C
+Cry_Golbat::
 	.incbin "sound/direct_sound_samples/cries/golbat.bin"
 
 	.align 2
-Cry_Oddish:: @ 84D3780
+Cry_Oddish::
 	.incbin "sound/direct_sound_samples/cries/oddish.bin"
 
 	.align 2
-Cry_Gloom:: @ 84D461C
+Cry_Gloom::
 	.incbin "sound/direct_sound_samples/cries/gloom.bin"
 
 	.align 2
-Cry_Vileplume:: @ 84D5298
+Cry_Vileplume::
 	.incbin "sound/direct_sound_samples/cries/vileplume.bin"
 
 	.align 2
-Cry_Paras:: @ 84D6C34
+Cry_Paras::
 	.incbin "sound/direct_sound_samples/cries/paras.bin"
 
 	.align 2
-Cry_Parasect:: @ 84D8828
+Cry_Parasect::
 	.incbin "sound/direct_sound_samples/cries/parasect.bin"
 
 	.align 2
-Cry_Venonat:: @ 84DA690
+Cry_Venonat::
 	.incbin "sound/direct_sound_samples/cries/venonat.bin"
 
 	.align 2
-Cry_Venomoth:: @ 84DB610
+Cry_Venomoth::
 	.incbin "sound/direct_sound_samples/cries/venomoth.bin"
 
 	.align 2
-Cry_Diglett:: @ 84DC614
+Cry_Diglett::
 	.incbin "sound/direct_sound_samples/cries/diglett.bin"
 
 	.align 2
-Cry_Dugtrio:: @ 84DD984
+Cry_Dugtrio::
 	.incbin "sound/direct_sound_samples/cries/dugtrio.bin"
 
 	.align 2
-Cry_Meowth:: @ 84DECF0
+Cry_Meowth::
 	.incbin "sound/direct_sound_samples/cries/meowth.bin"
 
 	.align 2
-Cry_Persian:: @ 84DF680
+Cry_Persian::
 	.incbin "sound/direct_sound_samples/cries/persian.bin"
 
 	.align 2
-Cry_Psyduck:: @ 84E095C
+Cry_Psyduck::
 	.incbin "sound/direct_sound_samples/cries/psyduck.bin"
 
 	.align 2
-Cry_Golduck:: @ 84E1684
+Cry_Golduck::
 	.incbin "sound/direct_sound_samples/cries/golduck.bin"
 
 	.align 2
-Cry_Mankey:: @ 84E21CC
+Cry_Mankey::
 	.incbin "sound/direct_sound_samples/cries/mankey.bin"
 
 	.align 2
-Cry_Primeape:: @ 84E322C
+Cry_Primeape::
 	.incbin "sound/direct_sound_samples/cries/primeape.bin"
 
 	.align 2
-Cry_Growlithe:: @ 84E425C
+Cry_Growlithe::
 	.incbin "sound/direct_sound_samples/cries/growlithe.bin"
 
 	.align 2
-Cry_Arcanine:: @ 84E4FC0
+Cry_Arcanine::
 	.incbin "sound/direct_sound_samples/cries/arcanine.bin"
 
 	.align 2
-Cry_Poliwag:: @ 84E60FC
+Cry_Poliwag::
 	.incbin "sound/direct_sound_samples/cries/poliwag.bin"
 
 	.align 2
-Cry_Poliwhirl:: @ 84E6C18
+Cry_Poliwhirl::
 	.incbin "sound/direct_sound_samples/cries/poliwhirl.bin"
 
 	.align 2
-Cry_Poliwrath:: @ 84E72C0
+Cry_Poliwrath::
 	.incbin "sound/direct_sound_samples/cries/poliwrath.bin"
 
 	.align 2
-Cry_Abra:: @ 84E7DE4
+Cry_Abra::
 	.incbin "sound/direct_sound_samples/cries/abra.bin"
 
 	.align 2
-Cry_Kadabra:: @ 84E9548
+Cry_Kadabra::
 	.incbin "sound/direct_sound_samples/cries/kadabra.bin"
 
 	.align 2
-Cry_Alakazam:: @ 84EB030
+Cry_Alakazam::
 	.incbin "sound/direct_sound_samples/cries/alakazam.bin"
 
 	.align 2
-Cry_Machop:: @ 84ECFCC
+Cry_Machop::
 	.incbin "sound/direct_sound_samples/cries/machop.bin"
 
 	.align 2
-Cry_Machoke:: @ 84EDD30
+Cry_Machoke::
 	.incbin "sound/direct_sound_samples/cries/machoke.bin"
 
 	.align 2
-Cry_Machamp:: @ 84EEAC0
+Cry_Machamp::
 	.incbin "sound/direct_sound_samples/cries/machamp.bin"
 
 	.align 2
-Cry_Bellsprout:: @ 84EFB48
+Cry_Bellsprout::
 	.incbin "sound/direct_sound_samples/cries/bellsprout.bin"
 
 	.align 2
-Cry_Weepinbell:: @ 84F02D4
+Cry_Weepinbell::
 	.incbin "sound/direct_sound_samples/cries/weepinbell.bin"
 
 	.align 2
-Cry_Victreebel:: @ 84F1174
+Cry_Victreebel::
 	.incbin "sound/direct_sound_samples/cries/victreebel.bin"
 
 	.align 2
-Cry_Tentacool:: @ 84F24C0
+Cry_Tentacool::
 	.incbin "sound/direct_sound_samples/cries/tentacool.bin"
 
 	.align 2
-Cry_Tentacruel:: @ 84F34B0
+Cry_Tentacruel::
 	.incbin "sound/direct_sound_samples/cries/tentacruel.bin"
 
 	.align 2
-Cry_Geodude:: @ 84F4BAC
+Cry_Geodude::
 	.incbin "sound/direct_sound_samples/cries/geodude.bin"
 
 	.align 2
-Cry_Graveler:: @ 84F6360
+Cry_Graveler::
 	.incbin "sound/direct_sound_samples/cries/graveler.bin"
 
 	.align 2
-Cry_Golem:: @ 84F7F48
+Cry_Golem::
 	.incbin "sound/direct_sound_samples/cries/golem.bin"
 
 	.align 2
-Cry_Ponyta:: @ 84F8D74
+Cry_Ponyta::
 	.incbin "sound/direct_sound_samples/cries/ponyta.bin"
 
 	.align 2
-Cry_Rapidash:: @ 84F9C84
+Cry_Rapidash::
 	.incbin "sound/direct_sound_samples/cries/rapidash.bin"
 
 	.align 2
-Cry_Slowpoke:: @ 84FAF24
+Cry_Slowpoke::
 	.incbin "sound/direct_sound_samples/cries/slowpoke.bin"
 
 	.align 2
-Cry_Slowbro:: @ 84FB68C
+Cry_Slowbro::
 	.incbin "sound/direct_sound_samples/cries/slowbro.bin"
 
 	.align 2
-Cry_Magnemite:: @ 84FC3FC
+Cry_Magnemite::
 	.incbin "sound/direct_sound_samples/cries/magnemite.bin"
 
 	.align 2
-Cry_Magneton:: @ 84FD740
+Cry_Magneton::
 	.incbin "sound/direct_sound_samples/cries/magneton.bin"
 
 	.align 2
-Cry_Farfetchd:: @ 84FEF28
+Cry_Farfetchd::
 	.incbin "sound/direct_sound_samples/cries/farfetchd.bin"
 
 	.align 2
-Cry_Doduo:: @ 84FF6A4
+Cry_Doduo::
 	.incbin "sound/direct_sound_samples/cries/doduo.bin"
 
 	.align 2
-Cry_Dodrio:: @ 85009E8
+Cry_Dodrio::
 	.incbin "sound/direct_sound_samples/cries/dodrio.bin"
 
 	.align 2
-Cry_Seel:: @ 8501D60
+Cry_Seel::
 	.incbin "sound/direct_sound_samples/cries/seel.bin"
 
 	.align 2
-Cry_Dewgong:: @ 8502F50
+Cry_Dewgong::
 	.incbin "sound/direct_sound_samples/cries/dewgong.bin"
 
 	.align 2
-Cry_Grimer:: @ 8504474
+Cry_Grimer::
 	.incbin "sound/direct_sound_samples/cries/grimer.bin"
 
 	.align 2
-Cry_Muk:: @ 8504EFC
+Cry_Muk::
 	.incbin "sound/direct_sound_samples/cries/muk.bin"
 
 	.align 2
-Cry_Shellder:: @ 8505DBC
+Cry_Shellder::
 	.incbin "sound/direct_sound_samples/cries/shellder.bin"
 
 	.align 2
-Cry_Cloyster:: @ 8506D30
+Cry_Cloyster::
 	.incbin "sound/direct_sound_samples/cries/cloyster.bin"
 
 	.align 2
-Cry_Gastly:: @ 85081F4
+Cry_Gastly::
 	.incbin "sound/direct_sound_samples/cries/gastly.bin"
 
 	.align 2
-Cry_Haunter:: @ 8509944
+Cry_Haunter::
 	.incbin "sound/direct_sound_samples/cries/haunter.bin"
 
 	.align 2
-Cry_Gengar:: @ 850B0C4
+Cry_Gengar::
 	.incbin "sound/direct_sound_samples/cries/gengar.bin"
 
 	.align 2
-Cry_Onix:: @ 850BF84
+Cry_Onix::
 	.incbin "sound/direct_sound_samples/cries/onix.bin"
 
 	.align 2
-Cry_Drowzee:: @ 850D848
+Cry_Drowzee::
 	.incbin "sound/direct_sound_samples/cries/drowzee.bin"
 
 	.align 2
-Cry_Hypno:: @ 850F560
+Cry_Hypno::
 	.incbin "sound/direct_sound_samples/cries/hypno.bin"
 
 	.align 2
-Cry_Krabby:: @ 8511264
+Cry_Krabby::
 	.incbin "sound/direct_sound_samples/cries/krabby.bin"
 
 	.align 2
-Cry_Kingler:: @ 8512AB0
+Cry_Kingler::
 	.incbin "sound/direct_sound_samples/cries/kingler.bin"
 
 	.align 2
-Cry_Voltorb:: @ 8514308
+Cry_Voltorb::
 	.incbin "sound/direct_sound_samples/cries/voltorb.bin"
 
 	.align 2
-Cry_Electrode:: @ 8515BCC
+Cry_Electrode::
 	.incbin "sound/direct_sound_samples/cries/electrode.bin"
 
 	.align 2
-Cry_Exeggcute:: @ 8517504
+Cry_Exeggcute::
 	.incbin "sound/direct_sound_samples/cries/exeggcute.bin"
 
 	.align 2
-Cry_Exeggutor:: @ 85187E4
+Cry_Exeggutor::
 	.incbin "sound/direct_sound_samples/cries/exeggutor.bin"
 
 	.align 2
-Cry_Cubone:: @ 851A7C8
+Cry_Cubone::
 	.incbin "sound/direct_sound_samples/cries/cubone.bin"
 
 	.align 2
-Cry_Marowak:: @ 851B6E8
+Cry_Marowak::
 	.incbin "sound/direct_sound_samples/cries/marowak.bin"
 
 	.align 2
-Cry_Hitmonlee:: @ 851C558
+Cry_Hitmonlee::
 	.incbin "sound/direct_sound_samples/cries/hitmonlee.bin"
 
 	.align 2
-Cry_Hitmonchan:: @ 851D804
+Cry_Hitmonchan::
 	.incbin "sound/direct_sound_samples/cries/hitmonchan.bin"
 
 	.align 2
-Cry_Lickitung:: @ 851E9DC
+Cry_Lickitung::
 	.incbin "sound/direct_sound_samples/cries/lickitung.bin"
 
 	.align 2
-Cry_Koffing:: @ 851F904
+Cry_Koffing::
 	.incbin "sound/direct_sound_samples/cries/koffing.bin"
 
 	.align 2
-Cry_Weezing:: @ 8520D60
+Cry_Weezing::
 	.incbin "sound/direct_sound_samples/cries/weezing.bin"
 
 	.align 2
-Cry_Rhyhorn:: @ 852230C
+Cry_Rhyhorn::
 	.incbin "sound/direct_sound_samples/cries/rhyhorn.bin"
 
 	.align 2
-Cry_Rhydon:: @ 8523678
+Cry_Rhydon::
 	.incbin "sound/direct_sound_samples/cries/rhydon.bin"
 
 	.align 2
-Cry_Chansey:: @ 8524AE4
+Cry_Chansey::
 	.incbin "sound/direct_sound_samples/cries/chansey.bin"
 
 	.align 2
-Cry_Tangela:: @ 85259B0
+Cry_Tangela::
 	.incbin "sound/direct_sound_samples/cries/tangela.bin"
 
 	.align 2
-Cry_Kangaskhan:: @ 85268CC
+Cry_Kangaskhan::
 	.incbin "sound/direct_sound_samples/cries/kangaskhan.bin"
 
 	.align 2
-Cry_Horsea:: @ 8527B80
+Cry_Horsea::
 	.incbin "sound/direct_sound_samples/cries/horsea.bin"
 
 	.align 2
-Cry_Seadra:: @ 85284FC
+Cry_Seadra::
 	.incbin "sound/direct_sound_samples/cries/seadra.bin"
 
 	.align 2
-Cry_Goldeen:: @ 8528D68
+Cry_Goldeen::
 	.incbin "sound/direct_sound_samples/cries/goldeen.bin"
 
 	.align 2
-Cry_Seaking:: @ 8529740
+Cry_Seaking::
 	.incbin "sound/direct_sound_samples/cries/seaking.bin"
 
 	.align 2
-Cry_Staryu:: @ 852AA98
+Cry_Staryu::
 	.incbin "sound/direct_sound_samples/cries/staryu.bin"
 
 	.align 2
-Cry_Starmie:: @ 852BE80
+Cry_Starmie::
 	.incbin "sound/direct_sound_samples/cries/starmie.bin"
 
 	.align 2
-Cry_MrMime:: @ 852D35C
+Cry_MrMime::
 	.incbin "sound/direct_sound_samples/cries/mr_mime.bin"
 
 	.align 2
-Cry_Scyther:: @ 852E64C
+Cry_Scyther::
 	.incbin "sound/direct_sound_samples/cries/scyther.bin"
 
 	.align 2
-Cry_Jynx:: @ 852F3A8
+Cry_Jynx::
 	.incbin "sound/direct_sound_samples/cries/jynx.bin"
 
 	.align 2
-Cry_Electabuzz:: @ 853231C
+Cry_Electabuzz::
 	.incbin "sound/direct_sound_samples/cries/electabuzz.bin"
 
 	.align 2
-Cry_Magmar:: @ 8534200
+Cry_Magmar::
 	.incbin "sound/direct_sound_samples/cries/magmar.bin"
 
 	.align 2
-Cry_Pinsir:: @ 853517C
+Cry_Pinsir::
 	.incbin "sound/direct_sound_samples/cries/pinsir.bin"
 
 	.align 2
-Cry_Tauros:: @ 8535DD8
+Cry_Tauros::
 	.incbin "sound/direct_sound_samples/cries/tauros.bin"
 
 	.align 2
-Cry_Magikarp:: @ 853702C
+Cry_Magikarp::
 	.incbin "sound/direct_sound_samples/cries/magikarp.bin"
 
 	.align 2
-Cry_Gyarados:: @ 8538334
+Cry_Gyarados::
 	.incbin "sound/direct_sound_samples/cries/gyarados.bin"
 
 	.align 2
-Cry_Lapras:: @ 8539768
+Cry_Lapras::
 	.incbin "sound/direct_sound_samples/cries/lapras.bin"
 
 	.align 2
-Cry_Ditto:: @ 853A63C
+Cry_Ditto::
 	.incbin "sound/direct_sound_samples/cries/ditto.bin"
 
 	.align 2
-Cry_Eevee:: @ 853B158
+Cry_Eevee::
 	.incbin "sound/direct_sound_samples/cries/eevee.bin"
 
 	.align 2
-Cry_Vaporeon:: @ 853BF90
+Cry_Vaporeon::
 	.incbin "sound/direct_sound_samples/cries/vaporeon.bin"
 
 	.align 2
-Cry_Jolteon:: @ 853D5A8
+Cry_Jolteon::
 	.incbin "sound/direct_sound_samples/cries/jolteon.bin"
 
 	.align 2
-Cry_Flareon:: @ 853E57C
+Cry_Flareon::
 	.incbin "sound/direct_sound_samples/cries/flareon.bin"
 
 	.align 2
-Cry_Porygon:: @ 853F500
+Cry_Porygon::
 	.incbin "sound/direct_sound_samples/cries/porygon.bin"
 
 	.align 2
-Cry_Omanyte:: @ 854090C
+Cry_Omanyte::
 	.incbin "sound/direct_sound_samples/cries/omanyte.bin"
 
 	.align 2
-Cry_Omastar:: @ 8541664
+Cry_Omastar::
 	.incbin "sound/direct_sound_samples/cries/omastar.bin"
 
 	.align 2
-Cry_Kabuto:: @ 85423B8
+Cry_Kabuto::
 	.incbin "sound/direct_sound_samples/cries/kabuto.bin"
 
 	.align 2
-Cry_Kabutops:: @ 854300C
+Cry_Kabutops::
 	.incbin "sound/direct_sound_samples/cries/kabutops.bin"
 
 	.align 2
-Cry_Aerodactyl:: @ 8543DC8
+Cry_Aerodactyl::
 	.incbin "sound/direct_sound_samples/cries/aerodactyl.bin"
 
 	.align 2
-Cry_Snorlax:: @ 8545624
+Cry_Snorlax::
 	.incbin "sound/direct_sound_samples/cries/snorlax.bin"
 
 	.align 2
-Cry_Articuno:: @ 8545B60
+Cry_Articuno::
 	.incbin "sound/direct_sound_samples/cries/articuno.bin"
 
 	.align 2
-Cry_Zapdos:: @ 8547308
+Cry_Zapdos::
 	.incbin "sound/direct_sound_samples/cries/zapdos.bin"
 
 	.align 2
-Cry_Moltres:: @ 8548280
+Cry_Moltres::
 	.incbin "sound/direct_sound_samples/cries/moltres.bin"
 
 	.align 2
-Cry_Dratini:: @ 8549A2C
+Cry_Dratini::
 	.incbin "sound/direct_sound_samples/cries/dratini.bin"
 
 	.align 2
-Cry_Dragonair:: @ 854A5C8
+Cry_Dragonair::
 	.incbin "sound/direct_sound_samples/cries/dragonair.bin"
 
 	.align 2
-Cry_Dragonite:: @ 854B670
+Cry_Dragonite::
 	.incbin "sound/direct_sound_samples/cries/dragonite.bin"
 
 	.align 2
-Cry_Mewtwo:: @ 854C97C
+Cry_Mewtwo::
 	.incbin "sound/direct_sound_samples/cries/mewtwo.bin"
 
 	.align 2
-Cry_Mew:: @ 854E7E4
+Cry_Mew::
 	.incbin "sound/direct_sound_samples/cries/mew.bin"
 
 	.align 2
-Cry_Chikorita:: @ 855064C
+Cry_Chikorita::
 	.incbin "sound/direct_sound_samples/cries/chikorita.bin"
 
 	.align 2
-Cry_Bayleef:: @ 8550B8C
+Cry_Bayleef::
 	.incbin "sound/direct_sound_samples/cries/bayleef.bin"
 
 	.align 2
-Cry_Meganium:: @ 8551458
+Cry_Meganium::
 	.incbin "sound/direct_sound_samples/cries/meganium.bin"
 
 	.align 2
-Cry_Cyndaquil:: @ 8552490
+Cry_Cyndaquil::
 	.incbin "sound/direct_sound_samples/cries/cyndaquil.bin"
 
 	.align 2
-Cry_Quilava:: @ 8552B94
+Cry_Quilava::
 	.incbin "sound/direct_sound_samples/cries/quilava.bin"
 
 	.align 2
-Cry_Typhlosion:: @ 855377C
+Cry_Typhlosion::
 	.incbin "sound/direct_sound_samples/cries/typhlosion.bin"
 
 	.align 2
-Cry_Totodile:: @ 8555D8C
+Cry_Totodile::
 	.incbin "sound/direct_sound_samples/cries/totodile.bin"
 
 	.align 2
-Cry_Croconaw:: @ 8556FE4
+Cry_Croconaw::
 	.incbin "sound/direct_sound_samples/cries/croconaw.bin"
 
 	.align 2
-Cry_Feraligatr:: @ 8558420
+Cry_Feraligatr::
 	.incbin "sound/direct_sound_samples/cries/feraligatr.bin"
 
 	.align 2
-Cry_Sentret:: @ 8559DA4
+Cry_Sentret::
 	.incbin "sound/direct_sound_samples/cries/sentret.bin"
 
 	.align 2
-Cry_Furret:: @ 855A1CC
+Cry_Furret::
 	.incbin "sound/direct_sound_samples/cries/furret.bin"
 
 	.align 2
-Cry_Hoothoot:: @ 855A814
+Cry_Hoothoot::
 	.incbin "sound/direct_sound_samples/cries/hoothoot.bin"
 
 	.align 2
-Cry_Noctowl:: @ 855B2F8
+Cry_Noctowl::
 	.incbin "sound/direct_sound_samples/cries/noctowl.bin"
 
 	.align 2
-Cry_Ledyba:: @ 855C828
+Cry_Ledyba::
 	.incbin "sound/direct_sound_samples/cries/ledyba.bin"
 
 	.align 2
-Cry_Ledian:: @ 855CF20
+Cry_Ledian::
 	.incbin "sound/direct_sound_samples/cries/ledian.bin"
 
 	.align 2
-Cry_Spinarak:: @ 855D784
+Cry_Spinarak::
 	.incbin "sound/direct_sound_samples/cries/spinarak.bin"
 
 	.align 2
-Cry_Ariados:: @ 855E4E8
+Cry_Ariados::
 	.incbin "sound/direct_sound_samples/cries/ariados.bin"
 
 	.align 2
-Cry_Crobat:: @ 855F13C
+Cry_Crobat::
 	.incbin "sound/direct_sound_samples/cries/crobat.bin"
 
 	.align 2
-Cry_Chinchou:: @ 856086C
+Cry_Chinchou::
 	.incbin "sound/direct_sound_samples/cries/chinchou.bin"
 
 	.align 2
-Cry_Lanturn:: @ 856151C
+Cry_Lanturn::
 	.incbin "sound/direct_sound_samples/cries/lanturn.bin"
 
 	.align 2
-Cry_Pichu:: @ 8561FA8
+Cry_Pichu::
 	.incbin "sound/direct_sound_samples/cries/pichu.bin"
 
 	.align 2
-Cry_Cleffa:: @ 85626FC
+Cry_Cleffa::
 	.incbin "sound/direct_sound_samples/cries/cleffa.bin"
 
 	.align 2
-Cry_Igglybuff:: @ 8562CEC
+Cry_Igglybuff::
 	.incbin "sound/direct_sound_samples/cries/igglybuff.bin"
 
 	.align 2
-Cry_Togepi:: @ 85633E8
+Cry_Togepi::
 	.incbin "sound/direct_sound_samples/cries/togepi.bin"
 
 	.align 2
-Cry_Togetic:: @ 8563ED0
+Cry_Togetic::
 	.incbin "sound/direct_sound_samples/cries/togetic.bin"
 
 	.align 2
-Cry_Natu:: @ 85645D0
+Cry_Natu::
 	.incbin "sound/direct_sound_samples/cries/natu.bin"
 
 	.align 2
-Cry_Xatu:: @ 8565060
+Cry_Xatu::
 	.incbin "sound/direct_sound_samples/cries/xatu.bin"
 
 	.align 2
-Cry_Mareep:: @ 8565F2C
+Cry_Mareep::
 	.incbin "sound/direct_sound_samples/cries/mareep.bin"
 
 	.align 2
-Cry_Flaaffy:: @ 8566684
+Cry_Flaaffy::
 	.incbin "sound/direct_sound_samples/cries/flaaffy.bin"
 
 	.align 2
-Cry_Ampharos:: @ 8567438
+Cry_Ampharos::
 	.incbin "sound/direct_sound_samples/cries/ampharos.bin"
 
 	.align 2
-Cry_Bellossom:: @ 85684B8
+Cry_Bellossom::
 	.incbin "sound/direct_sound_samples/cries/bellossom.bin"
 
 	.align 2
-Cry_Marill:: @ 85692D0
+Cry_Marill::
 	.incbin "sound/direct_sound_samples/cries/marill.bin"
 
 	.align 2
-Cry_Azumarill:: @ 8569FE4
+Cry_Azumarill::
 	.incbin "sound/direct_sound_samples/cries/azumarill.bin"
 
 	.align 2
-Cry_Sudowoodo:: @ 856B0D0
+Cry_Sudowoodo::
 	.incbin "sound/direct_sound_samples/cries/sudowoodo.bin"
 
 	.align 2
-Cry_Politoed:: @ 856C100
+Cry_Politoed::
 	.incbin "sound/direct_sound_samples/cries/politoed.bin"
 
 	.align 2
-Cry_Hoppip:: @ 856D344
+Cry_Hoppip::
 	.incbin "sound/direct_sound_samples/cries/hoppip.bin"
 
 	.align 2
-Cry_Skiploom:: @ 856DBB0
+Cry_Skiploom::
 	.incbin "sound/direct_sound_samples/cries/skiploom.bin"
 
 	.align 2
-Cry_Jumpluff:: @ 856E8B8
+Cry_Jumpluff::
 	.incbin "sound/direct_sound_samples/cries/jumpluff.bin"
 
 	.align 2
-Cry_Aipom:: @ 856F8F4
+Cry_Aipom::
 	.incbin "sound/direct_sound_samples/cries/aipom.bin"
 
 	.align 2
-Cry_Sunkern:: @ 8570714
+Cry_Sunkern::
 	.incbin "sound/direct_sound_samples/cries/sunkern.bin"
 
 	.align 2
-Cry_Sunflora:: @ 8570F28
+Cry_Sunflora::
 	.incbin "sound/direct_sound_samples/cries/sunflora.bin"
 
 	.align 2
-Cry_Yanma:: @ 8571F08
+Cry_Yanma::
 	.incbin "sound/direct_sound_samples/cries/yanma.bin"
 
 	.align 2
-Cry_Wooper:: @ 8573010
+Cry_Wooper::
 	.incbin "sound/direct_sound_samples/cries/wooper.bin"
 
 	.align 2
-Cry_Quagsire:: @ 8573770
+Cry_Quagsire::
 	.incbin "sound/direct_sound_samples/cries/quagsire.bin"
 
 	.align 2
-Cry_Espeon:: @ 85744D0
+Cry_Espeon::
 	.incbin "sound/direct_sound_samples/cries/espeon.bin"
 
 	.align 2
-Cry_Umbreon:: @ 8575884
+Cry_Umbreon::
 	.incbin "sound/direct_sound_samples/cries/umbreon.bin"
 
 	.align 2
-Cry_Murkrow:: @ 8576804
+Cry_Murkrow::
 	.incbin "sound/direct_sound_samples/cries/murkrow.bin"
 
 	.align 2
-Cry_Slowking:: @ 85778C8
+Cry_Slowking::
 	.incbin "sound/direct_sound_samples/cries/slowking.bin"
 
 	.align 2
-Cry_Misdreavus:: @ 85790AC
+Cry_Misdreavus::
 	.incbin "sound/direct_sound_samples/cries/misdreavus.bin"
 
 	.align 2
-Cry_Unown:: @ 8579C4C
+Cry_Unown::
 	.incbin "sound/direct_sound_samples/cries/unown.bin"
 
 	.align 2
-Cry_Wobbuffet:: @ 857A974
+Cry_Wobbuffet::
 	.incbin "sound/direct_sound_samples/cries/wobbuffet.bin"
 
 	.align 2
-Cry_Girafarig:: @ 857BE10
+Cry_Girafarig::
 	.incbin "sound/direct_sound_samples/cries/girafarig.bin"
 
 	.align 2
-Cry_Pineco:: @ 857CCC4
+Cry_Pineco::
 	.incbin "sound/direct_sound_samples/cries/pineco.bin"
 
 	.align 2
-Cry_Forretress:: @ 857DA24
+Cry_Forretress::
 	.incbin "sound/direct_sound_samples/cries/forretress.bin"
 
 	.align 2
-Cry_Dunsparce:: @ 857EE2C
+Cry_Dunsparce::
 	.incbin "sound/direct_sound_samples/cries/dunsparce.bin"
 
 	.align 2
-Cry_Gligar:: @ 857FE0C
+Cry_Gligar::
 	.incbin "sound/direct_sound_samples/cries/gligar.bin"
 
 	.align 2
-Cry_Steelix:: @ 8580A2C
+Cry_Steelix::
 	.incbin "sound/direct_sound_samples/cries/steelix.bin"
 
 	.align 2
-Cry_Snubbull:: @ 8583054
+Cry_Snubbull::
 	.incbin "sound/direct_sound_samples/cries/snubbull.bin"
 
 	.align 2
-Cry_Granbull:: @ 8583EC8
+Cry_Granbull::
 	.incbin "sound/direct_sound_samples/cries/granbull.bin"
 
 	.align 2
-Cry_Qwilfish:: @ 858566C
+Cry_Qwilfish::
 	.incbin "sound/direct_sound_samples/cries/qwilfish.bin"
 
 	.align 2
-Cry_Scizor:: @ 8586208
+Cry_Scizor::
 	.incbin "sound/direct_sound_samples/cries/scizor.bin"
 
 	.align 2
-Cry_Shuckle:: @ 8587904
+Cry_Shuckle::
 	.incbin "sound/direct_sound_samples/cries/shuckle.bin"
 
 	.align 2
-Cry_Heracross:: @ 8588338
+Cry_Heracross::
 	.incbin "sound/direct_sound_samples/cries/heracross.bin"
 
 	.align 2
-Cry_Sneasel:: @ 858958C
+Cry_Sneasel::
 	.incbin "sound/direct_sound_samples/cries/sneasel.bin"
 
 	.align 2
-Cry_Teddiursa:: @ 8589EB0
+Cry_Teddiursa::
 	.incbin "sound/direct_sound_samples/cries/teddiursa.bin"
 
 	.align 2
-Cry_Ursaring:: @ 858AF3C
+Cry_Ursaring::
 	.incbin "sound/direct_sound_samples/cries/ursaring.bin"
 
 	.align 2
-Cry_Slugma:: @ 858CD14
+Cry_Slugma::
 	.incbin "sound/direct_sound_samples/cries/slugma.bin"
 
 	.align 2
-Cry_Magcargo:: @ 858DE2C
+Cry_Magcargo::
 	.incbin "sound/direct_sound_samples/cries/magcargo.bin"
 
 	.align 2
-Cry_Swinub:: @ 858F334
+Cry_Swinub::
 	.incbin "sound/direct_sound_samples/cries/swinub.bin"
 
 	.align 2
-Cry_Piloswine:: @ 858FFDC
+Cry_Piloswine::
 	.incbin "sound/direct_sound_samples/cries/piloswine.bin"
 
 	.align 2
-Cry_Corsola:: @ 8590CD0
+Cry_Corsola::
 	.incbin "sound/direct_sound_samples/cries/corsola.bin"
 
 	.align 2
-Cry_Remoraid:: @ 85919B0
+Cry_Remoraid::
 	.incbin "sound/direct_sound_samples/cries/remoraid.bin"
 
 	.align 2
-Cry_Octillery:: @ 8592440
+Cry_Octillery::
 	.incbin "sound/direct_sound_samples/cries/octillery.bin"
 
 	.align 2
-Cry_Delibird:: @ 8593E84
+Cry_Delibird::
 	.incbin "sound/direct_sound_samples/cries/delibird.bin"
 
 	.align 2
-Cry_Mantine:: @ 8594EB8
+Cry_Mantine::
 	.incbin "sound/direct_sound_samples/cries/mantine.bin"
 
 	.align 2
-Cry_Skarmory:: @ 8595E80
+Cry_Skarmory::
 	.incbin "sound/direct_sound_samples/cries/skarmory.bin"
 
 	.align 2
-Cry_Houndour:: @ 8597688
+Cry_Houndour::
 	.incbin "sound/direct_sound_samples/cries/houndour.bin"
 
 	.align 2
-Cry_Houndoom:: @ 8598330
+Cry_Houndoom::
 	.incbin "sound/direct_sound_samples/cries/houndoom.bin"
 
 	.align 2
-Cry_Kingdra:: @ 85996E0
+Cry_Kingdra::
 	.incbin "sound/direct_sound_samples/cries/kingdra.bin"
 
 	.align 2
-Cry_Phanpy:: @ 859A4B8
+Cry_Phanpy::
 	.incbin "sound/direct_sound_samples/cries/phanpy.bin"
 
 	.align 2
-Cry_Donphan:: @ 859B008
+Cry_Donphan::
 	.incbin "sound/direct_sound_samples/cries/donphan.bin"
 
 	.align 2
-Cry_Porygon2:: @ 859C12C
+Cry_Porygon2::
 	.incbin "sound/direct_sound_samples/cries/porygon2.bin"
 
 	.align 2
-Cry_Stantler:: @ 859D0E4
+Cry_Stantler::
 	.incbin "sound/direct_sound_samples/cries/stantler.bin"
 
 	.align 2
-Cry_Smeargle:: @ 859E760
+Cry_Smeargle::
 	.incbin "sound/direct_sound_samples/cries/smeargle.bin"
 
 	.align 2
-Cry_Tyrogue:: @ 859F194
+Cry_Tyrogue::
 	.incbin "sound/direct_sound_samples/cries/tyrogue.bin"
 
 	.align 2
-Cry_Hitmontop:: @ 85A01BC
+Cry_Hitmontop::
 	.incbin "sound/direct_sound_samples/cries/hitmontop.bin"
 
 	.align 2
-Cry_Smoochum:: @ 85A0F9C
+Cry_Smoochum::
 	.incbin "sound/direct_sound_samples/cries/smoochum.bin"
 
 	.align 2
-Cry_Elekid:: @ 85A1B50
+Cry_Elekid::
 	.incbin "sound/direct_sound_samples/cries/elekid.bin"
 
 	.align 2
-Cry_Magby:: @ 85A25DC
+Cry_Magby::
 	.incbin "sound/direct_sound_samples/cries/magby.bin"
 
 	.align 2
-Cry_Miltank:: @ 85A344C
+Cry_Miltank::
 	.incbin "sound/direct_sound_samples/cries/miltank.bin"
 
 	.align 2
-Cry_Blissey:: @ 85A4328
+Cry_Blissey::
 	.incbin "sound/direct_sound_samples/cries/blissey.bin"
 
 	.align 2
-Cry_Raikou:: @ 85A53BC
+Cry_Raikou::
 	.incbin "sound/direct_sound_samples/cries/raikou.bin"
 
 	.align 2
-Cry_Entei:: @ 85A652C
+Cry_Entei::
 	.incbin "sound/direct_sound_samples/cries/entei.bin"
 
 	.align 2
-Cry_Suicune:: @ 85A79A0
+Cry_Suicune::
 	.incbin "sound/direct_sound_samples/cries/suicune.bin"
 
 	.align 2
-Cry_Larvitar:: @ 85A8BE8
+Cry_Larvitar::
 	.incbin "sound/direct_sound_samples/cries/larvitar.bin"
 
 	.align 2
-Cry_Pupitar:: @ 85A9898
+Cry_Pupitar::
 	.incbin "sound/direct_sound_samples/cries/pupitar.bin"
 
 	.align 2
-Cry_Tyranitar:: @ 85AA108
+Cry_Tyranitar::
 	.incbin "sound/direct_sound_samples/cries/tyranitar.bin"
 
 	.align 2
-Cry_Lugia:: @ 85AB868
+Cry_Lugia::
 	.incbin "sound/direct_sound_samples/cries/lugia.bin"
 
 	.align 2
-Cry_HoOh:: @ 85ADE60
+Cry_HoOh::
 	.incbin "sound/direct_sound_samples/cries/ho_oh.bin"
 
 	.align 2
-Cry_Celebi:: @ 85AF4F4
+Cry_Celebi::
 	.incbin "sound/direct_sound_samples/cries/celebi.bin"
 
 	.align 2
-Cry_Kecleon:: @ 85B036C
+Cry_Kecleon::
 	.incbin "sound/direct_sound_samples/cries/kecleon.bin"
 
 	.align 2
-Cry_Roselia:: @ 85B0BCC
+Cry_Roselia::
 	.incbin "sound/direct_sound_samples/cries/roselia.bin"
 
 	.align 2
-Cry_Torkoal:: @ 85B168C
+Cry_Torkoal::
 	.incbin "sound/direct_sound_samples/cries/torkoal.bin"
 
 	.align 2
-Cry_Electrike:: @ 85B1FD8
+Cry_Electrike::
 	.incbin "sound/direct_sound_samples/cries/electrike.bin"
 
 	.align 2
-Cry_Manectric:: @ 85B2C34
+Cry_Manectric::
 	.incbin "sound/direct_sound_samples/cries/manectric.bin"
 
 	.align 2
-Cry_Duskull:: @ 85B413C
+Cry_Duskull::
 	.incbin "sound/direct_sound_samples/cries/duskull.bin"
 
 	.align 2
-Cry_Latias:: @ 85B4BD4
+Cry_Latias::
 	.incbin "sound/direct_sound_samples/cries/latias.bin"
 
 	.align 2
-Cry_Wynaut:: @ 85B5804
+Cry_Wynaut::
 	.incbin "sound/direct_sound_samples/cries/wynaut.bin"
 
 	.align 2
-Cry_Seviper:: @ 85B65E4
+Cry_Seviper::
 	.incbin "sound/direct_sound_samples/cries/seviper.bin"
 
 	.align 2
-Cry_Sharpedo:: @ 85B7184
+Cry_Sharpedo::
 	.incbin "sound/direct_sound_samples/cries/sharpedo.bin"
 
 	.align 2
-Cry_Zangoose:: @ 85B8890
+Cry_Zangoose::
 	.incbin "sound/direct_sound_samples/cries/zangoose.bin"
 
 	.align 2
-Cry_Azurill:: @ 85B9220
+Cry_Azurill::
 	.incbin "sound/direct_sound_samples/cries/azurill.bin"
 
 	.align 2
-Cry_Swablu:: @ 85B9C88
+Cry_Swablu::
 	.incbin "sound/direct_sound_samples/cries/swablu.bin"
 
 	.align 2
-Cry_Altaria:: @ 85BA220
+Cry_Altaria::
 	.incbin "sound/direct_sound_samples/cries/altaria.bin"
 
 	.align 2
-Cry_Unused265:: @ 85BAD3C
+Cry_Unused265::
 	.incbin "sound/direct_sound_samples/cries/unused_265.bin"
 
 	.align 2
-Cry_Taillow:: @ 85BB690
+Cry_Taillow::
 	.incbin "sound/direct_sound_samples/cries/taillow.bin"
 
 	.align 2
-Cry_Swellow:: @ 85BBC90
+Cry_Swellow::
 	.incbin "sound/direct_sound_samples/cries/swellow.bin"
 
 	.align 2
-Cry_Unused268:: @ 85BC594
+Cry_Unused268::
 	.incbin "sound/direct_sound_samples/cries/unused_268.bin"
 
 	.align 2
-Cry_Spinda:: @ 85BD744
+Cry_Spinda::
 	.incbin "sound/direct_sound_samples/cries/spinda.bin"
 
 	.align 2
-Cry_Torchic:: @ 85BE3B0
+Cry_Torchic::
 	.incbin "sound/direct_sound_samples/cries/torchic.bin"
 
 	.align 2
-Cry_Combusken:: @ 85BED58
+Cry_Combusken::
 	.incbin "sound/direct_sound_samples/cries/combusken.bin"
 
 	.align 2
-Cry_Blaziken:: @ 85C0A2C
+Cry_Blaziken::
 	.incbin "sound/direct_sound_samples/cries/blaziken.bin"
 
 	.align 2
-Cry_Treecko:: @ 85C29AC
+Cry_Treecko::
 	.incbin "sound/direct_sound_samples/cries/treecko.bin"
 
 	.align 2
-Cry_Grovyle:: @ 85C3554
+Cry_Grovyle::
 	.incbin "sound/direct_sound_samples/cries/grovyle.bin"
 
 	.align 2
-Cry_Sceptile:: @ 85C49C8
+Cry_Sceptile::
 	.incbin "sound/direct_sound_samples/cries/sceptile.bin"
 
 	.align 2
-Cry_Mudkip:: @ 85C63E4
+Cry_Mudkip::
 	.incbin "sound/direct_sound_samples/cries/mudkip.bin"
 
 	.align 2
-Cry_Marshtomp:: @ 85C6B68
+Cry_Marshtomp::
 	.incbin "sound/direct_sound_samples/cries/marshtomp.bin"
 
 	.align 2
-Cry_Swampert:: @ 85C7C6C
+Cry_Swampert::
 	.incbin "sound/direct_sound_samples/cries/swampert.bin"
 
 	.align 2
-Cry_Pelipper:: @ 85C92EC
+Cry_Pelipper::
 	.incbin "sound/direct_sound_samples/cries/pelipper.bin"
 
 	.align 2
-Cry_Wingull:: @ 85C9EB4
+Cry_Wingull::
 	.incbin "sound/direct_sound_samples/cries/wingull.bin"
 
 	.align 2
-Cry_Banette:: @ 85CAAF4
+Cry_Banette::
 	.incbin "sound/direct_sound_samples/cries/banette.bin"
 
 	.align 2
-Cry_Shuppet:: @ 85CB79C
+Cry_Shuppet::
 	.incbin "sound/direct_sound_samples/cries/shuppet.bin"
 
 	.align 2
-Cry_Lotad:: @ 85CBFDC
+Cry_Lotad::
 	.incbin "sound/direct_sound_samples/cries/lotad.bin"
 
 	.align 2
-Cry_Lombre:: @ 85CC444
+Cry_Lombre::
 	.incbin "sound/direct_sound_samples/cries/lombre.bin"
 
 	.align 2
-Cry_Ludicolo:: @ 85CD2D8
+Cry_Ludicolo::
 	.incbin "sound/direct_sound_samples/cries/ludicolo.bin"
 
 	.align 2
-Cry_Seedot:: @ 85CE3A8
+Cry_Seedot::
 	.incbin "sound/direct_sound_samples/cries/seedot.bin"
 
 	.align 2
-Cry_Nuzleaf:: @ 85CEBD4
+Cry_Nuzleaf::
 	.incbin "sound/direct_sound_samples/cries/nuzleaf.bin"
 
 	.align 2
-Cry_Shiftry:: @ 85CF73C
+Cry_Shiftry::
 	.incbin "sound/direct_sound_samples/cries/shiftry.bin"
 
 	.align 2
-Cry_Carvanha:: @ 85D0B00
+Cry_Carvanha::
 	.incbin "sound/direct_sound_samples/cries/carvanha.bin"
 
 	.align 2
-Cry_Wurmple:: @ 85D1514
+Cry_Wurmple::
 	.incbin "sound/direct_sound_samples/cries/wurmple.bin"
 
 	.align 2
-Cry_Silcoon:: @ 85D1DE0
+Cry_Silcoon::
 	.incbin "sound/direct_sound_samples/cries/silcoon.bin"
 
 	.align 2
-Cry_Beautifly:: @ 85D2E0C
+Cry_Beautifly::
 	.incbin "sound/direct_sound_samples/cries/beautifly.bin"
 
 	.align 2
-Cry_Cascoon:: @ 85D3644
+Cry_Cascoon::
 	.incbin "sound/direct_sound_samples/cries/cascoon.bin"
 
 	.align 2
-Cry_Dustox:: @ 85D4688
+Cry_Dustox::
 	.incbin "sound/direct_sound_samples/cries/dustox.bin"
 
 	.align 2
-Cry_Ralts:: @ 85D5334
+Cry_Ralts::
 	.incbin "sound/direct_sound_samples/cries/ralts.bin"
 
 	.align 2
-Cry_Kirlia:: @ 85D5D50
+Cry_Kirlia::
 	.incbin "sound/direct_sound_samples/cries/kirlia.bin"
 
 	.align 2
-Cry_Gardevoir:: @ 85D6980
+Cry_Gardevoir::
 	.incbin "sound/direct_sound_samples/cries/gardevoir.bin"
 
 	.align 2
-Cry_Slakoth:: @ 85D81E4
+Cry_Slakoth::
 	.incbin "sound/direct_sound_samples/cries/slakoth.bin"
 
 	.align 2
-Cry_Vigoroth:: @ 85D8A68
+Cry_Vigoroth::
 	.incbin "sound/direct_sound_samples/cries/vigoroth.bin"
 
 	.align 2
-Cry_Slaking:: @ 85D98C0
+Cry_Slaking::
 	.incbin "sound/direct_sound_samples/cries/slaking.bin"
 
 	.align 2
-Cry_Nincada:: @ 85DA2AC
+Cry_Nincada::
 	.incbin "sound/direct_sound_samples/cries/nincada.bin"
 
 	.align 2
-Cry_Ninjask:: @ 85DA91C
+Cry_Ninjask::
 	.incbin "sound/direct_sound_samples/cries/ninjask.bin"
 
 	.align 2
-Cry_Shedinja:: @ 85DB544
+Cry_Shedinja::
 	.incbin "sound/direct_sound_samples/cries/shedinja.bin"
 
 	.align 2
-Cry_Makuhita:: @ 85DBCFC
+Cry_Makuhita::
 	.incbin "sound/direct_sound_samples/cries/makuhita.bin"
 
 	.align 2
-Cry_Hariyama:: @ 85DC458
+Cry_Hariyama::
 	.incbin "sound/direct_sound_samples/cries/hariyama.bin"
 
 	.align 2
-Cry_Nosepass:: @ 85DD510
+Cry_Nosepass::
 	.incbin "sound/direct_sound_samples/cries/nosepass.bin"
 
 	.align 2
-Cry_Glalie:: @ 85DE274
+Cry_Glalie::
 	.incbin "sound/direct_sound_samples/cries/glalie.bin"
 
 	.align 2
-Cry_Plusle:: @ 85DF758
+Cry_Plusle::
 	.incbin "sound/direct_sound_samples/cries/plusle.bin"
 
 	.align 2
-Cry_Minun:: @ 85E0054
+Cry_Minun::
 	.incbin "sound/direct_sound_samples/cries/minun.bin"
 
 	.align 2
-Cry_Surskit:: @ 85E105C
+Cry_Surskit::
 	.incbin "sound/direct_sound_samples/cries/surskit.bin"
 
 	.align 2
-Cry_Masquerain:: @ 85E1ADC
+Cry_Masquerain::
 	.incbin "sound/direct_sound_samples/cries/masquerain.bin"
 
 	.align 2
-Cry_Skitty:: @ 85E2E90
+Cry_Skitty::
 	.incbin "sound/direct_sound_samples/cries/skitty.bin"
 
 	.align 2
-Cry_Delcatty:: @ 85E35A4
+Cry_Delcatty::
 	.incbin "sound/direct_sound_samples/cries/delcatty.bin"
 
 	.align 2
-Cry_Gulpin:: @ 85E4ABC
+Cry_Gulpin::
 	.incbin "sound/direct_sound_samples/cries/gulpin.bin"
 
 	.align 2
-Cry_Swalot:: @ 85E52C0
+Cry_Swalot::
 	.incbin "sound/direct_sound_samples/cries/swalot.bin"
 
 	.align 2
-Cry_Numel:: @ 85E6420
+Cry_Numel::
 	.incbin "sound/direct_sound_samples/cries/numel.bin"
 
 	.align 2
-Cry_Camerupt:: @ 85E6D6C
+Cry_Camerupt::
 	.incbin "sound/direct_sound_samples/cries/camerupt.bin"
 
 	.align 2
-Cry_Barboach:: @ 85E848C
+Cry_Barboach::
 	.incbin "sound/direct_sound_samples/cries/barboach.bin"
 
 	.align 2
-Cry_Whiscash:: @ 85E8DC8
+Cry_Whiscash::
 	.incbin "sound/direct_sound_samples/cries/whiscash.bin"
 
 	.align 2
-Cry_Corphish:: @ 85E9EC4
+Cry_Corphish::
 	.incbin "sound/direct_sound_samples/cries/corphish.bin"
 
 	.align 2
-Cry_Crawdaunt:: @ 85EAAC8
+Cry_Crawdaunt::
 	.incbin "sound/direct_sound_samples/cries/crawdaunt.bin"
 
 	.align 2
-Cry_Spoink:: @ 85EC380
+Cry_Spoink::
 	.incbin "sound/direct_sound_samples/cries/spoink.bin"
 
 	.align 2
-Cry_Grumpig:: @ 85ECAC0
+Cry_Grumpig::
 	.incbin "sound/direct_sound_samples/cries/grumpig.bin"
 
 	.align 2
-Cry_Trapinch:: @ 85ED760
+Cry_Trapinch::
 	.incbin "sound/direct_sound_samples/cries/trapinch.bin"
 
 	.align 2
-Cry_Vibrava:: @ 85EE184
+Cry_Vibrava::
 	.incbin "sound/direct_sound_samples/cries/vibrava.bin"
 
 	.align 2
-Cry_Flygon:: @ 85EEF88
+Cry_Flygon::
 	.incbin "sound/direct_sound_samples/cries/flygon.bin"
 
 	.align 2
-Cry_Cacnea:: @ 85F0990
+Cry_Cacnea::
 	.incbin "sound/direct_sound_samples/cries/cacnea.bin"
 
 	.align 2
-Cry_Cacturne:: @ 85F1280
+Cry_Cacturne::
 	.incbin "sound/direct_sound_samples/cries/cacturne.bin"
 
 	.align 2
-Cry_Baltoy:: @ 85F2930
+Cry_Baltoy::
 	.incbin "sound/direct_sound_samples/cries/baltoy.bin"
 
 	.align 2
-Cry_Claydol:: @ 85F35B4
+Cry_Claydol::
 	.incbin "sound/direct_sound_samples/cries/claydol.bin"
 
 	.align 2
-Cry_Lunatone:: @ 85F4914
+Cry_Lunatone::
 	.incbin "sound/direct_sound_samples/cries/lunatone.bin"
 
 	.align 2
-Cry_Solrock:: @ 85F6110
+Cry_Solrock::
 	.incbin "sound/direct_sound_samples/cries/solrock.bin"
 
 	.align 2
-Cry_Feebas:: @ 85F713C
+Cry_Feebas::
 	.incbin "sound/direct_sound_samples/cries/feebas.bin"
 
 	.align 2
-Cry_Milotic:: @ 85F7910
+Cry_Milotic::
 	.incbin "sound/direct_sound_samples/cries/milotic.bin"
 
 	.align 2
-Cry_Absol:: @ 85FA054
+Cry_Absol::
 	.incbin "sound/direct_sound_samples/cries/absol.bin"
 
 	.align 2
-Cry_Meditite:: @ 85FAAD0
+Cry_Meditite::
 	.incbin "sound/direct_sound_samples/cries/meditite.bin"
 
 	.align 2
-Cry_Medicham:: @ 85FB2F0
+Cry_Medicham::
 	.incbin "sound/direct_sound_samples/cries/medicham.bin"
 
 	.align 2
-Cry_Spheal:: @ 85FC374
+Cry_Spheal::
 	.incbin "sound/direct_sound_samples/cries/spheal.bin"
 
 	.align 2
-Cry_Sealeo:: @ 85FC928
+Cry_Sealeo::
 	.incbin "sound/direct_sound_samples/cries/sealeo.bin"
 
 	.align 2
-Cry_Walrein:: @ 85FD500
+Cry_Walrein::
 	.incbin "sound/direct_sound_samples/cries/walrein.bin"
 
 	.align 2
-Cry_Clamperl:: @ 85FF94C
+Cry_Clamperl::
 	.incbin "sound/direct_sound_samples/cries/clamperl.bin"
 
 	.align 2
-Cry_Huntail:: @ 8600B9C
+Cry_Huntail::
 	.incbin "sound/direct_sound_samples/cries/huntail.bin"
 
 	.align 2
-Cry_Gorebyss:: @ 8601B84
+Cry_Gorebyss::
 	.incbin "sound/direct_sound_samples/cries/gorebyss.bin"
 
 	.align 2
-Cry_Lileep:: @ 86031F0
+Cry_Lileep::
 	.incbin "sound/direct_sound_samples/cries/lileep.bin"
 
 	.align 2
-Cry_Cradily:: @ 8603B98
+Cry_Cradily::
 	.incbin "sound/direct_sound_samples/cries/cradily.bin"
 
 	.align 2
-Cry_Anorith:: @ 86058C8
+Cry_Anorith::
 	.incbin "sound/direct_sound_samples/cries/anorith.bin"
 
 	.align 2
-Cry_Armaldo:: @ 8606480
+Cry_Armaldo::
 	.incbin "sound/direct_sound_samples/cries/armaldo.bin"
 
 	.align 2
-Cry_Beldum:: @ 8607B54
+Cry_Beldum::
 	.incbin "sound/direct_sound_samples/cries/beldum.bin"
 
 	.align 2
-Cry_Metang:: @ 86084F4
+Cry_Metang::
 	.incbin "sound/direct_sound_samples/cries/metang.bin"
 
 	.align 2
-Cry_Metagross:: @ 86097C8
+Cry_Metagross::
 	.incbin "sound/direct_sound_samples/cries/metagross.bin"
 
 	.align 2
-Cry_Bagon:: @ 860BF40
+Cry_Bagon::
 	.incbin "sound/direct_sound_samples/cries/bagon.bin"
 
 	.align 2
-Cry_Shelgon:: @ 860C714
+Cry_Shelgon::
 	.incbin "sound/direct_sound_samples/cries/shelgon.bin"
 
 	.align 2
-Cry_Regirock:: @ 860DB1C
+Cry_Regirock::
 	.incbin "sound/direct_sound_samples/cries/regirock.bin"
 
 	.align 2
-Cry_Regice:: @ 860FAF8
+Cry_Regice::
 	.incbin "sound/direct_sound_samples/cries/regice.bin"
 
 	.align 2
-Cry_Registeel:: @ 8611AF8
+Cry_Registeel::
 	.incbin "sound/direct_sound_samples/cries/registeel.bin"
 
 	.align 2
-Cry_Castform:: @ 86131FC
+Cry_Castform::
 	.incbin "sound/direct_sound_samples/cries/castform.bin"
 
 	.align 2
-Cry_Volbeat:: @ 8613E94
+Cry_Volbeat::
 	.incbin "sound/direct_sound_samples/cries/volbeat.bin"
 
 	.align 2
-Cry_Illumise:: @ 8614A1C
+Cry_Illumise::
 	.incbin "sound/direct_sound_samples/cries/illumise.bin"
 
 	.align 2
-Cry_Poochyena:: @ 8615B34
+Cry_Poochyena::
 	.incbin "sound/direct_sound_samples/cries/poochyena.bin"
 
 	.align 2
-Cry_Mightyena:: @ 861647C
+Cry_Mightyena::
 	.incbin "sound/direct_sound_samples/cries/mightyena.bin"
 
 	.align 2
-Cry_Dusclops:: @ 8617808
+Cry_Dusclops::
 	.incbin "sound/direct_sound_samples/cries/dusclops.bin"
 
 	.align 2
-Cry_Sableye:: @ 86185C0
+Cry_Sableye::
 	.incbin "sound/direct_sound_samples/cries/sableye.bin"
 
 	.align 2
-Cry_Mawile:: @ 8619164
+Cry_Mawile::
 	.incbin "sound/direct_sound_samples/cries/mawile.bin"
 
 	.align 2
-Cry_Aron:: @ 8619CE4
+Cry_Aron::
 	.incbin "sound/direct_sound_samples/cries/aron.bin"
 
 	.align 2
-Cry_Lairon:: @ 861A610
+Cry_Lairon::
 	.incbin "sound/direct_sound_samples/cries/lairon.bin"
 
 	.align 2
-Cry_Aggron:: @ 861BAE8
+Cry_Aggron::
 	.incbin "sound/direct_sound_samples/cries/aggron.bin"
 
 	.align 2
-Cry_Relicanth:: @ 861D48C
+Cry_Relicanth::
 	.incbin "sound/direct_sound_samples/cries/relicanth.bin"
 
 	.align 2
-Cry_Luvdisc:: @ 861E8BC
+Cry_Luvdisc::
 	.incbin "sound/direct_sound_samples/cries/luvdisc.bin"
 
 	.align 2
-Cry_Groudon:: @ 861ED98
+Cry_Groudon::
 	.incbin "sound/direct_sound_samples/cries/groudon.bin"
 
 	.align 2
-Cry_Kyogre:: @ 86212A4
+Cry_Kyogre::
 	.incbin "sound/direct_sound_samples/cries/kyogre.bin"
 
 	.align 2
-Cry_Rayquaza:: @ 862365C
+Cry_Rayquaza::
 	.incbin "sound/direct_sound_samples/cries/rayquaza.bin"
 
 	.align 2
-Cry_Salamence:: @ 8625388
+Cry_Salamence::
 	.incbin "sound/direct_sound_samples/cries/salamence.bin"
 
 	.align 2
-Cry_Breloom:: @ 8626CA4
+Cry_Breloom::
 	.incbin "sound/direct_sound_samples/cries/breloom.bin"
 
 	.align 2
-Cry_Shroomish:: @ 8627964
+Cry_Shroomish::
 	.incbin "sound/direct_sound_samples/cries/shroomish.bin"
 
 	.align 2
-Cry_Linoone:: @ 862823C
+Cry_Linoone::
 	.incbin "sound/direct_sound_samples/cries/linoone.bin"
 
 	.align 2
-Cry_Tropius:: @ 862A0D8
+Cry_Tropius::
 	.incbin "sound/direct_sound_samples/cries/tropius.bin"
 
 	.align 2
-Cry_Wailmer:: @ 862C19C
+Cry_Wailmer::
 	.incbin "sound/direct_sound_samples/cries/wailmer.bin"
 
 	.align 2
-Cry_Zigzagoon:: @ 862DDFC
+Cry_Zigzagoon::
 	.incbin "sound/direct_sound_samples/cries/zigzagoon.bin"
 
 	.align 2
-Cry_Exploud:: @ 862E98C
+Cry_Exploud::
 	.incbin "sound/direct_sound_samples/cries/exploud.bin"
 
 	.align 2
-Cry_Loudred:: @ 86305D4
+Cry_Loudred::
 	.incbin "sound/direct_sound_samples/cries/loudred.bin"
 
 	.align 2
-Cry_Wailord:: @ 86312FC
+Cry_Wailord::
 	.incbin "sound/direct_sound_samples/cries/wailord.bin"
 
 	.align 2
-Cry_Whismur:: @ 8633D0C
+Cry_Whismur::
 	.incbin "sound/direct_sound_samples/cries/whismur.bin"
 
 	.align 2
-Cry_Snorunt:: @ 8634530
+Cry_Snorunt::
 	.incbin "sound/direct_sound_samples/cries/snorunt.bin"
 
 	.align 2
-Cry_Latios:: @ 8635638
+Cry_Latios::
 	.incbin "sound/direct_sound_samples/cries/latios.bin"
 
 	.align 2
-Cry_Jirachi:: @ 8636C30
+Cry_Jirachi::
 	.incbin "sound/direct_sound_samples/cries/jirachi.bin"
 
 	.align 2
-Cry_Deoxys:: @ 86379B4
+Cry_Deoxys::
 	.incbin "sound/direct_sound_samples/cries/deoxys.bin"
 
 	.align 2
-Cry_Chimecho:: @ 8638E88
+Cry_Chimecho::
 	.incbin "sound/direct_sound_samples/cries/chimecho.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel7:: @ 8639898
+DirectSoundWaveData_Phoneme_Vowel7::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_7.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel8:: @ 8639EF8
+DirectSoundWaveData_Phoneme_Vowel8::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_8.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel9:: @ 863A3DC
+DirectSoundWaveData_Phoneme_Vowel9::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_9.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel10:: @ 863AD2C
+DirectSoundWaveData_Phoneme_Vowel10::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_10.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel11:: @ 863B79C
+DirectSoundWaveData_Phoneme_Vowel11::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_11.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel12:: @ 863BABC
+DirectSoundWaveData_Phoneme_Vowel12::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_12.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel13:: @ 863C744
+DirectSoundWaveData_Phoneme_Vowel13::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_13.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel14:: @ 863CD64
+DirectSoundWaveData_Phoneme_Vowel14::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_14.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel15:: @ 863D0EC
+DirectSoundWaveData_Phoneme_Vowel15::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_15.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel16:: @ 863DED0
+DirectSoundWaveData_Phoneme_Vowel16::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_16.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel17:: @ 863E840
+DirectSoundWaveData_Phoneme_Vowel17::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_17.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel18:: @ 863EBDC
+DirectSoundWaveData_Phoneme_Vowel18::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_18.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel19:: @ 863F390
+DirectSoundWaveData_Phoneme_Vowel19::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_19.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel20:: @ 86400EC
+DirectSoundWaveData_Phoneme_Vowel20::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_20.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel21:: @ 8640330
+DirectSoundWaveData_Phoneme_Vowel21::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_21.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel22:: @ 8641170
+DirectSoundWaveData_Phoneme_Vowel22::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_22.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel23:: @ 8641AC4
+DirectSoundWaveData_Phoneme_Vowel23::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_23.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel24:: @ 8641E18
+DirectSoundWaveData_Phoneme_Vowel24::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_24.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel25:: @ 864244C
+DirectSoundWaveData_Phoneme_Vowel25::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_25.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel26:: @ 86430B8
+DirectSoundWaveData_Phoneme_Vowel26::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_26.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel27:: @ 8643650
+DirectSoundWaveData_Phoneme_Vowel27::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_27.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel28:: @ 8644154
+DirectSoundWaveData_Phoneme_Vowel28::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_28.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel29:: @ 8644758
+DirectSoundWaveData_Phoneme_Vowel29::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_29.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel30:: @ 8644950
+DirectSoundWaveData_Phoneme_Vowel30::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_30.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel31:: @ 86452B4
+DirectSoundWaveData_Phoneme_Vowel31::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_31.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel32:: @ 8646240
+DirectSoundWaveData_Phoneme_Vowel32::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_32.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel33:: @ 8646878
+DirectSoundWaveData_Phoneme_Vowel33::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_33.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel34:: @ 864734C
+DirectSoundWaveData_Phoneme_Vowel34::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_34.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel35:: @ 8648290
+DirectSoundWaveData_Phoneme_Vowel35::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_35.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel36:: @ 8648808
+DirectSoundWaveData_Phoneme_Vowel36::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_36.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel37:: @ 8649654
+DirectSoundWaveData_Phoneme_Vowel37::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_37.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel38:: @ 864A55C
+DirectSoundWaveData_Phoneme_Vowel38::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_38.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel39:: @ 864B030
+DirectSoundWaveData_Phoneme_Vowel39::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_39.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel40:: @ 864BBC4
+DirectSoundWaveData_Phoneme_Vowel40::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_40.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel41:: @ 864C59C
+DirectSoundWaveData_Phoneme_Vowel41::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_41.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel42:: @ 864CBDC
+DirectSoundWaveData_Phoneme_Vowel42::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_42.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel43:: @ 864D6BC
+DirectSoundWaveData_Phoneme_Vowel43::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_43.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel44:: @ 864DCF8
+DirectSoundWaveData_Phoneme_Vowel44::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_44.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel45:: @ 864E410
+DirectSoundWaveData_Phoneme_Vowel45::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_45.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel46:: @ 864ED4C
+DirectSoundWaveData_Phoneme_Vowel46::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_46.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel47:: @ 864F508
+DirectSoundWaveData_Phoneme_Vowel47::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_47.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel48:: @ 864FA6C
+DirectSoundWaveData_Phoneme_Vowel48::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_48.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel49:: @ 86507E0
+DirectSoundWaveData_Phoneme_Vowel49::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_49.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel50:: @ 8650C5C
+DirectSoundWaveData_Phoneme_Vowel50::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_50.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel51:: @ 8651148
+DirectSoundWaveData_Phoneme_Vowel51::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_51.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel52:: @ 8651910
+DirectSoundWaveData_Phoneme_Vowel52::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_52.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel53:: @ 865250C
+DirectSoundWaveData_Phoneme_Vowel53::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_53.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel54:: @ 8652884
+DirectSoundWaveData_Phoneme_Vowel54::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_54.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel55:: @ 8653040
+DirectSoundWaveData_Phoneme_Vowel55::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_55.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel56:: @ 8653CA4
+DirectSoundWaveData_Phoneme_Vowel56::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_56.bin"
 
 	.align 2
-DirectSoundWaveData_Phoneme_Vowel57:: @ 8654170
+DirectSoundWaveData_Phoneme_Vowel57::
 	.incbin "sound/direct_sound_samples/phonemes/vowel_57.bin"
 
 	.align 2
-DirectSoundWaveData_sc88pro_accordion_duplicate:: @ 8654C20
+DirectSoundWaveData_sc88pro_accordion_duplicate::
 	.incbin "sound/direct_sound_samples/sc88pro_accordion_duplicate.bin"
