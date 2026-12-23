@@ -1,34 +1,28 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "gba/m4a_internal.h"
-#include "intro.h"
-#include "data.h"
-#include "decompress.h"
-#include "hall_of_fame.h"
 #include "intro_credits_graphics.h"
-#include "libgcnmultiboot.h"
-#include "link.h"
-#include "m4a.h"
-#include "main.h"
-#include "new_game.h"
 #include "palette.h"
-#include "random.h"
-#include "save.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "constants/species.h"
+#include "decompress.h"
 #include "task.h"
-#include "title_screen.h"
-#include "trig.h"
-#include "scanline_effect.h"
+#include "main.h"
 #include "sprite.h"
+#include "constants/rgb.h"
 
+/*
+    The graphics here are used by both the second scene of the intro
+    and the credit sequence, where the player bikes along a grassy path.
+
+    These graphics are placed in graphics/intro/scene_2 to keep
+    all of the intro graphics files together, though it includes
+    the related graphics that are used only by the credits, such as the houses.
+*/
 
 #define TAG_BICYCLE 1001
 #define TAG_BRENDAN 1002
 #define TAG_MAY     1003
 #define TAG_LATIOS  1004
 #define TAG_LATIAS  1005
+
+// Used for the Clouds/Trees/Houses sprites that pass by in the background
 #define TAG_MOVING_SCENERY 2000
 
 struct IntroCreditsSpriteMetadata
@@ -42,45 +36,44 @@ struct IntroCreditsSpriteMetadata
     u16 xOff;
 };
 
-static const u16 sGrass_Pal[] = INCGFX_U16("graphics/intro/scene_2/grass.png", ".gbapal");
-static const u16 sGrassSunset_Pal[] = INCGFX_U16("graphics/intro/scene_2/grass_sunset.pal", ".gbapal");
-static const u16 sGrassNight_Pal[] = INCGFX_U16("graphics/intro/scene_2/grass_night.pal", ".gbapal");
-static const u32 sGrass_Gfx[] = INCGFX_U32("graphics/intro/scene_2/grass.png", ".4bpp.lz");
-static const u32 sGrass_Tilemap[] = INCGFX_U32("graphics/intro/scene_2/grass_map.bin", ".lz");
-static const u16 sCloudsBg_Pal[] = INCGFX_U16("graphics/intro/scene_2/clouds_bg.pal", ".gbapal");
-static const u16 sCloudsBgSunset_Pal[] = INCGFX_U16("graphics/intro/scene_2/clouds_bg_sunset.pal", ".gbapal");
-static const u32 sCloudsBg_Gfx[] = INCGFX_U32("graphics/intro/scene_2/clouds_bg.png", ".4bpp.lz");
-static const u32 sCloudsBg_Tilemap[] = INCGFX_U32("graphics/intro/scene_2/clouds_bg_map.bin", ".lz");
-static const u16 sClouds_Pal[] = INCGFX_U16("graphics/intro/scene_2/clouds.png", ".gbapal");
-static const u16 sCloudsSunset_Pal[] = INCGFX_U16("graphics/intro/scene_2/clouds_sunset.pal", ".gbapal");
-static const u32 sClouds_Gfx[] = INCGFX_U32("graphics/intro/scene_2/clouds.png", ".4bpp.lz");
-static const u16 sTrees_Pal[] = INCGFX_U16("graphics/intro/scene_2/trees.pal", ".gbapal");
-static const u16 sTreesSunset_Pal[] = INCGFX_U16("graphics/intro/scene_2/trees_sunset.pal", ".gbapal");
-static const u32 sTrees_Gfx[] = INCGFX_U32("graphics/intro/scene_2/trees.png", ".4bpp.lz");
-static const u32 sTrees_Tilemap[] = INCGFX_U32("graphics/intro/scene_2/trees_map.bin", ".lz");
-static const u16 sTreesSmall_Pal[] = INCGFX_U16("graphics/intro/scene_2/trees_small.png", ".gbapal");
-static const u32 sTreesSmall_Gfx[] = INCGFX_U32("graphics/intro/scene_2/trees_small.png", ".4bpp.lz");
-static const u16 sHouses_Pal[] = INCGFX_U16("graphics/intro/scene_2/houses.pal", ".gbapal");
-static const u32 sHouses_Gfx[] = INCGFX_U32("graphics/intro/scene_2/houses.png", ".4bpp.lz"); // only used in credits, coupled with intro because bicycle sequence
-static const u16 sHouseSilhouette_Pal[] = INCGFX_U16("graphics/intro/scene_2/house_silhouette.png", ".gbapal");
-static const u32 sHouses_Tilemap[] = INCGFX_U32("graphics/intro/scene_2/houses_map.bin", ".lz");
-static const u32 sHouseSilhouette_Gfx[] = INCGFX_U32("graphics/intro/scene_2/house_silhouette.png", ".4bpp.lz");
-static const u16 sBrendanCredits_Pal[] = INCGFX_U16("graphics/intro/scene_2/brendan_credits.png", ".gbapal");
-static const u32 sBrendanCredits_Gfx[] = INCGFX_U32("graphics/intro/scene_2/brendan_credits.png", ".4bpp.lz");
-static const u16 sMayCredits_Pal[] = INCGFX_U16("graphics/intro/scene_2/may_credits.png", ".gbapal");
-static const u16 sUnused[0xF0] = {0};
-static const u32 sMayCredits_Gfx[] = INCGFX_U32("graphics/intro/scene_2/may_credits.png", ".4bpp.lz");
-static const u32 sBicycle_Gfx[] = INCGFX_U32("graphics/intro/scene_2/bicycle.png", ".4bpp.lz");
-static const u16 sLatios_Pal[] = INCGFX_U16("graphics/intro/scene_2/latios.png", ".gbapal");
-static const u32 sLatios_Gfx[] = INCGFX_U32("graphics/intro/scene_2/latios.png", ".4bpp.lz");
-static const u16 sLatias_Pal[] = INCGFX_U16("graphics/intro/scene_2/latias.png", ".gbapal");
-static const u32 sLatias_Gfx[] = INCGFX_U32("graphics/intro/scene_2/latias.png", ".4bpp.lz");
+static const u16 sGrass_Pal[]             = INCGFX_U16("graphics/intro/scene_2/grass.png", ".gbapal");
+static const u16 sGrassSunset_Pal[]       = INCGFX_U16("graphics/intro/scene_2/grass_sunset.pal", ".gbapal");
+static const u16 sGrassNight_Pal[]        = INCGFX_U16("graphics/intro/scene_2/grass_night.pal", ".gbapal");
+static const u32 sGrass_Gfx[]             = INCGFX_U32("graphics/intro/scene_2/grass.png", ".4bpp.lz");
+static const u32 sGrass_Tilemap[]         = INCGFX_U32("graphics/intro/scene_2/grass_map.bin", ".lz");
+static const u16 sCloudsBg_Pal[]          = INCGFX_U16("graphics/intro/scene_2/clouds_bg.pal", ".gbapal");
+static const u16 sCloudsBgSunset_Pal[]    = INCGFX_U16("graphics/intro/scene_2/clouds_bg_sunset.pal", ".gbapal");
+static const u32 sCloudsBg_Gfx[]          = INCGFX_U32("graphics/intro/scene_2/clouds_bg.png", ".4bpp.lz");
+static const u32 sCloudsBg_Tilemap[]      = INCGFX_U32("graphics/intro/scene_2/clouds_bg_map.bin", ".lz");
+static const u16 sClouds_Pal[]            = INCGFX_U16("graphics/intro/scene_2/clouds.png", ".gbapal");
+static const u16 sCloudsSunset_Pal[]      = INCGFX_U16("graphics/intro/scene_2/clouds_sunset.pal", ".gbapal");
+static const u32 sClouds_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/clouds.png", ".4bpp.lz");
+static const u16 sTrees_Pal[]             = INCGFX_U16("graphics/intro/scene_2/trees.pal", ".gbapal");
+static const u16 sTreesSunset_Pal[]       = INCGFX_U16("graphics/intro/scene_2/trees_sunset.pal", ".gbapal");
+static const u32 sTrees_Gfx[]             = INCGFX_U32("graphics/intro/scene_2/trees.png", ".4bpp.lz");
+static const u32 sTrees_Tilemap[]         = INCGFX_U32("graphics/intro/scene_2/trees_map.bin", ".lz");
+static const u16 sTreesSmall_Pal[]        = INCGFX_U16("graphics/intro/scene_2/trees_small.png", ".gbapal");
+static const u32 sTreesSmall_Gfx[]        = INCGFX_U32("graphics/intro/scene_2/trees_small.png", ".4bpp.lz");
+static const u16 sHouses_Pal[]            = INCGFX_U16("graphics/intro/scene_2/houses.pal", ".gbapal");
+static const u32 sHouses_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/houses.png", ".4bpp.lz");
+static const u16 sHouseSilhouette_Pal[]   = INCGFX_U16("graphics/intro/scene_2/house_silhouette.png", ".gbapal");
+static const u32 sHouses_Tilemap[]        = INCGFX_U32("graphics/intro/scene_2/houses_map.bin", ".lz");
+static const u32 sHouseSilhouette_Gfx[]   = INCGFX_U32("graphics/intro/scene_2/house_silhouette.png", ".4bpp.lz");
+static const u16 sBrendanCredits_Pal[]    = INCGFX_U16("graphics/intro/scene_2/brendan_credits.png", ".gbapal");
+static const u32 sBrendanCredits_Gfx[]    = INCGFX_U32("graphics/intro/scene_2/brendan_credits.png", ".4bpp.lz");
+static const u16 sMayCredits_Pal[]        = INCGFX_U16("graphics/intro/scene_2/may_credits.png", ".gbapal");
+static const u16 sUnused[0xF0]            = {0};
+static const u32 sMayCredits_Gfx[]        = INCGFX_U32("graphics/intro/scene_2/may_credits.png", ".4bpp.lz");
+static const u32 sBicycle_Gfx[]           = INCGFX_U32("graphics/intro/scene_2/bicycle.png", ".4bpp.lz");
+static const u16 sLatios_Pal[]            = INCGFX_U16("graphics/intro/scene_2/latios.png", ".gbapal");
+static const u32 sLatios_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/latios.png", ".4bpp.lz");
+static const u16 sLatias_Pal[]            = INCGFX_U16("graphics/intro/scene_2/latias.png", ".gbapal");
+static const u32 sLatias_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/latias.png", ".4bpp.lz");
 
 static void SpriteCB_MovingScenery(struct Sprite *sprite);
 static void SpriteCB_Player(struct Sprite *sprite);
 static void SpriteCB_Bicycle(struct Sprite *sprite);
 void SpriteCB_LatiLeftHalf(struct Sprite *sprite);
-static void Task_BicycleBgAnimation(u8 taskId);
 
 static const struct SpriteTemplate sSpriteTemplate_MovingScenery =
 {
@@ -103,27 +96,32 @@ static const struct CompressedSpriteSheet sSpriteSheet_Clouds[] =
     {}
 };
 
-static const union AnimCmd sAnim_Cloud_Largest[] = {
+static const union AnimCmd sAnim_Cloud_Largest[] =
+{
     ANIMCMD_FRAME( 0, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Cloud_Large[] = {
+static const union AnimCmd sAnim_Cloud_Large[] =
+{
     ANIMCMD_FRAME(16, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Cloud_Small[] = {
+static const union AnimCmd sAnim_Cloud_Small[] =
+{
     ANIMCMD_FRAME(20, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Cloud_Smallest[] = {
+static const union AnimCmd sAnim_Cloud_Smallest[] =
+{
     ANIMCMD_FRAME(22, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_Clouds[] = {
+static const union AnimCmd *const sAnims_Clouds[] =
+{
     sAnim_Cloud_Largest,
     sAnim_Cloud_Large,
     sAnim_Cloud_Small,
@@ -225,22 +223,26 @@ static const struct CompressedSpriteSheet sSpriteSheet_TreesSmall[] =
     {}
 };
 
-static const union AnimCmd sAnim_Trees_0[] = {
+static const union AnimCmd sAnim_Trees_0[] =
+{
     ANIMCMD_FRAME( 0, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Trees_1[] = {
+static const union AnimCmd sAnim_Trees_1[] =
+{
     ANIMCMD_FRAME(16, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Trees_2[] = {
+static const union AnimCmd sAnim_Trees_2[] =
+{
     ANIMCMD_FRAME(24, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_Trees[] = {
+static const union AnimCmd *const sAnims_Trees[] =
+{
     sAnim_Trees_0,
     sAnim_Trees_1,
     sAnim_Trees_2
@@ -368,12 +370,14 @@ static const struct CompressedSpriteSheet sSpriteSheet_HouseSilhouette[] =
     {}
 };
 
-static const union AnimCmd sAnim_HouseSilhouette[] = {
+static const union AnimCmd sAnim_HouseSilhouette[] =
+{
     ANIMCMD_FRAME(0, 30),
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_HouseSilhouette[] = {
+static const union AnimCmd *const sAnims_HouseSilhouette[] =
+{
     sAnim_HouseSilhouette
 };
 
@@ -443,7 +447,8 @@ static const struct OamData sOamData_Player =
     .priority = 1
 };
 
-static const union AnimCmd sAnim_Player[] = {
+static const union AnimCmd sAnim_Player[] =
+{
     ANIMCMD_FRAME(  0, 8),
     ANIMCMD_FRAME( 64, 8),
     ANIMCMD_FRAME(128, 8),
@@ -451,7 +456,8 @@ static const union AnimCmd sAnim_Player[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_Player[] = {
+static const union AnimCmd *const sAnims_Player[] =
+{
     sAnim_Player
 };
 
@@ -485,7 +491,8 @@ static const struct OamData sOamData_Bicycle =
     .priority = 1
 };
 
-static const union AnimCmd sAnim_Bicycle[] = {
+static const union AnimCmd sAnim_Bicycle[] =
+{
     ANIMCMD_FRAME(  0, 8),
     ANIMCMD_FRAME( 32, 8),
     ANIMCMD_FRAME( 64, 8),
@@ -493,7 +500,8 @@ static const union AnimCmd sAnim_Bicycle[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_Bicycle[] = {
+static const union AnimCmd *const sAnims_Bicycle[] =
+{
     sAnim_Bicycle
 };
 
@@ -527,17 +535,20 @@ const struct OamData gOamData_Lati =
     .priority = 1
 };
 
-const union AnimCmd gAnim_LatiLeft[] = {
+const union AnimCmd gAnim_LatiLeft[] =
+{
     ANIMCMD_FRAME(  0, 16),
     ANIMCMD_END
 };
 
-const union AnimCmd gAnim_LatiRight[] = {
+const union AnimCmd gAnim_LatiRight[] =
+{
     ANIMCMD_FRAME( 64, 16),
     ANIMCMD_END
 };
 
-const union AnimCmd *const gAnims_Lati[] = {
+const union AnimCmd *const gAnims_Lati[] =
+{
     gAnim_LatiLeft,
     gAnim_LatiRight
 };
@@ -605,10 +616,10 @@ const struct CompressedSpriteSheet gSpriteSheet_IntroLatias[] =
 const struct SpritePalette gSpritePalettes_Credits[] =
 {
     { .data = sBrendanCredits_Pal, .tag = TAG_BRENDAN },
-    { .data = sMayCredits_Pal, .tag = TAG_MAY },
-    { .data = sLatios_Pal, .tag = TAG_LATIOS },
-    { .data = sLatias_Pal, .tag = TAG_LATIAS },
-    {},
+    { .data = sMayCredits_Pal,     .tag = TAG_MAY },
+    { .data = sLatios_Pal,         .tag = TAG_LATIOS },
+    { .data = sLatias_Pal,         .tag = TAG_LATIAS },
+    {}
 };
 
 const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalBrendan[] =
@@ -631,14 +642,14 @@ const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalMay[] =
     {}
 };
 
-
 EWRAM_DATA u16 gIntroCredits_MovingSceneryVBase = 0;
 EWRAM_DATA s16 gIntroCredits_MovingSceneryVOffset = 0;
 EWRAM_DATA s16 gIntroCredits_MovingSceneryState = 0;
 
-
 static void CreateCloudSprites(void);
 static void CreateTreeSprites(void);
+static void CreateHouseSprites(void);
+static void Task_BicycleBgAnimation(u8 taskId);
 
 void LoadIntroPart2Graphics(u8 scenery)
 {
@@ -649,6 +660,7 @@ void LoadIntroPart2Graphics(u8 scenery)
     {
     case 0:
     default:
+        // Sapphire uses clouds here, while Ruby uses trees.
         LZ77UnCompVram(sCloudsBg_Gfx, (void *)(VRAM));
         LZ77UnCompVram(sCloudsBg_Tilemap, (void *)(BG_SCREEN_ADDR(6)));
         LoadPalette(&sCloudsBg_Pal, BG_PLTT_ID(0), sizeof(sCloudsBg_Pal));
@@ -673,21 +685,53 @@ void SetIntroPart2BgCnt(u8 scenery)
 {
     if (scenery == 1)
     {
-        REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(6) | BGCNT_TXT256x256;
-        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(7) | BGCNT_TXT256x256;
-        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
-        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
+        REG_BG3CNT = BGCNT_PRIORITY(3)
+                   | BGCNT_CHARBASE(0)
+                   | BGCNT_16COLOR
+                   | BGCNT_SCREENBASE(6)
+                   | BGCNT_TXT256x256;
+        REG_BG2CNT = BGCNT_PRIORITY(2)
+                   | BGCNT_CHARBASE(0)
+                   | BGCNT_16COLOR
+                   | BGCNT_SCREENBASE(7)
+                   | BGCNT_TXT256x256;
+        REG_BG1CNT = BGCNT_PRIORITY(1)
+                   | BGCNT_CHARBASE(1)
+                   | BGCNT_16COLOR
+                   | BGCNT_SCREENBASE(15)
+                   | BGCNT_TXT256x256;
+        REG_DISPCNT = DISPCNT_MODE_0
+                    | DISPCNT_OBJ_1D_MAP
+                    | DISPCNT_BG1_ON
+                    | DISPCNT_BG2_ON
+                    | DISPCNT_BG3_ON
+                    | DISPCNT_OBJ_ON;
     }
     else
     {
-        REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(6) | BGCNT_TXT256x256;
-        REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(7) | BGCNT_TXT256x256;
-        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
-        REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
+        REG_BG3CNT = BGCNT_PRIORITY(3)
+                   | BGCNT_CHARBASE(0)
+                   | BGCNT_16COLOR
+                   | BGCNT_SCREENBASE(6)
+                   | BGCNT_TXT256x256;
+        REG_BG2CNT = BGCNT_PRIORITY(2)
+                   | BGCNT_CHARBASE(0)
+                   | BGCNT_16COLOR
+                   | BGCNT_SCREENBASE(7)
+                   | BGCNT_TXT256x256;
+        REG_BG1CNT = BGCNT_PRIORITY(1)
+                   | BGCNT_CHARBASE(1)
+                   | BGCNT_16COLOR
+                   | BGCNT_SCREENBASE(15)
+                   | BGCNT_TXT256x256;
+        REG_DISPCNT = DISPCNT_MODE_0
+                    | DISPCNT_OBJ_1D_MAP
+                    | DISPCNT_BG1_ON
+                    | DISPCNT_BG2_ON
+                    | DISPCNT_BG3_ON
+                    | DISPCNT_OBJ_ON;
     }
 }
-
-static void CreateHouseSprites(void);
 
 void LoadCreditsSceneGraphics(u8 scene)
 {
@@ -742,10 +786,25 @@ void LoadCreditsSceneGraphics(u8 scene)
 
 void SetCreditsSceneBgCnt(u8 scene)
 {
-    REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(6) | BGCNT_TXT256x256;
-    REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(7) | BGCNT_TXT256x256;
-    REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(15) | BGCNT_TXT256x256;
-    REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON;
+    REG_BG3CNT = BGCNT_PRIORITY(3)
+               | BGCNT_CHARBASE(0)
+               | BGCNT_16COLOR
+               | BGCNT_SCREENBASE(6)
+               | BGCNT_TXT256x256;
+    REG_BG2CNT = BGCNT_PRIORITY(2)
+               | BGCNT_CHARBASE(0)
+               | BGCNT_16COLOR
+               | BGCNT_SCREENBASE(7)
+               | BGCNT_TXT256x256;
+    REG_BG1CNT = BGCNT_PRIORITY(1)
+               | BGCNT_CHARBASE(1)
+               | BGCNT_16COLOR
+               | BGCNT_SCREENBASE(15)
+               | BGCNT_TXT256x256;
+    REG_DISPCNT = DISPCNT_MODE_0
+                | DISPCNT_OBJ_1D_MAP
+                | DISPCNT_BG_ALL_ON
+                | DISPCNT_OBJ_ON;
 }
 
 #define tMode     data[0] // Can be 0-2, but only != 0 matters. Determines vertical movement for bg2
@@ -759,6 +818,7 @@ void SetCreditsSceneBgCnt(u8 scene)
 #define tBg3PosHi data[8]
 #define tBg3PosLo data[9]
 
+// Create task that manages the moving backgrounds during the bicycle ride
 u8 CreateBicycleBgAnimationTask(u8 mode, u16 bg1Speed, u16 bg2Speed, u16 bg3Speed)
 {
     u8 taskId = CreateTask(Task_BicycleBgAnimation, 0);
@@ -784,6 +844,7 @@ static void Task_BicycleBgAnimation(u8 taskId)
     s16 bg3Speed;
     s32 offset;
 
+    // Move BG1
     bg1Speed = gTasks[taskId].tBg1Speed;
     if (bg1Speed != 0)
     {
@@ -795,6 +856,7 @@ static void Task_BicycleBgAnimation(u8 taskId)
         REG_BG1VOFS = gIntroCredits_MovingSceneryVBase + gIntroCredits_MovingSceneryVOffset;
     }
 
+    // Move BG2
     bg2Speed = gTasks[taskId].tBg2Speed;
     if (bg2Speed != 0)
     {
@@ -809,6 +871,7 @@ static void Task_BicycleBgAnimation(u8 taskId)
             REG_BG2VOFS = gIntroCredits_MovingSceneryVBase;
     }
 
+    // Move BG3
     bg3Speed = gTasks[taskId].tBg3Speed;
     if (bg3Speed != 0)
     {
@@ -840,7 +903,6 @@ void CycleSceneryPalette(u8 mode)
     {
         case 0:
         default:
-            /* stuff */
             if (gMain.vblankCounter1 & 3 || gPaletteFade.active)
                 break;
             if (gMain.vblankCounter1 & 4)
@@ -892,15 +954,12 @@ static void SpriteCB_MovingScenery(struct Sprite *sprite)
         s32 x = ((sprite->x << 16) | (u16)sprite->tXPos) + (u16)sprite->tXOffset;
         sprite->x = x >> 16;
         sprite->tXPos = x;
-        if (sprite->x > 255) sprite->x = -32;
+        if (sprite->x > 255)
+            sprite->x = -32;
         if (sprite->tHasVerticalMove)
-        {
             sprite->y2 = -(gIntroCredits_MovingSceneryVBase + gIntroCredits_MovingSceneryVOffset);
-        }
         else
-        {
             sprite->y2 = -gIntroCredits_MovingSceneryVBase;
-        }
     }
 }
 
@@ -949,7 +1008,7 @@ static void SpriteCB_Player(struct Sprite *sprite)
 
 #define sPlayerSpriteId data[0]
 
-static void SpriteCB_Bicycle(struct Sprite* sprite)
+static void SpriteCB_Bicycle(struct Sprite *sprite)
 {
     sprite->invisible = gSprites[sprite->sPlayerSpriteId].invisible;
     sprite->x = gSprites[sprite->sPlayerSpriteId].x;
@@ -984,7 +1043,7 @@ void SpriteCB_LatiLeftHalf(struct Sprite *sprite)
 
 #define sLeftSpriteId data[0]
 
-void SpriteCB_LatiRightHalf(struct Sprite* sprite)
+void SpriteCB_LatiRightHalf(struct Sprite *sprite)
 {
     sprite->invisible = gSprites[sprite->sLeftSpriteId].invisible;
     sprite->y = gSprites[sprite->sLeftSpriteId].y;
