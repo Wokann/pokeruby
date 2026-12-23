@@ -567,7 +567,7 @@ const struct SpriteTemplate gLeftHeaderSpriteTemplate =
     .anims = sAnims_LeftHeader,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_MoveLeftHeader,
+    .callback = SpriteCB_MoveLeftHeader
 };
 
 const struct SpriteTemplate gTrainerEyesLeftHeaderSpriteTemplate =
@@ -578,7 +578,7 @@ const struct SpriteTemplate gTrainerEyesLeftHeaderSpriteTemplate =
     .anims = sAnims_LeftHeader,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_MoveLeftHeader,
+    .callback = SpriteCB_MoveLeftHeader
 };
 
 static const struct OamData sOamData_SubmenuLeftHeader =
@@ -624,7 +624,7 @@ const struct SpriteTemplate gSubmenuLeftHeaderSpriteTemplate =
     .anims = sAnims_SubmenuLeftHeader,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_MoveLeftHeader,
+    .callback = SpriteCB_MoveLeftHeader
 };
 
 const struct SpriteTemplate gSubmenuLeftHeaderAltPaletteSpriteTemplate =
@@ -635,7 +635,7 @@ const struct SpriteTemplate gSubmenuLeftHeaderAltPaletteSpriteTemplate =
     .anims = sAnims_SubmenuLeftHeader,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_MoveLeftHeader,
+    .callback = SpriteCB_MoveLeftHeader
 };
 
 static const struct OamData sOam_ConditionMonPic =
@@ -704,7 +704,7 @@ const struct SpriteTemplate gSpriteTemplate_RightArrow =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_RightArrow,
+    .callback = SpriteCB_RightArrow
 };
 
 static const union AnimCmd sAnim_UpDownArrow_Up[] =
@@ -750,7 +750,7 @@ const struct SpriteTemplate gSpriteTemplate_UpDownArrow =
     .anims = sAnims_UpDownArrow,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_UpdatePokenavListUpDownArrow,
+    .callback = SpriteCB_UpdatePokenavListUpDownArrow
 };
 
 static const struct OamData sOam_ConditionSelectionIcon =
@@ -886,7 +886,7 @@ static const struct OamData sOamData_RibbonIconBig =
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0,
+    .affineParam = 0
 };
 
 static const union AffineAnimCmd sAffineAnim_RibbonIconBig_Normal[] =
@@ -1041,7 +1041,7 @@ const struct SpriteTemplate gSpinningPokenavSpriteTemplate =
     .anims = sSpinningPokenavAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_SpinningPokenav,
+    .callback = SpriteCB_SpinningPokenav
 };
 
 const struct SpritePalette gSpritePalette_TrainerEyesName = {sTrainerEyesName_Pal, PALTAG_TRAINER_EYES_NAME};
