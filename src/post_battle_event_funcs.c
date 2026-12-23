@@ -1,13 +1,13 @@
 #include "global.h"
-#include "constants/heal_locations.h"
-#include "script_pokemon_util.h"
-#include "event_data.h"
+#include "main.h"
 #include "credits.h"
+#include "event_data.h"
 #include "hall_of_fame.h"
 #include "load_save.h"
-#include "main.h"
 #include "overworld.h"
+#include "script_pokemon_util.h"
 #include "pokemon.h"
+#include "constants/heal_locations.h"
 
 int GameClear(void)
 {
@@ -26,7 +26,7 @@ int GameClear(void)
         FlagSet(FLAG_SYS_GAME_CLEAR);
     }
 
-    if (!GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME))
+    if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2.playTimeHours << 16) | (gSaveBlock2.playTimeMinutes << 8) | gSaveBlock2.playTimeSeconds);
 
     SetContinueGameWarpStatus();
@@ -41,6 +41,7 @@ int GameClear(void)
     for (i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gPlayerParty[i];
+
         if (GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES)
          && !GetMonData(mon, MON_DATA_SANITY_IS_EGG)
          && !GetMonData(mon, MON_DATA_CHAMPION_RIBBON))
