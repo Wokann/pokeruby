@@ -3,7 +3,8 @@
 
 #include "sprite.h"
 
-#define gDecompressionBuffer            (gSharedMem + 0x1E000)
+#define DECOMPRESSION_BUFFER_OFFSET 0x1E000
+#define gDecompressionBuffer (gSharedMem + DECOMPRESSION_BUFFER_OFFSET)
 
 void LZDecompressWram(const u32 *src, void *dest);
 void LZDecompressVram(const u32 *src, void *dest);
