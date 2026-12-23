@@ -1309,21 +1309,21 @@ static void UpdateGridSelectionRect(u8 selectionId)
     case COL_MAKUHITA:
         tileX = (selectionId * 3 + 14);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], eRouletteGridTilemap + 0x119, tileX, 7, 3, 13);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], &eRouletteGridTilemap[281], tileX, 7, 3, 13);
         break;
     case ROW_ORANGE:
     case ROW_GREEN:
     case ROW_PURPLE:
         tileY = ((selectionId - 1) / 5 * 3 + 10);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], eRouletteGridTilemap + 0x140, 14, tileY, 16, 3);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], &eRouletteGridTilemap[320], 14, tileY, 16, 3);
         break;
     // Individual square
     default:
-        tileX = (GET_COL(selectionId) * 3 + 14);
+        tileX = GET_COL(selectionId) * 3 + 14;
         tileY = ((selectionId - 1) / 5 * 3 + 7);
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
-        SetTilemapRect(&gBGTilemapBuffers[2][0], eRouletteGridTilemap + 0x110, tileX, tileY, 3, 3);
+        SetTilemapRect(&gBGTilemapBuffers[2][0], &eRouletteGridTilemap[272], tileX, tileY, 3, 3);
         break;
     }
 }
@@ -2139,9 +2139,11 @@ static bool8 IsHitInBetSelection(u8 gridSquare, u8 betSelection)
         switch (betSelection)
         {
         case SELECTION_NONE:
-            return 3;
-            break;
-        case COL_WYNAUT ... COL_MAKUHITA:
+            return 3; // should never happen, player must place bet
+        case COL_WYNAUT:
+        case COL_AZURILL:
+        case COL_SKITTY:
+        case COL_MAKUHITA:
             if (hit == betSelection + ROW_ORANGE
              || hit == betSelection + ROW_GREEN
              || hit == betSelection + ROW_PURPLE)
@@ -2150,9 +2152,11 @@ static bool8 IsHitInBetSelection(u8 gridSquare, u8 betSelection)
         case ROW_ORANGE:
         case ROW_GREEN:
         case ROW_PURPLE:
-            if (!(hit < betSelection + COL_WYNAUT) && !(hit > betSelection + COL_MAKUHITA))
+            if (hit >= (betSelection + COL_WYNAUT)
+             && hit <= (betSelection + COL_MAKUHITA))
                 return TRUE;
             break;
+        // Individual square
         default:
             if (hit == betSelection)
                 return TRUE;
@@ -2253,23 +2257,25 @@ static void FlashSelectionOnWheel(u8 selectionId)
 
 static void DrawGridBackground(u8 selectionId)
 {
-    vu8 i;
-    vu8 j;
-    vu16 x;
-    vu16 y;
+    vu8 i, j;
+    vu16 x, y;
     vu8 tilemapOffset;
     u8 selectionIds[NUM_BOARD_POKES >= NUM_BOARD_COLORS ? NUM_BOARD_POKES + 1 : NUM_BOARD_COLORS + 1];
     u8 numSquares;
-    // Highlight selected square
-    // (just buffers the highlight, it's actually drawn in VBlankCB_Roulette)
     sRoulette->updateGridHighlight = TRUE;
     ShowHideGridIcons(FALSE, 0);
     SetTilemapRect(gBGTilemapBuffers[1], eRouletteGridTilemap, 14, 7, 16, 13);
+
+    // Highlight selected square
+    // (just buffers the highlight, it's actually drawn in VBlankCB_Roulette)
     switch (selectionId)
     {
     case SELECTION_NONE:
         return;
-    case COL_WYNAUT ... COL_MAKUHITA:
+    case COL_WYNAUT:
+    case COL_AZURILL:
+    case COL_SKITTY:
+    case COL_MAKUHITA:
         numSquares = NUM_BOARD_COLORS + 1; // For each poke column, 3 colors and a header
         for (i = 0; i < numSquares; i++)
             selectionIds[i] = i * ROW_ORANGE + selectionId;
@@ -2296,9 +2302,9 @@ static void DrawGridBackground(u8 selectionId)
         for (j = 0; j < 3; j++)
         {
             y = (sGridSelections[selectionIds[i]].y + j) * 32;
-            gBGTilemapBuffers[1][x + y + 0] = eRouletteGridTilemap[0xD0 + (tilemapOffset + j) * 3 + 0];
-            gBGTilemapBuffers[1][x + y + 1] = eRouletteGridTilemap[0xD0 + (tilemapOffset + j) * 3 + 1];
-            gBGTilemapBuffers[1][x + y + 2] = eRouletteGridTilemap[0xD0 + (tilemapOffset + j) * 3 + 2];
+            gBGTilemapBuffers[1][x + y + 0] = eRouletteGridTilemap[(tilemapOffset + j) * 3 + 208 + 0];
+            gBGTilemapBuffers[1][x + y + 1] = eRouletteGridTilemap[(tilemapOffset + j) * 3 + 208 + 1];
+            gBGTilemapBuffers[1][x + y + 2] = eRouletteGridTilemap[(tilemapOffset + j) * 3 + 208 + 2];
         }
     }
 }
