@@ -86,7 +86,6 @@ static const u8 *const sUnusedSSTicketMessages[] =
 
 // UB here if an item with type ITEM_USE_MAIL or ITEM_USE_BAG_MENU uses SetUpItemUseCallback
 // Never occurs in vanilla, but can occur with improperly created items
-
 static const MainCallback sItemUseCallbacks[] =
 {
     [ITEM_USE_PARTY_MENU - 1]  = CB2_ShowPartyMenuForItemUse,
