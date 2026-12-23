@@ -2097,23 +2097,23 @@ void ShiftStillObjectEventCoords(struct ObjectEvent *objectEvent)
 void UpdateObjectEventCoordsForCameraUpdate(void)
 {
     u8 i;
-    s16 deltaX;
-    s16 deltaY;
+    s16 dx;
+    s16 dy;
 
     if (gCamera.active)
     {
-        deltaX = gCamera.x;
-        deltaY = gCamera.y;
+        dx = gCamera.x;
+        dy = gCamera.y;
         for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
         {
             if (gObjectEvents[i].active)
             {
-                gObjectEvents[i].initialCoords.x -= deltaX;
-                gObjectEvents[i].initialCoords.y -= deltaY;
-                gObjectEvents[i].currentCoords.x -= deltaX;
-                gObjectEvents[i].currentCoords.y -= deltaY;
-                gObjectEvents[i].previousCoords.x -= deltaX;
-                gObjectEvents[i].previousCoords.y -= deltaY;
+                gObjectEvents[i].initialCoords.x -= dx;
+                gObjectEvents[i].initialCoords.y -= dy;
+                gObjectEvents[i].currentCoords.x -= dx;
+                gObjectEvents[i].currentCoords.y -= dy;
+                gObjectEvents[i].previousCoords.x -= dx;
+                gObjectEvents[i].previousCoords.y -= dy;
             }
         }
     }
@@ -2961,12 +2961,12 @@ static bool8 ObjectEventCB2_BerryTree(struct ObjectEvent *objectEvent, struct Sp
 
 bool8 MovementType_BerryTreeGrowth_Normal(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
-    u8 berryTreeStage;
+    u8 berryStage;
     ClearObjectEventMovement(objectEvent, sprite);
     objectEvent->invisible = TRUE;
     sprite->invisible = TRUE;
-    berryTreeStage = GetStageByBerryTreeId(objectEvent->trainerRange_berryTreeId);
-    if (berryTreeStage == BERRY_STAGE_NO_BERRY)
+    berryStage = GetStageByBerryTreeId(objectEvent->trainerRange_berryTreeId);
+    if (berryStage == BERRY_STAGE_NO_BERRY)
     {
         if (!(sprite->sBerryTreeFlags & BERRY_FLAG_JUST_PICKED) && sprite->animNum == BERRY_STAGE_BERRIES - 1)
         {
@@ -2975,14 +2975,14 @@ bool8 MovementType_BerryTreeGrowth_Normal(struct ObjectEvent *objectEvent, struc
             gFieldEffectArguments[2] = sprite->subpriority - 1;
             gFieldEffectArguments[3] = sprite->oam.priority;
             FieldEffectStart(FLDEFF_BERRY_TREE_GROWTH_SPARKLE);
-            sprite->animNum = 0;
+            sprite->animNum = berryStage;
         }
         return FALSE;
     }
     objectEvent->invisible = FALSE;
     sprite->invisible = FALSE;
-    berryTreeStage--;
-    if (sprite->animNum != berryTreeStage)
+    berryStage--;
+    if (sprite->animNum != berryStage)
     {
         sprite->sTypeFuncId = BERRYTREEFUNC_SPARKLE_START;
         return TRUE;

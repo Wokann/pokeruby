@@ -3667,7 +3667,7 @@ const u8 gDebugText_ExecutionCountAndTime[] = _(
 void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task)
 {
     u8 i;
-    bool8 noEffect;
+    bool8 cannotUseEffect;
 
     gTasks[taskId].func = TaskDummy;
     SetPartyMenuItemUseContext(taskId, itemId, task);
@@ -3676,12 +3676,12 @@ void ItemUseCB_RareCandy(u8 taskId, u16 itemId, TaskFunc task)
     {
         for (i = 0; i < NUM_STATS; i++)
             ePartyMenu2.pmStatGrowths[i] = GetMonData(gPartyMenu.pokemon, sStatDataTypes[i]);
-        noEffect = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, itemId, 0);
+        cannotUseEffect = ExecuteTableBasedItemEffect_(gPartyMenu.primarySelectedMonIndex, itemId, 0);
     }
     else
-        noEffect = TRUE;
+        cannotUseEffect = TRUE;
 
-    if (noEffect)
+    if (cannotUseEffect)
     {
         gPartyMenuActionResult = PARTY_MENU_RESULT_NONE;
         PlaySE(SE_SELECT);
