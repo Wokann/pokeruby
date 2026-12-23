@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "evolution_graphics.h"
 #include "sprite.h"
 #include "trig.h"
@@ -9,17 +8,22 @@
 #include "sound.h"
 #include "constants/songs.h"
 #include "palette.h"
-// this file's functions
-static void SpriteCB_Sparkle_Dummy(struct Sprite* sprite);
+#include "constants/rgb.h"
+
+static void SpriteCB_Sparkle_Dummy(struct Sprite *sprite);
+
 static void Task_Sparkles_SpiralUpward_Init(u8 taskId);
 static void Task_Sparkles_SpiralUpward(u8 taskId);
 static void Task_Sparkles_SpiralUpward_End(u8 taskId);
+
 static void Task_Sparkles_ArcDown_Init(u8 taskId);
 static void Task_Sparkles_ArcDown(u8 taskId);
 static void Task_Sparkles_ArcDown_End(u8 taskId);
+
 static void Task_Sparkles_CircleInward_Init(u8 taskId);
 static void Task_Sparkles_CircleInward(u8 taskId);
 static void Task_Sparkles_CircleInward_End(u8 taskId);
+
 static void Task_Sparkles_SprayAndFlash_Init(u8 taskId);
 static void Task_Sparkles_SprayAndFlash(u8 taskId);
 static void Task_Sparkles_SprayAndFlashTrade_Init(u8 taskId);
@@ -28,13 +32,12 @@ static void Task_Sparkles_SprayAndFlash_End(u8 taskId);
 
 static void Task_CycleEvolutionMonSprite_Init(u8 taskId);
 static void Task_CycleEvolutionMonSprite_TryEnd(u8 taskId);
+static void Task_CycleEvolutionMonSprite_UpdateSize(u8 taskId);
 static void EndOnPreEvoMon(u8 taskId);
 static void EndOnPostEvoMon(u8 taskId);
-static void Task_CycleEvolutionMonSprite_UpdateSize(u8 taskId);
 
 #define TAG_SPARKLE 1001
 
-// const data
 static const u16 sEvoSparkle_Pal[] = INCGFX_U16("graphics/misc/evo_sparkle.png", ".gbapal");
 static const u32 sEvoSparkle_Gfx[] = INCGFX_U32("graphics/misc/evo_sparkle.png", ".4bpp.lz");
 
@@ -43,6 +46,7 @@ static const struct CompressedSpriteSheet sEvoSparkleSpriteSheets[] =
     {sEvoSparkle_Gfx, TILE_SIZE_4BPP, TAG_SPARKLE},
     {NULL, 0, 0}
 };
+
 static const struct SpritePalette sEvoSparkleSpritePals[] =
 {
     {sEvoSparkle_Pal, TAG_SPARKLE},
@@ -106,9 +110,7 @@ static const s16 sUnused[] =
      4, 0x10
 };
 
-// code
-
-static void SpriteCB_Sparkle_Dummy(struct Sprite* sprite)
+static void SpriteCB_Sparkle_Dummy(struct Sprite *sprite)
 {
 
 }
@@ -117,9 +119,7 @@ static void SetEvoSparklesMatrices(void)
 {
     u16 i;
     for (i = 0; i < ARRAY_COUNT(sEvoSparkleMatrices); i++)
-    {
         SetOamMatrix(20 + i, sEvoSparkleMatrices[i], 0, 0, sEvoSparkleMatrices[i]);
-    }
 }
 
 #define sSpeed     data[3]
@@ -127,15 +127,15 @@ static void SetEvoSparklesMatrices(void)
 #define sTrigIdx   data[6]
 #define sTimer     data[7]
 
-static void SpriteCB_Sparkle_SpiralUpward(struct Sprite* sprite)
+static void SpriteCB_Sparkle_SpiralUpward(struct Sprite *sprite)
 {
     if (sprite->y > 8)
     {
         u8 matrixNum;
 
         sprite->y = 88 - (sprite->sTimer * sprite->sTimer) / 80;
-        sprite->y2 = Sin((u8)(sprite->sTrigIdx), sprite->sAmplitude) / 4;
-        sprite->x2 = Cos((u8)(sprite->sTrigIdx), sprite->sAmplitude);
+        sprite->y2 = Sin((u8)sprite->sTrigIdx, sprite->sAmplitude) / 4;
+        sprite->x2 = Cos((u8)sprite->sTrigIdx, sprite->sAmplitude);
         sprite->sTrigIdx += 4;
         if (sprite->sTimer & 1)
             sprite->sAmplitude--;
@@ -150,7 +150,9 @@ static void SpriteCB_Sparkle_SpiralUpward(struct Sprite* sprite)
         sprite->oam.matrixNum = matrixNum;
     }
     else
+    {
         DestroySprite(sprite);
+    }
 }
 
 static void CreateSparkle_SpiralUpward(u8 trigIdx)
@@ -167,18 +169,20 @@ static void CreateSparkle_SpiralUpward(u8 trigIdx)
     }
 }
 
-static void SpriteCB_Sparkle_ArcDown(struct Sprite* sprite)
+static void SpriteCB_Sparkle_ArcDown(struct Sprite *sprite)
 {
     if (sprite->y < 88)
     {
         sprite->y = 8 + (sprite->sTimer * sprite->sTimer) / 5;
-        sprite->y2 = Sin((u8)(sprite->sTrigIdx), sprite->sAmplitude) / 4;
-        sprite->x2 = Cos((u8)(sprite->sTrigIdx), sprite->sAmplitude);
+        sprite->y2 = Sin((u8)sprite->sTrigIdx, sprite->sAmplitude) / 4;
+        sprite->x2 = Cos((u8)sprite->sTrigIdx, sprite->sAmplitude);
         sprite->sAmplitude = 8 + Sin((u8)(sprite->sTimer * 4), 40);
         sprite->sTimer++;
     }
     else
+    {
         DestroySprite(sprite);
+    }
 }
 
 static void CreateSparkle_ArcDown(u8 trigIdx)
@@ -196,17 +200,19 @@ static void CreateSparkle_ArcDown(u8 trigIdx)
     }
 }
 
-static void SpriteCB_Sparkle_CircleInward(struct Sprite* sprite)
+static void SpriteCB_Sparkle_CircleInward(struct Sprite *sprite)
 {
     if (sprite->sAmplitude > 8)
     {
-        sprite->y2 = Sin((u8)(sprite->sTrigIdx), sprite->sAmplitude);
-        sprite->x2 = Cos((u8)(sprite->sTrigIdx), sprite->sAmplitude);
+        sprite->y2 = Sin((u8)sprite->sTrigIdx, sprite->sAmplitude);
+        sprite->x2 = Cos((u8)sprite->sTrigIdx, sprite->sAmplitude);
         sprite->sAmplitude -= sprite->sSpeed;
         sprite->sTrigIdx += 4;
     }
     else
+    {
         DestroySprite(sprite);
+    }
 }
 
 static void CreateSparkle_CircleInward(u8 trigIdx, u8 speed)
@@ -225,7 +231,7 @@ static void CreateSparkle_CircleInward(u8 trigIdx, u8 speed)
     }
 }
 
-static void SpriteCB_Sparkle_Spray(struct Sprite* sprite)
+static void SpriteCB_Sparkle_Spray(struct Sprite *sprite)
 {
     if (!(sprite->sTimer & 3))
         sprite->y++;
@@ -233,12 +239,14 @@ static void SpriteCB_Sparkle_Spray(struct Sprite* sprite)
     {
         u8 matrixNum;
 
-        sprite->y2 = -Sin((u8)(sprite->sTrigIdx), sprite->sAmplitude);
+        sprite->y2 = -Sin((u8)sprite->sTrigIdx, sprite->sAmplitude);
         sprite->x = (DISPLAY_WIDTH / 2) + (sprite->sSpeed * sprite->sTimer) / 3;
         sprite->sTrigIdx++;
         matrixNum = 31 - (sprite->sTrigIdx * 12 / 128);
         if (sprite->sTrigIdx > 64)
+        {
             sprite->subpriority = 1;
+        }
         else
         {
             sprite->invisible = FALSE;
@@ -252,7 +260,9 @@ static void SpriteCB_Sparkle_Spray(struct Sprite* sprite)
         sprite->sTimer++;
     }
     else
+    {
         DestroySprite(sprite);
+    }
 }
 
 static void CreateSparkle_Spray(u8 id)
@@ -277,7 +287,7 @@ void LoadEvoSparkleSpriteAndPal(void)
 }
 
 #define tPalNum data[1]
-#define tTimer   data[15]
+#define tTimer  data[15]
 
 u8 EvolutionSparkles_SpiralUpward(u16 palNum)
 {
@@ -290,9 +300,9 @@ static void Task_Sparkles_SpiralUpward_Init(u8 taskId)
 {
     SetEvoSparklesMatrices();
     gTasks[taskId].tTimer = 0;
-    BeginNormalPaletteFade(3 << gTasks[taskId].tPalNum, 10, 0, 16, RGB_WHITE);
+    BeginNormalPaletteFade(3 << gTasks[taskId].tPalNum, 0xA, 0, 0x10, RGB_WHITE);
     gTasks[taskId].func = Task_Sparkles_SpiralUpward;
-    PlaySE(SE_M_MEGA_KICK);
+    PlaySE(SE_M_MEGA_KICK); // 'Charging up' sound for the sparkles as they spiral upwards
 }
 
 static void Task_Sparkles_SpiralUpward(u8 taskId)
@@ -303,7 +313,7 @@ static void Task_Sparkles_SpiralUpward(u8 taskId)
         {
             u8 i;
             for (i = 0; i < 4; i++)
-                CreateSparkle_SpiralUpward((0x78 & gTasks[taskId].tTimer) * 2 + i * 64);
+                CreateSparkle_SpiralUpward((gTasks[taskId].tTimer & 120) * 2 + i * 64);
         }
         gTasks[taskId].tTimer++;
     }
@@ -348,7 +358,9 @@ static void Task_Sparkles_ArcDown(u8 taskId)
         gTasks[taskId].tTimer++;
     }
     else
+    {
         gTasks[taskId].func = Task_Sparkles_ArcDown_End;
+    }
 }
 
 static void Task_Sparkles_ArcDown_End(u8 taskId)
@@ -388,7 +400,9 @@ static void Task_Sparkles_CircleInward(u8 taskId)
         gTasks[taskId].tTimer++;
     }
     else
+    {
         gTasks[taskId].func = Task_Sparkles_CircleInward_End;
+    }
 }
 
 static void Task_Sparkles_CircleInward_End(u8 taskId)
@@ -410,7 +424,7 @@ static void Task_Sparkles_SprayAndFlash_Init(u8 taskId)
     SetEvoSparklesMatrices();
     gTasks[taskId].tTimer = 0;
     CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(2)], &gPlttBufferUnfaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
-    BeginNormalPaletteFade(0xFFF9001C, 0, 0, 16, RGB_WHITE);
+    BeginNormalPaletteFade(0xFFF9001C, 0, 0, 0x10, RGB_WHITE);
     gTasks[taskId].func = Task_Sparkles_SprayAndFlash;
     PlaySE(SE_M_PETAL_DANCE);
 }
@@ -431,13 +445,15 @@ static void Task_Sparkles_SprayAndFlash(u8 taskId)
                 CreateSparkle_Spray(i);
             break;
         case 32:
-            BeginNormalPaletteFade(0xFFFF001C, 16, 16, 0, RGB_WHITE);
+            BeginNormalPaletteFade(0xFFFF001C, 0x10, 0x10, 0, RGB_WHITE);
             break;
         }
         gTasks[taskId].tTimer++;
     }
     else
+    {
         gTasks[taskId].func = Task_Sparkles_SprayAndFlash_End;
+    }
 }
 
 static void Task_Sparkles_SprayAndFlash_End(u8 taskId)
@@ -446,6 +462,7 @@ static void Task_Sparkles_SprayAndFlash_End(u8 taskId)
         DestroyTask(taskId);
 }
 
+// Separate from EvolutionSparkles_SprayAndFlash because different palettes fade to white
 u8 EvolutionSparkles_SprayAndFlash_Trade(u16 species)
 {
     u8 taskId = CreateTask(Task_Sparkles_SprayAndFlashTrade_Init, 0);
@@ -458,7 +475,7 @@ static void Task_Sparkles_SprayAndFlashTrade_Init(u8 taskId)
     SetEvoSparklesMatrices();
     gTasks[taskId].tTimer = 0;
     CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(2)], &gPlttBufferUnfaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
-    BeginNormalPaletteFade(0xFFF90001, 0, 0, 16, RGB_WHITE);
+    BeginNormalPaletteFade(0xFFF90001, 0, 0, 0x10, RGB_WHITE);
     gTasks[taskId].func = Task_Sparkles_SprayAndFlashTrade;
     PlaySE(SE_M_PETAL_DANCE);
 }
@@ -479,38 +496,41 @@ static void Task_Sparkles_SprayAndFlashTrade(u8 taskId)
                 CreateSparkle_Spray(i);
             break;
         case 32:
-            BeginNormalPaletteFade(0xFFFF0001, 16, 16, 0, RGB_WHITE);
+            BeginNormalPaletteFade(0xFFFF0001, 0x10, 0x10, 0, RGB_WHITE);
             break;
         }
         gTasks[taskId].tTimer++;
     }
     else
+    {
         gTasks[taskId].func = Task_Sparkles_SprayAndFlash_End;
+    }
 }
 
 #undef tTimer
 #undef tPalNum
 #undef tSpecies
 
-static void SpriteCB_EvolutionMonSprite(struct Sprite* sprite)
+static void SpriteCB_EvolutionMonSprite(struct Sprite *sprite)
 {
 
 }
 
 #define tPreEvoSpriteId     data[1]
 #define tPostEvoSpriteId    data[2]
-#define tEvoStopped         data[8]
 #define tPreEvoScale        data[3]
 #define tPostEvoScale       data[4]
 #define tShowingPostEvo     data[5]
 #define tScaleSpeed         data[6]
+#define tEvoStopped         data[8]
 
 #define MATRIX_PRE_EVO  30
 #define MATRIX_POST_EVO 31
+
 #define MON_MAX_SCALE 256
 #define MON_MIN_SCALE 16
 
-
+// Alternately grow/shrink the pre-evolution and post-evolution mon sprites
 u8 CycleEvolutionMonSprite(u8 preEvoSpriteId, u8 postEvoSpriteId)
 {
     u16 i;
@@ -554,12 +574,18 @@ static void Task_CycleEvolutionMonSprite_Init(u8 taskId)
     gTasks[taskId].func = Task_CycleEvolutionMonSprite_TryEnd;
 }
 
+// Try to end sprite cycling
+// If evo hasn't stopped and growth/shrink speed hasn't been maxed out, start another cycle
 static void Task_CycleEvolutionMonSprite_TryEnd(u8 taskId)
 {
     if (gTasks[taskId].tEvoStopped)
+    {
         EndOnPreEvoMon(taskId);
+    }
     else if (gTasks[taskId].tScaleSpeed == 128)
+    {
         EndOnPostEvoMon(taskId);
+    }
     else
     {
         gTasks[taskId].tScaleSpeed += 2;
@@ -571,22 +597,31 @@ static void Task_CycleEvolutionMonSprite_TryEnd(u8 taskId)
 static void Task_CycleEvolutionMonSprite_UpdateSize(u8 taskId)
 {
     if (gTasks[taskId].tEvoStopped)
+    {
         gTasks[taskId].func = EndOnPreEvoMon;
+    }
     else
     {
         u16 oamMatrixArg;
         u8 numSpritesFinished = 0;
         if (!gTasks[taskId].tShowingPostEvo)
         {
+            // Set pre-evo sprite growth
             if (gTasks[taskId].tPreEvoScale < MON_MAX_SCALE - gTasks[taskId].tScaleSpeed)
+            {
                 gTasks[taskId].tPreEvoScale += gTasks[taskId].tScaleSpeed;
+            }
             else
             {
                 gTasks[taskId].tPreEvoScale = MON_MAX_SCALE;
                 numSpritesFinished++;
             }
+
+            // Set post-evo sprite shrink
             if (gTasks[taskId].tPostEvoScale > MON_MIN_SCALE + gTasks[taskId].tScaleSpeed)
+            {
                 gTasks[taskId].tPostEvoScale  -= gTasks[taskId].tScaleSpeed;
+            }
             else
             {
                 gTasks[taskId].tPostEvoScale = MON_MIN_SCALE;
@@ -595,26 +630,38 @@ static void Task_CycleEvolutionMonSprite_UpdateSize(u8 taskId)
         }
         else
         {
+            // Set post-evo sprite growth
             if (gTasks[taskId].tPostEvoScale < MON_MAX_SCALE - gTasks[taskId].tScaleSpeed)
+            {
                 gTasks[taskId].tPostEvoScale += gTasks[taskId].tScaleSpeed;
+            }
             else
             {
                 gTasks[taskId].tPostEvoScale = MON_MAX_SCALE;
                 numSpritesFinished++;
             }
+
+            // Set pre-evo sprite shrink
             if (gTasks[taskId].tPreEvoScale > MON_MIN_SCALE + gTasks[taskId].tScaleSpeed)
+            {
                 gTasks[taskId].tPreEvoScale  -= gTasks[taskId].tScaleSpeed;
+            }
             else
             {
                 gTasks[taskId].tPreEvoScale = MON_MIN_SCALE;
                 numSpritesFinished++;
             }
         }
+
+        // Grow/shrink pre-evo sprite
         oamMatrixArg = 65536 / gTasks[taskId].tPreEvoScale;
         SetOamMatrix(MATRIX_PRE_EVO, oamMatrixArg, 0, 0, oamMatrixArg);
 
+        // Grow/shrink post-evo sprite
         oamMatrixArg = 65536 / gTasks[taskId].tPostEvoScale;
         SetOamMatrix(MATRIX_POST_EVO, oamMatrixArg, 0, 0, oamMatrixArg);
+
+        // Both sprites have reached their size extreme
         if (numSpritesFinished == 2)
             gTasks[taskId].func = Task_CycleEvolutionMonSprite_TryEnd;
     }
