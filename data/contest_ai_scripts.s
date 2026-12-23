@@ -13,7 +13,7 @@
 	enum MON_4
 
 	.align 2
-gContestAI_ScriptsTable:: @ 81DC118
+gContestAI_ScriptsTable::
 	.4byte AI_CheckBadMove      @ CONTEST_AI_CHECK_BAD_MOVE
 	.4byte AI_CheckCombo        @ CONTEST_AI_CHECK_COMBO
 	.4byte AI_CheckBoring       @ CONTEST_AI_CHECK_BORING
@@ -47,9 +47,9 @@ gContestAI_ScriptsTable:: @ 81DC118
 	.4byte AI_Nothing           @ CONTEST_AI_DUMMY_24
 	.4byte AI_Nothing           @ CONTEST_AI_DUMMY_25
 
-@ Unreferenced AI routine to encourage moves that improve condition on the first
-@ turn. Additionally, it checks the appeal order of the user and the effect
-@ type, but the code is buggy and doesn't affect the score.
+
+@ Unreferenced. Encourages improving condition on the first appeal.
+@ The startle bonus is unreachable because a move cannot have both effect types.
 AI_CheckTiming:
 	if_appeal_num_not_eq 0, AI_CheckTiming_SkipCondition
 	if_effect_not_eq CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS, AI_CheckTiming_SkipCondition
@@ -65,13 +65,15 @@ AI_CheckTiming_TryStartle:
 AI_CheckTiming_End:
 	end
 
-@ Unreferenced AI routine that doesn't make much sense.
+@ Unused, doesnt make much sense
+@ Encourages using an avoid being startled move
+@ The various appeal and turn checks are pointless, it will always encourage these moves
 AI_AvoidStartle:
 	if_appeal_num_eq 0, AI_AvoidStartle_1stAppeal
 	if_appeal_num_eq 1, AI_AvoidStartle_2ndAppeal
 	if_appeal_num_eq 2, AI_AvoidStartle_3rdAppeal
 	if_appeal_num_eq 3, AI_AvoidStartle_4thAppeal
-	if_last_appeal AI_AvoidStartle_LastAppeal
+	if_last_appeal      AI_AvoidStartle_LastAppeal
 	end
 AI_AvoidStartle_1stAppeal:
 	if_user_order_not_eq MON_1, AI_AvoidStartle_EncourageIfAvoidMove
@@ -115,7 +117,6 @@ AI_AvoidStartle_LastAppeal:
 AI_AvoidStartle_Encourage:
 	score +10
 	end
-
 AI_AvoidStartle_End:
 	end
 
@@ -127,12 +128,14 @@ AI_PreferMostAppealingMove_Encourage:
 	score +10
 	end
 
+@ Discourages using the same move multiple times if it would get boring
 AI_CheckBoring:
 	if_effect_eq CONTEST_EFFECT_REPETITION_NOT_BORING, AI_CheckBoring_NotBoring
 	if_move_used_count_eq 1, AI_CheckBoring_1stRepeat
 	if_move_used_count_eq 2, AI_CheckBoring_2ndRepeat
 	if_move_used_count_eq 3, AI_CheckBoring_3rdRepeat
 	if_move_used_count_eq 4, AI_CheckBoring_4thRepeat
+	@ No repeats
 	end
 AI_CheckBoring_1stRepeat:
 	score -5
@@ -149,6 +152,10 @@ AI_CheckBoring_4thRepeat:
 AI_CheckBoring_NotBoring:
 	end
 
+@ Strongly encourages using an exciting move if user is in a position to receive the max excitement bonus
+@ Encourages using exciting moves in general
+@ If the user doesnt have a good exciting move to use, then encourage lowering excitement to prevent
+@ opponents from benefitting from the excitement
 AI_CheckExcitement:
 	if_move_excitement_less_than 0, AI_CheckExcitement_Negative
 	if_move_excitement_eq 0, AI_CheckExcitement_Neutral
@@ -206,6 +213,10 @@ AI_CheckExcitement_Positive_Repeat:
 AI_CheckExcitement_End:
 	end
 
+@ Strongly encourages using a move if it would finish a combo
+@ Encourages using a move if it would start a combo
+@ Discourages starting a combo in the last round
+@ Discourages using a combo finisher when its combo starter hasnt been used yet
 AI_CheckCombo:
 	if_would_finish_combo AI_CheckCombo_WouldFinish
 	call AI_CheckCombo_CheckStarter
@@ -252,21 +263,22 @@ AI_CheckCombo_StarterOnLastAppeal:
 AI_CheckCombo_End:
 	end
 
+@ Checks if move should be encouraged based on its effect
 AI_CheckGoodMove:
-	if_effect_eq CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION, AI_CGM_BetterWithGoodCondition
-	if_effect_eq CONTEST_EFFECT_NEXT_APPEAL_EARLIER, AI_CGM_NextAppealEarlier
-	if_effect_eq CONTEST_EFFECT_NEXT_APPEAL_LATER, AI_CGM_NextAppealLater
-	if_effect_eq CONTEST_EFFECT_REPETITION_NOT_BORING, AI_CGM_RepetitionNotBoring
+	if_effect_eq CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION,            AI_CGM_BetterWithGoodCondition
+	if_effect_eq CONTEST_EFFECT_NEXT_APPEAL_EARLIER,                   AI_CGM_NextAppealEarlier
+	if_effect_eq CONTEST_EFFECT_NEXT_APPEAL_LATER,                     AI_CGM_NextAppealLater
+	if_effect_eq CONTEST_EFFECT_REPETITION_NOT_BORING,                 AI_CGM_RepetitionNotBoring
 	if_effect_eq CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS, AI_CGM_ImproveCondition
-	if_effect_eq CONTEST_EFFECT_DONT_EXCITE_AUDIENCE, AI_CGM_DontExciteAudience
-	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES, AI_CGM_AppealAsGoodAsPrevOnes
-	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE, AI_CGM_AppealAsGoodAsPrevOne
-	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED, AI_CGM_BetterWhenAudienceExcited
-	if_effect_eq CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS, AI_CGM_WorsenConditionOfPrevMons
-	if_effect_eq CONTEST_EFFECT_SHIFT_JUDGE_ATTENTION, AI_CGM_TargetMonWithJudgesAttention
-	if_effect_eq CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION, AI_CGM_TargetMonWithJudgesAttention
-	if_effect_eq CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS, AI_CGM_MakeFollowingMonsNervous
-	if_effect_eq CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN, AI_CGM_JamsOthersButMissOneTurn
+	if_effect_eq CONTEST_EFFECT_DONT_EXCITE_AUDIENCE,                  AI_CGM_DontExciteAudience
+	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES,           AI_CGM_AppealAsGoodAsPrevOnes
+	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE,            AI_CGM_AppealAsGoodAsPrevOne
+	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,          AI_CGM_BetterWhenAudienceExcited
+	if_effect_eq CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,         AI_CGM_WorsenConditionOfPrevMons
+	if_effect_eq CONTEST_EFFECT_SHIFT_JUDGE_ATTENTION,                 AI_CGM_TargetMonWithJudgesAttention
+	if_effect_eq CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,     AI_CGM_TargetMonWithJudgesAttention
+	if_effect_eq CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,           AI_CGM_MakeFollowingMonsNervous
+	if_effect_eq CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN,         AI_CGM_JamsOthersButMissOneTurn
 	end
 
 AI_CGM_BetterWithGoodCondition:
@@ -290,6 +302,7 @@ AI_CGM_BetterWithGoodCondition_0:
 	score -20
 	end
 
+@ BUG: These two checks compare effect IDs to move IDs, testing for Headbutt and Horn Attack.
 AI_CGM_NextAppealEarlier:
 	if_user_doesnt_have_move CONTEST_EFFECT_BETTER_IF_FIRST, AI_CGM_End
 	if_random_less_than 50, AI_CGM_End
@@ -307,6 +320,7 @@ AI_CGM_RepetitionNotBoring:
 	if_random_less_than 50, AI_CGM_End
 	score +15
 	end
+
 AI_CGM_Unused:
 	if_last_appeal AI_CGM_Unused_LastAppeal
 	if_random_less_than 220, AI_CGM_Unused_Discourage
@@ -320,6 +334,8 @@ AI_CGM_Unused_Discourage:
 	score -20
 	end
 
+@ BUG: The condition check depends on knowing Tail Whip because the command
+@ compares the effect ID to move IDs. Otherwise it checks the appeal number.
 AI_CGM_ImproveCondition:
 	if_user_doesnt_have_move CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION, AI_CGM_ImproveCondition_CheckAppealNum
 	if_user_condition_eq 3, AI_CGM_ImproveCondition_AtMax
@@ -344,6 +360,7 @@ AI_CGM_ImproveCondition_LastAppeal:
 	score -10
 	end
 
+@ Encourage stopping audience excitement early in the appeal, or last appeal if no better options
 AI_CGM_DontExciteAudience:
 	if_move_used_count_eq 1, AI_CGM_End
 	if_user_order_eq MON_1, AI_CGM_DontExciteAudience_EarlyTurn
@@ -358,6 +375,7 @@ AI_CGM_DontExciteAudience_EarlyTurn:
 	score +10
 	end
 
+@ Encourages move the later the user goes
 AI_CGM_AppealAsGoodAsPrevOnes:
 	if_user_order_eq MON_2, AI_CGM_AppealAsGoodAsPrevOnes_2ndUp
 	if_user_order_eq MON_3, AI_CGM_AppealAsGoodAsPrevOnes_3rdUp
@@ -373,6 +391,7 @@ AI_CGM_AppealAsGoodAsPrevOnes_Last:
 	score +20
 	end
 
+@ Encourages move more for each opponent who will have a turn before the user
 AI_CGM_AppealAsGoodAsPrevOne:
 	if_user_order_eq MON_1, AI_CGM_AppealAsGoodAsPrevOne_1stUp
 	if_user_order_eq MON_2, AI_CGM_AppealAsGoodAsPrevOne_2ndUp
@@ -410,11 +429,15 @@ AI_CGM_AppealAsGoodAsPrevOne_Last_CheckMon3:
 	score +5
 	end
 
+@ Encourage move if audience is close to full exictement and user goes first
+@ See bug note, only does this on 1st appeal (when it will never happen)
 AI_CGM_BetterWhenAudienceExcited:
 	if_user_order_eq MON_1, AI_CGM_BetterWhenAudienceExcited_1stUp
 	if_user_order_more_than MON_1, AI_CGM_BetterWhenAudienceExcited_Not1stUp
 	end
 AI_CGM_BetterWhenAudienceExcited_1stUp:
+	@ BUG: Should be if_appeal_num_eq 0
+	@ 1st up on 1st appeal excitement will always be 0
 	if_appeal_num_not_eq 0, AI_CGM_BetterWhenAudienceExcited_1stAppeal
 	if_excitement_eq 4, AI_CGM_BetterWhenAudienceExcited_1AwayFromMax
 	if_excitement_eq 3, AI_CGM_BetterWhenAudienceExcited_2AwayFromMax
@@ -436,6 +459,7 @@ AI_CGM_BetterWhenAudienceExcited_Not1stUp:
 	score +10
 	end
 
+@ Encourage move more for each condition star the prev mons have
 AI_CGM_WorsenConditionOfPrevMons:
 	if_user_order_eq MON_1, AI_CGM_End
 	goto AI_CGM_WorsenConditionOfPrevMons_CheckMon1
@@ -512,6 +536,9 @@ AI_CGM_WorsenConditionOfPrevMons_Mon3Has3Stars:
 AI_CGM_WorsenConditionOfPrevMons_end:
 	end
 
+@ A completed combo can add another 8 points to the score for this move.
+@ BUG: Incorrectly uses if_used_combo_starter below, instead of if_not_used_combo_starter
+@      As a result it encourages move if a prev mon has not begun a combo
 AI_CGM_TargetMonWithJudgesAttention:
 	if_user_order_eq MON_1, AI_CGM_End
 	goto AI_CGM_TargetMonWithJudgesAttention_CheckMon1
@@ -543,6 +570,7 @@ AI_CGM_TargetMonWithJudgesAttention_CheckMon3:
 	score +8
 	end
 
+@ Encourage making mons nervous that have started a combo and can appeal after the user
 AI_CGM_MakeFollowingMonsNervous:
 	if_user_order_eq MON_4, AI_CGM_End
 	goto AI_CGM_MakeFollowingMonsNervous_CheckMon4
@@ -571,6 +599,7 @@ AI_CGM_MakeFollowingMonsNervous_CheckMon2:
 	score +5
 	end
 
+@ Encourages move if users turn is later, or if its the last appeal
 AI_CGM_JamsOthersButMissOneTurn:
 	if_last_appeal AI_CGM_JamsOthersButMissOneTurn_LastAppeal
 	goto AI_CGM_JamsOthersButMissOneTurn_TurnOrder
@@ -617,42 +646,44 @@ AI_Erratic_CuteSmartTough:
 AI_Erratic_End:
 	end
 
+@ Checks if move should be discouraged based on its effect
 AI_CheckBadMove:
-	if_effect_eq CONTEST_EFFECT_STARTLE_FRONT_MON, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MON, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MON_2, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_BETTER_IF_SAME_TYPE, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_BETTER_IF_DIFF_TYPE, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL, AI_CBM_DependsOnPrevMon
-	if_effect_eq CONTEST_EFFECT_SLIGHTLY_STARTLE_PREV_MONS, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MONS, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MONS_2, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_SHIFT_JUDGE_ATTENTION, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_COOL_APPEAL, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_BEAUTY_APPEAL, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_CUTE_APPEAL, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_SMART_APPEAL, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_TOUGH_APPEAL, AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_FRONT_MON,                     AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MON,                      AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,               AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MON_2,                    AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE,            AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_BETTER_IF_SAME_TYPE,                   AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_BETTER_IF_DIFF_TYPE,                   AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,               AI_CBM_DependsOnPrevMon
+	if_effect_eq CONTEST_EFFECT_SLIGHTLY_STARTLE_PREV_MONS,            AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MONS,                     AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,               AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_PREV_MONS_2,                   AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,     AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_SHIFT_JUDGE_ATTENTION,                 AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN,         AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL,         AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS,  AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_COOL_APPEAL,              AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_BEAUTY_APPEAL,            AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_CUTE_APPEAL,              AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_SMART_APPEAL,             AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_STARTLE_MONS_TOUGH_APPEAL,             AI_CBM_DependsOnPrevMons
 	if_effect_eq CONTEST_EFFECT_BADLY_STARTLES_MONS_IN_GOOD_CONDITION, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES, AI_CBM_DependsOnPrevMons
-	if_effect_eq CONTEST_EFFECT_MAKE_FOLLOWING_MON_NERVOUS, AI_CBM_DependsOnNextMon
-	if_effect_eq CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS, AI_CBM_DependsOnNextMons
-	if_effect_eq CONTEST_EFFECT_DONT_EXCITE_AUDIENCE, AI_CBM_DependsOnNextMons
+	if_effect_eq CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,         AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES,           AI_CBM_DependsOnPrevMons
+	if_effect_eq CONTEST_EFFECT_MAKE_FOLLOWING_MON_NERVOUS,            AI_CBM_DependsOnNextMon
+	if_effect_eq CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,           AI_CBM_DependsOnNextMons
+	if_effect_eq CONTEST_EFFECT_DONT_EXCITE_AUDIENCE,                  AI_CBM_DependsOnNextMons
 	if_effect_eq CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS, AI_CBM_ImproveCondition
-	if_effect_eq CONTEST_EFFECT_AVOID_STARTLE_ONCE, AI_CBM_AvoidStartle
-	if_effect_eq CONTEST_EFFECT_AVOID_STARTLE, AI_CBM_AvoidStartle
-	if_effect_eq CONTEST_EFFECT_AVOID_STARTLE_SLIGHTLY, AI_CBM_AvoidStartle
-	if_effect_eq CONTEST_EFFECT_GREAT_APPEAL_BUT_NO_MORE_MOVES, AI_CBM_NoMoreMoves
+	if_effect_eq CONTEST_EFFECT_AVOID_STARTLE_ONCE,                    AI_CBM_AvoidStartle
+	if_effect_eq CONTEST_EFFECT_AVOID_STARTLE,                         AI_CBM_AvoidStartle
+	if_effect_eq CONTEST_EFFECT_AVOID_STARTLE_SLIGHTLY,                AI_CBM_AvoidStartle
+	if_effect_eq CONTEST_EFFECT_GREAT_APPEAL_BUT_NO_MORE_MOVES,        AI_CBM_NoMoreMoves
 	end
 
+@ If previous mon is skipping turn (or user is first), discourage move
 AI_CBM_DependsOnPrevMon:
 	if_user_order_eq MON_1, AI_CBM_DependsOnPrevMon_1stUp
 	if_user_order_eq MON_2, AI_CBM_DependsOnPrevMon_2ndUp
@@ -675,6 +706,7 @@ AI_CBM_DependsOnPrevMon_Last:
 	score -10
 	end
 
+@ If previous mons are all skipping turns (or user is first), discourage move
 AI_CBM_DependsOnPrevMons:
 	if_user_order_eq MON_1, AI_CBM_DependsOnPrevMons_1stUp
 	if_user_order_eq MON_2, AI_CBM_DependsOnPrevMons_2ndUp
@@ -700,6 +732,7 @@ AI_CBM_DependsOnPrevMons_Last:
 	score -15
 	end
 
+@ If next mon is skipping turn (or user is last), discourage move
 AI_CBM_DependsOnNextMon:
 	if_user_order_eq MON_1, AI_CBM_DependsOnNextMon_1stUp
 	if_user_order_eq MON_2, AI_CBM_DependsOnNextMon_2ndUp
@@ -719,6 +752,7 @@ AI_CBM_DependsOnNextMon_3rdUp:
 	score -10
 	end
 
+@ If next mons are all skipping turns (or user is last), discourage move
 AI_CBM_DependsOnNextMons:
 	if_user_order_eq MON_1, AI_CBM_DependsOnNextMons_1stUp
 	if_user_order_eq MON_2, AI_CBM_DependsOnNextMons_2ndUp
@@ -741,11 +775,14 @@ AI_CBM_DependsOnNextMons_3rdUp:
 	score -10
 	end
 
+@ If at max condition, discourage move
 AI_CBM_ImproveCondition:
 	if_user_condition_less_than 3, AI_CBM_End
 	score -20
 	end
 
+@ If there are no upcoming mons who can make an appeal (or if user is last), discourage move
+@ Identical to AI_CBM_DependsOnNextMons
 AI_CBM_AvoidStartle:
 	if_user_order_eq MON_1, AI_CBM_AvoidStartle_1stUp
 	if_user_order_eq MON_2, AI_CBM_AvoidStartle_2ndUp
@@ -768,12 +805,13 @@ AI_CBM_AvoidStartle_3rdUp:
 	score -10
 	end
 
+@ Very good if its the last appeal, otherwise discourage move
 AI_CBM_NoMoreMoves:
 	if_appeal_num_eq 0, AI_CBM_NoMoreMoves_1stAppeal
 	if_appeal_num_eq 1, AI_CBM_NoMoreMoves_2ndAppeal
 	if_appeal_num_eq 2, AI_CBM_NoMoreMoves_3rdAppeal
 	if_appeal_num_eq 3, AI_CBM_NoMoreMoves_4thAppeal
-	if_last_appeal AI_CBM_NoMoreMoves_LastAppeal
+	if_last_appeal      AI_CBM_NoMoreMoves_LastAppeal
 	end
 AI_CBM_NoMoreMoves_1stAppeal:
 	if_random_less_than 20, AI_CBM_End
@@ -799,6 +837,8 @@ AI_CBM_NoMoreMoves_LastAppeal:
 AI_CBM_End:
 	end
 
+@ Encourages/discourages move affected by the move order
+@ e.g. use BETTER_IF_FIRST moves if user is first, dont use AVOID_STARTLE moves if last
 AI_CheckOrder:
 	if_user_order_eq MON_1, AI_CheckOrder_1stUp
 	if_user_order_eq MON_2, AI_CheckOrder_2ndUp
@@ -806,8 +846,8 @@ AI_CheckOrder:
 	if_user_order_eq MON_4, AI_CheckOrder_Last
 	end
 AI_CheckOrder_1stUp:
-	if_effect_eq CONTEST_EFFECT_BETTER_IF_FIRST, AI_CheckOrder_1stUp_Encourage
-	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER, AI_CheckOrder_1stUp_Discourage
+	if_effect_eq CONTEST_EFFECT_BETTER_IF_FIRST,         AI_CheckOrder_1stUp_Encourage
+	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER,       AI_CheckOrder_1stUp_Discourage
 	if_effect_type_eq CONTEST_EFFECT_TYPE_AVOID_STARTLE, AI_CheckOrder_1stUp_RandomEncourage
 	end
 AI_CheckOrder_1stUp_Encourage:
@@ -821,7 +861,7 @@ AI_CheckOrder_1stUp_RandomEncourage:
 	score +10
 	end
 AI_CheckOrder_2ndUp:
-	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER, AI_CheckOrder_2ndUp_Discourage
+	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER,       AI_CheckOrder_2ndUp_Discourage
 	if_effect_type_eq CONTEST_EFFECT_TYPE_AVOID_STARTLE, AI_CheckOrder_2ndUp_RandomEncourage
 	end
 AI_CheckOrder_2ndUp_Discourage:
@@ -832,21 +872,21 @@ AI_CheckOrder_2ndUp_RandomEncourage:
 	score +10
 	end
 AI_CheckOrder_3rdUp:
-	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER, AI_CheckOrder_3rdUp_Encourage
+	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER,           AI_CheckOrder_3rdUp_Encourage
 	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES, AI_CheckOrder_3rdUp_Encourage
-	if_effect_eq CONTEST_EFFECT_USER_MORE_EASILY_STARTLED, AI_CheckOrder_3rdUp_Encourage
+	if_effect_eq CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,   AI_CheckOrder_3rdUp_Encourage
 	end
 AI_CheckOrder_3rdUp_Encourage:
 	score +5
 	end
 AI_CheckOrder_Last:
-	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER, AI_CheckOrder_Last_StronglyEncourage
-	if_effect_eq CONTEST_EFFECT_BETTER_IF_LAST, AI_CheckOrder_Last_StronglyEncourage
-	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES, AI_CheckOrder_Last_StronglyEncourage
-	if_effect_eq CONTEST_EFFECT_USER_MORE_EASILY_STARTLED, AI_CheckOrder_Last_StronglyEncourage
+	if_effect_eq CONTEST_EFFECT_BETTER_WHEN_LATER,             AI_CheckOrder_Last_StronglyEncourage
+	if_effect_eq CONTEST_EFFECT_BETTER_IF_LAST,                AI_CheckOrder_Last_StronglyEncourage
+	if_effect_eq CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES,   AI_CheckOrder_Last_StronglyEncourage
+	if_effect_eq CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,     AI_CheckOrder_Last_StronglyEncourage
 	if_effect_eq CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN, AI_CheckOrder_Last_Encourage
-	if_effect_type_eq CONTEST_EFFECT_TYPE_AVOID_STARTLE, AI_CheckOrder_Last_Discourage
-	if_effect_type_eq CONTEST_EFFECT_TYPE_STARTLE_MONS, AI_CheckOrder_Last_RandomEncourage
+	if_effect_type_eq CONTEST_EFFECT_TYPE_AVOID_STARTLE,       AI_CheckOrder_Last_Discourage
+	if_effect_type_eq CONTEST_EFFECT_TYPE_STARTLE_MONS,        AI_CheckOrder_Last_RandomEncourage
 	end
 AI_CheckOrder_Last_StronglyEncourage:
 	score +15
