@@ -282,12 +282,12 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        SetMonData(temp, MON_DATA_MOVE1 + i, &moves[i]);
+        SetMonData(temp, MON_DATA_MOVE1 + i,  &moves[i]);
     }
 
     for (i = 0; i < NUM_STATS; i++)
     {
-        SetMonData(temp, MON_DATA_HP_IV + i, &ivs[i]);
+        SetMonData(temp, MON_DATA_HP_IV + i,  &ivs[i]);
     }
 
     language = GAME_LANGUAGE;

@@ -882,7 +882,7 @@ static bool8 BufferTradeParties(void)
         case  6:
             if (GetBlockReceivedStatus() == 3)
             {
-                Trade_Memcpy(&gEnemyParty[2], gBlockRecvBuffer[id ^ 1], 2 * sizeof(struct Pokemon));
+                Trade_Memcpy(&gEnemyParty[2], gBlockRecvBuffer[id ^ 1],  2 * sizeof(struct Pokemon));
                 ResetBlockReceivedFlags();
                 gTradeMenu->bufferPartyState ++;
             }
