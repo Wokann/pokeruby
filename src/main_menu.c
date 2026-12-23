@@ -3,6 +3,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
+#include "constants/trainers.h"
 #include "main_menu.h"
 #include "data.h"
 #include "decompress.h"
@@ -1445,14 +1446,14 @@ static void AddBirchSpeechObjects(u8 taskId)
     gTasks[taskId].tAzurillSpriteId = spriteId;
 
     //Create Brendan sprite
-    spriteId = CreateTrainerSprite(0, 120, 60, 0, &gSharedMem[0x000]);
+    spriteId = CreateTrainerSprite(TRAINER_PIC_RS_BRENDAN, 120, 60, 0, &gSharedMem[0]);
     gSprites[spriteId].callback = SpriteCB_Null;
     gSprites[spriteId].invisible = TRUE;
     gSprites[spriteId].oam.priority = 0;
     gTasks[taskId].tBrendanSpriteId = spriteId;
 
     //Create May sprite
-    spriteId = CreateTrainerSprite(1, 120, 60, 0, &gSharedMem[TRAINER_PIC_SIZE]);
+    spriteId = CreateTrainerSprite(TRAINER_PIC_RS_MAY, 120, 60, 0, &gSharedMem[TRAINER_PIC_SIZE]);
     gSprites[spriteId].callback = SpriteCB_Null;
     gSprites[spriteId].invisible = TRUE;
     gSprites[spriteId].oam.priority = 0;
