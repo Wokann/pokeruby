@@ -3959,7 +3959,7 @@ u16 GetHoennPokedexCount(u8 caseID)
     return count;
 }
 
-bool8 HasAllHoennMons(void)
+bool16 HasAllHoennMons(void)
 {
     u16 i;
 

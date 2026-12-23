@@ -233,7 +233,7 @@ u8 CountPartyAliveNonEggMonsExcept(u8 slotToIgnore)
     return count;
 }
 
-u8 CountPartyAliveNonEggMons_IgnoreVar0x8004Slot(void)
+u16 CountPartyAliveNonEggMons_IgnoreVar0x8004Slot(void)
 {
     return CountPartyAliveNonEggMonsExcept(gSpecialVar_0x8004);
 }
