@@ -1,28 +1,28 @@
-SecretBase_MapScripts:: @ 815F337
-    map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SecretBase_OnWarp
-    map_script MAP_SCRIPT_ON_TRANSITION, SecretBase_OnTransition
-    map_script MAP_SCRIPT_ON_FRAME_TABLE, SecretBase_OnFrame
-    map_script MAP_SCRIPT_ON_RESUME, SecretBase_OnResume
-    .byte 0
+SecretBase_MapScripts::
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SecretBase_OnWarp
+	map_script MAP_SCRIPT_ON_TRANSITION, SecretBase_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SecretBase_OnFrame
+	map_script MAP_SCRIPT_ON_RESUME, SecretBase_OnResume
+	.byte 0
 
-SecretBase_OnResume:: @ 815F34C
-    setstepcallback STEP_CB_SECRET_BASE
-    end
+SecretBase_OnResume:
+	setstepcallback STEP_CB_SECRET_BASE
+	end
 
-SecretBase_OnTransition:: @ 815F34F
-    call SecretBase_EventScript_SetDecorationFlags
-    special SetSecretBaseOwnerGfxId
-    end
+SecretBase_OnTransition:
+	call SecretBase_EventScript_SetDecorationFlags
+	special SetSecretBaseOwnerGfxId
+	end
 
-SecretBase_OnWarp:: @ 815F358
-    map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, SecretBase_EventScript_InitDecorations
-    .2byte 0
+SecretBase_OnWarp:
+	map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, SecretBase_EventScript_InitDecorations
+	.2byte 0
 
-SecretBase_OnFrame:: @ 815F362
-    map_script_2 VAR_INIT_SECRET_BASE, 0, SecretBase_EventScript_FirstEntrance
-    .2byte 0
+SecretBase_OnFrame:
+	map_script_2 VAR_INIT_SECRET_BASE, 0, SecretBase_EventScript_FirstEntrance
+	.2byte 0
 
-SecretBase_EventScript_PC:: @ 815F36C
+SecretBase_EventScript_PC::
 	lockall
 	playse SE_PC_LOGIN
 	message SecretBase_Text_BootUpPC
@@ -41,7 +41,7 @@ SecretBase_EventScript_PCShowMainMenu:
 	goto SecretBase_EventScript_PCMainMenuWithoutRegister
 	end
 
-SecretBase_EventScript_PCCancel:: @ 815F399
+SecretBase_EventScript_PCCancel::
 	lockall
 	goto SecretBase_EventScript_PCShowMainMenu
 	end
@@ -81,7 +81,7 @@ SecretBase_EventScript_PCRegistryMenu:
 	special ShowSecretBaseRegistryMenu
 	end
 
-SecretBase_EventScript_RecordMixingPC:: @ 815F43A
+SecretBase_EventScript_RecordMixingPC::
 	lockall
 	message SecretBase_Text_BootUpPC
 	playse SE_PC_LOGIN
@@ -105,7 +105,7 @@ SecretBase_EventScript_PCRegisterMenu:
 	case MULTI_B_PRESSED, SecretBase_EventScript_PCTurnOff
 	end
 
-SecretBase_EventScript_ShowRegisterMenu:: @ 815F49A
+SecretBase_EventScript_ShowRegisterMenu::
 	lockall
 	goto SecretBase_EventScript_PCRegisterMenu
 	end
@@ -151,12 +151,12 @@ SecretBase_EventScript_PCTurnOff:
 	releaseall
 	end
 
-SecretBase_EventScript_SandOrnament:: @ 815F523
+SecretBase_EventScript_SandOrnament::
 	dofieldeffect FLDEFF_SAND_PILLAR
 	waitstate
 	end
 
-SecretBase_EventScript_ShieldOrToyTV:: @ 815F528
+SecretBase_EventScript_ShieldOrToyTV::
 	special InteractWithShieldOrTVDecoration
 	goto_if_eq VAR_RESULT, 0, SecretBase_EventScript_BattleTowerShield
 	goto_if_eq VAR_RESULT, 1, SecretBase_EventScript_ToyTV
