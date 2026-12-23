@@ -1,32 +1,33 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "constants/battle_string_ids.h"
-#include "item_menu.h"
-#include "reshow_battle_screen.h"
 #include "battle.h"
-#include "battle_main.h"
-#include "battle_gfx_sfx_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
+#include "battle_main.h"
 #include "battle_message.h"
 #include "data.h"
+#include "ewram.h"
+#include "item_menu.h"
+#include "item_use.h"
 #include "link.h"
 #include "main.h"
 #include "menu_cursor.h"
 #include "palette.h"
 #include "pokeball.h"
 #include "pokemon.h"
+#include "reshow_battle_screen.h"
 #include "sound.h"
 #include "sprite.h"
-#include "item_use.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "util.h"
-#include "ewram.h"
+#include "constants/battle_anim.h"
+#include "constants/battle_string_ids.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "constants/rgb.h"
 
 // this file's functions
 static void WallyHandleGetMonData(void);
@@ -96,8 +97,7 @@ static void SetWallyMonData(u8 monId);
 static void WallyDoMoveAnimation(void);
 static void Task_StartSendOutAnim(u8 taskId);
 
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sWallyBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void (*const sWallyBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = WallyHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = WallyHandleGetRawMonData,
@@ -155,7 +155,7 @@ static const BattleBufferCmd sWallyBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = WallyHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = WallyHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = WallyHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = WallyCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = WallyCmdEnd
 };
 
 static void UNUSED SpriteCB_Null7(void)
@@ -521,7 +521,7 @@ static u32 CopyWallyMonData(u8 monId, u8 *dst)
             moveData.pp[size] = GetMonData(&gPlayerParty[monId], MON_DATA_PP1 + size);
         }
         moveData.ppBonuses = GetMonData(&gPlayerParty[monId], MON_DATA_PP_BONUSES);
-        src = (u8 *)&moveData;
+        src = (u8 *)(&moveData);
         for (size = 0; size < sizeof(moveData); size++)
             dst[size] = src[size];
         break;
@@ -1182,7 +1182,7 @@ static void WallyHandlePrintString(void)
 
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
-    stringId = (u16 *)&gBattleBufferA[gActiveBattler][2];
+    stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
     if (*stringId == STRINGID_RETURNMON)
         DestroyMenuCursor();
     BufferStringBattle(*stringId);
