@@ -4763,7 +4763,7 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     }
     else
     {
-        if (gChosenActionByBattler[battler1] == 0)
+        if (gChosenActionByBattler[battler1] == B_ACTION_USE_MOVE)
         {
             if (gProtectStructs[battler1].noValidMoves)
                 moveBattler1 = MOVE_STRUGGLE;
@@ -4775,7 +4775,7 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
             moveBattler1 = MOVE_NONE;
         }
 
-        if (gChosenActionByBattler[battler2] == 0)
+        if (gChosenActionByBattler[battler2] == B_ACTION_USE_MOVE)
         {
             if (gProtectStructs[battler2].noValidMoves)
                 moveBattler2 = MOVE_STRUGGLE;
