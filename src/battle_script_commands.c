@@ -5317,11 +5317,13 @@ static void Cmd_drawpartystatussummary(void)
 {
     s32 i;
     struct Pokemon *party;
-    struct HpAndStatus hpStatuses[6];
+    struct HpAndStatus hpStatuses[PARTY_SIZE];
+
     if (gBattleControllerExecFlags)
         return;
 
     gActiveBattler = GetBattlerForBattleScript(T2_READ_8(gBattlescriptCurrInstr + 1));
+
     if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
         party = gPlayerParty;
     else
