@@ -44,9 +44,13 @@ extern u8 gSharedMem[];
 #define eBattleBars                       ((struct BattleBarInfo *)(gSharedMem + 0x17850))
 
 #define eBattleAnimPalBackup_Battle     ((u16 *)(gSharedMem + 0x18000))
+#define eBattleAnimBgTilemap_Battle     ((u16 *)(gSharedMem + 0x18000))
+#define eBattleAnimMusicPals_Battle     (gSharedMem + 0x18000)
 
 // Contest
 #define eBattleAnimPalBackup_Contest    ((u16 *)(gSharedMem + 0x14800))
+#define eBattleAnimBgTilemap_Contest    ((u16 *)(gSharedMem + 0x14800))
+#define eBattleAnimMusicPals_Contest    (gSharedMem + 0x14800)
 #define eContestPaintingBuffers         ((*(struct ContestPaintingBuffers*)(gSharedMem + 0x15E00)))
 #define gContestResources__moveAnim     (*(struct ContestMoveAnimData *)(gSharedMem + 0x19348))
 

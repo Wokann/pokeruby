@@ -3084,11 +3084,11 @@ void AnimTask_LoadMusicNotesPals(u8 taskId)
         paletteNums[i] = AllocSpritePalette(ANIM_SPRITES_START - i);
 
     compressedPaletteData = &gBattleAnimSpritePal_MusicNotes2;
-    decompressedPaletteData = (IsContest()) ? gSharedMem + 0x18000 - 0x3800 : gSharedMem + 0x18000;
+    decompressedPaletteData = IsContest() ? eBattleAnimMusicPals_Contest : eBattleAnimMusicPals_Battle;
     LZDecompressWram(compressedPaletteData, decompressedPaletteData);
     for (i = 0; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
     {
-        paletteData = ((IsContest()) ? gSharedMem + 0x14800 : gSharedMem + 0x18000) + (i << 5);
+        paletteData = &(IsContest() ? eBattleAnimMusicPals_Contest : eBattleAnimMusicPals_Battle)[i * PLTT_SIZE_4BPP];
         LoadPalette(paletteData, (u16)(OBJ_PLTT_ID(paletteNums[i])), PLTT_SIZE_4BPP);
     }
 

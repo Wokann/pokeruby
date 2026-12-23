@@ -1193,9 +1193,9 @@ static void LoadMoveBg(u16 bgId)
     {
         const u32 *tilemap = gBattleAnimBackgroundTable[bgId].tilemap;
 
-        LZDecompressWram(tilemap, IsContest() ? eBattleAnimPalBackup_Contest : eBattleAnimPalBackup_Battle);
-        RelocateBattleBgPal(GetBattleBgPaletteNum(), IsContest() ? eBattleAnimPalBackup_Contest : eBattleAnimPalBackup_Battle, 0x100, FALSE);
-        DmaCopy32Defvars(3, IsContest() ? eBattleAnimPalBackup_Contest : eBattleAnimPalBackup_Battle, BG_SCREEN_ADDR(26), BG_SCREEN_SIZE);
+        LZDecompressWram(tilemap, IsContest() ? eBattleAnimBgTilemap_Contest : eBattleAnimBgTilemap_Battle);
+        RelocateBattleBgPal(GetBattleBgPaletteNum(), IsContest() ? eBattleAnimBgTilemap_Contest : eBattleAnimBgTilemap_Battle, 0x100, FALSE);
+        DmaCopy32Defvars(3, IsContest() ? eBattleAnimBgTilemap_Contest : eBattleAnimBgTilemap_Battle, BG_SCREEN_ADDR(26), BG_SCREEN_SIZE);
         LZDecompressVram(gBattleAnimBackgroundTable[bgId].image, BG_SCREEN_ADDR(4));
         LoadCompressedPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(GetBattleBgPaletteNum()), PLTT_SIZE_4BPP);
     }
