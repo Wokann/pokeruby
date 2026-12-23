@@ -1808,8 +1808,8 @@ static void LoadNamingScreenBgTilesAndPalettes(void)
 
 static void LoadNamingScreenBgTiles(void)
 {
-    DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + gMenuMessageBoxContentTileOffset * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
-    DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + 2 * BG_CHAR_SIZE + gMenuMessageBoxContentTileOffset * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
+    DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, BG_CHAR_ADDR(0) + TILE_OFFSET_4BPP(gMenuMessageBoxContentTileOffset), 64 * TILE_SIZE_4BPP);
+    DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(gMenuMessageBoxContentTileOffset), 64 * TILE_SIZE_4BPP);
 }
 
 static void LoadPalettes(void)

@@ -2448,22 +2448,22 @@ void Task_WatanabeDebugInitPokemonGraphicsBrowser(u8 taskId)
 
     Menu_DrawStdWindowFrame(10, 8, 29, 12);
     for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
-        ((u16 *)(VRAM + 0xFA56))[i] = 0xA311 + i;
+        ((u16 *)(BG_SCREEN_ADDR(31) + 0x256))[i] = 0xA311 + i;
     for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
-        ((u16 *)(VRAM + 0xF256))[i] = 0x8301 + i;
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x256))[i] = 0x8301 + i;
 
     Menu_PrintText(gText_WatanabeGraphicsBrowserSetColor, 20, 10);
     Menu_DrawStdWindowFrame(10, 13, 29, 19);
 
     colorPickerTileIds[0] = 0x23;
     for (i = 0; i < (s32)ARRAY_COUNT(colorPickerTileIds); i++)
-        ((u16 *)(VRAM + 0xF396))[i] = 0x9300 + colorPickerTileIds[i];
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x396))[i] = 0x9300 + colorPickerTileIds[i];
     colorPickerTileIds[0] = 0x24;
     for (i = 0; i < (s32)ARRAY_COUNT(colorPickerTileIds); i++)
-        ((u16 *)(VRAM + 0xF3D6))[i] = 0x9300 + colorPickerTileIds[i];
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x3D6))[i] = 0x9300 + colorPickerTileIds[i];
     colorPickerTileIds[0] = 0x25;
     for (i = 0; i < (s32)ARRAY_COUNT(colorPickerTileIds); i++)
-        ((u16 *)(VRAM + 0xF416))[i] = 0x9300 + colorPickerTileIds[i];
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x416))[i] = 0x9300 + colorPickerTileIds[i];
 
     Menu_PrintText(gText_WatanabeGraphicsBrowserConfirmCancel, 15, 17);
 
@@ -2493,10 +2493,10 @@ void Task_WatanabeDebugLoadPokemonGraphics(u8 taskId)
 
     DrawFootprint(SpeciesToNationalPokedexNum(gWatanabeGraphicsBrowserState->graphicsId), 2, 0x3fc);
 
-    ((u16 *)(VRAM + 0xF858))[0] = 0xF3FC;
-    ((u16 *)(VRAM + 0xF858))[1] = 0xF3FD;
-    ((u16 *)(VRAM + 0xF858))[32] = 0xF3FE;
-    ((u16 *)(VRAM + 0xF858))[33] = 0xF3FF;
+    ((u16 *)(BG_SCREEN_ADDR(31) + 0x58))[0] = 0xF3FC;
+    ((u16 *)(BG_SCREEN_ADDR(31) + 0x58))[1] = 0xF3FD;
+    ((u16 *)(BG_SCREEN_ADDR(31) + 0x58))[32] = 0xF3FE;
+    ((u16 *)(BG_SCREEN_ADDR(31) + 0x58))[33] = 0xF3FF;
 
     WatanabeDebug_PrintSpeciesName(gWatanabeGraphicsBrowserState->graphicsId, 17, 3);
     WatanabeDebug_PrintDecimal3(gWatanabeGraphicsBrowserState->graphicsId, 26, 5);
@@ -2777,22 +2777,22 @@ void Task_WatanabeDebugInitTrainerGraphicsBrowser(u8 taskId)
 
     Menu_DrawStdWindowFrame(10, 8, 29, 12);
     for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
-        ((u16 *)(VRAM + 0xFA56))[i] = 0xA311 + i;
+        ((u16 *)(BG_SCREEN_ADDR(31) + 0x256))[i] = 0xA311 + i;
     for (i = 0; i < (s32)(PLTT_SIZE_4BPP / sizeof(u16)) - 1; i++)
-        ((u16 *)(VRAM + 0xF256))[i] = 0x8301 + i;
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x256))[i] = 0x8301 + i;
 
     Menu_PrintText(gText_WatanabeGraphicsBrowserSetColor, 20, 10);
     Menu_DrawStdWindowFrame(10, 13, 29, 19);
 
     colorPickerTileIds[0] = 0x23;
     for (i = 0; i < (s32)ARRAY_COUNT(colorPickerTileIds); i++)
-        ((u16 *)(VRAM + 0xF396))[i] = 0x9300 + colorPickerTileIds[i];
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x396))[i] = 0x9300 + colorPickerTileIds[i];
     colorPickerTileIds[0] = 0x24;
     for (i = 0; i < (s32)ARRAY_COUNT(colorPickerTileIds); i++)
-        ((u16 *)(VRAM + 0xF3D6))[i] = 0x9300 + colorPickerTileIds[i];
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x3D6))[i] = 0x9300 + colorPickerTileIds[i];
     colorPickerTileIds[0] = 0x25;
     for (i = 0; i < (s32)ARRAY_COUNT(colorPickerTileIds); i++)
-        ((u16 *)(VRAM + 0xF416))[i] = 0x9300 + colorPickerTileIds[i];
+        ((u16 *)(BG_SCREEN_ADDR(30) + 0x416))[i] = 0x9300 + colorPickerTileIds[i];
 
     Menu_PrintText(gText_WatanabeGraphicsBrowserConfirmCancel, 15, 17);
 

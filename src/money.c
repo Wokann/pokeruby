@@ -208,18 +208,18 @@ void DrawDecorationPrice10000Tiles(u8 x, u8 y, s32 isHighlighted)
 
     CpuFastSet(
         (void*)&gDecoration10000_Gfx[isHighlighted * 0x100],
-        (void*)(VRAM + 0x8000 + (y * 0x3c0) + ((x + 1) * 0x20)),
+        BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(y * DISPLAY_TILE_WIDTH) + TILE_OFFSET_4BPP(x + 1),
         32);
     CpuFastSet(
         (void*)&gDecoration10000_Gfx[isHighlighted * 0x100 + 0x80],
-        (void*)(VRAM + 0x8000 + ((y + 1) * 0x3c0) + ((x + 1) * 0x20)),
+        BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP((y + 1) * DISPLAY_TILE_WIDTH) + TILE_OFFSET_4BPP(x + 1),
         32);
 
     for (tileColumn = 0; tileColumn < 4; tileColumn++)
     {
-        u32 tilemapIndex = y * 0x20 + x + tileColumn;
-        ((u16 *)(VRAM + 0xF800))[tilemapIndex] = y * 0x1e + 1 + x + tileColumn + (u16)-4096;
-        ((u16 *)(VRAM + 0xF840))[tilemapIndex] = (y + 1) * 0x1e + 1 + x + tileColumn + (u16)-4096;
+        u32 tilemapIndex = y * 32 + x + tileColumn;
+        ((u16 *)BG_SCREEN_ADDR(31))[tilemapIndex] = y * DISPLAY_TILE_WIDTH + 1 + x + tileColumn + (u16)-4096;
+        ((u16 *)BG_SCREEN_ADDR(31))[tilemapIndex + 32] = (y + 1) * DISPLAY_TILE_WIDTH + 1 + x + tileColumn + (u16)-4096;
     }
 }
 
