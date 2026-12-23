@@ -691,7 +691,7 @@ ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 #endif
 #include "data/pokemon/pokedex_entries.h"
 
-static const u16 sSizeScreenSilhouette_Pal[PLTT_SIZE_4BPP / sizeof(u16)] = {0};
+static const u16 sSizeScreenSilhouette_Pal[] = INCGFX_U16("graphics/pokedex/size_silhouette.pal", ".gbapal");
 
 #include "data/pokemon_graphics/footprint_table.h"
 static const u8 sText_ClearTo0[] = _("{CLEAR_TO 0}");
