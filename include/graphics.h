@@ -2714,7 +2714,7 @@ extern const u32 gBattleEnvironmentPalette_StadiumSidney[];
 extern const u32 gBattleEnvironmentPalette_StadiumPhoebe[];
 extern const u32 gBattleEnvironmentPalette_StadiumGlacia[];
 extern const u32 gBattleEnvironmentPalette_StadiumDrake[];
-extern const u8 gBattleEnvironmentPalette_StadiumSteven[];
+extern const u32 gBattleEnvironmentPalette_StadiumSteven[];
 
 // Pokédex
 extern const u32 gPokedexInterface_Gfx[];

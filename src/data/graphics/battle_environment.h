@@ -53,7 +53,7 @@ const u32 gBattleEnvironmentPalette_StadiumSidney[] = INCGFX_U32("graphics/battl
 const u32 gBattleEnvironmentPalette_StadiumPhoebe[] = INCGFX_U32("graphics/battle_environment/stadium/phoebe.pal", ".gbapal.lz");
 const u32 gBattleEnvironmentPalette_StadiumGlacia[] = INCGFX_U32("graphics/battle_environment/stadium/glacia.pal", ".gbapal.lz");
 const u32 gBattleEnvironmentPalette_StadiumDrake[] = INCGFX_U32("graphics/battle_environment/stadium/drake.pal", ".gbapal.lz");
-const u8 gBattleEnvironmentPalette_StadiumSteven[] = INCGFX_U8("graphics/battle_environment/stadium/palette7.pal", ".gbapal.lz");
+const u32 gBattleEnvironmentPalette_StadiumSteven[] = INCGFX_U32("graphics/battle_environment/stadium/steven.pal", ".gbapal.lz");
 
 const u32 gBattleEnvironmentAnimTiles_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/anim_tiles.png", ".4bpp.lz");
 const u32 gBattleEnvironmentAnimTilemap_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/anim_map.bin", ".lz");
