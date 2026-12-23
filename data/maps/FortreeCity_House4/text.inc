@@ -1,18 +1,18 @@
-FortreeCity_House4_Text_BringsWorldCloserTogether:: @ 81867AF
+FortreeCity_House4_Text_BringsWorldCloserTogether:
 	.string "By being together with POKéMON,\n"
 	.string "people make more and more friends.\p"
 	.string "And that brings the world closer\n"
 	.string "together. I think it's wonderful!$"
 
-FortreeCity_House4_Text_GoBirdPokemon:: @ 8186835
+FortreeCity_House4_Text_GoBirdPokemon:
 	.string "There!\n"
 	.string "Go, BIRD POKéMON!$"
 
-FortreeCity_House4_Text_AskedWingullToRunErrand:: @ 818684E
+FortreeCity_House4_Text_AskedWingullToRunErrand:
 	.string "Heheh, I asked my WINGULL to run an\n"
 	.string "errand for me.$"
 
-FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb:: @ 8186881
+FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb:
 	.string "Good!\n"
 	.string "Welcome back, WINGULL!\p"
 	.string "Huh? What is this?\n"
@@ -22,9 +22,10 @@ FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb:: @ 8186881
 	.string "But I'm not a TRAINER, so you can\n"
 	.string "have it.$"
 
-FortreeCity_House4_Text_FriendsFarAwayThanksToWingull:: @ 8186924
+FortreeCity_House4_Text_FriendsFarAwayThanksToWingull:
 	.string "Thanks to my WINGULL, I have friends\n"
 	.string "who live far away.$"
 
-FortreeCity_House4_Text_Wingull:: @ 818695C
+FortreeCity_House4_Text_Wingull:
 	.string "WINGULL: Pihyoh!$"
+

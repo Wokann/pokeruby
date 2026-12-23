@@ -1,7 +1,7 @@
-FortreeCity_House1_MapScripts:: @ 8157E12
+FortreeCity_House1_MapScripts::
 	.byte 0
 
-FortreeCity_House1_EventScript_Trader:: @ 8157E13
+FortreeCity_House1_EventScript_Trader::
 	lock
 	faceplayer
 	goto_if_set FLAG_FORTREE_NPC_TRADE_COMPLETED, FortreeCity_House1_EventScript_TradeCompleted
@@ -28,27 +28,27 @@ FortreeCity_House1_EventScript_Trader:: @ 8157E13
 	release
 	end
 
-FortreeCity_House1_EventScript_DeclineTrade:: @ 8157E95
+FortreeCity_House1_EventScript_DeclineTrade::
 	msgbox FortreeCity_House1_Text_ChangeYourMindSeeMe, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_House1_EventScript_NotRequestedMon:: @ 8157E9F
+FortreeCity_House1_EventScript_NotRequestedMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox FortreeCity_House1_Text_ThatMonIsntAMon, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_House1_EventScript_TradeCompleted:: @ 8157EAD
+FortreeCity_House1_EventScript_TradeCompleted::
 	msgbox FortreeCity_House1_Text_PromiseToTakeGoodCareOfMon, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_House1_EventScript_ExpertF:: @ 8157EB7
+FortreeCity_House1_EventScript_ExpertF::
 	msgbox FortreeCity_House1_Text_TradingMemoriesWithOthers, MSGBOX_NPC
 	end
 
-FortreeCity_House1_EventScript_Zigzagoon:: @ 8157EC0
+FortreeCity_House1_EventScript_Zigzagoon::
 	lock
 	faceplayer
 	waitse

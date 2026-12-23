@@ -1,4 +1,4 @@
-FortreeCity_Gym_Text_GymGuideAdvice::
+FortreeCity_Gym_Text_GymGuideAdvice:
 	.string "Ehi, come va {PLAYER}, CAMPIONE in erba?\p"
 	.string "ALICE, CAPOPALESTRA di FORESTOPOLI,\n"
 	.string "è la regina dei POKéMON di tipo VOLANTE.\p"
@@ -8,19 +8,19 @@ FortreeCity_Gym_Text_GymGuideAdvice::
 	.string "che cercano di spiccare il volo!\p"
 	.string "Coraggio, lanciati nell'impresa!$"
 
-FortreeCity_Gym_Text_GymGuidePostVictory::
+FortreeCity_Gym_Text_GymGuidePostVictory:
 	.string "Ce l'hai fatta!\n"
 	.string "Sei in continua ascesa!$"
 
-FortreeCity_Gym_Text_JaredIntro::
+FortreeCity_Gym_Text_JaredIntro:
 	.string "Ti mostrerò l'elegante stile di lotta\n"
 	.string "dei POKéMON UCCELLO!$"
 
-FortreeCity_Gym_Text_JaredDefeat::
+FortreeCity_Gym_Text_JaredDefeat:
 	.string "Tu...\n"
 	.string "sei imbattibile...$"
 
-FortreeCity_Gym_Text_JaredPostBattle::
+FortreeCity_Gym_Text_JaredPostBattle:
 	.string "Un ALLENATORE deve saper fronteggiare\n"
 	.string "qualsiasi imprevisto.\p"
 	.string "Vediamo se hai la stoffa per sfidare\n"
@@ -68,7 +68,7 @@ FortreeCity_Gym_Text_KyleePostBattle::
 	.string "tranquillità negli abitanti\l"
 	.string "di FORESTOPOLI.$"
 
-FortreeCity_Gym_Text_WinonaIntro::
+FortreeCity_Gym_Text_WinonaIntro:
 	.string "Sono ALICE, CAPOPALESTRA di\n"
 	.string "FORESTOPOLI.\p"
 	.string "Sono una stella nel firmamento grazie\n"
@@ -78,18 +78,18 @@ FortreeCity_Gym_Text_WinonaIntro::
 	.string "Io e i miei POKéMON UCCELLO\n"
 	.string "ti batteremo in volata!$"
 
-FortreeCity_Gym_Text_WinonaDefeat::
+FortreeCity_Gym_Text_WinonaDefeat:
 	.string "Non avevo mai incontrato un ALLENATORE\n"
 	.string "capace di comandare i POKéMON con più\l"
 	.string "grazia di me...\p"
 	.string "Come riconoscimento della tua forza,\n"
 	.string "ti meriti questa MEDAGLIA.$"
 
-FortreeCity_Gym_Text_ReceivedFeatherBadge::
+FortreeCity_Gym_Text_ReceivedFeatherBadge:
 	.string "{PLAYER} riceve la MEDAGLIA PIUMA\n"
 	.string "da ALICE.$"
 
-FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis::
+FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
 	.string "Con la MEDAGLIA PIUMA, tutti i POKéMON\n"
 	.string "fino al livello 70, anche quelli scambiati,\l"
 	.string "obbediranno ad ogni tuo comando.\p"
@@ -98,19 +98,19 @@ FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis::
 	.string "E questo...\n"
 	.string "è un omaggio da parte mia.$"
 
-FortreeCity_Gym_Text_ExplainAerialAce::
+FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "La MT40 contiene AEROASSALTO.\p"
 	.string "La sua velocità...\n"
 	.string "Nessun POKéMON avrà scampo.$"
 
-FortreeCity_Gym_Text_WinonaPostBattle::
+FortreeCity_Gym_Text_WinonaPostBattle:
 	.string "Anche se mi hai battuto, rimarrò fedele\n"
 	.string "ai POKéMON UCCELLO.$"
 
-FortreeCity_Gym_Text_GymStatue::
+FortreeCity_Gym_Text_GymStatue:
 	.string "PALESTRA POKéMON di FORESTOPOLI$"
 
-FortreeCity_Gym_Text_GymStatueCertified::
+FortreeCity_Gym_Text_GymStatueCertified:
 	.string "PALESTRA POKéMON di FORESTOPOLI\p"
 	.string "ALLENATORE CERTIFICATO da ALICE:\n"
 	.string "{PLAYER}$"

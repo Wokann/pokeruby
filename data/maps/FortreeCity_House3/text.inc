@@ -1,4 +1,4 @@
-FortreeCity_House3_Text_MetStevenHadAmazingPokemon:: @ 8186624
+FortreeCity_House3_Text_MetStevenHadAmazingPokemon:
 	.string "Speaking of POKéDEXES, I remembered\n"
 	.string "something.\p"
 	.string "I met this TRAINER, STEVEN, when\n"
@@ -10,8 +10,9 @@ FortreeCity_House3_Text_MetStevenHadAmazingPokemon:: @ 8186624
 	.string "He might even be stronger than the\n"
 	.string "GYM LEADER in this town...$"
 
-FortreeCity_House3_Text_OhYouHavePokedex:: @ 8186745
+FortreeCity_House3_Text_OhYouHavePokedex:
 	.string "What's that thing you have there?\p"
 	.string "... ... ... ... ... ...\p"
 	.string "Oh, it's called a POKéDEX?\n"
 	.string "It's really awesome!$"
+

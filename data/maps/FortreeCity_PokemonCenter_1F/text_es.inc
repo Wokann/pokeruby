@@ -1,10 +1,10 @@
-FortreeCity_PokemonCenter_1F_Text_GoToSafariZone::
+FortreeCity_PokemonCenter_1F_Text_GoToSafariZone:
 	.string "Oye, dime, ¿estás intentando\n"
 	.string "completar tu POKéDEX?\p"
 	.string "Pues entonces ve a la ZONA SAFARI,\n"
 	.string "en la RUTA 121. No te arrepentirás.$"
 
-FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat::
+FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat:
 	.string "¿Has hecho algo en el CENTRO\n"
 	.string "de RÉCORDS?\p"
 	.string "Está bastante bien. Mezcla y combina\n"
@@ -12,7 +12,7 @@ FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat::
 	.string "No estoy seguro de cómo funciona,\n"
 	.string "pero es de lo mejorcito que hay.$"
 
-FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav::
+FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav:
 	.string "¡Anda, si tienes un POKéNAV!\n"
 	.string "Es igualito que el mío.\p"
 	.string "Mira de vez en cuando la sección\n"

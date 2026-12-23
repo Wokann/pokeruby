@@ -1,28 +1,29 @@
-FortreeCity_Gym_MapScripts:: @ 8157ED3
+FortreeCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, FortreeCity_Gym_OnWarp
 	.byte 0
 
-FortreeCity_Gym_OnTransition:: @ 8157EDE
+FortreeCity_Gym_OnTransition:
 	special RotatingGate_InitPuzzle
 	end
 
-FortreeCity_Gym_OnWarp:: @ 8157EE2
+FortreeCity_Gym_OnWarp:
 	map_script_2 VAR_TEMP_0, VAR_TEMP_0, FortreeCity_Gym_EventScript_InitRotatingGates
 	.2byte 0
 
-FortreeCity_Gym_EventScript_InitRotatingGates:: @ 8157EEC
+@ NOTE: This rotating gate puzzle makes use of VAR_TEMP_0 - VAR_TEMP_3
+FortreeCity_Gym_EventScript_InitRotatingGates::
 	special RotatingGate_InitPuzzleAndGraphics
 	end
 
-FortreeCity_Gym_EventScript_Winona:: @ 8157EF0
+FortreeCity_Gym_EventScript_Winona::
 	trainerbattle_single TRAINER_WINONA, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
 	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_Gym_EventScript_WinonaDefeated:: @ 8157F15
+FortreeCity_Gym_EventScript_WinonaDefeated::
 	message FortreeCity_Gym_Text_ReceivedFeatherBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -34,7 +35,7 @@ FortreeCity_Gym_EventScript_WinonaDefeated:: @ 8157F15
 	goto FortreeCity_Gym_EventScript_GiveAerialAce2
 	end
 
-FortreeCity_Gym_EventScript_GiveAerialAce2:: @ 8157F3E
+FortreeCity_Gym_EventScript_GiveAerialAce2::
 	giveitem ITEM_TM_AERIAL_ACE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
@@ -42,27 +43,27 @@ FortreeCity_Gym_EventScript_GiveAerialAce2:: @ 8157F3E
 	release
 	end
 
-FortreeCity_Gym_EventScript_Jared:: @ 8157F62
+FortreeCity_Gym_EventScript_Jared::
 	trainerbattle_single TRAINER_JARED, FortreeCity_Gym_Text_JaredIntro, FortreeCity_Gym_Text_JaredDefeat
 	msgbox FortreeCity_Gym_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FortreeCity_Gym_EventScript_Will:: @ 8157F79
+FortreeCity_Gym_EventScript_Will::
 	trainerbattle_single TRAINER_WILL, FortreeCity_Gym_Text_WillIntro, FortreeCity_Gym_Text_WillDefeat
 	msgbox FortreeCity_Gym_Text_WillPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FortreeCity_Gym_EventScript_Terrell:: @ 8157F90
+FortreeCity_Gym_EventScript_Terrell::
 	trainerbattle_single TRAINER_TERRELL, FortreeCity_Gym_Text_TerrellIntro, FortreeCity_Gym_Text_TerrellDefeat
 	msgbox FortreeCity_Gym_Text_TerrellPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FortreeCity_Gym_EventScript_Kylee:: @ 8157FA7
+FortreeCity_Gym_EventScript_Kylee::
 	trainerbattle_single TRAINER_KYLEE, FortreeCity_Gym_Text_KyleeIntro, FortreeCity_Gym_Text_KyleeDefeat
 	msgbox FortreeCity_Gym_Text_KyleePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FortreeCity_Gym_EventScript_GymGuide:: @ 8157FBE
+FortreeCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_FORTREE_GYM, FortreeCity_Gym_EventScript_GymGuidePostVictory
@@ -70,29 +71,29 @@ FortreeCity_Gym_EventScript_GymGuide:: @ 8157FBE
 	release
 	end
 
-FortreeCity_Gym_EventScript_GymGuidePostVictory:: @ 8157FD3
+FortreeCity_Gym_EventScript_GymGuidePostVictory::
 	msgbox FortreeCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_Gym_EventScript_LeftGymStatue:: @ 8157FDD
+FortreeCity_Gym_EventScript_LeftGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
 	goto FortreeCity_Gym_EventScript_GymStatue
 	end
 
-FortreeCity_Gym_EventScript_RightGymStatue:: @ 8157FED
+FortreeCity_Gym_EventScript_RightGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
 	goto FortreeCity_Gym_EventScript_GymStatue
 	end
 
-FortreeCity_Gym_EventScript_GymStatueCertified:: @ 8157FFD
+FortreeCity_Gym_EventScript_GymStatueCertified::
 	msgbox FortreeCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
 	releaseall
 	end
 
-FortreeCity_Gym_EventScript_GymStatue:: @ 8158007
+FortreeCity_Gym_EventScript_GymStatue::
 	msgbox FortreeCity_Gym_Text_GymStatue, MSGBOX_DEFAULT
 	releaseall
 	end

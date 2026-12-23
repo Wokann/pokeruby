@@ -1,15 +1,15 @@
-FortreeCity_DecorationShop_MapScripts:: @ 8158257
+FortreeCity_DecorationShop_MapScripts::
 	.byte 0
 
-FortreeCity_DecorationShop_EventScript_PokefanM:: @ 8158258
+FortreeCity_DecorationShop_EventScript_PokefanM::
 	msgbox FortreeCity_DecorationShop_Text_MerchandiseSentToPC, MSGBOX_NPC
 	end
 
-FortreeCity_DecorationShop_EventScript_Girl:: @ 8158261
+FortreeCity_DecorationShop_EventScript_Girl::
 	msgbox FortreeCity_DecorationShop_Text_BuyingDeskForDolls, MSGBOX_NPC
 	end
 
-FortreeCity_DecorationShop_EventScript_ClerkDesks:: @ 815826A
+FortreeCity_DecorationShop_EventScript_ClerkDesks::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -20,7 +20,7 @@ FortreeCity_DecorationShop_EventScript_ClerkDesks:: @ 815826A
 	end
 
 	.align 2
-FortreeCity_DecorationShop_PokemartDecor_Desks:: @ 8158284
+FortreeCity_DecorationShop_PokemartDecor_Desks:
 	.2byte DECOR_SMALL_DESK
 	.2byte DECOR_POKEMON_DESK
 	.2byte DECOR_HEAVY_DESK
@@ -31,7 +31,7 @@ FortreeCity_DecorationShop_PokemartDecor_Desks:: @ 8158284
 	.2byte DECOR_HARD_DESK
 	pokemartlistend
 
-FortreeCity_DecorationShop_EventScript_ClerkChairs:: @ 8158298
+FortreeCity_DecorationShop_EventScript_ClerkChairs::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -42,7 +42,7 @@ FortreeCity_DecorationShop_EventScript_ClerkChairs:: @ 8158298
 	end
 
 	.align 2
-FortreeCity_DecorationShop_PokemartDecor_Chairs:: @ 81582B0
+FortreeCity_DecorationShop_PokemartDecor_Chairs:
 	.2byte DECOR_SMALL_CHAIR
 	.2byte DECOR_POKEMON_CHAIR
 	.2byte DECOR_HEAVY_CHAIR

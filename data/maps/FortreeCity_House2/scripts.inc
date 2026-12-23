@@ -1,7 +1,7 @@
-FortreeCity_House2_MapScripts:: @ 81580B3
+FortreeCity_House2_MapScripts::
 	.byte 0
 
-FortreeCity_House2_EventScript_HiddenPowerGiver:: @ 81580B4
+FortreeCity_House2_EventScript_HiddenPowerGiver::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_TM_HIDDEN_POWER, FortreeCity_House2_EventScript_ExplainHiddenPower
@@ -26,17 +26,17 @@ FortreeCity_House2_EventScript_HiddenPowerGiver:: @ 81580B4
 	release
 	end
 
-FortreeCity_House2_EventScript_Greeting:: @ 815814B
+FortreeCity_House2_EventScript_Greeting::
 	msgbox FortreeCity_House2_Text_HiddenPowersArousedByNature, MSGBOX_DEFAULT
 	setflag FLAG_MET_HIDDEN_POWER_GIVER
 	return
 
-FortreeCity_House2_EventScript_ExplainHiddenPower:: @ 8158157
+FortreeCity_House2_EventScript_ExplainHiddenPower::
 	msgbox FortreeCity_House2_Text_ExplainHiddenPower, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_House2_EventScript_WrongGuess:: @ 8158161
+FortreeCity_House2_EventScript_WrongGuess::
 	msgbox FortreeCity_House2_Text_YouGuessedWrong, MSGBOX_DEFAULT
 	release
 	end

@@ -1,4 +1,4 @@
-FortreeCity_House3_Text_MetStevenHadAmazingPokemon::
+FortreeCity_House3_Text_MetStevenHadAmazingPokemon:
 	.string "Hablando de POKéDEX, me acabo de\n"
 	.string "acordar de algo...\p"
 	.string "Conocí a un ENTRENADOR, MÁXIMO se\n"
@@ -11,7 +11,7 @@ FortreeCity_House3_Text_MetStevenHadAmazingPokemon::
 	.string "fuerte que la LÍDER del GIMNASIO\l"
 	.string "de este pueblo.$"
 
-FortreeCity_House3_Text_OhYouHavePokedex::
+FortreeCity_House3_Text_OhYouHavePokedex:
 	.string "¿Qué es eso que llevas ahí?\p"
 	.string "Aaaah...\p"
 	.string "¿Entonces se llama POKéDEX?\n"

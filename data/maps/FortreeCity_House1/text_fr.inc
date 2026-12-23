@@ -26,10 +26,10 @@ FortreeCity_House1_Text_PromiseToTakeGoodCareOfMon::
 	.string "Je voulais vraiment ce POKéMON. Alors\n"
 	.string "c'est promis, j'en prendrai bien soin!$"
 
-FortreeCity_House1_Text_TradingMemoriesWithOthers::
+FortreeCity_House1_Text_TradingMemoriesWithOthers:
 	.string "Echanger des POKéMON avec d'autres...\p"
 	.string "C'est comme échanger ses propres\n"
 	.string "souvenirs avec quelqu'un d'autre.$"
 
-FortreeCity_House1_Text_Zigzagoon::
+FortreeCity_House1_Text_Zigzagoon:
 	.string "ZIGZATON: Zigzaaa?$"

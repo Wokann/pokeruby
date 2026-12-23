@@ -1,7 +1,7 @@
-FortreeCity_Mart_MapScripts:: @ 8158066
+FortreeCity_Mart_MapScripts::
 	.byte 0
 
-FortreeCity_Mart_EventScript_Clerk:: @ 8158067
+FortreeCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -12,7 +12,7 @@ FortreeCity_Mart_EventScript_Clerk:: @ 8158067
 	end
 
 	.align 2
-FortreeCity_Mart_Pokemart:: @ 8158080
+FortreeCity_Mart_Pokemart:
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_SUPER_POTION
@@ -25,14 +25,14 @@ FortreeCity_Mart_Pokemart:: @ 8158080
 	.2byte ITEM_WOOD_MAIL
 	pokemartlistend
 
-FortreeCity_Mart_EventScript_Woman:: @ 8158098
+FortreeCity_Mart_EventScript_Woman::
 	msgbox FortreeCity_Mart_Text_SuperRepelBetter, MSGBOX_NPC
 	end
 
-FortreeCity_Mart_EventScript_Girl:: @ 81580A1
+FortreeCity_Mart_EventScript_Girl::
 	msgbox FortreeCity_Mart_Text_StockUpOnItems, MSGBOX_NPC
 	end
 
-FortreeCity_Mart_EventScript_Boy:: @ 81580AA
+FortreeCity_Mart_EventScript_Boy::
 	msgbox FortreeCity_Mart_Text_RareCandyMakesMonGrow, MSGBOX_NPC
 	end

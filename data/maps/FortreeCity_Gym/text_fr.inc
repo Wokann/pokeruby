@@ -1,4 +1,4 @@
-FortreeCity_Gym_Text_GymGuideAdvice::
+FortreeCity_Gym_Text_GymGuideAdvice:
 	.string "Yo, ça baigne pour toi, futur\n"
 	.string "MAITRE {PLAYER}?\p"
 	.string "ALIZEE, CHAMPION D'ARENE de\n"
@@ -10,19 +10,19 @@ FortreeCity_Gym_Text_GymGuideAdvice::
 	.string "qui essaient de prendre leur envol!\p"
 	.string "OK, vas-y!$"
 
-FortreeCity_Gym_Text_GymGuidePostVictory::
+FortreeCity_Gym_Text_GymGuidePostVictory:
 	.string "Tu as gagné!\n"
 	.string "Décollage réussi!$"
 
-FortreeCity_Gym_Text_JaredIntro::
+FortreeCity_Gym_Text_JaredIntro:
 	.string "Regarde l'élégance des POKéMON\n"
 	.string "OISEAU au combat!$"
 
-FortreeCity_Gym_Text_JaredDefeat::
+FortreeCity_Gym_Text_JaredDefeat:
 	.string "Toi...\n"
 	.string "Tu as une telle puissance...$"
 
-FortreeCity_Gym_Text_JaredPostBattle::
+FortreeCity_Gym_Text_JaredPostBattle:
 	.string "Un DRESSEUR doit être rusé pour se pré-\n"
 	.string "server des retournements inattendus.\p"
 	.string "Voyons si tu as assez de jugeote pour\n"
@@ -69,7 +69,7 @@ FortreeCity_Gym_Text_KyleePostBattle::
 	.string "Grâce à ALIZEE, les habitants de\n"
 	.string "CIMETRONELLE peuvent vivre sans peur.$"
 
-FortreeCity_Gym_Text_WinonaIntro::
+FortreeCity_Gym_Text_WinonaIntro:
 	.string "Je suis ALIZEE, CHAMPION\n"
 	.string "D'ARENE de CIMETRONELLE.\p"
 	.string "Je me suis unie avec les POKéMON\n"
@@ -79,18 +79,18 @@ FortreeCity_Gym_Text_WinonaIntro::
 	.string "Admire l'élégante chorégraphie que mes\n"
 	.string "POKéMON OISEAU et moi avons préparée!$"
 
-FortreeCity_Gym_Text_WinonaDefeat::
+FortreeCity_Gym_Text_WinonaDefeat:
 	.string "Je n'avais encore jamais vu de DRESSEUR\n"
 	.string "commander ses POKéMON avec autant de\l"
 	.string "grâce que moi. Tu es le premier...\p"
 	.string "En récompense de ta prouesse, je\n"
 	.string "t'offre ce BADGE.$"
 
-FortreeCity_Gym_Text_ReceivedFeatherBadge::
+FortreeCity_Gym_Text_ReceivedFeatherBadge:
 	.string "{PLAYER} reçoit le BADGE PLUME\n"
 	.string "de la part d'ALIZEE.$"
 
-FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis::
+FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
 	.string "Avec le BADGE PLUME, tous les POKéMON\n"
 	.string "jusqu'au niveau 70, même ceux échangés,\l"
 	.string "obéiront à tous tes ordres.\p"
@@ -99,19 +99,19 @@ FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis::
 	.string "Et ça...\n"
 	.string "C'est un cadeau que je te fais.$"
 
-FortreeCity_Gym_Text_ExplainAerialAce::
+FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "La CT40 contient AEROPIQUE.\p"
 	.string "Sa vitesse...\n"
 	.string "Aucun POKéMON ne pourra l'éviter.$"
 
-FortreeCity_Gym_Text_WinonaPostBattle::
+FortreeCity_Gym_Text_WinonaPostBattle:
 	.string "Même après ma défaite, je reste dévouée\n"
 	.string "aux POKéMON OISEAU.$"
 
-FortreeCity_Gym_Text_GymStatue::
+FortreeCity_Gym_Text_GymStatue:
 	.string "ARENE POKéMON de CIMETRONELLE$"
 
-FortreeCity_Gym_Text_GymStatueCertified::
+FortreeCity_Gym_Text_GymStatueCertified:
 	.string "ARENE POKéMON de CIMETRONELLE\p"
 	.string "NOUVEAU DRESSEUR RECONNU PAR ALIZEE:\n"
 	.string "{PLAYER}$"

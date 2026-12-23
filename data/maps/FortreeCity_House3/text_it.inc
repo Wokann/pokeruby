@@ -1,4 +1,4 @@
-FortreeCity_House3_Text_MetStevenHadAmazingPokemon::
+FortreeCity_House3_Text_MetStevenHadAmazingPokemon:
 	.string "A proposito di POKéDEX, mi è venuta\n"
 	.string "in mente una cosa.\p"
 	.string "Cercando pietre rare ho conosciuto\n"
@@ -9,7 +9,7 @@ FortreeCity_House3_Text_MetStevenHadAmazingPokemon::
 	.string "Forse è addirittura più forte del\n"
 	.string "CAPOPALESTRA di questa città...$"
 
-FortreeCity_House3_Text_OhYouHavePokedex::
+FortreeCity_House3_Text_OhYouHavePokedex:
 	.string "Che cos'è quella cosa?\p"
 	.string "... ... ... ... ... ...\p"
 	.string "Oh, si chiama POKéDEX?\n"
