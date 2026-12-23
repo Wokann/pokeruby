@@ -286,9 +286,10 @@ static void SpriteCB_BoxMonIconScrollOut(struct Sprite *sprite)
 
 // Sprites for Pokémon icons are destroyed during
 // the box scroll once they've gone offscreen
-static void DestroyBoxMonIconsInColumn(u8 boxPosition)
+static void DestroyBoxMonIconsInColumn(u8 column)
 {
     u16 row;
+    u8 boxPosition = column;
 
     for (row = 0; row < IN_BOX_ROWS; row++)
     {
@@ -2135,6 +2136,8 @@ bool8 TryHideReleaseMon(void)
 
 void ReleaseMon(void)
 {
+    u8 boxId;
+
     DestroyReleaseMonIcon();
     if (sIsMonBeingMoved)
     {
@@ -2142,7 +2145,6 @@ void ReleaseMon(void)
     }
     else
     {
-        u8 boxId;
         if (sCursorArea == CURSOR_AREA_IN_PARTY)
             boxId = TOTAL_BOXES_COUNT;
         else
@@ -2335,7 +2337,8 @@ s16 CompactPartySlots(void)
 
     for (i = 0, last = 0; i < PARTY_SIZE; i++)
     {
-        if ((u16)GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE)
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (species != SPECIES_NONE)
         {
             if (i != last)
                 gPlayerParty[last] = gPlayerParty[i];
@@ -2411,6 +2414,7 @@ static void TryRefreshDisplayMon(void)
     gPokemonStorageSystemPtr->setMosaic = (sIsMonBeingMoved == FALSE);
     if (!sIsMonBeingMoved)
     {
+        // Update display Pokémon
         switch (sCursorArea)
         {
         case CURSOR_AREA_IN_PARTY:
@@ -2420,8 +2424,8 @@ static void TryRefreshDisplayMon(void)
                 break;
             }
             // fallthrough
-        case CURSOR_AREA_BOX_TITLE:
         case CURSOR_AREA_BUTTONS:
+        case CURSOR_AREA_BOX_TITLE:
             SetDisplayMonData(NULL, MODE_MOVE);
             break;
         case CURSOR_AREA_IN_BOX:
@@ -3047,13 +3051,13 @@ static bool8 SetMenuTexts_Mon(void)
     switch (gPokemonStorageSystemPtr->boxOption)
     {
     case OPTION_DEPOSIT:
-        if (species)
+        if (species != SPECIES_NONE)
             SetMenuText(MENU_STORE);
         else
             return FALSE;
         break;
     case OPTION_WITHDRAW:
-        if (species)
+        if (species != SPECIES_NONE)
             SetMenuText(MENU_WITHDRAW);
         else
             return FALSE;
@@ -3061,14 +3065,14 @@ static bool8 SetMenuTexts_Mon(void)
     case OPTION_MOVE_MONS:
         if (sIsMonBeingMoved)
         {
-            if (species)
+            if (species != SPECIES_NONE)
                 SetMenuText(MENU_SHIFT);
             else
                 SetMenuText(MENU_PLACE);
         }
         else
         {
-            if (species)
+            if (species != SPECIES_NONE)
                 SetMenuText(MENU_MOVE);
             else
                 return FALSE;
@@ -3123,15 +3127,15 @@ static void CreateCursorSprites(void)
 {
     u16 x, y;
     u8 spriteId;
-    int priority, subpriority;
-    struct SpriteSheet spriteSheets[3] =
+    u8 priority, subpriority;
+    struct SpriteSheet spriteSheets[] =
     {
         {sHandCursor_Gfx, 0x800, GFXTAG_CURSOR},
         {sHandCursorShadow_Gfx, 0x80, GFXTAG_CURSOR_SHADOW},
         {}
     };
 
-    struct SpritePalette spritePalettes[3] =
+    struct SpritePalette spritePalettes[] =
     {
         {sHandCursorNormal_Pal, PALTAG_STORAGE_CURSOR_NORMAL},
         {sHandCursorAutoAction_Pal, PALTAG_STORAGE_CURSOR_AUTO_ACTION},
@@ -3142,13 +3146,13 @@ static void CreateCursorSprites(void)
     {
         .shape = SPRITE_SHAPE(32x32),
         .size = SPRITE_SIZE(32x32),
-        .priority = 1
+        .priority = 1,
     };
     static const struct OamData sOamData_CursorShadow =
     {
         .shape = SPRITE_SHAPE(16x16),
         .size = SPRITE_SIZE(16x16),
-        .priority = 2
+        .priority = 2,
     };
 
     static const union AnimCmd sAnim_Cursor_Bouncing[] =
