@@ -17,13 +17,13 @@
 
 const u8 *const gBagMenu_ReturnToStrings[7] =
 {
-    [ITEMMENULOCATION_FIELD]             = gText_TheField,
-    [ITEMMENULOCATION_BATTLE]            = gText_TheBattle,
-    [ITEMMENULOCATION_PARTY]             = gText_ThePokemonList,
-    [ITEMMENULOCATION_SHOP]              = gText_TheShop,
-    [ITEMMENULOCATION_BERRY_TREE]        = gText_TheField2,
-    [ITEMMENULOCATION_BERRY_BLENDER]                  = gText_TheField3,
-    [ITEMMENULOCATION_ITEMPC]            = gText_ThePC,
+    [ITEMMENULOCATION_FIELD]               = gText_TheField,
+    [ITEMMENULOCATION_BATTLE]              = gText_TheBattle,
+    [ITEMMENULOCATION_PARTY]               = gText_ThePokemonList,
+    [ITEMMENULOCATION_SHOP]                = gText_TheShop,
+    [ITEMMENULOCATION_BERRY_TREE]          = gText_TheField2,
+    [ITEMMENULOCATION_BERRY_BLENDER]       = gText_TheField3,
+    [ITEMMENULOCATION_ITEMPC]              = gText_ThePC,
 };
 
 #if GERMAN
