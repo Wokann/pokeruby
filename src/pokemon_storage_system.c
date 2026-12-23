@@ -33,7 +33,37 @@
 #define BOXID_NONE_CHOSEN 200
 #define BOXID_CANCELED    201
 
-static void CreateMainMenu(u8 whichMenu);
+EWRAM_DATA static u8 sPreviousBoxOption = OPTION_WITHDRAW;
+EWRAM_DATA static struct ChooseBoxMenu *sChooseBoxMenu = NULL;
+
+// Main callbacks
+void CB2_InitPokeStorage(void);
+static void VBlankCB_PokeStorage(void);
+static void CB2_PokeStorage(void);
+void SetPSSCallback(void (*newFunc)(void));
+void PokeStorageCB_Show(void);
+void PokeStorageCB_Reshow(void);
+void PokeStorageCB_Main(void);
+void PokeStorageCB_ShowPartyPokemon(void);
+void PokeStorageCB_HidePartyPokemon(void);
+void PokeStorageCB_OnSelectedMon(void);
+void PokeStorageCB_MoveMon(void);
+void PokeStorageCB_PlaceMon(void);
+void PokeStorageCB_ShiftMon(void);
+void PokeStorageCB_WithdrawMon(void);
+void PokeStorageCB_DepositMenu(void);
+void PokeStorageCB_ReleaseMon(void);
+void PokeStorageCB_ShowMonSummary(void);
+void PokeStorageCB_ShowMarkMenu(void);
+void PokeStorageCB_HandleMovingMonFromParty(void);
+void PokeStorageCB_HandleBoxOptions(void);
+void PokeStorageCB_HandleWallpapers(void);
+void PokeStorageCB_JumpBox(void);
+void PokeStorageCB_NameBox(void);
+void PokeStorageCB_OnCloseBoxPressed(void);
+void PokeStorageCB_OnBPressed(void);
+
+// Choose box menu
 static void ChooseBoxMenu_CreateSprites(u8 curBox);
 static void ChooseBoxMenu_DestroySprites(void);
 static void ChooseBoxMenu_MoveLeft(void);
@@ -42,8 +72,38 @@ static void ChooseBoxMenu_PrintInfo(void);
 void DrawChooseBoxMenuText(const u8 *sourceString, u16 tileX, u16 tileY);
 static void SpriteCB_ChooseBoxArrow(struct Sprite *sprite);
 
-EWRAM_DATA static u8 sPreviousBoxOption = OPTION_WITHDRAW;
-EWRAM_DATA static struct ChooseBoxMenu *sChooseBoxMenu = NULL;
+// Wallpaper
+static void AddWallpaperSetsMenu(void);
+static void AddWallpapersMenu(u8 wallpaperSet);
+
+// Misc
+static void CreateMainMenu(u8 whichMenu);
+static void ScrollBackground(void);
+static void UpdateCloseBoxButtonFlash(void);
+static void SetUpHidePartyMenu(void);
+static void SetScrollingBackground(void);
+static void InitPalettesAndSprites(void);
+static void RefreshDisplayMonData(void);
+static void CreateDisplayMonSprite(void);
+static void CreateMarkingComboSprite(void);
+static void CreateWaveformSprites(void);
+static void ClearBottomWindow(void);
+static void InitSupplementalTilemaps(void);
+static void PrintDisplayMonInfo(void);
+static void UpdateWaveformAnimation(void);
+static void SetPartySlotTilemaps(void);
+static void StopFlashingCloseBoxButton(void);
+static void UpdatePartySlotColors(void);
+static void StartFlashingCloseBoxButton(void);
+static void SetUpDoShowPartyMenu(void);
+static void StartDisplayMonMosaicEffect(void);
+static bool8 DoShowPartyMenu(void);
+static bool8 HidePartyMenu(void);
+static void ShowYesNoWindow(s8);
+static void UpdateCloseBoxButtonTilemap(bool8 normal);
+static void PrintMessage(u8 id);
+static void LoadDisplayMonGfx(u16 species, u32 pid);
+static void SpriteCB_DisplayMonMosaic(struct Sprite *sprite);
 
 struct {
     const u8 *text;
@@ -784,62 +844,6 @@ static EWRAM_DATA bool8 sInPartyMenu = FALSE;
 static EWRAM_DATA u8 sCurrentBoxOption = OPTION_WITHDRAW;
 static EWRAM_DATA u8 sDepositBoxId = 0;
 static EWRAM_DATA u8 sWhichToReshow = SCREEN_CHANGE_SUMMARY_SCREEN;
-
-// Static ROM declarations
-
-void CB2_InitPokeStorage(void);
-static void VBlankCB_PokeStorage(void);
-static void CB2_PokeStorage(void);
-void SetPSSCallback(void (*newFunc)(void));
-void PokeStorageCB_Show(void);
-void PokeStorageCB_Reshow(void);
-void PokeStorageCB_Main(void);
-void PokeStorageCB_ShowPartyPokemon(void);
-void PokeStorageCB_HidePartyPokemon(void);
-void PokeStorageCB_OnSelectedMon(void);
-void PokeStorageCB_MoveMon(void);
-void PokeStorageCB_PlaceMon(void);
-void PokeStorageCB_ShiftMon(void);
-void PokeStorageCB_WithdrawMon(void);
-void PokeStorageCB_DepositMenu(void);
-void PokeStorageCB_ReleaseMon(void);
-void PokeStorageCB_ShowMonSummary(void);
-void PokeStorageCB_ShowMarkMenu(void);
-void PokeStorageCB_HandleMovingMonFromParty(void);
-void PokeStorageCB_HandleBoxOptions(void);
-void PokeStorageCB_HandleWallpapers(void);
-void PokeStorageCB_JumpBox(void);
-void PokeStorageCB_NameBox(void);
-void PokeStorageCB_OnCloseBoxPressed(void);
-void PokeStorageCB_OnBPressed(void);
-static void SetScrollingBackground(void);
-static void ScrollBackground(void);
-static void InitPalettesAndSprites(void);
-static void CreateMarkingComboSprite(void);
-static void CreateWaveformSprites(void);
-static void RefreshDisplayMonData(void);
-static void StartDisplayMonMosaicEffect(void);
-static void SpriteCB_DisplayMonMosaic(struct Sprite *sprite);
-static void CreateDisplayMonSprite(void);
-static void LoadDisplayMonGfx(u16 species, u32 pid);
-static void PrintDisplayMonInfo(void);
-static void UpdateWaveformAnimation(void);
-static void InitSupplementalTilemaps(void);
-static void SetUpHidePartyMenu(void);
-static void SetPartySlotTilemaps(void);
-static void UpdateCloseBoxButtonTilemap(bool8 normal);
-static bool8 HidePartyMenu(void);
-static void StartFlashingCloseBoxButton(void);
-static void StopFlashingCloseBoxButton(void);
-static void UpdateCloseBoxButtonFlash(void);
-static void UpdatePartySlotColors(void);
-static void SetUpDoShowPartyMenu(void);
-static bool8 DoShowPartyMenu(void);
-static void PrintMessage(u8 id);
-static void ShowYesNoWindow(s8);
-static void ClearBottomWindow(void);
-static void AddWallpaperSetsMenu(void);
-static void AddWallpapersMenu(u8 wallpaperSet);
 
 // .rodata
 

@@ -69,101 +69,102 @@ enum
 #define TILE_FILLED_JAM_HEART    0x103C
 #define TILE_EMPTY_JAM_HEART     0x103D
 
-// forward declarations
-static void SummaryScreen_PrintPokemonInfoLabels(void);
-static void SummaryScreen_PrintPokemonSkillsLabels(void);
-static void RefreshInfoPage(struct Pokemon *);
-static void RefreshSkillsPage(struct Pokemon *);
-static void RefreshMovesPage(struct Pokemon *);
-static void PrintInfoPageText(struct Pokemon *);
-static void PrintSkillsPageText(struct Pokemon *);
-static void PrintMoveNamesAndPP(struct Pokemon *);
-static void CB2_InitSummaryScreen(void);
-static void Task_SetHandleReplaceMoveInput(u8);
-static void SetDefaultTilemaps(void);
-static void SummaryScreen_LoadPalettes(void);
-static void CreateMonMarkingsSprite(struct Pokemon *);
-static void ResetSpriteIds(void);
-static bool8 LoadPokemonSummaryScreenGraphics(void);
-static bool8 HasMoreThanOneMove(struct Pokemon *);
-static void PrintSummaryWindowHeaderText(void);
-static void RemoveAndCreateMonMarkingsSprite(struct Pokemon *);
-static void ClearInfoPageText(void);
-static void ClearSkillsPageText(void);
-static void ClearMoveNamesAndPP(void);
-static u8 CreateMonSprite(struct Pokemon *);
-static void SummaryScreen_PrintColoredIntPixelCoords(s32, u8, u8, u8, u8, u16, s32);
-static void PrintMonSpeciesLevelAndGender(struct Pokemon *);
-static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *, u8, u8);
-static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *, u8, u8);
-static void SummaryScreen_PrintColoredTextPixelCoords(const u8 *, u8, u8, u16, s32);
-static void SummaryScreen_PrintColoredTextCentered(const u8 *, u8, u8, u8, u16);
-static void PrintHeldItemName(u16, u8, u8);
-static void PrintRibbonCount(struct Pokemon *);
-static void DrawExperienceProgressBar(struct Pokemon *, u8, u8);
-static void CloseSummaryScreen(u8 taskId);
-static void CreateMoveTypeIcons(void);
-static void InitBGs(void);
-static void SwitchToMoveSelection(u8);
-static void ChangeSummaryPokemon(u8, s8);
-static bool8 CanReplaceMove(u8);
-static void ShowCantForgetHMsWindow(u8, u8);
-static void CloseMoveSelectMode(u8);
-static void Task_HandleInput_MovePositionSwitch(u8);
-static void ExitMovePositionSwitchMode(u8, s8);
-static void SetMainMoveSelectorColor(u8);
-static void SetSummaryTaskToWaitForLinkRecvQueueSpace(int);
-static void Task_HandleInput_MoveSelect(u8);
-static void Task_HandleInput(u8);
-static void DestroyMoveSelectorSprites(u8);
-static void TilemapFiveMovesDisplay(u8);
-static void CreateMoveSelectorSprites(u8);
-void DrawSummaryScreenNavigationDots(void);
-static void PrintMoveDetailLabels(u8);
-static void PrintNewMoveDetailsOrCancelText(struct Pokemon *);
-static void HidePageSpecificSprites(void);
-static void Task_SlideAppealJamWindow(u8);
-static void Task_SlidePowerAccWindow(u8);
-static void Task_ChangeSummaryMon(u8);
-static s8 AdvanceMonIndex(s8);
-static s8 AdvanceMultiBattleMonIndex(s8);
-static bool8 RefreshSummaryScreen(void);
-static void CreateCaughtBallSprite(struct Pokemon *);
-static u8 LoadMonGfxAndSprite(struct Pokemon *, u8 *);
-static void DrawPokerusCuredSymbol(struct Pokemon *);
-static void PositionStatusSlidingWindow(s8);
-static void PrintMonInfo(struct Pokemon *);
-static void SummaryScreenHandleLeftRightInput(u8, s8);
-static void ChangeSelectedMove(u8 taskId, s8 direction, u8 *moveIndexPtr);
-static void PositionAppealJamSlidingWindow(s8, u8);
-static void PositionPowerAccSlidingWindow(s8, u8);
-static void SummaryScreen_PrintPokemonInfo(struct Pokemon *);
-static void SummaryScreen_PrintPokemonSkills(struct Pokemon *);
-static void SetSpriteInvisibility(u8, bool8);
-static void KeepMoveSelectorVisible(u8 selectorIndex);
-static void SetTypeSpritePosAndPal(u8, u8, u8, u8);
-static u16 GetMonMove(struct Pokemon *, u8);
-static void PrintMovePowerAndAccuracy(u16);
-static void DrawContestMoveHearts(u16);
-static void PrintContestMoveDescription(u16);
-static void PrintBattleMoveDescription(u16);
-static void Task_SummaryWaitForLinkRecvQueueSpace(u8);
-static void CopyMonToSummaryStruct(struct Pokemon *);
-static void SpriteCB_MoveSelector(struct Sprite *sprite);
-static void SummaryScreen_SpritePlayCry(struct Sprite *);
-static void PrintMoveDetails(struct Pokemon *, u8 *);
-static void DestroySpriteInArray(u8);
-static u8 *SummaryScreen_SetTextColor(u8 *, u8);
-static u8 *SummaryScreen_CopyColoredString(u8 *, const u8 *, u8);
-static void PrintGenderSymbol(struct Pokemon *, u8, u8);
-static void SummaryScreen_PrintColoredText(const u8 *, u8, u8, u8);
-
 COMMON_DATA TaskFunc gSavedTaskFuncForLinkRecvQueueSpace = NULL;
 
 #define sSpriteIds (&gSharedMem[0x1A000])
 
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
 static EWRAM_DATA struct Sprite *sMarkingsSprite = NULL;
+
+// forward declarations
+static bool8 LoadPokemonSummaryScreenGraphics(void);
+static void CB2_InitSummaryScreen(void);
+static void InitBGs(void);
+static void SummaryScreen_LoadPalettes(void);
+static void CopyMonToSummaryStruct(struct Pokemon *);
+static void SetDefaultTilemaps(void);
+static void CloseSummaryScreen(u8 taskId);
+static void Task_HandleInput(u8);
+static void SummaryScreenHandleLeftRightInput(u8, s8);
+static void ChangeSummaryPokemon(u8, s8);
+static void Task_ChangeSummaryMon(u8);
+static s8 AdvanceMonIndex(s8);
+static s8 AdvanceMultiBattleMonIndex(s8);
+static bool8 RefreshSummaryScreen(void);
+static void RefreshInfoPage(struct Pokemon *);
+static void RefreshSkillsPage(struct Pokemon *);
+static void RefreshMovesPage(struct Pokemon *);
+static void SwitchToMoveSelection(u8);
+static void Task_HandleInput_MoveSelect(u8);
+static bool8 HasMoreThanOneMove(struct Pokemon *);
+static void ChangeSelectedMove(u8 taskId, s8 direction, u8 *moveIndexPtr);
+static void CloseMoveSelectMode(u8);
+static void Task_HandleInput_MovePositionSwitch(u8);
+static void ExitMovePositionSwitchMode(u8, s8);
+static void Task_SetHandleReplaceMoveInput(u8);
+static bool8 CanReplaceMove(u8);
+static void ShowCantForgetHMsWindow(u8, u8);
+static void SetSummaryTaskToWaitForLinkRecvQueueSpace(int);
+static void Task_SummaryWaitForLinkRecvQueueSpace(u8);
+static void PositionPowerAccSlidingWindow(s8, u8);
+static void Task_SlidePowerAccWindow(u8);
+static void PositionAppealJamSlidingWindow(s8, u8);
+static void Task_SlideAppealJamWindow(u8);
+static void PositionStatusSlidingWindow(s8);
+static void TilemapFiveMovesDisplay(u8);
+static void DrawPokerusCuredSymbol(struct Pokemon *);
+static void DrawExperienceProgressBar(struct Pokemon *, u8, u8);
+static void DrawContestMoveHearts(u16);
+static void PrintSummaryWindowHeaderText(void);
+void DrawSummaryScreenNavigationDots(void);
+static void PrintMonInfo(struct Pokemon *);
+static void PrintMonSpeciesLevelAndGender(struct Pokemon *);
+static void PrintGenderSymbol(struct Pokemon *, u8, u8);
+static void SummaryScreen_PrintPokemonInfoLabels(void);
+static void SummaryScreen_PrintPokemonInfo(struct Pokemon *);
+static void PrintInfoPageText(struct Pokemon *);
+static void ClearInfoPageText(void);
+static void PokemonSummaryScreen_PrintTrainerMemo(struct Pokemon *, u8, u8);
+static void PokemonSummaryScreen_PrintEggTrainerMemo(struct Pokemon *, u8, u8);
+static void SummaryScreen_PrintPokemonSkillsLabels(void);
+static void SummaryScreen_PrintPokemonSkills(struct Pokemon *);
+static void PrintHeldItemName(u16, u8, u8);
+static void PrintSkillsPageText(struct Pokemon *);
+static void PrintRibbonCount(struct Pokemon *);
+static void ClearSkillsPageText(void);
+static void PrintMoveDetailLabels(u8);
+static u16 GetMonMove(struct Pokemon *, u8);
+static void PrintMoveNamesAndPP(struct Pokemon *);
+static void ClearMoveNamesAndPP(void);
+static void PrintMovePowerAndAccuracy(u16);
+static void PrintBattleMoveDescription(u16);
+static void PrintContestMoveDescription(u16);
+static void PrintMoveDetails(struct Pokemon *, u8 *);
+static void PrintNewMoveDetailsOrCancelText(struct Pokemon *);
+static void ResetSpriteIds(void);
+static void SetSpriteInvisibility(u8, bool8);
+static void HidePageSpecificSprites(void);
+static void DestroySpriteInArray(u8);
+static void CreateMoveTypeIcons(void);
+static void SetTypeSpritePosAndPal(u8, u8, u8, u8);
+static u8 LoadMonGfxAndSprite(struct Pokemon *, u8 *);
+static u8 CreateMonSprite(struct Pokemon *);
+static void SummaryScreen_SpritePlayCry(struct Sprite *);
+static void CreateMonMarkingsSprite(struct Pokemon *);
+static void RemoveAndCreateMonMarkingsSprite(struct Pokemon *);
+static void CreateCaughtBallSprite(struct Pokemon *);
+static void CreateSetStatusSprite(void);
+static void CreateMoveSelectorSprites(u8);
+static void SpriteCB_MoveSelector(struct Sprite *sprite);
+static void DestroyMoveSelectorSprites(u8);
+static void SetMainMoveSelectorColor(u8);
+static void KeepMoveSelectorVisible(u8 selectorIndex);
+static u8 *SummaryScreen_SetTextColor(u8 *, u8);
+static u8 *SummaryScreen_CopyColoredString(u8 *, const u8 *, u8);
+static void SummaryScreen_PrintColoredTextPixelCoords(const u8 *, u8, u8, u16, s32);
+static void SummaryScreen_PrintColoredTextCentered(const u8 *, u8, u8, u8, u16);
+static void SummaryScreen_PrintColoredIntPixelCoords(s32, u8, u8, u8, u8, u16, s32);
+static void SummaryScreen_PrintColoredText(const u8 *, u8, u8, u8);
 
 // const rom data
 #include "data/text/move_descriptions.h"
@@ -3057,8 +3058,6 @@ void DrawSummaryScreenNavigationDots(void)
 
     DmaCopy16Defvars(3, tilemap, (void *)(VRAM + 0xE056), sizeof(tilemap));
 }
-
-static void CreateSetStatusSprite(void);
 
 #define tScrollingSpeed data[0]
 #define tVisibleColumns data[1]

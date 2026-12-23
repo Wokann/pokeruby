@@ -40,12 +40,69 @@ enum {
     RELEASE_ANIM_CAME_BACK,
 };
 
+// Input handlers
+static void AddBoxOptionsMenu(void);
+static bool8 SetMenuTexts_Mon(void);
+
+// Options menus
+static s8 GetMenuItemTextId(u8 menuIdx);
+
+// Pokémon sprites
 static void SpriteCB_BoxMonIconScrollOut(struct Sprite *sprite);
 static void MovePartySpriteToNextSlot(struct Sprite *sprite, u16 partyId);
 static void SpriteCB_MovePartyMonToNextSlot(struct Sprite *sprite);
 static void SpriteCB_HeldMon(struct Sprite *sprite);
 static struct Sprite *CreateMonIconSprite(u16 species, u32 personality, s16 x, s16 y, u8 oamPriority, u8 subpriority);
 static void DestroyBoxMonIcon(struct Sprite *sprite);
+
+// Pokémon data
+static void MoveMon(void);
+static void PlaceMon(void);
+static void SetMovingMonData(u8 boxId, u8 position);
+static void SetPlacedMonData(u8 boxId, u8 position);
+static void PurgeMonOrBoxMon(u8 boxId, u8 position);
+static void SetShiftedMonData(u8 boxId, u8 position);
+static void TryRefreshDisplayMon(void);
+static void ReshowDisplayMon(void);
+static void SetDisplayMonData(void *pokemon, u8 mode);
+
+// Cursor
+static void CreateCursorSprites(void);
+static void ToggleCursorAutoAction(void);
+static void DoCursorNewPosUpdate(void);
+static bool8 MonPlaceChange_Shift(void);
+static bool8 MonPlaceChange_Grab(void);
+static bool8 MonPlaceChange_Place(void);
+static bool8 MonPlaceChange_CursorDown(void);
+static bool8 MonPlaceChange_CursorUp(void);
+static bool8 IsCursorOnBoxTitle(void);
+
+// Scroll arrows
+static void CreateBoxScrollArrows(void);
+static void StartBoxScrollArrowsSlide(s8 direction);
+static void StopBoxScrollArrowsSlide(void);
+static void SpriteCB_Arrow(struct Sprite *sprite);
+
+// Box title
+static void InitBoxTitle(u8 boxId);
+static void CreateIncomingBoxTitle(u8 boxId, s8 direction);
+static void CycleBoxTitleSprites(void);
+static void SpriteCB_IncomingBoxTitle(struct Sprite *sprite);
+static void SpriteCB_OutgoingBoxTitle(struct Sprite *sprite);
+static void CycleBoxTitleColor(void);
+s16 GetBoxTitleBaseX(u8 width);
+
+// Wallpaper
+static void LoadWallpaperGfx(u8 boxId, s8 direction);
+static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, u8 offset);
+static void ClearLowestWallpaperTiles(u16 *buffer);
+
+// General box
+static s8 DetermineBoxScrollDirection(u8 boxId);
+
+// Misc
+void TilemapRectQueue_Copy(struct TilemapRectOp*);
+static void TilemapRectQueue_Clear(struct TilemapRectOp*);
 
 static const struct OamData sOamData_MonIcon;
 static const struct SpriteTemplate sSpriteTemplate_MonIcon =
@@ -793,45 +850,6 @@ EWRAM_DATA static u8 sMovingMonOrigBoxPos = 0;
 EWRAM_DATA static bool8 sAutoActionOn = FALSE;
 EWRAM_DATA static u8 sSavedCursorPosition = 0;
 EWRAM_DATA static struct TilemapRectQueue *sTilemapRectQueue = NULL;
-
-static s8 DetermineBoxScrollDirection(u8 boxId);
-static void LoadWallpaperGfx(u8 boxId, s8 direction);
-static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, u8 offset);
-static void ClearLowestWallpaperTiles(u16 *buffer);
-static void InitBoxTitle(u8 boxId);
-static void CreateIncomingBoxTitle(u8 boxId, s8 direction);
-static void CycleBoxTitleSprites(void);
-static void SpriteCB_IncomingBoxTitle(struct Sprite *sprite);
-static void SpriteCB_OutgoingBoxTitle(struct Sprite *sprite);
-static void CycleBoxTitleColor(void);
-s16 GetBoxTitleBaseX(u8 width);
-static void CreateBoxScrollArrows(void);
-static void StartBoxScrollArrowsSlide(s8 direction);
-static void StopBoxScrollArrowsSlide(void);
-static void DoCursorNewPosUpdate(void);
-static void SpriteCB_Arrow(struct Sprite *sprite);
-static bool8 MonPlaceChange_Grab(void);
-static bool8 MonPlaceChange_Place(void);
-static bool8 MonPlaceChange_Shift(void);
-static bool8 MonPlaceChange_CursorDown(void);
-static bool8 MonPlaceChange_CursorUp(void);
-static void MoveMon(void);
-static void PlaceMon(void);
-static void SetMovingMonData(u8 boxId, u8 position);
-static void SetPlacedMonData(u8 boxId, u8 position);
-static void PurgeMonOrBoxMon(u8 boxId, u8 position);
-static void SetShiftedMonData(u8 boxId, u8 position);
-static bool8 IsCursorOnBoxTitle(void);
-static void TryRefreshDisplayMon(void);
-static void ReshowDisplayMon(void);
-static void SetDisplayMonData(void *pokemon, u8 mode);
-static bool8 SetMenuTexts_Mon(void);
-static void CreateCursorSprites(void);
-static void ToggleCursorAutoAction(void);
-static s8 GetMenuItemTextId(u8 menuIdx);
-static void AddBoxOptionsMenu(void);
-void TilemapRectQueue_Copy(struct TilemapRectOp*);
-static void TilemapRectQueue_Clear(struct TilemapRectOp*);
 
 #include "data/wallpapers.h"
 
