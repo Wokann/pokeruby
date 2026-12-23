@@ -69,9 +69,11 @@ const u32 gTrainerFrontPic_AquaAdminM[] = INCGFX_U32("graphics/trainers/front_pi
 const u32 gTrainerFrontPic_AquaAdminF[] = INCGFX_U32("graphics/trainers/front_pics/aqua_admin_f.png", ".4bpp.lz");
 const u8 gTrainerFrontPic_UnusedAqua[] = INCGFX_U8("graphics/trainers/front_pics/unused_aqua.png", ".4bpp.lz");
 const u32 gTrainerFrontPic_AquaLeaderArchie[] = INCGFX_U32("graphics/trainers/front_pics/aqua_leader_archie.png", ".4bpp.lz");
+
 const u8 gTrainerBackPic_RubySapphireBrendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan_rs.png", ".4bpp.lz");
 const u8 gTrainerBackPic_RubySapphireMay[] = INCGFX_U8("graphics/trainers/back_pics/may_rs.png", ".4bpp.lz");
 const u8 gTrainerBackPic_Wally[] = INCGFX_U8("graphics/trainers/back_pics/wally.png", ".4bpp.lz");
+
 const u32 gTrainerPalette_Lass[] = INCGFX_U32("graphics/trainers/front_pics/lass.png", ".gbapal.lz");
 const u32 gTrainerPalette_Youngster[] = INCGFX_U32("graphics/trainers/front_pics/youngster.png", ".gbapal.lz");
 const u32 gTrainerPalette_RubySapphireBrendan[] = INCGFX_U32("graphics/trainers/palettes/brendan_rs.pal", ".gbapal.lz");
@@ -143,6 +145,7 @@ const u32 gTrainerPalette_AquaAdminM[] = INCGFX_U32("graphics/trainers/front_pic
 const u32 gTrainerPalette_AquaAdminF[] = INCGFX_U32("graphics/trainers/front_pics/aqua_admin_f.png", ".gbapal.lz");
 const u8 gTrainerPalette_UnusedAqua[] = INCGFX_U8("graphics/trainers/front_pics/unused_aqua.png", ".gbapal.lz");
 const u32 gTrainerPalette_AquaLeaderArchie[] = INCGFX_U32("graphics/trainers/front_pics/aqua_leader_archie.png", ".gbapal.lz");
+
 const u32 gTrainerFrontPic_LeaderRoxanne[] = INCGFX_U32("graphics/trainers/front_pics/leader_roxanne.png", ".4bpp.lz");
 const u32 gTrainerFrontPic_LeaderBrawly[] = INCGFX_U32("graphics/trainers/front_pics/leader_brawly.png", ".4bpp.lz");
 const u32 gTrainerFrontPic_LeaderWattson[] = INCGFX_U32("graphics/trainers/front_pics/leader_wattson.png", ".4bpp.lz");
@@ -155,6 +158,7 @@ const u32 gTrainerFrontPic_EliteFourSidney[] = INCGFX_U32("graphics/trainers/fro
 const u32 gTrainerFrontPic_EliteFourPhoebe[] = INCGFX_U32("graphics/trainers/front_pics/elite_four_phoebe.png", ".4bpp.lz");
 const u32 gTrainerFrontPic_EliteFourGlacia[] = INCGFX_U32("graphics/trainers/front_pics/elite_four_glacia.png", ".4bpp.lz");
 const u32 gTrainerFrontPic_EliteFourDrake[] = INCGFX_U32("graphics/trainers/front_pics/elite_four_drake.png", ".4bpp.lz");
+
 const u32 gTrainerPalette_LeaderRoxanne[] = INCGFX_U32("graphics/trainers/front_pics/leader_roxanne.png", ".gbapal.lz");
 const u32 gTrainerPalette_LeaderBrawly[] = INCGFX_U32("graphics/trainers/front_pics/leader_brawly.png", ".gbapal.lz");
 const u32 gTrainerPalette_LeaderWattson[] = INCGFX_U32("graphics/trainers/front_pics/leader_wattson.png", ".gbapal.lz");

@@ -47,16 +47,20 @@ const u8 gSlotMachineNumber9Tiles[] = INCGFX_U8("graphics/slot_machine/numbers/9
 const u8 gSlotMachinePikaPowerBolt[] = INCGFX_U8("graphics/slot_machine/bolt.png", ".4bpp");
 const u8 gSlotMachineReelTimeDuck[] = INCGFX_U8("graphics/slot_machine/duck.png", ".4bpp");
 const u8 gSlotMachineReelTimeSmoke[] = INCGFX_U8("graphics/slot_machine/smoke.png", ".4bpp");
+
 const u8 gSlotMachineReelTimeNumber0[] = INCGFX_U8("graphics/slot_machine/reel_time_numbers/0.png", ".4bpp");
 const u8 gSlotMachineReelTimeNumber1[] = INCGFX_U8("graphics/slot_machine/reel_time_numbers/1.png", ".4bpp");
 const u8 gSlotMachineReelTimeNumber2[] = INCGFX_U8("graphics/slot_machine/reel_time_numbers/2.png", ".4bpp");
 const u8 gSlotMachineReelTimeNumber3[] = INCGFX_U8("graphics/slot_machine/reel_time_numbers/3.png", ".4bpp");
 const u8 gSlotMachineReelTimeNumber4[] = INCGFX_U8("graphics/slot_machine/reel_time_numbers/4.png", ".4bpp");
 const u8 gSlotMachineReelTimeNumber5[] = INCGFX_U8("graphics/slot_machine/reel_time_numbers/5.png", ".4bpp");
+
 const u8 gSlotMachineReelTimeBolt0[] = INCGFX_U8("graphics/slot_machine/large_bolt/0.png", ".4bpp");
 const u8 gSlotMachineReelTimeBolt1[] = INCGFX_U8("graphics/slot_machine/large_bolt/1.png", ".4bpp");
+
 const u8 gSlotMachineReelTimeExplosion0[] = INCGFX_U8("graphics/slot_machine/reel_time_explosion/0.png", ".4bpp");
 const u8 gSlotMachineReelTimeExplosion1[] = INCGFX_U8("graphics/slot_machine/reel_time_explosion/1.png", ".4bpp");
+
 const u8 gSlotMachineReelTimeShadow[] = INCGFX_U8("graphics/slot_machine/shadow.png", ".4bpp");
 const u8 gSlotMachineReelTimePikaAura[] = INCGFX_U8("graphics/slot_machine/pika_aura.png", ".4bpp");
 

@@ -10,6 +10,7 @@ const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/spanish/check_berry.png",
 const u32 gBerryCheck_Gfx[] = INCGFX_U32("graphics/bag/check_berry.png", ".4bpp.lz");
 #endif
 const u32 gBerryCheck_Pal[] = INCGFX_U32("graphics/bag/check_berry.pal", ".gbapal.lz");
+
 #if GERMAN
 const u32 gBerryTag_Gfx[] = INCGFX_U32("graphics/bag/german/berry_tag.bin", ".lz");
 #elif ITALIAN
@@ -22,6 +23,7 @@ const u32 gBerryTag_Gfx[] = INCGFX_U32("graphics/bag/spanish/berry_tag.bin", ".l
 const u32 gBerryTag_Gfx[] = INCGFX_U32("graphics/bag/berry_tag.bin", ".lz");
 #endif
 const u32 gBerryTag_Tilemap[] = INCGFX_U32("graphics/bag/berry_tag_title.bin", ".lz");
+
 const u32 gBerryCheckCircle_Gfx[] = INCGFX_U32("graphics/bag/check_berry_circle.png", ".4bpp.lz");
 
 const u32 gBerryPic_Cheri[] = INCGFX_U32("graphics/berries/cheri.png", ".4bpp.lz");
@@ -67,6 +69,7 @@ const u32 gBerryPic_Apicot[] = INCGFX_U32("graphics/berries/apicot.png", ".4bpp.
 const u32 gBerryPic_Lansat[] = INCGFX_U32("graphics/berries/lansat.png", ".4bpp.lz");
 const u32 gBerryPic_Starf[] = INCGFX_U32("graphics/berries/starf.png", ".4bpp.lz");
 const u32 gBerryPic_Enigma[] = INCGFX_U32("graphics/berries/enigma.png", ".4bpp.lz");
+
 const u32 gBerryPalette_Cheri[] = INCGFX_U32("graphics/berries/cheri.png", ".gbapal.lz");
 const u32 gBerryPalette_Oran[] = INCGFX_U32("graphics/berries/oran.png", ".gbapal.lz");
 const u32 gBerryPalette_Pecha[] = INCGFX_U32("graphics/berries/pecha.png", ".gbapal.lz");
