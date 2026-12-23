@@ -3,21 +3,22 @@
 #include "event_data.h"
 #include "event_scripts.h"
 #include "field_effect.h"
+#include "fldeff.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokemon.h"
-#include "fldeff.h"
 #include "script.h"
-#include "task.h"
 #include "string_util.h"
-#include "text.h"
-#include "constants/field_effects.h"
+#include "task.h"
 #include "constants/event_objects.h"
+#include "constants/field_effects.h"
 
+// static functions
 static void FieldCallback_Strength(void);
-static void FieldCallback_BrailleStrength(void);
+static void SetUpPuzzleEffectRegirock(void);
 static void StartStrengthFieldEffect(void);
 
+// text
 #if DEBUG
 void Debug_UseStrength(void)
 {
@@ -25,7 +26,7 @@ void Debug_UseStrength(void)
     {
         gMonMenuSelection = 0;
         gSpecialVar_Result = 0;
-        FieldCallback_BrailleStrength();
+        SetUpPuzzleEffectRegirock();
     }
     else if (CheckObjectGraphicsInFrontOfPlayer(OBJ_EVENT_GFX_PUSHABLE_BOULDER) == TRUE)
     {
@@ -42,11 +43,13 @@ void Debug_UseStrength(void)
 
 bool8 SetUpFieldMove_Strength(void)
 {
+    // In Ruby and Sapphire, Regirock's tomb is opened by using Strength. In Emerald,
+    // it is opened by using Rock Smash.
     if (ShouldDoBrailleRegirockEffect())
     {
         gSpecialVar_Result = gMonMenuSelection;
         gFieldCallback = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FieldCallback_BrailleStrength;
+        gPostMenuFieldCallback = SetUpPuzzleEffectRegirock;
     }
     else
     {
@@ -66,7 +69,7 @@ static void FieldCallback_Strength(void)
     ScriptContext_SetupScript(EventScript_UseStrength);
 }
 
-static void FieldCallback_BrailleStrength(void)
+static void SetUpPuzzleEffectRegirock(void)
 {
     gFieldEffectArguments[0] = gMonMenuSelection;
     FieldEffectStart(FLDEFF_USE_STRENGTH);
@@ -75,7 +78,6 @@ static void FieldCallback_BrailleStrength(void)
 bool8 FldEff_UseStrength(void)
 {
     u8 taskId = CreateFieldMoveTask();
-
     gTasks[taskId].data[8] = (u32)StartStrengthFieldEffect >> 16;
     gTasks[taskId].data[9] = (u32)StartStrengthFieldEffect;
     GetMonNickname(&gPlayerParty[gFieldEffectArguments[0]], gStringVar1);
@@ -90,6 +92,7 @@ static void StartStrengthFieldEffect(void)
     }
     else
     {
+        // Resume EventScript_UseStrength or EventScript_StrengthBoulder after waitstate.
         FieldEffectActiveListRemove(FLDEFF_USE_STRENGTH);
         ScriptContext_Enable();
     }
