@@ -5,20 +5,25 @@
 #include "ewram.h"
 #include "sound.h"
 #include "task.h"
+#include "constants/battle_anim.h"
 #include "constants/species.h"
-
 
 static void SoundTask_FireBlast_Step1(u8 taskId);
 static void SoundTask_FireBlast_Step2(u8 taskId);
 static void SoundTask_LoopSEAdjustPanning_Step(u8 taskId);
 static void SoundTask_AdjustPanningVar_Step(u8 taskId);
 
-// used in 1 move:
-//         Move_FIRE_BLAST
+// Loops the specified sound effect and pans from the
+// attacker to the target. The second specified sound effect
+// is played at the very end. This task is effectively
+// hardcoded to the move FIRE_BLAST due to the baked-in
+// durations.
+// arg 0: looped sound effect
+// arg 1: ending sound effect
 void SoundTask_FireBlast(u8 taskId)
 {
     s8 sourcePan, targetPan, panIncrement;
-    
+
     gTasks[taskId].data[0] = gBattleAnimArgs[0];
     gTasks[taskId].data[1] = gBattleAnimArgs[1];
 
@@ -38,13 +43,12 @@ static void SoundTask_FireBlast_Step1(u8 taskId)
 {
     s16 pan = gTasks[taskId].data[2];
     s8 panIncrement = gTasks[taskId].data[4];
-
     if (++gTasks[taskId].data[11] == 111)
     {
         gTasks[taskId].data[10] = 5;
         gTasks[taskId].data[11] = 0;
         gTasks[taskId].func = SoundTask_FireBlast_Step2;
-    } 
+    }
     else
     {
         if (++gTasks[taskId].data[10] == 11)
@@ -109,7 +113,6 @@ static void SoundTask_LoopSEAdjustPanning_Step(u8 taskId)
     {
         gTasks[taskId].data[12] = 0;
         PlaySE12WithPanning(gTasks[taskId].data[0], gTasks[taskId].data[11]);
-
         if (--gTasks[taskId].data[4] == 0)
         {
             DestroyAnimSoundTask(taskId);
@@ -205,8 +208,8 @@ void SoundTask_PlaySE1WithPanning(u8 taskId)
 {
     u16 songId = gBattleAnimArgs[0];
     s8 pan = BattleAnimAdjustPanning(gBattleAnimArgs[1]);
-    PlaySE1WithPanning(songId, pan);
 
+    PlaySE1WithPanning(songId, pan);
     DestroyAnimVisualTask(taskId);
 }
 
@@ -217,13 +220,13 @@ void SoundTask_PlaySE2WithPanning(u8 taskId)
 {
     u16 songId = gBattleAnimArgs[0];
     s8 pan = BattleAnimAdjustPanning(gBattleAnimArgs[1]);
-    PlaySE2WithPanning(songId, pan);
 
+    PlaySE2WithPanning(songId, pan);
     DestroyAnimVisualTask(taskId);
 }
 
-// used in 2 moves:
-//         Move_CONFUSE_RAY, Move_WILL_O_WISP
+// Adjusts panning and assigns it to gAnimCustomPanning. Doesnt play sound.
+// Used by Confuse Ray and Will-O-Wisp (see uses of gAnimCustomPanning)
 void SoundTask_AdjustPanningVar(u8 taskId)
 {
     s8 targetPan = gBattleAnimArgs[1];
@@ -259,9 +262,6 @@ static void SoundTask_AdjustPanningVar_Step(u8 taskId)
     }
 
     gAnimCustomPanning = gTasks[taskId].data[11];
-
     if (gTasks[taskId].data[11] == gTasks[taskId].data[2])
-    {
         DestroyAnimVisualTask(taskId);
-    }
 }
