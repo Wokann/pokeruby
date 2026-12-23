@@ -1,46 +1,46 @@
 .if DEBUG
 
-DebugScript_SetGameClearFlags:: @ 81C1CFE
+DebugScript_SetGameClearFlags::
 	setflag FLAG_SYS_GAME_CLEAR
 	call EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags
 	end
 
-DebugScript_GiveCoinCaseIfMissing:: @ 81C1D07
-	checkitem ITEM_COIN_CASE, 1
+DebugScript_GiveCoinCaseIfMissing::
+	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, TRUE, DebugScript_EndIfHasCoinCase
-	additem ITEM_COIN_CASE, 1
+	additem ITEM_COIN_CASE
 	end
 
-DebugScript_EndIfHasCoinCase:: @ 81C1D1D
+DebugScript_EndIfHasCoinCase::
 	end
 
-DebugScript_FinishRoute103RivalEvent:: @ 81C1D1E
+DebugScript_FinishRoute103RivalEvent::
 	goto Route103_EventScript_RivalEnd
 
-DebugScript_End1:: @ 81C1D23
+DebugScript_End1::
 	end
 
-DebugScript_OpenNewMauville:: @ 81C1D24
+DebugScript_OpenNewMauville::
 	setvar VAR_NEW_MAUVILLE_STATE, 1
 	end
 
-DebugScript_GiveSSTicketAndSetGameClearFlags:: @ 81C1D2A
-	additem ITEM_SS_TICKET, 1
+DebugScript_GiveSSTicketAndSetGameClearFlags::
+	additem ITEM_SS_TICKET
 	goto DebugScript_SetGameClearFlags
 
-DebugScript_End2:: @ 81C1D34
+DebugScript_End2::
 	end
 
-DebugScript_GiveKyogreEgg:: @ 81C1D35
+DebugScript_GiveKyogreEgg::
 	getpartysize
 	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_EndKyogreEggWhenPartyFull
 	giveegg SPECIES_KYOGRE
 	end
 
-DebugScript_EndKyogreEggWhenPartyFull:: @ 81C1D45
+DebugScript_EndKyogreEggWhenPartyFull::
 	end
 
-DebugScript_FillBag:: @ 81C1D46
+DebugScript_FillBag::
 	additem ITEM_POTION, MAX_BAG_ITEM_CAPACITY
 	additem ITEM_ANTIDOTE, MAX_BAG_ITEM_CAPACITY
 	additem ITEM_BURN_HEAL, MAX_BAG_ITEM_CAPACITY
@@ -292,7 +292,7 @@ DebugScript_FillBag:: @ 81C1D46
 	additem ITEM_ENIGMA_BERRY, MAX_BERRY_CAPACITY
 	end
 
-DebugScript_FillDecorationStorage:: @ 81C221F
+DebugScript_FillDecorationStorage::
 	adddecoration DECOR_SMALL_DESK
 	adddecoration DECOR_SMALL_DESK
 	adddecoration DECOR_SMALL_DESK
@@ -445,22 +445,22 @@ DebugScript_FillDecorationStorage:: @ 81C221F
 	adddecoration DECOR_KISS_CUSHION
 	end
 
-DebugScript_AddMaxCoins:: @ 81C23E2
+DebugScript_AddMaxCoins::
 	addcoins MAX_COINS
 	end
 
-DebugScript_OpenSootopolisGym:: @ 81C23E6
+DebugScript_OpenSootopolisGym::
 	setflag FLAG_LEGEND_ESCAPED_SEAFLOOR_CAVERN
 	setflag FLAG_LEGENDARY_BATTLE_COMPLETED
 	warp MAP_SOOTOPOLIS_CITY, WARP_ID_NONE, 31, 33
 	waitstate
 	end
 
-DebugScript_ClearMoney:: @ 81C23F6
-	removemoney 999999, FALSE
+DebugScript_ClearMoney::
+	removemoney 999999
 	end
 
-DebugScript_FillPartyWithBarboach:: @ 81C23FD
+DebugScript_FillPartyWithBarboach::
 	getpartysize
 	goto_if_eq VAR_RESULT, 1, DebugScript_GiveFiveBarboach
 	goto_if_eq VAR_RESULT, 2, DebugScript_GiveFourBarboach
@@ -469,7 +469,7 @@ DebugScript_FillPartyWithBarboach:: @ 81C23FD
 	goto_if_eq VAR_RESULT, 5, DebugScript_GiveOneBarboach
 	end
 
-DebugScript_GiveFiveBarboach:: @ 81C2436
+DebugScript_GiveFiveBarboach::
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
 DebugScript_GiveFourBarboach:
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
@@ -481,7 +481,7 @@ DebugScript_GiveOneBarboach:
 	givemon SPECIES_BARBOACH, 99, ITEM_NONE
 	end
 
-DebugScript_FillPartyWithShroomish:: @ 81C2482
+DebugScript_FillPartyWithShroomish::
 	getpartysize
 	goto_if_eq VAR_RESULT, 1, DebugScript_GiveFiveShroomish
 	goto_if_eq VAR_RESULT, 2, DebugScript_GiveFourShroomish
@@ -490,7 +490,7 @@ DebugScript_FillPartyWithShroomish:: @ 81C2482
 	goto_if_eq VAR_RESULT, 5, DebugScript_GiveOneShroomish
 	end
 
-DebugScript_GiveFiveShroomish:: @ 81C24BB
+DebugScript_GiveFiveShroomish::
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
 DebugScript_GiveFourShroomish:
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
@@ -502,22 +502,22 @@ DebugScript_GiveOneShroomish:
 	givemon SPECIES_SHROOMISH, 99, ITEM_NONE
 	end
 
-DebugScript_GiveBarboachEgg:: @ 81C2507
+DebugScript_GiveBarboachEgg::
 	getpartysize
 	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_EndBarboachEggWhenPartyFull
 	giveegg SPECIES_BARBOACH
 	end
 
-DebugScript_EndBarboachEggWhenPartyFull:: @ 81C2517
+DebugScript_EndBarboachEggWhenPartyFull::
 	end
 
-DebugScript_GiveShroomishEgg:: @ 81C2518
+DebugScript_GiveShroomishEgg::
 	getpartysize
 	goto_if_eq VAR_RESULT, PARTY_SIZE, DebugScript_EndShroomishEggWhenPartyFull
 	giveegg SPECIES_SHROOMISH
 	end
 
-DebugScript_EndShroomishEggWhenPartyFull:: @ 81C2528
+DebugScript_EndShroomishEggWhenPartyFull::
 	end
 
 .endif
