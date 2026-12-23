@@ -414,6 +414,7 @@ static void HandleInputChooseTarget(void)
     {
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+
         do
         {
             u8 currSelIdentity = GetBattlerPosition(gMultiUsePlayerCursor);
@@ -1148,6 +1149,7 @@ static void SwitchIn_CleanShinyAnimShowSubstitute(void)
         // Check if Substitute should be shown
         if (gBattleSpriteInfo[gActiveBattler].behindSubstitute)
             InitAndLaunchSpecialAnimation(gActiveBattler, gActiveBattler, gActiveBattler, B_ANIM_MON_TO_SUBSTITUTE);
+
         gBattlerControllerFuncs[gActiveBattler] = SwitchIn_HandleSoundAndEnd;
     }
 }
@@ -2358,6 +2360,7 @@ static void PlayerHandleTrainerSlide(void)
     gSprites[gBattlerSpriteIds[gActiveBattler]].x2 = -96;
     gSprites[gBattlerSpriteIds[gActiveBattler]].sSpeedX = 2;
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
+
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnBankSpriteCallbackDummy2;
 }
 
@@ -2551,7 +2554,6 @@ static void PlayerHandleChooseAction(void)
         ActionSelectionDestroyCursorAtDummy(i);
 
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
-
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
     Text_InitWindow(&gSharedTextWindow, gDisplayedStringBattle, ACTION_PROMPT_TILE_OFFSET, 2, 35);
     Text_PrintWindowToEnd(&gSharedTextWindow);

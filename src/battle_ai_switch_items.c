@@ -728,7 +728,8 @@ static bool8 ShouldUseItem(void)
                 gSharedMem[BSTRUCT_OFF(AI_itemFlags) + (gActiveBattler / 2)] |= (1 << AI_HEAL_SLEEP);
                 shouldUse = TRUE;
             }
-            if (itemEffects[3] & ITEM3_POISON && (gBattleMons[gActiveBattler].status1 & STATUS1_POISON || gBattleMons[gActiveBattler].status1 & STATUS1_TOXIC_POISON))
+            if (itemEffects[3] & ITEM3_POISON && (gBattleMons[gActiveBattler].status1 & STATUS1_POISON
+                                               || gBattleMons[gActiveBattler].status1 & STATUS1_TOXIC_POISON))
             {
                 gSharedMem[BSTRUCT_OFF(AI_itemFlags) + (gActiveBattler / 2)] |= (1 << AI_HEAL_POISON);
                 shouldUse = TRUE;

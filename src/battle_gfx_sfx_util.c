@@ -271,6 +271,7 @@ bool8 IsBattleSEPlaying(u8 battler)
         gBattleHealthBoxInfo[battler].soundTimer++;
         if (gBattleHealthBoxInfo[gActiveBattler].soundTimer < 30)
             return TRUE;
+
         m4aMPlayStop(&gMPlayInfo_SE1);
         m4aMPlayStop(&gMPlayInfo_SE2);
     }
@@ -303,6 +304,7 @@ void BattleLoadOpponentMonSpriteGfx(struct Pokemon *mon, u8 battler)
         species = gBattleSpriteInfo[battler].transformSpecies;
         currentPersonality = gTransformedPersonalities[battler];
     }
+
     otId = GetMonData(mon, MON_DATA_OT_ID);
     position = GetBattlerPosition(battler);
     HandleLoadSpecialPokePic(
@@ -355,6 +357,7 @@ void BattleLoadPlayerMonSpriteGfx(struct Pokemon *mon, u8 battler)
         species = gBattleSpriteInfo[battler].transformSpecies;
         currentPersonality = gTransformedPersonalities[battler];
     }
+
     otId = GetMonData(mon, MON_DATA_OT_ID);
     position = GetBattlerPosition(battler);
     HandleLoadSpecialPokePic(
@@ -561,6 +564,7 @@ bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
             gHealthboxSpriteIds[*battler] = CreateSafariPlayerHealthboxSprites();
         else
             gHealthboxSpriteIds[*battler] = CreateBattlerHealthboxSprites(*battler);
+
         (*battler)++;
         if (*battler == gBattlersCount)
         {
@@ -574,6 +578,7 @@ bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
             DummyBattleInterfaceFunc(gHealthboxSpriteIds[*battler], FALSE);
         else
             DummyBattleInterfaceFunc(gHealthboxSpriteIds[*battler], TRUE);
+
         (*battler)++;
         if (*battler == gBattlersCount)
         {
@@ -605,6 +610,7 @@ bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
         retVal = TRUE;
         break;
     }
+
     return retVal;
 }
 
@@ -675,10 +681,12 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
         else
         {
             position = GetBattlerPosition(battlerAtk);
+
             if (GetBattlerSide(battlerDef) == B_SIDE_OPPONENT)
                 targetSpecies = GetMonData(&gEnemyParty[gBattlerPartyIndexes[battlerDef]], MON_DATA_SPECIES);
             else
                 targetSpecies = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerDef]], MON_DATA_SPECIES);
+
             if (GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
             {
                 personalityValue = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battlerAtk]], MON_DATA_PERSONALITY);
@@ -716,6 +724,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
             LZDecompressWram(lzPaletteData, eCastformPalette);
             LoadPalette(eCastformPalette + gBattleMonForms[battlerDef] * PLTT_SIZE_4BPP, paletteOffset, PLTT_SIZE_4BPP);
         }
+
         BlendPalette(paletteOffset, 16, 6, RGB_WHITE);
         CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, PLTT_SIZEOF(16));
         if (!IsContest())
@@ -723,6 +732,7 @@ void HandleSpeciesGfxDataChange(u8 battlerAtk, u8 battlerDef, bool8 castform)
             gBattleSpriteInfo[battlerAtk].transformSpecies = targetSpecies;
             gBattleMonForms[battlerAtk] = gBattleMonForms[battlerDef];
         }
+
         gSprites[gBattlerSpriteIds[battlerAtk]].y = GetBattlerSpriteDefault_Y(battlerAtk);
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[battlerAtk]], gBattleMonForms[battlerAtk]);
     }
@@ -742,6 +752,7 @@ void BattleLoadSubstituteOrMonSpriteGfx(u8 battler, bool8 loadMonSprite)
             position = B_POSITION_PLAYER_LEFT;
         else
             position = GetBattlerPosition(battler);
+
         if (IsContest())
             LZDecompressVram(gSubstituteDollBackGfx, gMonSpriteGfxPtrs[position]);
         else if (GetBattlerSide(battler) != B_SIDE_PLAYER)
@@ -772,6 +783,7 @@ void LoadBattleMonGfxAndAnimate(u8 battler, bool8 loadMonSprite, u8 spriteId)
 {
     BattleLoadSubstituteOrMonSpriteGfx(battler, loadMonSprite);
     StartSpriteAnim(&gSprites[spriteId], gBattleMonForms[battler]);
+
     if (!loadMonSprite)
         gSprites[spriteId].y = GetSubstituteSpriteDefault_Y(battler);
     else
@@ -882,6 +894,7 @@ void LoadAndCreateEnemyShadowSprites(void)
     u8 battler;
 
     LoadCompressedSpriteSheet(&gSpriteSheet_EnemyShadow);
+
     battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     gBattleHealthBoxInfo[battler].shadowSpriteId = CreateSprite(&gSpriteTemplate_EnemyShadow, GetBattlerSpriteCoord(battler, BATTLER_COORD_X), GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + 32, 0xC8);
     gSprites[gBattleHealthBoxInfo[battler].shadowSpriteId].tBattlerId = battler;
@@ -910,6 +923,7 @@ void SpriteCB_EnemyShadow(struct Sprite *shadowSprite)
         invisible = TRUE;
     if (gBattleSpriteInfo[battler].behindSubstitute)
         invisible = TRUE;
+
     shadowSprite->x = battlerSprite->x;
     shadowSprite->x2 = battlerSprite->x2;
     shadowSprite->invisible = invisible;
