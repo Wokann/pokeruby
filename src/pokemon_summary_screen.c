@@ -934,7 +934,7 @@ static bool8 LoadPokemonSummaryScreenGraphics(void)
         CpuSet(gSummaryPage_ContestMoves_Tilemap, (void *)VRAM + 0x6800, 0x400);
         break;
     case 6:
-        LoadCompressedPalette(gSummaryScreen_Pal, 0, 160);
+        LoadCompressedPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 5 * PLTT_SIZE_4BPP);
         break;
     case 7:
         LoadCompressedSpriteSheet(&sSpriteSheet_MoveTypes);
@@ -952,7 +952,7 @@ static bool8 LoadPokemonSummaryScreenGraphics(void)
         LoadCompressedSpritePalette(&sMoveSelectorSpritePal);
         break;
     case 12:
-        LoadCompressedPalette(gMoveTypes_Pal, 464, 96);
+        LoadCompressedPalette(gMoveTypes_Pal, OBJ_PLTT_ID(13), 3 * PLTT_SIZE_4BPP);
         sMonSummaryScreen.loadGfxState = 0;
         return TRUE;
     }
@@ -963,21 +963,21 @@ static bool8 LoadPokemonSummaryScreenGraphics(void)
 
 static void SummaryScreen_LoadPalettes(void)
 {
-    LoadPalette(gSharedMenuPalette + 14, 129, 2);
-    LoadPalette(gSharedMenuPalette + 15, 136, 2);
-    LoadPalette(gSharedMenuPalette + 14, 143, 2);
-    LoadPalette(gSharedMenuPalette + 15, 137, 2);
-    LoadPalette(gSharedMenuPalette + 6,  209, 4);
-    LoadPalette(gSharedMenuPalette + 10, 211, 4);
-    LoadPalette(gSharedMenuPalette + 14, 213, 4);
-    LoadPalette(gSharedMenuPalette + 6,  215, 4);
-    LoadPalette(gSharedMenuPalette + 4,  217, 4);
-    LoadPalette(gSharedMenuPalette + 8,  219, 4);
-    LoadPalette(gSharedMenuPalette + 2,  221, 2);
-    LoadPalette(gSharedMenuPalette + 3,  222, 2);
-    LoadPalette(gSharedMenuPalette + 1,  223, 2);
-    LoadPalette(gFontDefaultPalette,          240, 32);
-    LoadPalette(gSharedMenuPalette + 3,  249, 2);
+    LoadPalette(gSharedMenuPalette + 14, BG_PLTT_ID(8) + 1, PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 15, BG_PLTT_ID(8) + 8, PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 14, BG_PLTT_ID(8) + 15, PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 15, BG_PLTT_ID(8) + 9, PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 6,  BG_PLTT_ID(13) + 1, PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 10, BG_PLTT_ID(13) + 3, PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 14, BG_PLTT_ID(13) + 5, PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 6,  BG_PLTT_ID(13) + 7, PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 4,  BG_PLTT_ID(13) + 9, PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 8,  BG_PLTT_ID(13) + 11, PLTT_SIZEOF(2));
+    LoadPalette(gSharedMenuPalette + 2,  BG_PLTT_ID(13) + 13, PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 3,  BG_PLTT_ID(13) + 14, PLTT_SIZEOF(1));
+    LoadPalette(gSharedMenuPalette + 1,  BG_PLTT_ID(13) + 15, PLTT_SIZEOF(1));
+    LoadPalette(gFontDefaultPalette,          BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(gSharedMenuPalette + 3,  BG_PLTT_ID(15) + 9, PLTT_SIZEOF(1));
 }
 
 static void BeginCloseSummaryScreen(u8 taskId)
@@ -2078,12 +2078,12 @@ static bool8 SetMonPicBackgroundPalette(struct Pokemon *mon)
 {
     if (!IsMonShiny(mon))
     {
-        LoadPalette(sMonPicBackgroundColor_Normal, 4, 2);
+        LoadPalette(sMonPicBackgroundColor_Normal, BG_PLTT_ID(0) + 4, PLTT_SIZEOF(1));
         return FALSE;
     }
     else
     {
-        LoadPalette(sMonPicBackgroundColor_Shiny, 4, 2);
+        LoadPalette(sMonPicBackgroundColor_Shiny, BG_PLTT_ID(0) + 4, PLTT_SIZEOF(1));
         return TRUE;
     }
 }
@@ -2114,7 +2114,7 @@ static void PrintMonInfo(struct Pokemon *mon)
         Menu_EraseWindowRect(0, 12, 11, 15);
         GetMonNickname(mon, gStringVar1);
         SummaryScreen_PrintColoredText(gStringVar1, PSS_TEXT_COLOR_WHITE, MON_LEVEL_LEFT, 16);
-        LoadPalette(sMonPicBackgroundColor_Normal, 4, 2);
+        LoadPalette(sMonPicBackgroundColor_Normal, BG_PLTT_ID(0) + 4, PLTT_SIZEOF(1));
     }
     else
     {

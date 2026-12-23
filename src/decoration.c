@@ -303,9 +303,9 @@ static void LoadDecorationMenuPalette(void)
     u16 palettes[3] = {RGB(24, 24, 24),
                        RGB(28, 28, 28),
                        RGB(31, 31, 31)};
-    LoadPalette(&palettes[2], 0xdf, 2);
-    LoadPalette(&palettes[1], 0xd1, 2);
-    LoadPalette(&palettes[0], 0xd8, 2);
+    LoadPalette(&palettes[2], BG_PLTT_ID(13) + 15, PLTT_SIZEOF(1));
+    LoadPalette(&palettes[1], BG_PLTT_ID(13) + 1, PLTT_SIZEOF(1));
+    LoadPalette(&palettes[0], BG_PLTT_ID(13) + 8, PLTT_SIZEOF(1));
 }
 
 const u8 gText_DecorationNameUnavailableInRoom[] = _("{PALETTE 13}{STR_VAR_1}");

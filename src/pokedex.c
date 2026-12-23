@@ -1960,11 +1960,11 @@ static bool8 LoadPokedexListPage(u8 page)
 static void LoadPokedexBgPalette(void)
 {
     if (sPokedexView->isSearchResults)
-        LoadPalette(gPokedexSearchResults_Pal + 1, 1, sizeof(gPokedexSearchResults_Pal) - sizeof(u16));
+        LoadPalette(gPokedexSearchResults_Pal + 1, BG_PLTT_ID(0) + 1, sizeof(gPokedexSearchResults_Pal) - sizeof(u16));
     else if (!IsNationalPokedexEnabled())
-        LoadPalette(gPokedexBgHoenn_Pal + 1, 1, PLTT_SIZEOF(6 * 16 - 1));
+        LoadPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
     else
-        LoadPalette(gPokedexBgNational_Pal + 1, 1, sizeof(gPokedexBgNational_Pal) - sizeof(u16));
+        LoadPalette(gPokedexBgNational_Pal + 1, BG_PLTT_ID(0) + 1, sizeof(gPokedexBgNational_Pal) - sizeof(u16));
 }
 
 static void CreatePokedexList(u8 dexMode, u8 order)

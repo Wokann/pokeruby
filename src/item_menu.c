@@ -513,9 +513,9 @@ static bool8 LoadBagMenu_Graphics(void)
         break;
     case 2:
         if (gSaveBlock2.playerGender == MALE || sReturnLocation == ITEMMENULOCATION_WALLY)
-            LoadCompressedPalette(gBagScreenMale_Pal, 0, 2 * PLTT_SIZE_4BPP);
+            LoadCompressedPalette(gBagScreenMale_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         else
-            LoadCompressedPalette(gBagScreenFemale_Pal, 0, 2 * PLTT_SIZE_4BPP);
+            LoadCompressedPalette(gBagScreenFemale_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         ewramBagSetupStep++;
         break;
     case 3:
@@ -642,8 +642,8 @@ static void LoadBagMenuTextPaletteColors(void)
 {
     const u16 colors[2] = {RGB(14, 15, 16), RGB_WHITE};
 
-    LoadPalette(&colors[1], 0xD1, sizeof(colors[1]));
-    LoadPalette(&colors[0], 0xD8, sizeof(colors[0]));
+    LoadPalette(&colors[1], BG_PLTT_ID(13) + 1, sizeof(colors[1]));
+    LoadPalette(&colors[0], BG_PLTT_ID(13) + 8, sizeof(colors[0]));
 }
 
 static void SetFieldBagContextActions(void)
