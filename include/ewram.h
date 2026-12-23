@@ -15,6 +15,9 @@ extern u8 gSharedMem[];
 // field_weather.c
 #define eDroughtPaletteData             (*(struct WeatherPaletteData *)gSharedMem)
 
+// data.c, battle_anim_smokescreen.c
+#define BATTLER_OFFSET(i) (gSharedMem + 0x8000 + MON_PIC_SIZE * (i))
+
 // battle_main.c
 // The transfer buffer overlays the start of BattleStruct's padding.
 // The first field after the padding is linkSend at offset 0x14000.

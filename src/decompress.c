@@ -71,8 +71,8 @@ void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, u32 picDi
 {
     bool8 isFrontPic;
 
-    // gMonSpriteGfxPtrs appears to be a list of pointers to locations to store poke pics for back and front pic here. the first and third pointers are used for back while the others are used for front.
-    if (dest == gMonSpriteGfxPtrs[0] || dest == gMonSpriteGfxPtrs[2])
+    // Ruby and Sapphire identify back pictures by the destination buffer.
+    if (dest == gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT] || dest == gMonSpriteGfxPtrs[B_POSITION_PLAYER_RIGHT])
         isFrontPic = FALSE; // backPic
     else
         isFrontPic = TRUE; // frontPic

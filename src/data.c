@@ -9,8 +9,6 @@
 #include "constants/trainers.h"
 #include "constants/battle_ai.h"
 
-#define BATTLER_OFFSET(i) (gSharedMem + 0x8000 + MON_PIC_SIZE * (i))
-
 const struct SpriteFrameImage gBattlerPicTable_PlayerLeft[] =
 {
     {BATTLER_OFFSET(0), MON_PIC_SIZE},

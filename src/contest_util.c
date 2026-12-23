@@ -2541,7 +2541,7 @@ void ShowContestEntryMonPic(void)
           &gMonFrontPicTable[species],
           gMonFrontPicCoords[species].size,
           gMonFrontPicCoords[species].y_offset,
-          gMonSpriteGfxPtrs[0],
+          gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT],
           gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
           species,
           personality);

@@ -2668,10 +2668,10 @@ void InitDebugFlyingMonSpriteOffsetEditor(void)
 	  gMonFrontPicCoords[gCurrentMove].size,
 	  gMonFrontPicCoords[gCurrentMove].y_offset,
 	  (void *)EWRAM_START,
-	  gMonSpriteGfxPtrs[1],
+	  gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
 	  gCurrentMove);
 	LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
-	SetMultiuseSpriteTemplateToPokemon(gCurrentMove, 1);
+	SetMultiuseSpriteTemplateToPokemon(gCurrentMove, B_POSITION_OPPONENT_LEFT);
 	spriteId = CreateSprite(&gMultiuseSpriteTemplate, 176, 40 + gMonFrontPicCoords[gCurrentMove].y_offset, 40);
 	gSprites[spriteId].callback = SpriteCallbackDummy_2;
 	gSprites[spriteId].oam.paletteNum = 1;
@@ -2728,7 +2728,7 @@ void ReloadDebugFlyingMonSprite(u8 taskId)
       gMonFrontPicCoords[gCurrentMove].size,
       gMonFrontPicCoords[gCurrentMove].y_offset,
       (void *)EWRAM_START,
-      gMonSpriteGfxPtrs[1],
+      gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
       gCurrentMove);
     LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
     gSprites[gTasks[taskId].data[1]].y = gMonFrontPicCoords[gCurrentMove].y_offset + 40;

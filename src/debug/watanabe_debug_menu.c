@@ -2475,14 +2475,14 @@ void Task_WatanabeDebugInitPokemonGraphicsBrowser(u8 taskId)
 
 void Task_WatanabeDebugLoadPokemonGraphics(u8 taskId)
 {
-    DecompressPicFromTable_2(gMonFrontPicTable + gWatanabeGraphicsBrowserState->graphicsId, gMonFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].size, gMonFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].y_offset, gMonSpriteGfxPtrs[0], gMonSpriteGfxPtrs[1], gWatanabeGraphicsBrowserState->graphicsId);
+    DecompressPicFromTable_2(gMonFrontPicTable + gWatanabeGraphicsBrowserState->graphicsId, gMonFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].size, gMonFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].y_offset, gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT], gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], gWatanabeGraphicsBrowserState->graphicsId);
     LoadCompressedSpritePalette(gMonPaletteTable + gWatanabeGraphicsBrowserState->graphicsId);
     SetMultiuseSpriteTemplateToPokemon(gWatanabeGraphicsBrowserState->graphicsId, B_POSITION_OPPONENT_LEFT);
     gWatanabeGraphicsBrowserState->primarySpriteId = CreateSprite(&gMultiuseSpriteTemplate, 0x28, 0x28, 0);
     gSprites[gWatanabeGraphicsBrowserState->primarySpriteId].callback = SpriteCB_WatanabeDebugDummy;
     gSprites[gWatanabeGraphicsBrowserState->primarySpriteId].oam.priority = 0;
 
-    DecompressPicFromTable_2(gMonBackPicTable + gWatanabeGraphicsBrowserState->graphicsId, gMonBackPicCoords[gWatanabeGraphicsBrowserState->graphicsId].size, gMonBackPicCoords[gWatanabeGraphicsBrowserState->graphicsId].y_offset, gMonSpriteGfxPtrs[0], gMonSpriteGfxPtrs[2], gWatanabeGraphicsBrowserState->graphicsId);
+    DecompressPicFromTable_2(gMonBackPicTable + gWatanabeGraphicsBrowserState->graphicsId, gMonBackPicCoords[gWatanabeGraphicsBrowserState->graphicsId].size, gMonBackPicCoords[gWatanabeGraphicsBrowserState->graphicsId].y_offset, gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT], gMonSpriteGfxPtrs[B_POSITION_PLAYER_RIGHT], gWatanabeGraphicsBrowserState->graphicsId);
     LoadCompressedSpritePalette(gMonPaletteTable + gWatanabeGraphicsBrowserState->graphicsId);
     SetMultiuseSpriteTemplateToPokemon(gWatanabeGraphicsBrowserState->graphicsId, B_POSITION_PLAYER_RIGHT);
     gWatanabeGraphicsBrowserState->backSpriteId = CreateSprite(&gMultiuseSpriteTemplate, 0x28, 0x78, 0);
@@ -2804,7 +2804,7 @@ void Task_WatanabeDebugInitTrainerGraphicsBrowser(u8 taskId)
 
 void Task_WatanabeDebugLoadTrainerGraphics(u8 taskId)
 {
-    DecompressPicFromTable_2(gTrainerFrontPicTable + gWatanabeGraphicsBrowserState->graphicsId, gTrainerFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].size, gTrainerFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].y_offset, gMonSpriteGfxPtrs[0], gMonSpriteGfxPtrs[1], gWatanabeGraphicsBrowserState->graphicsId);
+    DecompressPicFromTable_2(gTrainerFrontPicTable + gWatanabeGraphicsBrowserState->graphicsId, gTrainerFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].size, gTrainerFrontPicCoords[gWatanabeGraphicsBrowserState->graphicsId].y_offset, gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT], gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], gWatanabeGraphicsBrowserState->graphicsId);
     LoadCompressedSpritePalette(gTrainerFrontPicPaletteTable + gWatanabeGraphicsBrowserState->graphicsId);
     SetMultiuseSpriteTemplateToTrainerBack(gWatanabeGraphicsBrowserState->graphicsId, B_POSITION_OPPONENT_LEFT);
     gWatanabeGraphicsBrowserState->primarySpriteId = CreateSprite(&gMultiuseSpriteTemplate, 0x28, 0x28, 0);

@@ -1421,8 +1421,8 @@ u8 NewGameBirchSpeech_CreateAzurillSprite(u8 x, u8 y)
         &gMonFrontPicTable[SPECIES_AZURILL],
         gMonFrontPicCoords[SPECIES_AZURILL].size,
         gMonFrontPicCoords[SPECIES_AZURILL].y_offset,
-        gMonSpriteGfxPtrs[0],
-        gMonSpriteGfxPtrs[1],
+        gMonSpriteGfxPtrs[B_POSITION_PLAYER_LEFT],
+        gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
         SPECIES_AZURILL);
     LoadCompressedSpritePalette(&gMonPaletteTable[SPECIES_AZURILL]);
     SetMultiuseSpriteTemplateToPokemon(SPECIES_AZURILL, B_POSITION_OPPONENT_LEFT);

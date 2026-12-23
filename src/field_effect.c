@@ -893,9 +893,9 @@ u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority)
 
 u8 CreateMonSprite_PicBox(u16 species, s16 x, s16 y, u8 subpriority)
 {
-    DecompressPicFromTable_2(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gMonSpriteGfxPtrs[3], gMonSpriteGfxPtrs[3], species);
+    DecompressPicFromTable_2(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], species);
     LoadCompressedSpritePalette(&gMonPaletteTable[species]);
-    SetMultiuseSpriteTemplateToPokemon(species, 3);
+    SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_RIGHT);
     gMultiuseSpriteTemplate.paletteTag = gMonPaletteTable[0].tag;
     PreservePaletteInWeather(IndexOfSpritePaletteTag(gMonPaletteTable[0].tag) + 0x10);
     return CreateSprite(&gMultiuseSpriteTemplate, x, y, subpriority);
@@ -905,10 +905,10 @@ u8 CreateMonSprite_FieldMove(u16 species, u32 otId, u32 personality, s16 x, s16 
 {
     const struct CompressedSpritePalette *spritePalette;
 
-    HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gMonSpriteGfxPtrs[3], gMonSpriteGfxPtrs[3], species, personality);
+    HandleLoadSpecialPokePic(&gMonFrontPicTable[species], gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], species, personality);
     spritePalette = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
     LoadCompressedSpritePalette(spritePalette);
-    SetMultiuseSpriteTemplateToPokemon(species, 3);
+    SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_RIGHT);
     gMultiuseSpriteTemplate.paletteTag = spritePalette->tag;
     PreservePaletteInWeather(IndexOfSpritePaletteTag(spritePalette->tag) + 0x10);
     return CreateSprite(&gMultiuseSpriteTemplate, x, y, subpriority);
