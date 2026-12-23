@@ -1246,9 +1246,10 @@ static void Mailbox_FadeAndReadMail(u8 taskId)
     }
 }
 
-static void Mailbox_HandleReturnToProcessInput(u8 taskId) // Mailbox_HandleReturnToProcessInput
+static void Mailbox_HandleReturnToProcessInput(u8 taskId)
 {
-    if (IsWeatherNotFadingIn() == TRUE) // is black fade finished? why not gPaletteFade.active?
+    // Some weather effects use their own fade-in counter instead of gPaletteFade.active.
+    if (IsWeatherNotFadingIn() == TRUE)
         gTasks[taskId].func = Mailbox_ProcessInput;
 }
 
@@ -1313,8 +1314,10 @@ static void Mailbox_CancelMoveToBag(u8 taskId) // Mailbox_CancelMoveToBag
 
 static void Mailbox_Give(u8 taskId)
 {
-    if(CalculatePlayerPartyCount() == 0)
-        Mailbox_NoPokemonForMail(taskId); // cannot be reached normally
+    if (CalculatePlayerPartyCount() == 0)
+    {
+        Mailbox_NoPokemonForMail(taskId);
+    }
     else
     {
         FadeScreen(FADE_TO_BLACK, 0);
@@ -1355,7 +1358,7 @@ void Mailbox_ReturnToMailListAfterDeposit(void)
     SetMainCallback2(CB2_ReturnToField);
 }
 
-// you always have at least 1 POKeMON and you cannot receive mail before you leave Littleroot: therefore this function cannot be reached normally.
+// Before the player gets a starter, the mailbox is empty and the Give option is unavailable.
 static void Mailbox_NoPokemonForMail(u8 taskId)
 {
     DisplayItemMessageOnField(taskId, gText_NoPokemon, Mailbox_DrawMailMenuAndDoProcessInput, 0);
