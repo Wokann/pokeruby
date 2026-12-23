@@ -561,23 +561,26 @@ static const u8 sButtons_Gfx[][4 * TILE_SIZE_4BPP] = {
 static const u16 sMonPicBackgroundColor_Normal[] = { RGB(26, 26, 23) };
 static const u16 sMonPicBackgroundColor_Shiny[] = { RGB(30, 30, 27) };
 
-static void (*const sPageLabelPrinters[])(void) = {
-    SummaryScreen_PrintPokemonInfoLabels,
-    SummaryScreen_PrintPokemonSkillsLabels,
+static void (*const sPageLabelPrinters[])(void) =
+{
+    [PSS_PAGE_INFO] = SummaryScreen_PrintPokemonInfoLabels,
+    [PSS_PAGE_SKILLS] = SummaryScreen_PrintPokemonSkillsLabels
 };
 
-static void (*const sPageRefreshFuncs[])(struct Pokemon *) = {
-    RefreshInfoPage,
-    RefreshSkillsPage,
-    RefreshMovesPage,
-    RefreshMovesPage,
+static void (*const sPageRefreshFuncs[])(struct Pokemon *) =
+{
+    [PSS_PAGE_INFO] = RefreshInfoPage,
+    [PSS_PAGE_SKILLS] = RefreshSkillsPage,
+    [PSS_PAGE_BATTLE_MOVES] = RefreshMovesPage,
+    [PSS_PAGE_CONTEST_MOVES] = RefreshMovesPage
 };
 
-static void (*const sTextPrinterFunctions[])(struct Pokemon *) = {
-    PrintInfoPageText,
-    PrintSkillsPageText,
-    PrintMoveNamesAndPP,
-    PrintMoveNamesAndPP,
+static void (*const sTextPrinterFunctions[])(struct Pokemon *) =
+{
+    [PSS_PAGE_INFO] = PrintInfoPageText,
+    [PSS_PAGE_SKILLS] = PrintSkillsPageText,
+    [PSS_PAGE_BATTLE_MOVES] = PrintMoveNamesAndPP,
+    [PSS_PAGE_CONTEST_MOVES] = PrintMoveNamesAndPP
 };
 
 static const u8 sMultiBattleOrder[] = {0, 2, 3, 1, 4, 5};
