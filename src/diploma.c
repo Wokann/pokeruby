@@ -1,23 +1,30 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "diploma.h"
-#include "main.h"
-#include "menu.h"
 #include "palette.h"
-#include "pokedex.h"
-#include "overworld.h"
+#include "main.h"
+#include "scanline_effect.h"
+#include "task.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
-#include "task.h"
 #include "text.h"
-#include "scanline_effect.h"
-static void VBlankCB(void);
+#include "overworld.h"
+#include "menu.h"
+#include "pokedex.h"
+#include "constants/rgb.h"
+
 static void MainCB2(void);
 static void Task_DiplomaFadeIn(u8);
 static void Task_DiplomaWaitForKeyPress(u8);
 static void Task_DiplomaFadeOut(u8);
 static void DisplayDiplomaText(void);
+
+static void VBlankCB(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+}
 
 static const u16 sDiplomaPalettes[][16] =
 {
@@ -27,13 +34,6 @@ static const u16 sDiplomaPalettes[][16] =
 
 static const u32 sDiplomaTilemap[] = INCGFX_U32("graphics/diploma/tilemap.bin", ".lz");
 static const u32 sDiplomaTiles[] = INCGFX_U32("graphics/diploma/tiles.png", ".4bpp.lz");
-
-static void VBlankCB(void)
-{
-    LoadOam();
-    ProcessSpriteCopyRequests();
-    TransferPlttBuffer();
-}
 
 void CB2_ShowDiploma(void)
 {
