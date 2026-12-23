@@ -23,7 +23,6 @@ struct PaletteStructTemplate
     bool16 fadedOnly:1;
     u16 unused:9;
     u16 size:5;
-    u16 pst_field_9_7:1;
     u8 time1;
     u8 srcCount:5;
     u8 state:3;
