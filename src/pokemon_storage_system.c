@@ -2565,29 +2565,29 @@ static bool8 DoShowPartyMenu(void)
 
 static const struct StorageMessage sMessages[] =
 {
-    [MSG_EXIT_BOX] = {.text = gText_ExitFromBox, .format = MSG_VAR_NONE},
-    [MSG_WHAT_YOU_DO] = {.text = gText_WhatDoYouWantToDo, .format = MSG_VAR_NONE},
-    [MSG_PICK_A_THEME] = {.text = gText_PleasePickATheme, .format = MSG_VAR_NONE},
-    [MSG_PICK_A_WALLPAPER] = {.text = gText_PickTheWallpaper, .format = MSG_VAR_NONE},
-    [MSG_IS_SELECTED] = {.text = gText_PkmnIsSelected, .format = MSG_VAR_MON_NAME_1},
-    [MSG_JUMP_TO_WHICH_BOX] = {.text = gText_JumpToWhichBox, .format = MSG_VAR_NONE},
-    [MSG_DEPOSIT_IN_WHICH_BOX] = {.text = gText_DepositInWhichBox, .format = MSG_VAR_NONE},
-    [MSG_WAS_DEPOSITED] = {.text = gText_PkmnWasDeposited, .format = MSG_VAR_MON_NAME_1},
-    [MSG_BOX_IS_FULL] = {.text = gText_BoxIsFull2, .format = MSG_VAR_NONE},
-    [MSG_RELEASE_POKE] = {.text = gText_ReleaseThisPokemon, .format = MSG_VAR_NONE},
-    [MSG_WAS_RELEASED] = {.text = gText_PkmnWasReleased, .format = MSG_VAR_RELEASE_MON_1},
-    [MSG_BYE_BYE] = {.text = gText_ByeByePkmn, .format = MSG_VAR_RELEASE_MON_3},
-    [MSG_MARK_POKE] = {.text = gText_MarkYourPkmn, .format = MSG_VAR_NONE},
-    [MSG_LAST_POKE] = {.text = gText_ThatsYourLastPkmn, .format = MSG_VAR_NONE},
-    [MSG_PARTY_FULL] = {.text = gText_YourPartysFull, .format = MSG_VAR_NONE},
-    [MSG_HOLDING_POKE] = {.text = gText_YoureHoldingAPkmn, .format = MSG_VAR_NONE},
-    [MSG_WHICH_ONE_WILL_TAKE] = {.text = gText_WhichOneWillYouTake, .format = MSG_VAR_NONE},
-    [MSG_CANT_RELEASE_EGG] = {.text = gText_YouCantReleaseAnEgg, .format = MSG_VAR_NONE},
-    [MSG_CONTINUE_BOX] = {.text = gText_ContinueBoxOperations, .format = MSG_VAR_NONE},
-    [MSG_CAME_BACK] = {.text = gText_PkmnCameBack, .format = MSG_VAR_MON_NAME_1},
-    [MSG_WORRIED] = {.text = gText_WasItWorriedAboutYou, .format = MSG_VAR_NONE},
-    [MSG_SURPRISE] = {.text = gText_FourEllipsesExclamation, .format = MSG_VAR_NONE},
-    [MSG_PLEASE_REMOVE_MAIL] = {.text = gText_PleaseRemoveTheMail, .format = MSG_VAR_NONE}
+    [MSG_EXIT_BOX]             = {.text = gText_ExitFromBox,             .format = MSG_VAR_NONE},
+    [MSG_WHAT_YOU_DO]          = {.text = gText_WhatDoYouWantToDo,       .format = MSG_VAR_NONE},
+    [MSG_PICK_A_THEME]         = {.text = gText_PleasePickATheme,        .format = MSG_VAR_NONE},
+    [MSG_PICK_A_WALLPAPER]     = {.text = gText_PickTheWallpaper,        .format = MSG_VAR_NONE},
+    [MSG_IS_SELECTED]          = {.text = gText_PkmnIsSelected,          .format = MSG_VAR_MON_NAME_1},
+    [MSG_JUMP_TO_WHICH_BOX]    = {.text = gText_JumpToWhichBox,          .format = MSG_VAR_NONE},
+    [MSG_DEPOSIT_IN_WHICH_BOX] = {.text = gText_DepositInWhichBox,       .format = MSG_VAR_NONE},
+    [MSG_WAS_DEPOSITED]        = {.text = gText_PkmnWasDeposited,        .format = MSG_VAR_MON_NAME_1},
+    [MSG_BOX_IS_FULL]          = {.text = gText_BoxIsFull2,              .format = MSG_VAR_NONE},
+    [MSG_RELEASE_POKE]         = {.text = gText_ReleaseThisPokemon,      .format = MSG_VAR_NONE},
+    [MSG_WAS_RELEASED]         = {.text = gText_PkmnWasReleased,         .format = MSG_VAR_RELEASE_MON_1},
+    [MSG_BYE_BYE]              = {.text = gText_ByeByePkmn,              .format = MSG_VAR_RELEASE_MON_3},
+    [MSG_MARK_POKE]            = {.text = gText_MarkYourPkmn,            .format = MSG_VAR_NONE},
+    [MSG_LAST_POKE]            = {.text = gText_ThatsYourLastPkmn,       .format = MSG_VAR_NONE},
+    [MSG_PARTY_FULL]           = {.text = gText_YourPartysFull,          .format = MSG_VAR_NONE},
+    [MSG_HOLDING_POKE]         = {.text = gText_YoureHoldingAPkmn,       .format = MSG_VAR_NONE},
+    [MSG_WHICH_ONE_WILL_TAKE]  = {.text = gText_WhichOneWillYouTake,     .format = MSG_VAR_NONE},
+    [MSG_CANT_RELEASE_EGG]     = {.text = gText_YouCantReleaseAnEgg,     .format = MSG_VAR_NONE},
+    [MSG_CONTINUE_BOX]         = {.text = gText_ContinueBoxOperations,   .format = MSG_VAR_NONE},
+    [MSG_CAME_BACK]            = {.text = gText_PkmnCameBack,            .format = MSG_VAR_MON_NAME_1},
+    [MSG_WORRIED]              = {.text = gText_WasItWorriedAboutYou,    .format = MSG_VAR_NONE},
+    [MSG_SURPRISE]             = {.text = gText_FourEllipsesExclamation, .format = MSG_VAR_NONE},
+    [MSG_PLEASE_REMOVE_MAIL]   = {.text = gText_PleaseRemoveTheMail,     .format = MSG_VAR_NONE}
 };
 
 static void PrintMessage(u8 id)
@@ -2664,12 +2664,36 @@ static void PrintMessage(u8 id)
 
 static const struct OamData sOamData_DisplayMon =
 {
-    .size = SPRITE_SIZE(64x64)
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x64),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(64x64),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0
 };
 
 static const struct OamData sOamData_Waveform =
 {
-    .shape = SPRITE_SHAPE(16x8)
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x8),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0
 };
 
 static const union AnimCmd sAnim_Waveform_LeftOff[] =
@@ -2695,7 +2719,7 @@ static const union AnimCmd sAnim_Waveform_RightOff[] =
 static const union AnimCmd sAnim_Waveform_RightOn[] =
 {
     ANIMCMD_FRAME(10, 8),
-    ANIMCMD_FRAME( 4, 8),
+    ANIMCMD_FRAME(4, 8),
     ANIMCMD_FRAME(12, 8),
     ANIMCMD_JUMP(0)
 };
@@ -2716,7 +2740,7 @@ static const struct SpriteTemplate sSpriteTemplate_Waveform =
     .anims = sAnims_Waveform,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy
+    .callback = SpriteCallbackDummy,
 };
 
 static void ShowYesNoWindow(s8 cursorPos)
