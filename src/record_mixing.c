@@ -90,6 +90,42 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
 static void ReceiveGiftItem(u16 *item, u8 multiplayerId);
 static void Task_DoRecordMixing(u8 taskId);
 
+static const u8 sPlayerIdxOrders_2Player[2] = {1, 0};
+
+static const u8 sPlayerIdxOrders_3Player[2][3] =
+{
+    {1, 2, 0},
+    {2, 0, 1},
+};
+
+static const u8 sPlayerIdxOrders_4Player[9][4] =
+{
+    {1, 0, 3, 2},
+    {3, 0, 1, 2},
+    {2, 0, 3, 1},
+    {1, 3, 0, 2},
+    {2, 3, 0, 1},
+    {3, 2, 0, 1},
+    {1, 2, 3, 0},
+    {2, 3, 1, 0},
+    {3, 2, 1, 0},
+};
+
+// When 3 players can swap mail, the TV data selects a pair and the third player is left out.
+static const u8 sDaycareMailSwapIds_3Player[NUM_SWAP_COMBOS][2] =
+{
+    {0, 1},
+    {1, 2},
+    {2, 0},
+};
+
+static const u8 sDaycareMailSwapIds_4Player[NUM_SWAP_COMBOS][MAX_LINK_PLAYERS] =
+{
+    {0, 1,   2, 3}, // 0 swaps with 1, 2 swaps with 3
+    {0, 2,   1, 3},
+    {0, 3,   2, 1},
+};
+
 void RecordMixingPlayerSpotTriggered(void)
 {
     CreateTask_EnterCableClubSeat(Task_RecordMixing_Main);
@@ -438,27 +474,6 @@ void SetRecordStructSize(void)
     gRecordStructSize = sizeof(struct PlayerRecordRS);
 }
 
-static const u8 sPlayerIdxOrders_2Player[2] = {1, 0};
-
-static const u8 sPlayerIdxOrders_3Player[2][3] =
-{
-    {1, 2, 0},
-    {2, 0, 1},
-};
-
-static const u8 sPlayerIdxOrders_4Player[9][4] =
-{
-    {1, 0, 3, 2},
-    {3, 0, 1, 2},
-    {2, 0, 3, 1},
-    {1, 3, 0, 2},
-    {2, 3, 0, 1},
-    {3, 2, 0, 1},
-    {1, 2, 3, 0},
-    {2, 3, 1, 0},
-    {3, 2, 1, 0},
-};
-
 static void ShufflePlayerIndices(u8 *data)
 {
     u32 i;
@@ -541,21 +556,6 @@ static u8 CalculateDaycareMailRandSum(const u8 *src)
         sum += src[i];
     return sum;
 }
-
-// When 3 players can swap mail, the TV data selects a pair and the third player is left out.
-static const u8 sDaycareMailSwapIds_3Player[NUM_SWAP_COMBOS][2] =
-{
-    {0, 1},
-    {1, 2},
-    {2, 0},
-};
-
-static const u8 sDaycareMailSwapIds_4Player[NUM_SWAP_COMBOS][MAX_LINK_PLAYERS] =
-{
-    {0, 1,   2, 3}, // 0 swaps with 1, 2 swaps with 3
-    {0, 2,   1, 3},
-    {0, 3,   2, 1},
-};
 
 static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size_t recordSize, u8 multiplayerId, TVShow *shows)
 {
