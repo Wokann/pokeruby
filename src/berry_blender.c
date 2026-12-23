@@ -251,7 +251,7 @@ static const u16 sBlenderOuter_Pal[] = INCGFX_U16("graphics/berry_blender/outer.
 static const u16 sUnused_Pal[] = INCGFX_U16("graphics/berry_blender/unused.pal", ".gbapal");
 static const u16 sEmpty_Pal[16 * 14] = {0};
 
-// unreferenced Japanese strings
+// unused text
 static const u8 sUnusedText_RightArrow[] = _("▶");
 static const u8 sUnusedText_Space[] = _(" ");
 static const u8 sJPText_Cool[] = _("カッコイ"); // "cool" (missing an イ at the end)
@@ -313,6 +313,7 @@ static const u8 sText_Mister[] = _("OPI");
 static const u8 sText_Laddie[] = _("KUMPEL");
 static const u8 sText_Lassie[] = _("TUSSI");
 #endif // ENGLISH
+
 static const u8 *const sBlenderOpponentsNames[] =
 {
     [BLENDER_MISTER] = sText_Mister,
@@ -780,6 +781,8 @@ static const struct SpriteTemplate sSpriteTemplate_Start =
     .callback = SpriteCB_Start
 };
 
+// Data for throwing the berries in at the start
+// x, y, bounce speed, x speed, y speed
 static const s16 sBerrySpriteData[][5] =
 {
     {-10,  20,  10,   2,   1},
@@ -788,6 +791,9 @@ static const s16 sBerrySpriteData[][5] =
     {250, 140,  10,  -2,  -1},
 };
 
+// There are only 5 different berries the NPCs will ever use
+// Each of these sets represents 3 berries chosen to be used by the NPCs
+// If the player's berry is one of the 5 possible berries, a set is chosen that excludes it
 static const u8 sOpponentBerrySets[NUM_NPC_BERRIES * 2][3] =
 {
     // These sets are used if the player chose one of the 5 NPC berries
@@ -797,7 +803,7 @@ static const u8 sOpponentBerrySets[NUM_NPC_BERRIES * 2][3] =
     {ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1, ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1},   // player chose Rawst Berry
     {ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1,  ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1},  // player chose Aspear Berry
 
-    // These sets are used if the player chose a different berry (set is selected by player's berry % 5)
+    // Other berries use their zero-based index modulo 5. Enigma uses the first flavor with the lowest value.
     {ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1,  ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1},   // player chose Leppa, Figy, ...
     {ITEM_TO_BERRY(ITEM_CHESTO_BERRY) - 1, ITEM_TO_BERRY(ITEM_RAWST_BERRY) - 1,  ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1},  // player chose Oran, Wiki, ...
     {ITEM_TO_BERRY(ITEM_PECHA_BERRY) - 1,  ITEM_TO_BERRY(ITEM_ASPEAR_BERRY) - 1, ITEM_TO_BERRY(ITEM_CHERI_BERRY) - 1},   // player chose Persim, Mago, ...
@@ -806,6 +812,8 @@ static const u8 sOpponentBerrySets[NUM_NPC_BERRIES * 2][3] =
 };
 
 static const u8 sNumPlayersToSpeedDivisor[] = {1, 1, 2, 3, 4};
+
+// Black pokeblocks will use one of these random combinations of flavors
 static const u8 sBlackPokeblockFlavorFlags[] = {
     (1 << FLAVOR_SOUR)   | (1 << FLAVOR_BITTER) | (1 << FLAVOR_SWEET),
     (1 << FLAVOR_SOUR)   | (1 << FLAVOR_SWEET)  | (1 << FLAVOR_DRY),
