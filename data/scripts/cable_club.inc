@@ -44,7 +44,6 @@ CableClub_EventScript_PlayerExitRecordCorner::
 	applywaitmovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
 	goto_if_eq VAR_0x8007, LOCALID_NONE, CableClub_EventScript_ExitRecordCornerRet
 	applywaitmovement VAR_0x8007, Movement_AttendantFaceDown
-
 CableClub_EventScript_ExitRecordCornerRet::
 	return
 

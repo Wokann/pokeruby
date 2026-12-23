@@ -2162,14 +2162,10 @@ Common_EventScript_NopReturn::
 .endif
 
 	.include "data/scripts/interview.inc"
-
 	.include "data/scripts/gabby_and_ty.inc"
-
 	.include "data/scripts/mauville_man.inc"
-
 	.include "data/scripts/field_move_scripts.inc"
 	.include "data/scripts/item_ball_scripts.inc"
-
 	.include "data/scripts/profile_man.inc"
 .ifdef ITALIAN
 	.include "data/text/italian/profile_man.inc"
@@ -2224,9 +2220,7 @@ Common_EventScript_NopReturn::
 .endif
 
 	.include "data/scripts/flash.inc"
-
 	.include "data/scripts/players_house.inc"
-
 	.include "data/scripts/berry_blender.inc"
 
 .ifdef ITALIAN
@@ -2248,7 +2242,6 @@ Common_EventScript_NopReturn::
 .endif
 
 	.include "data/scripts/repel.inc"
-
 	.include "data/scripts/safari_zone.inc"
 .ifdef ITALIAN
 	.include "data/text/italian/safari_zone.inc"
@@ -2327,7 +2320,6 @@ Common_EventScript_NopReturn::
 .endif
 .endif
 	.include "data/scripts/cave_hole.inc"
-
 	.include "data/scripts/test_signpost.inc"
 
 @ object file boundary?
