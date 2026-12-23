@@ -81,12 +81,12 @@ extern u16 gBGTilemapBuffers[NUM_BACKGROUNDS][BG_SCREEN_SIZE / sizeof(u16)];
 
 extern u8 gTileBuffer[];
 
-void LoadFontDefaultPalette(const struct WindowTemplate *winConfig);
-void Text_LoadWindowTemplate(const struct WindowTemplate *winConfig);
+void LoadFontDefaultPalette(const struct WindowTemplate *winTemplate);
+void Text_LoadWindowTemplate(const struct WindowTemplate *winTemplate);
 u16 InitWindowTileData(struct Window *win, u16 startOffset);
 u32 MultistepInitWindowTileData(struct Window *win, u16 startOffset);
 bool32 MultistepLoadFont(void);
-void Text_InitWindowWithTemplate(struct Window *win, const struct WindowTemplate *winConfig);
+void Text_InitWindowWithTemplate(struct Window *win, const struct WindowTemplate *winTemplate);
 void Text_InitWindow(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top);
 void Text_InitWindowAtPixelPosition(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u16 top, u32 clipLeftAtLineStart);
 void Text_SetWindowText(struct Window *win, const u8 *text);
@@ -121,8 +121,8 @@ u8 Text_InitWindow_RightAligned(struct Window *win, const u8 *text, u16 tileData
 u8 Text_InitWindow_Centered(struct Window *win, const u8 *text, u16 tileDataStartOffset, u8 left, u8 top, u16 width);
 u8 Text_GetWindowPaletteNum(struct Window *win);
 void Text_GetTextColors(struct Window *win, u8 *fgColor, u8 *bgColor, u8 *shadowColor);
-void Text_RenderToTileBuffer(const struct WindowTemplate *winConfig, u8 *tileData, const u8 *text);
-u8 Text_GetStringWidthFromWindowTemplate(const struct WindowTemplate *winConfig, const u8 *s);
+void Text_RenderToTileBuffer(const struct WindowTemplate *winTemplate, u8 *tileData, const u8 *text);
+u8 Text_GetStringWidthFromWindowTemplate(const struct WindowTemplate *winTemplate, const u8 *s);
 u8 Text_PrintWithLineClearing(struct Window *win, u8 *dest, const u8 *src, u16 tileDataStartOffset, u8 left, u16 top, u8 width, u32 clipLeftAtLineStart);
 
 extern const u16 gSharedMenuPalette[];

@@ -82,7 +82,7 @@ void MenuPrint_Centered(const u8 *text, u8 left, u8 top, u16 width);
 u8 *AlignInt1InMenuWindow(u8 *dest, s32 value, u8 alignAmount, u8 alignType);
 u8 *AlignInt2InMenuWindow(u8 *dest, s32 value, u8 alignAmount, u8 alignType);
 u8 *AlignStringInMenuWindow(u8 *dest, const u8 *src, u8 alignAmount, u8 alignType);
-u8 GetStringWidthInMenuWindow(const u8 *s);
+u8 GetStringWidthInMenuWindow(const u8 *str);
 u8 Menu_GetTextWindowPaletteNum(void);
 void Menu_GetTextColors(u8 *foreground, u8 *background, u8 *shadow);
 u32 Menu_UpdateWindowTextOverrideLineLength(u8 lineLength);
