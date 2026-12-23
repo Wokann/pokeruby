@@ -844,11 +844,9 @@ static void AddWallpapersMenu(u8 wallpaperSet);
 
 // .rodata
 
-static const u16 sScrollingBg_Pal[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.pal", ".gbapal");
-
-static const u16 sScrollingBg_Gfx[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.png", ".4bpp");
-
-static const u8 sScrollingBg_Tilemap[] = INCGFX_U8("graphics/pokemon_storage/scrolling_bg.bin", ".lz");
+static const u16 sScrollingBg_Pal[]          = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.pal", ".gbapal");
+static const u16 sScrollingBg_Gfx[]          = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.png", ".4bpp");
+static const u8 sScrollingBg_Tilemap[]       = INCGFX_U8("graphics/pokemon_storage/scrolling_bg.bin", ".lz");
 
 const u16 sUnknownTilemap[] = {
     0x1281,
@@ -889,13 +887,12 @@ const u16 sUnknownTilemap[] = {
     0x12A8
 };
 
-static const u16 sWaveform_Pal[] = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal");
-
-static const u8 sWaveform_Gfx[] = INCGFX_U8("graphics/pokemon_storage/waveform.png", ".4bpp");
+static const u16 sWaveform_Pal[]             = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal");
+static const u8 sWaveform_Gfx[]              = INCGFX_U8("graphics/pokemon_storage/waveform.png", ".4bpp");
 
 // Ruby and Sapphire load the two halves of Emerald's unused.pal separately.
-static const u16 sExtraBgBlue_Pal[] = INCGFX_U16("graphics/pokemon_storage/extra_bg_blue.pal", ".gbapal");
-static const u16 sExtraBgRed_Pal[] = INCGFX_U16("graphics/pokemon_storage/extra_bg_red.pal", ".gbapal");
+static const u16 sExtraBgBlue_Pal[]          = INCGFX_U16("graphics/pokemon_storage/extra_bg_blue.pal", ".gbapal");
+static const u16 sExtraBgRed_Pal[]           = INCGFX_U16("graphics/pokemon_storage/extra_bg_red.pal", ".gbapal");
 
 struct PokemonStorageSystemData *const gPokemonStorageSystemPtr = &ePokemonStorageSystem;
 
