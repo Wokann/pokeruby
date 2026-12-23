@@ -1,48 +1,48 @@
-BattleTower_Outside_Text_BattleTowerSign:: @ 8199C6F
+BattleTower_Outside_Text_BattleTowerSign:
 	.string "BATTLE TOWER\n"
 	.string "“Win it all and be the best, TRAINERS!”$"
 
-BattleTower_Outside_Text_ThisIsBattleTower:: @ 8199CA4
+BattleTower_Outside_Text_ThisIsBattleTower:
 	.string "This is the BATTLE TOWER.\p"
 	.string "TRAINERS bring their best-raised\n"
 	.string "POKéMON for elimination-style matches.$"
 
-BattleTower_Outside_Text_MayISeeYourTicket:: @ 8199D06
+BattleTower_Outside_Text_MayISeeYourTicket:
 	.string "Hello, are you here for the ferry?\n"
 	.string "May I see your TICKET?$"
 
-BattleTower_Outside_Text_MustHaveTicketToBoard:: @ 8199D40
+BattleTower_Outside_Text_MustHaveTicketToBoard:
 	.string "{PLAYER} doesn't have the TICKET...\p"
 	.string "I'm terribly sorry.\p"
 	.string "You must have a TICKET to board\n"
 	.string "the ferry.$"
 
-BattleTower_Outside_Text_WhereWouldYouLikeToGo:: @ 8199D9D
+BattleTower_Outside_Text_WhereWouldYouLikeToGo:
 	.string "{PLAYER} flashed the TICKET.\p"
 	.string "Perfect! That's all you need!\p"
 	.string "And where would you like to go?$"
 
-BattleTower_Outside_Text_SlateportItIs:: @ 8199DF2
+BattleTower_Outside_Text_SlateportItIs:
 	.string "SLATEPORT CITY it is, then!$"
 
-BattleTower_Outside_Text_LilycoveItIs:: @ 8199E0E
+BattleTower_Outside_Text_LilycoveItIs:
 	.string "LILYCOVE CITY it is, then!$"
 
-BattleTower_Outside_Text_SailWithUsAnotherTime:: @ 8199E29
+BattleTower_Outside_Text_SailWithUsAnotherTime:
 	.string "Please sail with us another time!$"
 
-BattleTower_Outside_Text_PleaseBoardFerry:: @ 8199E4B
+BattleTower_Outside_Text_PleaseBoardFerry:
 	.string "Please board the ferry and wait for\n"
 	.string "departure.$"
 
-BattleTower_Outside_Text_ThenWhereWouldYouLikeToGo:: @ 8199E7A
+BattleTower_Outside_Text_ThenWhereWouldYouLikeToGo:
 	.string "Then, where would you like to go?$"
 
-BattleTower_Outside_Text_NotLeavingUntil35Wins:: @ 8199E9C
+BattleTower_Outside_Text_NotLeavingUntil35Wins::
 	.string "I'm not leaving until I've beaten 35\n"
 	.string "TRAINERS in a row!$"
 
-BattleTower_Outside_Text_NotReadyToEnter:: @ 8199ED4
+BattleTower_Outside_Text_NotReadyToEnter::
 	.string "Gee, there're a lot of tough-looking\n"
 	.string "TRAINERS here.\l"
 	.string "I'm not good enough to enter yet...$"

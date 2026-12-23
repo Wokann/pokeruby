@@ -1,16 +1,16 @@
-BattleTower_BattleRoom_MapScripts:: @ 81608DB
+BattleTower_BattleRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleTower_BattleRoom_OnFrame
 	.byte 0
 
-BattleTower_BattleRoom_OnFrame:: @ 81608E1
+BattleTower_BattleRoom_OnFrame:
 	map_script_2 VAR_TEMP_0, 0, BattleTower_BattleRoom_EventScript_EnterRoom
 	.2byte 0
 
-BattleTower_BattleRoom_EventScript_EnterRoom:: @ 81608EB
+BattleTower_BattleRoom_EventScript_EnterRoom::
 	setvar VAR_TEMP_0, 1
 	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerEnter
 
-BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
+BattleTower_BattleRoom_EventScript_OpponentEnter::
 	special ChooseNextBattleTowerTrainer
 	addobject LOCALID_TOWER_BATTLE_OPPONENT
 	applywaitmovement LOCALID_TOWER_BATTLE_OPPONENT, BattleTower_BattleRoom_Movement_OpponentEnter
@@ -32,7 +32,7 @@ BattleTower_BattleRoom_EventScript_OpponentEnter:: @ 81608FA
 	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
 	waitstate
 
-BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
+BattleTower_BattleRoom_EventScript_DefeatedOpponent::
 	tower_set BATTLE_TOWER_FUNC_RECORD_WIN
 	switch VAR_RESULT
 	case BATTLE_TOWER_STAGES_PER_CHALLENGE + 1, BattleTower_BattleRoom_EventScript_WarpToLobbyWon
@@ -48,34 +48,34 @@ BattleTower_BattleRoom_EventScript_DefeatedOpponent:: @ 8160961
 	waitfanfare
 	special HealPlayerParty
 
-BattleTower_BattleRoom_EventScript_AskReadyForOpponent:: @ 81609B2
+BattleTower_BattleRoom_EventScript_AskReadyForOpponent::
 	msgbox BattleTower_BattleRoom_Text_ReadyForOpponent, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, BattleTower_BattleRoom_EventScript_AskPauseChallenge
 	case YES, BattleTower_BattleRoom_EventScript_ContinueChallenge
 	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskPauseChallenge
 
-BattleTower_BattleRoom_EventScript_AskPauseChallenge:: @ 81609E0
+BattleTower_BattleRoom_EventScript_AskPauseChallenge::
 	msgbox BattleTower_BattleRoom_Text_SaveAndQuitGame, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, BattleTower_BattleRoom_EventScript_AskRetireChallenge
 	case YES, BattleTower_BattleRoom_EventScript_PauseChallenge
 	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskRetireChallenge
 
-BattleTower_BattleRoom_EventScript_AskRetireChallenge:: @ 8160A0E
+BattleTower_BattleRoom_EventScript_AskRetireChallenge::
 	msgbox BattleTower_BattleRoom_Text_CancelYourChallenge, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, BattleTower_BattleRoom_EventScript_AskReadyForOpponent
 	case YES, BattleTower_BattleRoom_EventScript_SoftResetAfterChallengeExit
 	case MULTI_B_PRESSED, BattleTower_BattleRoom_EventScript_AskReadyForOpponent
 
-BattleTower_BattleRoom_EventScript_ContinueChallenge:: @ 8160A3C
+BattleTower_BattleRoom_EventScript_ContinueChallenge::
 	closemessage
 	applywaitmovement LOCALID_PLAYER, BattleTower_BattleRoom_Movement_PlayerFaceBattle
 	applywaitmovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleTower_BattleRoom_Movement_AttendantReturnToPos
 	goto BattleTower_BattleRoom_EventScript_OpponentEnter
 
-BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
+BattleTower_BattleRoom_EventScript_WarpToLobbyWon::
 	special LoadPlayerParty
 	tower_set BATTLE_TOWER_FUNC_CHALLENGE_STATUS, BATTLE_TOWER_CHALLENGE_STATUS_WON
 	tower_set BATTLE_TOWER_FUNC_BATTLE_NUM, 1
@@ -86,7 +86,7 @@ BattleTower_BattleRoom_EventScript_WarpToLobbyWon:: @ 8160A56
 	warp MAP_BATTLE_TOWER_LOBBY, WARP_ID_NONE, 6, 6
 	waitstate
 
-BattleTower_BattleRoom_EventScript_PauseChallenge:: @ 8160A94
+BattleTower_BattleRoom_EventScript_PauseChallenge::
 	setvar VAR_0x8004, BATTLE_TOWER_CHALLENGE_STATUS_PAUSED
 	special SaveBattleTowerProgress
 	message gText_SavingDontTurnOff
@@ -96,27 +96,27 @@ BattleTower_BattleRoom_EventScript_PauseChallenge:: @ 8160A94
 	waitse
 	msgbox gText_PlayerSavedGame, MSGBOX_DEFAULT
 
-BattleTower_BattleRoom_EventScript_SoftResetAfterChallengeExit:: @ 8160AB1
+BattleTower_BattleRoom_EventScript_SoftResetAfterChallengeExit::
 	fadescreen FADE_TO_BLACK
 	special BattleTower_SoftReset
 	end
 
-BattleTower_BattleRoom_Movement_PlayerEnter:: @ 8160AB7
+BattleTower_BattleRoom_Movement_PlayerEnter:
 	walk_up
 	walk_up
 	walk_up
 	face_right
 	step_end
 
-BattleTower_BattleRoom_Movement_PlayerFaceAttendant:: @ 8160ABC
+BattleTower_BattleRoom_Movement_PlayerFaceAttendant:
 	face_down
 	step_end
 
-BattleTower_BattleRoom_Movement_PlayerFaceBattle:: @ 8160ABE
+BattleTower_BattleRoom_Movement_PlayerFaceBattle:
 	face_right
 	step_end
 
-BattleTower_BattleRoom_Movement_OpponentEnter:: @ 8160AC0
+BattleTower_BattleRoom_Movement_OpponentEnter:
 	walk_down
 	walk_down
 	walk_down
@@ -124,21 +124,21 @@ BattleTower_BattleRoom_Movement_OpponentEnter:: @ 8160AC0
 	face_left
 	step_end
 
-BattleTower_BattleRoom_Movement_OpponentExit:: @ 8160AC6
+BattleTower_BattleRoom_Movement_OpponentExit:
 	walk_up
 	walk_up
 	walk_up
 	walk_up
 	step_end
 
-BattleTower_BattleRoom_Movement_AttendantApproachPlayer:: @ 8160ACB
+BattleTower_BattleRoom_Movement_AttendantApproachPlayer:
 	walk_right
 	walk_right
 	walk_right
 	walk_up
 	step_end
 
-BattleTower_BattleRoom_Movement_AttendantReturnToPos:: @ 8160AD0
+BattleTower_BattleRoom_Movement_AttendantReturnToPos:
 	walk_down
 	walk_left
 	walk_left

@@ -1,13 +1,13 @@
-BattleTower_Elevator_MapScripts:: @ 81607CF
+BattleTower_Elevator_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleTower_Elevator_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleTower_Elevator_OnWarp
 	.byte 0
 
-BattleTower_Elevator_OnFrame:: @ 81607DA
+BattleTower_Elevator_OnFrame:
 	map_script_2 VAR_TEMP_0, 0, BattleTower_Elevator_EventScript_EnterElevator
 	.2byte 0
 
-BattleTower_Elevator_EventScript_EnterElevator:: @ 81607E4
+BattleTower_Elevator_EventScript_EnterElevator::
 	setvar VAR_TEMP_0, 1
 	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleTower_Elevator_Movement_AttendantEnter
 	applymovement LOCALID_PLAYER, BattleTower_Elevator_Movement_PlayerEnter
@@ -22,34 +22,34 @@ BattleTower_Elevator_EventScript_EnterElevator:: @ 81607E4
 	waitstate
 	end
 
-BattleTower_Elevator_OnWarp:: @ 8160821
+BattleTower_Elevator_OnWarp:
 	map_script_2 VAR_TEMP_1, 0, BattleTower_Elevator_EventScript_TurnPlayerNorth
 	.2byte 0
 
-BattleTower_Elevator_EventScript_TurnPlayerNorth:: @ 816082B
+BattleTower_Elevator_EventScript_TurnPlayerNorth::
 	setvar VAR_TEMP_1, 1
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	end
 
-BattleTower_Elevator_Movement_AttendantEnter:: @ 8160835
+BattleTower_Elevator_Movement_AttendantEnter:
 	walk_up
 	walk_right
 	face_down
 	step_end
 
-BattleTower_Elevator_Movement_PlayerEnter:: @ 8160839
+BattleTower_Elevator_Movement_PlayerEnter:
 	walk_up
 	walk_up
 	face_down
 	step_end
 
-BattleTower_Elevator_Movement_AttendantExit:: @ 816083D
+BattleTower_Elevator_Movement_AttendantExit:
 	walk_down
 	walk_down
 	set_invisible
 	step_end
 
-BattleTower_Elevator_Movement_PlayerExit:: @ 8160841
+BattleTower_Elevator_Movement_PlayerExit:
 	walk_right
 	walk_down
 	walk_down
