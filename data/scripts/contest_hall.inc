@@ -1,7 +1,8 @@
-VerdanturfTown_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
-FallarborTown_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
-SlateportCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
-LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
+@ Either ends or returns to EventScript_ContestReceptionist after submitting a contest entry
+VerdanturfTown_ContestLobby_EventScript_SpeakToContestReceptionist::
+FallarborTown_ContestLobby_EventScript_SpeakToContestReceptionist::
+SlateportCity_ContestLobby_EventScript_SpeakToContestReceptionist::
+LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist::
 	lock
 	faceplayer
 	checkitem ITEM_CONTEST_PASS, 1
@@ -16,24 +17,24 @@ LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist:: @ 81A4E92
 	goto ContestLobby_EventScript_AskEnterContest
 	end
 
-ContestLobby_EventScript_ClearGreetingFlag:: @ 81A4EDD
+ContestLobby_EventScript_ClearGreetingFlag::
 	clearflag FLAG_TEMP_1
 	return
 
-ContestLobby_EventScript_HandleMissingContestPass:: @ 81A4EE1
+ContestLobby_EventScript_HandleMissingContestPass::
 	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_NORMAL, ContestLobby_EventScript_OfferContestPass
 	msgbox ContestLobby_Text_GetContestPassInVerdanturf, MSGBOX_DEFAULT
 	releaseall
 	end
 
-ContestLobby_EventScript_OfferContestPass:: @ 81A4EF6
+ContestLobby_EventScript_OfferContestPass::
 	msgbox ContestLobby_Text_OfferContestPass, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, ContestLobby_EventScript_IssueContestPass
 	msgbox ContestLobby_Text_ComeBackToEnterContest, MSGBOX_DEFAULT
 	releaseall
 	end
 
-ContestLobby_EventScript_IssueContestPass:: @ 81A4F13
+ContestLobby_EventScript_IssueContestPass::
 	goto_if_set FLAG_RECEIVED_CONTEST_PASS, ContestLobby_EventScript_AlreadyIssuedContestPass
 	msgbox ContestLobby_Text_HereIsYourContestPass, MSGBOX_DEFAULT
 	giveitem ITEM_CONTEST_PASS
@@ -43,26 +44,26 @@ ContestLobby_EventScript_IssueContestPass:: @ 81A4F13
 	goto ContestLobby_EventScript_AskEnterContest
 	end
 
-ContestLobby_EventScript_AlreadyIssuedContestPass:: @ 81A4F44
+ContestLobby_EventScript_AlreadyIssuedContestPass::
 	msgbox ContestLobby_Text_AlreadyIssuedContestPass, MSGBOX_DEFAULT
 	releaseall
 	end
 
-VerdanturfTown_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
-FallarborTown_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
-SlateportCity_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
-LilycoveCity_ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
-ContestLobby_EventScript_PickUpPrize:: @ 81A4F4E
+VerdanturfTown_ContestLobby_EventScript_PickUpPrize::
+FallarborTown_ContestLobby_EventScript_PickUpPrize::
+SlateportCity_ContestLobby_EventScript_PickUpPrize::
+LilycoveCity_ContestLobby_EventScript_PickUpPrize::
+ContestLobby_EventScript_PickUpPrize::
 	msgbox ContestLobby_Text_PokemonWonWeHavePrize, MSGBOX_DEFAULT
 	switch VAR_CONTEST_PRIZE_PICKUP
 	case 4, ContestLobby_EventScript_GiveLuxuryBallAtCounter
 	end
 
-VerdanturfTown_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
-FallarborTown_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
-SlateportCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
-LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
-ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
+VerdanturfTown_ContestLobby_EventScript_GiveLuxuryBallAtCounter::
+FallarborTown_ContestLobby_EventScript_GiveLuxuryBallAtCounter::
+SlateportCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter::
+LilycoveCity_ContestLobby_EventScript_GiveLuxuryBallAtCounter::
+ContestLobby_EventScript_GiveLuxuryBallAtCounter::
 	giveitem ITEM_LUXURY_BALL
 	goto_if_eq VAR_RESULT, FALSE, ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter
 	setvar VAR_CONTEST_PRIZE_PICKUP, 0
@@ -70,19 +71,19 @@ ContestLobby_EventScript_GiveLuxuryBallAtCounter:: @ 81A4F67
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
-FallarborTown_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
-SlateportCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
-LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
-ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter:: @ 81A4F86
+VerdanturfTown_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter::
+FallarborTown_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter::
+SlateportCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter::
+LilycoveCity_ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter::
+ContestLobby_EventScript_NoRoomForLuxuryBallAtCounter::
 	msgbox ContestLobby_Text_ComeBackForPrizeLater, MSGBOX_NPC
 	end
 
-VerdanturfTown_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
-FallarborTown_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
-SlateportCity_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
-LilycoveCity_ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
-ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
+VerdanturfTown_ContestLobby_EventScript_AskEnterContest::
+FallarborTown_ContestLobby_EventScript_AskEnterContest::
+SlateportCity_ContestLobby_EventScript_AskEnterContest::
+LilycoveCity_ContestLobby_EventScript_AskEnterContest::
+ContestLobby_EventScript_AskEnterContest::
 	message ContestLobby_Text_EnterContest1
 	waitmessage
 	multichoice 0, 0, MULTI_ENTERINFO, FALSE
@@ -93,11 +94,11 @@ ContestLobby_EventScript_AskEnterContest:: @ 81A4F8F
 	case MULTI_B_PRESSED, ContestLobby_EventScript_CancelEnterContest
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
-FallarborTown_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
-SlateportCity_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
-LilycoveCity_ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
-ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
+VerdanturfTown_ContestLobby_EventScript_ContestInfo::
+FallarborTown_ContestLobby_EventScript_ContestInfo::
+SlateportCity_ContestLobby_EventScript_ContestInfo::
+LilycoveCity_ContestLobby_EventScript_ContestInfo::
+ContestLobby_EventScript_ContestInfo::
 	message ContestLobby_Text_WhichTopic1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_INFO, FALSE
@@ -109,47 +110,47 @@ ContestLobby_EventScript_ContestInfo:: @ 81A4FCC
 	case MULTI_B_PRESSED, ContestLobby_EventScript_AskEnterContest
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ExplainContests:: @ 81A5014
-FallarborTown_ContestLobby_EventScript_ExplainContests:: @ 81A5014
-SlateportCity_ContestLobby_EventScript_ExplainContests:: @ 81A5014
-LilycoveCity_ContestLobby_EventScript_ExplainContests:: @ 81A5014
-ContestLobby_EventScript_ExplainContests:: @ 81A5014
+VerdanturfTown_ContestLobby_EventScript_ExplainContests::
+FallarborTown_ContestLobby_EventScript_ExplainContests::
+SlateportCity_ContestLobby_EventScript_ExplainContests::
+LilycoveCity_ContestLobby_EventScript_ExplainContests::
+ContestLobby_EventScript_ExplainContests::
 	msgbox ContestLobby_Text_ExplainContests, MSGBOX_DEFAULT
 	goto ContestLobby_EventScript_ContestInfo
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
-FallarborTown_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
-SlateportCity_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
-LilycoveCity_ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
-ContestLobby_EventScript_ExplainContestTypes:: @ 81A5022
+VerdanturfTown_ContestLobby_EventScript_ExplainContestTypes::
+FallarborTown_ContestLobby_EventScript_ExplainContestTypes::
+SlateportCity_ContestLobby_EventScript_ExplainContestTypes::
+LilycoveCity_ContestLobby_EventScript_ExplainContestTypes::
+ContestLobby_EventScript_ExplainContestTypes::
 	msgbox ContestLobby_Text_ExplainContestTypes, MSGBOX_DEFAULT
 	goto ContestLobby_EventScript_ContestInfo
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
-FallarborTown_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
-SlateportCity_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
-LilycoveCity_ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
-ContestLobby_EventScript_ExplainContestRanks:: @ 81A5030
+VerdanturfTown_ContestLobby_EventScript_ExplainContestRanks::
+FallarborTown_ContestLobby_EventScript_ExplainContestRanks::
+SlateportCity_ContestLobby_EventScript_ExplainContestRanks::
+LilycoveCity_ContestLobby_EventScript_ExplainContestRanks::
+ContestLobby_EventScript_ExplainContestRanks::
 	msgbox ContestLobby_Text_ExplainContestRanks, MSGBOX_DEFAULT
 	goto ContestLobby_EventScript_ContestInfo
 	end
 
-VerdanturfTown_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
-FallarborTown_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
-SlateportCity_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
-LilycoveCity_ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
-ContestLobby_EventScript_CancelEnterContest:: @ 81A503E
+VerdanturfTown_ContestLobby_EventScript_CancelEnterContest::
+FallarborTown_ContestLobby_EventScript_CancelEnterContest::
+SlateportCity_ContestLobby_EventScript_CancelEnterContest::
+LilycoveCity_ContestLobby_EventScript_CancelEnterContest::
+ContestLobby_EventScript_CancelEnterContest::
 	msgbox ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
-FallarborTown_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
-SlateportCity_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
-LilycoveCity_ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
-ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
+VerdanturfTown_ContestLobby_EventScript_ChooseContestMon::
+FallarborTown_ContestLobby_EventScript_ChooseContestMon::
+SlateportCity_ContestLobby_EventScript_ChooseContestMon::
+LilycoveCity_ContestLobby_EventScript_ChooseContestMon::
+ContestLobby_EventScript_ChooseContestMon::
 	msgbox ContestLobby_Text_EnterWhichPokemon1, MSGBOX_DEFAULT
 	choosecontestmon
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, ContestLobby_EventScript_ChooseContestType
@@ -161,11 +162,13 @@ ContestLobby_EventScript_ChooseContestMon:: @ 81A5048
 	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, ContestLobby_EventScript_CantEnterFainted
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
-FallarborTown_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
-SlateportCity_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
-LilycoveCity_ContestLobby_EventScript_ChooseContestType:: @ 81A5097
-ContestLobby_EventScript_ChooseContestType:: @ 81A5097
+@ The multichoice selection IDs are equal to the CATEGORY values
+@ So rather than list the cases they just copy VAR_RESULT for a valid selection into VAR_CONTEST_CATEGORY
+VerdanturfTown_ContestLobby_EventScript_ChooseContestType::
+FallarborTown_ContestLobby_EventScript_ChooseContestType::
+SlateportCity_ContestLobby_EventScript_ChooseContestType::
+LilycoveCity_ContestLobby_EventScript_ChooseContestType::
+ContestLobby_EventScript_ChooseContestType::
 	message ContestLobby_Text_EnterWhichContest1
 	waitmessage
 	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
@@ -176,69 +179,70 @@ ContestLobby_EventScript_ChooseContestType:: @ 81A5097
 	goto ContestLobby_EventScript_ChooseContestMon
 	end
 
-FallarborTown_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
-SlateportCity_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
-LilycoveCity_ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
-ContestLobby_EventScript_CantEnterLowRank:: @ 81A50C8
+FallarborTown_ContestLobby_EventScript_CantEnterLowRank::
+SlateportCity_ContestLobby_EventScript_CantEnterLowRank::
+LilycoveCity_ContestLobby_EventScript_CantEnterLowRank::
+ContestLobby_EventScript_CantEnterLowRank::
 	msgbox ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
 	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
-FallarborTown_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
-SlateportCity_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
-LilycoveCity_ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
-ContestLobby_EventScript_ConfirmEntry:: @ 81A50D7
+VerdanturfTown_ContestLobby_EventScript_ConfirmEntry::
+FallarborTown_ContestLobby_EventScript_ConfirmEntry::
+SlateportCity_ContestLobby_EventScript_ConfirmEntry::
+LilycoveCity_ContestLobby_EventScript_ConfirmEntry::
+ContestLobby_EventScript_ConfirmEntry::
 	msgbox ContestLobby_Text_ConfirmContestMon, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, ContestLobby_EventScript_ChooseContestMon
 	case YES, ContestLobby_EventScript_EnterMon
 	end
 
-VerdanturfTown_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
-FallarborTown_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
-SlateportCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
-LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
-ContestLobby_EventScript_ConfirmEntryAlreadyWon:: @ 81A50FB
+VerdanturfTown_ContestLobby_EventScript_ConfirmEntryAlreadyWon::
+FallarborTown_ContestLobby_EventScript_ConfirmEntryAlreadyWon::
+SlateportCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon::
+LilycoveCity_ContestLobby_EventScript_ConfirmEntryAlreadyWon::
+ContestLobby_EventScript_ConfirmEntryAlreadyWon::
 	msgbox ContestLobby_Text_AlreadyWonEnterAnyway, MSGBOX_YESNO
 	switch VAR_RESULT
 	case NO, ContestLobby_EventScript_ChooseContestMon
 	case YES, ContestLobby_EventScript_EnterMon
 	end
 
-VerdanturfTown_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
-FallarborTown_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
-SlateportCity_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
-LilycoveCity_ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
-ContestLobby_EventScript_CantEnterEgg:: @ 81A511F
+VerdanturfTown_ContestLobby_EventScript_CantEnterEgg::
+FallarborTown_ContestLobby_EventScript_CantEnterEgg::
+SlateportCity_ContestLobby_EventScript_CantEnterEgg::
+LilycoveCity_ContestLobby_EventScript_CantEnterEgg::
+ContestLobby_EventScript_CantEnterEgg::
 	msgbox ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
 	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
-FallarborTown_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
-SlateportCity_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
-LilycoveCity_ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
-ContestLobby_EventScript_CantEnterFainted:: @ 81A512E
+VerdanturfTown_ContestLobby_EventScript_CantEnterFainted::
+FallarborTown_ContestLobby_EventScript_CantEnterFainted::
+SlateportCity_ContestLobby_EventScript_CantEnterFainted::
+LilycoveCity_ContestLobby_EventScript_CantEnterFainted::
+ContestLobby_EventScript_CantEnterFainted::
 	msgbox ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
 	goto ContestLobby_EventScript_ChooseContestMon
 	release
 	end
 
-VerdanturfTown_ContestLobby_EventScript_EnterMon:: @ 81A513D
-FallarborTown_ContestLobby_EventScript_EnterMon:: @ 81A513D
-SlateportCity_ContestLobby_EventScript_EnterMon:: @ 81A513D
-LilycoveCity_ContestLobby_EventScript_EnterMon:: @ 81A513D
-ContestLobby_EventScript_EnterMon:: @ 81A513D
+@ Return to the receptionist in the current Contest Lobby.
+VerdanturfTown_ContestLobby_EventScript_EnterMon::
+FallarborTown_ContestLobby_EventScript_EnterMon::
+SlateportCity_ContestLobby_EventScript_EnterMon::
+LilycoveCity_ContestLobby_EventScript_EnterMon::
+ContestLobby_EventScript_EnterMon::
 	msgbox ContestLobby_Text_YourMonIsEntryNum4, MSGBOX_DEFAULT
 	closemessage
 	releaseall
 	setvar VAR_CONTEST_HALL_STATE, 1
 	return
 
-ContestHall_EventScript_DoContest:: @ 81A514D
+ContestHall_EventScript_DoContest::
 	setvar VAR_0x8006, 0
 	lockall
 	applywaitmovement LOCALID_CONTESTANT_4, ContestHall_Movement_Player4FaceUp
@@ -257,7 +261,7 @@ ContestHall_EventScript_DoContest:: @ 81A514D
 	setvar VAR_CONTEST_HALL_STATE, 2
 	return
 
-ContestHall_EventScript_GetContestRankStringId:: @ 81A51A0
+ContestHall_EventScript_GetContestRankStringId::
 	switch VAR_CONTEST_RANK
 	case CONTEST_RANK_NORMAL, ContestHall_EventScript_GetNormalStringId
 	case CONTEST_RANK_SUPER, ContestHall_EventScript_GetSuperStringId
@@ -265,23 +269,24 @@ ContestHall_EventScript_GetContestRankStringId:: @ 81A51A0
 	case CONTEST_RANK_MASTER, ContestHall_EventScript_GetMasterStringId
 	return
 
-ContestHall_EventScript_GetNormalStringId:: @ 81A51D2
+ContestHall_EventScript_GetNormalStringId::
 	setvar VAR_0x8009, STDSTRING_NORMAL
 	return
 
-ContestHall_EventScript_GetSuperStringId:: @ 81A51D8
+ContestHall_EventScript_GetSuperStringId::
 	setvar VAR_0x8009, STDSTRING_SUPER
 	return
 
-ContestHall_EventScript_GetHyperStringId:: @ 81A51DE
+ContestHall_EventScript_GetHyperStringId::
 	setvar VAR_0x8009, STDSTRING_HYPER
 	return
 
-ContestHall_EventScript_GetMasterStringId:: @ 81A51E4
+ContestHall_EventScript_GetMasterStringId::
 	setvar VAR_0x8009, STDSTRING_MASTER
 	return
 
-ContestHall_EventScript_GetContestCategory:: @ 81A51EA
+@ This whole switch is equivalent to copyvar VAR_0x8008, VAR_CONTEST_CATEGORY
+ContestHall_EventScript_GetContestCategory::
 	switch VAR_CONTEST_CATEGORY
 	case CONTEST_CATEGORY_COOL, ContestHall_EventScript_GetCategoryCool
 	case CONTEST_CATEGORY_BEAUTY, ContestHall_EventScript_GetCategoryBeauty
@@ -290,27 +295,27 @@ ContestHall_EventScript_GetContestCategory:: @ 81A51EA
 	case CONTEST_CATEGORY_TOUGH, ContestHall_EventScript_GetCategoryTough
 	return
 
-ContestHall_EventScript_GetCategoryCool:: @ 81A5227
+ContestHall_EventScript_GetCategoryCool::
 	setvar VAR_0x8008, CONTEST_CATEGORY_COOL
 	return
 
-ContestHall_EventScript_GetCategoryBeauty:: @ 81A522D
+ContestHall_EventScript_GetCategoryBeauty::
 	setvar VAR_0x8008, CONTEST_CATEGORY_BEAUTY
 	return
 
-ContestHall_EventScript_GetCategoryCute:: @ 81A5233
+ContestHall_EventScript_GetCategoryCute::
 	setvar VAR_0x8008, CONTEST_CATEGORY_CUTE
 	return
 
-ContestHall_EventScript_GetCategorySmart:: @ 81A5239
+ContestHall_EventScript_GetCategorySmart::
 	setvar VAR_0x8008, CONTEST_CATEGORY_SMART
 	return
 
-ContestHall_EventScript_GetCategoryTough:: @ 81A523F
+ContestHall_EventScript_GetCategoryTough::
 	setvar VAR_0x8008, CONTEST_CATEGORY_TOUGH
 	return
 
-ContestHall_EventScript_ContestGettingStarted:: @ 81A5245
+ContestHall_EventScript_ContestGettingStarted::
 	bufferstdstring STR_VAR_2, VAR_0x8008
 	bufferstdstring STR_VAR_3, VAR_0x8009
 	call ContestHall_EventScript_GettingStarted
@@ -319,17 +324,17 @@ ContestHall_EventScript_ContestGettingStarted:: @ 81A5245
 	releaseall
 	return
 
-ContestHall_EventScript_GettingStarted:: @ 81A525F
+ContestHall_EventScript_GettingStarted::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_GettingStartedLink
 	msgbox ContestHall_Text_GettingStartedParticipantsAsFollows, MSGBOX_SIGN
 	return
 
-ContestHall_EventScript_GettingStartedLink:: @ 81A5273
+ContestHall_EventScript_GettingStartedLink::
 	messageautoscroll ContestHall_Text_GettingStartedParticipantsAsFollowsLink
 	waitmessage
 	return
 
-ContestHall_EventScript_ShowContestMons:: @ 81A527A
+ContestHall_EventScript_ShowContestMons::
 	call ContestHall_EventScript_ContestantWalkToCenter
 	call ContestHall_EventScript_ShowContestMonPic
 	call ContestHall_EventScript_AudienceHeartEmotes
@@ -341,42 +346,42 @@ ContestHall_EventScript_ShowContestMons:: @ 81A527A
 	setvar VAR_TEMP_1, 6
 	return
 
-ContestHall_EventScript_ContestantWalkToCenter:: @ 81A52AE
+ContestHall_EventScript_ContestantWalkToCenter::
 	goto_if_eq VAR_0x8006, 0, ContestHall_EventScript_Player1WalkToCenter
 	goto_if_eq VAR_0x8006, 1, ContestHall_EventScript_Player2WalkToCenter
 	goto_if_eq VAR_0x8006, 2, ContestHall_EventScript_Player3WalkToCenter
 	goto_if_eq VAR_0x8006, 3, ContestHall_EventScript_Player4WalkToCenter
 	return
 
-ContestHall_EventScript_Player1WalkToCenter:: @ 81A52DB
+ContestHall_EventScript_Player1WalkToCenter::
 	lockall
 	applywaitmovement LOCALID_CONTESTANT_1, ContestHall_Movement_Player1WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_1
 	return
 
-ContestHall_EventScript_Player2WalkToCenter:: @ 81A52ED
+ContestHall_EventScript_Player2WalkToCenter::
 	lockall
 	applywaitmovement LOCALID_CONTESTANT_2, ContestHall_Movement_Player2WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_2
 	return
 
-ContestHall_EventScript_Player3WalkToCenter:: @ 81A52FF
+ContestHall_EventScript_Player3WalkToCenter::
 	lockall
 	applywaitmovement LOCALID_CONTESTANT_3, ContestHall_Movement_Player3WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_3
 	return
 
-ContestHall_EventScript_Player4WalkToCenter:: @ 81A5311
+ContestHall_EventScript_Player4WalkToCenter::
 	lockall
 	applywaitmovement LOCALID_CONTESTANT_4, ContestHall_Movement_Player4WalkToCenter
 	releaseall
 	setvar VAR_0x800B, LOCALID_CONTESTANT_4
 	return
 
-ContestHall_EventScript_ShowContestMonPic:: @ 81A5323
+ContestHall_EventScript_ShowContestMonPic::
 	special BufferContestTrainerAndMonNames
 	addvar VAR_0x8006, 1
 	buffernumberstring STR_VAR_2, VAR_0x8006
@@ -394,18 +399,18 @@ ContestHall_EventScript_ShowContestMonPic:: @ 81A5323
 	call ContestHall_EventScript_EntryXTrainersMon
 	return
 
-ContestHall_EventScript_EntryXTrainersMon:: @ 81A535E
+ContestHall_EventScript_EntryXTrainersMon::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_EntryXTrainersMonLink
 	message ContestHall_Text_EntryXTrainersMon
 	waitmessage
 	return
 
-ContestHall_EventScript_EntryXTrainersMonLink:: @ 81A5370
+ContestHall_EventScript_EntryXTrainersMonLink::
 	messageautoscroll ContestHall_Text_EntryXTrainersMon
 	waitmessage
 	return
 
-ContestHall_EventScript_AudienceVote:: @ 81A5377
+ContestHall_EventScript_AudienceVote::
 	call ContestHall_EventScript_AudienceWillVote
 	call ContestHall_EventScript_VotingUnderWay
 	playse SE_M_ENCORE2
@@ -419,26 +424,26 @@ ContestHall_EventScript_AudienceVote:: @ 81A5377
 	waitmovement LOCALID_NONE
 	return
 
-ContestHall_EventScript_AudienceWillVote:: @ 81A53B3
+ContestHall_EventScript_AudienceWillVote::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_AudienceWillVoteLink
 	msgbox ContestHall_Text_SeenContestantsAudienceWillVote, MSGBOX_DEFAULT
 	return
 
-ContestHall_EventScript_AudienceWillVoteLink:: @ 81A53C7
+ContestHall_EventScript_AudienceWillVoteLink::
 	messageautoscroll ContestHall_Text_SeenContestantsAudienceWillVote
 	waitmessage
 	return
 
-ContestHall_EventScript_VotingUnderWay:: @ 81A53CE
+ContestHall_EventScript_VotingUnderWay::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_VotingUnderWayLink
 	message ContestHall_Text_VotingUnderWay
 	return
 
-ContestHall_EventScript_VotingUnderWayLink:: @ 81A53DF
+ContestHall_EventScript_VotingUnderWayLink::
 	messageautoscroll ContestHall_Text_VotingUnderWay
 	return
 
-ContestHall_EventScript_AudienceReactToContestant:: @ 81A53E5
+ContestHall_EventScript_AudienceReactToContestant::
 	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_AudienceMemberLookLeft
 	playse SE_M_ENCORE2
 	call ContestHall_EventScript_VObjectAudienceLookAround
@@ -459,7 +464,13 @@ ContestHall_EventScript_AudienceReactToContestant:: @ 81A53E5
 	releaseall
 	return
 
-ContestHall_EventScript_AudienceHeartEmotes:: @ 81A5455
+@ For below VAR_TEMP_0 is the number of heart emotes to try to display in the audience
+@ The number of hearts to try to display is based on the condition of the presented pokemon and the rank
+@ Link contests use a separate set of thresholds.
+@ For each heart to display a random audience member is chosen, and a new one chosen if they already displayed a heart
+@ VAR_TEMP_1 through VAR_TEMP_8 represent each of the 8 audience members that are actual object events
+@    and are set to 9 if they havent displayed a heart yet, and 1 if they have
+ContestHall_EventScript_AudienceHeartEmotes::
 	special GetContestMonCondition
 	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_GetNumberOfHeartsNormal
 	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_GetNumberOfHeartsSuper
@@ -485,7 +496,7 @@ ContestHall_EventScript_AudienceHeartEmotes:: @ 81A5455
 	setvar VAR_TEMP_8, 0
 	return
 
-ContestHall_EventScript_DisplayHearts:: @ 81A54EB
+ContestHall_EventScript_DisplayHearts::
 	setvar VAR_RESULT, 8
 	special GenerateContestRand
 	call_if_eq VAR_RESULT, 0, ContestHall_EventScript_TryDisplayHeartAudienceMember1
@@ -496,11 +507,11 @@ ContestHall_EventScript_DisplayHearts:: @ 81A54EB
 	call_if_eq VAR_RESULT, 5, ContestHall_EventScript_TryDisplayHeartAudienceMember6
 	call_if_eq VAR_RESULT, 6, ContestHall_EventScript_TryDisplayHeartAudienceMember7
 	call_if_eq VAR_RESULT, 7, ContestHall_EventScript_TryDisplayHeartAudienceMember8
-	goto_if_gt VAR_TEMP_0, 0, ContestHall_EventScript_DisplayHearts
+	goto_if_gt VAR_TEMP_0, 0, ContestHall_EventScript_DisplayHearts  @ Still more hearts to display
 	waitmovement LOCALID_NONE
 	return
 
-ContestHall_EventScript_GetNumberOfHeartsNormal:: @ 81A555A
+ContestHall_EventScript_GetNumberOfHeartsNormal::
 	goto_if_gt VAR_0x8004, 80, ContestHall_EventScript_Set8Hearts
 	goto_if_gt VAR_0x8004, 70, ContestHall_EventScript_Set7Hearts
 	goto_if_gt VAR_0x8004, 60, ContestHall_EventScript_Set6Hearts
@@ -512,7 +523,7 @@ ContestHall_EventScript_GetNumberOfHeartsNormal:: @ 81A555A
 	setvar VAR_TEMP_0, 0
 	return
 
-ContestHall_EventScript_GetNumberOfHeartsSuper:: @ 81A55B8
+ContestHall_EventScript_GetNumberOfHeartsSuper::
 	goto_if_gt VAR_0x8004, 230, ContestHall_EventScript_Set8Hearts
 	goto_if_gt VAR_0x8004, 210, ContestHall_EventScript_Set7Hearts
 	goto_if_gt VAR_0x8004, 190, ContestHall_EventScript_Set6Hearts
@@ -524,7 +535,7 @@ ContestHall_EventScript_GetNumberOfHeartsSuper:: @ 81A55B8
 	setvar VAR_TEMP_0, 0
 	return
 
-ContestHall_EventScript_GetNumberOfHeartsHyper:: @ 81A5616
+ContestHall_EventScript_GetNumberOfHeartsHyper::
 	goto_if_gt VAR_0x8004, 380, ContestHall_EventScript_Set8Hearts
 	goto_if_gt VAR_0x8004, 350, ContestHall_EventScript_Set7Hearts
 	goto_if_gt VAR_0x8004, 320, ContestHall_EventScript_Set6Hearts
@@ -536,7 +547,7 @@ ContestHall_EventScript_GetNumberOfHeartsHyper:: @ 81A5616
 	setvar VAR_TEMP_0, 0
 	return
 
-ContestHall_EventScript_GetNumberOfHeartsMaster:: @ 81A5674
+ContestHall_EventScript_GetNumberOfHeartsMaster::
 	goto_if_gt VAR_0x8004, 600, ContestHall_EventScript_Set8Hearts
 	goto_if_gt VAR_0x8004, 560, ContestHall_EventScript_Set7Hearts
 	goto_if_gt VAR_0x8004, 520, ContestHall_EventScript_Set6Hearts
@@ -548,7 +559,7 @@ ContestHall_EventScript_GetNumberOfHeartsMaster:: @ 81A5674
 	setvar VAR_TEMP_0, 0
 	return
 
-ContestHall_EventScript_GetNumberOfHeartsLink:: @ 81A56D2
+ContestHall_EventScript_GetNumberOfHeartsLink::
 	goto_if_gt VAR_0x8004, 600, ContestHall_EventScript_Set8Hearts
 	goto_if_gt VAR_0x8004, 550, ContestHall_EventScript_Set7Hearts
 	goto_if_gt VAR_0x8004, 500, ContestHall_EventScript_Set6Hearts
@@ -560,39 +571,39 @@ ContestHall_EventScript_GetNumberOfHeartsLink:: @ 81A56D2
 	setvar VAR_TEMP_0, 0
 	return
 
-ContestHall_EventScript_Set1Heart:: @ 81A5730
+ContestHall_EventScript_Set1Heart::
 	setvar VAR_TEMP_0, 1
 	return
 
-ContestHall_EventScript_Set2Hearts:: @ 81A5736
+ContestHall_EventScript_Set2Hearts::
 	setvar VAR_TEMP_0, 2
 	return
 
-ContestHall_EventScript_Set3Hearts:: @ 81A573C
+ContestHall_EventScript_Set3Hearts::
 	setvar VAR_TEMP_0, 3
 	return
 
-ContestHall_EventScript_Set4Hearts:: @ 81A5742
+ContestHall_EventScript_Set4Hearts::
 	setvar VAR_TEMP_0, 4
 	return
 
-ContestHall_EventScript_Set5Hearts:: @ 81A5748
+ContestHall_EventScript_Set5Hearts::
 	setvar VAR_TEMP_0, 5
 	return
 
-ContestHall_EventScript_Set6Hearts:: @ 81A574E
+ContestHall_EventScript_Set6Hearts::
 	setvar VAR_TEMP_0, 6
 	return
 
-ContestHall_EventScript_Set7Hearts:: @ 81A5754
+ContestHall_EventScript_Set7Hearts::
 	setvar VAR_TEMP_0, 7
 	return
 
-ContestHall_EventScript_Set8Hearts:: @ 81A575A
+ContestHall_EventScript_Set8Hearts::
 	setvar VAR_TEMP_0, 8
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember1:: @ 81A5760
+ContestHall_EventScript_TryDisplayHeartAudienceMember1::
 	goto_if_eq VAR_TEMP_1, 1, ContestHall_EventScript_AudienceMember1AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_1, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -601,10 +612,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember1:: @ 81A5760
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember1AlreadyEmoted:: @ 81A5783
+ContestHall_EventScript_AudienceMember1AlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember2:: @ 81A5784
+ContestHall_EventScript_TryDisplayHeartAudienceMember2::
 	goto_if_eq VAR_TEMP_2, 1, ContestHall_EventScript_AudienceMember2AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_2, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -613,10 +624,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember2:: @ 81A5784
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember2AlreadyEmoted:: @ 81A57A7
+ContestHall_EventScript_AudienceMember2AlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember3:: @ 81A57A8
+ContestHall_EventScript_TryDisplayHeartAudienceMember3::
 	goto_if_eq VAR_TEMP_3, 1, ContestHall_EventScript_AudienceMember3AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_3, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -625,10 +636,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember3:: @ 81A57A8
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember3AlreadyEmoted:: @ 81A57CB
+ContestHall_EventScript_AudienceMember3AlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember4:: @ 81A57CC
+ContestHall_EventScript_TryDisplayHeartAudienceMember4::
 	goto_if_eq VAR_TEMP_4, 1, ContestHall_EventScript_Audience4MemberAlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_4, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -637,10 +648,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember4:: @ 81A57CC
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_Audience4MemberAlreadyEmoted:: @ 81A57EF
+ContestHall_EventScript_Audience4MemberAlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember5:: @ 81A57F0
+ContestHall_EventScript_TryDisplayHeartAudienceMember5::
 	goto_if_eq VAR_TEMP_5, 1, ContestHall_EventScript_AudienceMember5AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_5, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -649,10 +660,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember5:: @ 81A57F0
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember5AlreadyEmoted:: @ 81A5813
+ContestHall_EventScript_AudienceMember5AlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember6:: @ 81A5814
+ContestHall_EventScript_TryDisplayHeartAudienceMember6::
 	goto_if_eq VAR_TEMP_6, 1, ContestHall_EventScript_AudienceMember6AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_6, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -661,10 +672,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember6:: @ 81A5814
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember6AlreadyEmoted:: @ 81A5837
+ContestHall_EventScript_AudienceMember6AlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember7:: @ 81A5838
+ContestHall_EventScript_TryDisplayHeartAudienceMember7::
 	goto_if_eq VAR_TEMP_7, 1, ContestHall_EventScript_AudienceMember7AlreadyEmoted
 	applymovement LOCALID_CONTEST_AUDIENCE_7, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -673,10 +684,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember7:: @ 81A5838
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember7AlreadyEmoted:: @ 81A585B
+ContestHall_EventScript_AudienceMember7AlreadyEmoted::
 	return
 
-ContestHall_EventScript_TryDisplayHeartAudienceMember8:: @ 81A585C
+ContestHall_EventScript_TryDisplayHeartAudienceMember8::
 	goto_if_eq VAR_TEMP_8, 1, ContestHall_EventScript_AudienceMember8AlreadyEmoted
 	applymovement LOCALID_CONTEST_ARTIST, ContestHall_Movement_Heart
 	playse SE_PIN
@@ -685,10 +696,10 @@ ContestHall_EventScript_TryDisplayHeartAudienceMember8:: @ 81A585C
 	addvar VAR_TEMP_0, -1
 	return
 
-ContestHall_EventScript_AudienceMember8AlreadyEmoted:: @ 81A587F
+ContestHall_EventScript_AudienceMember8AlreadyEmoted::
 	return
 
-ContestHall_EventScript_ContestantReturn:: @ 81A5880
+ContestHall_EventScript_ContestantReturn::
 	closemessage
 	release
 	removeobject LOCALID_CONTEST_POKEBALL
@@ -700,31 +711,31 @@ ContestHall_EventScript_ContestantReturn:: @ 81A5880
 	case 3, ContestHall_EventScript_Player4WalkBack
 	return
 
-ContestHall_EventScript_Player1WalkBack:: @ 81A58BA
+ContestHall_EventScript_Player1WalkBack::
 	lockall
 	applywaitmovement VAR_0x800B, ContestHall_Movement_Player1WalkBack
 	releaseall
 	return
 
-ContestHall_EventScript_Player2WalkBack:: @ 81A58C7
+ContestHall_EventScript_Player2WalkBack::
 	lockall
 	applywaitmovement VAR_0x800B, ContestHall_Movement_Player2WalkBack
 	releaseall
 	return
 
-ContestHall_EventScript_Player3WalkBack:: @ 81A58D4
+ContestHall_EventScript_Player3WalkBack::
 	lockall
 	applywaitmovement VAR_0x800B, ContestHall_Movement_Player3WalkBack
 	releaseall
 	return
 
-ContestHall_EventScript_Player4WalkBack:: @ 81A58E1
+ContestHall_EventScript_Player4WalkBack::
 	lockall
 	applywaitmovement VAR_0x800B, ContestHall_Movement_Player4WalkBack
 	releaseall
 	return
 
-ContestHall_EventScript_DoContestAppeals:: @ 81A58EE
+ContestHall_EventScript_DoContestAppeals::
 	lockall
 	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_FaceContestants2
 	call ContestHall_EventScript_LetsAppeal
@@ -743,16 +754,16 @@ ContestHall_EventScript_DoContestAppeals:: @ 81A58EE
 	releaseall
 	return
 
-ContestHall_EventScript_LetsAppeal:: @ 81A5930
+ContestHall_EventScript_LetsAppeal::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_LetsAppealLink
 	msgbox ContestHall_Text_VotingCompleteLetsAppeal, MSGBOX_SIGN
 	return
 
-ContestHall_EventScript_LetsAppealLink:: @ 81A5944
+ContestHall_EventScript_LetsAppealLink::
 	messageautoscroll ContestHall_Text_VotingCompleteLetsAppeal
 	return
 
-ContestHall_EventScript_ContestResults:: @ 81A594A
+ContestHall_EventScript_ContestResults::
 	call ContestHall_EventScript_ThatsItForJudging
 	call ContestHall_EventScript_ThankYouForAppeals
 	applywaitmovement LOCALID_CONTEST_MC, ContestHall_Movement_MCFaceJudge
@@ -767,51 +778,51 @@ ContestHall_EventScript_ContestResults:: @ 81A594A
 	playbgm MUS_CONTEST_WINNER, FALSE
 	return
 
-ContestHall_EventScript_ThatsItForJudging:: @ 81A5984
+ContestHall_EventScript_ThatsItForJudging::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_ThatsItForJudgingLink
 	msgbox ContestHall_Text_ThatsItForJudging, MSGBOX_DEFAULT
 	return
 
-ContestHall_EventScript_ThatsItForJudgingLink:: @ 81A5998
+ContestHall_EventScript_ThatsItForJudgingLink::
 	messageautoscroll ContestHall_Text_ThatsItForJudging
 	waitmessage
 	delay 30
 	return
 
-ContestHall_EventScript_ThankYouForAppeals:: @ 81A59A2
+ContestHall_EventScript_ThankYouForAppeals::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_ThankYouForAppealsLink
 	msgbox ContestHall_Text_ThankYouForAppeals, MSGBOX_DEFAULT
 	return
 
-ContestHall_EventScript_ThankYouForAppealsLink:: @ 81A59B6
+ContestHall_EventScript_ThankYouForAppealsLink::
 	messageautoscroll ContestHall_Text_ThankYouForAppeals
 	waitmessage
 	delay 30
 	return
 
-ContestHall_EventScript_JudgeLooksReady:: @ 81A59C0
+ContestHall_EventScript_JudgeLooksReady::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_JudgeLooksReadyLink
 	msgbox ContestHall_Text_JudgeLooksReady, MSGBOX_DEFAULT
 	return
 
-ContestHall_EventScript_JudgeLooksReadyLink:: @ 81A59D4
+ContestHall_EventScript_JudgeLooksReadyLink::
 	messageautoscroll ContestHall_Text_JudgeLooksReady
 	waitmessage
 	delay 30
 	return
 
-ContestHall_EventScript_WeWillDeclareWinner:: @ 81A59DE
+ContestHall_EventScript_WeWillDeclareWinner::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_WeWillDeclareWinnerLink
 	msgbox ContestHall_Text_WeWillNowDeclareWinner, MSGBOX_DEFAULT
 	return
 
-ContestHall_EventScript_WeWillDeclareWinnerLink:: @ 81A59F2
+ContestHall_EventScript_WeWillDeclareWinnerLink::
 	messageautoscroll ContestHall_Text_WeWillNowDeclareWinner
 	waitmessage
 	delay 30
 	return
 
-ContestHall_EventScript_GetWinnerObjEventId:: @ 81A59FC
+ContestHall_EventScript_GetWinnerObjEventId::
 	special GetContestWinnerId
 	switch VAR_0x8005
 	case 0, ContestHall_EventScript_GetPlayer1ObjEventId
@@ -820,23 +831,23 @@ ContestHall_EventScript_GetWinnerObjEventId:: @ 81A59FC
 	case 3, ContestHall_EventScript_GetPlayer4ObjEventId
 	return
 
-ContestHall_EventScript_GetPlayer1ObjEventId:: @ 81A5A31
+ContestHall_EventScript_GetPlayer1ObjEventId::
 	setvar VAR_TEMP_3, LOCALID_CONTESTANT_1
 	return
 
-ContestHall_EventScript_GetPlayer2ObjEventId:: @ 81A5A37
+ContestHall_EventScript_GetPlayer2ObjEventId::
 	setvar VAR_TEMP_3, LOCALID_CONTESTANT_2
 	return
 
-ContestHall_EventScript_GetPlayer3ObjEventId:: @ 81A5A3D
+ContestHall_EventScript_GetPlayer3ObjEventId::
 	setvar VAR_TEMP_3, LOCALID_CONTESTANT_3
 	return
 
-ContestHall_EventScript_GetPlayer4ObjEventId:: @ 81A5A43
+ContestHall_EventScript_GetPlayer4ObjEventId::
 	setvar VAR_TEMP_3, LOCALID_CONTESTANT_4
 	return
 
-ContestHall_EventScript_CongratulateWinner:: @ 81A5A49
+ContestHall_EventScript_CongratulateWinner::
 	special BufferContestWinnerTrainerName
 	special BufferContestWinnerMonName
 	addvar VAR_0x8005, 1
@@ -848,17 +859,17 @@ ContestHall_EventScript_CongratulateWinner:: @ 81A5A49
 	setvar VAR_TEMP_1, 0
 	return
 
-ContestHall_EventScript_CongratsWinner:: @ 81A5A75
+ContestHall_EventScript_CongratsWinner::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_CongratsWinnerLink
 	msgbox ContestHall_Text_CongratsTrainerXandMon, MSGBOX_DEFAULT
 	return
 
-ContestHall_EventScript_CongratsWinnerLink:: @ 81A5A89
+ContestHall_EventScript_CongratsWinnerLink::
 	messageautoscroll ContestHall_Text_CongratsTrainerXandMon
 	waitmessage
 	return
 
-ContestHall_EventScript_AudienceLookAround:: @ 81A5A90
+ContestHall_EventScript_AudienceLookAround::
 	addvar VAR_TEMP_1, 1
 	lockall
 	call_if_gt VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_VObjectAudienceLookAround
@@ -874,7 +885,7 @@ ContestHall_EventScript_AudienceLookAround:: @ 81A5A90
 	delay 30
 	return
 
-ContestHall_EventScript_VObjectAudienceLookAround:: @ 81A5AE4
+ContestHall_EventScript_VObjectAudienceLookAround::
 	turnvobject 0, DIR_SOUTH
 	turnvobject 2, DIR_SOUTH
 	turnvobject 4, DIR_EAST
@@ -943,7 +954,7 @@ ContestHall_EventScript_VObjectAudienceLookAround:: @ 81A5AE4
 	delay 10
 	return
 
-ContestHall_EventScript_GiveWinnerPrize:: @ 81A5BAB
+ContestHall_EventScript_GiveWinnerPrize::
 	goto_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_LINK, ContestHall_EventScript_EndLinkContest
 	call ContestHall_EventScript_CheckShouldSkipPrize
 	goto_if_set FLAG_TEMP_2, ContestHall_EventScript_SkipPrize
@@ -959,7 +970,7 @@ ContestHall_EventScript_GiveWinnerPrize:: @ 81A5BAB
 	goto_if_eq VAR_0x8004, TRUE, ContestHall_EventScript_SetReadyForContestArtist
 	return
 
-ContestHall_EventScript_SkipPrize:: @ 81A5BF6
+ContestHall_EventScript_SkipPrize::
 	incrementgamestat GAME_STAT_WON_CONTEST
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	delay 90
@@ -967,33 +978,34 @@ ContestHall_EventScript_SkipPrize:: @ 81A5BF6
 	goto_if_eq VAR_0x8004, TRUE, ContestHall_EventScript_SetReadyForContestArtist
 	return
 
-ContestHall_EventScript_CheckShouldSkipPrize:: @ 81A5C12
+ContestHall_EventScript_CheckShouldSkipPrize::
 	specialvar VAR_RESULT, HasMonWonThisContestBefore
 	goto_if_eq VAR_RESULT, TRUE, ContestHall_EventScript_CheckPlayerWon
 	return
 
-ContestHall_EventScript_CheckPlayerWon:: @ 81A5C23
+ContestHall_EventScript_CheckPlayerWon::
 	special GetContestWinnerId
 	goto_if_eq VAR_0x8005, 3, ContestHall_EventScript_CheckRankIsMaster
 	return
 
-ContestHall_EventScript_CheckRankIsMaster:: @ 81A5C32
+ContestHall_EventScript_CheckRankIsMaster::
 	goto_if_eq VAR_CONTEST_RANK, CONTEST_RANK_MASTER, ContestHall_EventScript_DontSkipPrize
 	setflag FLAG_TEMP_2
 	return
 
-ContestHall_EventScript_DontSkipPrize:: @ 81A5C41
+ContestHall_EventScript_DontSkipPrize::
 	return
 
-ContestHall_EventScript_SetSketchFlag:: @ 81A5C42
+@ The sketch artist in Fallarbor Town checks this flag after a Super Rank win.
+ContestHall_EventScript_SetSketchFlag::
 	setflag FLAG_CONTEST_SKETCH_CREATED
 	return
 
-ContestHall_EventScript_SetReadyForContestArtist:: @ 81A5C46
+ContestHall_EventScript_SetReadyForContestArtist::
 	setvar VAR_LILYCOVE_CONTEST_LOBBY_STATE, 1
 	return
 
-ContestHall_EventScript_EndLinkContest:: @ 81A5C4C
+ContestHall_EventScript_EndLinkContest::
 	delay 60
 	call ContestHall_EventScript_TryRecordLinkContestWin
 	special ShouldReadyContestArtist
@@ -1001,21 +1013,21 @@ ContestHall_EventScript_EndLinkContest:: @ 81A5C4C
 	closemessage
 	return
 
-ContestHall_EventScript_SetReadyForLinkContestArtist:: @ 81A5C64
+ContestHall_EventScript_SetReadyForLinkContestArtist::
 	setvar VAR_LILYCOVE_CONTEST_LOBBY_STATE, 2
 	return
 
-ContestHall_EventScript_TryRecordLinkContestWin:: @ 81A5C6A
+ContestHall_EventScript_TryRecordLinkContestWin::
 	special GetContestPlayerId
 	special GetContestWinnerId
 	goto_if_eq VAR_0x8004, VAR_0x8005, ContestHall_EventScript_RecordLinkContestWin
 	return
 
-ContestHall_EventScript_RecordLinkContestWin:: @ 81A5C7C
+ContestHall_EventScript_RecordLinkContestWin::
 	incrementgamestat GAME_STAT_WON_LINK_CONTEST
 	return
 
-ContestHall_EventScript_WinnerApproachForPrize:: @ 81A5C7F
+ContestHall_EventScript_WinnerApproachForPrize::
 	switch VAR_0x8005
 	case 0, ContestHall_EventScript_Player1ApproachForPrize
 	case 1, ContestHall_EventScript_Player2ApproachForPrize
@@ -1023,37 +1035,38 @@ ContestHall_EventScript_WinnerApproachForPrize:: @ 81A5C7F
 	case 3, ContestHall_EventScript_Player4ApproachForPrize
 	return
 
-ContestHall_EventScript_Player1ApproachForPrize:: @ 81A5CB1
+ContestHall_EventScript_Player1ApproachForPrize::
 	lockall
 	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player1ApproachForPrize
 	releaseall
 	return
 
-ContestHall_EventScript_Player2ApproachForPrize:: @ 81A5CBE
+ContestHall_EventScript_Player2ApproachForPrize::
 	lockall
 	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player2ApproachForPrize
 	releaseall
 	return
 
-ContestHall_EventScript_Player3ApproachForPrize:: @ 81A5CCB
+ContestHall_EventScript_Player3ApproachForPrize::
 	lockall
 	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player3ApproachForPrize
 	releaseall
 	return
 
-ContestHall_EventScript_Player4ApproachForPrize:: @ 81A5CD8
+ContestHall_EventScript_Player4ApproachForPrize::
 	lockall
 	applywaitmovement VAR_TEMP_3, ContestHall_Movement_Player4ApproachForPrize
 	releaseall
 	return
 
-ContestHall_EventScript_GivePrizeIfWinner:: @ 81A5CE5
+@ In NPC Contests, the player is always entry 4 (id number 3)
+ContestHall_EventScript_GivePrizeIfWinner::
 	special GetContestWinnerId
 	goto_if_eq VAR_0x8005, 3, ContestHall_EventScript_GiveContestPrizes
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	return
 
-ContestHall_EventScript_GiveContestPrizes:: @ 81A5CFC
+ContestHall_EventScript_GiveContestPrizes::
 	call_if_eq VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_SetSketchFlag
 	incrementgamestat GAME_STAT_WON_CONTEST
 	specialvar VAR_RESULT, HasMonWonThisContestBefore
@@ -1062,18 +1075,18 @@ ContestHall_EventScript_GiveContestPrizes:: @ 81A5CFC
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	return
 
-ContestHall_EventScript_NoRoomForLuxuryBall:: @ 81A5D2D
+ContestHall_EventScript_NoRoomForLuxuryBall::
 	msgbox ContestHall_Text_PickUpPrizeAtCounterLater, MSGBOX_SIGN
 	setvar VAR_CONTEST_PRIZE_PICKUP, 4
 	return
 
-ContestHall_EventScript_GiveLuxuryBall:: @ 81A5D3B
+ContestHall_EventScript_GiveLuxuryBall::
 	giveitem ITEM_LUXURY_BALL
 	goto_if_eq VAR_RESULT, FALSE, ContestHall_EventScript_NoRoomForLuxuryBall
 	msgbox ContestHall_Text_CongratsPleaseCompeteAgain, MSGBOX_SIGN
 	return
 
-ContestHall_EventScript_ReceiveContestRibbon:: @ 81A5D5B
+ContestHall_EventScript_ReceiveContestRibbon::
 	special GiveMonContestRibbon
 	incrementgamestat GAME_STAT_RECEIVED_RIBBONS
 	setflag FLAG_SYS_RIBBON_GET
@@ -1087,69 +1100,69 @@ ContestHall_EventScript_ReceiveContestRibbon:: @ 81A5D5B
 	releaseall
 	return
 
-ContestHall_Movement_MCWalkDown: @ 81A5D85
+ContestHall_Movement_MCWalkDown:
 	walk_down
 	step_end
 
-ContestHall_Movement_MCBackUp: @ 81A5D87
+ContestHall_Movement_MCBackUp:
 	lock_facing_direction
 	walk_up
 	unlock_facing_direction
 	step_end
 
-ContestHall_Movement_MCFaceJudge: @ 81A5D8B
+ContestHall_Movement_MCFaceJudge:
 	walk_in_place_faster_right
 	step_end
 
-ContestHall_Movement_Heart: @ 81A5D8D
+ContestHall_Movement_Heart:
 	emote_heart
 	step_end
 
-ContestHall_Movement_FaceContestants: @ 81A5D8F
+ContestHall_Movement_FaceContestants:
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_WalkStageLeft: @ 81A5D91
+ContestHall_Movement_WalkStageLeft:
 	walk_left
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_WalkStageRight: @ 81A5D95
+ContestHall_Movement_WalkStageRight:
 	walk_right
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_WinningPlayerWalkUp: @ 81A5D99
+ContestHall_Movement_WinningPlayerWalkUp:
 	walk_up
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_ContestantDelay32: @ 81A5D9C
+ContestHall_Movement_ContestantDelay32:
 	delay_16
 	delay_16
 	step_end
 
-ContestHall_Movement_MCFaceJudge2: @ 81A5D9F
+ContestHall_Movement_MCFaceJudge2:
 	walk_in_place_faster_right
 	step_end
 
-ContestHall_Movement_JudgeFaceMC: @ 81A5DA1
+ContestHall_Movement_JudgeFaceMC:
 	walk_in_place_faster_left
 	step_end
 
-ContestHall_Movement_FaceContestants2: @ 81A5DA3
+ContestHall_Movement_FaceContestants2:
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_Player3ApproachForPrize: @ 81A5DA5
+ContestHall_Movement_Player3ApproachForPrize:
 	walk_left
 	walk_left
 	walk_up
 	step_end
 
-ContestHall_Movement_Player4ApproachForPrize: @ 81A5DA9
+ContestHall_Movement_Player4ApproachForPrize:
 	walk_left
 	walk_left
 	walk_left
@@ -1157,54 +1170,54 @@ ContestHall_Movement_Player4ApproachForPrize: @ 81A5DA9
 	walk_up
 	step_end
 
-ContestHall_Movement_AudienceMemberLookLeft: @ 81A5DAF
+ContestHall_Movement_AudienceMemberLookLeft:
 	face_left
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_AudienceMemberLookUp: @ 81A5DB3
+ContestHall_Movement_AudienceMemberLookUp:
 	face_up
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_AudienceMemberLookRight: @ 81A5DB7
+ContestHall_Movement_AudienceMemberLookRight:
 	face_right
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_AudienceMemberLookDown: @ 81A5DBB
+ContestHall_Movement_AudienceMemberLookDown:
 	face_down
 	delay_16
 	face_original_direction
 	step_end
 
-ContestHall_Movement_Player4FaceUp: @ 81A5DBF
+ContestHall_Movement_Player4FaceUp:
 	face_up
 	step_end
 
-ContestHall_Movement_MCLookAtJudge: @ 81A5DC1
+ContestHall_Movement_MCLookAtJudge:
 	face_up
 	delay_16
 	walk_in_place_faster_right
 	step_end
 
-ContestHall_Movement_JudgeLookAtMC: @ 81A5DC5
+ContestHall_Movement_JudgeLookAtMC:
 	walk_in_place_faster_left
 	delay_16
 	delay_16
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_MCWalkInPlaceDown: @ 81A5DCA
+ContestHall_Movement_MCWalkInPlaceDown:
 	delay_16
 	delay_16
 	walk_in_place_faster_down
 	step_end
 
-ContestHall_Movement_Player1WalkToCenter: @ 81A5DCE
+ContestHall_Movement_Player1WalkToCenter:
 	walk_up
 	walk_right
 	walk_right
@@ -1212,7 +1225,7 @@ ContestHall_Movement_Player1WalkToCenter: @ 81A5DCE
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player1WalkBack: @ 81A5DD4
+ContestHall_Movement_Player1WalkBack:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -1220,31 +1233,31 @@ ContestHall_Movement_Player1WalkBack: @ 81A5DD4
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player2WalkToCenter: @ 81A5DDA
+ContestHall_Movement_Player2WalkToCenter:
 	walk_up
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player2WalkBack: @ 81A5DDE
+ContestHall_Movement_Player2WalkBack:
 	walk_fast_left
 	walk_fast_down
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player3WalkToCenter: @ 81A5DE2
+ContestHall_Movement_Player3WalkToCenter:
 	walk_up
 	walk_left
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player3WalkBack: @ 81A5DE6
+ContestHall_Movement_Player3WalkBack:
 	walk_fast_right
 	walk_fast_down
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player4WalkToCenter: @ 81A5DEA
+ContestHall_Movement_Player4WalkToCenter:
 	walk_up
 	walk_left
 	walk_left
@@ -1252,7 +1265,7 @@ ContestHall_Movement_Player4WalkToCenter: @ 81A5DEA
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player4WalkBack: @ 81A5DF0
+ContestHall_Movement_Player4WalkBack:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -1260,12 +1273,12 @@ ContestHall_Movement_Player4WalkBack: @ 81A5DF0
 	walk_in_place_faster_up
 	step_end
 
-ContestHall_Movement_Player1ApproachForPrize: @ 81A5DF6
+ContestHall_Movement_Player1ApproachForPrize:
 	walk_right
 	walk_right
 	walk_up
 	step_end
 
-ContestHall_Movement_Player2ApproachForPrize: @ 81A5DFA
+ContestHall_Movement_Player2ApproachForPrize:
 	walk_up
 	step_end
