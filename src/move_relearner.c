@@ -1,16 +1,15 @@
 #include "global.h"
-#include "constants/rgb.h"
+#include "main.h"
+#include "battle_main.h"
 #include "contest.h"
 #include "contest_effect.h"
 #include "data.h"
-#include "battle_main.h"
-#include "ewram.h"
 #include "event_data.h"
+#include "ewram.h"
 #include "field_screen_effect.h"
-#include "main.h"
+#include "move_relearner.h"
 #include "menu.h"
 #include "menu_cursor.h"
-#include "move_relearner.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pokemon.h"
@@ -20,30 +19,94 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
-
 #include "task.h"
 #include "text.h"
 #include "trig.h"
 #include "constants/moves.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 
-static void Task_WaitForFadeOut(u8 taskId);
-static void CB2_InitLearnMove(void);
-static void CB2_MoveRelearnerMain(void);
-static void DoMoveRelearnerMain(void);
-static void DrawLearnMoveMenuWindow(void);
-static void DrawBattleMoveInfoHeaders(bool8);
-static u8 ChangeToContestMoveInfoWindow(void);
-static void DrawContestMoveInfoHeaders(bool8);
-static u8 ChangeToBattleMoveInfoWindow(void);
-static void ResetMoveTutorMenu(void);
-static void CreateUISprites(void);
-static void CreateLearnableMovesList(void);
-static void HandleMoveTutorMenuInput(void);
-static void DrawMoveSelectionWindow(void);
-static void DrawMoveInfoWindow(bool8, int);
-static void RedrawMoveInfoWindow(void);
-static void UpdateMoveTutorMenuCursorPosition(struct Sprite *);
+/*
+ * Move relearner state machine
+ * ------------------------
+ *
+ * Entry point: TeachMoveRelearnerMove
+ *
+ * TeachMoveRelearnerMove
+ * Task_WaitForFadeOut
+ * CB2_InitLearnMove
+ *   - Builds the move list in shared memory and creates four arrow sprites
+ *     and sixteen hearts. CB2_MoveRelearnerMain redraws the cursor, move list
+ *     and current move information as requested by the menu.
+ *   - Left and right switch display modes. L and R do the same in LR mode.
+ * DoMoveRelearnerMain: MENU_STATE_FADE_TO_BLACK
+ * DoMoveRelearnerMain: MENU_STATE_WAIT_FOR_FADE
+ *   - Go to MENU_STATE_IDLE_BATTLE_MODE
+ *
+ * DoMoveRelearnerMain: MENU_STATE_SETUP_BATTLE_MODE
+ * DoMoveRelearnerMain: MENU_STATE_IDLE_BATTLE_MODE
+ *   - If the player selected a move (pressed A), go to MENU_STATE_PRINT_TEACH_MOVE_PROMPT.
+ *   - If the player pressed B or selected Exit, go to MENU_STATE_PRINT_GIVE_UP_PROMPT.
+ *   - If the player pressed left or right, swap the move display window to contest mode,
+ *     and go to MENU_STATE_SETUP_CONTEST_MODE.
+ *
+ * DoMoveRelearnerMain: MENU_STATE_SETUP_CONTEST_MODE
+ * DoMoveRelearnerMain: MENU_STATE_IDLE_CONTEST_MODE
+ *   - If the player selected a move, go to MENU_STATE_PRINT_TEACH_MOVE_PROMPT.
+ *   - If the player pressed B or selected Exit, go to MENU_STATE_PRINT_GIVE_UP_PROMPT.
+ *   - If the player pressed left or right, swap the move display window to battle mode,
+ *     and go to MENU_STATE_SETUP_BATTLE_MODE.
+ *
+ * DoMoveRelearnerMain: MENU_STATE_PRINT_TEACH_MOVE_PROMPT
+ * DoMoveRelearnerMain: MENU_STATE_TEACH_MOVE_CONFIRM
+ *   - Wait for the player to confirm.
+ *   - If cancelled, go to either MENU_STATE_SETUP_BATTLE_MODE or MENU_STATE_SETUP_CONTEST_MODE.
+ *   - If confirmed and the pokemon had an empty move slot, set VAR_0x8004 to TRUE and go to
+ *     MENU_STATE_PRINT_TEXT_THEN_FANFARE.
+ *   - If confirmed and the pokemon doesn't have an empty move slot, go to
+ *     MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT.
+ *
+ * DoMoveRelearnerMain: MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT
+ * DoMoveRelearnerMain: MENU_STATE_WAIT_FOR_TRYING_TO_LEARN
+ * DoMoveRelearnerMain: MENU_STATE_CONFIRM_DELETE_OLD_MOVE
+ *   - If the player confirms, go to MENU_STATE_PRINT_WHICH_MOVE_PROMPT.
+ *   - If the player cancels, go to MENU_STATE_PRINT_STOP_TEACHING
+ *
+ * DoMoveRelearnerMain: MENU_STATE_PRINT_STOP_TEACHING
+ * DoMoveRelearnerMain: MENU_STATE_WAIT_FOR_STOP_TEACHING
+ * DoMoveRelearnerMain: MENU_STATE_CONFIRM_STOP_TEACHING
+ *   - If the player confirms, go to MENU_STATE_CHOOSE_SETUP_STATE.
+ *   - If the player cancels, go back to MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT.
+ *
+ * DoMoveRelearnerMain: MENU_STATE_PRINT_WHICH_MOVE_PROMPT
+ * DoMoveRelearnerMain: MENU_STATE_SHOW_MOVE_SUMMARY_SCREEN
+ *   - Go to ShowSelectMovePokemonSummaryScreen. When done, control returns to
+ *     CB2_InitLearnMoveReturnFromSelectMove.
+ *
+ * DoMoveRelearnerMain: MENU_STATE_DOUBLE_FANFARE_FORGOT_MOVE
+ * DoMoveRelearnerMain: MENU_STATE_PRINT_TEXT_THEN_FANFARE
+ * DoMoveRelearnerMain: MENU_STATE_WAIT_FOR_FANFARE
+ * DoMoveRelearnerMain: MENU_STATE_WAIT_FOR_A_BUTTON
+ * DoMoveRelearnerMain: MENU_STATE_FADE_AND_RETURN
+ * DoMoveRelearnerMain: MENU_STATE_RETURN_TO_FIELD
+ *   - Return to the field via CB2_ReturnToField.
+ *
+ * DoMoveRelearnerMain: MENU_STATE_PRINT_GIVE_UP_PROMPT
+ * DoMoveRelearnerMain: MENU_STATE_GIVE_UP_CONFIRM
+ *   - If the player confirms, go to MENU_STATE_FADE_AND_RETURN, and set VAR_0x8004 to FALSE.
+ *   - If the player cancels, go to either MENU_STATE_SETUP_BATTLE_MODE or
+ *     MENU_STATE_SETUP_CONTEST_MODE.
+ *
+ * CB2_InitLearnMoveReturnFromSelectMove:
+ *   - Do most of the same stuff as CB2_InitLearnMove.
+ * DoMoveRelearnerMain: MENU_STATE_FADE_FROM_SUMMARY_SCREEN
+ * DoMoveRelearnerMain: MENU_STATE_TRY_OVERWRITE_MOVE
+ *   - If any of the pokemon's existing moves were chosen, overwrite the move and
+ *     go to MENU_STATE_DOUBLE_FANFARE_FORGOT_MOVE and set VAR_0x8004 to TRUE.
+ *   - If the player pressed B or selected the move being taught (MAX_MON_MOVES),
+ *     go to MENU_STATE_PRINT_STOP_TEACHING.
+ *
+ */
 
 #define MENU_STATE_FADE_TO_BLACK 0
 #define MENU_STATE_WAIT_FOR_FADE 1
@@ -52,8 +115,10 @@ static void UpdateMoveTutorMenuCursorPosition(struct Sprite *);
 #define MENU_STATE_IDLE_BATTLE_MODE 4
 #define MENU_STATE_SETUP_CONTEST_MODE 5
 #define MENU_STATE_IDLE_CONTEST_MODE 6
+// State 7 is skipped.
 #define MENU_STATE_PRINT_TEACH_MOVE_PROMPT 8
 #define MENU_STATE_TEACH_MOVE_CONFIRM 9
+// States 10 and 11 are skipped.
 #define MENU_STATE_PRINT_GIVE_UP_PROMPT 12
 #define MENU_STATE_GIVE_UP_CONFIRM 13
 #define MENU_STATE_FADE_AND_RETURN 14
@@ -63,6 +128,7 @@ static void UpdateMoveTutorMenuCursorPosition(struct Sprite *);
 #define MENU_STATE_CONFIRM_DELETE_OLD_MOVE 18
 #define MENU_STATE_PRINT_WHICH_MOVE_PROMPT 19
 #define MENU_STATE_SHOW_MOVE_SUMMARY_SCREEN 20
+// The summary screen leads to state 28, bypassing cases 21 and 22. There is no case 23.
 #define MENU_STATE_PRINT_STOP_TEACHING 24
 #define MENU_STATE_WAIT_FOR_STOP_TEACHING 25
 #define MENU_STATE_CONFIRM_STOP_TEACHING 26
@@ -74,6 +140,8 @@ static void UpdateMoveTutorMenuCursorPosition(struct Sprite *);
 #define MENU_STATE_WAIT_FOR_FANFARE 32
 #define MENU_STATE_WAIT_FOR_A_BUTTON 33
 
+// The different versions of hearts are selected using animation
+// commands.
 enum {
     APPEAL_HEART_EMPTY,
     APPEAL_HEART_FULL,
@@ -112,6 +180,7 @@ static struct MoveTutorMenu *sMoveRelearnerStruct;
 
 static const u16 sUI_Pal[] = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
 
+// The menu uses both the arrows and the hearts in this sheet.
 static const u8 sUI_Tiles[] = INCGFX_U8("graphics/interface/ui_learn_move.png", ".4bpp");
 
 const u8 gMoveTutorMenuWindowFrameDimensions[][4] =
@@ -126,7 +195,7 @@ struct MoveTutorMoveInfoHeaders
 {
     const u8 *text;
     u8 left;
-    u8 right;
+    u8 top;
     u8 index; // unused
 };
 
@@ -150,9 +219,56 @@ const struct MoveTutorMoveInfoHeaders gMoveTutorMoveInfoHeaders[][4] =
 const u32 unkDataFF00FFEF = 0xFF00FFEF;
 const u8 *const gTileBuffer_ = gTileBuffer;
 
-static const struct OamData sHeartSpriteOamData = {.shape = SPRITE_SHAPE(8x8)};
-const struct OamData gHorizontalArrowSpriteOamData = {.shape = SPRITE_SHAPE(8x16)};
-const struct OamData gVerticalArrowSpriteOamData = {.shape = SPRITE_SHAPE(16x8)};
+static const struct OamData sHeartSpriteOamData =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(8x8),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+const struct OamData gHorizontalArrowSpriteOamData =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(8x16),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+const struct OamData gVerticalArrowSpriteOamData =
+{
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x8),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
 
 const union AnimCmd gAnim_HorizontalArrowLeft[] =
 {
@@ -178,11 +294,14 @@ static const struct SpriteSheet sMoveRelearnerSpriteSheet =
     .size = sizeof(sUI_Tiles),
     .tag = GFXTAG_UI
 };
+
 static const struct SpritePalette sMoveRelearnerPalette =
 {
     .data = sUI_Pal,
     .tag = PALTAG_UI
 };
+
+static void UpdateMoveTutorMenuCursorPosition(struct Sprite *sprite);
 
 const struct SpriteTemplate gHorizontalArrowSpriteTemplate =
 {
@@ -226,26 +345,26 @@ const struct SpriteTemplate gVerticalArrowSpriteTemplate =
 
 static const union AnimCmd sHeartSprite_AppealEmptyFrame[] =
 {
-    ANIMCMD_FRAME(8, 5),
-    ANIMCMD_END,
+    ANIMCMD_FRAME(8, 5, FALSE, FALSE),
+    ANIMCMD_END
 };
 
 static const union AnimCmd sHeartSprite_AppealFullFrame[] =
 {
-    ANIMCMD_FRAME(9, 5),
-    ANIMCMD_END,
+    ANIMCMD_FRAME(9, 5, FALSE, FALSE),
+    ANIMCMD_END
 };
 
 static const union AnimCmd sHeartSprite_JamEmptyFrame[] =
 {
-    ANIMCMD_FRAME(10, 5),
-    ANIMCMD_END,
+    ANIMCMD_FRAME(10, 5, FALSE, FALSE),
+    ANIMCMD_END
 };
 
 static const union AnimCmd sHeartSprite_JamFullFrame[] =
 {
-    ANIMCMD_FRAME(11, 5),
-    ANIMCMD_END,
+    ANIMCMD_FRAME(11, 5, FALSE, FALSE),
+    ANIMCMD_END
 };
 
 static const union AnimCmd *const sHeartSpriteAnimationCommands[] =
@@ -269,6 +388,24 @@ static const struct SpriteTemplate sConstestMoveHeartSprite =
 
 const u8 gString_AkitoMori[] = _("あきと");  // programmer Akito Mori?
 
+static void DoMoveRelearnerMain(void);
+static void CreateLearnableMovesList(void);
+static void CreateUISprites(void);
+static void CB2_MoveRelearnerMain(void);
+static void Task_WaitForFadeOut(u8 taskId);
+static void CB2_InitLearnMove(void);
+static void CB2_InitLearnMoveReturnFromSelectMove(void);
+static void DrawLearnMoveMenuWindow(void);
+static void DrawBattleMoveInfoHeaders(bool8 noTeachMoveText);
+static u8 ChangeToContestMoveInfoWindow(void);
+static void DrawContestMoveInfoHeaders(bool8 noTeachMoveText);
+static u8 ChangeToBattleMoveInfoWindow(void);
+static void ResetMoveTutorMenu(void);
+static void HandleMoveTutorMenuInput(void);
+static void DrawMoveSelectionWindow(void);
+static void DrawMoveInfoWindow(bool8 contestInfo, int unused);
+static void RedrawMoveInfoWindow(void);
+
 static void VBlankCB_MoveRelearner(void)
 {
     LoadOam();
@@ -276,11 +413,13 @@ static void VBlankCB_MoveRelearner(void)
     TransferPlttBuffer();
 }
 
+// Script arguments: The Pokémon to teach is in VAR_0x8004
 void TeachMoveRelearnerMove(void)
 {
     LockPlayerFieldControls();
     CreateTask(Task_WaitForFadeOut, 10);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    // Fade to black
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
 }
 
 static void Task_WaitForFadeOut(u8 taskId)
@@ -394,6 +533,7 @@ static void PrintMessageWithPlaceholders(const u8 *src)
     MenuPrintMessage(gStringVar4, 3, 15);
 }
 
+// See the state machine doc at the top of the file.
 static void DoMoveRelearnerMain(void)
 {
     switch (sMoveRelearnerStruct->state)
@@ -550,7 +690,7 @@ static void DoMoveRelearnerMain(void)
             {
                 RedrawMoveInfoWindow();
 
-                // What's the point? It gets set to 16, anyway.
+                // What's the point? It gets set to MENU_STATE_PRINT_TRYING_TO_LEARN_PROMPT, anyway.
                 if (sMoveRelearnerStruct->showContestInfo == FALSE)
                     sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
                 if (sMoveRelearnerStruct->showContestInfo == TRUE)
@@ -690,7 +830,7 @@ static void DrawBattleMoveInfoHeaders(bool8 noTeachMoveText)
     for (i = 0; gMoveTutorMoveInfoHeaders[0][i].text != NULL; i++)
     {
         AlignStringInMenuWindow(gTileBuffer, gMoveTutorMoveInfoHeaders[0][i].text, 64, 2);
-        Menu_PrintText(gTileBuffer, gMoveTutorMoveInfoHeaders[0][i].left, gMoveTutorMoveInfoHeaders[0][i].right);
+        Menu_PrintText(gTileBuffer, gMoveTutorMoveInfoHeaders[0][i].left, gMoveTutorMoveInfoHeaders[0][i].top);
     }
 
     if (!noTeachMoveText)
@@ -728,14 +868,14 @@ static void DrawContestMoveInfoHeaders(bool8 noTeachMoveText)
     for (i = 0; gMoveTutorMoveInfoHeaders[0][i].text != NULL; i++)
     {
         AlignStringInMenuWindow(gTileBuffer, gMoveTutorMoveInfoHeaders[1][i].text, 64, 2);
-        Menu_PrintText(gTileBuffer, gMoveTutorMoveInfoHeaders[1][i].left, gMoveTutorMoveInfoHeaders[1][i].right);
+        Menu_PrintText(gTileBuffer, gMoveTutorMoveInfoHeaders[1][i].left, gMoveTutorMoveInfoHeaders[1][i].top);
         if (i != 0)
         {
             Menu_EraseWindowRect(
               gMoveTutorMoveInfoHeaders[1][i].left,
-              gMoveTutorMoveInfoHeaders[1][i].right + 2,
+              gMoveTutorMoveInfoHeaders[1][i].top + 2,
               gMoveTutorMoveInfoHeaders[1][i].left + 7,
-              gMoveTutorMoveInfoHeaders[1][i].right + 3);
+              gMoveTutorMoveInfoHeaders[1][i].top + 3);
         }
     }
 
@@ -820,12 +960,15 @@ static void CreateUISprites(void)
     gSprites[sMoveRelearnerStruct->spriteIDs[3]].data[0] = 2;
     gSprites[sMoveRelearnerStruct->spriteIDs[3]].data[2] = 1;
 
+    // These are the appeal hearts.
     for (i = 0; i < 8; i++)
     {
         sMoveRelearnerStruct->spriteIDs[i + 4] = CreateSprite(&sConstestMoveHeartSprite, (i - (i / 4) * 4) * 8 + 0x1C, (i / 4) * 8 + 0x34, 0);
         StartSpriteAnim(&gSprites[sMoveRelearnerStruct->spriteIDs[i + 4]], JAM_HEART_EMPTY);
     }
 
+    // These are the jam harts.
+    // The animation is used to toggle between full/empty heart sprites.
     for (i = 0; i < 8; i++)
     {
         sMoveRelearnerStruct->spriteIDs[i + 12] = CreateSprite(&sConstestMoveHeartSprite, (i - (i / 4) * 4) * 8 + 0x1C, (i / 4) * 8 + 0x5C, 0);
