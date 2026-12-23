@@ -1232,7 +1232,7 @@ static void Cmd_typecalc(void)
         }
         else
         {
-            while (TYPE_EFFECT_ATK_TYPE(i)!= TYPE_ENDTABLE)
+            while (TYPE_EFFECT_ATK_TYPE(i) != TYPE_ENDTABLE)
             {
                 if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_FORESIGHT)
                 {

@@ -4879,7 +4879,7 @@ void Unused_EndBlinkingState(u8 contestant, int unused)
 static void UNUSED ContestDebugTogglePointTotal(void)
 {
     eContestDebugMode ^= CONTEST_DEBUG_MODE_PRINT_POINT_TOTAL;
-    if (eContestDebugMode == CONTEST_DEBUG_MODE_OFF)
+    if(eContestDebugMode == CONTEST_DEBUG_MODE_OFF)
     {
         u8 i;
 

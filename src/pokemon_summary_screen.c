@@ -3080,7 +3080,7 @@ void DrawSummaryScreenNavigationDots(void)
 
 static void Task_SlideStatusWindow(u8 taskId)
 {
-    s16 * data = gTasks[taskId].data;
+    s16 *data = gTasks[taskId].data;
     u8 i;
 
     tVisibleColumns += tScrollingSpeed;

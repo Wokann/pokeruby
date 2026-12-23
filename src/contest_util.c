@@ -945,7 +945,7 @@ static void DrawResultsTextWindow(const u8 *text, u8 spriteId)
     int i;
     u8 width;
     u8 * displayedStringBattle;
-    u8 * dst;
+    u8 *dst;
     u16 spriteTileNums[4];
     struct Sprite *sprite = &gSprites[spriteId];
     spriteTileNums[0] = gSprites[spriteId].oam.tileNum;

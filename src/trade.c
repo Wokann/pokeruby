@@ -396,13 +396,13 @@ static void CB2_CreateTradeMenu(void)
         gMain.state++;
         PrintTradeMessage(MSG_STANDBY);
         CpuFill16(0, eTradeSharedMem.tileBuffers, sizeof(eTradeSharedMem.tileBuffers));
-        for (i = 0; i < NUM_MENU_TEXT_SPRITES; i ++)
+        for (i = 0; i < NUM_MENU_TEXT_SPRITES; i++)
             sMenuTextTileBuffers[i] = eTradeSharedMem.tileBuffers[i];
         break;
     case 1:
         gLinkType = LINKTYPE_TRADE_CONNECTING;
         OpenLink();
-        for (i = 0; i < PARTY_SIZE; i ++)
+        for (i = 0; i < PARTY_SIZE; i++)
             CreateMon(&gEnemyParty[i], SPECIES_NONE, 0, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
         gMain.state++;
         gTradeMenu->timer = 0;
@@ -2358,14 +2358,14 @@ void CB2_LinkTrade(void)
         break;
     case 1:
         OpenLink();
-        gMain.state ++;
+        gMain.state++;
         gTradeAnim->timer = 0;
         break;
     case 2:
         if (++ gTradeAnim->timer > 60)
         {
             gTradeAnim->timer = 0;
-            gMain.state ++;
+            gMain.state++;
         }
         break;
     case 3:
@@ -2374,12 +2374,12 @@ void CB2_LinkTrade(void)
             if (GetLinkPlayerCount_2() >= GetSavedPlayerCount() && ++ gTradeAnim->timer > 30)
             {
                 CheckShouldAdvanceLinkState();
-                gMain.state ++;
+                gMain.state++;
             }
         }
         else
         {
-            gMain.state ++;
+            gMain.state++;
         }
         break;
     case 4:
@@ -2391,36 +2391,36 @@ void CB2_LinkTrade(void)
         gTradeAnim->partnerFinishStatus = STATUS_NONE;
         gTradeAnim->scheduleLinkTransfer = 0;
         LoadTradeMonPic(TRADE_PLAYER, 0);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 6:
         LoadTradeMonPic(TRADE_PLAYER, 1);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 7:
         LoadTradeMonPic(TRADE_PARTNER, 0);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 8:
         LoadTradeMonPic(TRADE_PARTNER, 1);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 9:
         LoadTradeSequenceSpriteSheetsAndPalettes();
         LoadSpriteSheet(&sPokeBallSpriteSheet);
         LoadSpritePalette(&sPokeBallSpritePalette);
         REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(5);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 10:
-        gMain.state ++;
+        gMain.state++;
         // fallthrough
     case 11:
         SetTradeSequenceBgGpuRegs(5);
         SetTradeSequenceBgGpuRegs(0);
         BufferTradeSceneStrings();
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 12:
         if (!gPaletteFade.active)
@@ -2476,36 +2476,36 @@ void CB2_InitInGameTrade(void)
         break;
     case 5:
         LoadTradeMonPic(TRADE_PLAYER, 0);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 6:
         LoadTradeMonPic(TRADE_PLAYER, 1);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 7:
         LoadTradeMonPic(TRADE_PARTNER, 0);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 8:
         LoadTradeMonPic(TRADE_PARTNER, 1);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 9:
         LoadTradeSequenceSpriteSheetsAndPalettes();
         LoadSpriteSheet(&sPokeBallSpriteSheet);
         LoadSpritePalette(&sPokeBallSpritePalette);
         REG_BG1CNT = BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(5);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 10:
-        gMain.state ++;
+        gMain.state++;
         // fallthrough
     case 11:
         SetTradeSequenceBgGpuRegs(5);
         SetTradeSequenceBgGpuRegs(0);
         BufferTradeSceneStrings();
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        gMain.state ++;
+        gMain.state++;
         break;
     case 12:
         if (!gPaletteFade.active)

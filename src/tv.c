@@ -2413,7 +2413,7 @@ static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2
     u8 i;
     u8 j;
     u8 k;
-    PokeNews ** pokeNews[MAX_LINK_PLAYERS];
+    PokeNews **pokeNews[MAX_LINK_PLAYERS];
 
     pokeNews[0] = &player1;
     pokeNews[1] = &player2;
