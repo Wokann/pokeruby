@@ -2180,37 +2180,40 @@ static void FlashSelectionOnWheel(u8 selectionId)
     case ROW_PURPLE:
         // Flash colors of row selection
         for (i = (selectionId + 1); i < (selectionId + 5); i++)
+        {
             if (!(sRoulette->hitFlags & sGridSelections[i].flag))
                 flashFlags |= sGridSelections[i].flashFlags;
+        }
         RouletteFlash_Enable(&sRoulette->flashUtil, flashFlags &= ~(F_FLASH_ICON));
         break;
     default:
     {
         // Selection is either a column or individual square
         struct RouletteFlashSettings iconFlash[NUM_BOARD_COLORS];
-        memcpy(iconFlash, sFlashData_PokeIcons, sizeof iconFlash);
+        memcpy(iconFlash, sFlashData_PokeIcons, sizeof(iconFlash));
+
         if (selectionId >= COL_WYNAUT && selectionId <= COL_MAKUHITA)
             numSelected = NUM_BOARD_COLORS; // Selection is full column
         else
             numSelected = 1;
 
         palOffset = GET_ROW_IDX(selectionId);
-        // The specific color of the poke it references doesn't matter, because the icons of a poke share a palette
-        // So it just uses the first sprite ID of each
         switch (GET_COL(selectionId))
         {
-            case COL_WYNAUT:
-                palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_ORANGE_WYNAUT]].oam.paletteNum);
-                break;
-            case COL_AZURILL:
-                palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_GREEN_AZURILL]].oam.paletteNum);
-                break;
-            case COL_SKITTY:
-                palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_PURPLE_SKITTY]].oam.paletteNum);
-                break;
-            case COL_MAKUHITA:
-                palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_ORANGE_MAKUHITA]].oam.paletteNum);
-                break;
+        // The specific color of the poke it references doesn't matter, because the icons of a poke share a palette
+        // So it just uses the first sprite ID of each
+        case COL_WYNAUT:
+            palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_ORANGE_WYNAUT]].oam.paletteNum);
+            break;
+        case COL_AZURILL:
+            palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_GREEN_AZURILL]].oam.paletteNum);
+            break;
+        case COL_SKITTY:
+            palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_PURPLE_SKITTY]].oam.paletteNum);
+            break;
+        case COL_MAKUHITA:
+            palOffset = PLTT_ID(gSprites[sRoulette->spriteIds[SPR_WHEEL_ICON_ORANGE_MAKUHITA]].oam.paletteNum);
+            break;
         }
         if (numSelected == 1)
         {
@@ -2221,7 +2224,10 @@ static void FlashSelectionOnWheel(u8 selectionId)
                 RouletteFlash_Add(&sRoulette->flashUtil, NUM_ROULETTE_SLOTS + 1, &iconFlash[GET_ROW_IDX(selectionId)]);
             }
             else
-                return;
+            {
+                // Square was already hit, don't flash it
+                break;
+            }
         }
         else
         {
@@ -4166,9 +4172,8 @@ static void CreateWheelBallSprites(void)
     u8 i;
     for (i = 0; i < BALLS_PER_ROUND; i++)
     {
-        u8 spriteid =
-            sRoulette->spriteIds[i] = CreateSprite(&sSpriteTemplate_Ball, 116, 80, 57 - i);
-        if (spriteid != MAX_SPRITES)
+        sRoulette->spriteIds[i] = CreateSprite(&sSpriteTemplate_Ball, 116, 80, 57 - i);
+        if (sRoulette->spriteIds[i] != MAX_SPRITES)
         {
             gSprites[sRoulette->spriteIds[i]].invisible = TRUE;
             gSprites[sRoulette->spriteIds[i]].coordOffsetEnabled = TRUE;
