@@ -40,6 +40,7 @@ Route117_Text_FriendlyWithOtherTrainersMon:
 	.string "Je crois même qu'il a reçu\n"
 	.string "un MESSAGE.$"
 
+@ Unused
 Route117_Text_SeeWifeIfYouWantToPickUpMon:
 	.string "Si tu veux récupérer ton POKéMON,\n"
 	.string "va parler à ma femme.$"
@@ -99,6 +100,7 @@ Route117_PokemonDayCare_Text_YourTeamIsFull:
 	.string "Ton équipe de POKéMON est au complet.\n"
 	.string "Fais de la place et reviens me voir.$"
 
+@ Unused
 Route117_PokemonDayCare_Text_TakeBackWhichMon:
 	.string "Quel POKéMON veux-tu reprendre?$"
 

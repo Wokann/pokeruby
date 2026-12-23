@@ -1,4 +1,4 @@
-Route117_EventScript_DaycareMan:: @ 81B222D
+Route117_EventScript_DaycareMan::
 	lock
 	faceplayer
 	special GetDaycareMonNicknames
@@ -10,7 +10,7 @@ Route117_EventScript_DaycareMan:: @ 81B222D
 	release
 	end
 
-Route117_EventScript_DaycareEggWaiting:: @ 81B2262
+Route117_EventScript_DaycareEggWaiting::
 	msgbox Route117_Text_DoYouWantEgg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route117_EventScript_DaycareAcceptEgg
 	msgbox Route117_Text_IWillKeepDoYouWantIt, MSGBOX_YESNO
@@ -21,14 +21,14 @@ Route117_EventScript_DaycareEggWaiting:: @ 81B2262
 	release
 	end
 
-Route117_EventScript_DaycareAcceptEgg:: @ 81B2298
+Route117_EventScript_DaycareAcceptEgg::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_ne VAR_RESULT, PARTY_SIZE, Route117_EventScript_DaycareReceiveEgg
 	msgbox Route117_Text_YouHaveNoRoomForIt, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_EventScript_DaycareReceiveEgg:: @ 81B22B2
+Route117_EventScript_DaycareReceiveEgg::
 	message Route117_Text_ReceivedEgg
 	playfanfare MUS_LEVEL_UP
 	waitfanfare
@@ -40,16 +40,16 @@ Route117_EventScript_DaycareReceiveEgg:: @ 81B22B2
 	release
 	end
 
-Route117_EventScript_CheckMonReceivedMail:: @ 81B22CD
+Route117_EventScript_CheckMonReceivedMail::
 	specialvar VAR_RESULT, CheckDaycareMonReceivedMail
 	call_if_eq VAR_RESULT, TRUE, Route117_EventScript_MonReceivedMail
 	return
 
-Route117_EventScript_MonReceivedMail:: @ 81B22DE
+Route117_EventScript_MonReceivedMail::
 	msgbox Route117_Text_FriendlyWithOtherTrainersMon, MSGBOX_DEFAULT
 	return
 
-Route117_EventScript_CheckOnOneMon:: @ 81B22E7
+Route117_EventScript_CheckOnOneMon::
 	special GetDaycareMonNicknames
 	msgbox Route117_Text_YourMonIsDoingFine, MSGBOX_DEFAULT
 	setvar VAR_0x8004, 0
@@ -57,7 +57,7 @@ Route117_EventScript_CheckOnOneMon:: @ 81B22E7
 	release
 	end
 
-Route117_EventScript_CheckOnTwoMons:: @ 81B22FE
+Route117_EventScript_CheckOnTwoMons::
 	special GetDaycareMonNicknames
 	msgbox Route117_Text_YourMonsAreDoingFine, MSGBOX_DEFAULT
 	special SetDaycareCompatibilityString
@@ -71,7 +71,7 @@ Route117_EventScript_CheckOnTwoMons:: @ 81B22FE
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_DaycareWoman:: @ 81B2327
+Route117_PokemonDayCare_EventScript_DaycareWoman::
 	lock
 	faceplayer
 	specialvar VAR_RESULT, GetDaycareState
@@ -84,7 +84,7 @@ Route117_PokemonDayCare_EventScript_DaycareWoman:: @ 81B2327
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_GiveMonToRaise:: @ 81B236C
+Route117_PokemonDayCare_EventScript_GiveMonToRaise::
 	specialvar VAR_RESULT, CountPartyNonEggMons
 	goto_if_eq VAR_RESULT, 1, Route117_PokemonDayCare_EventScript_OnlyOneMon
 	msgbox Route117_PokemonDayCare_Text_WhichMonShouldWeRaise, MSGBOX_DEFAULT
@@ -105,42 +105,42 @@ Route117_PokemonDayCare_EventScript_GiveMonToRaise:: @ 81B236C
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_ComeAgain:: @ 81B23D0
+Route117_PokemonDayCare_EventScript_ComeAgain::
 	msgbox Route117_PokemonDayCare_Text_ComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_CanRaiseOneMore:: @ 81B23DA
+Route117_PokemonDayCare_EventScript_CanRaiseOneMore::
 	msgbox Route117_PokemonDayCare_Text_WeCanRaiseOneMore, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route117_PokemonDayCare_EventScript_GiveMonToRaise
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	end
 
-Route117_PokemonDayCare_EventScript_OnlyOneMon:: @ 81B23F3
+Route117_PokemonDayCare_EventScript_OnlyOneMon::
 	msgbox Route117_PokemonDayCare_Text_YouHaveJustOneMon, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_OnlyOneAliveMon:: @ 81B23FD
+Route117_PokemonDayCare_EventScript_OnlyOneAliveMon::
 	msgbox Route117_PokemonDayCare_Text_WhatWillYouBattleWith, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_EggWaiting:: @ 81B2407
+Route117_PokemonDayCare_EventScript_EggWaiting::
 	msgbox Route117_PokemonDayCare_Text_HusbandWasLookingForYou, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels:: @ 81B2411
+Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels::
 	msgbox Route117_PokemonDayCare_Text_YourMonHasGrownXLevels, MSGBOX_DEFAULT
 	return
 
-Route117_PokemonDayCare_EventScript_DisplayLevelsGained:: @ 81B241A
+Route117_PokemonDayCare_EventScript_DisplayLevelsGained::
 	specialvar VAR_RESULT, GetNumLevelsGainedFromDaycare
 	call_if_ne VAR_RESULT, 0, Route117_PokemonDayCare_EventScript_YourMonHasGrownXLevels
 	return
 
-Route117_PokemonDayCare_EventScript_OneMonInDaycare:: @ 81B242B
+Route117_PokemonDayCare_EventScript_OneMonInDaycare::
 	msgbox Route117_PokemonDayCare_Text_GoodToSeeYou, MSGBOX_DEFAULT
 	setvar VAR_0x8004, 0
 	call Route117_PokemonDayCare_EventScript_DisplayLevelsGained
@@ -151,7 +151,7 @@ Route117_PokemonDayCare_EventScript_OneMonInDaycare:: @ 81B242B
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	end
 
-Route117_PokemonDayCare_EventScript_TryRetrieveMon:: @ 81B2469
+Route117_PokemonDayCare_EventScript_TryRetrieveMon::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_eq VAR_RESULT, PARTY_SIZE, Route117_PokemonDayCare_EventScript_NoRoom
 	specialvar VAR_RESULT, GetDaycareState
@@ -163,21 +163,21 @@ Route117_PokemonDayCare_EventScript_TryRetrieveMon:: @ 81B2469
 	goto Route117_PokemonDayCare_EventScript_CostPrompt
 	end
 
-Route117_PokemonDayCare_EventScript_CostPrompt:: @ 81B24A8
+Route117_PokemonDayCare_EventScript_CostPrompt::
 	special GetDaycareCostAndPrepareString
 	msgbox Route117_PokemonDayCare_Text_ItWillCostX, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route117_PokemonDayCare_EventScript_CheckEnoughMoney
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	end
 
-Route117_PokemonDayCare_EventScript_CheckEnoughMoney:: @ 81B24C4
+Route117_PokemonDayCare_EventScript_CheckEnoughMoney::
 	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
 	goto_if_eq VAR_RESULT, TRUE, Route117_PokemonDayCare_EventScript_RetrieveMon
 	msgbox Route117_PokemonDayCare_Text_NotEnoughMoney, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_RetrieveMon:: @ 81B24DE
+Route117_PokemonDayCare_EventScript_RetrieveMon::
 	applywaitmovement LOCALID_DAYCARE_LADY, Route117_PokemonDayCare_Movement_RetrieveDaycareMon
 	specialvar VAR_RESULT, TakePokemonFromDaycare
 	special SubtractMoneyFromVar0x8005
@@ -192,18 +192,18 @@ Route117_PokemonDayCare_EventScript_RetrieveMon:: @ 81B24DE
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	end
 
-Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon:: @ 81B2520
+Route117_PokemonDayCare_EventScript_AskRetrieveOtherMon::
 	msgbox Route117_PokemonDayCare_Text_TakeOtherOneBackToo, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route117_PokemonDayCare_EventScript_TryRetrieveMon
 	goto Route117_PokemonDayCare_EventScript_ComeAgain
 	end
 
-Route117_PokemonDayCare_EventScript_NoRoom:: @ 81B2539
+Route117_PokemonDayCare_EventScript_NoRoom::
 	msgbox Route117_PokemonDayCare_Text_YourTeamIsFull, MSGBOX_DEFAULT
 	release
 	end
 
-Route117_PokemonDayCare_Movement_RetrieveDaycareMon: @ 81B2543
+Route117_PokemonDayCare_Movement_RetrieveDaycareMon:
 	delay_16
 	delay_16
 	face_left
@@ -225,10 +225,11 @@ Route117_PokemonDayCare_Movement_RetrieveDaycareMon: @ 81B2543
 	walk_slow_down
 	step_end
 
-Route117_PokemonDayCare_EventScript_UnusedEnd:: @ 81B2557
+@ Unused
+Route117_PokemonDayCare_EventScript_UnusedEnd::
 	end
 
-Route117_PokemonDayCare_EventScript_TwoMonsInDaycare:: @ 81B2558
+Route117_PokemonDayCare_EventScript_TwoMonsInDaycare::
 	msgbox Route117_PokemonDayCare_Text_GoodToSeeYou, MSGBOX_DEFAULT
 	setvar VAR_0x8004, 0
 	call Route117_PokemonDayCare_EventScript_DisplayLevelsGained
@@ -240,7 +241,8 @@ Route117_PokemonDayCare_EventScript_TwoMonsInDaycare:: @ 81B2558
 	release
 	end
 
-Route117_PokemonDayCare_EventScript_UnusedRetrieveMon:: @ 81B2591
+@ Unused
+Route117_PokemonDayCare_EventScript_UnusedRetrieveMon::
 	special ShowDaycareLevelMenu
 	goto_if_eq VAR_RESULT, DAYCARE_EXITED_LEVEL_MENU, Route117_PokemonDayCare_EventScript_ComeAgain
 	copyvar VAR_0x8004, VAR_RESULT
@@ -250,7 +252,7 @@ Route117_PokemonDayCare_EventScript_UnusedRetrieveMon:: @ 81B2591
 	release
 	end
 
-EventScript_EggHatch:: @ 81B25BC
+EventScript_EggHatch::
 	lockall
 	msgbox Text_EggHatchHuh, MSGBOX_DEFAULT
 	special EggHatch
@@ -275,7 +277,7 @@ EventScript_EggHatch:: @ 81B25BC
 .endif
 .endif
 
-@ XXX JP
+@ Japanese egg hatch text
 	.string "\p"
 	.string "たまごの　ようすが‥\p"
 	.string "‥‥‥‥\p"
