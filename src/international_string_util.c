@@ -9,7 +9,6 @@ void PadNameString(u8 *dest, u8 padChar)
 
     StripExtCtrlCodes(dest);
     length = StringLength(dest);
-
     if (padChar == EXT_CTRL_CODE_BEGIN)
     {
         while (length < PLAYER_NAME_LENGTH - 1)
