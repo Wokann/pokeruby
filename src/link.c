@@ -364,7 +364,6 @@ static void TestBlockTransfer(u32 nothing, u32 is, u32 used)
         LinkTest_PrintHex(sBlockSend.pos, 2, 3, 2);
         sLinkTestLastBlockSendPos = sBlockSend.pos;
     }
-
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
     {
         if (sLinkTestLastBlockRecvPos[i] != sBlockRecv[i].pos)
@@ -373,7 +372,6 @@ static void TestBlockTransfer(u32 nothing, u32 is, u32 used)
             sLinkTestLastBlockRecvPos[i] = sBlockRecv[i].pos;
         }
     }
-
     status = GetBlockReceivedStatus();
 
     if (status == ((1 << MAX_LINK_PLAYERS) - 1))
@@ -439,7 +437,6 @@ u16 LinkMain2(const u16 *heldKeys)
         gSendCmd[i] = 0;
 
     gLinkHeldKeys = *heldKeys;
-
     if (gLinkStatus & LINK_STAT_CONN_ESTABLISHED)
     {
         ProcessRecvCmds(SIO_MULTI_CNT->id);
@@ -447,7 +444,6 @@ u16 LinkMain2(const u16 *heldKeys)
             gLinkCallback();
         TrySetLinkErrorBuffer();
     }
-
     return gLinkStatus;
 }
 
@@ -468,6 +464,7 @@ static void HandleReceiveRemoteLinkPlayer(u8 multiplayerId)
 static void ProcessRecvCmds(u8 unusedParam)
 {
     u16 i;
+
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
     {
         gLinkPartnersHeldKeys[i] = 0;
@@ -732,7 +729,6 @@ u8 GetLinkPlayerDataExchangeStatusTimed(void)
         if (sTimeOutCounter > 600)
             sPlayerDataExchangeStatus = EXCHANGE_TIMED_OUT;
     }
-
     return sPlayerDataExchangeStatus;
 }
 
@@ -823,7 +819,6 @@ static void LinkCB_BlockSend(void)
     const u8 *src = sBlockSend.src;
 
     gSendCmd[0] = LINKCMD_CONT_BLOCK;
-
     for (i = 0; i < CMD_LENGTH - 1; i++)
     {
         s32 offset = sBlockSend.pos + sizeof(u16) * i;
@@ -1248,6 +1243,7 @@ static void LinkCB_StandbyForAll(void)
         u8 i;
         for (i = 0; i < MAX_LINK_PLAYERS; i++)
             gReadyToExitStandby[i] = FALSE;
+
         gLinkCallback = NULL;
     }
 }
@@ -1390,7 +1386,6 @@ static void EnableSerial(void)
     REG_IME = gLinkSavedIme;
 
     REG_RCNT = 0;
-
     REG_SIOCNT = SIO_MULTI_MODE;
     REG_SIOCNT |= SIO_INTR_ENABLE | SIO_115200_BPS;
 
@@ -1400,9 +1395,7 @@ static void EnableSerial(void)
     REG_IME = gLinkSavedIme;
 
     REG_SIOMLT_SEND = 0;
-
     CpuFill32(0, &gLink, sizeof(gLink));
-
     sNumVBlanksWithoutSerialIntr = 0;
     sSendNonzeroCheck = 0;
     sRecvNonzeroCheck = 0;
@@ -1460,12 +1453,9 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
         DequeueRecvCmds(recvCmds);
         break;
     }
-
     *shouldAdvanceLinkState = 0;
-
     retVal = gLink.localId;
     retVal |= (gLink.playerCount << LINK_STAT_PLAYER_COUNT_SHIFT);
-
     if (gLink.isMaster == LINK_MASTER)
         retVal |= LINK_STAT_MASTER;
 
@@ -1546,7 +1536,6 @@ static void EnqueueSendCmd(u16 *sendCmd)
 {
     gLinkSavedIme = REG_IME;
     REG_IME = 0;
-
     if (gLink.sendQueue.count < QUEUE_CAPACITY)
     {
         u8 i;
@@ -1567,13 +1556,11 @@ static void EnqueueSendCmd(u16 *sendCmd)
     {
         gLink.queueFull = QUEUE_FULL_SEND;
     }
-
     if (sSendNonzeroCheck)
     {
         gLink.sendQueue.count++;
         sSendNonzeroCheck = 0;
     }
-
     REG_IME = gLinkSavedIme;
     gLastSendQueueCount = gLink.sendQueue.count;
 }
@@ -1585,7 +1572,6 @@ void DequeueRecvCmds(u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS])
 
     gLinkSavedIme = REG_IME;
     REG_IME = 0;
-
     if (gLink.recvQueue.count == 0)
     {
         for (i = 0; i < CMD_LENGTH; i++)
@@ -1602,13 +1588,11 @@ void DequeueRecvCmds(u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS])
 
         gLink.recvQueue.count--;
         gLink.recvQueue.pos++;
-
         if (gLink.recvQueue.pos >= QUEUE_CAPACITY)
             gLink.recvQueue.pos = 0;
 
         gLink.receivedNothing = FALSE;
     }
-
     REG_IME = gLinkSavedIme;
 }
 
@@ -1637,8 +1621,7 @@ void LinkVSync(void)
             break;
         }
     }
-    else if (gLink.state == LINK_STATE_CONN_ESTABLISHED
-          || gLink.state == LINK_STATE_HANDSHAKE)
+    else if (gLink.state == LINK_STATE_CONN_ESTABLISHED || gLink.state == LINK_STATE_HANDSHAKE)
     {
         sNumVBlanksWithoutSerialIntr++;
 
@@ -1665,7 +1648,6 @@ void Timer3Intr(void)
 void SerialCB(void)
 {
     gLink.localId = SIO_MULTI_CNT->id;
-
     switch (gLink.state)
     {
     case LINK_STATE_CONN_ESTABLISHED:
@@ -1689,7 +1671,6 @@ void SerialCB(void)
         }
         break;
     }
-
     gLink.serialIntrCounter++;
     sNumVBlanksWithoutSerialIntr = 0;
 
@@ -1715,16 +1696,12 @@ static bool8 DoHandshake(void)
 
     *(u64 *)&gLink.handshakeBuffer[0] = REG_SIOMLT_RECV;
     REG_SIOMLT_RECV = 0;
-
     gLink.handshakeAsMaster = FALSE;
-
     for (i = 0; i < MAX_LINK_PLAYERS; i++)
     {
-        if ((gLink.handshakeBuffer[i] & ~0x3) == SLAVE_HANDSHAKE
-         || gLink.handshakeBuffer[i] == MASTER_HANDSHAKE)
+        if ((gLink.handshakeBuffer[i] & ~0x3) == SLAVE_HANDSHAKE || gLink.handshakeBuffer[i] == MASTER_HANDSHAKE)
         {
             playerCount++;
-
             if (minRecv > gLink.handshakeBuffer[i] && gLink.handshakeBuffer[i] != 0)
                 minRecv = gLink.handshakeBuffer[i];
         }
@@ -1735,7 +1712,6 @@ static bool8 DoHandshake(void)
             break;
         }
     }
-
     gLink.playerCount = playerCount;
 
     // The handshake is successful when:
@@ -1753,7 +1729,6 @@ static bool8 DoHandshake(void)
         gLink.handshakeCode = 0;
 
     sHandshakePlayerCount = gLink.playerCount;
-
     return FALSE;
 }
 
@@ -1793,9 +1768,7 @@ static void DoRecv(void)
         {
             gLink.queueFull = QUEUE_FULL_RECV;
         }
-
         gLink.recvCmdIndex++;
-
         if (gLink.recvCmdIndex == CMD_LENGTH && sRecvNonzeroCheck)
         {
             gLink.recvQueue.count++;
