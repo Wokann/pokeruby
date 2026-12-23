@@ -384,6 +384,7 @@ static void CutGrassSpriteCallbackEnd(struct Sprite *sprite)
 
     for (i = 1; i < CUT_SPRITE_ARRAY_COUNT; i++)
         DestroySprite(&gSprites[sCutGrassSpriteArrayPtr[i]]);
+
     FieldEffectStop(&gSprites[sCutGrassSpriteArrayPtr[0]], FLDEFF_CUT_GRASS);
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();

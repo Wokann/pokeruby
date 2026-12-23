@@ -856,7 +856,6 @@ static void UpdatePocketItemList(u8 pocketId)
 static void UpdatePocketItemLists(void)
 {
     u8 i;
-
     for (i = 0; i < POCKETS_COUNT; i++)
         UpdatePocketItemList(i);
 }
@@ -2031,7 +2030,6 @@ static void BeginBagMenuCloseWithSound(u8 taskId)
 void Task_CloseBagMenu(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-
     if (!gPaletteFade.active)
     {
         MainCallback cb = (MainCallback)((u16)tBagExitCallbackHi << 16 | (u16)tBagExitCallbackLo);

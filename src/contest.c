@@ -1189,6 +1189,7 @@ static void InitContestResources(void)
     memset(eContestGfxState, 0, CONTESTANT_COUNT * sizeof(*eContestGfxState));
     if (!(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
         SortContestants(FALSE);
+
     for (i = 0; i < CONTESTANT_COUNT; i++)
     {
         eContestantStatus[i].nextTurnOrder = CONTESTANT_NONE;
@@ -1508,8 +1509,8 @@ static void Task_ShowMoveSelectScreen(u8 taskId)
             moveNameBuffer = StringCopy(moveName, gText_ContestComboMoveColor);
         }
         else if (move != MOVE_NONE
-         && eContestantStatus[gContestPlayerMonIndex].prevMove == move
-         && gContestMoves[move].effect != CONTEST_EFFECT_REPETITION_NOT_BORING)
+                 && eContestantStatus[gContestPlayerMonIndex].prevMove == move
+                 && gContestMoves[move].effect != CONTEST_EFFECT_REPETITION_NOT_BORING)
         {
             // Gray the text because it's a repeated move
             moveNameBuffer = StringCopy(moveName, gText_ContestRepeatedMoveColor);
@@ -1930,7 +1931,7 @@ static void Task_DoAppeals(u8 taskId)
         return;
     case APPEALSTATE_CHECK_SKIP_TURN:
         if (eContestantStatus[contestant].numTurnsSkipped != 0
-         || eContestantStatus[contestant].noMoreTurns)
+            || eContestantStatus[contestant].noMoreTurns)
         {
             gTasks[taskId].tState = APPEALSTATE_PRINT_SKIP_TURN_MSG;
         }
@@ -1979,8 +1980,7 @@ static void Task_DoAppeals(u8 taskId)
             if (eContestantStatus[contestant].currMove < MOVES_COUNT)
                 StringCopy(gStringVar2, gMoveNames[eContestantStatus[contestant].currMove]);
             else
-                StringCopy(gStringVar2,
-                    sInvalidContestMoveNames[eContestantStatus[contestant].moveCategory]);
+                StringCopy(gStringVar2, sInvalidContestMoveNames[eContestantStatus[contestant].moveCategory]);
             StringExpandPlaceholders(gStringVar4, gText_MonAppealedWithMove);
             Text_StartPrinter(&gMenuWindow, gStringVar4, 776, 1, 15);
             gTasks[taskId].tState = APPEALSTATE_WAIT_USED_MOVE_MSG;
@@ -1996,7 +1996,6 @@ static void Task_DoAppeals(u8 taskId)
     case APPEALSTATE_MOVE_ANIM:
         {
             u16 move = SanitizeMove(eContestantStatus[eContest.currentContestant].currMove);
-
             SetMoveSpecificAnimData(eContest.currentContestant);
             SetMoveAnimAttackerData(eContest.currentContestant);
             SetMoveTargetPosition(move);
@@ -2153,7 +2152,7 @@ static void Task_DoAppeals(u8 taskId)
                 for (j = 0; j < CONTESTANT_COUNT; j++)
                 {
                     if (j != contestant && gContestantTurnOrder[j] == i
-                     && eContestantStatus[j].effectStringId != CONTEST_STRING_NONE)
+                        && eContestantStatus[j].effectStringId != CONTEST_STRING_NONE)
                     {
                         appealStateValue = 1;
                         break;
@@ -2241,7 +2240,7 @@ static void Task_DoAppeals(u8 taskId)
         {
             gTasks[taskId].tCounter = 0;
             if (eContestantStatus[contestant].numTurnsSkipped != 0
-             || eContestantStatus[contestant].turnSkipped)
+                || eContestantStatus[contestant].turnSkipped)
             {
                 ContestClearGeneralTextWindow();
                 StringCopy(gStringVar1, gContestMons[contestant].nickname);
@@ -2302,7 +2301,8 @@ static void Task_DoAppeals(u8 taskId)
                 if (!eContestantStatus[contestant].hasJudgesAttention)
                 {
                     UpdateAppealHearts(
-                        eContestantStatus[contestant].appeal, eContestantStatus[contestant].comboAppealBonus,
+                        eContestantStatus[contestant].appeal,
+                        eContestantStatus[contestant].comboAppealBonus,
                         contestant);
                     eContestantStatus[contestant].appeal += eContestantStatus[contestant].comboAppealBonus;
                 }
@@ -2340,8 +2340,7 @@ static void Task_DoAppeals(u8 taskId)
     case APPEALSTATE_UPDATE_HEARTS_FROM_REPEAT:
         if (Contest_RunTextPrinter(&gMenuWindow) != FALSE)
         {
-            UpdateAppealHearts(eContestantStatus[contestant].appeal, -eContestantStatus[contestant].repeatJam,
-                contestant);
+            UpdateAppealHearts(eContestantStatus[contestant].appeal, -eContestantStatus[contestant].repeatJam, contestant);
             eContestantStatus[contestant].appeal -= eContestantStatus[contestant].repeatJam;
             gTasks[taskId].tState = APPEALSTATE_WAIT_HEARTS_FROM_REPEAT;
         }
@@ -2356,8 +2355,7 @@ static void Task_DoAppeals(u8 taskId)
         }
         return;
     case APPEALSTATE_UPDATE_CROWD:
-        if (eContestExcitement.frozen &&
-            contestant != eContestExcitement.freezer)
+        if (eContestExcitement.frozen && contestant != eContestExcitement.freezer)
         {
             gTasks[taskId].tState = APPEALSTATE_PRINT_CROWD_WATCHES_MSG;
         }
@@ -3344,6 +3342,7 @@ static u8 CreateContestantSprite(u16 species, u32 otId, u32 personality)
     else
         gSprites[spriteId].affineAnims = gAffineAnims_BattleSpriteOpponentSide;
     StartSpriteAffineAnim(&gSprites[spriteId], BATTLER_AFFINE_NORMAL);
+
     return spriteId;
 }
 
@@ -3610,6 +3609,7 @@ static bool8 DrawStatusSymbol(u8 contestant)
         symbolOffset = GetStatusSymbolTileOffset(contestant, STAT_SYMBOL_X);
     else
         statused = FALSE;
+
     if (statused)
     {
         *(u16 *)(VRAM + 0xC028 + contestantOffset * 64) = symbolOffset;
@@ -4779,7 +4779,6 @@ static void StartStopFlashJudgeAttentionEye(u8 contestant)
         StopFlashJudgeAttentionEye(contestant);
 }
 
-
 static u8 CreateContestantBoxBlinkSprites(u8 contestant)
 {
     u8 y = gContestantTurnOrder[contestant] * 40 + 32;
@@ -4806,8 +4805,10 @@ static u8 CreateContestantBoxBlinkSprites(u8 contestant)
 
     gSprites[spriteId1].data[0] = spriteId2;
     gSprites[spriteId2].data[0] = spriteId1;
+
     gSprites[spriteId1].data[1] = contestant;
     gSprites[spriteId2].data[1] = contestant;
+
     return spriteId1;
 }
 
@@ -6123,6 +6124,7 @@ bool8 SaveContestWinner(u8 rank)
         captionId += NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_TOUGH;
         break;
     }
+
     if (rank != CONTEST_SAVE_FOR_ARTIST)
     {
         // Save winner in the saveblock
