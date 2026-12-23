@@ -2329,7 +2329,7 @@ static void CreateDisplayMonSprite(void)
         if (palSlot == 0xFF)
             break;
 
-        spriteId = CreateSprite(&template, 0x28, 0x30, 0);
+        spriteId = CreateSprite(&template, 40, 48, 0);
         if (spriteId == MAX_SPRITES)
             break;
 

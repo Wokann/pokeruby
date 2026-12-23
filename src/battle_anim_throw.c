@@ -2174,7 +2174,7 @@ static void SpriteCB_ShinyStars_Encircle(struct Sprite *sprite)
     sprite->x2 = Sin(sprite->sPhase, 24);
     sprite->y2 = Cos(sprite->sPhase, 24);
     sprite->sPhase += 12;
-    if (sprite->sPhase > 0xFF)
+    if (sprite->sPhase > 255)
     {
         gTasks[sprite->sTaskId].tNumStars--;
         FreeSpriteOamMatrix(sprite);

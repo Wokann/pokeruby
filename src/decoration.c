@@ -1808,7 +1808,7 @@ static void CopyTile(u8 *dest, u16 tile)
     mode = tile >> 10;
     if (tile != 0)
     {
-        tile &= 0x3ff;
+        tile &= 0x03FF;
     }
     for (i = 0; i < TILE_SIZE_4BPP; i++)
     {
@@ -1998,7 +1998,7 @@ static void ClearRearrangementNonSprites(void)
     {
         permission = gDecorations[sDecorationContext.items[sDecorRearrangementDataBuffer[i].idx]].permission;
         posX = sDecorationContext.pos[sDecorRearrangementDataBuffer[i].idx] >> 4;
-        posY = sDecorationContext.pos[sDecorRearrangementDataBuffer[i].idx] & 0xf;
+        posY = sDecorationContext.pos[sDecorRearrangementDataBuffer[i].idx] & 0x0F;
         if (permission != DECORPERM_SPRITE)
         {
             if (sDecorationContext.items[sDecorRearrangementDataBuffer[i].idx] == DECOR_SAND_ORNAMENT && MapGridGetMetatileIdAt(posX + MAP_OFFSET, posY + MAP_OFFSET) == METATILE_SecretBase_SandOrnament_BrokenBase)
@@ -2072,14 +2072,14 @@ static void SetUpPuttingAwayDecorationPlayerAvatar(void)
     Menu_EraseWindowRect(0, 0, 29, 19);
     sDecor_CameraSpriteObjectIdx1 = gSprites[gFieldCamera.spriteId].data[0];
     LoadPlayerSpritePalette();
-    gFieldCamera.spriteId = CreateSprite(&sPuttingAwayCursorSpriteTemplate, 0x78, 0x50, 0);
+    gFieldCamera.spriteId = CreateSprite(&sPuttingAwayCursorSpriteTemplate, 120, 80, 0);
     if (gSaveBlock2.playerGender == MALE)
     {
-        sDecor_CameraSpriteObjectIdx2 = CreateObjectGraphicsSprite(OBJ_EVENT_GFX_BRENDAN_DECORATING, SpriteCallbackDummy, 0x88, 0x48, 0);
+        sDecor_CameraSpriteObjectIdx2 = CreateObjectGraphicsSprite(OBJ_EVENT_GFX_BRENDAN_DECORATING, SpriteCallbackDummy, 136, 72, 0);
     }
     else
     {
-        sDecor_CameraSpriteObjectIdx2 = CreateObjectGraphicsSprite(OBJ_EVENT_GFX_MAY_DECORATING, SpriteCallbackDummy, 0x88, 0x48, 0);
+        sDecor_CameraSpriteObjectIdx2 = CreateObjectGraphicsSprite(OBJ_EVENT_GFX_MAY_DECORATING, SpriteCallbackDummy, 136, 72, 0);
     }
     gSprites[sDecor_CameraSpriteObjectIdx2].oam.priority = 1;
     DestroySprite(&gSprites[sDecor_CameraSpriteObjectIdx1]);
@@ -2125,8 +2125,8 @@ static void ContinuePuttingAwayDecorations(u8 taskId)
     gSprites[sDecor_CameraSpriteObjectIdx1].data[7] = 0;
     gSprites[sDecor_CameraSpriteObjectIdx1].invisible = FALSE;
     gSprites[sDecor_CameraSpriteObjectIdx1].callback = InitializeCameraSprite1;
-    gSprites[sDecor_CameraSpriteObjectIdx2].x = 0x88;
-    gSprites[sDecor_CameraSpriteObjectIdx2].y = 0x48;
+    gSprites[sDecor_CameraSpriteObjectIdx2].x = 136;
+    gSprites[sDecor_CameraSpriteObjectIdx2].y = 72;
     gTasks[taskId].tButton = 0;
     gTasks[taskId].func = Task_SelectLocation;
 }
@@ -2251,7 +2251,7 @@ static bool8 DecorationIsUnderCursor(u8 taskId, u8 idx, struct DecorRearrangemen
     x = gTasks[taskId].tCursorX - MAP_OFFSET;
     y = gTasks[taskId].tCursorY - MAP_OFFSET;
     xOff = sDecorationContext.pos[idx] >> 4;
-    yOff = sDecorationContext.pos[idx] & 0xf;
+    yOff = sDecorationContext.pos[idx] & 0x0F;
     if (sDecorationContext.items[idx] == DECOR_SAND_ORNAMENT && MapGridGetMetatileIdAt(xOff + MAP_OFFSET, yOff + MAP_OFFSET) == METATILE_SecretBase_SandOrnament_BrokenBase)
     {
         data->height--;
@@ -2356,7 +2356,7 @@ static void AttemptMarkDecorUnderCursorForRemoval(u8 taskId)
         if (sCurDecorSelectedInRearrangement != 0)
         {
             xOff = sDecorationContext.pos[sDecorRearrangementDataBuffer[0].idx] >> 4;
-            yOff = sDecorationContext.pos[sDecorRearrangementDataBuffer[0].idx] & 0xf;
+            yOff = sDecorationContext.pos[sDecorRearrangementDataBuffer[0].idx] & 0x0F;
             decorIdOrTop = yOff - sDecorRearrangementDataBuffer[0].height + 1;
             right = sDecorRearrangementDataBuffer[0].width + xOff - 1;
 

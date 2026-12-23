@@ -1032,7 +1032,7 @@ u8 CreateSafariPlayerHealthboxSprites(void)
 
     gSprites[healthboxLeftSpriteId].oam.shape = ST_OAM_SQUARE;
     gSprites[healthboxRightSpriteId].oam.shape = ST_OAM_SQUARE;
-    gSprites[healthboxRightSpriteId].oam.tileNum += 0x40;
+    gSprites[healthboxRightSpriteId].oam.tileNum += 64;
     gSprites[healthboxLeftSpriteId].oam.affineParam = healthboxRightSpriteId;
     gSprites[healthboxRightSpriteId].hOther_HealthBoxSpriteId = healthboxLeftSpriteId;
 
@@ -1565,7 +1565,7 @@ u8 CreatePartyStatusSummarySprites(u8 battler, const struct HpAndStatus *partyIn
     }
     else
     {
-        gSprites[summaryBarSpriteId].x += 0x60;
+        gSprites[summaryBarSpriteId].x += 96;
     }
     //_0804495A
     for (i = 0; i < PARTY_SIZE; i++)  //_08044970

@@ -1999,7 +1999,7 @@ static void ExitRoulette(u8 taskId)
         gSpecialVar_0x8004 = TRUE;
     else
         gSpecialVar_0x8004 = FALSE;
-    BeginHardwarePaletteFade(255, 0, 0, 16, 0);
+    BeginHardwarePaletteFade(0xFF, 0, 0, 16, 0);
     gTasks[taskId].func = Task_ExitRoulette;
 }
 
@@ -4664,7 +4664,7 @@ static void CreateShroomishSprite(struct Sprite *ball)
         gSprites[sRoulette->spriteIds[SPR_CLEAR_MON + i]].sMonShadowSpriteId = sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_2];
         gSprites[sRoulette->spriteIds[SPR_CLEAR_MON + i]].data[2]          = t;
         gSprites[sRoulette->spriteIds[SPR_CLEAR_MON + i]].data[3]          = (ball->data[7] * sRouletteTables[sRoulette->tableId].randDistanceHigh) +
-                                                                (sRouletteTables[sRoulette->tableId].randDistanceLow + 0xffff);
+                                                                (sRouletteTables[sRoulette->tableId].randDistanceLow + 0xFFFF);
     }
     gSprites[sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1]].coordOffsetEnabled = TRUE;
     sRoulette->ball = ball;
@@ -4719,7 +4719,7 @@ static void SetBallStuck(struct Sprite *sprite)
 
     // Determine which quadrant the ball got stuck in
     // Use either Shroomish or Taillow to clear the ball depending on where it's stuck
-    angle = (sRoulette->tableId * DEGREES_PER_SLOT + 33) + (0x1 - sRoulette->useTaillow) * 15;
+    angle = (sRoulette->tableId * DEGREES_PER_SLOT + 33) + (1 - sRoulette->useTaillow) * 15;
     for (i = 0; i < 4; i++)
     {
         if (angle < sprite->sBallAngle && sprite->sBallAngle <= angle + 90)

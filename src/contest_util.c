@@ -334,17 +334,17 @@ static void LoadContestResultsBgGfx(void)
         round2Points = GetNumRound2Points(i, TRUE);
         for (j = 0; j < 10; j++)
         {
-            tile1 = 0x60b2;
+            tile1 = 0x60B2;
             if (j < numStars)
                 tile1 = 0x60b4;
             if (j < ABS(round2Points))
             {
-                tile2 = 0x60a4;
+                tile2 = 0x60A4;
                 if (round2Points < 0)
                     tile2 = 0x60a6;
             }
             else
-                tile2 = 0x60a2;
+                tile2 = 0x60A2;
             ((u16 *)BG_VRAM)[i * 0x60 + j + 0x60b3] = tile1;
             ((u16 *)BG_VRAM)[i * 0x60 + j + 0x60d3] = tile2;
         }
@@ -505,7 +505,7 @@ static void Task_AnnouncePreliminaryResults(u8 taskId)
     }
     else if (gTasks[taskId].tState == 2)
     {
-        if (++gTasks[taskId].tTimer == 0x15)
+        if (++gTasks[taskId].tTimer == 21)
         {
             gTasks[taskId].tTimer = 0;
             gTasks[taskId].tState++;
@@ -548,7 +548,7 @@ static void Task_ShowPreliminaryResults(u8 taskId)
         }
         break;
     case 2:
-        StartTextBoxSlideOut(0x440);
+        StartTextBoxSlideOut(1088);
         gTasks[taskId].tState = 0;
         gTasks[taskId].tCounter = 0;
         gTasks[taskId].func = Task_AnnounceRound2Results;
@@ -594,7 +594,7 @@ static void Task_ShowRound2Results(u8 taskId)
         }
         break;
     case 2:
-        StartTextBoxSlideOut(0x440);
+        StartTextBoxSlideOut(1088);
         gTasks[taskId].tState = 0;
         gTasks[taskId].func = Task_AnnounceWinner;
         break;
@@ -712,11 +712,11 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
             u8 counter;
             gTasks[taskId].data[3] = 0;
             gTasks[taskId].tCounter += 2;
-            if (gTasks[taskId].tCounter > 0x20)
-                gTasks[taskId].tCounter = 0x20;
+            if (gTasks[taskId].tCounter > 32)
+                gTasks[taskId].tCounter = 32;
             counter = gTasks[taskId].tCounter;
             gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2 - counter, DISPLAY_HEIGHT / 2 + counter);
-            if (counter == 0x20)
+            if (counter == 32)
             {
                 gTasks[taskId].tState++;
             }
@@ -808,7 +808,7 @@ static void Task_TrySetContestInterviewData(u8 taskId)
     SaveContestWinner(CONTEST_SAVE_FOR_ARTIST);
     gCurContestWinnerIsForArtist = TRUE;
     gCurContestWinnerSaveIdx = GetContestWinnerSaveIdx(CONTEST_SAVE_FOR_ARTIST, FALSE);
-    BeginHardwarePaletteFade(0xff, 0, 0, 16, 0);
+    BeginHardwarePaletteFade(0xFF, 0, 0, 16, 0);
     gTasks[taskId].func = Task_EndShowContestResults;
 }
 
@@ -845,10 +845,10 @@ static void Task_SlideContestResultsBg(u8 taskId)
 {
     gBattle_BG3_X += 2;
     gBattle_BG3_Y++;
-    if (gBattle_BG3_X > 0xff)
-        gBattle_BG3_X -= 0xff;
-    if (gBattle_BG3_Y > 0xff)
-        gBattle_BG3_Y -= 0xff;
+    if (gBattle_BG3_X > 255)
+        gBattle_BG3_X -= 255;
+    if (gBattle_BG3_Y > 255)
+        gBattle_BG3_Y -= 255;
 }
 
 #define tDelay      data[0]
@@ -1735,12 +1735,12 @@ static void CalculateContestantsResultData(void)
 
         barLength = 22528 * eContestMonResults[i].relativePreliminaryPoints / 100;
         if ((barLength % 256) >= 128)
-            barLength += 256;
+            barLength += 0x100;
         eContestMonResults[i].barLengthPreliminary = barLength / 256;
 
         barLength = eContestMonResults[i].relativeRound2Points * 22528 / 100;
         if ((barLength % 256) >= 128)
-            barLength += 256;
+            barLength += 0x100;
         eContestMonResults[i].barLengthRound2 = barLength / 256;
 
         eContestMonResults[i].numStars = GetNumPreliminaryPoints(i, TRUE);

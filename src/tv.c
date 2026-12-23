@@ -409,8 +409,8 @@ u8 FindAnyTVShowOnTheAir(void)
 {
     u8 slot = GetRandomActiveShowIdx();
 
-    if (slot == 0xff)
-        return 0xff;
+    if (slot == 0xFF)
+        return 0xFF;
     if (gSaveBlock1.outbreakPokemonSpecies != SPECIES_NONE && gSaveBlock1.tvShows[slot].common.kind == TVSHOW_MASS_OUTBREAK)
         return FindFirstActiveTVShowThatIsNotAMassOutbreak();
 
@@ -434,7 +434,7 @@ void UpdateTVScreensOnMap(int width, int height)
         {
             SetTVMetatilesOnMap(width, height, METATILE_ID(Building, TV_On));
         }
-        else if (FlagGet(FLAG_SYS_TV_START) && (FindAnyTVShowOnTheAir() != 0xff || FindAnyPokeNewsOnTheAir() != 0xff || IsGabbyAndTyShowOnTheAir()))
+        else if (FlagGet(FLAG_SYS_TV_START) && (FindAnyTVShowOnTheAir() != 0xFF || FindAnyPokeNewsOnTheAir() != 0xFF || IsGabbyAndTyShowOnTheAir()))
         {
             FlagClear(FLAG_SYS_TV_WATCH);
             SetTVMetatilesOnMap(width, height, METATILE_ID(Building, TV_On));
@@ -477,7 +477,7 @@ static u8 FindFirstActiveTVShowThatIsNotAMassOutbreak(void)
         if (gSaveBlock1.tvShows[showIdx].common.kind != TVSHOW_OFF_AIR && gSaveBlock1.tvShows[showIdx].common.kind != TVSHOW_MASS_OUTBREAK && gSaveBlock1.tvShows[showIdx].common.active == TRUE)
             return showIdx;
     }
-    return 0xff;
+    return 0xFF;
 }
 
 u8 GetNextActiveShowIfMassOutbreak(void)
@@ -724,8 +724,8 @@ void TryPutPokemonTodayOnAir(void)
                     {
                         for (i = 0; i < POKEBALL_COUNT - 1; i++)
                             ballsUsed += gBattleResults.catchAttempts[i];
-                        if (ballsUsed > 0xff)
-                            ballsUsed = 0xff;
+                        if (ballsUsed > 255)
+                            ballsUsed = 255;
                         itemLastUsed = gLastUsedItem;
                     }
                     pokemonToday->nBallsUsed = ballsUsed;
@@ -770,8 +770,8 @@ static void TryPutPokemonTodayFailedOnTheAir(void)
     {
         for (i = 0, ballsUsed = 0; i < POKEBALL_COUNT - 1; i++)
             ballsUsed += gBattleResults.catchAttempts[i];
-        if (ballsUsed > 0xff)
-            ballsUsed = 0xff;
+        if (ballsUsed > 255)
+            ballsUsed = 255;
         if (ballsUsed > 2 && gBattleOutcome == B_OUTCOME_WON)
         {
             sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1.tvShows);
@@ -1144,7 +1144,7 @@ void RecordFishingAttemptForTV(bool8 caughtFish)
         sPokemonAnglerAttemptCounters &= 0xFF00;
         currentStreakCount = sPokemonAnglerAttemptCounters >> 8;
         if (currentStreakCount != 0xFF)
-            sPokemonAnglerAttemptCounters += 0x100;
+            sPokemonAnglerAttemptCounters += 0x0100;
     }
 }
 
@@ -1296,7 +1296,7 @@ void DoPokeNews(void)
 {
     u8 i;
     i = FindAnyPokeNewsOnTheAir();
-    if (i == 0xff)
+    if (i == 0xFF)
     {
         gSpecialVar_Result = FALSE;
         return;
@@ -1846,7 +1846,7 @@ static u8 GetRandomNameRaterStateFromName(struct TVShowNameRaterShow *show)
             i++;
         }
     }
-    return nameSum & 0x7;
+    return nameSum & 7;
 }
 
 

@@ -197,8 +197,8 @@ void Task_RecordMixing_Main(u8 taskId)
         PrepareExchangePacket();
         CreateRecordMixingLights();
         tState = 1;
-        tLinkTaskId = CreateTask(Task_MixingRecordsRecv, 0x50);
-        tSoundTaskId = CreateTask(Task_RecordMixing_SoundEffect, 0x51);
+        tLinkTaskId = CreateTask(Task_MixingRecordsRecv, 80);
+        tSoundTaskId = CreateTask(Task_RecordMixing_SoundEffect, 81);
         break;
     case 1: // wait for Task_MixingRecordsRecv
         if (!gTasks[tLinkTaskId].isActive)
@@ -552,7 +552,7 @@ static u8 CalculateDaycareMailRandSum(const u8 *src)
     int i;
     u8 sum = 0;
 
-    for (i = 0; i < 0x100; i++)
+    for (i = 0; i < 256; i++)
         sum += src[i];
     return sum;
 }

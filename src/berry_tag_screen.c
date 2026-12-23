@@ -152,7 +152,7 @@ static bool8 InitBerryTagScreen(void)
         gMain.state++;
         break;
     case 12:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
         gPaletteFade.bufferTransferDisabled = FALSE;
         SetMainCallback2(CB2_BerryTagScreen);
         return TRUE;
@@ -244,7 +244,7 @@ static void Task_CloseBerryTagScreen(u8 taskId)
 static void PrepareToCloseBerryTagScreen(u8 taskId)
 {
     PlaySE(SE_SELECT);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
     gTasks[taskId].func = Task_CloseBerryTagScreen;
 }
 

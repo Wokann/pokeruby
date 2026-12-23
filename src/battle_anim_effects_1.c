@@ -2736,7 +2736,7 @@ static void AnimTranslateLinearSingleSineWave_Step(struct Sprite *sprite)
     {
         sprite->invisible ^= 1;
         sprite->oam.affineParam++;
-        if (sprite->oam.affineParam == 0x1E)
+        if (sprite->oam.affineParam == 30)
             destroy = TRUE;
     }
 
@@ -2868,7 +2868,7 @@ void AnimTask_ShrinkTargetCopy(u8 taskId)
         PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_BLEND);
         gTasks[taskId].data[0] = cmd->xVelocity;
         gTasks[taskId].data[1] = cmd->duration;
-        gTasks[taskId].data[11] = 256;
+        gTasks[taskId].data[11] = 0x100;
         gTasks[taskId].func = AnimTask_DuplicateAndShrinkToPos_Step1;
     }
 }

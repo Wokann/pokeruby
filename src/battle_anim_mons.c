@@ -2178,7 +2178,7 @@ s16 GetBattlerSpriteCoordAttr(u8 battler, u8 attr)
     case BATTLER_COORD_ATTR_BOTTOM:
         return GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) + (GET_MON_COORDS_HEIGHT(coords->size) / 2);
     case BATTLER_COORD_ATTR_RAW_BOTTOM:
-        ret = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + 0x1f;
+        ret = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + 31;
         return ret - coords->y_offset;
     default:
         return 0;

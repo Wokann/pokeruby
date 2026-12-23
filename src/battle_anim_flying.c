@@ -1014,7 +1014,7 @@ void AnimTask_DrillPeckHitSplats(u8 task)
 
     gTasks[task].data[0] += 8;
 
-    if (gTasks[task].data[0] > 0xff)
+    if (gTasks[task].data[0] > 255)
     {
         DestroyAnimVisualTask(task);
     }

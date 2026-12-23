@@ -4622,19 +4622,19 @@ void SetSpritePosToMapCoords(s16 mapX, s16 mapY, s16 *destX, s16 *destY)
     dy = -gTotalCameraPixelOffsetY - gFieldCamera.curMovementOffsetY;
     if (gFieldCamera.curMovementOffsetX > 0)
     {
-        dx += 0x10;
+        dx += 16;
     }
     if (gFieldCamera.curMovementOffsetX < 0)
     {
-        dx -= 0x10;
+        dx -= 16;
     }
     if (gFieldCamera.curMovementOffsetY > 0)
     {
-        dy += 0x10;
+        dy += 16;
     }
     if (gFieldCamera.curMovementOffsetY < 0)
     {
-        dy -= 0x10;
+        dy -= 16;
     }
     *destX = ((mapX - gSaveBlock1.pos.x) << 4) + dx;
     *destY = ((mapY - gSaveBlock1.pos.y) << 4) + dy;

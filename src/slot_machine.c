@@ -3588,7 +3588,7 @@ static void CreateDigitalDisplayScene(u8 id)
     task = &gTasks[sSlotMachine->digDisplayTaskId];
     task->data[1] = id;
 
-    for (i = 0; sDigitalDisplayScenes[id][i].spriteTemplateId != 0xFF; i++)
+    for (i = 0; sDigitalDisplayScenes[id][i].spriteTemplateId != 255; i++)
     {
         u8 spriteId;
         spriteId = CreateStdDigitalDisplaySprite(
@@ -3804,7 +3804,7 @@ static void CreateReelTimeNumberSprites(void)
     s16 yOffset;
     for (i = 0, yOffset = 0; i < ARRAY_COUNT(sSlotMachine->reelTimeNumberSpriteIds); i++, yOffset += 20)
     {
-        u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeNumbers, 0x170, 0x00, 10);
+        u8 spriteId = CreateSprite(&sSpriteTemplate_ReelTimeNumbers, 368, 0, 10);
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->oam.priority = 1;
         sprite->coordOffsetEnabled = TRUE;

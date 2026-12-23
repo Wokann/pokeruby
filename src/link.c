@@ -382,7 +382,7 @@ static void TestBlockTransfer(u32 nothing, u32 is, u32 used)
             {
                 gLinkTestBlockChecksums[i] = LinkTestCalcBlockChecksum(&gBlockRecvBuffer[i], sBlockRecv[i].size);
                 ResetBlockReceivedFlag(i);
-                if (gLinkTestBlockChecksums[i] != 834)
+                if (gLinkTestBlockChecksums[i] != 0x0342)
                 {
                     sLinkTestDebugValuesEnabled = FALSE;
                     sDummyFlag = FALSE;
@@ -636,7 +636,7 @@ static void BuildSendCmd(u16 command)
         case LINKCMD_INIT_BLOCK:
             gSendCmd[0] = LINKCMD_INIT_BLOCK;
             gSendCmd[1] = sBlockSend.size;
-            gSendCmd[2] = sBlockSend.multiplayerId + 128;
+            gSendCmd[2] = sBlockSend.multiplayerId + 0x80;
             break;
         case LINKCMD_BLENDER_NO_PBLOCK_SPACE:
             gSendCmd[0] = LINKCMD_BLENDER_NO_PBLOCK_SPACE;

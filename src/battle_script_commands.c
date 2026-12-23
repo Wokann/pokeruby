@@ -4914,7 +4914,7 @@ static void Cmd_switchineffects(void)
 
             if (T2_READ_8(gBattlescriptCurrInstr + 1) == BS_FAINTED_LINK_MULTIPLE_1)
             {
-                u32 hitmarkerFaintBits = gHitMarker >> 0x1C;
+                u32 hitmarkerFaintBits = gHitMarker >> 28;
                 gBattlerFainted++;
                 while (TRUE)
                 {
@@ -9192,7 +9192,7 @@ static void Cmd_displaydexinfo(void)
             LZDecompressVram(gBattleEnvironmentTilemap_Building, BG_SCREEN_ADDR(26));
             LoadCompressedPalette(gBattleEnvironmentPalette_BattleTower, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
             REG_BG3CNT = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(26) | BGCNT_TXT512x256;
-            gBattle_BG3_X = 0x100;
+            gBattle_BG3_X = 256;
             BeginNormalPaletteFade(0xFFFC, 0, 16, 0, RGB_BLACK);
             gBattleCommunication[MULTIUSE_STATE]++;
         }

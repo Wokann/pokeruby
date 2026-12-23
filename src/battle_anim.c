@@ -389,8 +389,8 @@ static void Cmd_createsprite(void)
     if (argVar & ANIMSPRITE_IS_TARGET)
     {
         argVar ^= ANIMSPRITE_IS_TARGET;
-        if (argVar >= 0x40)
-            argVar -= 0x40;
+        if (argVar >= 64)
+            argVar -= 64;
         else
             argVar *= -1;
 
@@ -398,8 +398,8 @@ static void Cmd_createsprite(void)
     }
     else
     {
-        if (argVar >= 0x40)
-            argVar -= 0x40;
+        if (argVar >= 64)
+            argVar -= 64;
         else
             argVar *= -1;
 

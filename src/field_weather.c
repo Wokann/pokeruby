@@ -972,8 +972,8 @@ static void LoadDroughtWeatherPalette(u8 *palsIndex, u8 *palsOffset)
         }
         if (++(*palsIndex) == 7)
         {
-            *palsIndex = 32;
-            *palsOffset = 32;
+            *palsIndex = 0x20;
+            *palsOffset = 0x20;
         }
     }
 }
@@ -1022,7 +1022,7 @@ void DroughtStateRun(void)
             {
                 gWeatherPtr->droughtLastBrightnessStage = gWeatherPtr->droughtBrightnessStage;
                 gWeatherPtr->droughtState = 1;
-                gWeatherPtr->droughtTimer = 0x3C;
+                gWeatherPtr->droughtTimer = 60;
             }
         }
         break;

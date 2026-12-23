@@ -985,7 +985,7 @@ static void CB2_LoadBerryBlender(void)
         }
         break;
     case 2:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
         UpdateBlenderCenter();
         gBerryBlender->mainState++;
         break;
@@ -1005,7 +1005,7 @@ static void CB2_LoadBerryBlender(void)
         if (Menu_UpdateWindowText())
         {
             gBerryBlender->mainState++;
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
         }
         break;
     case 6:
@@ -1205,7 +1205,7 @@ static void CB2_StartBlenderLink(void)
         gBerryBlender->mainState++;
         break;
     case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
         gBerryBlender->mainState++;
         break;
     case 4:
@@ -1503,7 +1503,7 @@ static void CB2_StartBlenderLocal(void)
         gBerryBlender->mainState++;
         break;
     case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
         gBerryBlender->mainState++;
         gBerryBlender->framesToWait = 0;
         break;
@@ -2585,7 +2585,7 @@ static void CB2_CheckPlayAgainLink(void)
     case 9:
         if (IsLinkTaskFinished())
         {
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
             gBerryBlender->gameEndState++;
         }
         break;

@@ -3368,7 +3368,7 @@ static void AnimTask_HeartsBackground_Step(u8 taskId)
         }
         break;
     case 1:
-        if (++gTasks[taskId].data[11] == 0x8D)
+        if (++gTasks[taskId].data[11] == 141)
         {
             gTasks[taskId].data[11] = 16;
             gTasks[taskId].data[12]++;
@@ -3460,7 +3460,7 @@ static void AnimTask_ScaryFace_Step(u8 taskId)
         }
         break;
     case 1:
-        if (++gTasks[taskId].data[11] == 0x15)
+        if (++gTasks[taskId].data[11] == 21)
         {
             gTasks[taskId].data[11] = 14;
             gTasks[taskId].data[12]++;
@@ -3619,13 +3619,13 @@ static void AnimAngel(struct Sprite *sprite)
     if (sprite->data[0] <= 0x4F)
         sprite->y2 = (sprite->data[0] / 2) + (Cos(angle, 0x50) >> 8);
 
-    if (sprite->data[0] > 0x5A)
+    if (sprite->data[0] > 90)
     {
         sprite->data[2]++;
         sprite->x2 -= sprite->data[2] / 2;
     }
 
-    if (sprite->data[0] > 0x64)
+    if (sprite->data[0] > 100)
         DestroyAnimSprite(sprite);
 }
 
