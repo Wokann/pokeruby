@@ -2358,14 +2358,19 @@ static void UpdateWheelPosition(void)
 
 s16 MathUtil_Mul16(s16 x, s16 y)
 {
-    s32 result = x * y;
-    result /= 0x100;
+    s32 result;
+
+    result = x;
+    result *= y;
+    result /= 256;
     return result;
 }
 
 s16 MathUtil_Inv16(s16 y)
 {
-    s32 x = 0x10000;
+    s32 x;
+
+    x = 0x10000;
     return x / y;
 }
 

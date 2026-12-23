@@ -1762,16 +1762,16 @@ bool8 IsStarterInParty(void)
 bool8 CheckFreePokemonStorageSpace(void)
 {
     u16 i, j;
+
     for (i = 0; i < TOTAL_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {
             if (GetBoxMonData(&gPokemonStorage.boxes[i][j], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
-            {
                 return TRUE;
-            }
         }
     }
+
     return FALSE;
 }
 

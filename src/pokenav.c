@@ -4026,7 +4026,8 @@ bool8 ConditionMenu_UpdateMonEnter(void)
 {
     bool8 graphUpdating = ConditionGraph_TryUpdate();
     bool8 monUpdating = MoveConditionMonOnscreen();
-    return graphUpdating || monUpdating;
+
+    return (graphUpdating || monUpdating);
 }
 
 void DoConditionGraphExitTransition(void)
@@ -4039,7 +4040,8 @@ bool8 ConditionMenu_UpdateMonExit(void)
 {
     bool8 graphUpdating = ConditionGraph_TryUpdate();
     bool8 monUpdating = MoveConditionMonOffscreen();
-    return graphUpdating || monUpdating;
+
+    return (graphUpdating || monUpdating);
 }
 
 void UpdateSelection(bool8 moveUp)

@@ -100,7 +100,6 @@ void SetMysteryEventScriptStatus(u32 status)
 static u32 CalcByteArraySum(const u8 *data, u32 length)
 {
     u32 sum, i;
-
     for (sum = 0, i = 0; i < length; i++)
         sum += data[i];
     return sum;
