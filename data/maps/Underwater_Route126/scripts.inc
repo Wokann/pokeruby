@@ -1,2 +1,3 @@
-Underwater_Route126_MapScripts:: @ 8152638
+Underwater_Route126_MapScripts::
 	.byte 0
+
