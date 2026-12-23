@@ -2800,7 +2800,6 @@ const struct Item gItems[] =
     },
 
 // Mail
-
     [ITEM_ORANGE_MAIL] =
     {
         .name = LANGUAGE_STRING(
