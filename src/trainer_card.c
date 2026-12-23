@@ -805,6 +805,9 @@ static bool8 Task_BeginCardFlip(struct Task *task)
     return FALSE;
 }
 
+// Note: Cannot be DISPLAY_HEIGHT / 2, or cardHeight will be 0
+#define CARD_FLIP_Y ((DISPLAY_HEIGHT / 2) - 1)
+
 static bool8 Task_AnimateCardFlipDown(struct Task *task)
 {
     u32 cardHeight, offsetStep, stepDelta, cardTop, offset, bottomOffset, cardBottom, bgVOffset;
@@ -812,9 +815,8 @@ static bool8 Task_AnimateCardFlipDown(struct Task *task)
 
     sData->allowDMACopy = FALSE;
     task->tCardTop += 3;
-    // Note: Cannot be DISPLAY_HEIGHT / 2, or cardHeight will be 0
-    if (task->tCardTop > 79)
-        task->tCardTop = 79;
+    if (task->tCardTop > CARD_FLIP_Y)
+        task->tCardTop = CARD_FLIP_Y;
 
     cardTop = task->tCardTop;
     cardBottom = DISPLAY_HEIGHT - cardTop;
