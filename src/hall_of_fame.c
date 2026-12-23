@@ -730,19 +730,20 @@ static void Task_Hof_DisplayPlayer(u8 taskId)
 static void Task_Hof_WaitAndPrintPlayerInfo(u8 taskId)
 {
     if (gTasks[taskId].tFrameCount != 0)
+    {
         gTasks[taskId].tFrameCount--;
+    }
+    else if (gSprites[gTasks[taskId].tPlayerSpriteID].x != 160)
+    {
+        gSprites[gTasks[taskId].tPlayerSpriteID].x++;
+    }
     else
     {
-        if (gSprites[gTasks[taskId].tPlayerSpriteID].x != 160)
-            gSprites[gTasks[taskId].tPlayerSpriteID].x++;
-        else
-        {
-            Menu_DrawStdWindowFrame(1, 2, 15, 9);
-            HallOfFame_PrintPlayerInfo(1, 2);
-            Menu_DrawStdWindowFrame(2, 14, 27, 19);
-            Menu_PrintText(gText_LeagueChamp, 4, 15);
-            gTasks[taskId].func = Task_Hof_ExitOnKeyPressed;
-        }
+        Menu_DrawStdWindowFrame(1, 2, 15, 9);
+        HallOfFame_PrintPlayerInfo(1, 2);
+        Menu_DrawStdWindowFrame(2, 14, 27, 19);
+        Menu_PrintText(gText_LeagueChamp, 4, 15);
+        gTasks[taskId].func = Task_Hof_ExitOnKeyPressed;
     }
 }
 
