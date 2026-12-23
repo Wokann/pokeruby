@@ -584,14 +584,17 @@ void Debug_InitFirstStorageBoxMon(void)
 
 static void LoadChooseBoxMenuGfx(struct ChooseBoxMenu *menu, u16 tileTag, u16 palTag, u8 subpriority)
 {
-    struct SpritePalette palette = {
+    struct SpritePalette palette =
+    {
         sChooseBoxMenu_Pal, palTag
     };
-    struct SpriteSheet sheets[] = {
+    struct SpriteSheet sheets[] =
+    {
         {sChooseBoxMenuCenter_Gfx, sizeof(sChooseBoxMenuCenter_Gfx), tileTag},
         {sChooseBoxMenuSides_Gfx,  sizeof(sChooseBoxMenuSides_Gfx), tileTag + 1},
         {}
     };
+
     // The popup has its own palette tag, separate from the hand cursor.
     LoadSpritePalette(&palette);
     LoadSpriteSheets(sheets);

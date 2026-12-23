@@ -1261,21 +1261,25 @@ static void InitBoxTitle(u8 boxId)
     struct SpriteSheet spriteSheet = {gPokemonStorageSystemPtr->boxTitleTiles, 16 * TILE_SIZE_4BPP, GFXTAG_BOX_TITLE};
     struct SpritePalette palettes[] = {
         {gPokemonStorageSystemPtr->boxTitlePal, PALTAG_BOX_TITLE},
-        {gPokemonStorageSystemPtr->boxTitlePal, (PALTAG_BOX_TITLE + 1)},
+        {gPokemonStorageSystemPtr->boxTitlePal, PALTAG_BOX_TITLE_ALT},
         {}
     };
 
     u16 wallpaperId = gPokemonStorage.boxWallpapers[boxId];
-    gPokemonStorageSystemPtr->boxTitlePal[14] = sBoxTitleColors[wallpaperId][0];
-    gPokemonStorageSystemPtr->boxTitlePal[15] = sBoxTitleColors[wallpaperId][1];
+
+    gPokemonStorageSystemPtr->boxTitlePal[14] = sBoxTitleColors[wallpaperId][0]; // Shadow color
+    gPokemonStorageSystemPtr->boxTitlePal[15] = sBoxTitleColors[wallpaperId][1]; // Text Color
     LoadSpritePalettes(palettes);
     gPokemonStorageSystemPtr->wallpaperPalBits = 0x3f0;
+
     tagIndex = IndexOfSpritePaletteTag(PALTAG_BOX_TITLE);
     gPokemonStorageSystemPtr->boxTitlePalOffset = OBJ_PLTT_ID(tagIndex) + 14;
     gPokemonStorageSystemPtr->wallpaperPalBits |= 0x10000 << tagIndex;
-    tagIndex = IndexOfSpritePaletteTag((PALTAG_BOX_TITLE + 1));
+
+    tagIndex = IndexOfSpritePaletteTag(PALTAG_BOX_TITLE_ALT);
     gPokemonStorageSystemPtr->boxTitleAltPalOffset = OBJ_PLTT_ID(tagIndex) + 14;
     gPokemonStorageSystemPtr->wallpaperPalBits |= 0x10000 << tagIndex;
+
     DrawTextWindowAndBufferTiles(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
     LoadSpriteSheet(&spriteSheet);
     x = GetBoxTitleBaseX(GetStringWidthInMenuWindow(gPokemonStorage.boxNames[boxId]));
@@ -1317,7 +1321,7 @@ static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
         spriteSheet.tag = GFXTAG_BOX_TITLE_ALT;
         palOffset = gPokemonStorageSystemPtr->boxTitlePalOffset;
         template.tileTag = GFXTAG_BOX_TITLE_ALT;
-        template.paletteTag = (PALTAG_BOX_TITLE + 1);
+        template.paletteTag = PALTAG_BOX_TITLE_ALT;
     }
     DrawTextWindowAndBufferTiles(gPokemonStorageSystemPtr->boxTitleTiles, gPokemonStorage.boxNames[boxId]);
     LoadSpriteSheet(&spriteSheet);
