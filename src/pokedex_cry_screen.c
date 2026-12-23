@@ -267,8 +267,8 @@ bool8 LoadCryWaveformWindow(struct CryScreenWindow *window, u8 bgId)
         gDexCryScreenState++;
         break;
     case 1:
-        screenBase = window->screenBase * 0x800;
-        tileNum = (window->paletteNo << 12) + ((window->charBase >> 5) & 0x1FF);
+        screenBase = window->screenBase * BG_SCREEN_SIZE;
+        tileNum = (window->paletteNo << 12) + ((window->charBase / TILE_SIZE_4BPP) & 0x1FF);
         for (i = 0; i < WAVEFORM_WINDOW_HEIGHT / TILE_HEIGHT; i++)
         {
             for (j = 0; j < 32; j++)
@@ -518,7 +518,7 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 unused)
 
         vram = BG_SCREEN_ADDR(window->screenBase);
 
-        baseTile = (window->charBase >> 5) & 0x1FF;
+        baseTile = (window->charBase / TILE_SIZE_4BPP) & 0x1FF;
 
         for (row = 0; row < 8; row++)
         {
