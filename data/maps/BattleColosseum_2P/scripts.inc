@@ -1,2 +1,3 @@
-BattleColosseum_2P_MapScripts:: @ 815F57C
+BattleColosseum_2P_MapScripts::
 	.byte 0
+
