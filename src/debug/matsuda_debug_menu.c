@@ -354,8 +354,10 @@ const u8 gMatsudaDebugContestMoveCoords[MAX_MON_MOVES][2] =
 const u8 gMatsudaDebugContestCursorXCoords[] = {0x08, 0x80, 0x08, 0x80, 0x10, 0x10, 0x30, 0xA8, 0x30, 0xA8, 0x30, 0xA8, 0x08, 0x80, 0x08, 0x80, 0x10, 0x88};
 const u8 gMatsudaDebugContestCursorYCoords[] = {0x08, 0x18, 0x28, 0x38, 0x48, 0x58, 0x78, 0x88, 0x98};
 
-const struct SpriteSheet gMatsudaDebugContestCursorSpriteSheet[] = {gMatsudaDebugContestCursor_Gfx, TILE_SIZE_4BPP, 0x4B0};
-const struct SpritePalette gMatsudaDebugContestCursorSpritePalette[] = {gMatsudaDebugContestCursor_Pal, 0x4B0};
+#define TAG_CONTEST_CURSOR 1200
+
+const struct SpriteSheet gMatsudaDebugContestCursorSpriteSheet[] = {gMatsudaDebugContestCursor_Gfx, TILE_SIZE_4BPP, TAG_CONTEST_CURSOR};
+const struct SpritePalette gMatsudaDebugContestCursorSpritePalette[] = {gMatsudaDebugContestCursor_Pal, TAG_CONTEST_CURSOR};
 
 const struct OamData gMatsudaDebugContestCursorOamData =
     {
@@ -376,8 +378,8 @@ const struct OamData gMatsudaDebugContestCursorOamData =
 
 const struct SpriteTemplate gMatsudaDebugContestCursorSpriteTemplate =
     {
-        .tileTag = 1200,
-        .paletteTag = 1200,
+        .tileTag = TAG_CONTEST_CURSOR,
+        .paletteTag = TAG_CONTEST_CURSOR,
         .oam = &gMatsudaDebugContestCursorOamData,
         .anims = gDummySpriteAnimTable,
         .images = NULL,
