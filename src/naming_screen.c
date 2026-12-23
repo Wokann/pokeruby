@@ -387,7 +387,7 @@ static void NamingScreen_InitDisplayMode(void)
 
 static void NamingScreen_ClearVram(void)
 {
-    DmaFillLarge16(3, 0, (void *)VRAM, BG_VRAM_SIZE, 0x1000);
+    DmaClearLarge16(3, (void *)VRAM, BG_VRAM_SIZE, 0x1000);
 }
 
 static void NamingScreen_ClearOam(void)
