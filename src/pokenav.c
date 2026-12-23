@@ -50,12 +50,6 @@ static void UpdateConditionGraphMenuWindows(u16 bufferIndex);
 #define RIBBONS_PER_ROW 9
 #define GIFT_RIBBON_ROW (1 + (FIRST_GIFT_RIBBON / RIBBONS_PER_ROW)) // Gift ribbons start on a new row after the normal ribbons.
 
-enum {
-    RIBBONANIM_NORMAL,
-    RIBBONANIM_ZOOM_IN,
-    RIBBONANIM_ZOOM_OUT,
-};
-
 #define SHIFT_RIGHT_ADJUSTED(n, s) (((n) >> (s)) + (((n) >> ((s) - 1)) & 1))
 
 // Static RAM declarations

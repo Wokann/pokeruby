@@ -320,6 +320,12 @@ struct PokenavState
     /*0x131E4*/ u8 spriteGfxScratchBuffer[0x1000];
 };
 
+enum {
+    RIBBONANIM_NORMAL,
+    RIBBONANIM_ZOOM_IN,
+    RIBBONANIM_ZOOM_OUT,
+};
+
 enum
 {
     GFXTAG_OPTIONS,

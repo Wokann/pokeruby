@@ -646,7 +646,7 @@ static const struct OamData sOam_ConditionMonPic =
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
-    .affineParam = 0,
+    .affineParam = 0
 };
 
 const struct SpriteSheet gSpriteSheet_ConditionMonPic = {NULL, MON_PIC_SIZE, GFXTAG_CONDITION_MON};
@@ -761,25 +761,25 @@ static const struct OamData sOam_ConditionSelectionIcon =
     .tileNum = 0,
     .priority = 2,
     .paletteNum = 0,
-    .affineParam = 0,
+    .affineParam = 0
 };
 
 static const union AnimCmd sAnim_ConditionSelectionIcon_Selected[] =
 {
     ANIMCMD_FRAME(0, 5),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
 
 static const union AnimCmd sAnim_ConditionSelectionIcon_Unselected[] =
 {
     ANIMCMD_FRAME(4, 5),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
 
 static const union AnimCmd *const sAnims_ConditionSelectionIcon[] =
 {
-    sAnim_ConditionSelectionIcon_Selected,
-    sAnim_ConditionSelectionIcon_Unselected,
+    [CONDITION_ICON_SELECTED] = sAnim_ConditionSelectionIcon_Selected,
+    [CONDITION_ICON_UNSELECTED] = sAnim_ConditionSelectionIcon_Unselected
 };
 
 const struct SpriteSheet gSpriteSheets_ConditionSelectionIcon[] =
@@ -882,29 +882,29 @@ static const struct OamData sOamData_RibbonIconBig =
 
 static const union AffineAnimCmd sAffineAnim_RibbonIconBig_Normal[] =
 {
-    AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
-    AFFINEANIMCMD_END,
+    AFFINEANIMCMD_FRAME(128, 128, 0, 0),
+    AFFINEANIMCMD_END
 };
 
 static const union AffineAnimCmd sAffineAnim_RibbonIconBig_ZoomIn[] =
 {
-    AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
-    AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 4),
-    AFFINEANIMCMD_END,
+    AFFINEANIMCMD_FRAME(128, 128, 0, 0),
+    AFFINEANIMCMD_FRAME(32, 32, 0, 4),
+    AFFINEANIMCMD_END
 };
 
 static const union AffineAnimCmd sAffineAnim_RibbonIconBig_ZoomOut[] =
 {
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0xFFE0, 0xFFE0, 0, 4),
-    AFFINEANIMCMD_END,
+    AFFINEANIMCMD_FRAME(256, 256, 0, 0),
+    AFFINEANIMCMD_FRAME(-32, -32, 0, 4),
+    AFFINEANIMCMD_END
 };
 
 static const union AffineAnimCmd *const sAffineAnims_RibbonIconBig[] =
 {
-    sAffineAnim_RibbonIconBig_Normal,
-    sAffineAnim_RibbonIconBig_ZoomIn,
-    sAffineAnim_RibbonIconBig_ZoomOut,
+    [RIBBONANIM_NORMAL]   = sAffineAnim_RibbonIconBig_Normal,
+    [RIBBONANIM_ZOOM_IN]  = sAffineAnim_RibbonIconBig_ZoomIn,
+    [RIBBONANIM_ZOOM_OUT] = sAffineAnim_RibbonIconBig_ZoomOut
 };
 
 const struct SpriteTemplate gSpriteTemplate_RibbonIconBig =
@@ -923,16 +923,16 @@ const struct SpritePalette gSpritePalette_ConditionSparkle = {sPokenavSparkle_Pa
 
 const s16 gConditionSparkleCoords[MAX_CONDITION_SPARKLES][2] =
 {
-    { 0 , -35},
-    { 20, -28},
-    { 33, -10},
-    { 33,  10},
-    { 20,  28},
-    { 0 ,  35},
-    {-20,  28},
-    {-33,  10},
-    {-33, -10},
-    {-20, -28},
+    {  0,  -35},
+    { 20,  -28},
+    { 33,  -10},
+    { 33,   10},
+    { 20,   28},
+    {  0,   35},
+    {-20,   28},
+    {-33,   10},
+    {-33,  -10},
+    {-20,  -28},
 };
 
 static const struct OamData sOam_ConditionSparkle =
@@ -961,17 +961,17 @@ static const union AnimCmd sAnim_ConditionSparkle[] =
     ANIMCMD_FRAME(16, 5),
     ANIMCMD_FRAME(20, 5),
     ANIMCMD_FRAME(24, 5),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
 
-// sparkles around pokemon on condition page of pokenav
+// Sparkles around the Pokémon on the condition screen.
 static const union AnimCmd *const sAnims_ConditionSparkle[] =
 {
-    &sAnim_ConditionSparkle[0],
+    &sAnim_ConditionSparkle[0], // Only this entry is used
     &sAnim_ConditionSparkle[2],
     &sAnim_ConditionSparkle[4],
     &sAnim_ConditionSparkle[6],
-    &sAnim_ConditionSparkle[8],
+    &sAnim_ConditionSparkle[8], // This and the following entries point past the last command.
     &sAnim_ConditionSparkle[10],
     &sAnim_ConditionSparkle[12],
 };
@@ -999,12 +999,12 @@ static const union AnimCmd sSpinningPokenavAnims[] =
     ANIMCMD_FRAME(80, 12),
     ANIMCMD_FRAME(96, 12),
     ANIMCMD_FRAME(112, 12),
-    ANIMCMD_JUMP(0),
+    ANIMCMD_JUMP(0)
 };
 
 static const union AnimCmd *const sSpinningPokenavAnimTable[] =
 {
-    sSpinningPokenavAnims,
+    sSpinningPokenavAnims
 };
 
 static const struct OamData sSpinningPokenavSpriteOam =
@@ -1066,23 +1066,23 @@ const struct SpriteTemplate gSpriteTemplate_TrainerEyesName =
 };
 
 const u8 gConditionToLineLength[MAX_CONDITION + 1] =
-{   
-    4,   5,  6,  7,  8,  9,  9, 10, 10, 11, 11, 12, 12, 13, 13, 13, 
-    13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 17, 
-    17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 
-    19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 
-    21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 
-    23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 
-    24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 
-    26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 
-    27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 
-    28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 
-    29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 
-    30, 30, 30, 30, 30, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 
-    31, 31, 31, 31, 31, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 
-    32, 32, 32, 32, 32, 32, 32, 32, 33, 33, 33, 33, 33, 33, 33, 33, 
-    33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 34, 34, 34, 34, 34, 
-    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 35,
+{
+     4,  5,  6,  7,  8,  9,  9, 10, 10, 11, 11, 12, 12, 13, 13, 13,
+    13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 17,
+    17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19,
+    19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21,
+    21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23,
+    23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24,
+    24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26,
+    26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27,
+    27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28,
+    28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+    29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+    30, 30, 30, 30, 30, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+    31, 31, 31, 31, 31, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
+    32, 32, 32, 32, 32, 32, 32, 32, 33, 33, 33, 33, 33, 33, 33, 33,
+    33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 34, 34, 34, 34, 34,
+    34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 35
 };
 
 const struct ScanlineEffectParams gConditionGraphScanline =
