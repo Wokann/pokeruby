@@ -1,34 +1,34 @@
-Route110_MapScripts:: @ 814F900
+Route110_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route110_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route110_OnFrame
 	.byte 0
 
-Route110_OnResume:: @ 814F910
+Route110_OnResume:
 	special UpdateCyclingRoadState
 	end
 
-Route110_OnTransition:: @ 814F914
+Route110_OnTransition:
 	call Common_EventScript_SetupEvilTeamGfxIds
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
 	end
 
-Route110_EventScript_SaveCyclingMusic:: @ 814F92F
+Route110_EventScript_SaveCyclingMusic::
 	savebgm MUS_CYCLING
 	return
 
-Route110_OnFrame:: @ 814F933
+Route110_OnFrame:
 	map_script_2 VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_BeginCylcingRoadChallenge
 	.2byte 0
 
-Route110_EventScript_BeginCylcingRoadChallenge:: @ 814F93D
+Route110_EventScript_BeginCylcingRoadChallenge::
 	special Special_BeginCyclingRoadChallenge
 	setvar VAR_CYCLING_CHALLENGE_STATE, 2
 	return
 
-Route110_EventScript_EvilTeamGrunt1:: @ 814F946
+Route110_EventScript_EvilTeamGrunt1::
 	lock
 	faceplayer
 	msgbox Route110_Text_WeCantTalkAboutEvilTeamActivities, MSGBOX_DEFAULT
@@ -36,7 +36,7 @@ Route110_EventScript_EvilTeamGrunt1:: @ 814F946
 	release
 	end
 
-Route110_EventScript_EvilTeamGrunt2:: @ 814F95C
+Route110_EventScript_EvilTeamGrunt2::
 	lock
 	faceplayer
 	msgbox Route110_Text_KickUpARuckus, MSGBOX_DEFAULT
@@ -44,7 +44,7 @@ Route110_EventScript_EvilTeamGrunt2:: @ 814F95C
 	release
 	end
 
-Route110_EventScript_EvilTeamGrunt3:: @ 814F972
+Route110_EventScript_EvilTeamGrunt3::
 	lock
 	faceplayer
 	msgbox Route110_Text_MyFirstJobInEvilTeam, MSGBOX_DEFAULT
@@ -52,7 +52,7 @@ Route110_EventScript_EvilTeamGrunt3:: @ 814F972
 	release
 	end
 
-Route110_EventScript_EvilTeamGrunt4:: @ 814F988
+Route110_EventScript_EvilTeamGrunt4::
 	lock
 	faceplayer
 	msgbox Route110_Text_EvilTeamActionsBringSmiles, MSGBOX_DEFAULT
@@ -60,71 +60,71 @@ Route110_EventScript_EvilTeamGrunt4:: @ 814F988
 	release
 	end
 
-Route110_EventScript_Boy1:: @ 814F99E
+Route110_EventScript_Boy1::
 	msgbox Route110_Text_RideBikeAtFullSpeed, MSGBOX_NPC
 	end
 
-Route110_EventScript_CyclingGirl1:: @ 814F9A7
+Route110_EventScript_CyclingGirl1::
 	msgbox Route110_Text_HairStreamsBehindMe, MSGBOX_NPC
 	end
 
-Route110_EventScript_CyclingGuy1:: @ 814F9B0
+Route110_EventScript_CyclingGuy1::
 	msgbox Route110_Text_YouGotBikeFromRydel, MSGBOX_NPC
 	end
 
-Route110_EventScript_OldMan:: @ 814F9B9
+Route110_EventScript_OldMan::
 	msgbox Route110_Text_TwoRoads, MSGBOX_NPC
 	end
 
-Route110_EventScript_OldWoman:: @ 814F9C2
+Route110_EventScript_OldWoman::
 	msgbox Route110_Text_WalkOnTheLowRoad, MSGBOX_NPC
 	end
 
-Route110_EventScript_CyclingGuy2:: @ 814F9CB
+Route110_EventScript_CyclingGuy2::
 	msgbox Route110_Text_BikeTechniques, MSGBOX_NPC
 	end
 
-Route110_EventScript_Boy2:: @ 814F9D4
+Route110_EventScript_Boy2::
 	msgbox Route110_Text_WhichShouldIChoose, MSGBOX_NPC
 	end
 
-Route110_EventScript_SlateportCitySign:: @ 814F9DD
+Route110_EventScript_SlateportCitySign::
 	msgbox Route110_Text_SlateportCitySign, MSGBOX_SIGN
 	end
 
-Route110_EventScript_CyclingRoadSign:: @ 814F9E6
+Route110_EventScript_CyclingRoadSign::
 	msgbox Route110_Text_CyclingRoadSign, MSGBOX_SIGN
 	end
 
-Route110_EventScript_VandalizedSign:: @ 814F9EF
+Route110_EventScript_VandalizedSign::
 	msgbox Route110_Text_EvilTeamRules, MSGBOX_SIGN
 	end
 
-Route110_EventScript_Route103Sign:: @ 814F9F8
+Route110_EventScript_Route103Sign::
 	msgbox Route110_Text_Route103Sign, MSGBOX_SIGN
 	end
 
-Route110_EventScript_SeasideParkingSign:: @ 814FA01
+Route110_EventScript_SeasideParkingSign::
 	msgbox Route110_Text_SeasideParkingSign, MSGBOX_SIGN
 	end
 
-Route110_EventScript_MauvilleCitySign:: @ 814FA0A
+Route110_EventScript_MauvilleCitySign::
 	msgbox Route110_Text_MauvilleCitySign, MSGBOX_SIGN
 	end
 
-Route110_EventScript_TrainerTipsPrlzSleep:: @ 814FA13
+Route110_EventScript_TrainerTipsPrlzSleep::
 	msgbox Route110_Text_TrainerTipsPrlzSleep, MSGBOX_SIGN
 	end
 
-Route110_EventScript_TrainerTipsRegisterItems:: @ 814FA1C
+Route110_EventScript_TrainerTipsRegisterItems::
 	msgbox Route110_Text_TrainerTipsRegisterItems, MSGBOX_SIGN
 	end
 
-Route110_EventScript_TrickHouseSign:: @ 814FA25
+Route110_EventScript_TrickHouseSign::
 	msgbox Route110_Text_TrickHouseSign, MSGBOX_SIGN
 	end
 
-Route110_EventScript_CyclingRoadResultsSign:: @ 814FA2E
+Route110_EventScript_CyclingRoadResultsSign::
 	lockall
 	specialvar VAR_RESULT, GetRecordedCyclingRoadResults
 	goto_if_eq VAR_RESULT, FALSE, Route110_EventScript_NoRecordSet
@@ -132,12 +132,12 @@ Route110_EventScript_CyclingRoadResultsSign:: @ 814FA2E
 	releaseall
 	end
 
-Route110_EventScript_NoRecordSet:: @ 814FA49
+Route110_EventScript_NoRecordSet::
 	msgbox Route110_Text_ThereIsNoRecord, MSGBOX_DEFAULT
 	releaseall
 	end
 
-Route110_EventScript_ChallengeGuy:: @ 814FA53
+Route110_EventScript_ChallengeGuy::
 	lock
 	faceplayer
 	specialvar VAR_RESULT, GetPlayerAvatarBike
@@ -147,107 +147,107 @@ Route110_EventScript_ChallengeGuy:: @ 814FA53
 	release
 	end
 
-Route110_EventScript_PlayerNotRidingBike:: @ 814FA7A
+Route110_EventScript_PlayerNotRidingBike::
 	msgbox Route110_Text_RatedForNumberOfCollisions, MSGBOX_DEFAULT
 	release
 	end
 
-Route110_EventScript_PlayerRidingAcroBike:: @ 814FA84
+Route110_EventScript_PlayerRidingAcroBike::
 	msgbox Route110_Text_AcroBikesDoNotQualify, MSGBOX_DEFAULT
 	release
 	end
 
-Route110_EventScript_Edward:: @ 814FA8E
+Route110_EventScript_Edward::
 	trainerbattle_single TRAINER_EDWARD, Route110_Text_EdwardIntro, Route110_Text_EdwardDefeated
 	msgbox Route110_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Jaclyn:: @ 814FAA5
+Route110_EventScript_Jaclyn::
 	trainerbattle_single TRAINER_JACLYN, Route110_Text_JaclynIntro, Route110_Text_JaclynDefeated
 	msgbox Route110_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Edwin:: @ 814FABC
+Route110_EventScript_Edwin::
 	trainerbattle_single TRAINER_EDWIN_1, Route110_Text_EdwinIntro, Route110_Text_EdwinDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_EdwinRematch
 	msgbox Route110_Text_EdwinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_EdwinRematch:: @ 814FAE3
+Route110_EventScript_EdwinRematch::
 	trainerbattle_rematch TRAINER_EDWIN_1, Route110_Text_EdwinRematchIntro, Route110_Text_EdwinRematchDefeated
 	msgbox Route110_Text_EdwinRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Dale:: @ 814FAFA
+Route110_EventScript_Dale::
 	trainerbattle_single TRAINER_DALE, Route110_Text_DaleIntro, Route110_Text_DaleDefeated
 	msgbox Route110_Text_DalePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Jacob:: @ 814FB11
+Route110_EventScript_Jacob::
 	trainerbattle_single TRAINER_JACOB, Route110_Text_JacobIntro, Route110_Text_JacobDefeated
 	msgbox Route110_Text_JacobPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Anthony:: @ 814FB28
+Route110_EventScript_Anthony::
 	trainerbattle_single TRAINER_ANTHONY, Route110_Text_AnthonyIntro, Route110_Text_AnthonyDefeated
 	msgbox Route110_Text_AnthonyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Benjamin:: @ 814FB3F
+Route110_EventScript_Benjamin::
 	trainerbattle_single TRAINER_BENJAMIN_1, Route110_Text_BenjaminIntro, Route110_Text_BenjaminDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_BenjaminRematch
 	msgbox Route110_Text_BenjaminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_BenjaminRematch:: @ 814FB66
+Route110_EventScript_BenjaminRematch::
 	trainerbattle_rematch TRAINER_BENJAMIN_1, Route110_Text_BenjaminRematchIntro, Route110_Text_BenjaminRematchDefeated
 	msgbox Route110_Text_BenjaminRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Jasmine:: @ 814FB7D
+Route110_EventScript_Jasmine::
 	trainerbattle_single TRAINER_JASMINE, Route110_Text_JasmineIntro, Route110_Text_JasmineDefeated
 	msgbox Route110_Text_JasminePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Abigail:: @ 814FB94
+Route110_EventScript_Abigail::
 	trainerbattle_single TRAINER_ABIGAIL_1, Route110_Text_AbigailIntro, Route110_Text_AbigailDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_AbigailRematch
 	msgbox Route110_Text_AbigailPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_AbigailRematch:: @ 814FBBB
+Route110_EventScript_AbigailRematch::
 	trainerbattle_rematch TRAINER_ABIGAIL_1, Route110_Text_AbigailRematchIntro, Route110_Text_AbigailRematchDefeated
 	msgbox Route110_Text_AbigailRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Isabel:: @ 814FBD2
+Route110_EventScript_Isabel::
 	trainerbattle_single TRAINER_ISABEL_1, Route110_Text_IsabelIntro, Route110_Text_IsabelDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_IsabelRematch
 	msgbox Route110_Text_IsabelPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_IsabelRematch:: @ 814FBF9
+Route110_EventScript_IsabelRematch::
 	trainerbattle_rematch TRAINER_ISABEL_1, Route110_Text_IsabelRematchIntro, Route110_Text_IsabelRematchDefeated
 	msgbox Route110_Text_IsabelRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_Timmy:: @ 814FC10
+Route110_EventScript_Timmy::
 	trainerbattle_single TRAINER_TIMMY, Route110_Text_TimmyIntro, Route110_Text_TimmyDefeated
 	msgbox Route110_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_EventScript_CyclingChallengeEnd:: @ 814FC27
+Route110_EventScript_CyclingChallengeEnd::
 	lockall
 	applywaitmovement LOCALID_CHALLENGE_BIKER, Common_Movement_WalkInPlaceFasterRight
 	call Route110_EventScript_CyclingChallengeResults
 	releaseall
 	end
 
-Route110_EventScript_CyclingChallengeResults:: @ 814FC39
+Route110_EventScript_CyclingChallengeResults::
 	special FinishCyclingRoadChallenge
 	msgbox Route110_Text_CyclingChallengeResultSummary, MSGBOX_DEFAULT
 	switch VAR_RESULT
@@ -264,53 +264,53 @@ Route110_EventScript_CyclingChallengeResults:: @ 814FC39
 	case 0, Route110_EventScript_ChallengeReactionWorst
 	end
 
-Route110_EventScript_ChallengeReactionBest:: @ 814FCC3
+Route110_EventScript_ChallengeReactionBest::
 	msgbox Route110_Text_ChallengeReactionBest, MSGBOX_DEFAULT
 	goto Route110_EventScript_EndChallenge
 	end
 
-Route110_EventScript_ChallengeReactionGood:: @ 814FCD1
+Route110_EventScript_ChallengeReactionGood::
 	msgbox Route110_Text_ChallengeReactionGood, MSGBOX_DEFAULT
 	goto Route110_EventScript_EndChallenge
 	end
 
-Route110_EventScript_ChallengeReactionOk:: @ 814FCDF
+Route110_EventScript_ChallengeReactionOk::
 	msgbox Route110_Text_ChallengeReactionOk, MSGBOX_DEFAULT
 	goto Route110_EventScript_EndChallenge
 	end
 
-Route110_EventScript_ChallengeReactionBad:: @ 814FCED
+Route110_EventScript_ChallengeReactionBad::
 	msgbox Route110_Text_ChallengeReactionBad, MSGBOX_DEFAULT
 	goto Route110_EventScript_EndChallenge
 	end
 
-Route110_EventScript_ChallengeReactionWorst:: @ 814FCFB
+Route110_EventScript_ChallengeReactionWorst::
 	msgbox Route110_Text_ChallengeReactionWorst, MSGBOX_DEFAULT
 	goto Route110_EventScript_EndChallenge
 	end
 
-Route110_EventScript_EndChallenge:: @ 814FD09
+Route110_EventScript_EndChallenge::
 	setvar VAR_CYCLING_CHALLENGE_STATE, 3
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	return
 
-Route110_EventScript_RivalTrigger1:: @ 814FD13
+Route110_EventScript_RivalTrigger1::
 	setvar VAR_0x8008, 1
 	goto Route110_EventScript_RivalScene
 	end
 
-Route110_EventScript_RivalTrigger2:: @ 814FD1E
+Route110_EventScript_RivalTrigger2::
 	setvar VAR_0x8008, 2
 	goto Route110_EventScript_RivalScene
 	end
 
-Route110_EventScript_RivalTrigger3:: @ 814FD29
+Route110_EventScript_RivalTrigger3::
 	setvar VAR_0x8008, 3
 	goto Route110_EventScript_RivalScene
 	end
 
-Route110_EventScript_RivalScene:: @ 814FD34
+Route110_EventScript_RivalScene::
 	lockall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Route110_EventScript_PlayMayMusic
@@ -328,15 +328,15 @@ Route110_EventScript_RivalScene:: @ 814FD34
 	releaseall
 	end
 
-Route110_EventScript_PlayMayMusic:: @ 814FDA7
+Route110_EventScript_PlayMayMusic::
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	return
 
-Route110_EventScript_PlayBrendanMusic:: @ 814FDAC
+Route110_EventScript_PlayBrendanMusic::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	return
 
-Route110_EventScript_MayBattle:: @ 814FDB1
+Route110_EventScript_MayBattle::
 	msgbox Route110_Text_MayLetsBattle, MSGBOX_DEFAULT
 	switch VAR_STARTER_MON
 	case 0, Route110_EventScript_MayBattleTreecko
@@ -344,29 +344,29 @@ Route110_EventScript_MayBattle:: @ 814FDB1
 	case 2, Route110_EventScript_MayBattleMudkip
 	end
 
-Route110_EventScript_MayBattleTreecko:: @ 814FDE0
+Route110_EventScript_MayBattleTreecko::
 	trainerbattle_no_intro TRAINER_MAY_ROUTE_110_TREECKO, Route110_Text_MayDefeated
 	goto Route110_EventScript_MayDefeated
 	end
 
-Route110_EventScript_MayBattleTorchic:: @ 814FDF0
+Route110_EventScript_MayBattleTorchic::
 	trainerbattle_no_intro TRAINER_MAY_ROUTE_110_TORCHIC, Route110_Text_MayDefeated
 	goto Route110_EventScript_MayDefeated
 	end
 
-Route110_EventScript_MayBattleMudkip:: @ 814FE00
+Route110_EventScript_MayBattleMudkip::
 	trainerbattle_no_intro TRAINER_MAY_ROUTE_110_MUDKIP, Route110_Text_MayDefeated
 	goto Route110_EventScript_MayDefeated
 	end
 
-Route110_EventScript_MayDefeated:: @ 814FE10
+Route110_EventScript_MayDefeated::
 	msgbox Route110_Text_MayTakeThis, MSGBOX_DEFAULT
 	call Route110_EventScript_GiveItemfinder
 	msgbox Route110_Text_MayExplainItemfinder, MSGBOX_DEFAULT
 	goto Route110_EventScript_RivalExit
 	end
 
-Route110_EventScript_BrendanBattle:: @ 814FE2B
+Route110_EventScript_BrendanBattle::
 	msgbox Route110_Text_BrendanLetsBattle, MSGBOX_DEFAULT
 	switch VAR_STARTER_MON
 	case 0, Route110_EventScript_BrendanBattleTreecko
@@ -374,33 +374,33 @@ Route110_EventScript_BrendanBattle:: @ 814FE2B
 	case 2, Route110_EventScript_BrendanBattleMudkip
 	end
 
-Route110_EventScript_BrendanBattleTreecko:: @ 814FE5A
+Route110_EventScript_BrendanBattleTreecko::
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_110_TREECKO, Route110_Text_BrendanDefeated
 	goto Route110_EventScript_BrendanDefeated
 	end
 
-Route110_EventScript_BrendanBattleTorchic:: @ 814FE6A
+Route110_EventScript_BrendanBattleTorchic::
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_110_TORCHIC, Route110_Text_BrendanDefeated
 	goto Route110_EventScript_BrendanDefeated
 	end
 
-Route110_EventScript_BrendanBattleMudkip:: @ 814FE7A
+Route110_EventScript_BrendanBattleMudkip::
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_110_MUDKIP, Route110_Text_BrendanDefeated
 	goto Route110_EventScript_BrendanDefeated
 	end
 
-Route110_EventScript_BrendanDefeated:: @ 814FE8A
+Route110_EventScript_BrendanDefeated::
 	msgbox Route110_Text_BrendanTakeThis, MSGBOX_DEFAULT
 	call Route110_EventScript_GiveItemfinder
 	msgbox Route110_Text_BrendanExplainItemfinder, MSGBOX_DEFAULT
 	goto Route110_EventScript_RivalExit
 	end
 
-Route110_EventScript_GiveItemfinder:: @ 814FEA5
+Route110_EventScript_GiveItemfinder::
 	giveitem ITEM_ITEMFINDER
 	return
 
-Route110_EventScript_RivalExit:: @ 814FEB2
+Route110_EventScript_RivalExit::
 	closemessage
 	call_if_eq VAR_0x8008, 1, Route110_EventScript_MoveRival1
 	call_if_eq VAR_0x8008, 2, Route110_EventScript_MoveRival2
@@ -420,59 +420,59 @@ Route110_EventScript_RivalExit:: @ 814FEB2
 	releaseall
 	end
 
-Route110_EventScript_RivalApproachPlayer1:: @ 814FF14
+Route110_EventScript_RivalApproachPlayer1::
 	applywaitmovement LOCALID_ROUTE110_RIVAL, Route110_Movement_RivalApproachPlayer1
 	return
 
-Route110_EventScript_RivalApproachPlayer2:: @ 814FF1F
+Route110_EventScript_RivalApproachPlayer2::
 	applywaitmovement LOCALID_ROUTE110_RIVAL, Route110_Movement_RivalApproachPlayer2
 	return
 
-Route110_EventScript_RivalApproachPlayer3:: @ 814FF2A
+Route110_EventScript_RivalApproachPlayer3::
 	applywaitmovement LOCALID_ROUTE110_RIVAL, Route110_Movement_RivalApproachPlayer3
 	return
 
-Route110_EventScript_RivalExit1:: @ 814FF35
+Route110_EventScript_RivalExit1::
 	applywaitmovement LOCALID_ROUTE110_RIVAL_ON_BIKE, Route110_Movement_RivalExit1
 	return
 
-Route110_EventScript_RivalExit2:: @ 814FF40
+Route110_EventScript_RivalExit2::
 	applywaitmovement LOCALID_ROUTE110_RIVAL_ON_BIKE, Route110_Movement_RivalExit2
 	return
 
-Route110_EventScript_RivalExit3:: @ 814FF4B
+Route110_EventScript_RivalExit3::
 	applywaitmovement LOCALID_ROUTE110_RIVAL_ON_BIKE, Route110_Movement_RivalExit3
 	return
 
-Route110_EventScript_MoveRival1:: @ 814FF56
+Route110_EventScript_MoveRival1::
 	setobjectxyperm LOCALID_ROUTE110_RIVAL_ON_BIKE, 33, 55
 	return
 
-Route110_EventScript_MoveRival2:: @ 814FF5E
+Route110_EventScript_MoveRival2::
 	setobjectxyperm LOCALID_ROUTE110_RIVAL_ON_BIKE, 34, 55
 	return
 
-Route110_EventScript_MoveRival3:: @ 814FF66
+Route110_EventScript_MoveRival3::
 	setobjectxyperm LOCALID_ROUTE110_RIVAL_ON_BIKE, 35, 55
 	return
 
-Route110_Movement_RivalApproachPlayer1:: @ 814FF6E
+Route110_Movement_RivalApproachPlayer1:
 	walk_down
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-Route110_Movement_RivalApproachPlayer2:: @ 814FF72
+Route110_Movement_RivalApproachPlayer2:
 	walk_down
 	step_end
 
-Route110_Movement_RivalApproachPlayer3:: @ 814FF74
+Route110_Movement_RivalApproachPlayer3:
 	walk_down
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-Route110_Movement_RivalExit1:: @ 814FF78
+Route110_Movement_RivalExit1:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -482,7 +482,7 @@ Route110_Movement_RivalExit1:: @ 814FF78
 	walk_fast_up
 	step_end
 
-Route110_Movement_RivalExit2:: @ 814FF80
+Route110_Movement_RivalExit2:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -493,7 +493,7 @@ Route110_Movement_RivalExit2:: @ 814FF80
 	walk_fast_down
 	step_end
 
-Route110_Movement_RivalExit3:: @ 814FF89
+Route110_Movement_RivalExit3:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up

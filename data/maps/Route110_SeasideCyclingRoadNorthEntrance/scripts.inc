@@ -1,27 +1,27 @@
-Route110_SeasideCyclingRoadNorthEntrance_MapScripts:: @ 81634C8
+Route110_SeasideCyclingRoadNorthEntrance_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_SeasideCyclingRoadNorthEntrance_OnTransition
 	.byte 0
 
-Route110_SeasideCyclingRoadNorthEntrance_OnTransition:: @ 81634CE
+Route110_SeasideCyclingRoadNorthEntrance_OnTransition:
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 3, Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 2, Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge
 	end
 
-Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge:: @ 81634E5
+Route110_SeasideCyclingRoadNorthEntrance_EventScript_RestartChallenge::
 	setvar VAR_CYCLING_CHALLENGE_STATE, 1
 	return
 
-Route110_SeasideCyclingRoadNorthEntrance_EventScript_Clerk:: @ 81634EB
+Route110_SeasideCyclingRoadNorthEntrance_EventScript_Clerk::
 	lock
 	faceplayer
 	msgbox Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad, MSGBOX_DEFAULT
 	release
 	end
 
-Route110_SeasideCyclingRoadNorthEntrance_EventScript_BikeCheck:: @ 81634F7
-@ Coord event directly in front of the gatesman heading left to right
+Route110_SeasideCyclingRoadNorthEntrance_EventScript_BikeCheck::
 	lockall
-	specialvar VAR_RESULT, GetPlayerAvatarBike @ player state?
+	@ 0 blocks entry, 1 allows the Acro Bike, and 2 sets up the challenge on Route 110.
+	specialvar VAR_RESULT, GetPlayerAvatarBike
 	call_if_eq VAR_RESULT, 2, Route110_SeasideCyclingRoadNorthEntrance_EventScript_OnMachBike
 	goto_if_eq VAR_RESULT, 0, Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike
 	setflag FLAG_SYS_CYCLING_ROAD
@@ -29,25 +29,22 @@ Route110_SeasideCyclingRoadNorthEntrance_EventScript_BikeCheck:: @ 81634F7
 	releaseall
 	end
 
-Route110_SeasideCyclingRoadNorthEntrance_EventScript_OnMachBike:: @ 816351D
-@ You're on the Mach Bike!
+Route110_SeasideCyclingRoadNorthEntrance_EventScript_OnMachBike::
 	setvar VAR_CYCLING_CHALLENGE_STATE, 1
 	return
 
-Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike:: @ 8163523
-@ You don't have a bike!
+Route110_SeasideCyclingRoadNorthEntrance_EventScript_NoBike::
 	msgbox Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement LOCALID_PLAYER, Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter
 	releaseall
 	end
 
-Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter:: @ 8163538
+Route110_SeasideCyclingRoadNorthEntrance_Movement_PushPlayerBackFromCounter:
 	walk_left
 	step_end
 
-Route110_SeasideCyclingRoadNorthEntrance_EventScript_ClearCyclingRoad:: @ 816353A
-@ Coord event directly in front of the gatesman heading right to left
+Route110_SeasideCyclingRoadNorthEntrance_EventScript_ClearCyclingRoad::
 	lockall
 	setvar VAR_CYCLING_CHALLENGE_STATE, 0
 	clearflag FLAG_SYS_CYCLING_ROAD

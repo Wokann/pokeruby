@@ -5,27 +5,27 @@ Route110_TrickHousePuzzle4_Text_WroteSecretCodeLockOpened:
 	.string "Y...\p"
 	.string "¡la puerta se ha abierto!$"
 
-Route110_TrickHousePuzzle4_Text_CoraIntro::
+Route110_TrickHousePuzzle4_Text_CoraIntro:
 	.string "Me duele la cabeza de pensar...\n"
 	.string "¡Luchar cuesta menos trabajo!$"
 
-Route110_TrickHousePuzzle4_Text_CoraDefeat::
+Route110_TrickHousePuzzle4_Text_CoraDefeat:
 	.string "Me da igual haber perdido...\n"
 	.string "¡Luchar sigue siendo lo mejor!$"
 
-Route110_TrickHousePuzzle4_Text_CoraPostBattle::
+Route110_TrickHousePuzzle4_Text_CoraPostBattle:
 	.string "¡Por supuesto! Yo iría a cualquier sitio\n"
 	.string "donde hubiera un ENTRENADOR.$"
 
-Route110_TrickHousePuzzle4_Text_YujiIntro::
+Route110_TrickHousePuzzle4_Text_YujiIntro:
 	.string "¡Eh, tú! ¿Ves estas rocas tan gordas?\n"
 	.string "¡Pues yo las muevo con el dedo meñique!$"
 
-Route110_TrickHousePuzzle4_Text_YujiDefeat::
+Route110_TrickHousePuzzle4_Text_YujiDefeat:
 	.string "Puedo mover rocas, pero no\n"
 	.string "puedo resolver acertijos...$"
 
-Route110_TrickHousePuzzle4_Text_YujiPostBattle::
+Route110_TrickHousePuzzle4_Text_YujiPostBattle:
 	.string "No basta con ser musculoso,\n"
 	.string "¡también hay que ser ingenioso!$"
 

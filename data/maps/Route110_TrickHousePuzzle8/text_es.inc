@@ -5,14 +5,14 @@ Route110_TrickHousePuzzle8_Text_WroteSecretCodeLockOpened:
 	.string "Y...\p"
 	.string "¡la puerta se ha abierto!$"
 
-Route110_TrickHousePuzzle8_Text_VincentIntro::
+Route110_TrickHousePuzzle8_Text_VincentIntro:
 	.string "No hay muchos ENTRENADORES que\n"
 	.string "hayan llegado hasta aquí...$"
 
-Route110_TrickHousePuzzle8_Text_VincentDefeat::
+Route110_TrickHousePuzzle8_Text_VincentDefeat:
 	.string "Así que debes de ser muy fuerte...$"
 
-Route110_TrickHousePuzzle8_Text_VincentPostBattle::
+Route110_TrickHousePuzzle8_Text_VincentPostBattle:
 	.string "¿Has vencido al CAMPEÓN de la LIGA\n"
 	.string "POKéMON? ¡Menos lobos!$"
 
@@ -28,14 +28,14 @@ Route110_TrickHousePuzzle8_Text_ElainePostBattle::
 	.string "Me has vencido de pura chorra.\n"
 	.string "Puede darte para fardar un rato...$"
 
-Route110_TrickHousePuzzle8_Text_LeroyIntro::
+Route110_TrickHousePuzzle8_Text_LeroyIntro:
 	.string "Te las has apañado bien en el desafío\n"
 	.string "de la CASA TRETA...$"
 
-Route110_TrickHousePuzzle8_Text_LeroyDefeat::
+Route110_TrickHousePuzzle8_Text_LeroyDefeat:
 	.string "Ya entiendo...\n"
 	.string "Posees un estilo único e inimitable...$"
 
-Route110_TrickHousePuzzle8_Text_LeroyPostBattle::
+Route110_TrickHousePuzzle8_Text_LeroyPostBattle:
 	.string "Alguien como tú le tiene que gustar\n"
 	.string "por fuerza al MAESTRO TRETA.$"

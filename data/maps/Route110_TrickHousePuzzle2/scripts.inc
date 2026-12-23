@@ -1,34 +1,34 @@
-Route110_TrickHousePuzzle2_MapScripts:: @ 8161D76
+Route110_TrickHousePuzzle2_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route110_TrickHousePuzzle2_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_TrickHousePuzzle2_OnTransition
 	.byte 0
 
-Route110_TrickHousePuzzle2_OnResume:: @ 8161D81
+Route110_TrickHousePuzzle2_OnResume:
 	call_if_eq VAR_TEMP_1, 1, Route110_TrickHousePuzzle2_EventScript_PressButton1
 	call_if_eq VAR_TEMP_2, 1, Route110_TrickHousePuzzle2_EventScript_PressButton2
 	call_if_eq VAR_TEMP_3, 1, Route110_TrickHousePuzzle2_EventScript_PressButton3
 	call_if_eq VAR_TEMP_4, 1, Route110_TrickHousePuzzle2_EventScript_PressButton4
 	end
 
-Route110_TrickHousePuzzle2_OnTransition:: @ 8161DAE
+Route110_TrickHousePuzzle2_OnTransition:
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	setvar VAR_TEMP_3, 0
 	setvar VAR_TEMP_4, 0
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Scroll:: @ 8161DC3
+Route110_TrickHousePuzzle2_EventScript_Scroll::
 	lockall
 	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_2_STATE, 0, Route110_TrickHousePuzzle2_EventScript_FoundScroll
 	goto Route110_TrickHousePuzzle_EventScript_ReadScrollAgain
 	end
 
-Route110_TrickHousePuzzle2_EventScript_FoundScroll:: @ 8161DD5
+Route110_TrickHousePuzzle2_EventScript_FoundScroll::
 	setvar VAR_TRICK_HOUSE_PUZZLE_2_STATE, 1
 	goto Route110_TrickHousePuzzle_EventScript_FoundScroll
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Button1:: @ 8161DE0
+Route110_TrickHousePuzzle2_EventScript_Button1::
 	lockall
 	setvar VAR_TEMP_1, 1
 	playse SE_PIN
@@ -37,7 +37,7 @@ Route110_TrickHousePuzzle2_EventScript_Button1:: @ 8161DE0
 	releaseall
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Button2:: @ 8161DF3
+Route110_TrickHousePuzzle2_EventScript_Button2::
 	lockall
 	setvar VAR_TEMP_2, 1
 	playse SE_PIN
@@ -46,7 +46,7 @@ Route110_TrickHousePuzzle2_EventScript_Button2:: @ 8161DF3
 	releaseall
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Button3:: @ 8161E06
+Route110_TrickHousePuzzle2_EventScript_Button3::
 	lockall
 	setvar VAR_TEMP_3, 1
 	playse SE_PIN
@@ -55,7 +55,7 @@ Route110_TrickHousePuzzle2_EventScript_Button3:: @ 8161E06
 	releaseall
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Button4:: @ 8161E19
+Route110_TrickHousePuzzle2_EventScript_Button4::
 	lockall
 	setvar VAR_TEMP_4, 1
 	playse SE_PIN
@@ -64,37 +64,37 @@ Route110_TrickHousePuzzle2_EventScript_Button4:: @ 8161E19
 	releaseall
 	end
 
-Route110_TrickHousePuzzle2_EventScript_PressButton1:: @ 8161E2C
+Route110_TrickHousePuzzle2_EventScript_PressButton1::
 	setmetatile 14, 21, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	setmetatile 1, 12, METATILE_TrickHousePuzzle_Door_Shuttered, FALSE
 	return
 
-Route110_TrickHousePuzzle2_EventScript_PressButton2:: @ 8161E3F
+Route110_TrickHousePuzzle2_EventScript_PressButton2::
 	setmetatile 8, 17, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	setmetatile 12, 13, METATILE_TrickHousePuzzle_Door_Shuttered, FALSE
 	return
 
-Route110_TrickHousePuzzle2_EventScript_PressButton3:: @ 8161E52
+Route110_TrickHousePuzzle2_EventScript_PressButton3::
 	setmetatile 4, 10, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	setmetatile 8, 4, METATILE_TrickHousePuzzle_Door_Shuttered, FALSE
 	return
 
-Route110_TrickHousePuzzle2_EventScript_PressButton4:: @ 8161E65
+Route110_TrickHousePuzzle2_EventScript_PressButton4::
 	setmetatile 5, 2, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	setmetatile 12, 5, METATILE_TrickHousePuzzle_Door_Shuttered, FALSE
 	return
 
-Route110_TrickHousePuzzle2_EventScript_Ted:: @ 8161E78
+Route110_TrickHousePuzzle2_EventScript_Ted::
 	trainerbattle_single TRAINER_TED, Route110_TrickHousePuzzle2_Text_TedIntro, Route110_TrickHousePuzzle2_Text_TedDefeat
 	msgbox Route110_TrickHousePuzzle2_Text_TedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Paul:: @ 8161E8F
+Route110_TrickHousePuzzle2_EventScript_Paul::
 	trainerbattle_single TRAINER_PAUL, Route110_TrickHousePuzzle2_Text_PaulIntro, Route110_TrickHousePuzzle2_Text_PaulDefeat
 	msgbox Route110_TrickHousePuzzle2_Text_PaulPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle2_EventScript_Georgia:: @ 8161EA6
+Route110_TrickHousePuzzle2_EventScript_Georgia::
 	trainerbattle_single TRAINER_GEORGIA, Route110_TrickHousePuzzle2_Text_GeorgiaIntro, Route110_TrickHousePuzzle2_Text_GeorgiaDefeat
 	msgbox Route110_TrickHousePuzzle2_Text_GeorgiaPostBattle, MSGBOX_AUTOCLOSE
 	end

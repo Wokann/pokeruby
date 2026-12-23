@@ -1,14 +1,14 @@
-Route110_SeasideCyclingRoadSouthEntrance_MapScripts:: @ 816347E
+Route110_SeasideCyclingRoadSouthEntrance_MapScripts::
 	.byte 0
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk:: @ 816347F
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk::
 	lock
 	faceplayer
 	msgbox Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad, MSGBOX_DEFAULT
 	release
 	end
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck:: @ 816348B
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck::
 	lockall
 	specialvar VAR_RESULT, GetPlayerAvatarBike
 	goto_if_eq VAR_RESULT, 0, Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike
@@ -17,18 +17,18 @@ Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck:: @ 816348B
 	releaseall
 	end
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike:: @ 81634A6
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_NoBike::
 	msgbox Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement LOCALID_PLAYER, Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter
 	releaseall
 	end
 
-Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter:: @ 81634BB
+Route110_SeasideCyclingRoadSouthEntrance_Movement_PushPlayerBackFromCounter:
 	walk_left
 	step_end
 
-Route110_SeasideCyclingRoadSouthEntrance_EventScript_ClearCyclingRoad:: @ 81634BD
+Route110_SeasideCyclingRoadSouthEntrance_EventScript_ClearCyclingRoad::
 	lockall
 	clearflag FLAG_SYS_CYCLING_ROAD
 	setvar VAR_TEMP_1, 0

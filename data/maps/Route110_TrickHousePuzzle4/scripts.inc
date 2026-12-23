@@ -1,28 +1,28 @@
-Route110_TrickHousePuzzle4_MapScripts:: @ 816274D
+Route110_TrickHousePuzzle4_MapScripts::
 	.byte 0
 
-Route110_TrickHousePuzzle4_EventScript_Scroll:: @ 816274E
+Route110_TrickHousePuzzle4_EventScript_Scroll::
 	lockall
 	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_4_STATE, 0, Route110_TrickHousePuzzle4_EventScript_FoundScroll
 	goto Route110_TrickHousePuzzle_EventScript_ReadScrollAgain
 	end
 
-Route110_TrickHousePuzzle4_EventScript_FoundScroll:: @ 8162760
+Route110_TrickHousePuzzle4_EventScript_FoundScroll::
 	setvar VAR_TRICK_HOUSE_PUZZLE_4_STATE, 1
 	goto Route110_TrickHousePuzzle_EventScript_FoundScroll
 	end
 
-Route110_TrickHousePuzzle4_EventScript_Cora:: @ 816276B
+Route110_TrickHousePuzzle4_EventScript_Cora::
 	trainerbattle_single TRAINER_CORA, Route110_TrickHousePuzzle4_Text_CoraIntro, Route110_TrickHousePuzzle4_Text_CoraDefeat
 	msgbox Route110_TrickHousePuzzle4_Text_CoraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle4_EventScript_Yuji:: @ 8162782
+Route110_TrickHousePuzzle4_EventScript_Yuji::
 	trainerbattle_single TRAINER_YUJI, Route110_TrickHousePuzzle4_Text_YujiIntro, Route110_TrickHousePuzzle4_Text_YujiDefeat
 	msgbox Route110_TrickHousePuzzle4_Text_YujiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle4_EventScript_Jill:: @ 8162799
+Route110_TrickHousePuzzle4_EventScript_Jill::
 	trainerbattle_single TRAINER_JILL, Route110_TrickHousePuzzle4_Text_JillIntro, Route110_TrickHousePuzzle4_Text_JillDefeat
 	msgbox Route110_TrickHousePuzzle4_Text_JillPostBattle, MSGBOX_AUTOCLOSE
 	end

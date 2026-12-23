@@ -1,15 +1,15 @@
-Route110_TrickHousePuzzle3_MapScripts:: @ 8161EBD
+Route110_TrickHousePuzzle3_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route110_TrickHousePuzzle3_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_TrickHousePuzzle3_OnTransition
 	.byte 0
 
-Route110_TrickHousePuzzle3_OnResume:: @ 8161EC8
+Route110_TrickHousePuzzle3_OnResume:
 	call Route110_TrickHousePuzzle3_EventScript_UpdateButtonMetatiles
 	call_if_eq VAR_TEMP_9, 0, Route110_TrickHousePuzzle3_EventScript_SetDoorsState0
 	call_if_eq VAR_TEMP_9, 1, Route110_TrickHousePuzzle3_EventScript_SetDoorsState1
 	end
 
-Route110_TrickHousePuzzle3_OnTransition:: @ 8161EE4
+Route110_TrickHousePuzzle3_OnTransition:
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	setvar VAR_TEMP_3, 0
@@ -21,7 +21,7 @@ Route110_TrickHousePuzzle3_OnTransition:: @ 8161EE4
 	setvar VAR_TEMP_9, 0
 	end
 
-Route110_TrickHousePuzzle3_EventScript_UpdateButtonMetatiles:: @ 8161F12
+Route110_TrickHousePuzzle3_EventScript_UpdateButtonMetatiles::
 	setmetatile 5, 20, METATILE_TrickHousePuzzle_Button_Up, FALSE
 	setmetatile 4, 12, METATILE_TrickHousePuzzle_Button_Up, FALSE
 	setmetatile 11, 10, METATILE_TrickHousePuzzle_Button_Up, FALSE
@@ -38,35 +38,35 @@ Route110_TrickHousePuzzle3_EventScript_UpdateButtonMetatiles:: @ 8161F12
 	call_if_eq VAR_TEMP_8, 7, Route110_TrickHousePuzzle3_EventScript_PressedButton7Metatile
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton1Metatile:: @ 8161F9F
+Route110_TrickHousePuzzle3_EventScript_PressedButton1Metatile::
 	setmetatile 5, 20, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton2Metatile:: @ 8161FA9
+Route110_TrickHousePuzzle3_EventScript_PressedButton2Metatile::
 	setmetatile 4, 12, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton3Metatile:: @ 8161FB3
+Route110_TrickHousePuzzle3_EventScript_PressedButton3Metatile::
 	setmetatile 11, 10, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton4Metatile:: @ 8161FBD
+Route110_TrickHousePuzzle3_EventScript_PressedButton4Metatile::
 	setmetatile 3, 8, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton5Metatile:: @ 8161FC7
+Route110_TrickHousePuzzle3_EventScript_PressedButton5Metatile::
 	setmetatile 13, 7, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton6Metatile:: @ 8161FD1
+Route110_TrickHousePuzzle3_EventScript_PressedButton6Metatile::
 	setmetatile 1, 3, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_PressedButton7Metatile:: @ 8161FDB
+Route110_TrickHousePuzzle3_EventScript_PressedButton7Metatile::
 	setmetatile 10, 2, METATILE_TrickHousePuzzle_Button_Pressed, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetDoorsState0:: @ 8161FE5
+Route110_TrickHousePuzzle3_EventScript_SetDoorsState0::
 	setmetatile 1, 6, METATILE_TrickHousePuzzle_BlueDoorH_Open_Tile0, FALSE
 	setmetatile 2, 6, METATILE_TrickHousePuzzle_BlueDoorH_Open_Tile1, FALSE
 	setmetatile 1, 7, METATILE_TrickHousePuzzle_BlueDoorH_Open_Tile2, FALSE
@@ -151,7 +151,7 @@ Route110_TrickHousePuzzle3_EventScript_SetDoorsState0:: @ 8161FE5
 	setmetatile 12, 17, METATILE_TrickHousePuzzle_RedDoorV_Open1, TRUE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetDoorsState1:: @ 81622C8
+Route110_TrickHousePuzzle3_EventScript_SetDoorsState1::
 	setmetatile 1, 6, METATILE_TrickHousePuzzle_BlueDoorH_Closed_Tile0, FALSE
 	setmetatile 2, 6, METATILE_TrickHousePuzzle_BlueDoorH_Closed_Tile1, FALSE
 	setmetatile 1, 7, METATILE_TrickHousePuzzle_BlueDoorH_Closed_Tile2, TRUE
@@ -236,56 +236,56 @@ Route110_TrickHousePuzzle3_EventScript_SetDoorsState1:: @ 81622C8
 	setmetatile 12, 17, METATILE_TrickHousePuzzle_Floor_ShadowTop_Alt, FALSE
 	return
 
-Route110_TrickHousePuzzle3_EventScript_Button1:: @ 81625AB
+Route110_TrickHousePuzzle3_EventScript_Button1::
 	lockall
 	setvar VAR_TEMP_8, 1
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Button2:: @ 81625B7
+Route110_TrickHousePuzzle3_EventScript_Button2::
 	lockall
 	setvar VAR_TEMP_8, 2
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Button3:: @ 81625C3
+Route110_TrickHousePuzzle3_EventScript_Button3::
 	lockall
 	setvar VAR_TEMP_8, 3
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Button4:: @ 81625CF
+Route110_TrickHousePuzzle3_EventScript_Button4::
 	lockall
 	setvar VAR_TEMP_8, 4
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Button5:: @ 81625DB
+Route110_TrickHousePuzzle3_EventScript_Button5::
 	lockall
 	setvar VAR_TEMP_8, 5
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Button6:: @ 81625E7
+Route110_TrickHousePuzzle3_EventScript_Button6::
 	lockall
 	setvar VAR_TEMP_8, 6
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Button7:: @ 81625F3
+Route110_TrickHousePuzzle3_EventScript_Button7::
 	lockall
 	setvar VAR_TEMP_8, 7
 	goto Route110_TrickHousePuzzle3_EventScript_PressButton
 	end
 
-Route110_TrickHousePuzzle3_EventScript_PressButton:: @ 81625FF
+Route110_TrickHousePuzzle3_EventScript_PressButton::
 	call Route110_TrickHousePuzzle3_EventScript_SetButton
 	playse SE_PIN
 	call Route110_TrickHousePuzzle3_EventScript_UpdateButtonMetatiles
 	goto Route110_TrickHousePuzzle3_EventScript_AlternateDoors
 	end
 
-Route110_TrickHousePuzzle3_EventScript_SetButton:: @ 8162612
+Route110_TrickHousePuzzle3_EventScript_SetButton::
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	setvar VAR_TEMP_3, 0
@@ -302,35 +302,35 @@ Route110_TrickHousePuzzle3_EventScript_SetButton:: @ 8162612
 	call_if_eq VAR_TEMP_8, 7, Route110_TrickHousePuzzle3_EventScript_SetButton7
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton1:: @ 8162683
+Route110_TrickHousePuzzle3_EventScript_SetButton1::
 	setvar VAR_TEMP_1, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton2:: @ 8162689
+Route110_TrickHousePuzzle3_EventScript_SetButton2::
 	setvar VAR_TEMP_2, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton3:: @ 816268F
+Route110_TrickHousePuzzle3_EventScript_SetButton3::
 	setvar VAR_TEMP_3, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton4:: @ 8162695
+Route110_TrickHousePuzzle3_EventScript_SetButton4::
 	setvar VAR_TEMP_4, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton5:: @ 816269B
+Route110_TrickHousePuzzle3_EventScript_SetButton5::
 	setvar VAR_TEMP_5, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton6:: @ 81626A1
+Route110_TrickHousePuzzle3_EventScript_SetButton6::
 	setvar VAR_TEMP_6, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_SetButton7:: @ 81626A7
+Route110_TrickHousePuzzle3_EventScript_SetButton7::
 	setvar VAR_TEMP_7, 1
 	return
 
-Route110_TrickHousePuzzle3_EventScript_AlternateDoors:: @ 81626AD
+Route110_TrickHousePuzzle3_EventScript_AlternateDoors::
 	call_if_eq VAR_TEMP_9, 1, Route110_TrickHousePuzzle3_EventScript_SetDoorsState0
 	call_if_eq VAR_TEMP_9, 0, Route110_TrickHousePuzzle3_EventScript_SetDoorsState1
 	special DrawWholeMapView
@@ -338,38 +338,38 @@ Route110_TrickHousePuzzle3_EventScript_AlternateDoors:: @ 81626AD
 	goto_if_eq VAR_TEMP_9, 0, Route110_TrickHousePuzzle3_EventScript_SetAltDoorState
 	end
 
-Route110_TrickHousePuzzle3_EventScript_ClearAltDoorState:: @ 81626DD
+Route110_TrickHousePuzzle3_EventScript_ClearAltDoorState::
 	setvar VAR_TEMP_9, 0
 	releaseall
 	end
 
-Route110_TrickHousePuzzle3_EventScript_SetAltDoorState:: @ 81626E4
+Route110_TrickHousePuzzle3_EventScript_SetAltDoorState::
 	setvar VAR_TEMP_9, 1
 	releaseall
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Scroll:: @ 81626EB
+Route110_TrickHousePuzzle3_EventScript_Scroll::
 	lockall
 	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_3_STATE, 0, Route110_TrickHousePuzzle3_EventScript_FoundScroll
 	goto Route110_TrickHousePuzzle_EventScript_ReadScrollAgain
 	end
 
-Route110_TrickHousePuzzle3_EventScript_FoundScroll:: @ 81626FD
+Route110_TrickHousePuzzle3_EventScript_FoundScroll::
 	setvar VAR_TRICK_HOUSE_PUZZLE_3_STATE, 1
 	goto Route110_TrickHousePuzzle_EventScript_FoundScroll
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Justin:: @ 8162708
+Route110_TrickHousePuzzle3_EventScript_Justin::
 	trainerbattle_single TRAINER_JUSTIN, Route110_TrickHousePuzzle3_Text_JustinIntro, Route110_TrickHousePuzzle3_Text_JustinDefeat
 	msgbox Route110_TrickHousePuzzle3_Text_JustinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Martha:: @ 816271F
+Route110_TrickHousePuzzle3_EventScript_Martha::
 	trainerbattle_single TRAINER_MARTHA, Route110_TrickHousePuzzle3_Text_MarthaIntro, Route110_TrickHousePuzzle3_Text_MarthaDefeat
 	msgbox Route110_TrickHousePuzzle3_Text_MarthaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle3_EventScript_Alan:: @ 8162736
+Route110_TrickHousePuzzle3_EventScript_Alan::
 	trainerbattle_single TRAINER_ALAN, Route110_TrickHousePuzzle3_Text_AlanIntro, Route110_TrickHousePuzzle3_Text_AlanDefeat
 	msgbox Route110_TrickHousePuzzle3_Text_AlanPostBattle, MSGBOX_AUTOCLOSE
 	end

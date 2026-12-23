@@ -1,15 +1,15 @@
-Route110_TrickHouseEnd_Text_YouveMadeItToMe::
+Route110_TrickHouseEnd_Text_YouveMadeItToMe:
 	.string "¡Aaaah!\n"
 	.string "¿Has conseguido llegar hasta mí?\l"
 	.string "Mmmmm... ¡Tú sí que piensas!$"
 
-Route110_TrickHouseEnd_Text_AllNightToPlantTrees::
+Route110_TrickHouseEnd_Text_AllNightToPlantTrees:
 	.string "Me ha llevado toda la noche\n"
 	.string "plantar esos árboles...\p"
 	.string "¡Te faltan seis pasos para ser casi\n"
 	.string "tan genial como yo!$"
 
-Route110_TrickHouseEnd_Text_AllNightToMakeMaze::
+Route110_TrickHouseEnd_Text_AllNightToMakeMaze:
 	.string "Me ha llevado toda la noche\n"
 	.string "crear el laberinto...\p"
 	.string "¡Te faltan cinco pasos para ser casi\n"
@@ -21,36 +21,36 @@ Route110_TrickHouseEnd_Text_AllNightToBringBoulders::
 	.string "¡Te faltan cuatro pasos para ser casi\n"
 	.string "tan genial como yo!$"
 
-Route110_TrickHouseEnd_Text_AllNightToShoveBoulders::
+Route110_TrickHouseEnd_Text_AllNightToShoveBoulders:
 	.string "Me ha llevado toda la noche\n"
 	.string "colocar esas rocas...\p"
 	.string "¡Te faltan tres pasos para ser casi\n"
 	.string "tan genial como yo!$"
 
-Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls::
+Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls:
 	.string "Me ha llevado toda una noche fabricar\n"
 	.string "MECAÑECOS y otra pensar en los\l"
 	.string "acertijos...\p"
 	.string "¡Te faltan dos pasos para ser casi\n"
 	.string "tan genial como yo!$"
 
-Route110_TrickHouseEnd_Text_AllNightToInstallDoors::
+Route110_TrickHouseEnd_Text_AllNightToInstallDoors:
 	.string "Me ha llevado toda la noche\n"
 	.string "instalar esas puertas...\p"
 	.string "¡Eres casi tan genial como yo!$"
 
-Route110_TrickHouseEnd_Text_AllNightSettingUpArrows::
+Route110_TrickHouseEnd_Text_AllNightSettingUpArrows:
 	.string "Me ha llevado toda la noche\n"
 	.string "instalar las flechas...\p"
 	.string "¡Eres tan genial como yo!$"
 
-Route110_TrickHouseEnd_Text_AllNightPolishingFloors::
+Route110_TrickHouseEnd_Text_AllNightPolishingFloors:
 	.string "Me ha llevado toda la noche\n"
 	.string "pulir el suelo...\p"
 	.string "¡Eres más genial que yo!\n"
 	.string "Probablemente...$"
 
-Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry::
+Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry:
 	.string "¡¿Y ahora qué hago?!\n"
 	.string "Se me han agotado las ideas...\p"
 	.string "Quizás debiera darme una vuelta por\n"
@@ -68,13 +68,13 @@ Route110_TrickHouseEnd_Text_DefeatedMeTakeTent::
 	.string "de la amistad surgida entre un talento\l"
 	.string "como tú y un genio como yo!$"
 
-Route110_TrickHouseEnd_Text_NoRoomInPC::
+Route110_TrickHouseEnd_Text_NoRoomInPC:
 	.string "¿Cómo? ¿No tienes espacio en el\n"
 	.string "PC? ¿Y qué hago ahora yo?\p"
 	.string "Tienes suerte: soy buenísima persona.\n"
 	.string "Te lo guardaré hasta que vuelvas.$"
 
-Route110_TrickHouseEnd_Text_LeavingOnJourney::
+Route110_TrickHouseEnd_Text_LeavingOnJourney:
 	.string "Mmmm...\p"
 	.string "Me voy en un viaje de descubrimiento.\n"
 	.string "Buscaré nuevos trucos y tretas...\p"
@@ -82,17 +82,17 @@ Route110_TrickHouseEnd_Text_LeavingOnJourney::
 	.string "para entretenerme un rato contigo.\p"
 	.string "Ahora me voy. ¡Hasta la vista!$"
 
-Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward::
+Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward:
 	.string "¡Bien!\n"
 	.string "¡Has ganado esto!$"
 
-Route110_TrickHouseEnd_Text_NoRoomForThis::
+Route110_TrickHouseEnd_Text_NoRoomForThis:
 	.string "¿Cómo? ¿No tienes espacio para esto?\n"
 	.string "¿Pero cuántos objetos llevas?\p"
 	.string "Tienes suerte: como has llegado lejos,\n"
 	.string "te lo guardaré hasta que vuelvas.$"
 
-Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou::
+Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou:
 	.string "¡Borra esa ridícula sonrisa de tu cara!\n"
 	.string "¡Es pronto para cantar victoria!\p"
 	.string "Voy a crear nuevos trucos que te van a\n"
@@ -100,6 +100,6 @@ Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou::
 	.string "¡Vuelve pronto para probar mi nueva\n"
 	.string "y complicadísima trampa!$"
 
-Route110_TrickHouseEnd_Text_YoureIgnoringMe::
+Route110_TrickHouseEnd_Text_YoureIgnoringMe:
 	.string "¡Pero bueno! ¿Me estás ignorando?\n"
 	.string "Eso me destroza el corazón, ay...$"

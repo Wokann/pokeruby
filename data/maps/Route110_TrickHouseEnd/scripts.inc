@@ -1,45 +1,45 @@
-Route110_TrickHouseEnd_MapScripts:: @ 8161936
+Route110_TrickHouseEnd_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route110_TrickHouseEnd_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_TrickHouseEnd_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route110_TrickHouseEnd_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Route110_TrickHouseEnd_OnWarp
 	.byte 0
 
-Route110_TrickHouseEnd_OnResume:: @ 816194B
+Route110_TrickHouseEnd_OnResume:
 	call_if_eq VAR_TEMP_1, 1, Route110_TrickHouseEnd_EventScript_SetDoorClosedMetatile
 	end
 
-Route110_TrickHouseEnd_OnTransition:: @ 8161957
+Route110_TrickHouseEnd_OnTransition:
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	special SetTrickHouseNuggetFlag
 	end
 
-Route110_TrickHouseEnd_OnWarp:: @ 8161965
+Route110_TrickHouseEnd_OnWarp:
 	map_script_2 VAR_TEMP_2, 0, Route110_TrickHouseEnd_EventScript_SetTrickMasterPos
 	.2byte 0
 
-Route110_TrickHouseEnd_EventScript_SetTrickMasterPos:: @ 816196F
+Route110_TrickHouseEnd_EventScript_SetTrickMasterPos::
 	addobject LOCALID_TRICK_MASTER_END
 	showobjectat LOCALID_TRICK_MASTER_END, MAP_ROUTE110_TRICK_HOUSE_END
 	turnobject LOCALID_TRICK_MASTER_END, DIR_EAST
 	end
 
-Route110_TrickHouseEnd_OnFrame:: @ 816197C
+Route110_TrickHouseEnd_OnFrame:
 	map_script_2 VAR_TEMP_1, 0, Route110_TrickHouseEnd_EventScript_CloseDoor
 	.2byte 0
 
-Route110_TrickHouseEnd_EventScript_CloseDoor:: @ 8161986
+Route110_TrickHouseEnd_EventScript_CloseDoor::
 	setvar VAR_TEMP_1, 1
 	call Route110_TrickHouseEnd_EventScript_SetDoorClosedMetatile
 	special DrawWholeMapView
 	end
 
-Route110_TrickHouseEnd_EventScript_SetDoorClosedMetatile:: @ 8161994
+Route110_TrickHouseEnd_EventScript_SetDoorClosedMetatile::
 	setmetatile 10, 1, METATILE_GenericBuilding_TrickHouse_Door_Closed, TRUE
 	return
 
-Route110_TrickHouseEnd_EventScript_TrickMaster:: @ 816199E
+Route110_TrickHouseEnd_EventScript_TrickMaster::
 	lock
 	faceplayer
 	msgbox Route110_TrickHouseEnd_Text_YouveMadeItToMe, MSGBOX_DEFAULT
@@ -55,7 +55,7 @@ Route110_TrickHouseEnd_EventScript_TrickMaster:: @ 816199E
 	case 7, Route110_TrickHouseEnd_EventScript_CompletedPuzzle8
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle1:: @ 8161A0B
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle1::
 	msgbox Route110_TrickHouseEnd_Text_AllNightToPlantTrees, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -67,7 +67,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle1:: @ 8161A0B
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle2:: @ 8161A47
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle2::
 	msgbox Route110_TrickHouseEnd_Text_AllNightToMakeMaze, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -79,7 +79,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle2:: @ 8161A47
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle3:: @ 8161A83
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle3::
 	msgbox Route110_TrickHouseEnd_Text_AllNightToBringBoulders, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -91,7 +91,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle3:: @ 8161A83
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle4:: @ 8161ABF
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle4::
 	msgbox Route110_TrickHouseEnd_Text_AllNightToShoveBoulders, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -103,7 +103,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle4:: @ 8161ABF
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle5:: @ 8161AFB
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle5::
 	msgbox Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -115,7 +115,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle5:: @ 8161AFB
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle6:: @ 8161B37
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle6::
 	msgbox Route110_TrickHouseEnd_Text_AllNightToInstallDoors, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -127,7 +127,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle6:: @ 8161B37
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle7:: @ 8161B73
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle7::
 	msgbox Route110_TrickHouseEnd_Text_AllNightSettingUpArrows, MSGBOX_DEFAULT
 	msgbox Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
@@ -139,7 +139,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle7:: @ 8161B73
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
+Route110_TrickHouseEnd_EventScript_CompletedPuzzle8::
 	msgbox Route110_TrickHouseEnd_Text_AllNightPolishingFloors, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_FACING, DIR_SOUTH, Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth
@@ -165,7 +165,7 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8:: @ 8161BAF
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_TrickMasterExit:: @ 8161C2E
+Route110_TrickHouseEnd_EventScript_TrickMasterExit::
 	applywaitmovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterSpin
 	playse SE_M_EXPLOSION
 	applywaitmovement LOCALID_TRICK_MASTER_END, Route110_TrickHouse_Movement_TrickMasterJumpAway
@@ -173,35 +173,35 @@ Route110_TrickHouseEnd_EventScript_TrickMasterExit:: @ 8161C2E
 	addvar VAR_TRICK_HOUSE_ROOMS_COMPLETED, 1
 	return
 
-Route110_TrickHouseEnd_EventScript_BagFull:: @ 8161C4E
+Route110_TrickHouseEnd_EventScript_BagFull::
 	call Common_EventScript_BagIsFull
 	msgbox Route110_TrickHouseEnd_Text_NoRoomForThis, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 1
 	return
 
-Route110_TrickHouseEnd_EventScript_NoRoomForTent:: @ 8161C61
+Route110_TrickHouseEnd_EventScript_NoRoomForTent::
 	call Common_EventScript_NoRoomForDecor
 	msgbox Route110_TrickHouseEnd_Text_NoRoomInPC, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 1
 	return
 
-Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth:: @ 8161C74
+Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwaySouth::
 	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterDown
 	return
 
-Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayNorth:: @ 8161C7F
+Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayNorth::
 	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterUp
 	return
 
-Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayWest:: @ 8161C8A
+Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayWest::
 	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterLeft
 	return
 
-Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayEast:: @ 8161C95
+Route110_TrickHouseEnd_EventScript_TrickMasterFaceAwayEast::
 	applywaitmovement LOCALID_TRICK_MASTER_END, Common_Movement_WalkInPlaceFasterRight
 	return
 
-Route110_TrickHouseEnd_EventScript_TrickMasterExitTrigger:: @ 8161CA0
+Route110_TrickHouseEnd_EventScript_TrickMasterExitTrigger::
 	lockall
 	turnobject LOCALID_TRICK_MASTER_END, DIR_WEST
 	playse SE_PIN
@@ -218,10 +218,10 @@ Route110_TrickHouseEnd_EventScript_TrickMasterExitTrigger:: @ 8161CA0
 	releaseall
 	end
 
-Route110_TrickHouseEnd_Movement_KeepPlayerInRoom:: @ 8161CE8
+Route110_TrickHouseEnd_Movement_KeepPlayerInRoom:
 	walk_down
 	step_end
 
-Route110_TrickHouseEnd_Movement_TrickMasterSurprise:: @ 8161CEA
+Route110_TrickHouseEnd_Movement_TrickMasterSurprise:
 	jump_in_place_left
 	step_end

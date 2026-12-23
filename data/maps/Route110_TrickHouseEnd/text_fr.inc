@@ -1,14 +1,14 @@
-Route110_TrickHouseEnd_Text_YouveMadeItToMe::
+Route110_TrickHouseEnd_Text_YouveMadeItToMe:
 	.string "Aaargh! Tu m'as retrouvé?\n"
 	.string "Hmmm... Tu as l'œil!$"
 
-Route110_TrickHouseEnd_Text_AllNightToPlantTrees::
+Route110_TrickHouseEnd_Text_AllNightToPlantTrees:
 	.string "Il m'a fallu toute la nuit pour planter\n"
 	.string "tous ces arbres...\p"
 	.string "Tu es presque aussi balèze que moi,\n"
 	.string "à 1, 2, 3, 4, 5, 6 endroits près!$"
 
-Route110_TrickHouseEnd_Text_AllNightToMakeMaze::
+Route110_TrickHouseEnd_Text_AllNightToMakeMaze:
 	.string "Il m'a fallu toute la nuit pour faire ce\n"
 	.string "labyrinthe...\p"
 	.string "Tu es presque aussi balèze que moi,\n"
@@ -20,35 +20,35 @@ Route110_TrickHouseEnd_Text_AllNightToBringBoulders::
 	.string "Tu es presque aussi balèze que moi,\n"
 	.string "à un, deux, trois, quatre endroits près!$"
 
-Route110_TrickHouseEnd_Text_AllNightToShoveBoulders::
+Route110_TrickHouseEnd_Text_AllNightToShoveBoulders:
 	.string "Il m'a fallu toute la nuit pour pousser\n"
 	.string "jusqu'ici tous ces rochers...\p"
 	.string "Tu es presque aussi balèze que moi,\n"
 	.string "à un, deux, trois endroits près!$"
 
-Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls::
+Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls:
 	.string "Il m'a fallu une nuit pour fabriquer ces\n"
 	.string "MECAPOUPEES et une pour les questions.\p"
 	.string "Tu es presque aussi balèze que moi,\n"
 	.string "à un, deux endroits près!$"
 
-Route110_TrickHouseEnd_Text_AllNightToInstallDoors::
+Route110_TrickHouseEnd_Text_AllNightToInstallDoors:
 	.string "Il m'a fallu toute une nuit pour\n"
 	.string "installer ces portes...\p"
 	.string "Tu es presque aussi balèze que moi!$"
 
-Route110_TrickHouseEnd_Text_AllNightSettingUpArrows::
+Route110_TrickHouseEnd_Text_AllNightSettingUpArrows:
 	.string "Il m'a fallu toute la nuit pour installer\n"
 	.string "ces flèches...\p"
 	.string "Tu es aussi balèze que moi!$"
 
-Route110_TrickHouseEnd_Text_AllNightPolishingFloors::
+Route110_TrickHouseEnd_Text_AllNightPolishingFloors:
 	.string "Il m'a fallu toute la nuit pour cirer\n"
 	.string "les parquets...\p"
 	.string "Tu es plus balèze que moi!\n"
 	.string "Il est possible que...$"
 
-Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry::
+Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry:
 	.string "Que... Qu'est-ce que je vais faire? Mes\n"
 	.string "sources d'inspiration sont épuisées...\p"
 	.string "Je devrais peut-être parcourir le pays\n"
@@ -66,13 +66,13 @@ Route110_TrickHouseEnd_Text_DefeatedMeTakeTent::
 	.string "te propose de garder ce petit\l"
 	.string "souvenir!$"
 
-Route110_TrickHouseEnd_Text_NoRoomInPC::
+Route110_TrickHouseEnd_Text_NoRoomInPC:
 	.string "Quoi? Plus de place dans ton PC?\n"
 	.string "Qu'est-ce que je vais faire de ça?\p"
 	.string "J'aimerais te dire tant pis, mais je suis\n"
 	.string "sympa. J'attendrai que tu reviennes!$"
 
-Route110_TrickHouseEnd_Text_LeavingOnJourney::
+Route110_TrickHouseEnd_Text_LeavingOnJourney:
 	.string "... ... ... ... ... ...\p"
 	.string "Je vais partir à l'aventure.\n"
 	.string "En quête de nouveaux tours!\p"
@@ -80,17 +80,17 @@ Route110_TrickHouseEnd_Text_LeavingOnJourney::
 	.string "pour me divertir.\p"
 	.string "Bon, allez, à la prochaine!$"
 
-Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward::
+Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward:
 	.string "Excellent!\n"
 	.string "Tu as gagné cette récompense!$"
 
-Route110_TrickHouseEnd_Text_NoRoomForThis::
+Route110_TrickHouseEnd_Text_NoRoomForThis:
 	.string "Quoi? Tu n'as plus de place?\n"
 	.string "Combien d'objets transportes-tu déjà?\p"
 	.string "Soit, puisque tu m'as trouvé, je garde\n"
 	.string "ta récompense. Reviens me voir.$"
 
-Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou::
+Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou:
 	.string "Epargne-moi ce sourire narquois! Ne va\n"
 	.string "pas t'imaginer que tu as déjà gagné!\p"
 	.string "Je vais trouver de nouveaux tours pour\n"
@@ -98,6 +98,6 @@ Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou::
 	.string "Reviens me voir pour un autre\n"
 	.string "défi passionnant!$"
 
-Route110_TrickHouseEnd_Text_YoureIgnoringMe::
+Route110_TrickHouseEnd_Text_YoureIgnoringMe:
 	.string "Quoi? Comment oses-tu? Tu m'ignores,\n"
 	.string "maintenant? Ça me fend le cœur!$"

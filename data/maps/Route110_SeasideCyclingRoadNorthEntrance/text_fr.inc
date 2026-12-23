@@ -1,4 +1,4 @@
-Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad::
+Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad:
 	.string "Sur la PISTE CYCLABLE, on peut s'éclater\n"
 	.string "et rouler aussi vite qu'on veut.\p"
 	.string "C'est grisant d'aller très vite, mais il ne\n"

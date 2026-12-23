@@ -1,15 +1,17 @@
-Route110_TrickHousePuzzle7_MapScripts:: @ 816314C
+Route110_TrickHousePuzzle7_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route110_TrickHousePuzzle7_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route110_TrickHousePuzzle7_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Route110_TrickHousePuzzle7_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route110_TrickHousePuzzle7_OnFrame
 	.byte 0
 
-Route110_TrickHousePuzzle7_OnResume:: @ 8163161
+@ Puzzle Room 7 in RSE uses whatever puzzle Mossdeep Gym uses
+
+Route110_TrickHousePuzzle7_OnResume:
 	call Route110_TrickHousePuzzle7_EventScript_UpdateSwitchMetatiles
 	end
 
-Route110_TrickHousePuzzle7_EventScript_UpdateSwitchMetatiles:: @ 8163167
+Route110_TrickHousePuzzle7_EventScript_UpdateSwitchMetatiles::
 	call_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1, Route110_TrickHousePuzzle7_EventScript_SetSwitch1MetatilesOn
 	call_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2, Route110_TrickHousePuzzle7_EventScript_SetSwitch2MetatilesOn
 	call_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3, Route110_TrickHousePuzzle7_EventScript_SetSwitch3MetatilesOn
@@ -17,57 +19,57 @@ Route110_TrickHousePuzzle7_EventScript_UpdateSwitchMetatiles:: @ 8163167
 	call_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5, Route110_TrickHousePuzzle7_EventScript_SetSwitch5MetatilesOn
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch1MetatilesOn:: @ 8163195
+Route110_TrickHousePuzzle7_EventScript_SetSwitch1MetatilesOn::
 	setmetatile 13, 17, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Up, FALSE
 	setmetatile 12, 16, METATILE_TrickHousePuzzle_Lever_On, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch2MetatilesOn:: @ 81631A8
+Route110_TrickHousePuzzle7_EventScript_SetSwitch2MetatilesOn::
 	setmetatile 12, 13, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Up, FALSE
 	setmetatile 12, 11, METATILE_TrickHousePuzzle_Lever_On, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch3MetatilesOn:: @ 81631BB
+Route110_TrickHousePuzzle7_EventScript_SetSwitch3MetatilesOn::
 	setmetatile 7, 12, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Up, FALSE
 	setmetatile 5, 10, METATILE_TrickHousePuzzle_Lever_On, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch4MetatilesOn:: @ 81631CE
+Route110_TrickHousePuzzle7_EventScript_SetSwitch4MetatilesOn::
 	setmetatile 6, 6, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Right_Alt, FALSE
 	setmetatile 4, 4, METATILE_TrickHousePuzzle_Lever_On, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch5MetatilesOn:: @ 81631E1
+Route110_TrickHousePuzzle7_EventScript_SetSwitch5MetatilesOn::
 	setmetatile 8, 4, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Left, FALSE
 	setmetatile 7, 5, METATILE_TrickHousePuzzle_Lever_On, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch1MetatilesOff:: @ 81631F4
+Route110_TrickHousePuzzle7_EventScript_SetSwitch1MetatilesOff::
 	setmetatile 13, 17, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Down, FALSE
 	setmetatile 12, 16, METATILE_TrickHousePuzzle_Lever_Off, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch2MetatilesOff:: @ 8163207
+Route110_TrickHousePuzzle7_EventScript_SetSwitch2MetatilesOff::
 	setmetatile 12, 13, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Left, FALSE
 	setmetatile 12, 11, METATILE_TrickHousePuzzle_Lever_Off, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch3MetatilesOff:: @ 816321A
+Route110_TrickHousePuzzle7_EventScript_SetSwitch3MetatilesOff::
 	setmetatile 7, 12, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Down, FALSE
 	setmetatile 5, 10, METATILE_TrickHousePuzzle_Lever_Off, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch4MetatilesOff:: @ 816322D
+Route110_TrickHousePuzzle7_EventScript_SetSwitch4MetatilesOff::
 	setmetatile 6, 6, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Left_Alt, FALSE
 	setmetatile 4, 4, METATILE_TrickHousePuzzle_Lever_Off, TRUE
 	return
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch5MetatilesOff:: @ 8163240
+Route110_TrickHousePuzzle7_EventScript_SetSwitch5MetatilesOff::
 	setmetatile 8, 4, METATILE_TrickHousePuzzle_Arrow_RedOnBlack_Right, FALSE
 	setmetatile 7, 5, METATILE_TrickHousePuzzle_Lever_Off, TRUE
 	return
 
-Route110_TrickHousePuzzle7_OnTransition:: @ 8163253
+Route110_TrickHousePuzzle7_OnTransition:
 	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_7_STATE_2, 1, Route110_TrickHousePuzzle7_EventScript_TeleportedTransition
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2
@@ -76,33 +78,33 @@ Route110_TrickHousePuzzle7_OnTransition:: @ 8163253
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5
 	end
 
-Route110_TrickHousePuzzle7_EventScript_TeleportedTransition:: @ 816326E
+Route110_TrickHousePuzzle7_EventScript_TeleportedTransition::
 	end
 
-Route110_TrickHousePuzzle7_OnLoad:: @ 816326F
+Route110_TrickHousePuzzle7_OnLoad:
 	call_if_eq VAR_TRICK_HOUSE_PUZZLE_7_STATE_2, 1, Route110_TrickHousePuzzle7_EventScript_UpdateSwitchMetatiles
 	end
 
-Route110_TrickHousePuzzle7_OnFrame:: @ 816327B
+Route110_TrickHousePuzzle7_OnFrame:
 	map_script_2 VAR_TRICK_HOUSE_PUZZLE_7_STATE_2, 1, Route110_TrickHousePuzzle7_EventScript_ClearState2
 	.2byte 0
 
-Route110_TrickHousePuzzle7_EventScript_ClearState2:: @ 8163285
+Route110_TrickHousePuzzle7_EventScript_ClearState2::
 	setvar VAR_TRICK_HOUSE_PUZZLE_7_STATE_2, 0
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Scroll:: @ 816328B
+Route110_TrickHousePuzzle7_EventScript_Scroll::
 	lockall
 	goto_if_eq VAR_TRICK_HOUSE_PUZZLE_7_STATE, 0, Route110_TrickHousePuzzle7_EventScript_FoundScroll
 	goto Route110_TrickHousePuzzle_EventScript_ReadScrollAgain
 	end
 
-Route110_TrickHousePuzzle7_EventScript_FoundScroll:: @ 816329D
+Route110_TrickHousePuzzle7_EventScript_FoundScroll::
 	setvar VAR_TRICK_HOUSE_PUZZLE_7_STATE, 1
 	goto Route110_TrickHousePuzzle_EventScript_FoundScroll
 	end
 
-Route110_TrickHousePuzzle7_EventScript_TeleportPad:: @ 81632A8
+Route110_TrickHousePuzzle7_EventScript_TeleportPad::
 	lockall
 	setvar VAR_TRICK_HOUSE_PUZZLE_7_STATE_2, 1
 	warpteleport MAP_ROUTE110_TRICK_HOUSE_PUZZLE7, WARP_ID_NONE, 3, 19
@@ -110,7 +112,7 @@ Route110_TrickHousePuzzle7_EventScript_TeleportPad:: @ 81632A8
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Switch1:: @ 81632B9
+Route110_TrickHousePuzzle7_EventScript_Switch1::
 	lockall
 	delay 32
 	call_if_unset FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1, Route110_TrickHousePuzzle7_EventScript_SetSwitch1MetatilesOn
@@ -121,7 +123,7 @@ Route110_TrickHousePuzzle7_EventScript_Switch1:: @ 81632B9
 	goto_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1, Route110_TrickHousePuzzle7_EventScript_SetSwitch1Off
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Switch2:: @ 81632E8
+Route110_TrickHousePuzzle7_EventScript_Switch2::
 	lockall
 	delay 32
 	call_if_unset FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2, Route110_TrickHousePuzzle7_EventScript_SetSwitch2MetatilesOn
@@ -132,7 +134,7 @@ Route110_TrickHousePuzzle7_EventScript_Switch2:: @ 81632E8
 	goto_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2, Route110_TrickHousePuzzle7_EventScript_SetSwitch2Off
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Switch3:: @ 8163317
+Route110_TrickHousePuzzle7_EventScript_Switch3::
 	lockall
 	delay 32
 	call_if_unset FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3, Route110_TrickHousePuzzle7_EventScript_SetSwitch3MetatilesOn
@@ -143,7 +145,7 @@ Route110_TrickHousePuzzle7_EventScript_Switch3:: @ 8163317
 	goto_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3, Route110_TrickHousePuzzle7_EventScript_SetSwitch3Off
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Switch4:: @ 8163346
+Route110_TrickHousePuzzle7_EventScript_Switch4::
 	lockall
 	delay 32
 	call_if_unset FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4, Route110_TrickHousePuzzle7_EventScript_SetSwitch4MetatilesOn
@@ -154,7 +156,7 @@ Route110_TrickHousePuzzle7_EventScript_Switch4:: @ 8163346
 	goto_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4, Route110_TrickHousePuzzle7_EventScript_SetSwitch4Off
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Switch5:: @ 8163375
+Route110_TrickHousePuzzle7_EventScript_Switch5::
 	lockall
 	delay 32
 	call_if_unset FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5, Route110_TrickHousePuzzle7_EventScript_SetSwitch5MetatilesOn
@@ -165,67 +167,67 @@ Route110_TrickHousePuzzle7_EventScript_Switch5:: @ 8163375
 	goto_if_set FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5, Route110_TrickHousePuzzle7_EventScript_SetSwitch5Off
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch1On:: @ 81633A4
+Route110_TrickHousePuzzle7_EventScript_SetSwitch1On::
 	setflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch1Off:: @ 81633A9
+Route110_TrickHousePuzzle7_EventScript_SetSwitch1Off::
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch2On:: @ 81633AE
+Route110_TrickHousePuzzle7_EventScript_SetSwitch2On::
 	setflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch2Off:: @ 81633B3
+Route110_TrickHousePuzzle7_EventScript_SetSwitch2Off::
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch3On:: @ 81633B8
+Route110_TrickHousePuzzle7_EventScript_SetSwitch3On::
 	setflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch3Off:: @ 81633BD
+Route110_TrickHousePuzzle7_EventScript_SetSwitch3Off::
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch4On:: @ 81633C2
+Route110_TrickHousePuzzle7_EventScript_SetSwitch4On::
 	setflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch4Off:: @ 81633C7
+Route110_TrickHousePuzzle7_EventScript_SetSwitch4Off::
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch5On:: @ 81633CC
+Route110_TrickHousePuzzle7_EventScript_SetSwitch5On::
 	setflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_SetSwitch5Off:: @ 81633D1
+Route110_TrickHousePuzzle7_EventScript_SetSwitch5Off::
 	clearflag FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5
 	releaseall
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Joshua:: @ 81633D6
+Route110_TrickHousePuzzle7_EventScript_Joshua::
 	trainerbattle_single TRAINER_JOSHUA, Route110_TrickHousePuzzle7_Text_JoshuaIntro, Route110_TrickHousePuzzle7_Text_JoshuaDefeat
 	msgbox Route110_TrickHousePuzzle7_Text_JoshuaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Patricia:: @ 81633ED
+Route110_TrickHousePuzzle7_EventScript_Patricia::
 	trainerbattle_single TRAINER_PATRICIA, Route110_TrickHousePuzzle7_Text_PatriciaIntro, Route110_TrickHousePuzzle7_Text_PatriciaDefeat
 	msgbox Route110_TrickHousePuzzle7_Text_PatriciaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route110_TrickHousePuzzle7_EventScript_Alexis:: @ 8163404
+Route110_TrickHousePuzzle7_EventScript_Alexis::
 	trainerbattle_single TRAINER_ALEXIS, Route110_TrickHousePuzzle7_Text_AlexisIntro, Route110_TrickHousePuzzle7_Text_AlexisDefeat
 	msgbox Route110_TrickHousePuzzle7_Text_AlexisPostBattle, MSGBOX_AUTOCLOSE
 	end

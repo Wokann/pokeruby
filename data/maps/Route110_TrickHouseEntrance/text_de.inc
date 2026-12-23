@@ -1,47 +1,47 @@
-Route110_TrickHouseEntrance_Text_YoureBeingWatched:: @ 819BA56
+Route110_TrickHouseEntrance_Text_YoureBeingWatched:
 	.string "Du wirst beobachtet...$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBeneathDesk:: @ 819BA6E
+Route110_TrickHouseEntrance_Text_ConcealedBeneathDesk:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich unter\n"
 	.string "dem Tisch versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBehindTree:: @ 819BAC0
+Route110_TrickHouseEntrance_Text_ConcealedBehindTree:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich hinter\n"
 	.string "dem Baum versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedInDresser:: @ 819BB11
+Route110_TrickHouseEntrance_Text_ConcealedInDresser:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich in\n"
 	.string "der Kommode versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConealedBeyondWindow:: @ 819BB61
+Route110_TrickHouseEntrance_Text_ConealedBeyondWindow:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich über\n"
 	.string "dem Fenster versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedInPlanter:: @ 819BBB4
+Route110_TrickHouseEntrance_Text_ConcealedInPlanter:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich in\n"
 	.string "der Pflanze versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedInCupboard:: @ 819BC04
+Route110_TrickHouseEntrance_Text_ConcealedInCupboard:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich\n"
 	.string "im Schrank versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBehindWindow:: @ 819BC55
+Route110_TrickHouseEntrance_Text_ConcealedBehindWindow:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich hinter\n"
 	.string "dem Fenster versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBeneathCushion:: @ 819BCA8
+Route110_TrickHouseEntrance_Text_ConcealedBeneathCushion:
 	.string "Was? Grrrr...\p"
 	.string "Woher wusstest du, dass ich mich unter\n"
 	.string "dem Kissen versteckt hatte? Clever!$"
 
-Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:: @ 819BCFD
+Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:
 	.string "Sehe und staune!\p"
 	.string "Ich bin das größte lebende menschliche\n"
 	.string "Mysterium in ganz HOENN!\l"
@@ -49,7 +49,7 @@ Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:: @ 819BCFD
 	.string "RÄTSELMEISTER!\n"
 	.string "Hahaha! Erfreut dich kennen zu lernen!$"
 
-Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:: @ 819BD82
+Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:
 	.string "Du, du bist hier, um mein RÄTSELHAUS\n"
 	.string "herauszufordern, oder?\p"
 	.string "Deshalb bist du doch hier?\n"
@@ -60,26 +60,26 @@ Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:: @ 819BD82
 	.string "die Herausforderung beginnt!\p"
 	.string "Ich warte im hinteren Bereich!$"
 
-Route110_TrickHouseEntrance_Text_ItsAScroll:: @ 819BE6E
+Route110_TrickHouseEntrance_Text_ItsAScroll:
 	.string "Das ist eine Schriftrolle.$"
 
-Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll:: @ 819BE7D
+Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll:
 	.string "Hinter der Schriftrolle ist ein Loch!\p"
 	.string "Möchtest du hindurchgehen?$"
 
-Route110_TrickHouseEntrance_Text_LeavingOnJourneyNote:: @ 819BEB3
+Route110_TrickHouseEntrance_Text_LeavingOnJourneyNote:
 	.string "Auf der Schriftrolle steht etwas...\p"
 	.string "“Ich bin auf eine Reise gegangen.\n"
 	.string "Sucht mich nicht. RÄTSELMEISTER”$"
 
-Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick:: @ 819BF19
+Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick:
 	.string "Nächstes Mal nehme ich diesen Trick,\n"
 	.string "nach diesem Schema und mit List und...\p"
 	.string "Ähähähä... Ich muss sagen, ich habe mich\n"
 	.string "in meiner Brillanz mal wieder selbst\l"
 	.string "übertroffen!$"
 
-Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges:: @ 819BFAB
+Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges:
 	.string "Hah! Was???\n"
 	.string "Ach, du bist das!\p"
 	.string "Ich bin gerade dabei, mir neue Tricks\n"
@@ -89,41 +89,41 @@ Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges:: @ 819BFAB
 	.string "geben, oder? Das ist mir doch gegönnt,\l"
 	.string "oder? Danke. Komm später wieder!$"
 
-Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward:: @ 819C07E
+Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward:
 	.string "Ah, du bist es! Du willst dir deine\n"
 	.string "Belohnung von eben abholen, habe ich\l"
 	.string "Recht? Natürlich habe ich Recht!\p"
 	.string "Hier!\n"
 	.string "Das ist für dich!$"
 
-Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:: @ 819C0FC
+Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:
 	.string "Was? Du kommst nicht, um deine\n"
 	.string "Belohnung abzuholen?$"
 
-Route110_TrickHouseEntrance_Text_MechadollTakeRewardToFollow:: @ 819C128
+Route110_TrickHouseEntrance_Text_MechadollTakeRewardToFollow::
 	.string "ROBOPUPPE 5 BIN ICH!\n"
 	.string "HOLST DU DIE BELOHNUNG NICHT AB,\l"
 	.string "DANN KANNST DU RÄTSELMEISTER NICHT\l"
 	.string "FOLGEN!$"
 
-Route110_TrickHouseEntrance_Text_ThenFarewell:: @ 819C17E
+Route110_TrickHouseEntrance_Text_ThenFarewell:
 	.string "DANN LEBE WOHL.$"
 
-Route110_TrickHouseEntrance_Text_PCFullAgain:: @ 819C18D
+Route110_TrickHouseEntrance_Text_PCFullAgain:
 	.string "PC-STATUS: WIEDER VOLL.\n"
 	.string "GEMEIN DU BIST.$"
 
-Route110_TrickHousePuzzle_Text_FoundAScroll:: @ 819C1B8
+Route110_TrickHousePuzzle_Text_FoundAScroll::
 	.string "{PLAYER} findet eine Schriftrolle.$"
 
-Route110_TrickHousePuzzle_Text_MemorizedSecretCode:: @ 819C1CB
+Route110_TrickHousePuzzle_Text_MemorizedSecretCode::
 	.string "{PLAYER} lernt den geheimen Code, der\n"
 	.string "auf der Schriftrolle steht, auswendig.$"
 
-Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt:: @ 819C1FF
+Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt::
 	.string "Dort steht ein geheimer Code.$"
 
-Route110_TrickHouseEntrance_Text_DoorLockedWriteSecretCodeHere: @ 819C21F
+Route110_TrickHouseEntrance_Text_DoorLockedWriteSecretCodeHere:
 	.string "Die Tür ist verschlossen.\p"
 	.string "Bei näherer Betrachtung findet sich\n"
 	.string "ein Hinweis. “Schreibe hier den\l"

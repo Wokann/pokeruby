@@ -5,37 +5,37 @@ Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened:
 	.string "Y...\p"
 	.string "¡la puerta se ha abierto!$"
 
-Route110_TrickHousePuzzle2_Text_TedIntro::
+Route110_TrickHousePuzzle2_Text_TedIntro:
 	.string "¿Qué interruptor cierra qué agujero?$"
 
-Route110_TrickHousePuzzle2_Text_TedDefeat::
+Route110_TrickHousePuzzle2_Text_TedDefeat:
 	.string "Tras este combate, estoy\n"
 	.string "todavía más liado...$"
 
-Route110_TrickHousePuzzle2_Text_TedPostBattle::
+Route110_TrickHousePuzzle2_Text_TedPostBattle:
 	.string "¿Por qué no te pones a pulsar\n"
 	.string "interruptores y vemos qué pasa?$"
 
-Route110_TrickHousePuzzle2_Text_PaulIntro::
+Route110_TrickHousePuzzle2_Text_PaulIntro:
 	.string "Anda, así que has aceptado tu segundo\n"
 	.string "desafío de la CASA TRETA...$"
 
-Route110_TrickHousePuzzle2_Text_PaulDefeat::
+Route110_TrickHousePuzzle2_Text_PaulDefeat:
 	.string "¿Así que también se te dan\n"
 	.string "bien los combates?$"
 
-Route110_TrickHousePuzzle2_Text_PaulPostBattle::
+Route110_TrickHousePuzzle2_Text_PaulPostBattle:
 	.string "¡El MAESTRO TRETA preparó todos los\n"
 	.string "trucos de esta casa él solito!$"
 
-Route110_TrickHousePuzzle2_Text_GeorgiaIntro::
+Route110_TrickHousePuzzle2_Text_GeorgiaIntro:
 	.string "Quiero tener mi propio GIMNASIO algún\n"
 	.string "día, por eso aprendo a poner trampas.$"
 
-Route110_TrickHousePuzzle2_Text_GeorgiaDefeat::
+Route110_TrickHousePuzzle2_Text_GeorgiaDefeat:
 	.string "¡Debería haber aprendido tácticas\n"
 	.string "de combate en vez de chorradas!$"
 
-Route110_TrickHousePuzzle2_Text_GeorgiaPostBattle::
+Route110_TrickHousePuzzle2_Text_GeorgiaPostBattle:
 	.string "Eres fuerte, sí... ¡Quizás tú también\n"
 	.string "llegues a ser LÍDER algún día!$"

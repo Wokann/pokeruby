@@ -1,4 +1,4 @@
-Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad::
+Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad:
 	.string "En el CAMINO de BICIS, puedes ir\n"
 	.string "tan rápido como quieras.\p"
 	.string "Es genial correr a esa velocidad, ¡pero\n"

@@ -2,7 +2,7 @@ Route110_Text_WeCantTalkAboutEvilTeamActivities::
 	.string "Les activités de la TEAM {EVIL_TEAM} doivent\n"
 	.string "rester secrètes pour le moment.$"
 
-Route110_Text_KickUpARuckus::
+Route110_Text_KickUpARuckus:
 	.string "Je veux aller à POIVRESSEL et\n"
 	.string "provoquer une bagarre!$"
 
@@ -14,7 +14,7 @@ Route110_Text_EvilTeamActionsBringSmiles::
 	.string "Les actions de la TEAM {EVIL_TEAM} rendront\n"
 	.string "le sourire à tout le monde!$"
 
-Route110_Text_MayLetsBattle::
+Route110_Text_MayLetsBattle:
 	.string "FLORA: Salut, {PLAYER}{KUN}, ça faisait\n"
 	.string "longtemps!\p"
 	.string "En cherchant d'autres POKéMON, j'ai\n"
@@ -22,17 +22,17 @@ Route110_Text_MayLetsBattle::
 	.string "Alors...\n"
 	.string "Que dirais-tu d'un petit combat?$"
 
-Route110_Text_MayDefeated::
+Route110_Text_MayDefeated:
 	.string "Mince! Tu as un meilleur niveau que je\n"
 	.string "ne le pensais!$"
 
-Route110_Text_MayTakeThis::
+Route110_Text_MayTakeThis:
 	.string "FLORA: {PLAYER}{KUN}, toi aussi tu as passé\n"
 	.string "beaucoup de temps à l'entraînement?\p"
 	.string "Tu mérites une récompense!\n"
 	.string "Voilà de ma part!$"
 
-Route110_Text_MayExplainItemfinder::
+Route110_Text_MayExplainItemfinder:
 	.string "FLORA: C'est un CHERCH'OBJET.\p"
 	.string "Essaie-le. S'il y a un objet non visible,\n"
 	.string "il émet un son.\p"
@@ -41,24 +41,24 @@ Route110_Text_MayExplainItemfinder::
 	.string "moi, mais tu devrais t'entraîner encore\l"
 	.string "plus pour la prochaine fois.$"
 
-Route110_Text_BrendanLetsBattle::
+Route110_Text_BrendanLetsBattle:
 	.string "BRICE: Hé, {PLAYER}.\n"
 	.string "C'est donc là que tu te cachais.\l"
 	.string "Comment ça va?\p"
 	.string "T'as dressé tes POKéMON?\n"
 	.string "Je vais vérifier.$"
 
-Route110_Text_BrendanDefeated::
+Route110_Text_BrendanDefeated:
 	.string "Humm...\n"
 	.string "Pas mal du tout.$"
 
-Route110_Text_BrendanTakeThis::
+Route110_Text_BrendanTakeThis:
 	.string "BRICE: {PLAYER}, tu as continué\n"
 	.string "l'entraînement sans me prévenir...\p"
 	.string "C'est bien!\n"
 	.string "Allez, prends ça.$"
 
-Route110_Text_BrendanExplainItemfinder::
+Route110_Text_BrendanExplainItemfinder:
 	.string "BRICE: C'est un CHERCH'OBJET.\p"
 	.string "Utilise-le pour chercher des objets qui\n"
 	.string "sont invisibles.\p"
@@ -67,17 +67,17 @@ Route110_Text_BrendanExplainItemfinder::
 	.string "En tout cas, je pars à la recherche de\n"
 	.string "nouveaux POKéMON.$"
 
-Route110_Text_RideBikeAtFullSpeed::
+Route110_Text_RideBikeAtFullSpeed:
 	.string "Ce serait pas génial de rouler à fond\n"
 	.string "en VELO sur la PISTE CYCLABLE?$"
 
-Route110_Text_HairStreamsBehindMe::
+Route110_Text_HairStreamsBehindMe:
 	.string "Tu aimes mes cheveux noir corbeau qui\n"
 	.string "flottent dans mon dos?\p"
 	.string "Je les ai laissés pousser rien que\n"
 	.string "pour ça.$"
 
-Route110_Text_YouGotBikeFromRydel::
+Route110_Text_YouGotBikeFromRydel:
 	.string "Oh, hé, tu as eu ce VELO chez RODOLPHE!\p"
 	.string "Oh, ça saute aux yeux!\n"
 	.string "C'est écrit dessus...\p"
@@ -94,126 +94,126 @@ Route110_Text_YouGotBikeFromRydel::
 	.string "Tu devrais rouler un peu partout dans le\n"
 	.string "coin. Ça fait une super pub!$"
 
-Route110_Text_TwoRoads::
+Route110_Text_TwoRoads:
 	.string "Les deux routes, l'une au-dessus et\n"
 	.string "l'autre en dessous...\p"
 	.string "Une pour les POKéMON et une pour les\n"
 	.string "humains. C'est peut-être juste.$"
 
-Route110_Text_WalkOnTheLowRoad::
+Route110_Text_WalkOnTheLowRoad:
 	.string "Je n'ai pas de VELO, alors je me balade\n"
 	.string "sur la route du dessous.$"
 
-Route110_Text_BikeTechniques::
+Route110_Text_BikeTechniques:
 	.string "C'est plus sympa de faire du VELO\n"
 	.string "quand on connaît certaines techniques.\p"
 	.string "Certains endroits ne sont accessibles\n"
 	.string "qu'en utilisant une technique en vélo.$"
 
-Route110_Text_WhichShouldIChoose::
+Route110_Text_WhichShouldIChoose:
 	.string "Que dois-je faire?\p"
 	.string "Aller directement à LAVANDIA par\n"
 	.string "la PISTE CYCLABLE ou prendre la route\l"
 	.string "du bas et chercher des POkéMON?$"
 
-Route110_Text_CyclingChallengeResultSummary::
+Route110_Text_CyclingChallengeResultSummary:
 	.string "Nombre de collisions:\n"
 	.string "{STR_VAR_1}!\p"
 	.string "Temps total:\n"
 	.string "{STR_VAR_2}!$"
 
-Route110_Text_ChallengeReactionBest::
+Route110_Text_ChallengeReactionBest:
 	.string "Bravo! Superbe démonstration!\p"
 	.string "Ton amour pour le vélo vient du plus\n"
 	.string "profond de ton cœur.\l"
 	.string "Tu m'as profondément ému!$"
 
-Route110_Text_ChallengeReactionGood::
+Route110_Text_ChallengeReactionGood:
 	.string "Ta technique est remarquable.\p"
 	.string "Je te suggère juste de ralentir un peu\n"
 	.string "pour éviter les collisions.$"
 
-Route110_Text_ChallengeReactionOk::
+Route110_Text_ChallengeReactionOk:
 	.string "Je dirais que tu es sur la bonne voie.\p"
 	.string "Cependant, j'espère que tu ne vas pas\n"
 	.string "oublier le véritable plaisir du vélo.$"
 
-Route110_Text_ChallengeReactionBad::
+Route110_Text_ChallengeReactionBad:
 	.string "Je dois dire... Tes compétences\n"
 	.string "cyclistes sont très limitées.\p"
 	.string "Tu aurais sûrement besoin d'un peu\n"
 	.string "plus de pratique.$"
 
-Route110_Text_ChallengeReactionWorst::
+Route110_Text_ChallengeReactionWorst:
 	.string "... Je suis horrifié...\p"
 	.string "C'est peut-être pas ton truc le VELO,\n"
 	.string "après tout.\p"
 	.string "Tu devrais sérieusement penser à \n"
 	.string "rapporter ce VELO chez RODOLPHE.$"
 
-Route110_Text_RatedForNumberOfCollisions::
+Route110_Text_RatedForNumberOfCollisions:
 	.string "C'est la PISTE CYCLABLE.\p"
 	.string "Si tu roules de LAVANDIA à\n"
 	.string "POIVRESSEL avec le VELO COURSE,\l"
 	.string "tu pourras connaître ton nombre\l"
 	.string "de collisions et ton temps total.$"
 
-Route110_Text_AlwaysAimHigher::
+Route110_Text_AlwaysAimHigher:
 	.string "Peu importe les résultats, j'attends\n"
 	.string "plus de combativité de ta part.\p"
 	.string "Il faut toujours viser plus haut!$"
 
-Route110_Text_AcroBikesDoNotQualify::
+Route110_Text_AcroBikesDoNotQualify:
 	.string "Sur la PISTE CYCLABLE, on enregistre\n"
 	.string "le nombre de collisions et le temps total\l"
 	.string "de chaque VELO COURSE.\p"
 	.string "Ça devrait pas compter les VELOS CROSS.\n"
 	.string "Ils tournent facilement. Pas juste!$"
 
-Route110_Text_SlateportCitySign::
+Route110_Text_SlateportCitySign:
 	.string "ROUTE 110\n"
 	.string "{DOWN_ARROW} POIVRESSEL$"
 
-Route110_Text_CyclingRoadSign::
+Route110_Text_CyclingRoadSign:
 	.string "PISTE CYCLABLE DU BORD DE MER$"
 
 Route110_Text_EvilTeamRules::
 	.string "“VIVE LA TEAM {EVIL_TEAM}!”\p"
 	.string "Quelqu'un a griffonné ça sur le panneau.$"
 
-Route110_Text_Route103Sign::
+Route110_Text_Route103Sign:
 	.string "ROUTE 110\n"
 	.string "{LEFT_ARROW} ROUTE 103$"
 
-Route110_Text_SeasideParkingSign::
+Route110_Text_SeasideParkingSign:
 	.string "PARKING DU BORD DE MER$"
 
-Route110_Text_MauvilleCitySign::
+Route110_Text_MauvilleCitySign:
 	.string "ROUTE 110\n"
 	.string "{UP_ARROW} LAVANDIA$"
 
-Route110_Text_TrainerTipsPrlzSleep::
+Route110_Text_TrainerTipsPrlzSleep:
 	.string "CONSEILS AUX DRESSEURS\p"
 	.string "Vous pouvez rendre l'ennemi impuissant\n"
 	.string "en le paralysant ou en l'endormant.\p"
 	.string "C'est une technique importante pour\n"
 	.string "les combats de POKéMON.$"
 
-Route110_Text_TrainerTipsRegisterItems::
+Route110_Text_TrainerTipsRegisterItems:
 	.string "CONSEIL AUX DRESSEURS\p"
 	.string "Vous pouvez réorganiser les objets\n"
 	.string "dans le SAC en appuyant sur SELECT.$"
 
-Route110_Text_TrickHouseSign::
+Route110_Text_TrickHouseSign:
 	.string "“Trois pas {RIGHT_ARROW} et deux pas {UP_ARROW} pour\n"
 	.string "atteindre la MAISON DES PIEGES.”$"
 
-Route110_Text_BestRecord::
+Route110_Text_BestRecord:
 	.string "LE RECORD A RETENIR...\p"
 	.string "Nb de collisions: {STR_VAR_1}\p"
 	.string "Temps écoulé: {STR_VAR_2}$"
 
-Route110_Text_ThereIsNoRecord::
+Route110_Text_ThereIsNoRecord:
 	.string "LE RECORD A RETENIR...\p"
 	.string "Personne ne semble avoir relevé le défi.\n"
 	.string "Aucun record n'a été établi...$"

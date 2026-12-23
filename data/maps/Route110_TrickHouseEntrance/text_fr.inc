@@ -1,47 +1,47 @@
-Route110_TrickHouseEntrance_Text_YoureBeingWatched::
+Route110_TrickHouseEntrance_Text_YoureBeingWatched:
 	.string "On te regarde...$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBeneathDesk::
+Route110_TrickHouseEntrance_Text_ConcealedBeneathDesk:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cette table? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBehindTree::
+Route110_TrickHouseEntrance_Text_ConcealedBehindTree:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cet arbre? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedInDresser::
+Route110_TrickHouseEntrance_Text_ConcealedInDresser:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cette commode? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConealedBeyondWindow::
+Route110_TrickHouseEntrance_Text_ConealedBeyondWindow:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cette fenêtre? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedInPlanter::
+Route110_TrickHouseEntrance_Text_ConcealedInPlanter:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cette plante? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedInCupboard::
+Route110_TrickHouseEntrance_Text_ConcealedInCupboard:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cette armoire? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBehindWindow::
+Route110_TrickHouseEntrance_Text_ConcealedBehindWindow:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "derrière cette fenêtre? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_ConcealedBeneathCushion::
+Route110_TrickHouseEntrance_Text_ConcealedBeneathCushion:
 	.string "Hein? Grrr...\p"
 	.string "Comment as-tu su que je me cachais\n"
 	.string "sous ce coussin? Tu as l'œil!$"
 
-Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster::
+Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster:
 	.string "Prends garde!\p"
 	.string "Car je suis l'homme le plus mystérieux\n"
 	.string "de toute la région de HOENN!\l"
@@ -49,7 +49,7 @@ Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster::
 	.string "Le MAITRE DES PIEGES!\n"
 	.string "Ouahahaha! Enchanté de te rencontrer!$"
 
-Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse::
+Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse:
 	.string "Toi, tu viens relever les défis de ma\n"
 	.string "MAISON DES PIEGES, n'est-ce pas?\p"
 	.string "C'est pour ça que tu es ici, hein?\n"
@@ -59,25 +59,25 @@ Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse::
 	.string "au plus grand des mystères!\p"
 	.string "Je t'attendrai derrière!$"
 
-Route110_TrickHouseEntrance_Text_ItsAScroll::
+Route110_TrickHouseEntrance_Text_ItsAScroll:
 	.string "C'est un parchemin.$"
 
-Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll::
+Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll:
 	.string "Il y a un trou derrière le parchemin!\p"
 	.string "Voulez-vous entrer?$"
 
-Route110_TrickHouseEntrance_Text_LeavingOnJourneyNote::
+Route110_TrickHouseEntrance_Text_LeavingOnJourneyNote:
 	.string "Un mot est accroché au parchemin...\p"
 	.string "“Je suis parti en voyage. Inutile de\n"
 	.string "me chercher. LE MAITRE DES PIEGES”$"
 
-Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick::
+Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick:
 	.string "La prochaine fois, j'utiliserai ce truc,\n"
 	.string "cette ruse aussi, et cette feinte...\p"
 	.string "Héhéhéhé... Si je peux me permettre,\n"
 	.string "ça va être super dur, même pour moi!$"
 
-Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges::
+Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges:
 	.string "Hein? Quoi?!\n"
 	.string "Oh, c'est toi!\p"
 	.string "Je suis en train de réfléchir à de\n"
@@ -87,14 +87,14 @@ Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges::
 	.string "crois pas? C'est la moindre des choses!\l"
 	.string "Reviens me voir plus tard!$"
 
-Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward::
+Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward:
 	.string "Ah, c'est toi! Tu viens chercher\n"
 	.string "la récompense de la dernière fois,\l"
 	.string "n'est-ce pas? Je suis perspicace!\p"
 	.string "Tiens!\n"
 	.string "Je vais te la donner!$"
 
-Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward::
+Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:
 	.string "Hein? Tu ne viens pas chercher\n"
 	.string "ta récompense?$"
 
@@ -103,10 +103,10 @@ Route110_TrickHouseEntrance_Text_MechadollTakeRewardToFollow::
 	.string "SI RECOMPENSE PAS PRISE PAR TOI, ALORS\l"
 	.string "MAITRE DES PIEGES PAS POUVOIR SUIVRE.$"
 
-Route110_TrickHouseEntrance_Text_ThenFarewell::
+Route110_TrickHouseEntrance_Text_ThenFarewell:
 	.string "AU REVOIR DONC.$"
 
-Route110_TrickHouseEntrance_Text_PCFullAgain::
+Route110_TrickHouseEntrance_Text_PCFullAgain:
 	.string "ETAT DU PC: ENCORE PLEIN.\n"
 	.string "C'EST PAS SYMPA.$"
 

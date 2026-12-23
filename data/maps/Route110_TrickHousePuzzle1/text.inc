@@ -1,38 +1,39 @@
-Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened: @ 819CAD1
+Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened:
 	.string "{PLAYER} wrote down the secret code\n"
 	.string "on the door.\p"
 	.string "“TRICK MASTER is fabulous.”\n"
 	.string "... ... ... ... ... ... ... ...\p"
 	.string "The lock clicked open!$"
 
-Route110_TrickHousePuzzle1_Text_SallyIntro:: @ 819CB4F
+Route110_TrickHousePuzzle1_Text_SallyIntro:
 	.string "I'll hack and slash my way to victory\n"
 	.string "with the CUT we just learned!$"
 
-Route110_TrickHousePuzzle1_Text_SallyDefeat:: @ 819CB93
+Route110_TrickHousePuzzle1_Text_SallyDefeat:
 	.string "Why are you so serious?$"
 
-Route110_TrickHousePuzzle1_Text_SallyPostBattle:: @ 819CBAB
+Route110_TrickHousePuzzle1_Text_SallyPostBattle:
 	.string "I never get tired of hacking\n"
 	.string "and slashing!$"
 
-Route110_TrickHousePuzzle1_Text_EddieIntro:: @ 819CBD6
+Route110_TrickHousePuzzle1_Text_EddieIntro:
 	.string "I wandered into this weird house\n"
 	.string "by accident...$"
 
-Route110_TrickHousePuzzle1_Text_EddieDefeat:: @ 819CC06
+Route110_TrickHousePuzzle1_Text_EddieDefeat:
 	.string "And now I've lost...$"
 
-Route110_TrickHousePuzzle1_Text_EddiePostBattle:: @ 819CC1B
+Route110_TrickHousePuzzle1_Text_EddiePostBattle:
 	.string "I lost my way, I lost a battle, and I'm\n"
 	.string "even more lost... I can't get out...$"
 
-Route110_TrickHousePuzzle1_Text_RobinIntro:: @ 819CC68
+Route110_TrickHousePuzzle1_Text_RobinIntro:
 	.string "Just who is the TRICK MASTER?$"
 
-Route110_TrickHousePuzzle1_Text_RobinDefeat:: @ 819CC86
+Route110_TrickHousePuzzle1_Text_RobinDefeat:
 	.string "I lost while I was lost in thought!$"
 
-Route110_TrickHousePuzzle1_Text_RobinPostBattle:: @ 819CCAA
+Route110_TrickHousePuzzle1_Text_RobinPostBattle:
 	.string "You're strong!\n"
 	.string "Just who are you?$"
+
