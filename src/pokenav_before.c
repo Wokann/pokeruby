@@ -3118,8 +3118,8 @@ void HandleTrainerEyesDetails(void)
         gPokenavState->callbackStep++;
         break;
     case 5:
-        BufferTrainerEyesListRowText((u8 *)(gSharedMem + 0x8788), *(u16 *)(gSharedMem + 0x8788 - 0x1A));
-        CreateTrainerEyesNameSprites((u8 *)(gSharedMem + 0x8788));
+        BufferTrainerEyesListRowText(gPokenavState->pokenavTextBuffer, gPokenavState->listSelectedIndex);
+        CreateTrainerEyesNameSprites(gPokenavState->pokenavTextBuffer);
         gPokenavState->callbackStep++;
         break;
     case 6:
