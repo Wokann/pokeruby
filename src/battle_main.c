@@ -291,14 +291,14 @@ static void CB2_InitBattleInternal(void)
 
     REG_MOSAIC = 0;
     REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
-    REG_WIN0V = WIN_RANGE(80, 81);
+    REG_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
     REG_WININ = 0;
     REG_WINOUT = 0;
     gBattle_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
-    gBattle_WIN0V = WIN_RANGE(80, 81);
+    gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
     ScanlineEffect_Clear();
 
-    for (i = 0; i < 80; i++)
+    for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
     {
         gScanlineEffectRegBuffers[0][i] = WIN_RANGE(0, DISPLAY_WIDTH);
         gScanlineEffectRegBuffers[1][i] = WIN_RANGE(0, DISPLAY_WIDTH);
@@ -1323,14 +1323,14 @@ void CB2_InitEndLinkBattle(void)
     CpuFill32(0, (void *)VRAM, VRAM_SIZE);
     REG_MOSAIC = 0;
     REG_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
-    REG_WIN0V = WIN_RANGE(80, 81);
+    REG_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
     REG_WININ = 0;
     REG_WINOUT = 0;
     gBattle_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
-    gBattle_WIN0V = WIN_RANGE(80, 81);
+    gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
     ScanlineEffect_Clear();
 
-    for (i = 0; i < 80; i++)
+    for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
     {
         gScanlineEffectRegBuffers[0][i] = WIN_RANGE(0, DISPLAY_WIDTH);
         gScanlineEffectRegBuffers[1][i] = WIN_RANGE(0, DISPLAY_WIDTH);
