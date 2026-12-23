@@ -1022,15 +1022,19 @@ void Debug_StartLinkTimer(void)
     gDebugLinkTimerStartCount++;
 }
 
+#define tTimer data[0]
+
 static void Task_DebugLinkTimer(u8 taskId)
 {
-    gTasks[taskId].data[0]++;
-    if (gTasks[taskId].data[0] == 30)
+    gTasks[taskId].tTimer++;
+    if (gTasks[taskId].tTimer == 30)
     {
-        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].tTimer = 0;
         gDebugLinkTimerFlags |= 1;
     }
 }
+
+#undef tTimer
 #endif
 
 static void Task_WaitExitToScript(u8 taskId)

@@ -2626,6 +2626,11 @@ void HideDebugBattleMoveCursor(void)
 	gSharedMem[gDebugBattleMoveCursorTilemapOffsets[gDebugBattlePartyEditorSide][gDebugBattlePartyEditorMoveSlot]] = 0x81;
 }
 
+#define tState          data[0]
+#define tMonSpriteId    data[1]
+#define tCursorPosition data[2]
+#define tYesNoCursor    data[3]
+
 void InitDebugFlyingMonSpriteOffsetEditor(void)
 {
 	s32 i;
@@ -2680,8 +2685,8 @@ void InitDebugFlyingMonSpriteOffsetEditor(void)
 	SetVBlankCallback(VBlankCB_DebugFlyingMonSpriteOffsetEditor);
 	m4aMPlayAllStop();
 	taskId = CreateTask(Task_DebugFlyingMonSpriteOffsetEditor, 0);
-	gTasks[taskId].data[0] = 0;
-	gTasks[taskId].data[1] = spriteId;
+	gTasks[taskId].tState = 0;
+	gTasks[taskId].tMonSpriteId = spriteId;
 	SetMainCallback2(CB2_DebugFlyingMonSpriteOffsetEditor);
 }
 
@@ -2718,7 +2723,7 @@ void DrawDebugFlyingMonSpriteOffset(u8 taskId)
     ConvertIntToDecimalStringN(gBattleTextBuff1 + 4, gDebugFlyingMonSpriteOffsets[gCurrentMove - 1], STR_CONV_MODE_LEADING_ZEROS, 3);
     Text_InitWindow(&gSharedTextWindow, gBattleTextBuff1, 162, 2, 37);
     Text_PrintWindowToEnd(&gSharedTextWindow);
-    gSprites[gTasks[taskId].data[1]].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
+    gSprites[gTasks[taskId].tMonSpriteId].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
 }
 
 void ReloadDebugFlyingMonSprite(u8 taskId)
@@ -2731,9 +2736,9 @@ void ReloadDebugFlyingMonSprite(u8 taskId)
       gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT],
       gCurrentMove);
     LoadCompressedPalette(gMonPaletteTable[gCurrentMove].data, OBJ_PLTT_ID(1), PLTT_SIZE_4BPP);
-    gSprites[gTasks[taskId].data[1]].y = gMonFrontPicCoords[gCurrentMove].y_offset + 40;
-    gSprites[gTasks[taskId].data[1]].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
-    StartSpriteAnim(&gSprites[gTasks[taskId].data[1]], 0);
+    gSprites[gTasks[taskId].tMonSpriteId].y = gMonFrontPicCoords[gCurrentMove].y_offset + 40;
+    gSprites[gTasks[taskId].tMonSpriteId].y2 = -gDebugFlyingMonSpriteOffsets[gCurrentMove - 1];
+    StartSpriteAnim(&gSprites[gTasks[taskId].tMonSpriteId], 0);
 }
 
 void ChangeDebugFlyingMonSpecies(s8 direction, u8 taskId)
@@ -2771,15 +2776,15 @@ void SetDebugFlyingMonEditorMenuState(u8 taskId, u8 returnToHeightEditor)
         DrawDebugFlyingMonSpecies();
         DrawDebugFlyingMonSpriteOffset(taskId);
         ReloadDebugFlyingMonSprite(taskId);
-        gTasks[taskId].data[0] = 1;
+        gTasks[taskId].tState = 1;
     }
     else
     {
         HandleBattleWindow(24, 28, 29, 33, FALSE);
-        gTasks[taskId].data[0] = 2;
+        gTasks[taskId].tState = 2;
         Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonLoadSaveMenu, 656, 26, 29);
         Text_PrintWindowToEnd(&gSharedTextWindow);
-        gTasks[taskId].data[3] = 0;
+        gTasks[taskId].tYesNoCursor = 0;
         ShowDebugFlyingMonYesNoCursor(0);
     }
 }
@@ -2795,66 +2800,66 @@ void ShowDebugFlyingMonFlashConfirmation(u8 taskId, u8 save)
     HandleBattleWindow(24, 28, 29, 33, FALSE);
     if (save != 0)
     {
-        gTasks[taskId].data[0] = 4;
+        gTasks[taskId].tState = 4;
         Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonSaveConfirm, 144, 2, 35);
     }
     else
     {
-        gTasks[taskId].data[0] = 3;
+        gTasks[taskId].tState = 3;
         Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonLoadConfirm, 144, 2, 35);
     }
     Text_PrintWindowToEnd(&gSharedTextWindow);
     Text_InitWindow(&gSharedTextWindow, gText_BattleYesNoChoice, 656, 26, 29);
     Text_PrintWindowToEnd(&gSharedTextWindow);
-    gTasks[taskId].data[3] = 1;
+    gTasks[taskId].tYesNoCursor = 1;
     ShowDebugFlyingMonYesNoCursor(1);
 }
 
 void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tState)
     {
     case 0:
         DrawDebugFlyingMonSpecies();
         DrawDebugFlyingMonSpriteOffset(taskId);
         Text_InitWindow(&gSharedTextWindow, gText_DebugFlyingMonEditorMenu, 400, 19, 35);
         Text_PrintWindowToEnd(&gSharedTextWindow);
-        gTasks[taskId].data[0]++;
-        ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
+        gTasks[taskId].tState++;
+        ActionSelectionCreateCursorAt(gTasks[taskId].tCursorPosition, 0);
         break;
     case 1:
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
-            gTasks[taskId].data[2] &= ~2;
-            ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].tCursorPosition);
+            gTasks[taskId].tCursorPosition &= ~2;
+            ActionSelectionCreateCursorAt(gTasks[taskId].tCursorPosition, 0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
-            gTasks[taskId].data[2] |= 2;
-            ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].tCursorPosition);
+            gTasks[taskId].tCursorPosition |= 2;
+            ActionSelectionCreateCursorAt(gTasks[taskId].tCursorPosition, 0);
         }
         else if (JOY_NEW(DPAD_LEFT))
         {
             PlaySE(SE_SELECT);
-            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
-            gTasks[taskId].data[2] &= ~1;
-            ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].tCursorPosition);
+            gTasks[taskId].tCursorPosition &= ~1;
+            ActionSelectionCreateCursorAt(gTasks[taskId].tCursorPosition, 0);
         }
         else if (JOY_NEW(DPAD_RIGHT))
         {
             PlaySE(SE_SELECT);
-            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].data[2]);
-            gTasks[taskId].data[2] |= 1;
-            ActionSelectionCreateCursorAt(gTasks[taskId].data[2], 0);
+            ActionSelectionDestroyCursorAtDummy(gTasks[taskId].tCursorPosition);
+            gTasks[taskId].tCursorPosition |= 1;
+            ActionSelectionCreateCursorAt(gTasks[taskId].tCursorPosition, 0);
         }
         else if (JOY_REPEAT(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            switch (gTasks[taskId].data[2])
+            switch (gTasks[taskId].tCursorPosition)
             {
             case 0:
                 if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] < MON_PIC_HEIGHT)
@@ -2883,7 +2888,7 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         else if (JOY_REPEAT(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            switch (gTasks[taskId].data[2])
+            switch (gTasks[taskId].tCursorPosition)
             {
             case 0:
                 if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] > 0)
@@ -2912,7 +2917,7 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         else if (JOY_REPEAT(R_BUTTON))
         {
             PlaySE(SE_SELECT);
-            switch (gTasks[taskId].data[2])
+            switch (gTasks[taskId].tCursorPosition)
             {
             case 0:
                 if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] < MON_PIC_HEIGHT)
@@ -2943,7 +2948,7 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         else if (JOY_REPEAT(L_BUTTON))
         {
             PlaySE(SE_SELECT);
-            switch (gTasks[taskId].data[2])
+            switch (gTasks[taskId].tCursorPosition)
             {
             case 0:
                 if (gDebugFlyingMonSpriteOffsets[gCurrentMove - 1] > 0)
@@ -2977,21 +2982,21 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
-            gTasks[taskId].data[3] = 0;
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].tYesNoCursor);
+            gTasks[taskId].tYesNoCursor = 0;
             ShowDebugFlyingMonYesNoCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
-            gTasks[taskId].data[3] = 1;
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].tYesNoCursor);
+            gTasks[taskId].tYesNoCursor = 1;
             ShowDebugFlyingMonYesNoCursor(1);
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            ShowDebugFlyingMonFlashConfirmation(taskId, gTasks[taskId].data[3]);
+            ShowDebugFlyingMonFlashConfirmation(taskId, gTasks[taskId].tYesNoCursor);
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -3003,15 +3008,15 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
-            gTasks[taskId].data[3] = 0;
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].tYesNoCursor);
+            gTasks[taskId].tYesNoCursor = 0;
             ShowDebugFlyingMonYesNoCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
-            gTasks[taskId].data[3] = 1;
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].tYesNoCursor);
+            gTasks[taskId].tYesNoCursor = 1;
             ShowDebugFlyingMonYesNoCursor(1);
         }
         else
@@ -3019,7 +3024,7 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
             if (JOY_NEW(A_BUTTON))
             {
                 PlaySE(SE_SELECT);
-                if (gTasks[taskId].data[3] == 0)
+                if (gTasks[taskId].tYesNoCursor == 0)
                     ReadDebugDataFromFlash(31, gDebugFlyingMonSpriteOffsets, (NUM_SPECIES - 1));
             }
             else if (JOY_NEW(B_BUTTON))
@@ -3033,21 +3038,21 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         if (JOY_NEW(DPAD_UP))
         {
             PlaySE(SE_SELECT);
-            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
-            gTasks[taskId].data[3] = 0;
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].tYesNoCursor);
+            gTasks[taskId].tYesNoCursor = 0;
             ShowDebugFlyingMonYesNoCursor(0);
         }
         else if (JOY_NEW(DPAD_DOWN))
         {
             PlaySE(SE_SELECT);
-            HideDebugFlyingMonYesNoCursor(gTasks[taskId].data[3]);
-            gTasks[taskId].data[3] = 1;
+            HideDebugFlyingMonYesNoCursor(gTasks[taskId].tYesNoCursor);
+            gTasks[taskId].tYesNoCursor = 1;
             ShowDebugFlyingMonYesNoCursor(1);
         }
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            if (gTasks[taskId].data[3] == 0)
+            if (gTasks[taskId].tYesNoCursor == 0)
                 WriteDebugDataToFlash(31, gDebugFlyingMonSpriteOffsets, (NUM_SPECIES - 1));
             SetDebugFlyingMonEditorMenuState(taskId, 1);
         }
@@ -3059,6 +3064,11 @@ void Task_DebugFlyingMonSpriteOffsetEditor(u8 taskId)
         break;
     }
 }
+
+#undef tState
+#undef tMonSpriteId
+#undef tCursorPosition
+#undef tYesNoCursor
 
 u8 IsDebugFlashUnavailable(void)
 {

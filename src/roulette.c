@@ -2477,10 +2477,10 @@ void Task_RouletteDebugSetCoins(u8 taskId)
 
     if (JOY_NEW(A_BUTTON))
     {
-        gTasks[taskId].data[13]++;
-        if (gTasks[taskId].data[13] == 10000)
-            gTasks[taskId].data[13] = 0;
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+        gTasks[taskId].tCoins++;
+        if (gTasks[taskId].tCoins == MAX_COINS + 1)
+            gTasks[taskId].tCoins = 0;
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
 #if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
@@ -2491,10 +2491,10 @@ void Task_RouletteDebugSetCoins(u8 taskId)
     }
     else if (JOY_NEW(B_BUTTON))
     {
-        gTasks[taskId].data[13]--;
-        if (gTasks[taskId].data[13] == -1)
-            gTasks[taskId].data[13] = 9999;
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+        gTasks[taskId].tCoins--;
+        if (gTasks[taskId].tCoins == -1)
+            gTasks[taskId].tCoins = MAX_COINS;
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
 #if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
@@ -2505,10 +2505,10 @@ void Task_RouletteDebugSetCoins(u8 taskId)
     }
     else if (JOY_NEW(R_BUTTON))
     {
-        gTasks[taskId].data[13] += 10;
-        if (gTasks[taskId].data[13] > 9999)
-            gTasks[taskId].data[13] -= 9999;
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+        gTasks[taskId].tCoins += 10;
+        if (gTasks[taskId].tCoins > MAX_COINS)
+            gTasks[taskId].tCoins -= MAX_COINS;
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
 #if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
@@ -2519,10 +2519,10 @@ void Task_RouletteDebugSetCoins(u8 taskId)
     }
     else if (JOY_NEW(L_BUTTON))
     {
-        gTasks[taskId].data[13] -= 10;
-        if (gTasks[taskId].data[13] < 0)
-            gTasks[taskId].data[13] += 9999;
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+        gTasks[taskId].tCoins -= 10;
+        if (gTasks[taskId].tCoins < 0)
+            gTasks[taskId].tCoins += MAX_COINS;
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
 #if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
@@ -2533,9 +2533,9 @@ void Task_RouletteDebugSetCoins(u8 taskId)
     }
     else if (JOY_NEW(START_BUTTON))
     {
-        gSaveBlock1.coins = gTasks[taskId].data[13];
+        gSaveBlock1.coins = gTasks[taskId].tCoins;
         gTasks[taskId].func = Task_PrintRouletteEntryMsg;
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
 #if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
@@ -2547,9 +2547,9 @@ void Task_RouletteDebugSetCoins(u8 taskId)
     }
     else if (JOY_NEW(SELECT_BUTTON))
     {
-        gSaveBlock1.coins = gTasks[taskId].data[13];
+        gSaveBlock1.coins = gTasks[taskId].tCoins;
         gTasks[taskId].func = Task_PrintRouletteEntryMsg;
-        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+        ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
 #if ENGLISH
         StringExpandPlaceholders(gStringVar4, coinText);
         Menu_PrintText(gStringVar4, 2, 1);
@@ -2563,10 +2563,10 @@ void Task_RouletteDebugSetCoins(u8 taskId)
 
 void Task_RouletteDebugInit(u8 taskId)
 {
-    gTasks[taskId].data[13] = gSaveBlock1.coins;
+    gTasks[taskId].tCoins = gSaveBlock1.coins;
     if (Random() & 1)
         gSpecialVar_0x8004 |= 128;
-    ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].data[13], 1, 4);
+    ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCoins, STR_CONV_MODE_RIGHT_ALIGN, 4);
     StringExpandPlaceholders(gStringVar4, gText_RouletteCoins);
     Menu_DrawStdWindowFrame(0, 0, 9, 3);
 #if ENGLISH
@@ -4474,18 +4474,18 @@ void SpriteCB_DebugForceBallStuck(struct Sprite *sprite)
     if (Random() & 1)
     {
         sRoulette->ballAngleSpeed = 0;
-        sRoulette->stuckHitSlot = (sRoulette->hitSlot + 1) % 12;
+        sRoulette->stuckHitSlot = (sRoulette->hitSlot + 1) % NUM_ROULETTE_SLOTS;
     }
     else
     {
         sRoulette->ballAngleSpeed = ({f32 f = sRouletteTables[sRoulette->tableId].var1C; f * 2;});
         sRoulette->stuckHitSlot = sRoulette->hitSlot;
     }
-    sprite->data[0] = 1;
+    sprite->sStillStuck = TRUE;
     sprite->data[2] = sRouletteTables[sRoulette->tableId].randDistanceLow;
     sRoulette->ballFallSpeed = 0.085f;
     sprite->callback = SpriteCB_RollBall_TryLandAdjacent;
-    sprite->data[1] = 5;
+    sprite->sState = 5;
 }
 
 #endif

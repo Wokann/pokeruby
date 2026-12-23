@@ -7475,12 +7475,14 @@ static const struct {const u8 *text; void (*func)();} sDebugSlotBiasChoices[] =
     {sDebugSlotText_ReelTime, DebugSlot_ForceReelTimeBias},
 };
 
+#define tState data[0]
+
 static void Task_DebugSlotMenu(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     s8 selection;
 
-    switch (task->data[0])
+    switch (task->tState)
     {
     case 0:
 #if DEBUG_FIX
@@ -7490,7 +7492,7 @@ static void Task_DebugSlotMenu(u8 taskId)
 #endif
 
         DebugSlot_DrawStats();
-        task->data[0]++;
+        task->tState++;
         break;
     case 1:
         if (JOY_NEW(B_BUTTON))
@@ -7502,7 +7504,7 @@ static void Task_DebugSlotMenu(u8 taskId)
         if (JOY_NEW(DPAD_LEFT))
         {
             sSlotMachine->machineId--;
-            if ((s8)sSlotMachine->machineId < 0)  // Why? It's unsigned
+            if ((s8)sSlotMachine->machineId < 0)  // Decrementing machine 0 wraps the u8 to 255.
                 sSlotMachine->machineId = SLOT_MACHINE_LUCKIEST;
             DebugSlot_PrintMachineSetting();
             break;
@@ -7517,7 +7519,7 @@ static void Task_DebugSlotMenu(u8 taskId)
         }
         if (JOY_NEW(A_BUTTON))
         {
-            task->data[0] = 3;
+            task->tState = 3;
             Menu_EraseScreen();
             Menu_DrawStdWindowFrame(0, 0, 9, 5);
             Menu_PrintText(sDebugSlotText_Adjust100, 1, 1);
@@ -7533,7 +7535,7 @@ static void Task_DebugSlotMenu(u8 taskId)
             Menu_PrintText(sDebugSlotText_SelectDrawing, 1, 1);
             PrintMenuActionTextsAtPos(2, 3, 8, (void *)sDebugSlotBiasChoices);
             InitMenu(0, 1, 3, 8, 0, 9);
-            task->data[0]++;
+            task->tState++;
         }
         if (JOY_NEW(START_BUTTON))
         {
@@ -7591,6 +7593,8 @@ static void Task_DebugSlotMenu(u8 taskId)
         break;
     }
 }
+
+#undef tState
 
 static const u8 sDebugSlotText_CountError[] = DTR("·カウントエラーがおきました", "Count error occured.");
 static const u8 sDebugSlotText_ReelProcessingError[] = DTR("·リールそうさで　エラーが　おきました", "Reel processing error occurred.");
