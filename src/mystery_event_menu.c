@@ -1,5 +1,4 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "mystery_event_menu.h"
 #include "link.h"
 #include "main.h"
@@ -14,16 +13,16 @@
 #include "strings.h"
 #include "task.h"
 #include "text.h"
+#include "constants/rgb.h"
 #include "title_screen.h"
 #include "ewram.h"
 #include "debug.h"
-static EWRAM_DATA u8 sUnused = 0;
 
-static void VBlankCB(void);
-static bool8 CheckLanguageMatch(void);
-static bool8 GetEventLoadMessage(u8 *dest, u32 status);
 static void CB2_MysteryEventMenu(void);
 
+static EWRAM_DATA u8 sUnused = 0; // set but unused
+
+// code
 static void VBlankCB(void)
 {
     LoadOam();
@@ -179,7 +178,6 @@ static void CB2_MysteryEventMenu(void)
             gMain.state = 15;
         }
         break;
-
     case 7:
         if (Menu_UpdateWindowText())
             gMain.state++;
