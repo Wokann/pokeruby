@@ -1,4 +1,4 @@
-BerryTreeScript:: @ 81A14DD
+BerryTreeScript::
 	special ObjectEventInteractionGetBerryTreeData
 	switch VAR_0x8004
 	case BERRY_STAGE_SPARKLING, BerryTree_EventScript_Sparkling
@@ -10,7 +10,7 @@ BerryTreeScript:: @ 81A14DD
 	case BERRY_STAGE_BERRIES, BerryTree_EventScript_CheckBerryFullyGrown
 	end
 
-BerryTree_EventScript_Sparkling:: @ 81A1533
+BerryTree_EventScript_Sparkling::
 	lockall
 	message BerryTree_Text_ExclamationPoint
 	waitmessage
@@ -18,7 +18,7 @@ BerryTree_EventScript_Sparkling:: @ 81A1533
 	releaseall
 	end
 
-BerryTree_EventScript_CheckSoil:: @ 81A153D
+BerryTree_EventScript_CheckSoil::
 	lock
 	faceplayer
 	specialvar VAR_RESULT, PlayerHasBerries
@@ -29,45 +29,46 @@ BerryTree_EventScript_CheckSoil:: @ 81A153D
 	release
 	end
 
-BerryTree_EventScript_WantToPlant:: @ 81A1558
+BerryTree_EventScript_WantToPlant::
 	msgbox BerryTree_Text_WantToPlant, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, BerryTree_EventScript_ChooseBerryToPlant
 	goto_if_eq VAR_RESULT, NO, BerryTree_EventScript_CancelPlanting
 	end
 
-BerryTree_EventScript_ChooseBerryToPlant:: @ 81A1577
+BerryTree_EventScript_ChooseBerryToPlant::
 	fadescreen FADE_TO_BLACK
 	closemessage
 	special Bag_ChooseBerry
 	goto_if_eq VAR_ITEM_ID, ITEM_NONE, BerryTree_EventScript_CancelPlanting
-	removeitem VAR_ITEM_ID, 1
+	removeitem VAR_ITEM_ID
 	call BerryTree_EventScript_PlantBerry
-BerryTree_EventScript_CancelPlanting:: @ 81A1593
+
+BerryTree_EventScript_CancelPlanting::
 	release
 	end
 
-BerryTree_EventScript_CheckBerryStage1:: @ 81A1595
+BerryTree_EventScript_CheckBerryStage1::
 	lockall
 	message BerryTree_Text_BerryGrowthStage1
 	waitmessage
 	waitbuttonpress
 	goto BerryTree_EventScript_WantToWater
 
-BerryTree_EventScript_CheckBerryStage2:: @ 81A15A2
+BerryTree_EventScript_CheckBerryStage2::
 	lockall
 	message BerryTree_Text_BerryGrowthStage2
 	waitmessage
 	waitbuttonpress
 	goto BerryTree_EventScript_WantToWater
 
-BerryTree_EventScript_CheckBerryStage3:: @ 81A15AF
+BerryTree_EventScript_CheckBerryStage3::
 	lockall
 	message BerryTree_Text_BerryGrowthStage3
 	waitmessage
 	waitbuttonpress
 	goto BerryTree_EventScript_WantToWater
 
-BerryTree_EventScript_CheckBerryStage4:: @ 81A15BC
+BerryTree_EventScript_CheckBerryStage4::
 	call BerryTree_EventScript_GetCareAdverb
 	lockall
 	message BerryTree_Text_BerryGrowthStage4
@@ -75,21 +76,24 @@ BerryTree_EventScript_CheckBerryStage4:: @ 81A15BC
 	waitbuttonpress
 	goto BerryTree_EventScript_WantToWater
 
-BerryTree_EventScript_GetCareAdverb:: @ 81A15CE
+@ VAR_0x8005 here is the number of growth stages watered
+@ Buffered by ObjectEventInteractionGetBerryTreeData
+BerryTree_EventScript_GetCareAdverb::
 	goto_if_eq VAR_0x8005, 0, BerryTree_EventScript_SetAdverbPoor
 	goto_if_eq VAR_0x8005, NUM_WATER_STAGES, BerryTree_EventScript_SetAdverbGreat
 	bufferstring STR_VAR_2, BerryTree_Text_CareAdverbGood
 	return
 
-BerryTree_EventScript_SetAdverbGreat:: @ 81A15EB
+BerryTree_EventScript_SetAdverbGreat::
 	bufferstring STR_VAR_2, BerryTree_Text_CareAdverbGreat
 	return
 
-BerryTree_EventScript_SetAdverbPoor:: @ 81A15F2
+BerryTree_EventScript_SetAdverbPoor::
 	bufferstring STR_VAR_2, BerryTree_Text_CareAdverbPoor
 	return
 
-BerryTree_EventScript_CheckBerryFullyGrown:: @ 81A15F9
+@ VAR_0x8006 here is the number of berries
+BerryTree_EventScript_CheckBerryFullyGrown::
 	buffernumberstring STR_VAR_2, VAR_0x8006
 	lock
 	faceplayer
@@ -97,7 +101,7 @@ BerryTree_EventScript_CheckBerryFullyGrown:: @ 81A15F9
 	goto_if_eq VAR_RESULT, YES, BerryTree_EventScript_PickBerry
 	goto_if_eq VAR_RESULT, NO, BerryTree_EventScript_CancelPickingBerry
 
-BerryTree_EventScript_PickBerry:: @ 81A161D
+BerryTree_EventScript_PickBerry::
 	special ObjectEventInteractionPickBerryTree
 	goto_if_eq VAR_0x8004, FALSE, BerryTree_EventScript_BerryPocketFull
 	special ObjectEventInteractionRemoveBerryTree
@@ -112,41 +116,42 @@ BerryTree_EventScript_PickBerry:: @ 81A161D
 	release
 	end
 
-BerryTree_EventScript_BerryPocketFull:: @ 81A1642
+BerryTree_EventScript_BerryPocketFull::
 	message BerryTree_Text_BerryPocketFull
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
-BerryTree_EventScript_CancelPickingBerry:: @ 81A164B
+BerryTree_EventScript_CancelPickingBerry::
 	message BerryTree_Text_BerryLeftUnpicked
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
-BerryTree_EventScript_ItemUsePlantBerry:: @ 81A1654
+BerryTree_EventScript_ItemUsePlantBerry::
 	lockall
 	special ObjectEventInteractionGetBerryTreeData
 	call BerryTree_EventScript_PlantBerry
 	releaseall
 	end
 
-BerryTree_EventScript_WantToWater:: @ 81A165F
-	checkitem ITEM_WAILMER_PAIL, 1
+BerryTree_EventScript_WantToWater::
+	checkitem ITEM_WAILMER_PAIL
 	goto_if_eq VAR_RESULT, FALSE, BerryTree_EventScript_DontWater
 	msgbox BerryTree_Text_WantToWater, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, BerryTree_EventScript_WaterBerry
 	goto_if_eq VAR_RESULT, NO, BerryTree_EventScript_DontWater
-BerryTree_EventScript_DontWater:: @ 81A168D
+
+BerryTree_EventScript_DontWater::
 	releaseall
 	end
 
-BerryTree_EventScript_ItemUseWailmerPail:: @ 81A168F
+BerryTree_EventScript_ItemUseWailmerPail::
 	special ObjectEventInteractionGetBerryTreeData
 	lockall
-BerryTree_EventScript_WaterBerry:: @ 81A1693
+BerryTree_EventScript_WaterBerry::
 	message BerryTree_Text_WateredTheBerry
 	waitmessage
 	special ObjectEventInteractionWaterBerryTree
@@ -157,7 +162,7 @@ BerryTree_EventScript_WaterBerry:: @ 81A1693
 	releaseall
 	end
 
-BerryTree_EventScript_PlantBerry:: @ 81A16A9
+BerryTree_EventScript_PlantBerry::
 	special ObjectEventInteractionPlantBerryTree
 	incrementgamestat GAME_STAT_PLANTED_BERRIES
 	message BerryTree_Text_PlantedOneBerry
