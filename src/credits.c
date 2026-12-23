@@ -1,36 +1,33 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "sprite.h"
 #include "credits.h"
-#include "data.h"
-#include "decompress.h"
-#include "event_data.h"
-#include "graphics.h"
-#include "hall_of_fame.h"
-#include "intro_credits_graphics.h"
-#include "m4a.h"
-#include "main.h"
-#include "menu.h"
 #include "palette.h"
-#include "pokedex.h"
-#include "random.h"
+#include "main.h"
+#include "task.h"
+#include "sprite.h"
+#include "menu.h"
 #include "constants/songs.h"
-#include "sound.h"
+#include "m4a.h"
+#include "constants/rgb.h"
 #include "constants/species.h"
 #include "starter_choose.h"
-#include "task.h"
+#include "decompress.h"
+#include "intro_credits_graphics.h"
+#include "sound.h"
 #include "trig.h"
+#include "graphics.h"
+#include "data.h"
+#include "hall_of_fame.h"
+#include "pokedex.h"
+#include "event_data.h"
+#include "random.h"
 #include "ewram.h"
-
-#define NUM_MON_SLIDES LANG_VAL(68, 65, 65, 65, 65)
-#define LAST_PAGE LANG_VAL(PAGE_TEXT_EDITOR, PAGE_NOE_TESTING, PAGE_NOE_TESTING, PAGE_NOE_TESTING, PAGE_NOE_TESTING)
-#define FOREST_RIVAL_ARRIVAL_SINE_INDEX LANG_VAL(0x45, 8, 8, 8, 8)
-#define CREDITS_PAGE_HOLD_FRAMES LANG_VAL(0x82, 0x8D, 0x8D, 0x8D, 0x8D)
-#define FOREST_RIVAL_PULL_AHEAD_DELAY LANG_VAL(499, 554, 554, 554, 554)
 
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
 #define COLOR_LIGHT_GREEN RGB(13, 20, 12)
 
+#define TAG_MON_BG 1001
+
+// Positions for the Pokémon images
 enum {
     POS_LEFT,
     POS_CENTER,
@@ -43,11 +40,9 @@ enum {
     MODE_SHOW_MONS,
 };
 
-#define TAG_MON_BG 1001
-#define MONBG_OFFSET (MON_PIC_SIZE * 3)
-#define TIMER_STOP  0x7FFF
-
 #define tState data[0]
+
+// Task data for the main Credits tasks
 #define tTaskId_BgScenery  data[0] // ID for Task_BicycleBgAnimation (created by CreateBicycleBgAnimationTask)
 #define tTaskId_BikeScene  data[1] // ID for Task_BikeScene
 #define tTaskId_SceneryPal data[2] // ID for Task_CycleSceneryPalette
@@ -56,47 +51,75 @@ enum {
 #define tPlayerSpriteId    data[5]
 #define tRivalSpriteId     data[6]
 #define tSceneNum          data[7]
+// data[8]-[10] are unused
 #define tNextMode          data[11]
 #define tTheEndDelay       data[12]
 #define tCurrentMode       data[13]
 #define tPrintedPage       data[14]
 #define tTaskId_UpdatePage data[15]
-#define tCurrentPage data[2]
+
+#define NUM_MON_SLIDES LANG_VAL(68, 65, 65, 65, 65)
+#define LAST_PAGE LANG_VAL(PAGE_TEXT_EDITOR, PAGE_NOE_TESTING, PAGE_NOE_TESTING, PAGE_NOE_TESTING, PAGE_NOE_TESTING)
+#define FOREST_RIVAL_ARRIVAL_SINE_INDEX LANG_VAL(0x45, 8, 8, 8, 8)
+#define CREDITS_PAGE_HOLD_FRAMES LANG_VAL(0x82, 0x8D, 0x8D, 0x8D, 0x8D)
+#define FOREST_RIVAL_PULL_AHEAD_DELAY LANG_VAL(499, 554, 554, 554, 554)
 
 struct CreditsData
 {
-    u16 monToShow[NUM_MON_SLIDES]; // List of Pokemon species ids that will show during the credits
+    u16 monToShow[NUM_MON_SLIDES]; // National Pokédex numbers for the credits
     u16 imgCounter; //how many mon images have been shown
     u16 nextImgPos; //if the next image spawns left/center/right
     u16 currShownMon; //index into monToShow
-    u16 numMonToShow; //number of pokemon to show, always NUM_MON_SLIDES after determine function
-    u16 caughtMonIds[NATIONAL_DEX_COUNT]; //temporary location to hold a condensed array of all caught pokemon
+    u16 numMonToShow; //number of Pokémon to show, always NUM_MON_SLIDES after determine function
+    u16 caughtMonIds[NATIONAL_DEX_COUNT]; //National Pokédex numbers of caught Pokémon in the scan range
     u16 numCaughtMon; //count of filled spaces in caughtMonIds
     u16 unused[7];
 };
 
 struct CreditsEntry
 {
-    u8 unk;
+    u8 unk; // Never read
     const u8 *text;
 };
 
-
-
-static EWRAM_DATA s16 UNUSED sUnkVar = 0;
-static EWRAM_DATA u16 sSavedTaskId = 0; // TASK A
+static EWRAM_DATA s16 UNUSED sUnkVar = 0; // Never read, only set to 0
+static EWRAM_DATA u16 sSavedTaskId = 0;
 EWRAM_DATA bool8 gHasHallOfFameRecords = FALSE;
-static EWRAM_DATA bool8 sUsedSpeedUp = FALSE;
+static EWRAM_DATA bool8 sUsedSpeedUp = FALSE; // Never read
 
+extern void *const gHallOfFameGfxBufferPtrs[];
 
-// data/hall_of_fame
-extern void *gHallOfFameGfxBufferPtrs[];
-
-// data/credits
 static const u16 sCredits_Pal[] = INCGFX_U16("graphics/credits/credits.pal", ".gbapal");
 const u8 gCreditsAmpersand_Gfx[] = INCGFX_U8("graphics/credits/ampersand.png", ".4bpp");
 
 static void SpriteCB_CreditsMonBg(struct Sprite *sprite);
+static void Task_WaitPaletteFade(u8 taskId);
+static void Task_CreditsMain(u8 taskId);
+static void Task_ReadyBikeScene(u8 taskId);
+static void Task_SetBikeScene(u8 taskId);
+static void Task_LoadShowMons(u8 taskId);
+static void Task_ReadyShowMons(u8 taskId);
+static void Task_CreditsTheEnd1(u8 taskId);
+static void Task_CreditsTheEnd2(u8 taskId);
+static void Task_CreditsTheEnd3(u8 taskId);
+static void Task_CreditsTheEnd4(u8 taskId);
+static void Task_CreditsTheEnd5(u8 taskId);
+static void Task_CreditsTheEnd6(u8 taskId);
+static void Task_CreditsSoftReset(u8 taskId);
+static void ResetGpuAndVram(void);
+static void Task_UpdatePage(u8 taskId);
+static u8 CheckChangeScene(u8 page, u8 taskId);
+static void Task_ShowMons(u8 taskId);
+static void Task_CycleSceneryPalette(u8 taskId);
+static void Task_BikeScene(u8 taskId);
+static bool8 LoadBikeScene(u8 scene, u8 taskId);
+static void ResetCreditsTasks(u8 taskId);
+static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOffset);
+static void DrawTheEnd(u16 offset, u16 palette);
+static void SpriteCB_Player(struct Sprite *sprite);
+static void SpriteCB_Rival(struct Sprite *sprite);
+static u8 CreateCreditsMonSprite(u16 nationalDexNum, s16 x, s16 y, u16 position);
+static void DeterminePokemonToShow(void);
 
 static const u8 sTheEnd_LetterMap_T[] =
 {
@@ -244,8 +267,15 @@ static const union AnimCmd *const sAnims_Rival[] =
     sAnim_Rival_Still,
 };
 
-static const struct SpriteSheet sSpriteSheet_MonBg[] = {{gDecompressionBuffer, MONBG_OFFSET, TAG_MON_BG}, {0}};
-static const struct SpritePalette sSpritePalette_MonBg[] = {{(const u16 *)&gDecompressionBuffer[MONBG_OFFSET], TAG_MON_BG}, {0}};
+#define MONBG_OFFSET (MON_PIC_SIZE * 3)
+static const struct SpriteSheet sSpriteSheet_MonBg[] = {
+    { gDecompressionBuffer, MONBG_OFFSET, TAG_MON_BG },
+    {0},
+};
+static const struct SpritePalette sSpritePalette_MonBg[] = {
+    { (const u16 *)&gDecompressionBuffer[MONBG_OFFSET], TAG_MON_BG },
+    {0},
+};
 
 static const struct OamData sOamData_MonBg =
 {
@@ -300,36 +330,6 @@ static const struct SpriteTemplate sSpriteTemplate_CreditsMonBg =
     .callback = SpriteCB_CreditsMonBg,
 };
 
-// graphics
-
-static void Task_WaitPaletteFade(u8 taskId);
-static void Task_CreditsMain(u8 taskId);
-static void Task_ReadyBikeScene(u8 taskId);
-static void Task_SetBikeScene(u8 taskId);
-static void Task_ReadyShowMons(u8 taskId);
-static void Task_LoadShowMons(u8 taskId);
-static void Task_CreditsTheEnd1(u8 taskId);
-static void Task_CreditsTheEnd2(u8 taskId);
-static void Task_CreditsTheEnd3(u8 taskId);
-static void Task_CreditsTheEnd4(u8 taskId);
-static void Task_CreditsTheEnd5(u8 taskId);
-static void Task_CreditsTheEnd6(u8 taskId);
-static void Task_CreditsSoftReset(u8 taskId);
-static void ResetGpuAndVram(void);
-static void Task_UpdatePage(u8 taskId);
-static u8 CheckChangeScene(u8 page, u8 taskId);
-static void Task_ShowMons(u8 taskId);
-static void Task_CycleSceneryPalette(u8 taskId);
-static void Task_BikeScene(u8 taskId);
-static bool8 LoadBikeScene(u8 scene, u8 taskId);
-static void ResetCreditsTasks(u8 taskId);
-static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOffset);
-static void DrawTheEnd(u16 offset, u16 palette);
-static void SpriteCB_Player(struct Sprite *sprite);
-static void SpriteCB_Rival(struct Sprite *sprite);
-static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position);
-static void DeterminePokemonToShow(void);
-
 static void VBlankCB_Credits(void)
 {
     LoadOam();
@@ -348,6 +348,7 @@ static void CB2_Credits(void)
      && gHasHallOfFameRecords
      && gTasks[sSavedTaskId].func == Task_CreditsMain)
     {
+        // Speed up credits
         VBlankCB_Credits();
         RunTasks();
         AnimateSprites();
@@ -442,7 +443,7 @@ static void Task_CreditsMain(u8 taskId)
         s16 bikeTaskId = gTasks[taskId].tTaskId_BikeScene;
         gTasks[bikeTaskId].tState = 30;
 
-        gTasks[taskId].tTheEndDelay = 0x100;
+        gTasks[taskId].tTheEndDelay = 256;
         gTasks[taskId].func = Task_CreditsTheEnd1;
         return;
     }
@@ -452,6 +453,7 @@ static void Task_CreditsMain(u8 taskId)
 
     if (gTasks[taskId].tNextMode == MODE_BIKE_SCENE)
     {
+        // Start a bike cutscene
         gTasks[taskId].tCurrentMode = mode;
         gTasks[taskId].tNextMode = MODE_NONE;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -459,6 +461,7 @@ static void Task_CreditsMain(u8 taskId)
     }
     else if (gTasks[taskId].tNextMode == MODE_SHOW_MONS)
     {
+        // Start a Pokémon interlude
         gTasks[taskId].tCurrentMode = mode;
         gTasks[taskId].tNextMode = MODE_NONE;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -532,7 +535,7 @@ static void Task_LoadShowMons(u8 taskId)
             (gDecompressionBuffer + MON_PIC_SIZE * 2)[i] = 0x33;
 
         temp = (u16 *)(&gDecompressionBuffer[MONBG_OFFSET]);
-        temp[0] = RGB_BLACK; // black
+        temp[0] = RGB_BLACK;
         temp[1] = RGB(31, 31, 20); // light yellow
         temp[2] = RGB(31, 20, 20); // light red
         temp[3] = RGB(20, 20, 31); // light blue
@@ -694,7 +697,8 @@ static void ResetGpuAndVram(void)
     DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
 }
 
-#define tDelay data[3]
+#define tCurrentPage data[2]
+#define tDelay       data[3]
 
 static void Task_UpdatePage(u8 taskId)
 {
@@ -730,6 +734,7 @@ static void Task_UpdatePage(u8 taskId)
         {
             if (gTasks[taskId].tCurrentPage < PAGE_COUNT)
             {
+                // Print text for this Credits page
                 for (i = 0; i < ENTRIES_PER_PAGE; i++)
                     MenuPrint_Centered(sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->text, 0, 9 + i * 2, DISPLAY_WIDTH);
 
@@ -740,10 +745,11 @@ static void Task_UpdatePage(u8 taskId)
 
                 if (gTasks[gTasks[taskId].tMainTaskId].tCurrentMode == MODE_BIKE_SCENE)
                     BeginNormalPaletteFade(0x300, 0, 16, 0, COLOR_LIGHT_GREEN);
-                else
+                else // MODE_SHOW_MONS
                     BeginNormalPaletteFade(0x300, 0, 16, 0, COLOR_DARK_GREEN);
                 return;
             }
+            // Reached final page of Credits, end task
             gTasks[taskId].tState = 10;
             return;
         }
@@ -772,12 +778,13 @@ static void Task_UpdatePage(u8 taskId)
         gTasks[taskId].tState++;
         if (gTasks[gTasks[taskId].tMainTaskId].tCurrentMode == MODE_BIKE_SCENE)
             BeginNormalPaletteFade(0x300, 0, 0, 16, COLOR_LIGHT_GREEN);
-        else
+        else // MODE_SHOW_MONS
             BeginNormalPaletteFade(0x300, 0, 0, 16, COLOR_DARK_GREEN);
         return;
     case 5:
         if (!gPaletteFade.active)
         {
+            // Still more Credits pages to show, return to state 2 to print
             Menu_EraseWindowRect(0, 9, 29, 19);
             gTasks[taskId].tState = 2;
         }
@@ -790,13 +797,15 @@ static void Task_UpdatePage(u8 taskId)
     }
 }
 
+#undef tDelay
+
 static u8 CheckChangeScene(u8 page, u8 taskId)
 {
-    // Starts with bike + ocean + morning
+    // Starts with bike + ocean + morning (SCENE_OCEAN_MORNING)
 
     if (page == PAGE_PROGRAMMERS_1)
     {
-        // Grass patch
+        // Pokémon interlude
         gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
@@ -809,7 +818,7 @@ static u8 CheckChangeScene(u8 page, u8 taskId)
 
     if (page == PAGE_GAME_DESIGNERS_2)
     {
-        // Grass patch
+        // Pokémon interlude
         gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
@@ -822,7 +831,7 @@ static u8 CheckChangeScene(u8 page, u8 taskId)
 
     if (page == PAGE_SPECIAL_THANKS_1)
     {
-        // Grass patch
+        // Pokémon interlude
         gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
@@ -835,7 +844,7 @@ static u8 CheckChangeScene(u8 page, u8 taskId)
 
     if (page == PAGE_TRANSLATION_COORDINATOR)
     {
-        // Grass patch
+        // Pokémon interlude
         gTasks[taskId].tNextMode = MODE_SHOW_MONS;
     }
 
@@ -848,12 +857,14 @@ static u8 CheckChangeScene(u8 page, u8 taskId)
 
     if (gTasks[taskId].tNextMode != MODE_NONE)
     {
-        // Returns true if changed?
+        // Return TRUE if a scene change was requested
         return TRUE;
     }
 
     return FALSE;
 }
+
+#define tDelay data[3]
 
 static void Task_ShowMons(u8 taskId)
 {
@@ -873,7 +884,10 @@ static void Task_ShowMons(u8 taskId)
     case 2:
         if (creditsData->imgCounter == NUM_MON_SLIDES || gTasks[gTasks[taskId].tMainTaskId].func != Task_CreditsMain)
             break;
-        spriteId = CreateCreditsMonSprite(creditsData->monToShow[creditsData->currShownMon], sMonSpritePos[creditsData->nextImgPos][0], sMonSpritePos[creditsData->nextImgPos][1], creditsData->nextImgPos);
+        spriteId = CreateCreditsMonSprite(creditsData->monToShow[creditsData->currShownMon],
+                                    sMonSpritePos[creditsData->nextImgPos][0],
+                                    sMonSpritePos[creditsData->nextImgPos][1],
+                                    creditsData->nextImgPos);
         if (creditsData->currShownMon < creditsData->numMonToShow - 1)
         {
             creditsData->currShownMon++;
@@ -907,10 +921,10 @@ static void Task_ShowMons(u8 taskId)
 
 #define tBikeMainTaskId data[1]
 #define tPlayer         data[2]
-#define tRival  data[3]
-#define tDelay  data[4]
+#define tRival         data[3]
+#define tDelay         data[4]
 #define tSinIdx         data[5]
-#define sState  data[0]
+#define sState         data[0]
 
 static void Task_BikeScene(u8 taskId)
 {
@@ -995,6 +1009,7 @@ static void Task_BikeScene(u8 taskId)
     }
 }
 
+#define TIMER_STOP  0x7FFF
 #define tTimer      data[1]
 #define tMainTaskId data[2]
 
@@ -1216,24 +1231,28 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
 
 static void ResetCreditsTasks(u8 taskId)
 {
+    // Destroy Task_BicycleBgAnimation, if running
     if (gTasks[taskId].tTaskId_BgScenery != 0)
     {
         DestroyTask(gTasks[taskId].tTaskId_BgScenery);
         gTasks[taskId].tTaskId_BgScenery = 0;
     }
 
+    // Destroy Task_BikeScene, if running
     if (gTasks[taskId].tTaskId_BikeScene != 0)
     {
         DestroyTask(gTasks[taskId].tTaskId_BikeScene);
         gTasks[taskId].tTaskId_BikeScene = 0;
     }
 
+    // Destroy Task_CycleSceneryPalette, if running
     if (gTasks[taskId].tTaskId_SceneryPal != 0)
     {
         DestroyTask(gTasks[taskId].tTaskId_SceneryPal);
         gTasks[taskId].tTaskId_SceneryPal = 0;
     }
 
+    // Destroy Task_ShowMons, if running
     if (gTasks[taskId].tTaskId_ShowMons != 0)
     {
         DestroyTask(gTasks[taskId].tTaskId_ShowMons);
@@ -1513,6 +1532,7 @@ static u8 CreateCreditsMonSprite(u16 species, s16 x, s16 y, u16 position)
     u8 monSpriteId;
     u8 bgSpriteId;
 
+    // The caller passes a National Pokédex number, not a species ID.
     species = NationalPokedexNumToSpecies(species);
     switch (species)
     {
@@ -1586,8 +1606,7 @@ static void DeterminePokemonToShow(void)
     u16 dexNum;
     u16 j;
 
-    // Go through the Pokédex, and anything that has gotten caught we put into our massive array.
-    // This basically packs all of the caught Pokémon into the front of the array
+    // Collect caught National Pokédex numbers, stopping before the last entry.
     for (dexNum = 1, j = 0; dexNum < NATIONAL_DEX_COUNT; dexNum++)
     {
         if (GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
@@ -1601,7 +1620,7 @@ static void DeterminePokemonToShow(void)
     for (dexNum = j; dexNum < NATIONAL_DEX_COUNT; dexNum++)
         creditsData->caughtMonIds[dexNum] = NATIONAL_DEX_NONE;
 
-    // Cap the number of Pokémon we care about to NUM_MON_SLIDES, the max we show in the credits scene (-1 for the starter)
+    // Cap the number of Pokémon we care about to NUM_MON_SLIDES, the max we show in the credits scene
     creditsData->numCaughtMon = j;
     if (creditsData->numCaughtMon < NUM_MON_SLIDES)
         creditsData->numMonToShow = j;
