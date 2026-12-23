@@ -1446,7 +1446,7 @@ static bool8 SlotTask_CheckMatches(struct Task *task)
     {
         CreateDigitalDisplayScene(DIG_DISPLAY_LOSE);
         sSlotMachine->state = SLOTTASK_NO_MATCHES;
-        if ((sSlotMachine->netCoinLoss += sSlotMachine->bet) > 9999)
+        if ((sSlotMachine->netCoinLoss += sSlotMachine->bet) > MAX_COINS)
             sSlotMachine->netCoinLoss = MAX_COINS;
     }
     return FALSE;
