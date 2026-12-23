@@ -37,7 +37,7 @@ enum
     PAGE_UNK,
     PAGE_AREA,
     PAGE_CRY,
-    PAGE_SIZE,
+    PAGE_SIZE
 };
 
 enum
@@ -58,7 +58,7 @@ enum
     SEARCH_ORDER,
     SEARCH_MODE,
     SEARCH_OK,
-    SEARCH_COUNT,
+    SEARCH_COUNT
 };
 
 enum
@@ -66,7 +66,7 @@ enum
     SEARCH_TOPBAR_SEARCH,
     SEARCH_TOPBAR_SHIFT,
     SEARCH_TOPBAR_CANCEL,
-    SEARCH_TOPBAR_COUNT,
+    SEARCH_TOPBAR_COUNT
 };
 
 enum
