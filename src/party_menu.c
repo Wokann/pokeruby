@@ -1860,10 +1860,10 @@ static bool8 LoadPartyMenuGraphics(u8 loadStep)
     bool8 retVal = FALSE;
 
     if (loadStep < 2)
-        LZDecompressVram((const u32 *)gPartyMenuBg_Gfx, (void *)BG_VRAM);
+        LZDecompressVram(gPartyMenuBg_Gfx, (void *)BG_VRAM);
 
     if (loadStep == 2 || loadStep == 0)
-        LZDecompressVram((const u32 *)gPartyMenuBg_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
+        LZDecompressVram(gPartyMenuBg_Tilemap, (void *)(BG_VRAM + 7 * BG_SCREEN_SIZE));
 
     if (loadStep == 3 || loadStep == 0)
         LoadCompressedPalette(gPartyMenuBg_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
@@ -1875,10 +1875,10 @@ static bool8 LoadPartyMenuGraphics(u8 loadStep)
     }
 
     if (loadStep == 5 || loadStep == 0)
-        LZDecompressVram((const u32 *)gPartyMenuHpBar_Gfx, (void *)(BG_VRAM + 0x6000));
+        LZDecompressVram(gPartyMenuHpBar_Gfx, (void *)(BG_VRAM + 0x6000));
 
     if (loadStep == 6 || loadStep == 0)
-        LZDecompressVram((const u32 *)gPartyMenuOrderText_Gfx, (void *)(BG_VRAM + 0x6180));
+        LZDecompressVram(gPartyMenuOrderText_Gfx, (void *)(BG_VRAM + 0x6180));
 
     if (loadStep == 7 || loadStep == 0)
         LZDecompressVram(gStatusGfx_Icons, (void *)(BG_VRAM + 0x7180));

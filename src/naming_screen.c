@@ -1865,7 +1865,7 @@ static void LoadSymbolsKeyboardTilemap(u16 *vramBuffer)
 
 static void LoadNamingScreenBackgroundTilemap(void)
 {
-    CopyBackgroundTilemapToVram(BG_SCREEN_ADDR(30), (const u16 *)gNamingScreenBackground_Tilemap);
+    CopyBackgroundTilemapToVram(BG_SCREEN_ADDR(30), gNamingScreenBackground_Tilemap);
 }
 
 static void CopyKeyboardTilemapToVram(u16 *vramBuffer, const u16 *src)

@@ -2761,11 +2761,11 @@ extern const u8 ALIGNED(2) gIntroCopyright_Tilemap[];
 extern const u16 gIntroCopyright_Pal[16];
 
 // party menu graphics
-extern const u8 gPartyMenuBg_Gfx[];
-extern const u8 gPartyMenuBg_Tilemap[];
-extern const u8 gPartyMenuBg_Pal[];
-extern const u8 gPartyMenuHpBar_Gfx[];
-extern const u8 gPartyMenuOrderText_Gfx[];
+extern const u32 gPartyMenuBg_Gfx[];
+extern const u32 gPartyMenuBg_Tilemap[];
+extern const u32 gPartyMenuBg_Pal[];
+extern const u32 gPartyMenuHpBar_Gfx[];
+extern const u32 gPartyMenuOrderText_Gfx[];
 extern const u16 gPartyMenuDescriptorStatus_Tilemap[];
 
 // berry pics
@@ -2940,7 +2940,7 @@ extern const u8 gHealthboxElementsGfxTable[][TILE_SIZE_4BPP];
 
 extern const u16 gNamingScreenMenu_Pal[6][PLTT_SIZE_4BPP / sizeof(u16)];
 extern const u8 gNamingScreenMenu_Gfx[];
-extern const u8 gNamingScreenBackground_Tilemap[];
+extern const u16 gNamingScreenBackground_Tilemap[];
 extern const u16 gNamingScreenKeyboardUpper_Tilemap[];
 extern const u16 gNamingScreenKeyboardLower_Tilemap[];
 extern const u16 gNamingScreenKeyboardSymbols_Tilemap[];

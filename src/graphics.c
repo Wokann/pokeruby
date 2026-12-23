@@ -1231,37 +1231,37 @@ const u32 gBattleAnimSpritePal_Slash2[] = INCGFX_U32("graphics/battle_anims/spri
 const u32 gBattleAnimSpriteGfx_WhiteShadow[] = INCGFX_U32("graphics/battle_anims/sprites/white_shadow.png", ".4bpp.lz");
 const u32 gBattleAnimSpritePal_WhiteShadow[] = INCGFX_U32("graphics/battle_anims/sprites/white_shadow.png", ".gbapal.lz");
 #if GERMAN
-const u8 gPartyMenuBg_Gfx[] = INCGFX_U8("graphics/party_menu/german/bg.png", ".4bpp.lz", "-num_tiles 116");
+const u32 gPartyMenuBg_Gfx[] = INCGFX_U32("graphics/party_menu/german/bg.png", ".4bpp.lz", "-num_tiles 116");
 #elif ITALIAN
-const u8 gPartyMenuBg_Gfx[] = INCGFX_U8("graphics/party_menu/italian/bg.png", ".4bpp.lz", "-num_tiles 116");
+const u32 gPartyMenuBg_Gfx[] = INCGFX_U32("graphics/party_menu/italian/bg.png", ".4bpp.lz", "-num_tiles 116");
 #elif FRENCH
-const u8 gPartyMenuBg_Gfx[] = INCGFX_U8("graphics/party_menu/french/bg.png", ".4bpp.lz", "-num_tiles 116");
+const u32 gPartyMenuBg_Gfx[] = INCGFX_U32("graphics/party_menu/french/bg.png", ".4bpp.lz", "-num_tiles 116");
 #elif SPANISH
-const u8 gPartyMenuBg_Gfx[] = INCGFX_U8("graphics/party_menu/spanish/bg.png", ".4bpp.lz", "-num_tiles 116");
+const u32 gPartyMenuBg_Gfx[] = INCGFX_U32("graphics/party_menu/spanish/bg.png", ".4bpp.lz", "-num_tiles 116");
 #else
-const u8 gPartyMenuBg_Gfx[] = INCGFX_U8("graphics/party_menu/bg.png", ".4bpp.lz", "-num_tiles 116");
+const u32 gPartyMenuBg_Gfx[] = INCGFX_U32("graphics/party_menu/bg.png", ".4bpp.lz", "-num_tiles 116");
 #endif
-const u8 gPartyMenuBg_Pal[] = INCGFX_U8("graphics/party_menu/bg.pal", ".gbapal.lz");
-const u8 gPartyMenuBg_Tilemap[] = INCGFX_U8("graphics/party_menu/bg.bin", ".lz");
+const u32 gPartyMenuBg_Pal[] = INCGFX_U32("graphics/party_menu/bg.pal", ".gbapal.lz");
+const u32 gPartyMenuBg_Tilemap[] = INCGFX_U32("graphics/party_menu/bg.bin", ".lz");
 #if GERMAN
-const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/party_menu/german/hpbar.png", ".4bpp.lz");
-const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/party_menu/german/order_text.png", ".4bpp.lz");
+const u32 gPartyMenuHpBar_Gfx[] = INCGFX_U32("graphics/party_menu/german/hpbar.png", ".4bpp.lz");
+const u32 gPartyMenuOrderText_Gfx[] = INCGFX_U32("graphics/party_menu/german/order_text.png", ".4bpp.lz");
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/german/move_types.4bpp", ".lz");
 #elif ITALIAN
-const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/party_menu/italian/hpbar.png", ".4bpp.lz");
-const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/party_menu/italian/order_text.png", ".4bpp.lz");
+const u32 gPartyMenuHpBar_Gfx[] = INCGFX_U32("graphics/party_menu/italian/hpbar.png", ".4bpp.lz");
+const u32 gPartyMenuOrderText_Gfx[] = INCGFX_U32("graphics/party_menu/italian/order_text.png", ".4bpp.lz");
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/italian/move_types.4bpp", ".lz");
 #elif FRENCH
-const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/party_menu/french/hpbar.png", ".4bpp.lz");
-const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/party_menu/french/order_text.png", ".4bpp.lz");
+const u32 gPartyMenuHpBar_Gfx[] = INCGFX_U32("graphics/party_menu/french/hpbar.png", ".4bpp.lz");
+const u32 gPartyMenuOrderText_Gfx[] = INCGFX_U32("graphics/party_menu/french/order_text.png", ".4bpp.lz");
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/french/move_types.4bpp", ".lz");
 #elif SPANISH
-const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/party_menu/spanish/hpbar.png", ".4bpp.lz");
-const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/party_menu/spanish/order_text.png", ".4bpp.lz");
+const u32 gPartyMenuHpBar_Gfx[] = INCGFX_U32("graphics/party_menu/spanish/hpbar.png", ".4bpp.lz");
+const u32 gPartyMenuOrderText_Gfx[] = INCGFX_U32("graphics/party_menu/spanish/order_text.png", ".4bpp.lz");
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/spanish/move_types.4bpp", ".lz");
 #else
-const u8 gPartyMenuHpBar_Gfx[] = INCGFX_U8("graphics/party_menu/hpbar.png", ".4bpp.lz");
-const u8 gPartyMenuOrderText_Gfx[] = INCGFX_U8("graphics/party_menu/order_text.png", ".4bpp.lz");
+const u32 gPartyMenuHpBar_Gfx[] = INCGFX_U32("graphics/party_menu/hpbar.png", ".4bpp.lz");
+const u32 gPartyMenuOrderText_Gfx[] = INCGFX_U32("graphics/party_menu/order_text.png", ".4bpp.lz");
 const u32 gMoveTypes_Gfx[] = INCGFX_U32("graphics/types/move_types.4bpp", ".lz");
 #endif
 const u32 gMoveTypes_Pal[] = INCGFX_U32("graphics/types/move_types.gbapal", ".lz");
@@ -1508,13 +1508,13 @@ const u16 gNamingScreenMenu_Pal[6][PLTT_SIZE_4BPP / sizeof(u16)] =
 };
 
 #if ITALIAN
-const u8 gNamingScreenBackground_Tilemap[]       = INCBIN_U8("graphics/naming_screen/italian/background.bin");
+const u16 gNamingScreenBackground_Tilemap[]       = INCBIN_U16("graphics/naming_screen/italian/background.bin");
 #elif FRENCH
-const u8 gNamingScreenBackground_Tilemap[]       = INCBIN_U8("graphics/naming_screen/french/background.bin");
+const u16 gNamingScreenBackground_Tilemap[]       = INCBIN_U16("graphics/naming_screen/french/background.bin");
 #elif SPANISH
-const u8 gNamingScreenBackground_Tilemap[]       = INCBIN_U8("graphics/naming_screen/spanish/background.bin");
+const u16 gNamingScreenBackground_Tilemap[]       = INCBIN_U16("graphics/naming_screen/spanish/background.bin");
 #else
-const u8 gNamingScreenBackground_Tilemap[]       = INCBIN_U8("graphics/naming_screen/background.bin");
+const u16 gNamingScreenBackground_Tilemap[]       = INCBIN_U16("graphics/naming_screen/background.bin");
 #endif
 
 // Pokédex
