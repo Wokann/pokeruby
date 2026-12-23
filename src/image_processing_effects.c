@@ -4,6 +4,7 @@
 #include "palette.h"
 #include "constants/rgb.h"
 
+// IWRAM common
 COMMON_DATA u8 gCanvasColumnStart = 0;
 COMMON_DATA u16 *gCanvasPixels = NULL;
 COMMON_DATA u8 gCanvasRowEnd = 0;
@@ -15,7 +16,6 @@ COMMON_DATA u8 gCanvasWidth = 0;
 COMMON_DATA u16 *gCanvasPalette = NULL;
 COMMON_DATA u16 gCanvasPaletteStart = 0;
 
-// this file's functions
 static void ApplyImageEffect_Pointillism(void);
 static void ApplyImageEffect_Blur(void);
 static void ApplyImageEffect_BlackOutline(void);
@@ -29,14 +29,14 @@ static void ApplyImageEffect_PersonalityColor(u8 personality);
 static void ApplyImageEffect_RedChannelGrayscale(u8);
 static void ApplyImageEffect_RedChannelGrayscaleHighlight(u8);
 static void AddPointillismPoints(u16);
-static u16 ConvertColorToGrayscale(u16*);
+static u16 ConvertColorToGrayscale(u16 *);
 static u16 QuantizePixel_Blur(u16 *prevPixel, u16 *curPixel, u16 *nextPixel);
-static u16 QuantizePixel_PersonalityColor(u16*, u8);
-static u16 QuantizePixel_BlackAndWhite(u16*);
+static u16 QuantizePixel_PersonalityColor(u16 *, u8);
+static u16 QuantizePixel_BlackAndWhite(u16 *);
 static u16 QuantizePixel_BlackOutline(u16 *pixelA, u16 *pixelB);
-static u16 QuantizePixel_Invert(u16*);
+static u16 QuantizePixel_Invert(u16 *);
 static u16 QuantizePixel_BlurHard(u16 *prevPixel, u16 *curPixel, u16 *nextPixel);
-static u16 QuantizePixel_MotionBlur(u16*, u16*);
+static u16 QuantizePixel_MotionBlur(u16 *, u16 *);
 static u16 GetColorFromPersonality(u8);
 static void QuantizePalette_Standard(bool8);
 static void SetPresetPalette_PrimaryColors(void);
@@ -66,6 +66,7 @@ void ApplyImageProcessingEffects(struct ImageProcessingContext *context)
     gCanvasRowEnd = context->rowEnd;
     gCanvasWidth = context->canvasWidth;
     gCanvasHeight = context->canvasHeight;
+
     switch (context->effect)
     {
     case IMAGE_EFFECT_POINTILLISM:
@@ -123,15 +124,18 @@ void ApplyImageProcessingEffects(struct ImageProcessingContext *context)
 
 static void ApplyImageEffect_RedChannelGrayscale(u8 delta)
 {
-    u8 j, i;
+    u8 i, j;
+
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
             {
+                // Gets the grayscale value, based on the pixel's red channel.
+                // Add the delta to lighten it, up to 31.
                 u8 grayValue = (*pixel & RGB_RED);
                 grayValue += delta;
                 if (grayValue > 31)
@@ -145,11 +149,12 @@ static void ApplyImageEffect_RedChannelGrayscale(u8 delta)
 
 static void ApplyImageEffect_RedChannelGrayscaleHighlight(u8 highlight)
 {
-    u8 j, i;
+    u8 i, j;
+
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
@@ -173,17 +178,16 @@ static void ApplyImageEffect_Pointillism(void)
 
 static void ApplyImageEffect_Grayscale(void)
 {
-    u8 j, i;
+    u8 i, j;
+
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
-            {
                 *pixel = ConvertColorToGrayscale(pixel);
-            }
         }
     }
 }
@@ -191,11 +195,13 @@ static void ApplyImageEffect_Grayscale(void)
 static void ApplyImageEffect_Blur(void)
 {
     u8 i, j;
+
     for (i = 0; i < gCanvasColumnEnd; i++)
     {
-        u16* pixelRow = &gCanvasPixels[gCanvasRowStart * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart + i];
+        u16 *pixelRow = &gCanvasPixels[gCanvasRowStart * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart + i];
         u16 prevPixel = *pixel;
+
         j = 1;
         pixel += gCanvasWidth;
         while (j < gCanvasRowEnd - 1)
@@ -214,49 +220,48 @@ static void ApplyImageEffect_Blur(void)
 
 static void ApplyImageEffect_PersonalityColor(u8 personality)
 {
-    u8 j, i;
+    u8 i, j;
+
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
-            {
                 *pixel = QuantizePixel_PersonalityColor(pixel, personality);
-            }
         }
     }
 }
 
 static void ApplyImageEffect_BlackAndWhite(void)
 {
-    u8 j, i;
-    for (j = 0; j < gCanvasRowEnd; j++)
-    {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
-        for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
-        {
-            if (!IS_ALPHA(*pixel))
-            {
-                *pixel = QuantizePixel_BlackAndWhite(pixel);
-            }
-        }
-    }
-}
- 
-static void ApplyImageEffect_BlackOutline(void)
-{
-    u8 j, i;
-    u16 *pixel;
+    u8 i, j;
 
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
+        for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
+        {
+            if (!IS_ALPHA(*pixel))
+                *pixel = QuantizePixel_BlackAndWhite(pixel);
+        }
+    }
+}
+
+static void ApplyImageEffect_BlackOutline(void)
+{
+    u8 i, j;
+    u16 *pixel;
+
+    // Handle each row from top to bottom.
+    for (j = 0; j < gCanvasRowEnd; j++)
+    {
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
         pixel = &pixelRow[gCanvasColumnStart];
         *pixel = QuantizePixel_BlackOutline(pixel, pixel + 1);
-        for (i = 1, pixel = pixel + 1; i < gCanvasColumnEnd - 1; i++, pixel++)
+        for (i = 1, pixel++; i < gCanvasColumnEnd - 1; i++, pixel++)
         {
             *pixel = QuantizePixel_BlackOutline(pixel, pixel + 1);
             *pixel = QuantizePixel_BlackOutline(pixel, pixel - 1);
@@ -265,12 +270,13 @@ static void ApplyImageEffect_BlackOutline(void)
         *pixel = QuantizePixel_BlackOutline(pixel, pixel - 1);
     }
 
+    // Handle each column from left to right.
     for (i = 0; i < gCanvasColumnEnd; i++)
     {
-        u16* pixelRow = &gCanvasPixels[gCanvasRowStart * gCanvasWidth];
+        u16 *pixelRow = &gCanvasPixels[gCanvasRowStart * gCanvasWidth];
         pixel = &pixelRow[gCanvasColumnStart + i];
         *pixel = QuantizePixel_BlackOutline(pixel, pixel + gCanvasWidth);
-        for (j = 1, pixel = pixel + gCanvasWidth; j < gCanvasRowEnd - 1; j++, pixel += gCanvasWidth)
+        for (j = 1, pixel += gCanvasWidth; j < gCanvasRowEnd - 1; j++, pixel += gCanvasWidth)
         {
             *pixel = QuantizePixel_BlackOutline(pixel, pixel + gCanvasWidth);
             *pixel = QuantizePixel_BlackOutline(pixel, pixel - gCanvasWidth);
@@ -282,17 +288,16 @@ static void ApplyImageEffect_BlackOutline(void)
 
 static void ApplyImageEffect_Invert(void)
 {
-    u8 j, i;
+    u8 i, j;
+
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
-            {
                 *pixel = QuantizePixel_Invert(pixel);
-            }
         }
     }
 }
@@ -303,18 +308,18 @@ static void ApplyImageEffect_Shimmer(void)
     u16 *pixel;
     u16 prevPixel;
 
+    // First, invert all of the colors.
     pixel = gCanvasPixels;
     for (i = 0; i < MAX_DIMENSION; i++)
     {
         for (j = 0; j < MAX_DIMENSION; j++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
-            {
                 *pixel = QuantizePixel_Invert(pixel);
-            }
         }
     }
 
+    // Blur the pixels twice.
     for (j = 0; j < MAX_DIMENSION; j++)
     {
         pixel = &gCanvasPixels[j];
@@ -345,26 +350,28 @@ static void ApplyImageEffect_Shimmer(void)
         *pixel = RGB_ALPHA;
     }
 
+    // Finally, invert colors back to the original color space.
+    // The above blur causes the outline areas to darken, which makes
+    // this inversion give the effect of light outlines.
     pixel = gCanvasPixels;
     for (i = 0; i < MAX_DIMENSION; i++)
     {
         for (j = 0; j < MAX_DIMENSION; j++, pixel++)
         {
             if (!IS_ALPHA(*pixel))
-            {
                 *pixel = QuantizePixel_Invert(pixel);
-            }
         }
     }
 }
 
 static void ApplyImageEffect_BlurRight(void)
 {
-    u8 j, i;
+    u8 i, j;
+
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         u16 prevPixel = *pixel;
         for (i = 1, pixel++; i < gCanvasColumnEnd - 1; i++, pixel++)
         {
@@ -380,10 +387,11 @@ static void ApplyImageEffect_BlurRight(void)
 static void ApplyImageEffect_BlurDown(void)
 {
     u8 i, j;
+
     for (i = 0; i < gCanvasColumnEnd; i++)
     {
-        u16* pixelRow = &gCanvasPixels[gCanvasRowStart * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart + i];
+        u16 *pixelRow = &gCanvasPixels[gCanvasRowStart * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart + i];
         u16 prevPixel = *pixel;
         for (j = 1, pixel += gCanvasWidth; j < gCanvasRowEnd - 1; j++, pixel += gCanvasWidth)
         {
@@ -495,9 +503,9 @@ static void AddPointillismPoints(u16 point)
 
 static u16 ConvertColorToGrayscale(u16 *color)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
+    u16 blue =  GET_B(*color);
     u16 average = (red + green + blue) / 3;
     return RGB2(average, average, average);
 }
@@ -506,9 +514,10 @@ static u16 ConvertColorToGrayscale(u16 *color)
 // Everything else is white.
 static u16 QuantizePixel_PersonalityColor(u16 *color, u8 personality)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
+    u16 blue =  GET_B(*color);
+
     if (red < 17 && green < 17 && blue < 17)
         return GetColorFromPersonality(personality);
     else
@@ -519,9 +528,9 @@ static u16 QuantizePixel_PersonalityColor(u16 *color, u8 personality)
 // the mon's personality value, return a color.
 static u16 GetColorFromPersonality(u8 personality)
 {
-    u16 red = 0;
+    u16 red =   0;
     u16 green = 0;
-    u16 blue = 0;
+    u16 blue =  0;
     u8 strength = (personality / 6) % 3;
     u8 colorType = personality % 6;
 
@@ -570,9 +579,10 @@ static u16 GetColorFromPersonality(u8 personality)
 
 static u16 QuantizePixel_BlackAndWhite(u16 *color)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
+    u16 blue =  GET_B(*color);
+
     if (red < 17 && green < 17 && blue < 17)
         return RGB_BLACK;
     else
@@ -596,12 +606,13 @@ static u16 QuantizePixel_BlackOutline(u16 *pixelA, u16 *pixelB)
 
 static u16 QuantizePixel_Invert(u16 *color)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
-    red = 31 - red;
+    u16 blue =  GET_B(*color);
+
+    red   = 31 - red;
     green = 31 - green;
-    blue = 31 - blue;
+    blue  = 31 - blue;
 
     return RGB2(red, green, blue);
 }
@@ -624,6 +635,7 @@ static u16 QuantizePixel_MotionBlur(u16 *prevPixel, u16 *curPixel)
     pixelChannels[1][1] = GET_G(*curPixel);
     pixelChannels[1][2] = GET_B(*curPixel);
 
+    // Don't blur light colors.
     if (pixelChannels[0][0] > 25 && pixelChannels[0][1] > 25 && pixelChannels[0][2] > 25)
         return *curPixel;
     if (pixelChannels[1][0] > 25 && pixelChannels[1][1] > 25 && pixelChannels[1][2] > 25)
@@ -637,6 +649,7 @@ static u16 QuantizePixel_MotionBlur(u16 *prevPixel, u16 *curPixel)
             diffs[i] = pixelChannels[1][i] - pixelChannels[0][i];
     }
 
+    // Find the largest diff of any of the color channels.
     if (diffs[0] >= diffs[1])
     {
         if (diffs[0] >= diffs[2])
@@ -656,9 +669,9 @@ static u16 QuantizePixel_MotionBlur(u16 *prevPixel, u16 *curPixel)
             largestDiff = diffs[0];
     }
 
-    red = (pixelChannels[1][0] * (31 - largestDiff / 2)) / 31;
+    red   = (pixelChannels[1][0] * (31 - largestDiff / 2)) / 31;
     green = (pixelChannels[1][1] * (31 - largestDiff / 2)) / 31;
-    blue = (pixelChannels[1][2] * (31 - largestDiff / 2)) / 31;
+    blue  = (pixelChannels[1][2] * (31 - largestDiff / 2)) / 31;
     return RGB2(red, green, blue);
 }
 
@@ -673,13 +686,13 @@ static u16 QuantizePixel_Blur(u16 *prevPixel, u16 *curPixel, u16 *nextPixel)
     if (*prevPixel == *curPixel && *nextPixel == *curPixel)
         return *curPixel;
 
-    red = GET_R(*curPixel);
+    red   = GET_R(*curPixel);
     green = GET_G(*curPixel);
-    blue = GET_B(*curPixel);
+    blue  = GET_B(*curPixel);
 
-    prevAvg = ((GET_R(*prevPixel)) + (GET_G(*prevPixel)) + (GET_B(*prevPixel))) / 3;
-    curAvg = ((GET_R(*curPixel)) + (GET_G(*curPixel)) + (GET_B(*curPixel))) / 3;
-    nextAvg = ((GET_R(*nextPixel)) + (GET_G(*nextPixel)) + (GET_B(*nextPixel))) / 3;
+    prevAvg = (GET_R(*prevPixel) + GET_G(*prevPixel) + GET_B(*prevPixel)) / 3;
+    curAvg  = (GET_R(*curPixel)  + GET_G(*curPixel)  + GET_B(*curPixel))  / 3;
+    nextAvg = (GET_R(*nextPixel) + GET_G(*nextPixel) + GET_B(*nextPixel)) / 3;
 
     if (prevAvg == curAvg && nextAvg == curAvg)
         return *curPixel;
@@ -700,9 +713,9 @@ static u16 QuantizePixel_Blur(u16 *prevPixel, u16 *curPixel, u16 *nextPixel)
         diff = nextDiff;
 
     factor = 31 - diff / 2;
-    red = red * factor / 31;
-    green = green * factor / 31;
-    blue = blue * factor / 31;
+    red   = (red   * factor) / 31;
+    green = (green * factor) / 31;
+    blue  = (blue  * factor) / 31;
     return RGB2(red, green, blue);
 }
 
@@ -717,13 +730,13 @@ static u16 QuantizePixel_BlurHard(u16 *prevPixel, u16 *curPixel, u16 *nextPixel)
     if (*prevPixel == *curPixel && *nextPixel == *curPixel)
         return *curPixel;
 
-    red = GET_R(*curPixel);
+    red   = GET_R(*curPixel);
     green = GET_G(*curPixel);
-    blue = GET_B(*curPixel);
+    blue  = GET_B(*curPixel);
 
-    prevAvg = ((GET_R(*prevPixel)) + (GET_G(*prevPixel)) + (GET_B(*prevPixel))) / 3;
-    curAvg = ((GET_R(*curPixel)) + (GET_G(*curPixel)) + (GET_B(*curPixel))) / 3;
-    nextAvg = ((GET_R(*nextPixel)) + (GET_G(*nextPixel)) + (GET_B(*nextPixel))) / 3;
+    prevAvg = (GET_R(*prevPixel) + GET_G(*prevPixel) + GET_B(*prevPixel)) / 3;
+    curAvg  = (GET_R(*curPixel)  + GET_G(*curPixel)  + GET_B(*curPixel))  / 3;
+    nextAvg = (GET_R(*nextPixel) + GET_G(*nextPixel) + GET_B(*nextPixel)) / 3;
 
     if (prevAvg == curAvg && nextAvg == curAvg)
         return *curPixel;
@@ -744,9 +757,9 @@ static u16 QuantizePixel_BlurHard(u16 *prevPixel, u16 *curPixel, u16 *nextPixel)
         diff = nextDiff;
 
     factor = 31 - diff;
-    red = red * factor / 31;
-    green = green * factor / 31;
-    blue = blue * factor / 31;
+    red   = (red   * factor) / 31;
+    green = (green * factor) / 31;
+    blue  = (blue  * factor) / 31;
     return RGB2(red, green, blue);
 }
 
@@ -840,16 +853,16 @@ void ApplyImageProcessingQuantization(struct ImageProcessingContext *context)
 
 static void SetPresetPalette_PrimaryColors(void)
 {
-    gCanvasPalette[0] = RGB_BLACK;
-    gCanvasPalette[1] = RGB(6, 6, 6);
-    gCanvasPalette[2] = RGB(29, 29, 29);
-    gCanvasPalette[3] = RGB(11, 11, 11);
-    gCanvasPalette[4] = RGB(29, 6, 6);
-    gCanvasPalette[5] = RGB(6, 29, 6);
-    gCanvasPalette[6] = RGB(6, 6, 29);
-    gCanvasPalette[7] = RGB(29, 29, 6);
-    gCanvasPalette[8] = RGB(29, 6, 29);
-    gCanvasPalette[9] = RGB(6, 29, 29);
+    gCanvasPalette[0]  = RGB_BLACK;
+    gCanvasPalette[1]  = RGB(6, 6, 6);
+    gCanvasPalette[2]  = RGB(29, 29, 29);
+    gCanvasPalette[3]  = RGB(11, 11, 11);
+    gCanvasPalette[4]  = RGB(29, 6, 6);
+    gCanvasPalette[5]  = RGB(6, 29, 6);
+    gCanvasPalette[6]  = RGB(6, 6, 29);
+    gCanvasPalette[7]  = RGB(29, 29, 6);
+    gCanvasPalette[8]  = RGB(29, 6, 29);
+    gCanvasPalette[9]  = RGB(6, 29, 29);
     gCanvasPalette[10] = RGB(29, 11, 6);
     gCanvasPalette[11] = RGB(11, 29, 6);
     gCanvasPalette[12] = RGB(6, 11, 29);
@@ -886,7 +899,7 @@ static void SetPresetPalette_Grayscale(void)
 
 static void QuantizePalette_Standard(bool8 useLimitedPalette)
 {
-    u8 j, i;
+    u8 i, j;
     u16 maxIndex;
 
     maxIndex = 0xDF;
@@ -899,8 +912,8 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
     gCanvasPalette[maxIndex] = RGB2(15, 15, 15);
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (IS_ALPHA(*pixel))
@@ -915,6 +928,10 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
                 {
                     if (gCanvasPalette[curIndex] == RGB_BLACK)
                     {
+                        // The quantized color does not match any existing color in the
+                        // palette, so we add it to the palette.
+                        // This if block seems pointless because the below while loop handles
+                        // this same logic.
                         gCanvasPalette[curIndex] = quantizedColor;
                         *pixel = gCanvasPaletteStart + curIndex;
                     }
@@ -924,6 +941,8 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
                         {
                             if (gCanvasPalette[curIndex] == RGB_BLACK)
                             {
+                                // The quantized color does not match any existing color in the
+                                // palette, so we add it to the palette.
                                 gCanvasPalette[curIndex] = quantizedColor;
                                 *pixel = gCanvasPaletteStart + curIndex;
                                 break;
@@ -931,6 +950,8 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
 
                             if (gCanvasPalette[curIndex] == quantizedColor)
                             {
+                                // The quantized color matches this existing color in the
+                                // palette, so we use this existing color for the pixel.
                                 *pixel = gCanvasPaletteStart + curIndex;
                                 break;
                             }
@@ -942,6 +963,8 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
 
                 if (curIndex == maxIndex)
                 {
+                    // The palette is full. Contest paintings start at index 0,
+                    // so maxIndex selects the reserved gray entry.
                     curIndex = maxIndex;
                     *pixel = curIndex;
                 }
@@ -952,12 +975,12 @@ static void QuantizePalette_Standard(bool8 useLimitedPalette)
 
 static void QuantizePalette_BlackAndWhite(void)
 {
-    u8 j, i;
+    u8 i, j;
 
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (IS_ALPHA(*pixel))
@@ -967,9 +990,15 @@ static void QuantizePalette_BlackAndWhite(void)
             else
             {
                 if (QuantizePixel_BlackAndWhite(pixel) == RGB_BLACK)
+                {
+                    // Black is the first opaque color in the quantized palette.
                     *pixel = gCanvasPaletteStart + 1;
+                }
                 else
+                {
+                    // White is the second opaque color in the quantized palette.
                     *pixel = gCanvasPaletteStart + 2;
+                }
             }
         }
     }
@@ -977,12 +1006,12 @@ static void QuantizePalette_BlackAndWhite(void)
 
 static void QuantizePalette_GrayscaleSmall(void)
 {
-    u8 j, i;
+    u8 i, j;
 
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (IS_ALPHA(*pixel))
@@ -995,12 +1024,12 @@ static void QuantizePalette_GrayscaleSmall(void)
 
 static void QuantizePalette_Grayscale(void)
 {
-    u8 j, i;
+    u8 i, j;
 
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (IS_ALPHA(*pixel))
@@ -1013,12 +1042,12 @@ static void QuantizePalette_Grayscale(void)
 
 static void QuantizePalette_PrimaryColors(void)
 {
-    u8 j, i;
+    u8 i, j;
 
     for (j = 0; j < gCanvasRowEnd; j++)
     {
-        u16* pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
-        u16* pixel = &pixelRow[gCanvasColumnStart];
+        u16 *pixelRow = &gCanvasPixels[(gCanvasRowStart + j) * gCanvasWidth];
+        u16 *pixel = &pixelRow[gCanvasColumnStart];
         for (i = 0; i < gCanvasColumnEnd; i++, pixel++)
         {
             if (IS_ALPHA(*pixel))
@@ -1029,12 +1058,14 @@ static void QuantizePalette_PrimaryColors(void)
     }
 }
 
+// Rounds each color channel up to a multiple of 4, then clamps it to [6, 30].
 static u16 QuantizePixel_Standard(u16 *pixel)
 {
-    u16 red = GET_R(*pixel);
+    u16 red =   GET_R(*pixel);
     u16 green = GET_G(*pixel);
-    u16 blue = GET_B(*pixel);
+    u16 blue =  GET_B(*pixel);
 
+    // Quantize color channels to multiples of 4, rounding up.
     if (red & 3)
         red = (red & 0x1C) + 4;
     if (green & 3)
@@ -1042,16 +1073,15 @@ static u16 QuantizePixel_Standard(u16 *pixel)
     if (blue & 3)
         blue = (blue & 0x1C) + 4;
 
+    // Clamp channels to [6, 30].
     if (red < 6)
         red = 6;
     if (red > 30)
         red = 30;
-
     if (green < 6)
         green = 6;
     if (green > 30)
         green = 30;
-
     if (blue < 6)
         blue = 6;
     if (blue > 30)
@@ -1060,11 +1090,11 @@ static u16 QuantizePixel_Standard(u16 *pixel)
     return RGB2(red, green, blue);
 }
 
-static u16 QuantizePixel_PrimaryColors(u16* color)
+static u16 QuantizePixel_PrimaryColors(u16 *color)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
+    u16 blue =  GET_B(*color);
 
     if (red < 12 && green < 11 && blue < 11)
         return 1;
@@ -1177,9 +1207,9 @@ static u16 QuantizePixel_PrimaryColors(u16* color)
 
 static u16 QuantizePixel_GrayscaleSmall(u16 *color)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
+    u16 blue =  GET_B(*color);
     u16 average = ((red + green + blue) / 3) & 0x1E;
     if (average == 0)
         return 1;
@@ -1189,9 +1219,9 @@ static u16 QuantizePixel_GrayscaleSmall(u16 *color)
 
 static u16 QuantizePixel_Grayscale(u16 *color)
 {
-    u16 red = GET_R(*color);
+    u16 red =   GET_R(*color);
     u16 green = GET_G(*color);
-    u16 blue = GET_B(*color);
+    u16 blue =  GET_B(*color);
     u16 average = (red + green + blue) / 3;
     return average + 1;
 }
