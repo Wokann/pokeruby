@@ -1042,7 +1042,7 @@ void BattleMainCB2(void)
 #if DEBUG
     if (JOY_HELD(R_BUTTON | SELECT_BUTTON) == ((R_BUTTON | SELECT_BUTTON)))
     {
-        gSpecialVar_Result = gBattleOutcome = 1;
+        gSpecialVar_Result = gBattleOutcome = B_OUTCOME_WON;
         gMain.inBattle = FALSE;
         gScanlineEffect.state = 3;
         gMain.callback1 = gPreBattleCallback1;
