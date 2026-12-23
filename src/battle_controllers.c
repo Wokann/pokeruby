@@ -119,22 +119,30 @@ static void InitSinglePlayerBtlControllers(void)
             gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToWally;
         else
             gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
+
         gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
+
         gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
         gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
+
         gBattlersCount = 2;
     }
     else
     {
         gBattleMainFunc = BeginBattleIntro;
+
         gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
         gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
+
         gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToOpponent;
         gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
+
         gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToPlayer;
         gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
+
         gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToOpponent;
         gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
+
         gBattlersCount = MAX_BATTLERS_COUNT;
     }
 }
@@ -149,18 +157,23 @@ static void InitLinkBtlControllers(void)
         if (gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
         {
             gBattleMainFunc = BeginBattleIntro;
+
             gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
             gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
+
             gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToLinkOpponent;
             gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
+
             gBattlersCount = 2;
         }
         else
         {
             gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToPlayer;
             gBattlerPositions[B_BATTLER_1] = B_POSITION_PLAYER_LEFT;
+
             gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToLinkOpponent;
             gBattlerPositions[B_BATTLER_0] = B_POSITION_OPPONENT_LEFT;
+
             gBattlersCount = 2;
         }
         return;
@@ -170,28 +183,36 @@ static void InitLinkBtlControllers(void)
         if (gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
         {
             gBattleMainFunc = BeginBattleIntro;
+
             gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToPlayer;
             gBattlerPositions[B_BATTLER_0] = B_POSITION_PLAYER_LEFT;
+
             gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToLinkOpponent;
             gBattlerPositions[B_BATTLER_1] = B_POSITION_OPPONENT_LEFT;
+
             gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToPlayer;
             gBattlerPositions[B_BATTLER_2] = B_POSITION_PLAYER_RIGHT;
+
             gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToLinkOpponent;
             gBattlerPositions[B_BATTLER_3] = B_POSITION_OPPONENT_RIGHT;
+
             gBattlersCount = MAX_BATTLERS_COUNT;
         }
         else
         {
             gBattlerControllerFuncs[B_BATTLER_1] = SetControllerToPlayer;
             gBattlerPositions[B_BATTLER_1] = B_POSITION_PLAYER_LEFT;
+
             gBattlerControllerFuncs[B_BATTLER_0] = SetControllerToLinkOpponent;
             gBattlerPositions[B_BATTLER_0] = B_POSITION_OPPONENT_LEFT;
+
             gBattlerControllerFuncs[B_BATTLER_3] = SetControllerToPlayer;
             gBattlerPositions[B_BATTLER_3] = B_POSITION_PLAYER_RIGHT;
+
             gBattlerControllerFuncs[B_BATTLER_2] = SetControllerToLinkOpponent;
             gBattlerPositions[B_BATTLER_2] = B_POSITION_OPPONENT_RIGHT;
-            gBattlersCount = MAX_BATTLERS_COUNT;
 
+            gBattlersCount = MAX_BATTLERS_COUNT;
         }
         return;
     }
@@ -455,11 +476,11 @@ static void Task_HandleSendLinkBuffersData(u8 taskId)
         {
             if (gTasks[taskId].tBlockSendDelayTimer == 0)
             {
-                if (gTasks[taskId].tCurrentBlock_Start > gTasks[taskId].tCurrentBlock_End
+                if (gTasks[taskId].tCurrentBlock_Start >  gTasks[taskId].tCurrentBlock_End
                  && gTasks[taskId].tCurrentBlock_Start == gTasks[taskId].tCurrentBlock_WrapFrom)
                 {
                     gTasks[taskId].tCurrentBlock_WrapFrom = 0;
-                    gTasks[taskId].tCurrentBlock_Start = 0;
+                    gTasks[taskId].tCurrentBlock_Start    = 0;
                 }
                 blockSize = (BCOMM(linkSend, size, gTasks[taskId].tCurrentBlock_Start, 0) | (BCOMM(linkSend, size, gTasks[taskId].tCurrentBlock_Start, 1) << 8)) + LINK_BUFF_DATA;
                 SendBlock(BitmaskAllOtherLinkPlayers(), &gSharedMem[BSTRUCT_OFF(linkSend) + gTasks[taskId].tCurrentBlock_Start], blockSize);
@@ -477,7 +498,7 @@ static void Task_HandleSendLinkBuffersData(u8 taskId)
         {
             blockSize = (BCOMM(linkSend, size, gTasks[taskId].tCurrentBlock_Start, 0) | (BCOMM(linkSend, size, gTasks[taskId].tCurrentBlock_Start, 1) << 8));
             gTasks[taskId].tBlockSendDelayTimer = 1;
-            gTasks[taskId].tCurrentBlock_Start = gTasks[taskId].tCurrentBlock_Start + blockSize + LINK_BUFF_DATA;
+            gTasks[taskId].tCurrentBlock_Start  = gTasks[taskId].tCurrentBlock_Start + blockSize + LINK_BUFF_DATA;
             gTasks[taskId].tState = SENDTASK_STATE_BEGIN_SEND_BLOCK;
         }
         break;
@@ -537,11 +558,11 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
 
     if (gTasks[taskId].tCurrentBlock_Start != gTasks[taskId].tCurrentBlock_End)
     {
-        if (gTasks[taskId].tCurrentBlock_Start > gTasks[taskId].tCurrentBlock_End
+        if (gTasks[taskId].tCurrentBlock_Start >  gTasks[taskId].tCurrentBlock_End
          && gTasks[taskId].tCurrentBlock_Start == gTasks[taskId].tCurrentBlock_WrapFrom)
         {
             gTasks[taskId].tCurrentBlock_WrapFrom = 0;
-            gTasks[taskId].tCurrentBlock_Start = 0;
+            gTasks[taskId].tCurrentBlock_Start    = 0;
         }
         battler = BCOMM(linkRecv, activeBattler, gTasks[taskId].tCurrentBlock_Start, 0);
         blockSize = BCOMM(linkRecv, size, gTasks[taskId].tCurrentBlock_Start, 0)
@@ -553,6 +574,7 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
                 return;
             memcpy(gBattleBufferA[battler], &BCOMM(linkRecv, data, gTasks[taskId].tCurrentBlock_Start, 0), blockSize);
             MarkBattlerReceivedLinkData(battler);
+
             if (!(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER))
             {
                 gBattlerAttacker    = BCOMM(linkRecv, battlerAttacker, gTasks[taskId].tCurrentBlock_Start, 0);

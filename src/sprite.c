@@ -25,6 +25,7 @@
 
 #define SPRITE_TILE_IS_ALLOCATED(n) ((sSpriteTileAllocBitmap[(n) / 8] & (1 << ((n) % 8))))
 
+
 struct SpriteCopyRequest
 {
     const u8 *src;

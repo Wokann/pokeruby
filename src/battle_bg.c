@@ -212,6 +212,7 @@ static void CB2_RunDebugBattleTransition(void);
 void CB2_InitDebugBattleTransition(void)
 {
     u8 spriteId;
+
     ResetSpriteData();
     spriteId = CreateSprite(&gDebugBattleTransitionSprite, 0, 0, 0);
     gSprites[spriteId].invisible = TRUE;
@@ -356,7 +357,6 @@ void LoadBattleTextboxAndBackground(void)
     CpuSet(gBattleTextboxTilemap, (void *)(BG_SCREEN_ADDR(24)), 2 * BG_SCREEN_SIZE / sizeof(u16));
     LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
     LoadBattleMenuWindowGfx();
-
     DrawMainBattleBackground();
 
     #if DEBUG
@@ -459,7 +459,6 @@ static void DrawLinkBattleParticipantPokeballs(u8 taskId, u8 multiplayerId, u8 *
 
 static void DrawLinkBattleVsScreenOutcomeText(void)
 {
-
     if (gBattleOutcome == B_OUTCOME_DREW)
     {
         PRINT_MESSAGE(gText_Draw, TILE_OFFSET_WIN, CENTER_MESSAGE_X);
@@ -540,7 +539,6 @@ static void DrawLinkBattleVsScreenOutcomeText(void)
     }
 }
 
-
 void InitLinkBattleVsScreen(u8 taskId)
 {
     u8 palId;
@@ -548,7 +546,6 @@ void InitLinkBattleVsScreen(u8 taskId)
 
     switch (gTasks[taskId].data[0])
     {
-
     case 0:
         if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
         {
@@ -702,6 +699,7 @@ void DrawBattleEntryBackground(void)
                 return;
             }
         }
+
         if (GetCurrentMapBattleScene() == MAP_BATTLE_SCENE_NORMAL)
         {
             LZDecompressVram(sBattleEnvironmentTable[gBattleEnvironment].entryTileset, (void *)(BG_CHAR_ADDR(1)));
@@ -940,5 +938,6 @@ bool8 LoadChosenBattleElement(u8 caseId)
         ret = TRUE;
         break;
     }
+
     return ret;
 }

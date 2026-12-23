@@ -434,7 +434,6 @@ static void Task_DisplayMainMenu(u8 taskId)
             MainMenu_FormatSavegameText();
             break;
         }
-
         gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
     }
 }
@@ -496,7 +495,6 @@ static bool8 HandleMainMenuInput(u8 taskId)
             }
         }
     }
-
     return FALSE;
 }
 
@@ -1190,7 +1188,6 @@ static void Task_NewGameBirchSpeech_ReshowBirchAzurill(u8 taskId)
         gSprites[spriteId].y = 72;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
         Menu_DrawStdWindowFrame(2, 13, 27, 18);
@@ -1363,7 +1360,6 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     taskId = CreateTask(Task_NewGameBirchSpeech_SoItsPlayerName, 0);
 
     gTasks[taskId].tBG1HOFS = -60;
-
     ScanlineEffect_Stop();
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -1382,11 +1378,9 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
         gTasks[taskId].tPlayerGender = MALE;
         spriteId = gTasks[taskId].tBrendanSpriteId;
     }
-
     gSprites[spriteId].x = 180;
     gSprites[spriteId].y = 60;
     gSprites[spriteId].invisible = FALSE;
-
     gTasks[taskId].tPlayerSpriteId = spriteId;
 
     REG_BG1HOFS = -60;
