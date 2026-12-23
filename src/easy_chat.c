@@ -95,7 +95,7 @@ static const u8 sEasyChatFrameIdsByType[] =
 };
 
 // The space after F selects the group for words outside A-Z.
-static const u8 sEasyChatKeyboardAlphabet[NUM_ALPHABET_ROWS][16] =
+static const u8 sAlphabetGroupLetters[NUM_ALPHABET_ROWS][16] =
 {
     _("ABCDEF "),
     _("GHIJKL"),
@@ -196,49 +196,6 @@ bool8 DidPlayerInputMysteryEventPhrase(void);
 static u8 DidPlayerInputABerryMasterWifePhrase(void);
 static void BufferCurrentPhraseToStringVar2(void);
 static void ClosePrompt(void);
-void LoadEasyChatGfx(void);
-
-void SetMainCursorState(u8);
-void CreateRectangleCursorSprites(void);
-void DestroyRectangleCursorSprites(void);
-void SetWordSelectCursorVisibility(u8);
-
-void HideScrollAndPageIndicators(void);
-void SetScrollAndPageIndicatorMode(u8);
-
-void CreateInterviewSceneSprites(u8, u8);
-void CreateModeWindowSprite(void);
-void UpdateModeWindowAnim(void);
-void SetModeWindowAnimForVisibility(u8);
-void InitEasyChatBgs(void);
-void PrintEasyChatStdMessage(u8);
-void PrintTitle(u8);
-void PrintCurrentPhrase(void);
-void PrintCurrentPhraseAsText(void);
-void ClearPhraseWindow(void);
-void PrintKeyboardText(void);
-void RestoreKeyboardScrollOffset(void);
-void ResetLowerWindowScroll(void);
-void ClearWordSelectWindow(void);
-void PrintInitialWordSelectText(void);
-void PrintWordSelectRowsDuringScroll(void);
-void PrintKeyboardRowsDuringScroll(void);
-void InitLowerWindowScroll(u8);
-bool8 UpdateLowerWindowScroll(void);
-void ResetLowerWindowAnimState(void);
-u8 RunKeyboardOpenAnimation(void);
-u8 RunKeyboardCloseAnimation(void);
-u8 RunKeyboardModeSwitchCloseAnimation(void);
-u8 RunKeyboardModeSwitchOpenAnimation(void);
-u8 RunWordSelectOpenAnimation(void);
-u8 RunReturnToKeyboardAnimation(void);
-u8 RunWordSelectCloseAnimation(void);
-void CopyLowerWindowAnimToVram(void);
-void UpdateEasyChatScanlineEffect(void);
-void SetUnlockedWordsByAlphabet(void);
-void LoadEasyChatStrings(void);
-void SetSelectedWordGroup(void);
-u8 *CopyEasyChatWordPadded(u8 *, u16, u16);
 
 void ShowEasyChatScreen(void)
 {
@@ -487,9 +444,9 @@ void InitAlphabetKeyboardGroupIds(void)
     u8 i;
     u8 column;
 
-    for (i = 0; i < ARRAY_COUNT(sEasyChatKeyboardAlphabet); i++)
+    for (i = 0; i < ARRAY_COUNT(sAlphabetGroupLetters); i++)
     {
-        const u8 *row = sEasyChatKeyboardAlphabet[i];
+        const u8 *row = sAlphabetGroupLetters[i];
 
         for (column = 0; row[column] != EOS; column++)
         {

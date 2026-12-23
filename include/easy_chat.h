@@ -120,7 +120,8 @@ struct EasyChatScreen
     u8 titlePrintBuffer[7];  // unknown length
 };
 
-// The phrase editor and its display and word routines share this pointer.
+// The display and word routines in easy_chat_2.c load this pointer from ROM.
+// In the same compilation unit, agbcc folds it into a direct gSharedMem address.
 extern struct EasyChatScreen *const gEasyChatScreen;
 
 void InitEasyChatPhrases(void);
@@ -141,5 +142,47 @@ void UnlockTrendySaying(u8 wordIndex);
 #ifndef ENGLISH
 u32 GetEasyChatWordIndexInGroup(s32 group, s32 wordId);
 #endif
+
+// easy_chat_2.c
+void LoadEasyChatGfx(void);
+void SetMainCursorState(u8 state);
+void CreateRectangleCursorSprites(void);
+void DestroyRectangleCursorSprites(void);
+void SetWordSelectCursorVisibility(u8 visible);
+void HideScrollAndPageIndicators(void);
+void SetScrollAndPageIndicatorMode(u8 animNum);
+void CreateInterviewSceneSprites(u8 displayedPersonType, u8 frameId);
+void CreateModeWindowSprite(void);
+void UpdateModeWindowAnim(void);
+void SetModeWindowAnimForVisibility(u8 visible);
+void InitEasyChatBgs(void);
+void PrintEasyChatStdMessage(u8 msgId);
+void PrintTitle(u8 type);
+void PrintCurrentPhrase(void);
+void PrintCurrentPhraseAsText(void);
+void ClearPhraseWindow(void);
+void PrintKeyboardText(void);
+void RestoreKeyboardScrollOffset(void);
+void ResetLowerWindowScroll(void);
+void ClearWordSelectWindow(void);
+void PrintInitialWordSelectText(void);
+void PrintWordSelectRowsDuringScroll(void);
+void PrintKeyboardRowsDuringScroll(void);
+void InitLowerWindowScroll(u8 speed);
+bool8 UpdateLowerWindowScroll(void);
+void ResetLowerWindowAnimState(void);
+bool8 RunKeyboardOpenAnimation(void);
+bool8 RunKeyboardCloseAnimation(void);
+bool8 RunKeyboardModeSwitchCloseAnimation(void);
+bool8 RunKeyboardModeSwitchOpenAnimation(void);
+bool8 RunWordSelectOpenAnimation(void);
+bool8 RunReturnToKeyboardAnimation(void);
+bool8 RunWordSelectCloseAnimation(void);
+void CopyLowerWindowAnimToVram(void);
+void UpdateEasyChatScanlineEffect(void);
+void SetUnlockedWordsByAlphabet(void);
+void LoadEasyChatStrings(void);
+void SetSelectedWordGroup(void);
+u8 *CopyEasyChatWordPadded(u8 *dest, u16 easyChatWord, u16 totalChars);
 
 #endif // GUARD_EASYCHAT_H
