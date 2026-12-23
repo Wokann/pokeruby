@@ -1,32 +1,28 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "clear_save_data_menu.h"
-#include "main.h"
-#include "menu.h"
-#include "palette.h"
-#include "save.h"
-#include "constants/songs.h"
-#include "sound.h"
-#include "sprite.h"
 #include "task.h"
+#include "menu.h"
+#include "sound.h"
+#include "main.h"
+#include "save.h"
+#include "palette.h"
+#include "sprite.h"
+#include "constants/songs.h"
+#include "constants/rgb.h"
+
 extern const u8 gText_ClearAllSaveData[];
 extern const u8 gText_ClearingData[];
 
-static void VBlankCB_ClearSaveDataScreen(void);
 static void Task_DoClearSaveDataScreenYesNo(u8);
 static void Task_ClearSaveDataScreenYesNoChoice(u8);
 static void Task_ClearSaveData(u8);
-static void CB2_ClearSaveDataScreen(void);
-static void VBlankCB_InitClearSaveDataScreen(void);
 static bool8 SetupClearSaveDataScreen(void);
 static void CB2_FadeAndDoReset(void);
 
 void CB2_InitClearSaveDataScreen(void)
 {
     if (SetupClearSaveDataScreen())
-    {
         CreateTask(Task_DoClearSaveDataScreenYesNo, 0);
-    }
 }
 
 static void VBlankCB_ClearSaveDataScreen(void)
@@ -62,12 +58,11 @@ static void Task_ClearSaveDataScreenYesNoChoice(u8 taskId)
         Menu_PrintTextWithStdFrame(gText_ClearingData);
         gTasks[taskId].func = Task_ClearSaveData;
         break;
-    case MENU_B_PRESSED:
     case 1:
+    case MENU_B_PRESSED:
         PlaySE(SE_SELECT);
         DestroyTask(taskId);
         SetMainCallback2(CB2_FadeAndDoReset);
-        break;
     }
     AnimateSprites();
     BuildOamBuffer();
@@ -96,7 +91,7 @@ static bool8 SetupClearSaveDataScreen(void)
     u16 i;
     u16 ime;
 
-    switch (gMain.state)
+    switch(gMain.state)
     {
     case 0:
     default:
@@ -118,20 +113,16 @@ static bool8 SetupClearSaveDataScreen(void)
         DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
         DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
         DmaFill16(3, 0, (void *)(PLTT + PLTT_SIZEOF(1)), PLTT_SIZE - PLTT_SIZEOF(1));
-
         ResetPaletteFade();
-
         gPlttBufferUnfaded[0] = RGB_WHITE;
         gPlttBufferFaded[0] = RGB_WHITE;
         gPlttBufferUnfaded[1] = RGB(5, 10, 14);
         gPlttBufferFaded[1] = RGB(5, 10, 14);
-
         for (i = 0; i < TILE_SIZE_4BPP / sizeof(u16); i++)
             ((u16 *)(VRAM + TILE_SIZE_4BPP))[i] = 0x1111;
 
         for (i = 0; i < 0x500; i++)
             ((u16 *)BG_SCREEN_ADDR(7))[i] = 0x0001;
-
         ResetTasks();
         ResetSpriteData();
 
@@ -153,7 +144,7 @@ static bool8 SetupClearSaveDataScreen(void)
         break;
     case 1:
         UpdatePaletteFade();
-        if (!gPaletteFade.active)
+        if(!gPaletteFade.active)
         {
             SetMainCallback2(CB2_ClearSaveDataScreen);
             return TRUE;
@@ -164,7 +155,7 @@ static bool8 SetupClearSaveDataScreen(void)
 
 static void CB2_FadeAndDoReset(void)
 {
-    switch (gMain.state)
+    switch(gMain.state)
     {
     case 0:
     default:
@@ -173,7 +164,7 @@ static void CB2_FadeAndDoReset(void)
         break;
     case 1:
         UpdatePaletteFade();
-        if (!gPaletteFade.active)
+        if(!gPaletteFade.active)
         {
             DoSoftReset();
         }
