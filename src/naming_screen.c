@@ -137,7 +137,7 @@ struct NamingScreenData
  /*0x0E*/ u8 currentPage;
  /*0x0F*/ u8 cursorSpriteId;
  /*0x10*/ u8 swapBtnFrameSpriteId;
- /*0x11*/ u8 textBuffer[0x10];
+ /*0x11*/ u8 textBuffer[16];
  /*0x21*/ u8 filler21[0x13];
  /*0x34*/ const struct NamingScreenTemplate *template;
  /*0x38*/ u8 *destBuffer;

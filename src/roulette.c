@@ -339,8 +339,8 @@ struct Roulette /* ewram + 0x19000 */
     u8 stuckHitSlot;
     s16 ballTravelDist; // Never read
     s16 ballTravelDistFast;
-    s16 ballTravelDistMed;
-    s16 ballTravelDistSlow;
+    u16 ballTravelDistMed;
+    u16 ballTravelDistSlow;
     f32 ballAngle;
     f32 ballAngleSpeed;
     f32 ballAngleAccel;
@@ -4590,32 +4590,32 @@ static void SpriteCB_RollBall_Slow(struct Sprite *sprite)
 static void SpriteCB_RollBall_Medium(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
-    if (!(sRoulette->ballDistToCenter > 40.0f))
-    {
-        sRoulette->ballFallSpeed = -(4.0f / (f32)((u16)sRoulette->ballTravelDistSlow));
-        sRoulette->ballAngleAccel = -(sRoulette->ballAngleSpeed / (f32)((u16)sRoulette->ballTravelDistSlow));
-        sprite->animNum = 2;
-        sprite->animBeginning = TRUE;
-        sprite->animEnded = FALSE;
-        sprite->sState = 3;
-        sprite->callback = SpriteCB_RollBall_Slow;
-    }
+    if (sRoulette->ballDistToCenter > 40.0f)
+        return;
+
+    sRoulette->ballFallSpeed = -(4.0f / (f32)(sRoulette->ballTravelDistSlow));
+    sRoulette->ballAngleAccel = -(sRoulette->ballAngleSpeed / (f32)(sRoulette->ballTravelDistSlow));
+    sprite->animNum = 2;
+    sprite->animBeginning = TRUE;
+    sprite->animEnded = FALSE;
+    sprite->sState = 3;
+    sprite->callback = SpriteCB_RollBall_Slow;
 }
 
 static void SpriteCB_RollBall_Fast(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
-    if (!(sRoulette->ballDistToCenter > 60.0f))
-    {
-        m4aSongNumStartOrChange(SE_ROULETTE_BALL2);
-        sRoulette->ballFallSpeed = -(20.0f / (f32)((u16)sRoulette->ballTravelDistMed));
-        sRoulette->ballAngleAccel = ((1.0f - sRoulette->ballAngleSpeed) / (f32)((u16)sRoulette->ballTravelDistMed));
-        sprite->animNum = 1;
-        sprite->animBeginning = TRUE;
-        sprite->animEnded = FALSE;
-        sprite->sState = 2;
-        sprite->callback = SpriteCB_RollBall_Medium;
-    }
+    if (sRoulette->ballDistToCenter > 60.0f)
+        return;
+
+    m4aSongNumStartOrChange(SE_ROULETTE_BALL2);
+    sRoulette->ballFallSpeed = -(20.0f / (f32)(sRoulette->ballTravelDistMed));
+    sRoulette->ballAngleAccel = ((1.0f - sRoulette->ballAngleSpeed) / (f32)(sRoulette->ballTravelDistMed));
+    sprite->animNum = 1;
+    sprite->animBeginning = TRUE;
+    sprite->animEnded = FALSE;
+    sprite->sState = 2;
+    sprite->callback = SpriteCB_RollBall_Medium;
 }
 
 static void SpriteCB_RollBall_Start(struct Sprite *sprite)
