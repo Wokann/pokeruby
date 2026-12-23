@@ -906,6 +906,7 @@ static void Cmd_if_user_has_attacking_move(void)
             && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].power != 0)
             break;
     }
+
     if (i == MAX_MON_MOVES)
         gAIScriptPtr += 5;
     else
@@ -922,6 +923,7 @@ static void Cmd_if_user_has_no_attacking_moves(void)
          && gBattleMoves[gBattleMons[gBattlerAttacker].moves[i]].power != 0)
             break;
     }
+
     if (i != MAX_MON_MOVES)
         gAIScriptPtr += 5;
     else
@@ -1196,6 +1198,7 @@ static void Cmd_get_ability(void)
         // The AI knows its own ability.
         AI_THINKING_STRUCT->funcResult = gBattleMons[battler].ability;
     }
+
     gAIScriptPtr += 2;
 }
 
@@ -1236,6 +1239,7 @@ static void Cmd_get_highest_type_effectiveness(void)
                 AI_THINKING_STRUCT->funcResult = gBattleMoveDamage;
         }
     }
+
     gAIScriptPtr += 1;
 }
 
@@ -1353,6 +1357,7 @@ static void Cmd_if_status_not_in_party(void)
         if (species != SPECIES_NONE && species != SPECIES_EGG && hp != 0 && status == statusToCompareTo)
             gAIScriptPtr += 10;
     }
+
     gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 6);
 }
 

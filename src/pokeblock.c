@@ -375,6 +375,7 @@ static bool8 InitPokeblockMenu(void)
         SetMainCallback2(CB2_PokeblockMenu);
         return TRUE;
     }
+
     return FALSE;
 }
 
@@ -414,6 +415,7 @@ static bool8 LoadPokeblockMenuGfx(void)
         ePokeblockGfxState = 0;
         return TRUE;
     }
+
     return FALSE;
 }
 

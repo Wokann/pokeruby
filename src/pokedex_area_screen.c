@@ -295,6 +295,7 @@ static bool8 DrawAreaGlow(void)
     default:
         return FALSE;
     }
+
     sPokedexAreaScreen->drawAreaGlowState++;
     return TRUE;
 }
@@ -878,6 +879,7 @@ static void CreateAreaMarkerSprites(void)
             sPokedexAreaScreen->areaMarkerSprites[numSprites++] = &gSprites[spriteId];
         }
     }
+
     sPokedexAreaScreen->numAreaMarkerSprites = numSprites;
 }
 

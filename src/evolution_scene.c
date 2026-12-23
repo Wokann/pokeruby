@@ -164,6 +164,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     u32 trainerId, personality;
     const struct CompressedSpritePalette *pokePal;
     u8 id;
+
     SetHBlankCallback(NULL);
     SetVBlankCallback(NULL);
     CpuFill32(0, (void *)(VRAM), VRAM_SIZE);
@@ -287,6 +288,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     REG_WINOUT = 0;
     Text_LoadWindowTemplate(&gBattleAndEvolutionWindowTemplate);
     ResetPaletteFade();
+
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     gBattle_BG1_X = 0;
@@ -311,6 +313,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
                              (void *)EWRAM_START,
                              gMonSpriteGfxPtrs[B_POSITION_OPPONENT_RIGHT], postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);
+
     LoadCompressedPalette(pokePal->data, OBJ_PLTT_ID(2), PLTT_SIZE_4BPP);
 
     SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_RIGHT);
@@ -477,7 +480,6 @@ static void CB2_TradeEvolutionSceneUpdate(void)
 static void CreateShedinja(u16 preEvoSpecies, struct Pokemon *mon)
 {
     u32 data = 0;
-
     if (gEvolutionTable[preEvoSpecies][0].method == EVO_LEVEL_NINJASK && gPlayerPartyCount < PARTY_SIZE)
     {
         s32 i;
@@ -717,6 +719,7 @@ static void Task_EvolutionScene(u8 taskId)
                 Overworld_PlaySpecialMapMusic();
             if (!gTasks[taskId].tEvoWasStopped)
                 CreateShedinja(gTasks[taskId].tPreEvoSpecies, mon);
+
             DestroyTask(taskId);
             SetMainCallback2(gCB2_AfterEvolution);
         }
@@ -829,6 +832,7 @@ static void Task_EvolutionScene(u8 taskId)
                 BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_EMPTYSTRING3 - BATTLESTRINGS_TABLE_START]);
                 Text_StartPrinter(&gSharedTextWindow, gDisplayedStringBattle, 144, 2, 15);
                 PlaySE(SE_SELECT);
+
                 if (sEvoCursorPos != 0)
                 {
                     // NO
@@ -1102,7 +1106,6 @@ static void Task_TradeEvolutionScene(u8 taskId)
             if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
             {
                 u8 nickname[POKEMON_NAME_BUFFER_SIZE];
-
                 gTasks[taskId].tBits |= TASK_BIT_LEARN_MOVE;
                 gTasks[taskId].tLearnsFirstMove = FALSE;
                 gTasks[taskId].tLearnMoveState = T_MVSTATE_INTRO_MSG_1;

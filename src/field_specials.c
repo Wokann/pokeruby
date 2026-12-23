@@ -1901,6 +1901,7 @@ bool8 MonOTNameNotPlayer(void)
     GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_OT_NAME, gStringVar1);
     if (!StringCompareWithoutExtCtrlCodes(gSaveBlock2.playerName, gStringVar1))
         return FALSE;
+
     return TRUE;
 }
 
@@ -2039,6 +2040,7 @@ u8 TryGainNewFanFromCounter(u8 incrementId)
 
     return GET_TRAINER_FAN_CLUB_COUNTER;
 }
+
 
 // Loop through the fan club members, and if theyre not a fan of the player there is a 50% chance for them to become a fan
 // Stops when a fan is gained

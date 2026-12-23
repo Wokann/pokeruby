@@ -918,7 +918,6 @@ static bool32 AdvanceClock(u8 taskId, u8 direction)
 static void UpdateClockPeriod(u8 taskId, u8 direction)
 {
     u8 hours = gTasks[taskId].tHours;
-
     switch (direction)
     {
     case MOVE_BACKWARD:
