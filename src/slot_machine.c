@@ -2097,12 +2097,12 @@ static s16 AdvanceReeltimeReelToNextSymbol(s16 value)
     return offset;
 }
 
-#define tState data[0]
-#define tExtraTurns data[1]
-#define tTimer data[2]
-#define tMoving data[14]
-#define tReelId data[15]
+#define tState          data[0]
+#define tExtraTurns     data[1]
 #define tShockMagnitude data[1]
+#define tTimer          data[2]
+#define tMoving         data[14]
+#define tReelId         data[15]
 
 static void CreateReelTasks(void)
 {
@@ -2212,10 +2212,10 @@ static bool8 ReelTask_ShakingStop(struct Task *task)
 
 #undef tState
 #undef tExtraTurns
+#undef tShockMagnitude
 #undef tTimer
 #undef tMoving
 #undef tReelId
-#undef tShockMagnitude
 
 static bool8 DecideStop_Bias_Reel1(void)
 {
@@ -3011,11 +3011,11 @@ static void Task_FlashSlotMachineLights(u8 taskId)
 #undef sFlashState
 #undef sFlashDir
 
-#define tState data[0]
-#define tNumBolts data[1]
-#define tSpriteId data[2]
+#define tState     data[0]
+#define tNumBolts  data[1]
+#define tSpriteId  data[2]
+#define tTimer     data[2] // re-used
 #define tAnimating data[15]
-#define tTimer data[2]
 
 static void CreatePikaPowerBoltTask(void)
 {
@@ -3138,16 +3138,16 @@ static void LoadPikaPowerMeter(u8 bolts)
 #undef tState
 #undef tNumBolts
 #undef tSpriteId
-#undef tAnimating
 #undef tTimer
+#undef tAnimating
 
-#define tState data[0]
-#define tRtReelSpeed data[4]
-#define tTimer1 data[5]
+#define tState         data[0]
+#define tReelSpeed     data[1]
+#define tTimer3        data[2]
+#define tRtReelSpeed   data[4]
+#define tTimer2        data[4]
+#define tTimer1        data[5]
 #define tExplodeChecks data[6]
-#define tTimer2 data[4]
-#define tReelSpeed data[1]
-#define tTimer3 data[2]
 
 static void BeginReelTime(void)
 {
@@ -3486,12 +3486,12 @@ static void ClearReelTimeWindowTilemap(s16 destColumn)
 }
 
 #undef tState
-#undef tRtReelSpeed
-#undef tTimer1
-#undef tExplodeChecks
-#undef tTimer2
 #undef tReelSpeed
 #undef tTimer3
+#undef tRtReelSpeed
+#undef tTimer2
+#undef tTimer1
+#undef tExplodeChecks
 
 #define tState data[0]
 

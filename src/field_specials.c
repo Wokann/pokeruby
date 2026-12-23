@@ -1784,12 +1784,12 @@ bool8 IsPokerusInParty(void)
 }
 
 // Ruby stores its fixed delay in slot 5; slot 3 is a separate pause field.
-#define tHorizontalPan data[0]
-#define tDelayCounter  data[1]
-#define tNumShakes     data[2]
-#define tPanPaused     data[3]
-#define tVerticalPan   data[4]
-#define tDelay         data[5]
+#define tHorizontalPan  data[0]
+#define tDelayCounter   data[1]
+#define tNumShakes      data[2]
+#define tPanPaused      data[3]
+#define tVerticalPan    data[4]
+#define tDelay          data[5]
 
 void ShakeCamera(void)
 {

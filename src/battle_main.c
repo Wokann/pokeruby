@@ -3094,8 +3094,8 @@ void ReadDebugDataFromFlash(u8 sectorNum, void *dest, u32 size)
 }
 #endif
 
-#define sBattler   data[0]
-#define sSpeciesId data[2]
+#define sBattler            data[0]
+#define sSpeciesId          data[2]
 
 void SpriteCB_WildMon(struct Sprite *sprite)
 {

@@ -2523,7 +2523,7 @@ TaskFunc PartyMenuGetPopupMenuFunc(u8 menuIndex, const struct PartyPopupMenu *me
     return menuActions[action].func.void_u8;
 }
 
-#define tKeepOpen data[0]
+#define tKeepOpen  data[0]
 
 u8 DisplayPartyMenuMessage(const u8 *str, bool8 keepOpen)
 {

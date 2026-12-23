@@ -879,10 +879,10 @@ void ShowSecretBaseRegistryMenu(void)
     CreateTask(Task_ShowSecretBaseRegistryMenu, 0);
 }
 
-#define tNumBases data[0]
-#define tSelectedRow data[1]
-#define tScrollOffset data[2]
-#define tMaxVisibleRow data[3]
+#define tNumBases       data[0]
+#define tSelectedRow    data[1]
+#define tScrollOffset   data[2]
+#define tMaxVisibleRow  data[3]
 #define tSelectedBaseId data[4]
 
 static void Task_ShowSecretBaseRegistryMenu(u8 taskId)
