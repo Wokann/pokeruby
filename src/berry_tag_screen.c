@@ -1,29 +1,28 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "battle.h"
-#include "item_menu_icons.h"
 #include "berry_tag_screen.h"
 #include "berry.h"
+#include "battle.h"
 #include "decompress.h"
 #include "event_object_movement.h"
-#include "ewram.h"
-#include "graphics.h"
 #include "item_menu.h"
-#include "constants/items.h"
 #include "item_use.h"
 #include "main.h"
 #include "menu.h"
+#include "text.h"
+#include "task.h"
 #include "menu_helpers.h"
 #include "palette.h"
 #include "overworld.h"
-#include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
-#include "task.h"
-#include "text.h"
-#define BERRY_ITEM_TO_INDEX_OFFSET (123)
+#include "ewram.h"
+#include "graphics.h"
+#include "item_menu_icons.h"
+#include "constants/items.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 struct BerryTagScreenStruct
 {
@@ -31,35 +30,38 @@ struct BerryTagScreenStruct
     /*0x1FFFF*/ u8 gfxState;
 };
 
-
+// EWRAM vars
 static EWRAM_DATA u8 sBerrySpriteId = 0;
 static EWRAM_DATA s16 sFlavorCircleIds[FLAVOR_COUNT] = {0};
 
+// const rom data
 static const u8 *const sBerryFirmnessStrings[] =
 {
     gBerryFirmnessString_VerySoft,
     gBerryFirmnessString_Soft,
     gBerryFirmnessString_Hard,
     gBerryFirmnessString_VeryHard,
-    gBerryFirmnessString_SuperHard,
+    gBerryFirmnessString_SuperHard
 };
 
+// this file's functions
 static void CB2_BerryTagScreen(void);
 static void VblankCB(void);
-static bool8 InitBerryTagScreen(void);
 static void HandleInitBackgrounds(void);
-static bool8 LoadBerryTagGfx(void);
-static void Task_CloseBerryTagScreen(u8 taskId);
-static void PrepareToCloseBerryTagScreen(u8 taskId);
-static void Task_HandleInput(u8 taskId);
 static void PrintAllBerryData(void);
 static void CreateFlavorCircleSprites(u8 berryIndex);
 static void DestroyFlavorCircleSprites(void);
-static void TryChangeDisplayedBerry(u8 taskId, s8 toMove);
-static void Task_DisplayAnotherBerry(u8 taskId);
-static void HandleBagCursorPositionChange(s8 toMove);
 static void PrintBerryDataAndCreateSprites(void);
+static bool8 InitBerryTagScreen(void);
+static bool8 LoadBerryTagGfx(void);
+static void Task_HandleInput(u8 taskId);
+static void PrepareToCloseBerryTagScreen(u8 taskId);
+static void Task_CloseBerryTagScreen(u8 taskId);
+static void Task_DisplayAnotherBerry(u8 taskId);
+static void TryChangeDisplayedBerry(u8 taskId, s8 toMove);
+static void HandleBagCursorPositionChange(s8 toMove);
 
+// code
 static void CB2_BerryTagScreen(void)
 {
     AnimateSprites();
@@ -126,12 +128,12 @@ static bool8 InitBerryTagScreen(void)
         gMain.state++;
         break;
     case 8:
-        berryIndex = gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET;
+        berryIndex = ITEM_TO_BERRY(gSpecialVar_ItemId) - 1;
         sBerrySpriteId = CreateBerryTagSprite(berryIndex, 56, 64);
         gMain.state++;
         break;
     case 9:
-        CreateFlavorCircleSprites(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET);
+        CreateFlavorCircleSprites(ITEM_TO_BERRY(gSpecialVar_ItemId) - 1);
         gMain.state++;
         break;
     case 10:
@@ -200,6 +202,7 @@ static bool8 LoadBerryTagGfx(void)
         eBerryTagScreen.gfxState++;
         break;
     case 3:
+        // Palette of the bg tiles changes depending on the player's gender
         for (i = 0; i < ARRAY_COUNT(gBGTilemapBuffers[2]); i++)
         {
             if (gSaveBlock2.playerGender == MALE)
@@ -260,7 +263,7 @@ static void Task_HandleInput(u8 taskId)
 
 static void PrintAllBerryData(void)
 {
-    const struct Berry *berryInfo = GetBerryInfo(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET + 1);
+    const struct Berry *berry = GetBerryInfo(ITEM_TO_BERRY(gSpecialVar_ItemId));
 #ifdef UNITS_IMPERIAL
     u32 size;
     u32 sizeMajor;
@@ -270,26 +273,26 @@ static void PrintAllBerryData(void)
     u8 buffer[16];
 #endif
 
-    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_ItemId - FIRST_BERRY_INDEX + 1, STR_CONV_MODE_LEADING_ZEROS, 2);
+    ConvertIntToDecimalStringN(gStringVar1, ITEM_TO_BERRY(gSpecialVar_ItemId), STR_CONV_MODE_LEADING_ZEROS, 2);
     Menu_PrintText(gStringVar1, 12, 4);
 
 #if ITALIAN
     StringCopy(buffer, gText_Berry2);
-    StringAppend(buffer, berryInfo->name);
+    StringAppend(buffer, berry->name);
     Menu_PrintText(buffer, 14, 4);
 #elif !GERMAN
-    Menu_PrintText(berryInfo->name, 14, 4);
+    Menu_PrintText(berry->name, 14, 4);
 #elif GERMAN
-    StringCopy(buffer, berryInfo->name);
+    StringCopy(buffer, berry->name);
     StringAppend(buffer, gText_Berry2);
     Menu_PrintText(buffer, 14, 4);
 #endif
 
-    Menu_PrintText(berryInfo->description1, 4, 14);
-    Menu_PrintText(berryInfo->description2, 4, 16);
+    Menu_PrintText(berry->description1, 4, 14);
+    Menu_PrintText(berry->description2, 4, 16);
 
 #ifdef UNITS_IMPERIAL
-    size = (1000 * berryInfo->size) / 254;
+    size = (1000 * berry->size) / 254;
     if (size % 10 > 4)
         size += 10;
     sizeMinor = (size % 100) / 10;
@@ -297,14 +300,14 @@ static void PrintAllBerryData(void)
 #endif
 
     Menu_PrintText(gText_SizeSlash, 11, 7);
-    if (berryInfo->size != 0)
+    if (berry->size != 0)
     {
 #ifdef UNITS_IMPERIAL
         ConvertIntToDecimalStringN(gStringVar1, sizeMajor, STR_CONV_MODE_LEFT_ALIGN, 2);
         ConvertIntToDecimalStringN(gStringVar2, sizeMinor, STR_CONV_MODE_LEFT_ALIGN, 2);
 #else
-        ConvertIntToDecimalStringN(gStringVar1, berryInfo->size / 10, STR_CONV_MODE_LEFT_ALIGN, 2);
-        ConvertIntToDecimalStringN(gStringVar2, berryInfo->size % 10, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar1, berry->size / 10, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar2, berry->size % 10, STR_CONV_MODE_LEFT_ALIGN, 2);
 #endif
         Menu_PrintText(gText_Var1DotVar2, 16, 7);
     }
@@ -314,30 +317,30 @@ static void PrintAllBerryData(void)
     }
 
     Menu_PrintText(gText_FirmSlash, 11, 9);
-    if (berryInfo->firmness != BERRY_FIRMNESS_UNKNOWN)
-        Menu_PrintText(sBerryFirmnessStrings[berryInfo->firmness - 1], 16, 9);
+    if (berry->firmness != BERRY_FIRMNESS_UNKNOWN)
+        Menu_PrintText(sBerryFirmnessStrings[berry->firmness - 1], 16, 9);
     else
         Menu_PrintText(gText_ThreeMarks, 16, 9);
 }
 
 static void CreateFlavorCircleSprites(u8 berryIndex)
 {
-    const struct Berry *berryInfo = GetBerryInfo(berryIndex + 1);
+    const struct Berry *berry = GetBerryInfo(berryIndex + 1);
     u16 i;
 
     for (i = 0; i < FLAVOR_COUNT; i++)
-        sFlavorCircleIds[i] = (u16)sFlavorCircleIds[i] | 0xFFFF;
+        sFlavorCircleIds[i] = -1;
 
     // argument is the center of the circle
-    if (berryInfo->spicy)
+    if (berry->spicy)
         sFlavorCircleIds[FLAVOR_SPICY] = CreateBerryFlavorCircleSprite(48);
-    if (berryInfo->dry)
+    if (berry->dry)
         sFlavorCircleIds[FLAVOR_DRY] = CreateBerryFlavorCircleSprite(88);
-    if (berryInfo->sweet)
+    if (berry->sweet)
         sFlavorCircleIds[FLAVOR_SWEET] = CreateBerryFlavorCircleSprite(128);
-    if (berryInfo->bitter)
+    if (berry->bitter)
         sFlavorCircleIds[FLAVOR_BITTER] = CreateBerryFlavorCircleSprite(168);
-    if (berryInfo->sour)
+    if (berry->sour)
         sFlavorCircleIds[FLAVOR_SOUR] = CreateBerryFlavorCircleSprite(208);
 }
 
@@ -386,7 +389,6 @@ static void TryChangeDisplayedBerry(u8 taskId, s8 toMove)
         tScrollSpeed = -DISPLAY_SPEED;
     else
         tScrollSpeed = DISPLAY_SPEED;
-
 }
 
 static void Task_DisplayAnotherBerry(u8 taskId)
@@ -451,7 +453,7 @@ static void PrintBerryDataAndCreateSprites(void)
     PrintAllBerryData();
 
     // center of berry sprite
-    sBerrySpriteId = CreateBerryTagSprite(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET, 56, 64);
+    sBerrySpriteId = CreateBerryTagSprite(ITEM_TO_BERRY(gSpecialVar_ItemId) - 1, 56, 64);
 
-    CreateFlavorCircleSprites(gSpecialVar_ItemId + BERRY_ITEM_TO_INDEX_OFFSET);
+    CreateFlavorCircleSprites(ITEM_TO_BERRY(gSpecialVar_ItemId) - 1);
 }
