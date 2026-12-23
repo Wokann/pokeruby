@@ -3241,12 +3241,12 @@ static void Cmd_getexp(void)
             gBattleBufferB[gBattleStruct->expGetterBattlerId][0] = 0;
             if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HP) && GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_LEVEL) != MAX_LEVEL)
             {
-                gBattleResources_statsBeforeLvlUp->hp = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_MAX_HP);
-                gBattleResources_statsBeforeLvlUp->atk = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_ATK);
-                gBattleResources_statsBeforeLvlUp->def = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_DEF);
-                gBattleResources_statsBeforeLvlUp->spd = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPEED);
-                gBattleResources_statsBeforeLvlUp->spAtk = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPATK);
-                gBattleResources_statsBeforeLvlUp->spDef = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPDEF);
+                gBattleResources_statsBeforeLvlUp->stats[STAT_HP]    = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_MAX_HP);
+                gBattleResources_statsBeforeLvlUp->stats[STAT_ATK]   = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_ATK);
+                gBattleResources_statsBeforeLvlUp->stats[STAT_DEF]   = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_DEF);
+                gBattleResources_statsBeforeLvlUp->stats[STAT_SPEED] = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPEED);
+                gBattleResources_statsBeforeLvlUp->stats[STAT_SPATK] = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPATK);
+                gBattleResources_statsBeforeLvlUp->stats[STAT_SPDEF] = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_SPDEF);
 
                 gActiveBattler = gBattleStruct->expGetterBattlerId;
                 BtlController_EmitExpUpdate(B_COMM_TO_CONTROLLER, gBattleStruct->expGetterMonId, gBattleMoveDamage);
@@ -5558,22 +5558,22 @@ static void Cmd_drawlvlupbox(void)
             switch (i)
             {
             case 0:
-                statDelta = statValue - gBattleResources_statsBeforeLvlUp->hp;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->stats[STAT_HP];
                 break;
             case 1:
-                statDelta = statValue - gBattleResources_statsBeforeLvlUp->spAtk;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->stats[STAT_SPATK];
                 break;
             case 2:
-                statDelta = statValue - gBattleResources_statsBeforeLvlUp->atk;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->stats[STAT_ATK];
                 break;
             case 3:
-                statDelta = statValue - gBattleResources_statsBeforeLvlUp->spDef;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->stats[STAT_SPDEF];
                 break;
             case 4:
-                statDelta = statValue - gBattleResources_statsBeforeLvlUp->def;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->stats[STAT_DEF];
                 break;
             case 5:
-                statDelta = statValue - gBattleResources_statsBeforeLvlUp->spd;
+                statDelta = statValue - gBattleResources_statsBeforeLvlUp->stats[STAT_SPEED];
                 break;
             }
             if (statDelta < 0)
