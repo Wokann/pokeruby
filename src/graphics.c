@@ -1822,8 +1822,11 @@ const u16 gEasyChatMode_Pal[] = INCGFX_U16("graphics/easy_chat/german/mode.png",
 #else
 const u16 gEasyChatMode_Pal[] = INCGFX_U16("graphics/easy_chat/mode.png", ".gbapal");
 #endif
-const u16 gEasyChatTextInputFramePink_Pal[] = INCGFX_U16("graphics/easy_chat/text_input_frame_pink.pal", ".gbapal");
-const u16 gEasyChatTextInputFrameBlue_Pal[] = INCGFX_U16("graphics/easy_chat/text_input_frame_blue.pal", ".gbapal");
+const u16 gEasyChatTextInputFrame_Pal[2][16] =
+{
+    INCGFX_U16("graphics/easy_chat/text_input_frame_pink.pal", ".gbapal"),
+    INCGFX_U16("graphics/easy_chat/text_input_frame_blue.pal", ".gbapal"),
+};
 
 #if GERMAN
 const u32 gWallClock_Gfx[]          = INCGFX_U32("graphics/wallclock/german/clock.png", ".4bpp.lz");
