@@ -142,7 +142,7 @@ const u16 gPokenavRibbonsMonFrame_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/m
 const u16 gUnknown_083E0164[] = INCBIN_U16("graphics/pokenav/83E0164.bin");//?
 
 const u16 gPokenavOptions_Tilemap[] = INCBIN_U16("graphics/pokenav/options/options.bin");
-const u8 gUsePokeblockNatureWin_Tilemap[] = INCBIN_U8("graphics/pokeblock/use_screen/nature.bin");
+const u16 gUsePokeblockNatureWin_Tilemap[] = INCBIN_U16("graphics/pokeblock/use_screen/nature.bin");
 const u16 gConditionGraphData_Pal[] = INCGFX_U16("graphics/pokenav/condition/graph_data.pal", ".gbapal");
 const u16 gMonRibbonListFramePal[] = INCGFX_U16("graphics/pokenav/ribbons/list_bg.pal", ".gbapal");
 
@@ -157,14 +157,14 @@ const u8 gTrainerEyesMisc_Pal[] = INCBIN_U8("graphics/pokenav/trainereyes_misc_p
 
 const u8 gTrainerEyesMisc_Gfx[] = INCGFX_U8("graphics/pokenav/trainereyes_misc.png", ".4bpp.lz");
 
-const u8 gTrainerEyesRematchIcon_Tilemap[][4] =
+const u16 gTrainerEyesRematchIcon_Tilemap[] =
 {
-    {0x80, 0x42, 0x82, 0x42},
+    0x4280, 0x4282,
 };
 
-const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8] =
+const u16 gTrainerEyesBlankRematchIcon_Tilemap[] =
 {
-    {0x00, 0x40, 0x00, 0x40, 0x81, 0x42, 0x83, 0x42},
+    0x4000, 0x4000, 0x4281, 0x4283,
 };
 
 const u16 gPokenavRibbonsSummary_Pal[] = INCGFX_U16("graphics/pokenav/ribbons/summary.pal", ".gbapal");

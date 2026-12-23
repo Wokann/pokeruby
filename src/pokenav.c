@@ -75,8 +75,8 @@ extern const u8 gPokenavDeviceBgTilemap[];
 extern const u8 gPokenavDeviceBgTiles[];
 extern const u16 gPokenavDeviceBgPal[];
 extern void (*const gPokenavListRowPrinters[])(u16, u16);
-extern const u8 gTrainerEyesRematchIcon_Tilemap[][4];
-extern const u8 gTrainerEyesBlankRematchIcon_Tilemap[][8];
+extern const u16 gTrainerEyesRematchIcon_Tilemap[];
+extern const u16 gTrainerEyesBlankRematchIcon_Tilemap[];
 extern const u8 *const gTrainerEyeDescriptions[TRAINER_EYES_COUNT];
 extern const u8 gRibbonIconsSmall_Gfx[];
 extern const u16 gPokenavRibbonsSummary_Pal[];
@@ -756,7 +756,7 @@ void ShowRegionMapCityBanner(void)
 
 void HideRegionMapCityBanner(void)
 {
-    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, (const u16 *)gPokenavRegionMapCityBannerBlank_Tilemap, 0, 0, 15, 1, 15);
+    WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gPokenavRegionMapCityBannerBlank_Tilemap, 0, 0, 15, 1, 15);
     gPokenavState->cityBannerVisible = 0;
 }
 
@@ -769,13 +769,13 @@ void DrawRegionMapCityBannerFrame(u8 unused)
 
     if (gPokenavState->cityBannerVisible != 0)
     {
-        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, (const u16 *)gPokenavRegionMapCityBannerFrames_Tilemap, gPokenavState->cityBannerTileOffset, 0, visibleWidth, 1, 60);
+        WriteRectCpu(BG_SCREEN_ADDR(31), 14, 16, gPokenavRegionMapCityBannerFrames_Tilemap, gPokenavState->cityBannerTileOffset, 0, visibleWidth, 1, 60);
 
         if (visibleWidth < 15)
         {
             u16 wrappedFrameX = visibleWidth + 14;
 
-            WriteRectCpu(BG_SCREEN_ADDR(31), wrappedFrameX, 16, (const u16 *)gPokenavRegionMapCityBannerFrames_Tilemap, 0, 0, (u16)(15 - visibleWidth), 1, 60);
+            WriteRectCpu(BG_SCREEN_ADDR(31), wrappedFrameX, 16, gPokenavRegionMapCityBannerFrames_Tilemap, 0, 0, (u16)(15 - visibleWidth), 1, 60);
         }
     }
 }
@@ -1011,12 +1011,13 @@ bool8 LoadPokenavListScreenStep(void)
     case 8:
         if (gPokenavState->listMode != POKENAV_LIST_TRAINER_EYES)
         {
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, (const u16 *)gPokenavListInfo_Tilemap, 0, 0, 9, 4, 9);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 5, gPokenavListInfo_Tilemap, 0, 0, 9, 4, 9);
         }
         else
         {
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, (const u16 *)gPokenavTrainerEyesListTop_Tilemap, 0, 0, 12, 10, 12);
-            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, (const u16 *)gPokenavTrainerEyesListBottom_Tilemap, 0, 0, 12, 10, 12);
+            // BUG: The top tilemap has only 4 rows. The second copy overwrites the 6 extra rows read here.
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 4, gPokenavTrainerEyesListTop_Tilemap, 0, 0, 12, 10, 12);
+            WriteRectCpu(BG_SCREEN_ADDR(29), 0, 8, gPokenavTrainerEyesListBottom_Tilemap, 0, 0, 12, 10, 12);
         }
         break;
     case 9:
@@ -1241,9 +1242,9 @@ void PrintTrainerEyesListRow(u16 listIndex, u16 tilemapRow)
     BasicInitMenuWindow(&gPokenavListWindowTemplate);
     Menu_PrintTextPixelCoords(gPokenavState->pokenavTextBuffer, 97, tilemapRow * 8, 0);
     if (listIndex < gPokenavState->numRegistered && gPokenavState->trainerEyesEntries[listIndex].rematchNo != 0)
-        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, (const u16 *)gTrainerEyesRematchIcon_Tilemap, 0, 0, 1, 2, 1);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, gTrainerEyesRematchIcon_Tilemap, 0, 0, 1, 2, 1);
     else
-        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, (const u16 *)gTrainerEyesBlankRematchIcon_Tilemap, 0, 0, 1, 2, 1);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 29, tilemapRow, gTrainerEyesBlankRematchIcon_Tilemap, 0, 0, 1, 2, 1);
 }
 
 void InitTrainerEyesListErase(void)
@@ -1723,7 +1724,7 @@ bool8 LoadUsePokeblockMenuGfx(void)
         LoadPalette(gPokenavCondition_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
         break;
     case 5:
-        WriteRectCpu(BG_SCREEN_ADDR(30), 0, 13, (const u16 *)gUsePokeblockNatureWin_Tilemap, 0, 0, 12, 4, 12);
+        WriteRectCpu(BG_SCREEN_ADDR(30), 0, 13, gUsePokeblockNatureWin_Tilemap, 0, 0, 12, 4, 12);
         break;
     case 6:
         LZ77UnCompVram(gGraphData_Tilemap, BG_SCREEN_ADDR(23));

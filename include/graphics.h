@@ -2873,8 +2873,8 @@ extern const u32 gPokenavRibbonsSummaryBg_Gfx[];
 extern const u32 gPokenavRibbonsSummaryBg_Tilemap[];
 extern const u8 gPokenavBackground_Tilemap[];
 extern const u8 gPokenavBottomToolbar_Tilemap[];
-extern const u8 gPokenavRegionMapCityBannerFrames_Tilemap[];
-extern const u8 gPokenavRegionMapCityBannerBlank_Tilemap[];
+extern const u16 gPokenavRegionMapCityBannerFrames_Tilemap[];
+extern const u16 gPokenavRegionMapCityBannerBlank_Tilemap[];
 extern const u16 gPokenavOptionsAlt_Pal[];
 extern const u8 gPokenavHoennMapMisc_Gfx[];
 extern const u8 gRegionMapCityZoomTiles_Gfx[];
@@ -2891,9 +2891,9 @@ extern const u8 gPokenavLeftHeaderTrainersEyes_Gfx[];
 extern const u16 gPokenavTrainerEyesListBg_Pal[];
 extern const u8 gConditionSearchResultTiles[];
 extern const u8 gPokenavListBackground_Tilemap[];
-extern const u8 gPokenavListInfo_Tilemap[];
-extern const u8 gPokenavTrainerEyesListBottom_Tilemap[];
-extern const u8 gPokenavTrainerEyesListTop_Tilemap[];
+extern const u16 gPokenavListInfo_Tilemap[];
+extern const u16 gPokenavTrainerEyesListBottom_Tilemap[];
+extern const u16 gPokenavTrainerEyesListTop_Tilemap[];
 extern const u8 gGraphData_Tilemap[];
 extern const u8 gPokenavMonInfoHeader_Tilemap[];
 extern const u8 gPokenavRibbonPokeView_Gfx[];
@@ -3650,7 +3650,7 @@ extern const u32 gEnemyMonShadow_Gfx[];
 
 extern const u32 gBattleAnimFogTilemap[];
 
-extern const u8 gUsePokeblockNatureWin_Tilemap[];
+extern const u16 gUsePokeblockNatureWin_Tilemap[];
 
 // Berry blender
 extern const u8 gBerryBlenderPlayerArrow_Gfx[];

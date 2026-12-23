@@ -2043,17 +2043,17 @@ const u8 gEasyChatBg2_Gfx[] = INCBIN_U8("graphics/easy_chat/bg2_gfx.bin");
 const u8 gEasyChatBg2_Pal[] = INCGFX_U8("graphics/easy_chat/bg2.pal", ".gbapal");
 const u8 gEasyChatBg2_Tilemap[] = INCGFX_U8("graphics/easy_chat/bg2.bin", ".lz");
 #if GERMAN
-const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/german/city_banner_frames.bin");
+const u16 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U16("graphics/pokenav/region_map/german/city_banner_frames.bin");
 #elif ITALIAN
-const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/italian/city_banner_frames.bin");
+const u16 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U16("graphics/pokenav/region_map/italian/city_banner_frames.bin");
 #elif FRENCH
-const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/french/city_banner_frames.bin");
+const u16 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U16("graphics/pokenav/region_map/french/city_banner_frames.bin");
 #elif SPANISH
-const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/spanish/city_banner_frames.bin");
+const u16 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U16("graphics/pokenav/region_map/spanish/city_banner_frames.bin");
 #else
-const u8 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/city_banner_frames.bin");
+const u16 gPokenavRegionMapCityBannerFrames_Tilemap[] = INCBIN_U16("graphics/pokenav/region_map/city_banner_frames.bin");
 #endif
-const u8 gPokenavRegionMapCityBannerBlank_Tilemap[] = INCBIN_U8("graphics/pokenav/region_map/city_banner_blank.bin");
+const u16 gPokenavRegionMapCityBannerBlank_Tilemap[] = INCBIN_U16("graphics/pokenav/region_map/city_banner_blank.bin");
 #if GERMAN
 const u32 gPokenavCondition_Tilemap[] = INCGFX_U32("graphics/pokenav/condition/german/graph.bin", ".lz");
 #elif ITALIAN
@@ -2211,9 +2211,9 @@ const u16 gPokenavRibbonsSummaryBg_Pal[] = INCBIN_U16("graphics/pokenav/ribbons/
 const u32 gPokenavRibbonsSummaryBg_Gfx[] = INCGFX_U32("graphics/pokenav/ribbons/summary_bg.png", ".4bpp.lz");
 const u32 gPokenavRibbonsSummaryBg_Tilemap[] = INCGFX_U32("graphics/pokenav/ribbons/summary_bg.bin", ".lz");
 const u8 gPokenavListBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/list/background.bin", ".lz");
-const u8 gPokenavListInfo_Tilemap[] = INCBIN_U8("graphics/pokenav/list/info.bin");
-const u8 gPokenavTrainerEyesListBottom_Tilemap[] = INCBIN_U8("graphics/pokenav/trainers_eyes/list_bottom.bin");
-const u8 gPokenavTrainerEyesListTop_Tilemap[] = INCBIN_U8("graphics/pokenav/trainers_eyes/list_top.bin");
+const u16 gPokenavListInfo_Tilemap[] = INCBIN_U16("graphics/pokenav/list/info.bin");
+const u16 gPokenavTrainerEyesListBottom_Tilemap[] = INCBIN_U16("graphics/pokenav/trainers_eyes/list_bottom.bin");
+const u16 gPokenavTrainerEyesListTop_Tilemap[] = INCBIN_U16("graphics/pokenav/trainers_eyes/list_top.bin");
 const u8 gGraphData_Tilemap[] = INCGFX_U8("graphics/pokeblock/use_screen/graph_data.bin", ".lz");
 const u8 gPokenavMonInfoHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/mon_info/header.bin", ".lz");
 const u8 gPokenavRibbonPokeView_Gfx[] = INCGFX_U8("graphics/pokenav/ribbon_pokeview.png", ".4bpp");
