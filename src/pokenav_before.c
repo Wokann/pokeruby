@@ -152,19 +152,25 @@ const u16 gPokenavListBackground_Pal[] = INCGFX_U16("graphics/pokenav/list_backg
 
 const u16 gUnknown_083E02D4[] =  INCBIN_U16("graphics/pokenav/83E02D4.bin");//?
 
-const u8 gTrainerEyesList_Pal[] = INCGFX_U8("graphics/pokenav/trainereyes_list.pal", ".gbapal");
-const u8 gTrainerEyesMisc_Pal[] = INCBIN_U8("graphics/pokenav/trainereyes_misc_pal.bin");
+const u8 gTrainerEyesList_Pal[] = INCGFX_U8("graphics/pokenav/trainers_eyes/list.pal", ".gbapal");
+const u8 gTrainerEyesPokeball_Pal[] = INCBIN_U8("graphics/pokenav/trainers_eyes/pokeball_pal.bin");
 
-const u8 gTrainerEyesMisc_Gfx[] = INCGFX_U8("graphics/pokenav/trainereyes_misc.png", ".4bpp.lz");
+const u8 gTrainerEyesPokeball_Gfx[] = INCGFX_U8("graphics/pokenav/trainers_eyes/pokeball.png", ".4bpp.lz");
+
+enum {
+    POKEBALL_ICON_TOP = 0x4280,
+    POKEBALL_ICON_BOTTOM = 0x4282,
+    POKEBALL_ICON_EMPTY = 0x4000,
+};
 
 const u16 gTrainerEyesRematchIcon_Tilemap[] =
 {
-    0x4280, 0x4282,
+    POKEBALL_ICON_TOP, POKEBALL_ICON_BOTTOM,
 };
 
 const u16 gTrainerEyesBlankRematchIcon_Tilemap[] =
 {
-    0x4000, 0x4000, 0x4281, 0x4283,
+    POKEBALL_ICON_EMPTY, POKEBALL_ICON_EMPTY, 0x4281, 0x4283,
 };
 
 const u16 gPokenavRibbonsSummary_Pal[] = INCGFX_U16("graphics/pokenav/ribbons/summary.pal", ".gbapal");
@@ -239,7 +245,7 @@ const u16 gRibbonIconPalettes[][16] =
 const u8 gRibbonIconsBig_Gfx[] = INCGFX_U8("graphics/pokenav/ribbons/icons_big.png", ".4bpp.lz");
 static const u16 sRematchBlueLightPal[] = INCGFX_U16("graphics/pokenav/blue_light.png", ".gbapal");
 static const u8 sRematchBlueLightTiles[] = INCGFX_U8("graphics/pokenav/blue_light.png", ".4bpp");
-static const u16 sTrainerEyesName_Pal[] = INCGFX_U16("graphics/pokenav/trainereyes_name.pal", ".gbapal");
+static const u16 sTrainerEyesName_Pal[] = INCGFX_U16("graphics/pokenav/trainers_eyes/name.pal", ".gbapal");
 
 const u16 gPokenavMenuOptionBlendAlphas[] =
 {

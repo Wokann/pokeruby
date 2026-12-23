@@ -58,9 +58,9 @@ static EWRAM_DATA u16 sPokenavRibbonDescriptionId = 0;
 
 extern const u8 gTrainerEyesList_Pal[];
 extern const u16 gMonRibbonListFramePal[];
-extern const u8 gTrainerEyesMisc_Gfx[];
+extern const u8 gTrainerEyesPokeball_Gfx[];
 extern const u16 gConditionSearchResultFramePal[];
-extern const u8 gTrainerEyesMisc_Pal[];
+extern const u8 gTrainerEyesPokeball_Pal[];
 extern const u16 gPokenavListBackground_Pal[];
 extern const u16 gConditionGraphData_Pal[];
 extern const u32 *const gPokenavCityMaps[][2];
@@ -977,7 +977,7 @@ bool8 LoadPokenavListScreenStep(void)
     case 7:
         LoadPalette(gPokenavListBackground_Pal, BG_PLTT_ID(11), PLTT_SIZE_4BPP);
         LoadPalette(gPokenavListBackground_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-        LoadPalette(gTrainerEyesMisc_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
+        LoadPalette(gTrainerEyesPokeball_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
 
         if (gPokenavState->listMode == POKENAV_LIST_CONDITION_SEARCH)
         {
@@ -1021,7 +1021,7 @@ bool8 LoadPokenavListScreenStep(void)
         }
         break;
     case 9:
-        LZ77UnCompVram(gTrainerEyesMisc_Gfx, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(128));
+        LZ77UnCompVram(gTrainerEyesPokeball_Gfx, BG_CHAR_ADDR(1) + TILE_OFFSET_4BPP(128));
         break;
     case 10:
     DmaClear16(3, BG_SCREEN_ADDR(31), BG_SCREEN_SIZE);
