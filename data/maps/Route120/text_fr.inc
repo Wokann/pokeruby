@@ -1,4 +1,4 @@
-Route120_Text_StevenGreeting::
+Route120_Text_StevenGreeting:
 	.string "PIERRE: Hum? Salut {PLAYER}{KUN}.\n"
 	.string "Ça faisait longtemps.\p"
 	.string "Il y a quelque chose ici que tu ne peux\n"
@@ -11,25 +11,25 @@ Route120_Text_StevenGreeting::
 	.string "{PLAYER}{KUN}, tes POKéMON sont-ils\n"
 	.string "prêts à se battre?$"
 
-Route120_Text_StevenIllWaitHere::
+Route120_Text_StevenIllWaitHere:
 	.string "PIERRE: Non?\p"
 	.string "Alors j'attends ici qu'ils soient prêts.$"
 
-Route120_Text_StevenReadyForBattle::
+Route120_Text_StevenReadyForBattle:
 	.string "PIERRE: {PLAYER}{KUN}, tes POKéMON sont-ils\n"
 	.string "prêts à se battre?$"
 
-Route120_Text_StevenShowMeYourPower::
+Route120_Text_StevenShowMeYourPower:
 	.string "PIERRE: {PLAYER}{KUN}, montre-moi tes\n"
 	.string "véritables pouvoirs de DRESSEUR!$"
 
-Route120_Text_StevenUsedDevonScope::
+Route120_Text_StevenUsedDevonScope:
 	.string "PIERRE utilise le DEVON SCOPE.\p"
 	.string "Un POKéMON invisible devient\n"
 	.string "entièrement visible!\p"
 	.string "Le POKéMON effrayé attaque!$"
 
-Route120_Text_StevenGiveDevonScope::
+Route120_Text_StevenGiveDevonScope:
 	.string "PIERRE: Je vois...\n"
 	.string "Ta façon de combattre est intrigante.\p"
 	.string "Tes POKéMON ont en effet grandi depuis\n"
@@ -39,7 +39,7 @@ Route120_Text_StevenGiveDevonScope::
 	.string "Qui sait? Il pourrait y avoir un autre\n"
 	.string "POKéMON caché.$"
 
-Route120_Text_StevenGoodbye::
+Route120_Text_StevenGoodbye:
 	.string "PIERRE: {PLAYER}{KUN}.\p"
 	.string "J'aime voir des POKéMON et des\n"
 	.string "DRESSEURS se donner du mal ensemble.\p"
@@ -62,10 +62,10 @@ Kecleon_Text_UseDevonScopeMonAttacked::
 	.string "coup entièrement visible!\p"
 	.string "Le POKéMON effrayé attaque!$"
 
-Route120_Text_RouteSignFortree::
+Route120_Text_RouteSignFortree:
 	.string "ROUTE 120\n"
 	.string "{LEFT_ARROW} CIMETRONELLE$"
 
-Route120_Text_RouteSign121::
+Route120_Text_RouteSign121:
 	.string "{RIGHT_ARROW} ROUTE 121\n"
 	.string "{LEFT_ARROW} ROUTE 120$"

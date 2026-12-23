@@ -1,4 +1,4 @@
-Route120_Text_StevenGreeting::
+Route120_Text_StevenGreeting:
 	.string "ROCCO: Ehi, ciao {PLAYER}{KUN}.\n"
 	.string "Quanto tempo!\p"
 	.string "Qui c'è qualcosa che non riesci a \n"
@@ -11,24 +11,24 @@ Route120_Text_StevenGreeting::
 	.string "{PLAYER}{KUN}, i tuoi POKéMON sono pronti\n"
 	.string "per la lotta?$"
 
-Route120_Text_StevenIllWaitHere::
+Route120_Text_StevenIllWaitHere:
 	.string "ROCCO: No?\p"
 	.string "Aspetterò qui finché non siete pronti.$"
 
-Route120_Text_StevenReadyForBattle::
+Route120_Text_StevenReadyForBattle:
 	.string "ROCCO: {PLAYER}{KUN}, i tuoi POKéMON\n"
 	.string "sono pronti per la lotta?$"
 
-Route120_Text_StevenShowMeYourPower::
+Route120_Text_StevenShowMeYourPower:
 	.string "ROCCO: {PLAYER}{KUN}, voglio vedere\n"
 	.string "la tua abilità di ALLENATORE!$"
 
-Route120_Text_StevenUsedDevonScope::
+Route120_Text_StevenUsedDevonScope:
 	.string "ROCCO usa il DEVONSCOPIO.\p"
 	.string "Un POKéMON invisibile diventa visibile!\p"
 	.string "Il POKéMON spaventato attacca!$"
 
-Route120_Text_StevenGiveDevonScope::
+Route120_Text_StevenGiveDevonScope:
 	.string "ROCCO: Bene...\n"
 	.string "Il tuo stile di lotta è interessante.\p"
 	.string "I tuoi POKéMON sono cresciuti molto dal\n"
@@ -38,7 +38,7 @@ Route120_Text_StevenGiveDevonScope::
 	.string "Chissà, magari ti servirà per trovare\n"
 	.string "altri POKéMON nascosti.$"
 
-Route120_Text_StevenGoodbye::
+Route120_Text_StevenGoodbye:
 	.string "ROCCO: {PLAYER}{KUN}!\p"
 	.string "Mi piace vedere ALLENATORI e\n"
 	.string "POKéMON battersi insieme.\p"
@@ -57,10 +57,10 @@ Kecleon_Text_UseDevonScopeMonAttacked::
 	.string "Un POKéMON invisibile diventa visibile!\p"
 	.string "Il POKéMON spaventato attacca!$"
 
-Route120_Text_RouteSignFortree::
+Route120_Text_RouteSignFortree:
 	.string "PERCORSO 120\n"
 	.string "{LEFT_ARROW} FORESTOPOLI$"
 
-Route120_Text_RouteSign121::
+Route120_Text_RouteSign121:
 	.string "{RIGHT_ARROW} PERCORSO 121\n"
 	.string "{LEFT_ARROW} PERCORSO 120$"

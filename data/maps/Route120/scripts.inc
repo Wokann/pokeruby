@@ -1,14 +1,16 @@
-Route120_MapScripts:: @ 815160E
+@ LOCALID_BRIDGE_KECLEON_SHADOW uses the same graphics as LOCALID_BRIDGE_KECLEON,
+@ but with a different palette slot and a reflection palette tag for the bridge shadow.
+Route120_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route120_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route120_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Route120_OnLoad
 	.byte 0
 
-Route120_OnResume:: @ 815161E
+Route120_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route120_EventScript_RemoveKecleonObject
 	end
 
-Route120_EventScript_RemoveKecleonObject:: @ 8151628
+Route120_EventScript_RemoveKecleonObject::
 	call_if_eq VAR_0x8004, 0, Route120_EventScript_RemoveBridgeKecleon
 	call_if_eq VAR_0x8004, 1, Route120_EventScript_RemoveKecleon1
 	call_if_eq VAR_0x8004, 2, Route120_EventScript_RemoveKecleon2
@@ -17,84 +19,84 @@ Route120_EventScript_RemoveKecleonObject:: @ 8151628
 	call_if_eq VAR_0x8004, 5, Route120_EventScript_RemoveKecleon5
 	return
 
-Route120_EventScript_RemoveBridgeKecleon:: @ 815166B
+Route120_EventScript_RemoveBridgeKecleon::
 	removeobject LOCALID_BRIDGE_KECLEON
 	removeobject LOCALID_BRIDGE_KECLEON_SHADOW
 	return
 
-Route120_EventScript_RemoveKecleon1:: @ 8151672
+Route120_EventScript_RemoveKecleon1::
 	removeobject LOCALID_ROUTE120_KECLEON_1
 	return
 
-Route120_EventScript_RemoveKecleon2:: @ 8151676
+Route120_EventScript_RemoveKecleon2::
 	removeobject LOCALID_ROUTE120_KECLEON_2
 	return
 
-Route120_EventScript_RemoveKecleon3:: @ 815167A
+Route120_EventScript_RemoveKecleon3::
 	removeobject LOCALID_ROUTE120_KECLEON_3
 	return
 
-Route120_EventScript_RemoveKecleon4:: @ 815167E
+Route120_EventScript_RemoveKecleon4::
 	removeobject LOCALID_ROUTE120_KECLEON_4
 	return
 
-Route120_EventScript_RemoveKecleon5:: @ 8151682
+Route120_EventScript_RemoveKecleon5::
 	removeobject LOCALID_ROUTE120_KECLEON_5
 	return
 
-Route120_OnLoad:: @ 8151686
+Route120_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route120_EventScript_CloseAncientTomb
 	call_if_set FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeClearMetatiles
 	call_if_unset FLAG_RECEIVED_DEVON_SCOPE, Route120_EventScript_SetBridgeKecleonMovement
 	end
 
-Route120_EventScript_CloseAncientTomb:: @ 81516A2
+Route120_EventScript_CloseAncientTomb::
 	setmetatile 7, 54, METATILE_General_RockWall_RockBase, TRUE
 	setmetatile 7, 55, METATILE_General_RockWall_SandBase, TRUE
 	return
 
-Route120_EventScript_SetBridgeClearMetatiles:: @ 81516B5
+Route120_EventScript_SetBridgeClearMetatiles::
 	setmetatile 13, 15, METATILE_Fortree_WoodBridge1_Top, FALSE
 	setmetatile 12, 16, METATILE_Fortree_WoodBridge1_Bottom, FALSE
 	setmetatile 12, 17, METATILE_General_ReflectiveWater, FALSE
 	setmetatile 13, 17, METATILE_General_ReflectiveWater, FALSE
 	return
 
-Route120_EventScript_SetBridgeKecleonMovement:: @ 81516DA
+Route120_EventScript_SetBridgeKecleonMovement::
 	setobjectmovementtype LOCALID_BRIDGE_KECLEON_SHADOW, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
-Route120_OnTransition:: @ 81516DF
+Route120_OnTransition:
 	call GabbyAndTy_EventScript_UpdateLocation
 	call Route120_EventScript_SetWeather
 	end
 
-Route120_EventScript_SetWeather:: @ 81516EA
+Route120_EventScript_SetWeather::
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	goto_if_le VAR_TEMP_1, 14, Route120_EventScript_SetSunnyWeather
 	goto_if_le VAR_TEMP_1, 60, Route120_EventScript_TrySetRainyWeather
 	goto_if_ge VAR_TEMP_1, 61, Route120_EventScript_SetCloudyWeather
 	return
 
-Route120_EventScript_SetCloudyWeather:: @ 8151711
+Route120_EventScript_SetCloudyWeather::
 	setweather WEATHER_SUNNY_CLOUDS
 	return
 
-Route120_EventScript_SetSunnyWeather:: @ 8151715
+Route120_EventScript_SetSunnyWeather::
 	setweather WEATHER_SUNNY
 	return
 
-Route120_EventScript_TrySetRainyWeather:: @ 8151719
+Route120_EventScript_TrySetRainyWeather::
 	goto_if_le VAR_TEMP_0, 7, Route120_EventScript_SetRainyWeather
 	goto_if_le VAR_TEMP_0, 19, Route120_EventScript_SetSunnyWeather
 	goto Route120_EventScript_SetRainyWeather
 	end
 
-Route120_EventScript_SetRainyWeather:: @ 8151735
+Route120_EventScript_SetRainyWeather::
 	setweather WEATHER_RAIN
 	return
 
-Route120_EventScript_BerryBeauty:: @ 8151739
+Route120_EventScript_BerryBeauty::
 	lock
 	faceplayer
 	dotimebasedevents
@@ -116,32 +118,32 @@ Route120_EventScript_BerryBeauty:: @ 8151739
 	case 9, Route120_EventScript_GiveIapapaBerry
 	end
 
-Route120_EventScript_GiveFigyBerry:: @ 81517DC
+Route120_EventScript_GiveFigyBerry::
 	setvar VAR_0x8004, ITEM_FIGY_BERRY
 	goto Route120_EventScript_GiveBerry
 	end
 
-Route120_EventScript_GiveWikiBerry:: @ 81517E7
+Route120_EventScript_GiveWikiBerry::
 	setvar VAR_0x8004, ITEM_WIKI_BERRY
 	goto Route120_EventScript_GiveBerry
 	end
 
-Route120_EventScript_GiveMagoBerry:: @ 81517F2
+Route120_EventScript_GiveMagoBerry::
 	setvar VAR_0x8004, ITEM_MAGO_BERRY
 	goto Route120_EventScript_GiveBerry
 	end
 
-Route120_EventScript_GiveAguavBerry:: @ 81517FD
+Route120_EventScript_GiveAguavBerry::
 	setvar VAR_0x8004, ITEM_AGUAV_BERRY
 	goto Route120_EventScript_GiveBerry
 	end
 
-Route120_EventScript_GiveIapapaBerry:: @ 8151808
+Route120_EventScript_GiveIapapaBerry::
 	setvar VAR_0x8004, ITEM_IAPAPA_BERRY
 	goto Route120_EventScript_GiveBerry
 	end
 
-Route120_EventScript_GiveBerry:: @ 8151813
+Route120_EventScript_GiveBerry::
 	giveitem VAR_0x8004
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_DAILY_ROUTE_120_RECEIVED_BERRY
@@ -149,20 +151,20 @@ Route120_EventScript_GiveBerry:: @ 8151813
 	release
 	end
 
-Route120_EventScript_ReceivedBerry:: @ 8151837
+Route120_EventScript_ReceivedBerry::
 	msgbox Route120_Text_IllGetMoreBerriesFromBerryMaster, MSGBOX_DEFAULT
 	release
 	end
 
-Route120_EventScript_BerryLove:: @ 8151841
+Route120_EventScript_BerryLove::
 	msgbox Route120_Text_YesYouUnderstand, MSGBOX_DEFAULT
 	return
 
-Route120_EventScript_BerryNotLove:: @ 815184A
+Route120_EventScript_BerryNotLove::
 	msgbox Route120_Text_MakeYourOwnImpressions, MSGBOX_DEFAULT
 	return
 
-Route120_EventScript_Steven:: @ 8151853
+Route120_EventScript_Steven::
 	lock
 	faceplayer
 	goto_if_set FLAG_NOT_READY_FOR_BATTLE_ROUTE_120, Route120_EventScript_StevenAskReadyForBattle
@@ -171,19 +173,19 @@ Route120_EventScript_Steven:: @ 8151853
 	goto Route120_EventScript_StevenBattleKecleon
 	end
 
-Route120_EventScript_StevenNotReady:: @ 8151877
+Route120_EventScript_StevenNotReady::
 	msgbox Route120_Text_StevenIllWaitHere, MSGBOX_DEFAULT
 	setflag FLAG_NOT_READY_FOR_BATTLE_ROUTE_120
 	release
 	end
 
-Route120_EventScript_StevenAskReadyForBattle:: @ 8151884
+Route120_EventScript_StevenAskReadyForBattle::
 	msgbox Route120_Text_StevenReadyForBattle, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route120_EventScript_StevenNotReady
 	goto Route120_EventScript_StevenBattleKecleon
 	end
 
-Route120_EventScript_StevenBattleKecleon:: @ 815189D
+Route120_EventScript_StevenBattleKecleon::
 	msgbox Route120_Text_StevenShowMeYourPower, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_FACING, DIR_NORTH, Route120_EventScript_PlayerApproachKecleonNorth
@@ -206,7 +208,7 @@ Route120_EventScript_StevenBattleKecleon:: @ 815189D
 	goto Route120_EventScript_StevenGiveDeconScope
 	end
 
-Route120_EventScript_StevenGiveDeconScope:: @ 8151908
+Route120_EventScript_StevenGiveDeconScope::
 	applymovement LOCALID_ROUTE120_STEVEN, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement LOCALID_NONE
@@ -230,96 +232,96 @@ Route120_EventScript_StevenGiveDeconScope:: @ 8151908
 	release
 	end
 
-Route120_EventScript_PlayerApproachKecleonNorth:: @ 815197F
+Route120_EventScript_PlayerApproachKecleonNorth::
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	return
 
-Route120_EventScript_PlayerApproachKecleonWest:: @ 815198A
+Route120_EventScript_PlayerApproachKecleonWest::
 	applywaitmovement LOCALID_PLAYER, Route120_Movement_ApproachKecleonWest
 	return
 
-Route120_Movement_ApproachKecleonWest:: @ 8151995
+Route120_Movement_ApproachKecleonWest:
 	walk_down
 	walk_left
 	step_end
 
-Route120_EventScript_BridgeKecleon:: @ 8151998
+Route120_EventScript_BridgeKecleon::
 	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_NPC
 	end
 
-Route120_EventScript_RouteSignFortree:: @ 81519A1
+Route120_EventScript_RouteSignFortree::
 	msgbox Route120_Text_RouteSignFortree, MSGBOX_SIGN
 	end
 
-Route120_EventScript_RouteSign121:: @ 81519AA
+Route120_EventScript_RouteSign121::
 	msgbox Route120_Text_RouteSign121, MSGBOX_SIGN
 	end
 
-Route120_EventScript_Colin:: @ 81519B3
+Route120_EventScript_Colin::
 	trainerbattle_single TRAINER_COLIN, Route120_Text_ColinIntro, Route120_Text_ColinDefeat
 	msgbox Route120_Text_ColinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Robert:: @ 81519CA
+Route120_EventScript_Robert::
 	trainerbattle_single TRAINER_ROBERT_1, Route120_Text_RobertIntro, Route120_Text_RobertDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_RematchRobert
 	msgbox Route120_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_RematchRobert:: @ 81519F1
+Route120_EventScript_RematchRobert::
 	trainerbattle_rematch TRAINER_ROBERT_1, Route120_Text_RobertRematchIntro, Route120_Text_RobertRematchDefeat
 	msgbox Route120_Text_RobertPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Carlos:: @ 8151A08
+Route120_EventScript_Carlos::
 	trainerbattle_single TRAINER_CARLOS, Route120_Text_CarlosIntro, Route120_Text_CarlosDefeat
 	msgbox Route120_Text_CarlosPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Jenna:: @ 8151A1F
+Route120_EventScript_Jenna::
 	trainerbattle_single TRAINER_JENNA, Route120_Text_JennaIntro, Route120_Text_JennaDefeat
 	msgbox Route120_Text_JennaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Brandon:: @ 8151A36
+Route120_EventScript_Brandon::
 	trainerbattle_single TRAINER_BRANDON_1, Route120_Text_BrandonIntro, Route120_Text_BrandonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_RematchBrandon
 	msgbox Route120_Text_BrandonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_RematchBrandon:: @ 8151A5D
+Route120_EventScript_RematchBrandon::
 	trainerbattle_rematch TRAINER_BRANDON_1, Route120_Text_BrandonRematchIntro, Route120_Text_BrandonRematchDefeat
 	msgbox Route120_Text_BrandonPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Jennifer:: @ 8151A74
+Route120_EventScript_Jennifer::
 	trainerbattle_single TRAINER_JENNIFER, Route120_Text_JenniferIntro, Route120_Text_JenniferDefeat
 	msgbox Route120_Text_JenniferPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Chip:: @ 8151A8B
+Route120_EventScript_Chip::
 	trainerbattle_single TRAINER_CHIP, Route120_Text_ChipIntro, Route120_Text_ChipDefeat
 	msgbox Route120_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Clarissa:: @ 8151AA2
+Route120_EventScript_Clarissa::
 	trainerbattle_single TRAINER_CLARISSA, Route120_Text_ClarissaIntro, Route120_Text_ClarissaDefeat
 	msgbox Route120_Text_ClarissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Angelica:: @ 8151AB9
+Route120_EventScript_Angelica::
 	trainerbattle_single TRAINER_ANGELICA, Route120_Text_AngelicaIntro, Route120_Text_AngelicaDefeat
 	msgbox Route120_Text_AngelicaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Keigo:: @ 8151AD0
+Route120_EventScript_Keigo::
 	trainerbattle_single TRAINER_KEIGO, Route120_Text_KeigoIntro, Route120_Text_KeigoDefeat
 	msgbox Route120_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route120_EventScript_Tsunao:: @ 8151AE7
+Route120_EventScript_Tsunao::
 	trainerbattle_single TRAINER_TSUNAO, Route120_Text_TsunaoIntro, Route120_Text_TsunaoDefeat
 	msgbox Route120_Text_TsunaoPostBattle, MSGBOX_AUTOCLOSE
 	end
