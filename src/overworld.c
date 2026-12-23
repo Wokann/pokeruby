@@ -922,12 +922,13 @@ static bool16 IsInfiltratedWeatherInstitute(struct WarpData *warp)
 {
     if (VarGet(VAR_WEATHER_INSTITUTE_STATE))
         return FALSE;
-    if (warp->mapGroup != MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F))
+    else if (warp->mapGroup != MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F))
         return FALSE;
-    if (warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F)
+    else if (warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F)
      || warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_2F))
         return TRUE;
-    return FALSE;
+    else
+        return FALSE;
 }
 
 static u16 GetLocationMusic(struct WarpData *warp)
@@ -1866,8 +1867,7 @@ static bool32 ReturnToFieldLink(u8 *state)
 
 static void DoMapLoadLoop(u8 *state)
 {
-    while (!LoadMapInStepsLocal(state, FALSE))
-        ;
+    while (!LoadMapInStepsLocal(state, FALSE));
 }
 
 static void ResetScreenForMapLoad(void)
@@ -1987,6 +1987,7 @@ static void OffsetCameraFocusByLinkPlayerId(void)
 {
     u16 x, y;
     GetCameraFocusCoords(&x, &y);
+    // SpawnLinkPlayers subtracts the local ID to find the first player's position.
     SetCameraFocusCoords(x + gLocalLinkPlayerId, y);
 }
 
@@ -2181,33 +2182,18 @@ static void UpdateHeldKeyCode(u16 key)
 static u16 KeyInterCB_ReadButtons(u32 key)
 {
     if (JOY_HELD(DPAD_UP))
-    {
         return LINK_KEY_CODE_DPAD_UP;
-    }
-    else if (JOY_HELD(DPAD_DOWN))
-    {
+    if (JOY_HELD(DPAD_DOWN))
         return LINK_KEY_CODE_DPAD_DOWN;
-    }
-    else if (JOY_HELD(DPAD_LEFT))
-    {
+    if (JOY_HELD(DPAD_LEFT))
         return LINK_KEY_CODE_DPAD_LEFT;
-    }
-    else if (JOY_HELD(DPAD_RIGHT))
-    {
+    if (JOY_HELD(DPAD_RIGHT))
         return LINK_KEY_CODE_DPAD_RIGHT;
-    }
-    else if (JOY_NEW(START_BUTTON))
-    {
+    if (JOY_NEW(START_BUTTON))
         return LINK_KEY_CODE_START_BUTTON;
-    }
-    else if (JOY_NEW(A_BUTTON))
-    {
+    if (JOY_NEW(A_BUTTON))
         return LINK_KEY_CODE_A_BUTTON;
-    }
-    else
-    {
-        return LINK_KEY_CODE_EMPTY;
-    }
+    return LINK_KEY_CODE_EMPTY;
 }
 
 static u16 GetDirectionForDpadKey(u16 key)
@@ -2428,11 +2414,12 @@ static bool32 PlayerIsAtSouthExit(struct CableClubPlayer *player)
 {
     if (player->movementMode != MOVEMENT_MODE_SCRIPTED && player->movementMode != MOVEMENT_MODE_FREE)
         return FALSE;
-    if (!MetatileBehavior_IsSouthArrowWarp(player->metatileBehavior))
+    else if (!MetatileBehavior_IsSouthArrowWarp(player->metatileBehavior))
         return FALSE;
-    if (player->facing != DIR_SOUTH)
+    else if (player->facing != DIR_SOUTH)
         return FALSE;
-    return TRUE;
+    else
+        return TRUE;
 }
 
 static const u8 *TryInteractWithPlayer(struct CableClubPlayer *player)
@@ -2468,29 +2455,30 @@ static u16 GetDirectionForEventScript(const u8 *script)
 {
     if (script == EventScript_BattleColosseum_4P_PlayerSpot0)
         return FACING_FORCED_RIGHT;
-    if (script == EventScript_BattleColosseum_4P_PlayerSpot1)
+    else if (script == EventScript_BattleColosseum_4P_PlayerSpot1)
         return FACING_FORCED_LEFT;
-    if (script == EventScript_BattleColosseum_4P_PlayerSpot2)
+    else if (script == EventScript_BattleColosseum_4P_PlayerSpot2)
         return FACING_FORCED_RIGHT;
-    if (script == EventScript_BattleColosseum_4P_PlayerSpot3)
+    else if (script == EventScript_BattleColosseum_4P_PlayerSpot3)
         return FACING_FORCED_LEFT;
-    if (script == EventScript_RecordCenter_Spot0)
+    else if (script == EventScript_RecordCenter_Spot0)
         return FACING_FORCED_RIGHT;
-    if (script == EventScript_RecordCenter_Spot1)
+    else if (script == EventScript_RecordCenter_Spot1)
         return FACING_FORCED_LEFT;
-    if (script == EventScript_RecordCenter_Spot2)
+    else if (script == EventScript_RecordCenter_Spot2)
         return FACING_FORCED_RIGHT;
-    if (script == EventScript_RecordCenter_Spot3)
+    else if (script == EventScript_RecordCenter_Spot3)
         return FACING_FORCED_LEFT;
-    if (script == EventScript_BattleColosseum_2P_PlayerSpot0)
+    else if (script == EventScript_BattleColosseum_2P_PlayerSpot0)
         return FACING_FORCED_RIGHT;
-    if (script == EventScript_BattleColosseum_2P_PlayerSpot1)
+    else if (script == EventScript_BattleColosseum_2P_PlayerSpot1)
         return FACING_FORCED_LEFT;
-    if (script == EventScript_TradeCenter_Chair0)
+    else if (script == EventScript_TradeCenter_Chair0)
         return FACING_FORCED_RIGHT;
-    if (script == EventScript_TradeCenter_Chair1)
+    else if (script == EventScript_TradeCenter_Chair1)
         return FACING_FORCED_LEFT;
-    return FACING_NONE;
+    else
+        return FACING_NONE;
 }
 
 static void InitLinkPlayerQueueScript(void)
