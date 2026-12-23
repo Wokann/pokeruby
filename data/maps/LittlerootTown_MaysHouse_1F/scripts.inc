@@ -1,50 +1,51 @@
-LittlerootTown_MaysHouse_1F_MapScripts:: @ 8152879
+LittlerootTown_MaysHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_MaysHouse_1F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_MaysHouse_1F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_MaysHouse_1F_OnFrame
 	.byte 0
 
-LittlerootTown_MaysHouse_1F_OnLoad:: @ 8152889
+LittlerootTown_MaysHouse_1F_OnLoad:
 	call_if_lt VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes
 	call_if_set FLAG_RECEIVED_RUNNING_SHOES, LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes:: @ 815289E
+LittlerootTown_MaysHouse_1F_EventScript_SetMovingBoxes::
 	setmetatile 5, 4, METATILE_BrendansMaysHouse_MovingBox_Open, TRUE
 	setmetatile 5, 2, METATILE_BrendansMaysHouse_MovingBox_Closed, TRUE
 	return
 
-LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual:: @ 81528B1
+LittlerootTown_MaysHouse_1F_EventScript_CheckShowShoesManual::
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual
 	return
 
-LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual:: @ 81528BE
+LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual::
 	setmetatile 6, 7, METATILE_BrendansMaysHouse_BookOnTable, TRUE
 	return
 
-LittlerootTown_MaysHouse_1F_OnTransition:: @ 81528C8
+LittlerootTown_MaysHouse_1F_OnTransition:
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs:: @ 81528EA
+LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs::
 	setobjectxyperm LOCALID_PLAYERS_HOUSE_1F_MOM, 2, 4
 	setobjectmovementtype LOCALID_PLAYERS_HOUSE_1F_MOM, MOVEMENT_TYPE_FACE_UP
 	return
 
-LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV:: @ 81528F6
+LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV::
 	setobjectxyperm LOCALID_PLAYERS_HOUSE_1F_MOM, 6, 5
 	setobjectmovementtype LOCALID_PLAYERS_HOUSE_1F_MOM, MOVEMENT_TYPE_FACE_UP
 	return
 
-LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor:: @ 8152902
+LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor::
 	setobjectxyperm LOCALID_PLAYERS_HOUSE_1F_MOM, 1, 8
 	setobjectmovementtype LOCALID_PLAYERS_HOUSE_1F_MOM, MOVEMENT_TYPE_FACE_UP
 	return
 
-LittlerootTown_MaysHouse_1F_OnFrame:: @ 815290E
+@ Many of the below scripts have no gender check because they assume youre in the correct house
+LittlerootTown_MaysHouse_1F_OnFrame:
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_MaysHouse_1F_EventScript_EnterHouseMovingIn
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport
@@ -52,7 +53,7 @@ LittlerootTown_MaysHouse_1F_OnFrame:: @ 815290E
 	map_script_2 VAR_LITTLEROOT_HOUSES_STATE_MAY, 3, PlayersHouse_1F_EventScript_GetSSTicket
 	.2byte 0
 
-LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock:: @ 8152938
+LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock::
 	lockall
 	msgbox PlayersHouse_1F_Text_GoSetTheClock, MSGBOX_DEFAULT
 	closemessage
@@ -64,25 +65,25 @@ LittlerootTown_MaysHouse_1F_EventScript_GoUpstairsToSetClock:: @ 8152938
 	releaseall
 	end
 
-LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs:: @ 815295E
+LittlerootTown_MaysHouse_1F_Movement_PushTowardStairs:
 	walk_up
 	step_end
 
-LittlerootTown_MaysHouse_1F_EventScript_EnterHouseMovingIn:: @ 8152960
+LittlerootTown_MaysHouse_1F_EventScript_EnterHouseMovingIn::
 	lockall
 	setvar VAR_0x8004, LOCALID_PLAYERS_HOUSE_1F_MOM
 	setvar VAR_0x8005, FEMALE
 	goto PlayersHouse_1F_EventScript_EnterHouseMovingIn
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport:: @ 8152971
+LittlerootTown_MaysHouse_1F_EventScript_PetalburgGymReport::
 	lockall
 	setvar VAR_0x8004, FEMALE
 	setvar VAR_0x8005, LOCALID_PLAYERS_HOUSE_1F_MOM
 	goto PlayersHouse_1F_EventScript_PetalburgGymReportFemale
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor:: @ 8152982
+LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor::
 	lockall
 	playse SE_PIN
 	applywaitmovement LOCALID_RIVALS_HOUSE_1F_MOM, Common_Movement_ExclamationMark
@@ -97,7 +98,7 @@ LittlerootTown_MaysHouse_1F_EventScript_YoureNewNeighbor:: @ 8152982
 	releaseall
 	end
 
-LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:: @ 81529C0
+LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:
 	walk_down
 	walk_left
 	walk_left
@@ -106,7 +107,7 @@ LittlerootTown_MaysHouse_1F_Movement_RivalMomApproach:: @ 81529C0
 	walk_left
 	step_end
 
-LittlerootTown_MaysHouse_1F_EventScript_TryShowPetalburgGymReport: @ 81529C7
+LittlerootTown_MaysHouse_1F_EventScript_TryShowPetalburgGymReport:
 	lockall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_1F_EventScript_ReturnForMalePlayer
@@ -114,14 +115,14 @@ LittlerootTown_MaysHouse_1F_EventScript_TryShowPetalburgGymReport: @ 81529C7
 	releaseall
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_ReturnForMalePlayer:: @ 81529E1
+LittlerootTown_MaysHouse_1F_EventScript_ReturnForMalePlayer::
 	return
 
-LittlerootTown_MaysHouse_1F_EventScript_ShowPetalburgGymReport:: @ 81529E2
+LittlerootTown_MaysHouse_1F_EventScript_ShowPetalburgGymReport::
 	msgbox PlayersHouse_1F_Text_ReportFromPetalburgGym, MSGBOX_DEFAULT
 	return
 
-RivalsHouse_1F_EventScript_RivalMom:: @ 81529EB
+RivalsHouse_1F_EventScript_RivalMom::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_RIVAL_ROUTE103, RivalsHouse_1F_EventScript_GoHomeEverySoOften
@@ -132,22 +133,22 @@ RivalsHouse_1F_EventScript_RivalMom:: @ 81529EB
 	release
 	end
 
-RivalsHouse_1F_EventScript_RivalIsOutSomewhere:: @ 8152A17
+RivalsHouse_1F_EventScript_RivalIsOutSomewhere::
 	msgbox RivalsHouse_1F_Text_WentOutSomewhere, MSGBOX_DEFAULT
 	release
 	end
 
-RivalsHouse_1F_EventScript_GoHomeEverySoOften:: @ 8152A21
+RivalsHouse_1F_EventScript_GoHomeEverySoOften::
 	msgbox RivalsHouse_1F_Text_ShouldGoHomeEverySoOften, MSGBOX_DEFAULT
 	release
 	end
 
-RivalsHouse_1F_EventScript_WhereHasHusbandGone:: @ 8152A2B
+RivalsHouse_1F_EventScript_WhereHasHusbandGone::
 	msgbox RivalsHouse_1F_Text_WhereHasHusbandGone, MSGBOX_DEFAULT
 	release
 	end
 
-LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom:: @ 8152A35
+LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom::
 	lockall
 	setvar VAR_0x8004, LOCALID_PLAYERS_HOUSE_1F_MOM
 	setvar VAR_0x8005, FEMALE

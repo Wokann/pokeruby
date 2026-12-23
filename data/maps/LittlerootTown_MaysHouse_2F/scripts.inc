@@ -1,30 +1,30 @@
-LittlerootTown_MaysHouse_2F_MapScripts:: @ 8152A50
+LittlerootTown_MaysHouse_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_MaysHouse_2F_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_MaysHouse_2F_OnWarp
 	.byte 0
 
-LittlerootTown_MaysHouse_2F_OnTransition:: @ 8152A5B
+LittlerootTown_MaysHouse_2F_OnTransition:
 	call_if_unset FLAG_DEFEATED_RIVAL_ROUTE103, LittlerootTown_MaysHouse_2F_EventScript_RivalCheckingNotebook
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 4, PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet
 	call SecretBase_EventScript_SetDecorationFlags
 	setvar VAR_SECRET_BASE_INITIALIZED, 0
 	end
 
-LittlerootTown_MaysHouse_2F_EventScript_RivalCheckingNotebook:: @ 8152A7A
+LittlerootTown_MaysHouse_2F_EventScript_RivalCheckingNotebook::
 	setobjectxyperm LOCALID_RIVALS_HOUSE_2F_RIVAL, 7, 2
 	setobjectmovementtype LOCALID_RIVALS_HOUSE_2F_RIVAL, MOVEMENT_TYPE_FACE_UP
 	return
 
-LittlerootTown_MaysHouse_2F_OnWarp:: @ 8152A86
+LittlerootTown_MaysHouse_2F_OnWarp:
 	map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, LittlerootTown_MaysHouse_2F_EventScript_CheckInitDecor
 	.2byte 0
 
-LittlerootTown_MaysHouse_2F_EventScript_CheckInitDecor:: @ 8152A90
+LittlerootTown_MaysHouse_2F_EventScript_CheckInitDecor::
 	checkplayergender
 	goto_if_eq VAR_RESULT, FEMALE, SecretBase_EventScript_InitDecorations
 	end
 
-RivalsHouse_2F_EventScript_Rival:: @ 8152A9D
+RivalsHouse_2F_EventScript_Rival::
 	lockall
 	goto_if_set FLAG_MET_RIVAL_LILYCOVE, RivalsHouse_2F_EventScript_RivalPostLilycove
 	checkplayergender
@@ -39,7 +39,7 @@ RivalsHouse_2F_EventScript_Rival:: @ 8152A9D
 	releaseall
 	end
 
-RivalsHouse_2F_EventScript_May:: @ 8152AD4
+RivalsHouse_2F_EventScript_May::
 	msgbox RivalsHouse_2F_Text_MayGettingReady, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
@@ -52,19 +52,19 @@ RivalsHouse_2F_EventScript_May:: @ 8152AD4
 	call_if_eq VAR_FACING, DIR_WEST, RivalsHouse_2F_EventScript_MayGoDownstairsWest
 	return
 
-RivalsHouse_2F_EventScript_MayGoDownstairsEast:: @ 8152B29
+RivalsHouse_2F_EventScript_MayGoDownstairsEast::
 	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_MayGoDownstairsEast
 	return
 
-RivalsHouse_2F_EventScript_MayGoDownstairsNorth:: @ 8152B34
+RivalsHouse_2F_EventScript_MayGoDownstairsNorth::
 	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest
 	return
 
-RivalsHouse_2F_EventScript_MayGoDownstairsWest:: @ 8152B3F
+RivalsHouse_2F_EventScript_MayGoDownstairsWest::
 	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest
 	return
 
-RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
+RivalsHouse_2F_EventScript_Brendan::
 	msgbox RivalsHouse_2F_Text_BrendanGettingReady, MSGBOX_DEFAULT
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
@@ -77,15 +77,15 @@ RivalsHouse_2F_EventScript_Brendan:: @ 8152B4A
 	call_if_eq VAR_FACING, DIR_WEST, RivalsHouse_2F_EventScript_BrendanGoDownstairsWest
 	return
 
-RivalsHouse_2F_EventScript_BrendanGoDownstairsEastOrNorth:: @ 8152B9F
+RivalsHouse_2F_EventScript_BrendanGoDownstairsEastOrNorth::
 	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_BrendanGoDownstairsEastOrNorth
 	return
 
-RivalsHouse_2F_EventScript_BrendanGoDownstairsWest:: @ 8152BAA
+RivalsHouse_2F_EventScript_BrendanGoDownstairsWest::
 	applywaitmovement VAR_LAST_TALKED, RivalsHouse_2F_Movement_BrendanGoDownstairsWest
 	return
 
-RivalsHouse_2F_EventScript_RivalPostLilycove:: @ 8152BB5
+RivalsHouse_2F_EventScript_RivalPostLilycove::
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, RivalsHouse_2F_EventScript_MayPostLilycove
@@ -94,25 +94,25 @@ RivalsHouse_2F_EventScript_RivalPostLilycove:: @ 8152BB5
 	releaseall
 	end
 
-RivalsHouse_2F_EventScript_MayPostLilycove:: @ 8152BDB
+RivalsHouse_2F_EventScript_MayPostLilycove::
 	goto_if_set FLAG_MET_RIVAL_IN_HOUSE_AFTER_LILYCOVE, RivalsHouse_2F_EventScript_MayWhereShouldIGoNext
 	msgbox RivalsHouse_2F_Text_MayJustCheckingMyPokedex, MSGBOX_DEFAULT
 	return
 
-RivalsHouse_2F_EventScript_BrendanPostLilycove:: @ 8152BED
+RivalsHouse_2F_EventScript_BrendanPostLilycove::
 	goto_if_set FLAG_MET_RIVAL_IN_HOUSE_AFTER_LILYCOVE, RivalsHouse_2F_EventScript_BrendanWhereShouldIGoNext
 	msgbox RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex, MSGBOX_DEFAULT
 	return
 
-RivalsHouse_2F_EventScript_MayWhereShouldIGoNext:: @ 8152BFF
+RivalsHouse_2F_EventScript_MayWhereShouldIGoNext::
 	msgbox RivalsHouse_2F_Text_MayWhereShouldIGoNext, MSGBOX_DEFAULT
 	return
 
-RivalsHouse_2F_EventScript_BrendanWhereShouldIGoNext:: @ 8152C08
+RivalsHouse_2F_EventScript_BrendanWhereShouldIGoNext::
 	msgbox RivalsHouse_2F_Text_BrendanWhereShouldIGoNext, MSGBOX_DEFAULT
 	return
 
-RivalsHouse_2F_Movement_MayGoDownstairsEast:: @ 8152C11
+RivalsHouse_2F_Movement_MayGoDownstairsEast::
 	walk_down
 	walk_left
 	walk_left
@@ -125,7 +125,7 @@ RivalsHouse_2F_Movement_MayGoDownstairsEast:: @ 8152C11
 	delay_8
 	step_end
 
-RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest:: @ 8152C1C
+RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest::
 	walk_left
 	walk_left
 	walk_left
@@ -136,7 +136,7 @@ RivalsHouse_2F_Movement_MayGoDownstairsNorthOrWest:: @ 8152C1C
 	delay_8
 	step_end
 
-RivalsHouse_2F_Movement_BrendanGoDownstairsWest:: @ 8152C25
+RivalsHouse_2F_Movement_BrendanGoDownstairsWest::
 	walk_down
 	walk_right
 	walk_right
@@ -149,7 +149,7 @@ RivalsHouse_2F_Movement_BrendanGoDownstairsWest:: @ 8152C25
 	delay_8
 	step_end
 
-RivalsHouse_2F_Movement_BrendanGoDownstairsEastOrNorth:: @ 8152C30
+RivalsHouse_2F_Movement_BrendanGoDownstairsEastOrNorth::
 	walk_right
 	walk_right
 	walk_right
@@ -160,19 +160,19 @@ RivalsHouse_2F_Movement_BrendanGoDownstairsEastOrNorth:: @ 8152C30
 	delay_8
 	step_end
 
-LittlerootTown_MaysHouse_2F_EventScript_PC:: @ 8152C39
+LittlerootTown_MaysHouse_2F_EventScript_PC::
 	lockall
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC
 	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC
 	end
 
-LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC:: @ 8152C52
+LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC::
 	msgbox gText_PokemonTrainerSchoolEmail, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC:: @ 8152C5C
+LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC::
 	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
@@ -181,7 +181,7 @@ LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC:: @ 8152C5C
 	releaseall
 	end
 
-LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC:: @ 8152C75
+LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE
 	playse SE_PC_OFF
 	special DoPCTurnOffEffect

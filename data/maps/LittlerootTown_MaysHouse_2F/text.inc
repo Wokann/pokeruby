@@ -1,8 +1,8 @@
-RivalsHouse_2F_Text_MayGettingReady:: @ 817337E
+RivalsHouse_2F_Text_MayGettingReady::
 	.string "POKéMON fully restored!\n"
 	.string "Items ready, and... Huh?$"
 
-RivalsHouse_2F_Text_MayWhoAreYou:: @ 81733AF
+RivalsHouse_2F_Text_MayWhoAreYou::
 	.string "Huh?\n"
 	.string "Who... Who are you?\p"
 	.string "... ... ... ... ... ... ... ...\n"
@@ -26,11 +26,11 @@ RivalsHouse_2F_Text_MayWhoAreYou:: @ 81733AF
 	.string "some wild POKéMON!\p"
 	.string "{PLAYER}{KUN}, I'll catch you later!$"
 
-RivalsHouse_2F_Text_BrendanGettingReady:: @ 81735C9
+RivalsHouse_2F_Text_BrendanGettingReady::
 	.string "POKéMON fully restored...\n"
 	.string "Items all packed, and...$"
 
-RivalsHouse_2F_Text_BrendanWhoAreYou:: @ 81735FC
+RivalsHouse_2F_Text_BrendanWhoAreYou::
 	.string "Hey!\n"
 	.string "You...\p"
 	.string "Who are you?\p"
@@ -50,7 +50,7 @@ RivalsHouse_2F_Text_BrendanWhoAreYou:: @ 81735FC
 	.string "some wild POKéMON.\p"
 	.string "Some other time, okay?$"
 
-RivalsHouse_2F_Text_MayJustCheckingMyPokedex:: @ 81737AE
+RivalsHouse_2F_Text_MayJustCheckingMyPokedex::
 	.string "MAY: {PLAYER}{KUN}!\p"
 	.string "I was just checking my POKéDEX.\p"
 	.string "There's still a lot of POKéMON that\n"
@@ -60,13 +60,13 @@ RivalsHouse_2F_Text_MayJustCheckingMyPokedex:: @ 81737AE
 	.string "I wonder where I should go catch\n"
 	.string "some POKéMON next?$"
 
-RivalsHouse_2F_Text_MayWhereShouldIGoNext:: @ 8173883
+RivalsHouse_2F_Text_MayWhereShouldIGoNext::
 	.string "MAY: I wonder where I should go catch\n"
 	.string "some POKéMON next?\p"
 	.string "Wouldn't it be funny if we ran into each\n"
 	.string "other, {PLAYER}{KUN}?$"
 
-RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex:: @ 81738F2
+RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex::
 	.string "BRENDAN: Hey, it's {PLAYER}.\p"
 	.string "I was just checking out my POKéDEX.\p"
 	.string "There are still many POKéMON that\n"
@@ -75,12 +75,12 @@ RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex:: @ 81738F2
 	.string "Checking this POKéDEX out gives me\n"
 	.string "the urge to hit the road again.$"
 
-RivalsHouse_2F_Text_BrendanWhereShouldIGoNext:: @ 81739CC
+RivalsHouse_2F_Text_BrendanWhereShouldIGoNext::
 	.string "BRENDAN: I'm having a hard time deciding\n"
 	.string "where I should catch POKéMON next.\p"
 	.string "Hey, {PLAYER}, if I see you while I'm out\n"
 	.string "catching POKéMON, I can pitch you a\l"
 	.string "battle if you'd like.$"
 
-RivalsHouse_2F_Text_PokemonPictureBooks: @ 8173A76
+RivalsHouse_2F_Text_PokemonPictureBooks:
 	.string "It's lined with POKéMON picture books.$"

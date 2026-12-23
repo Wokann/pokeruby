@@ -5,7 +5,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BooksWrittenByBirch:
 	.string "È pieno zeppo di libri del PROF. BIRCH.\n"
 	.string "Che genio...$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork::
+LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
 	.string "Eh? Il PROF. BIRCH?\p"
 	.string "Il PROFESSORE è fuori per una ricerca\n"
 	.string "sul campo. Mi dispiace, ma non c'è!\p"
@@ -19,19 +19,19 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork::
 	.string "il metodo empirico a quello tradizionale\l"
 	.string "di imparare le nozioni dai libri.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork::
+LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork:
 	.string "Il PROFESSORE non è tipo da star\n"
 	.string "seduto alla scrivania. Preferisce\l"
 	.string "il metodo empirico a quello tradizionale\l"
 	.string "di imparare le nozioni dai libri.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo::
+LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 	.string "Il PROF. BIRCH studia l'habitat e la\n"
 	.string "diffusione dei POKéMON sul territorio.\p"
 	.string "Al PROFESSORE piace anche farsi\n"
 	.string "aiutare da {RIVAL}!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon::
+LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "PROF. BIRCH: Allora, {PLAYER}{KUN}.\p"
 	.string "Ho sentito tanto parlare di te\n"
 	.string "da tuo padre.\p"
@@ -46,11 +46,11 @@ LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon::
 	.string "che hai scelto.\p"
 	.string "{PLAYER} riceve {STR_VAR_1}!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon::
+LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "PROF. BIRCH: E già che ci sei, perché\n"
 	.string "non dai un soprannome a {STR_VAR_1}?$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival::
+LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
 	.string "PROF. BIRCH: Se ti dedichi ai POKéMON e\n"
 	.string "accumuli esperienza, diventerai\l"
 	.string "senz'altro un ALLENATORE in gamba.\p"
@@ -59,13 +59,13 @@ LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival::
 	.string "Perché non vai a cercare {RIVAL}?\n"
 	.string "È una buona idea, no?$"
 
-LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou::
+LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 	.string "PROF. BIRCH: Fantastico!\n"
 	.string "{RIVAL} ne sarà felice!\p"
 	.string "Fatti insegnare da {RIVAL} cosa\n"
 	.string "significa essere un ALLENATORE.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay::
+LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 	.string "PROF. BIRCH: Oh, non fare così!\n"
 	.string "È una persona simpatica!$"
 
@@ -75,7 +75,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalRoute103::
 	.string "Se tu o i tuoi POKéMON vi stancate,\n"
 	.string "tornate a casa a riposarvi.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex::
+LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
 	.string "PROF. BIRCH: Oh, ciao {PLAYER}{KUN}!\p"
 	.string "Ho saputo che hai battuto {RIVAL}\n"
 	.string "nella tua prima lotta. Eccellente!\p"
@@ -87,10 +87,10 @@ LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex::
 	.string "ricerche, ma vorrei che questo POKéDEX\l"
 	.string "lo usassi tu.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex::
+LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 	.string "{PLAYER} riceve il POKéDEX!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex::
+LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "PROF. BIRCH: Il POKéDEX è un dispositivo\n"
 	.string "ad alta tecnologia che registra \l"
 	.string "automaticamente ogni POKéMON\l"
@@ -101,19 +101,19 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex::
 	.string "{RIVAL} mi cerca anche se sono fuori\l"
 	.string "per i miei studi e me lo fa vedere.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait::
+LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "PROF. BIRCH: Forza! Ci sono moltissimi\n"
 	.string "POKéMON che ti aspettano!\p"
 	.string "Bene, devo tornare alla mia ricerca\n"
 	.string "sul campo!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese::
+LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
 	.string "VERA: Ehi, {PLAYER}{KUN}!\n"
 	.string "Ora hai un POKéDEX anche tu!\p"
 	.string "Fantastico! È uguale al mio!\n"
 	.string "Guarda, ho una cosa per te!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls::
+LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
 	.string "VERA: È divertente catturare\n"
 	.string "un sacco di POKéMON!\p"
 	.string "Andrò in giro dappertutto in cerca\n"
@@ -121,19 +121,19 @@ LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls::
 	.string "Se ne trovo di graziosi, li catturerò\n"
 	.string "con le POKé BALL!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull::
+LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
 	.string "Cosa? Hai lo ZAINO pieno?$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext::
+LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	.string "VERA: Mi chiedo dove posso andare a\n"
 	.string "catturare dei POKéMON ora...$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese::
+LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
 	.string "BRENDON: Eh...\n"
 	.string "Hai un POKéDEX anche tu?\p"
 	.string "Allora... prendi questo!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls::
+LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
 	.string "BRENDON: Sai, è molto più divertente\n"
 	.string "avere una bella squadra di POKéMON.\p"
 	.string "Esplorerò tutta la zona per trovarne\n"
@@ -141,23 +141,23 @@ LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls::
 	.string "Se trovo POKéMON in gamba, li catturerò\n"
 	.string "con le POKé BALL, stanne certa!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull::
+LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
 	.string "Ehi, ma hai lo ZAINO pieno!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext::
+LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
 	.string "BRENDON: Dove potrei cercare\n"
 	.string "altri POKéMON ora?$"
 
-LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine::
+LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine:
 	.string "Questa è una macchina seria...\n"
 	.string "Servirà per la ricerca del PROFESSORE!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch::
+LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch:
 	.string "Un PC per la ricerca.\n"
 	.string "Meglio non combinare pasticci.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon::
+LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon:
 	.string "È pieno zeppo di libri sui POKéMON.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead::
+LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
 	.string "Un libro: troppo difficile da leggere!$"

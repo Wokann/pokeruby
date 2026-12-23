@@ -1,4 +1,4 @@
-LittlerootTown_Text_OurNewHomeLetsGoInside::
+LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "MAMÁ: {PLAYER}, ya hemos llegado, cielo.\p"
 	.string "Debe de ser agotador viajar en el camión\n"
 	.string "de la mudanza con todos los muebles...\p"
@@ -10,10 +10,10 @@ LittlerootTown_Text_OurNewHomeLetsGoInside::
 	.string "¡Y además tienes tu propio cuarto!\n"
 	.string "¡Entremos en casa!$"
 
-LittlerootTown_Text_WaitPlayer::
+LittlerootTown_Text_WaitPlayer:
 	.string "MAMÁ: Espera, {PLAYER}.$"
 
-LittlerootTown_Text_WearTheseRunningShoes::
+LittlerootTown_Text_WearTheseRunningShoes:
 	.string "MAMÁ: ¡{PLAYER}, {PLAYER}! ¿Ya te has\n"
 	.string "presentado al PROF. ABEDUL?\p"
 	.string "Ooooh... ¡Qué POKéMON tan bonito!\n"
@@ -24,11 +24,11 @@ LittlerootTown_Text_WearTheseRunningShoes::
 	.string "aventuras, toma estas DEPORTIVAS.\p"
 	.string "¡Con ellas, más que correr, volarás!$"
 
-LittlerootTown_Text_SwitchShoesWithRunningShoes::
+LittlerootTown_Text_SwitchShoesWithRunningShoes:
 	.string "{PLAYER} se ha puesto las\n"
 	.string "DEPORTIVAS.$"
 
-LittlerootTown_Text_ExplainRunningShoes::
+LittlerootTown_Text_ExplainRunningShoes:
 	.string "MAMÁ: {PLAYER}, estas zapatillas de\n"
 	.string "deporte traen instrucciones y todo.\p"
 	.string "“Pulsa el Botón B cuando lleves las\n"
@@ -36,7 +36,7 @@ LittlerootTown_Text_ExplainRunningShoes::
 	.string "Ponte las DEPORTIVAS y empieza\n"
 	.string "a correr por todas partes”.$"
 
-LittlerootTown_Text_ComeHomeIfAnythingHappens::
+LittlerootTown_Text_ComeHomeIfAnythingHappens:
 	.string "Ay...\n"
 	.string "Cómo pasa el tiempo...\p"
 	.string "Pensar que ya tienes tu propio\n"
@@ -46,48 +46,48 @@ LittlerootTown_Text_ComeHomeIfAnythingHappens::
 	.string "Y pasa por casa cuando quieras.\p"
 	.string "¡Adelante, cariño! ¡Atrápalos todos!$"
 
-LittlerootTown_Text_CanUsePCToStoreItems::
+LittlerootTown_Text_CanUsePCToStoreItems:
 	.string "¿Sabes que puedes guardar objetos\n"
 	.string "y POKéMON en un PC?\p"
 	.string "¡La ciencia avanza que es una\n"
 	.string "barbaridad!$"
 
-LittlerootTown_Text_BirchSpendsDaysInLab::
+LittlerootTown_Text_BirchSpendsDaysInLab:
 	.string "El PROF. ABEDUL se pasa los días metido\n"
 	.string "en el LABORATORIO, pero a veces sale\l"
 	.string "a investigar sobre el terreno.\p"
 	.string "¿Cuándo se va a su casa, digo yo?...$"
 
-LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut::
+LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 	.string "Si te metes en las zonas de hierba alta,\n"
 	.string "encontrarás POKéMON salvajes.$"
 
-LittlerootTown_Text_DangerousIfYouDontHavePokemon::
+LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 	.string "No es seguro salir por ahí si no\n"
 	.string "vas con algún POKéMON.$"
 
-LittlerootTown_Text_CanYouGoSeeWhatsHappening::
+LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "Alguien está gritando por ahí.\p"
 	.string "¿Qué hago? ¿Qué hacemos?\n"
 	.string "¡Alguien tiene que ayudarle!$"
 
-LittlerootTown_Text_YouSavedBirch::
+LittlerootTown_Text_YouSavedBirch:
 	.string "Uf, qué contento estoy de que fueras\n"
 	.string "a rescatar al PROFESOR...$"
 
-LittlerootTown_Text_GoodLuckCatchingPokemon::
+LittlerootTown_Text_GoodLuckCatchingPokemon:
 	.string "¿Vas a atrapar POKéMON?\n"
 	.string "¡Buena suerte!$"
 
-LittlerootTown_Text_TownSign::
+LittlerootTown_Text_TownSign:
 	.string "VILLA RAÍZ\n"
 	.string "“Un pueblo poco colorido”.$"
 
-LittlerootTown_Text_ProfBirchsLab::
+LittlerootTown_Text_ProfBirchsLab:
 	.string "LABORATORIO POKéMON del PROF. ABEDUL$"
 
-LittlerootTown_Text_PlayersHouse::
+LittlerootTown_Text_PlayersHouse:
 	.string "CASA de {PLAYER}$"
 
-LittlerootTown_Text_ProfBirchsHouse::
+LittlerootTown_Text_ProfBirchsHouse:
 	.string "CASA del PROF. ABEDUL$"
