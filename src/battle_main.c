@@ -4034,7 +4034,7 @@ void BattleIntroPlayerSendsOutMonAnimation(void)
         }
         gBattleStruct->switchInAbilitiesCounter = 0;
         gBattleStruct->switchInItemsCounter = 0;
-        gBattleStruct->overworldWeatherDone = 0;
+        gBattleStruct->overworldWeatherDone = FALSE;
         gBattleMainFunc = TryDoEventsBeforeFirstTurn;
     }
 }
@@ -4054,7 +4054,7 @@ void BattleIntroSwitchInPlayerMons(void)
 
         gBattleStruct->switchInAbilitiesCounter = 0;
         gBattleStruct->switchInItemsCounter = 0;
-        gBattleStruct->overworldWeatherDone = 0;
+        gBattleStruct->overworldWeatherDone = FALSE;
         gBattleMainFunc = TryDoEventsBeforeFirstTurn;
     }
 }
@@ -4080,7 +4080,8 @@ void TryDoEventsBeforeFirstTurn(void)
                 }
             }
         }
-        if (gBattleStruct->overworldWeatherDone == 0 && AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, 0, 0, ABILITYEFFECT_SWITCH_IN_WEATHER, 0) != 0)
+        if (!gBattleStruct->overworldWeatherDone
+            && AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, 0, 0, ABILITYEFFECT_SWITCH_IN_WEATHER, 0) != 0)
         {
             gBattleStruct->overworldWeatherDone = TRUE;
             return;
@@ -4518,7 +4519,7 @@ void HandleTurnActionSelectionState(void)
                         {
                             gBattleCommunication[gActiveBattler] = STATE_SELECTION_SCRIPT;
                             gSharedMem[BSTRUCT_OFF(selectionScriptFinished) + gActiveBattler] = FALSE;
-                            gBattleBufferB[gActiveBattler][1] = 0;
+                            gBattleBufferB[gActiveBattler][1] = B_ACTION_USE_MOVE;
                             gSharedMem[BSTRUCT_OFF(stateIdAfterSelScript) + gActiveBattler] = STATE_WAIT_ACTION_CHOSEN;
                             return;
                         }
