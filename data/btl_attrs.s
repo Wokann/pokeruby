@@ -16,26 +16,26 @@
 .if DEBUG
 
 .ifdef ENGLISH
-gText_DebugBattleNoHeldItem:: @ 0x821F624
+gText_DebugBattleNoHeldItem::
 	.string "ーーーーーーーー$"
-.else @ GERMAN
-gText_DebugBattleNoHeldItem:: @ 0x821F624
+.else @ Non-English
+gText_DebugBattleNoHeldItem::
 	.string "ーーーーーーーーーーーー$"
-.endif @ GERMAN
+.endif @ ENGLISH
 
 .if DEBUG_FIX
 @ TODO: GERMAN translations
-gDebugBattlePlayerNames:: @ 0x821F631
+gDebugBattlePlayerNames::
 	.string "JUNICHI$"
 	.string "STEVEN LOW$"
 	.string "VALENCIA$"
 	.string "HARUKOMACHI$"
 
-gText_DebugBattleOtName:: @ 0x821F649
+gText_DebugBattleOtName::
 	.string "TETSUJI$"
 
 gText_DebugBattleTwoSpaces::
-    .string "  "
+	.string "  "
 
 gText_DebugBattleSceneOn::
 	.string "ON$"
@@ -49,26 +49,23 @@ gText_DebugBattleSoundMono::
 gText_DebugBattleSoundStereo::
 	.string "STEREO$"
 
-@ 0x821F65F
 	.string "TEST$"
 
-@ 0x821F665
 	.string "Received$"
 
-@ 0x821F66D
 	.string "Connection error$"
 .else @ !DEBUG_FIX
-gDebugBattlePlayerNames:: @ 0x821F631
+gDebugBattlePlayerNames::
 	.string "ジュンイチ$"
 	.string "ダイゴロウ$"
 	.string "バレンシア$"
 	.string "ハルコマチ$"
 
-gText_DebugBattleOtName:: @ 0x821F649
+gText_DebugBattleOtName::
 	.string "てつじ$"
 
 gText_DebugBattleTwoSpaces::
-    .string "  "
+	.string "  "
 
 gText_DebugBattleSceneOn::
 	.string "オン$"
@@ -82,20 +79,17 @@ gText_DebugBattleSoundMono::
 gText_DebugBattleSoundStereo::
 	.string "ステレオ$"
 
-@ 0x821F65F
 	.string "テストです$"
 
-@ 0x821F665
 	.string "うけとったって$"
 
-@ 0x821F66D
 	.string "せつぞくエラー$"
 
 .endif @ !DEBUG_FIX
 
-@ 0x821f675
 	.byte 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0xc0, 0x00, 0x00, 0x00, 0x00
-@ Debug battle menu curspr positions
+
+@ Party editor cursor offsets in bytes, seven rows of five per side.
 gDebugBattlePartyCursorTilemapOffsets::
 	.4byte 0x0C0, 0x0D2, 0x0DA, 0x0F2, 0x0F6
 	.4byte 0x140, 0x152, 0x15A, 0x172, 0x176
@@ -112,47 +106,46 @@ gDebugBattlePartyCursorTilemapOffsets::
 	.4byte 0xB40, 0xB52, 0xB5A, 0xB72, 0xB76
 	.4byte 0xCC0, 0xCD4, 0xCDE, 0xCE8, 0xCF2
 
+@ Move editor cursor offsets in bytes, four moves per side.
 gDebugBattleMoveCursorTilemapOffsets::
 	.4byte 0x3C0, 0x3D6, 0x440, 0x456
 	.4byte 0xBC0, 0xBD6, 0xC40, 0xC56
 
 .if DEBUG_FIX
 @ TODO: GERMAN translations
-gText_DebugFlyingMonHeight:: @ 0x821F7B8
+gText_DebugFlyingMonHeight::
 	.string "HEIGHT$"
 
-gText_DebugFlyingMonEditorMenu:: @ 0x821F7BD
+gText_DebugFlyingMonEditorMenu::
 	.string "{PALETTE 1}{COLOR_HIGHLIGHT_SHADOW BLUE YELLOW MAGENTA}YOUR HEIGHT\n"
 	.string "POKéMON FILE$"
 
-gText_DebugFlyingMonLoadSaveMenu:: @ 0x821F7DA
+gText_DebugFlyingMonLoadSaveMenu::
 	.string "{PALETTE 1}{COLOR_HIGHLIGHT_SHADOW BLUE YELLOW MAGENTA}LOAD\n"
 	.string "SAVE$"
 
-gText_DebugFlyingMonLoadConfirm:: @ 0x821F7EA
+gText_DebugFlyingMonLoadConfirm::
 	.string "Would you like to load?$"
 
-@ 0x821F7F3
 gText_DebugFlyingMonSaveConfirm::
 	.string "Would you like to save?$"
 
 .else @ !DEBUG_FIX
 
-gText_DebugFlyingMonHeight:: @ 0x821F7B8
+gText_DebugFlyingMonHeight::
 	.string "たかさ　$"
 
-gText_DebugFlyingMonEditorMenu:: @ 0x821F7BD
+gText_DebugFlyingMonEditorMenu::
 	.string "{PALETTE 1}{COLOR_HIGHLIGHT_SHADOW BLUE YELLOW MAGENTA}たかさ　　　ひこう\n"
 	.string "ポケモン　　ファイル$"
 
-gText_DebugFlyingMonLoadSaveMenu:: @ 0x821F7DA
+gText_DebugFlyingMonLoadSaveMenu::
 	.string "{PALETTE 1}{COLOR_HIGHLIGHT_SHADOW BLUE YELLOW MAGENTA}ロード\n"
 	.string "セーブ$"
 
-gText_DebugFlyingMonLoadConfirm:: @ 0x821F7EA
+gText_DebugFlyingMonLoadConfirm::
 	.string "ロードしますか？$"
 
-@ 0x821F7F3
 gText_DebugFlyingMonSaveConfirm::
 	.string "セーブしますか？$"
 .endif @ !DEBUG_FIX
