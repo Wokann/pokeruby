@@ -43,19 +43,53 @@ static const struct SpritePalette sScrollIndicatorPalette = { sScrollIndicatorPa
 
 static const struct OamData sOamData_DecorationMarker =
 {
-    .tileNum = 1
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(8x8),
+    .tileNum = 1,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
 static const struct OamData sOamData_VerticalScrollArrow =
 {
-    .shape = ST_OAM_H_RECTANGLE,
-    .tileNum = 1
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x8),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(16x8),
+    .tileNum = 1,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
 static const struct OamData sOamData_HorizontalScrollArrow =
 {
-    .shape = ST_OAM_V_RECTANGLE,
-    .tileNum = 1
+    .y = 0,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(8x16),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(8x16),
+    .tileNum = 1,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
 };
 
 static const union AnimCmd sAnim_Frame0[] =
