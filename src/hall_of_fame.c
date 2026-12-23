@@ -1,42 +1,42 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "sprite.h"
-#include "graphics.h"
-#include "main.h"
+#include "hall_of_fame.h"
 #include "task.h"
 #include "palette.h"
-#include "sound.h"
-#include "constants/songs.h"
+#include "sprite.h"
 #include "pokemon.h"
 #include "text.h"
-#include "strings.h"
-#include "string_util.h"
-#include "menu.h"
-#include "save.h"
-#include "constants/species.h"
-#include "overworld.h"
-#include "m4a.h"
-#include "data.h"
+#include "graphics.h"
+#include "main.h"
+#include "sound.h"
+#include "constants/songs.h"
 #include "decompress.h"
-#include "random.h"
+#include "save.h"
+#include "strings.h"
+#include "credits.h"
+#include "constants/species.h"
+#include "constants/game_stat.h"
+#include "string_util.h"
+#include "m4a.h"
 #include "scanline_effect.h"
 #include "trig.h"
-#include "hall_of_fame.h"
-#include "constants/game_stat.h"
-#include "credits.h"
+#include "random.h"
+#include "overworld.h"
+#include "menu.h"
 #include "pc_screen_effect.h"
 #include "fldeff_misc.h"
+#include "data.h"
 #include "ewram.h"
-static EWRAM_DATA u32 sHofFadePalettes = 0;
+#include "constants/rgb.h"
 
-
+#define HALL_OF_FAME_MAX_TEAMS 50
+#define TAG_CONFETTI 1001
 
 struct HallofFameMon
 {
     u32 tid;
     u32 personality;
-    u16 species : 9;
-    u16 lvl : 7;
+    u16 species:9;
+    u16 lvl:7;
     u8 nickname[POKEMON_NAME_LENGTH];
 };
 
@@ -45,15 +45,19 @@ struct HallofFameTeam
     struct HallofFameMon mon[PARTY_SIZE];
 };
 
-#define HALL_OF_FAME_MAX_TEAMS 50
-#define TAG_CONFETTI 1001
-
-// Check that the Hall of Fame fits in its two flash sectors.
+// Produce a link error if the Hall of Fame is larger than the space
+// allotted for it in the flash.
 __attribute__((section(".pseudo.hall_of_fame"))) const struct HallofFameTeam _hallOfFame[HALL_OF_FAME_MAX_TEAMS] = {0};
 
+static EWRAM_DATA u32 sHofFadePalettes = 0;
+
+static void ClearVramOamPltt_LoadHofPal(void);
+static void LoadHofGfx(void);
+static void InitHofBgs(void);
+static bool8 CreateHofConfettiSprite(void);
 static void Task_Hof_InitMonData(u8 taskId);
-static void Task_Hof_SetMonDisplayTask(u8 taskId);
 static void Task_Hof_InitTeamSaveData(u8 taskId);
+static void Task_Hof_SetMonDisplayTask(u8 taskId);
 static void Task_Hof_TrySaveData(u8 taskId);
 static void Task_Hof_WaitToDisplayMon(u8 taskId);
 static void Task_Hof_DisplayMon(u8 taskId);
@@ -75,22 +79,14 @@ static void Task_HofPC_HandleInput(u8 taskId);
 static void Task_HofPC_HandlePaletteOnExit(u8 taskId);
 static void Task_HofPC_HandleExit(u8 taskId);
 static void Task_HofPC_ExitOnButtonPress(u8 taskId);
-
-static void SpriteCB_GetOnScreen(struct Sprite* sprite);
-static void SpriteCB_HofConfetti(struct Sprite* sprite);
-static void SpriteCB_HallOfFame_Dummy(struct Sprite* sprite);
-
+static void SpriteCB_GetOnScreen(struct Sprite *sprite);
+static void HallOfFame_PrintMonInfo(struct HallofFameMon *currMon, u8 x, u8 y);
 static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 y);
-static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y);
 static void HallOfFame_PrintPlayerInfo(u8 x, u8 y);
-static void ClearVramOamPltt_LoadHofPal(void);
-static void LoadHofGfx(void);
-static void InitHofBgs(void);
+static void SpriteCB_HofConfetti(struct Sprite *sprite);
+static void SpriteCB_HallOfFame_Dummy(struct Sprite *sprite);
 static u32 HallOfFame_LoadPokemonPic(u16 species, s16 posX, s16 posY, u16 pokeID, u32 otId, u32 personality);
 static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 spriteSlot);
-static bool8 CreateHofConfettiSprite(void);
-
-// data and gfx
 
 static const struct CompressedSpriteSheet sSpriteSheet_Confetti[] =
 {
@@ -145,7 +141,7 @@ static const struct OamData sOamData_HallOfFameSprite =
     .affineParam = 0,
 };
 
-void* const gHallOfFameGfxBufferPtrs[] =
+void *const gHallOfFameGfxBufferPtrs[] =
 {
     eHofGfxPtr + 0x0000,
     eHofGfxPtr + 0x2000,
@@ -212,7 +208,7 @@ static const struct SpriteFrameImage sHallOfFameTrainerSpriteImages[] =
     {eHofGfxPtr + 0x11800, MON_PIC_SIZE}
 };
 
-static const struct SpriteFrameImage* const sHallOfFameSpriteImageTables[7] =
+static const struct SpriteFrameImage *const sHallOfFameSpriteImageTables[7] =
 {
     sHallOfFameMon0SpriteImages,
     sHallOfFameMon1SpriteImages,
@@ -353,7 +349,7 @@ static const union AnimCmd sAnim_WhiteConfettiC[] =
     ANIMCMD_END
 };
 
-static const union AnimCmd* const sAnims_Confetti[] =
+static const union AnimCmd *const sAnims_Confetti[] =
 {
     sAnim_PinkConfettiA,
     sAnim_RedConfettiA,
@@ -386,13 +382,6 @@ static const struct SpriteTemplate sSpriteTemplate_HofConfetti =
 };
 
 // code
-
-#define tDontSaveData       data[0]
-#define tDisplayedMonId     data[1]
-#define tMonNumber          data[2]
-#define tFrameCount         data[3]
-#define tPlayerSpriteID     data[4]
-#define tMonSpriteId(i)     data[i + 5]
 
 static void VBlankCB_HallOfFame(void)
 {
@@ -457,6 +446,13 @@ static bool8 InitHallOfFameScreen(void)
     return TRUE;
 }
 
+#define tDontSaveData       data[0]
+#define tDisplayedMonId     data[1]
+#define tMonNumber          data[2]
+#define tFrameCount         data[3]
+#define tPlayerSpriteID     data[4]
+#define tMonSpriteId(i)     data[i + 5]
+
 void CB2_DoHallOfFameScreen(void)
 {
     if (!InitHallOfFameScreen())
@@ -478,9 +474,10 @@ void CB2_DoHallOfFameScreenDontSaveData(void)
 static void Task_Hof_InitMonData(u8 taskId)
 {
     u16 i, j;
-    struct HallofFameTeam* fameMons = sHofMonPtr;
+    struct HallofFameTeam *fameMons = sHofMonPtr;
 
     gTasks[taskId].tMonNumber = 0; // valid pokes
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
         u8 nickname[12];
@@ -492,9 +489,7 @@ static void Task_Hof_InitMonData(u8 taskId)
             fameMons->mon[i].lvl = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
             GetMonData(&gPlayerParty[i], MON_DATA_NICKNAME, nickname);
             for (j = 0; j < POKEMON_NAME_LENGTH; j++)
-            {
                 fameMons->mon[i].nickname[j] = nickname[j];
-            }
             gTasks[taskId].tMonNumber++;
         }
         else
@@ -506,13 +501,16 @@ static void Task_Hof_InitMonData(u8 taskId)
             fameMons->mon[i].nickname[0] = EOS;
         }
     }
+
     sHofFadePalettes = 0;
     gTasks[taskId].tDisplayedMonId = 0;
     gTasks[taskId].tPlayerSpriteID = SPRITE_NONE;
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
         gTasks[taskId].tMonSpriteId(i) = SPRITE_NONE;
     }
+
     if (gTasks[taskId].tDontSaveData)
         gTasks[taskId].func = Task_Hof_SetMonDisplayTask;
     else
@@ -522,8 +520,8 @@ static void Task_Hof_InitMonData(u8 taskId)
 static void Task_Hof_InitTeamSaveData(u8 taskId)
 {
     u16 i;
-    struct HallofFameTeam* fameMons = sHofMonPtr;
-    struct HallofFameTeam* lastSavedTeam = (struct HallofFameTeam *)gDecompressionBuffer;
+    struct HallofFameTeam *fameMons = sHofMonPtr;
+    struct HallofFameTeam *lastSavedTeam = (struct HallofFameTeam *)(gDecompressionBuffer);
 
     if (!gHasHallOfFameRecords)
     {
@@ -540,8 +538,8 @@ static void Task_Hof_InitTeamSaveData(u8 taskId)
     }
     if (i >= HALL_OF_FAME_MAX_TEAMS)
     {
-        struct HallofFameTeam *afterTeam = (struct HallofFameTeam *)gDecompressionBuffer;
-        struct HallofFameTeam *beforeTeam = (struct HallofFameTeam *)gDecompressionBuffer;
+        struct HallofFameTeam *afterTeam = (struct HallofFameTeam *)(gDecompressionBuffer);
+        struct HallofFameTeam *beforeTeam = (struct HallofFameTeam *)(gDecompressionBuffer);
         afterTeam++;
         for (i = 0; i < HALL_OF_FAME_MAX_TEAMS - 1; i++, beforeTeam++, afterTeam++)
         {
@@ -550,6 +548,7 @@ static void Task_Hof_InitTeamSaveData(u8 taskId)
         lastSavedTeam--;
     }
     *lastSavedTeam = *fameMons;
+
     Menu_DrawStdWindowFrame(2, 14, 27, 19);
     Menu_PrintText(gText_HOFDexSaving, 3, 15);
     gTasks[taskId].func = Task_Hof_TrySaveData;
@@ -588,9 +587,9 @@ static void Task_Hof_DisplayMon(u8 taskId)
     u8 spriteId;
     s16 startX, startY, destX, destY;
 
-    struct HallofFameTeam* fameMons = sHofMonPtr;
+    struct HallofFameTeam *fameMons = sHofMonPtr;
     u16 currMonId = gTasks[taskId].tDisplayedMonId;
-    struct HallofFameMon* currMon = &fameMons->mon[currMonId];
+    struct HallofFameMon *currMon = &fameMons->mon[currMonId];
 
     if (gTasks[taskId].tMonNumber > PARTY_SIZE / 2)
     {
@@ -619,9 +618,9 @@ static void Task_Hof_DisplayMon(u8 taskId)
 
 static void Task_Hof_PrintMonInfoAfterAnimating(u8 taskId)
 {
-    struct HallofFameTeam* fameMons = sHofMonPtr;
+    struct HallofFameTeam *fameMons = sHofMonPtr;
     u16 currMonId = gTasks[taskId].tDisplayedMonId;
-    struct HallofFameMon* currMon = &fameMons->mon[currMonId];
+    struct HallofFameMon *currMon = &fameMons->mon[currMonId];
 
     if (gSprites[gTasks[taskId].tMonSpriteId(currMonId)].sReachedDestination)
     {
@@ -635,16 +634,18 @@ static void Task_Hof_PrintMonInfoAfterAnimating(u8 taskId)
 
 static void Task_Hof_TryDisplayAnotherMon(u8 taskId)
 {
-    struct HallofFameTeam* fameMons = sHofMonPtr;
+    struct HallofFameTeam *fameMons = sHofMonPtr;
     u16 currPokeID = gTasks[taskId].tDisplayedMonId;
-    struct HallofFameMon* currMon = &fameMons->mon[currPokeID];
+    struct HallofFameMon *currMon = &fameMons->mon[currPokeID];
 
     if (gTasks[taskId].tFrameCount != 0)
+    {
         gTasks[taskId].tFrameCount--;
+    }
     else
     {
         sHofFadePalettes |= (0x10000 << gSprites[gTasks[taskId].tMonSpriteId(currPokeID)].oam.paletteNum);
-        if (gTasks[taskId].tDisplayedMonId < PARTY_SIZE - 1 && currMon[1].species != SPECIES_NONE) // there is another pokemon to display
+        if (gTasks[taskId].tDisplayedMonId < PARTY_SIZE - 1 && currMon[1].species != SPECIES_NONE) // there is another Pokémon to display
         {
             gTasks[taskId].tDisplayedMonId++;
             BeginNormalPaletteFade(sHofFadePalettes, 0, 12, 12, RGB(31, 26, 28));
@@ -652,7 +653,9 @@ static void Task_Hof_TryDisplayAnotherMon(u8 taskId)
             gTasks[taskId].func = Task_Hof_DisplayMon;
         }
         else
+        {
             gTasks[taskId].func = Task_Hof_PaletteFadeAndPrintWelcomeText;
+        }
     }
 }
 
@@ -678,6 +681,9 @@ static void Task_Hof_DoConfetti(u8 taskId)
     if (gTasks[taskId].tFrameCount != 0)
     {
         gTasks[taskId].tFrameCount--;
+
+        // Create new confetti every 4th frame for the first 290 frames
+        // For the last 110 frames wait for the existing confetti to fall offscreen
         if ((gTasks[taskId].tFrameCount & 3) == 0 && gTasks[taskId].tFrameCount > 110)
             CreateHofConfettiSprite();
     }
@@ -769,6 +775,12 @@ static void Task_Hof_HandleExit(u8 taskId)
 #undef tPlayerSpriteID
 #undef tMonSpriteId
 
+#define tCurrTeamNo     data[0]
+#define tCurrPageNo     data[1]
+#define tCurrMonId      data[2]
+#define tMonNo          data[4]
+#define tMonSpriteId(i) data[i + 5]
+
 void CB2_DoHallOfFamePC(void)
 {
     switch (gMain.state)
@@ -824,12 +836,6 @@ void CB2_DoHallOfFamePC(void)
     }
 }
 
-#define tCurrTeamNo         data[0]
-#define tCurrPageNo         data[1]
-#define tCurrMonId          data[2]
-#define tMonNo              data[4]
-#define tMonSpriteId(i)     data[i + 5]
-
 static void Task_HofPC_LoadSaveData(u8 taskId)
 {
     if (LoadGameSave(SAVE_HALL_OF_FAME) != SAVE_STATUS_OK)
@@ -839,7 +845,7 @@ static void Task_HofPC_LoadSaveData(u8 taskId)
         u16 *vram1, *vram2;
 
         u16 i;
-        struct HallofFameTeam* savedTeams = (struct HallofFameTeam *)gDecompressionBuffer;
+        struct HallofFameTeam *savedTeams = (struct HallofFameTeam *)(gDecompressionBuffer);
         for (i = 0; i < HALL_OF_FAME_MAX_TEAMS; i++, savedTeams++)
         {
             if (savedTeams->mon[0].species == SPECIES_NONE)
@@ -851,7 +857,7 @@ static void Task_HofPC_LoadSaveData(u8 taskId)
             gTasks[taskId].tCurrTeamNo = HALL_OF_FAME_MAX_TEAMS - 1;
         gTasks[taskId].tCurrPageNo = GetGameStat(GAME_STAT_ENTERED_HOF);
 
-        for (i = 0, vram1 = (u16*)(VRAM + 0x381A), vram2 = (u16*)(VRAM + 0x385A); i <= 16; i++)
+        for (i = 0, vram1 = (u16 *)(VRAM + 0x381A), vram2 = (u16 *)(VRAM + 0x385A); i <= 16; i++)
         {
             *(vram1 + i) = i + 3;
             *(vram2 + i) = i + 20;
@@ -864,10 +870,10 @@ static void Task_HofPC_LoadSaveData(u8 taskId)
 
 static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
 {
-    struct HallofFameTeam* savedTeams = (struct HallofFameTeam *)gDecompressionBuffer;
-    struct HallofFameMon* currMon;
+    struct HallofFameTeam *savedTeams = (struct HallofFameTeam *)(gDecompressionBuffer);
+    struct HallofFameMon *currMon;
     u16 i;
-    u8* stringPtr;
+    u8 *stringPtr;
 
     for (i = 0; i < gTasks[taskId].tCurrTeamNo; i++)
         savedTeams++;
@@ -929,8 +935,8 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
 
 static void Task_HofPC_PrintMonInfo(u8 taskId)
 {
-    struct HallofFameTeam* savedTeams = (struct HallofFameTeam *)gDecompressionBuffer;
-    struct HallofFameMon* currMon;
+    struct HallofFameTeam *savedTeams = (struct HallofFameTeam *)(gDecompressionBuffer);
+    struct HallofFameMon *currMon;
     u16 i;
     u16 currMonID;
 
@@ -963,6 +969,7 @@ static void Task_HofPC_PrintMonInfo(u8 taskId)
 static void Task_HofPC_HandleInput(u8 taskId)
 {
     u16 i;
+
     if (JOY_NEW(A_BUTTON))
     {
         if (gTasks[taskId].tCurrTeamNo != 0) // prepare another team to view
@@ -1000,12 +1007,12 @@ static void Task_HofPC_HandleInput(u8 taskId)
         }
         gTasks[taskId].func = Task_HofPC_HandlePaletteOnExit;
     }
-    else if (JOY_NEW(DPAD_UP) && gTasks[taskId].tCurrMonId != 0) // change poke -1
+    else if (JOY_NEW(DPAD_UP) && gTasks[taskId].tCurrMonId != 0) // change mon -1
     {
         gTasks[taskId].tCurrMonId--;
         gTasks[taskId].func = Task_HofPC_PrintMonInfo;
     }
-    else if (JOY_NEW(DPAD_DOWN) && gTasks[taskId].tCurrMonId < gTasks[taskId].tMonNo - 1) // change poke +1
+    else if (JOY_NEW(DPAD_DOWN) && gTasks[taskId].tCurrMonId < gTasks[taskId].tMonNo - 1) // change mon +1
     {
         gTasks[taskId].tCurrMonId++;
         gTasks[taskId].func = Task_HofPC_PrintMonInfo;
@@ -1053,12 +1060,13 @@ static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 y)
     MenuPrint_Centered(gText_WelcomeToHOF, 0, y + 1, DISPLAY_WIDTH);
 }
 
-static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y)
+static void HallOfFame_PrintMonInfo(struct HallofFameMon *currMon, u8 x, u8 y)
 {
-    u8* stringPtr;
+    u8 *stringPtr;
     u16 monData;
     u16 i;
 
+    // dex number
     stringPtr = gStringVar1;
     stringPtr[0] = EXT_CTRL_CODE_BEGIN;
     stringPtr[1] = EXT_CTRL_CODE_CLEAR_TO;
@@ -1076,6 +1084,8 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y)
     }
 
     Menu_PrintText(gStringVar1, x + 4, y + 1);
+
+    // nickname, species names, gender and level
     stringPtr = gStringVar1;
 
     for (i = 0; i < POKEMON_NAME_LENGTH && currMon->nickname[i] != EOS; stringPtr[i] = currMon->nickname[i], i++) {}
@@ -1093,7 +1103,6 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y)
     }
     else
     {
-
         stringPtr[0] = EXT_CTRL_CODE_BEGIN;
         stringPtr[1] = EXT_CTRL_CODE_CLEAR_TO;
         stringPtr[2] = 0x3E;
@@ -1161,7 +1170,7 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 x, u8 y)
 
 static void HallOfFame_PrintPlayerInfo(u8 x, u8 y)
 {
-    u8* stringPtr;
+    u8 *stringPtr;
     u16 visibleTid;
 
     Menu_PrintText(gText_Name, x + 1, y + 1);
@@ -1212,19 +1221,19 @@ static void ClearVramOamPltt_LoadHofPal(void)
     DmaClear32(3, (void *)OAM, OAM_SIZE);
     DmaClear16(3, (void *)PLTT, PLTT_SIZE);
 
-    LZ77UnCompVram(gHallOfFame_Gfx, (void*)(VRAM));
+    LZ77UnCompVram(gHallOfFame_Gfx, (void *)(VRAM));
 
     for (i = 0; i < 64; i++)
     {
-        *((u16*)(VRAM + 0x3800) + i) = 1;
+        *((u16 *)(VRAM + 0x3800) + i) = 1;
     }
     for (i = 0; i < 192; i++)
     {
-        *((u16*)(VRAM + 0x3B80) + i) = 1;
+        *((u16 *)(VRAM + 0x3B80) + i) = 1;
     }
     for (i = 0; i < BG_SCREEN_SIZE / sizeof(u16); i++)
     {
-        *((u16*)(VRAM + 0x3000) + i) = 2;
+        *((u16 *)(VRAM + 0x3000) + i) = 2;
     }
 
     DmaFillLarge16(3, 0, gSharedMem, 0x4000, 0x1000);
@@ -1252,9 +1261,10 @@ static void InitHofBgs(void)
     REG_DISPCNT = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
 }
 
-static void SpriteCB_GetOnScreen(struct Sprite* sprite)
+static void SpriteCB_GetOnScreen(struct Sprite *sprite)
 {
-    if (sprite->x != sprite->tDestinationX || sprite->y != sprite->tDestinationY)
+    if (sprite->x != sprite->tDestinationX
+        || sprite->y != sprite->tDestinationY)
     {
         if (sprite->x < sprite->tDestinationX)
             sprite->x += 15;
@@ -1277,7 +1287,7 @@ static void SpriteCB_GetOnScreen(struct Sprite* sprite)
 #undef tDestinationX
 #undef tDestinationY
 
-static void SpriteCB_HallOfFame_Dummy(struct Sprite* sprite)
+static void SpriteCB_HallOfFame_Dummy(struct Sprite *sprite)
 {
 
 }
@@ -1318,7 +1328,7 @@ static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 s
 {
     u8 spriteId;
 
-    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPicId], gTrainerFrontPicCoords[trainerPicId].size, gTrainerFrontPicCoords[trainerPicId].y_offset, (void*)EWRAM_START, gHallOfFameGfxBufferPtrs[spriteSlot], trainerPicId);
+    DecompressPicFromTable_2(&gTrainerFrontPicTable[trainerPicId], gTrainerFrontPicCoords[trainerPicId].size, gTrainerFrontPicCoords[trainerPicId].y_offset, (void *)EWRAM_START, gHallOfFameGfxBufferPtrs[spriteSlot], trainerPicId);
 
     LoadCompressedPalette(gTrainerFrontPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(spriteSlot), PLTT_SIZE_4BPP);
     PrepareHallOfFameTrainerPicSpriteTemplate(spriteSlot, spriteSlot);
@@ -1332,10 +1342,12 @@ static u32 HallOfFame_LoadTrainerPic(u16 trainerPicId, s16 posX, s16 posY, u16 s
 #define sSineIdx data[0]
 #define sExtraY  data[1]
 
-static void SpriteCB_HofConfetti(struct Sprite* sprite)
+static void SpriteCB_HofConfetti(struct Sprite *sprite)
 {
     if (sprite->y2 > 120)
+    {
         DestroySprite(sprite);
+    }
     else
     {
         u16 rand;
@@ -1355,7 +1367,7 @@ static void SpriteCB_HofConfetti(struct Sprite* sprite)
 static bool8 CreateHofConfettiSprite(void)
 {
     u8 spriteID;
-    struct Sprite* sprite;
+    struct Sprite *sprite;
 
     s16 posX = Random() % DISPLAY_WIDTH;
     s16 posY = -(Random() % 8);
@@ -1365,6 +1377,7 @@ static bool8 CreateHofConfettiSprite(void)
 
     StartSpriteAnim(sprite, Random() % ARRAY_COUNT(sAnims_Confetti));
 
+    // 1/4 confetti sprites move an extra Y coord each frame
     if (Random() & 3)
         sprite->sExtraY = 0;
     else
