@@ -1,10 +1,10 @@
 #include "global.h"
 #include "coins.h"
-#include "constants/coins.h"
-#include "constants/characters.h"
-#include "menu.h"
-#include "string_util.h"
 #include "strings.h"
+#include "string_util.h"
+#include "menu.h"
+#include "constants/characters.h"
+#include "constants/coins.h"
 
 void UpdateCoinsWindow(s32 coins, u8 x, u8 y)
 {
@@ -65,8 +65,11 @@ bool8 AddCoins(u16 toAdd)
     if (GetCoins() >= MAX_COINS)
         return FALSE;
     newCoins = toAdd + gSaveBlock1.coins;
+    // check overflow, can't have less coins than previously
     if (gSaveBlock1.coins > (u16)newCoins)
+    {
         gSaveBlock1.coins = MAX_COINS;
+    }
     else
     {
         gSaveBlock1.coins = newCoins;
@@ -83,6 +86,5 @@ bool8 RemoveCoins(u16 toSub)
         gSaveBlock1.coins -= toSub;
         return TRUE;
     }
-    else
-        return FALSE;
+    return FALSE;
 }
