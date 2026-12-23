@@ -249,7 +249,7 @@ static void DrawSelectedMonScreen(u8);
 static u8 GetMonNicknameWidth(u8 *, u8, u8);
 static void CopyTradeTilemapToBufferAndRequestUpload(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
 static void CopyTradeTilemapToBuffer(struct TradeTilemapBuffer *, u8, u8, const u16 *, u8, u8, u16);
-static void UNUSED BufferMovesString(u8 *, u8, u8);
+static void BufferMovesString(u8 *, u8, u8);
 static void PrintPartyNicknames(u8);
 static void PrintLevelAndGender(u8, u8, u8, u8, u8, u8);
 static void PrintPartyLevelsAndGenders(u8);
@@ -1641,7 +1641,7 @@ static u8 GetMonNicknameWidth(u8 *str, u8 whichParty, u8 partyIdx)
     return Text_GetStringWidthFromWindowTemplate(&gTradeNicknameWindowTemplate, str);
 }
 
-static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
+static void BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
 {
     u16 i;
     u16 moves[MAX_MON_MOVES];
