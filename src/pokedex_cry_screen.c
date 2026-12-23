@@ -509,7 +509,6 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 unused)
         LoadPalette(gCryMeter_Pal, BG_PLTT_ID(window->paletteNo), PLTT_SIZE_4BPP);
         gDexCryScreenState++;
         break;
-
     case 1:
     {
         void *vram;
@@ -543,7 +542,6 @@ bool8 LoadCryMeter(struct CryScreenWindow *window, UNUSED u8 unused)
         sCryMeterNeedle->rotation = MIN_NEEDLE_POS;
         sCryMeterNeedle->targetRotation = MIN_NEEDLE_POS;
         sCryMeterNeedle->moveIncrement = 0;
-
         finished = TRUE;
         break;
     }
@@ -650,3 +648,4 @@ static void SetCryMeterNeedleTarget(s8 offset)
     sCryMeterNeedle->targetRotation = rotation;
     sCryMeterNeedle->moveIncrement = NEEDLE_MOVE_INCREMENT;
 }
+

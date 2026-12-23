@@ -817,7 +817,6 @@ static const struct RouletteSlot sRouletteSlots[] =
         .flag = F_PURPLE_MAKUHITA,
     },
 };
-
 static const u8 sTableMinBets[] = {1, 3, 1, 6};
 
 static const struct RouletteTable sRouletteTables[] =
@@ -1106,6 +1105,7 @@ static void InitRouletteTableData(void)
 
     memset(sRoulette, 0, sizeof(*sRoulette));
     sRoulette->tableId = (gSpecialVar_0x8004 & 1);
+
     if (gSpecialVar_0x8004 & ROULETTE_SPECIAL_RATE)
         sRoulette->isSpecialRate = TRUE;
     tables = sRouletteTables;
@@ -1408,6 +1408,7 @@ static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
             minSelection = 1;
         break;
     }
+
     *selectionId += moveOffsets[dir];
     if (*selectionId < minSelection)
         *selectionId = maxSelection;
@@ -1415,6 +1416,7 @@ static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
         *selectionId = minSelection;
     if (*selectionId != originalSelection)
         return TRUE;
+
     return FALSE;
 }
 
@@ -1544,6 +1546,7 @@ static void Task_SlideGridOffscreen(u8 taskId)
         // Slide wheel over
         if (gTasks[taskId].data[1] > 2)
             gSpriteCoordOffsetX += 2;
+
         // Slide grid over
         if ((sRoulette->gridX += 4) == 104)
             gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]].callback = &SpriteCallbackDummy;
@@ -1687,14 +1690,17 @@ static void Task_InitBallRoll(u8 taskId)
     sRoulette->ballState = travelDist;
     randTravelMod = GetRandomForBallTravelDistance(gTasks[taskId].tTotalBallNum, rand);
     randTravelDist = (rand % randTravelMod) - (randTravelMod / 2);
+
     if (gLocalTime.hours < 13)
         startAngleId = 0;
     else
         startAngleId = 1;
+
     if (randmod < 80)
         startAngleId *= 2;
     else
         startAngleId = (1 - startAngleId) * 2;
+
     sRoulette->ballTravelDist = travelDist = sRouletteTables[sRoulette->tableId].baseTravelDist + randTravelDist;
 
     travelDist = S16TOPOSFLOAT(travelDist) / 5.0f;
@@ -1932,8 +1938,8 @@ static void Task_TryPrintEndTurnMsg(u8 taskId)
     for (i = 0; i < NUM_BOARD_POKES; i++)
     {
         gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].oam.tileNum =
-        gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].sheetTileStart
-        + (*gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].anims)->type;
+            gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].sheetTileStart
+            + (*gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].anims)->type;
     }
     if (!(gTasks[taskId].tCoins < sRoulette->minBet))
     {
@@ -1969,12 +1975,14 @@ static void Task_TryPrintEndTurnMsg(u8 taskId)
 static void Task_ClearBoard(u8 taskId)
 {
     u8 i = 0;
+
     gTasks[taskId].tBallNum = 0;
     ResetBallDataForNewSpin(taskId);
     ResetHits();
     HideWheelBalls();
     DrawGridBackground(SELECTION_NONE);
     SetBallCounterNumLeft(BALLS_PER_ROUND);
+
     for (i = 0; i < NUM_ROULETTE_SLOTS; i++)
         gSprites[sRoulette->spriteIds[i + SPR_WHEEL_ICONS]].invisible = FALSE;
     if (gTasks[taskId].tCoins == MAX_COINS)
@@ -2065,6 +2073,7 @@ static void ResetBallDataForNewSpin(u8 taskId)
     sRoulette->ballRolling = FALSE;
     for (i = 0; i < BALLS_PER_ROUND; i++)
         sRoulette->betSelection[i] = SELECTION_NONE;
+
     sRoulette->curBallNum = 0;
     gTasks[taskId].data[1] = 0;
 }
@@ -2073,10 +2082,13 @@ static void ResetHits(void)
 {
     u8 i;
     sRoulette->hitFlags = 0;
+
     for (i = 0; i < BALLS_PER_ROUND; i++)
         sRoulette->hitSquares[i] = 0;
+
     for (i = 0; i < NUM_BOARD_POKES; i++)
         sRoulette->pokeHits[i] = 0;
+
     for (i = 0; i < NUM_BOARD_COLORS; i++)
         sRoulette->colorHits[i] = 0;
     ShowHideGridBalls(TRUE, 255);
@@ -2156,11 +2168,11 @@ static bool8 IsHitInBetSelection(u8 gridSquare, u8 betSelection)
 
 static void FlashSelectionOnWheel(u8 selectionId)
 {
-
     u16 flashFlags = 0;
     u8 numSelected;
     u16 palOffset;
     u8 i;
+
     switch (selectionId)
     {
     case ROW_ORANGE:
@@ -2181,6 +2193,7 @@ static void FlashSelectionOnWheel(u8 selectionId)
             numSelected = NUM_BOARD_COLORS; // Selection is full column
         else
             numSelected = 1;
+
         palOffset = GET_ROW_IDX(selectionId);
         // The specific color of the poke it references doesn't matter, because the icons of a poke share a palette
         // So it just uses the first sprite ID of each
@@ -2276,6 +2289,7 @@ static void DrawGridBackground(u8 selectionId)
     {
         tilemapOffset = sGridSelections[selectionIds[i]].tilemapOffset;
         x = sGridSelections[selectionIds[i]].x;
+
         // Grid square highlight is drawn in 9 segments, starting from the top left of the square
         // Each iteration of this loop draws 3 segments to form a single horizontal segment
         for (j = 0; j < 3; j++)
@@ -2293,6 +2307,7 @@ static u8 GetMultiplier(u8 selectionId)
     u8 multipliers[] = {0, 3, 4, 6, MAX_MULTIPLIER};
     if (selectionId > NUM_GRID_SELECTIONS)
         selectionId = 0;
+
     switch (sGridSelections[selectionId].baseMultiplier)
     {
     case NUM_BOARD_COLORS:
@@ -2414,6 +2429,7 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
     MenuPrint_RightAligned(gStringVar4, 9, 1);
     minBet = sTableMinBets[GET_MIN_BET_ID(gSpecialVar_0x8004)];
     ConvertIntToDecimalStringN(gStringVar1, minBet, STR_CONV_MODE_LEADING_ZEROS, 1);
+
     if (gTasks[taskId].tCoins >= minBet)
     {
         if ((gSpecialVar_0x8004 & ROULETTE_SPECIAL_RATE) && (gSpecialVar_0x8004 & 1))
@@ -2567,7 +2583,6 @@ void Task_RouletteDebugInit(u8 taskId)
 void PlayRoulette(void)
 {
     u8 taskId;
-
     LockPlayerFieldControls();
 #if DEBUG
     gRouletteDebugForceBallStuck = 0;
@@ -3932,6 +3947,7 @@ static void CreateWheelIconSprites(void)
     s.size = sSpriteSheet_WheelIcons.size;
     s.tag  = sSpriteSheet_WheelIcons.tag;
     LoadSpriteSheet(&s);
+
     angle = 15;
     for (i = 0; i < NUM_BOARD_COLORS; i++)
     {
@@ -4172,6 +4188,7 @@ static void HideWheelBalls(void)
         StartSpriteAnim(&gSprites[spriteId], 0);
         for (j = 0; j < ARRAY_COUNT(gSprites[spriteId].data); j++)
             gSprites[spriteId].data[j] = 0;
+
         spriteId++;
     }
 }
@@ -4194,7 +4211,7 @@ static void HideWheelBalls(void)
     UpdateBallRelativeWheelAngle(sprite);                                                           \
     sprite->sBallWheelAngle = (sprite->sBallWheelAngle / DEGREES_PER_SLOT) * DEGREES_PER_SLOT + 15; \
     sprite->callback = SpriteCB_BallLandInSlot;                                                     \
-    m4aSongNumStartOrChange(SE_BRIDGE_WALK);                                                        \
+    m4aSongNumStartOrChange(SE_BRIDGE_WALK);                                                              \
 }
 
 // "wheelAngle" and "sBallAngle" are relative to the screen (e.g. 180 degrees for either is always screen bottom)
@@ -4324,6 +4341,7 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
     f32 slotOffset, ballFallDist, ballFallSpeed;
     const struct RouletteTable *p;
     UpdateBallPos(sprite);
+
     switch (sprite->sBallAngle)
     {
     case 0:
@@ -4352,7 +4370,8 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
             return;
         }
         break;
-        default: return;
+    default:
+        return;
     }
     sRoulette->varA0 = sRoulette->ballDistToCenter;
     sRoulette->ballFallSpeed = ballFallSpeed;
@@ -4416,6 +4435,7 @@ static void SpriteCB_UnstickBall_TaillowPickUp(struct Sprite *sprite)
 static void SpriteCB_UnstickBall_Taillow(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
+
     switch (sprite->sBallAngle)
     {
     case 90:
@@ -4997,6 +5017,7 @@ static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite)
         {2, -2},
         {2, -2}
     };
+
     if (sprite->data[1]-- > 7)
     {
         sprite->x += xMoveOffsets[sRoulette->ball->sStuckOnWheelLeft] * 2;
@@ -5031,6 +5052,7 @@ static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite)
 static void SpriteCB_TaillowShadow_FlyIn(struct Sprite *sprite)
 {
     s8 moveDir[2] = {-1, 1};
+
     if (sprite->data[1]-- >= 0)
     {
         sprite->x += moveDir[sRoulette->ball->sStuckOnWheelLeft] * 2;

@@ -281,7 +281,6 @@ static const TransitionStateFunc sPokeballsTrail_Funcs[] =
 };
 
 #define NUM_POKEBALL_TRAILS 5
-
 static const s16 sPokeballsTrail_StartXCoords[2] = { -16, DISPLAY_WIDTH + 16 };
 static const s16 sPokeballsTrail_Delays[NUM_POKEBALL_TRAILS] = {0, 32, 64, 18, 48};
 static const s16 sPokeballsTrail_Speeds[2] = {8, -8};
