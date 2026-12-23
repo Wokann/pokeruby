@@ -1,42 +1,42 @@
-MtPyre_Summit_Text_Grunt1Intro: @ 81B50C3
+MtPyre_Summit_Text_Grunt1Intro:
 	.string "I'll show you exactly how scary\n"
 	.string "TEAM AQUA can be!$"
 
-MtPyre_Summit_Text_Grunt1Defeat: @ 81B50F5
+MtPyre_Summit_Text_Grunt1Defeat:
 	.string "So you think you can stand up alone\n"
 	.string "to TEAM AQUA's might...$"
 
-MtPyre_Summit_Text_Grunt1PostBattle: @ 81B5131
+MtPyre_Summit_Text_Grunt1PostBattle:
 	.string "Yeah, so you are strong...\n"
 	.string "But there're a lot of us!$"
 
-MtPyre_Summit_Text_Grunt2Intro: @ 81B5166
+MtPyre_Summit_Text_Grunt2Intro:
 	.string "What's up with you?\n"
 	.string "What does a single kid expect to do?$"
 
-MtPyre_Summit_Text_Grunt2Defeat: @ 81B519F
+MtPyre_Summit_Text_Grunt2Defeat:
 	.string "Dang...\n"
 	.string "Too strong...$"
 
-MtPyre_Summit_Text_Grunt2PostBattle: @ 81B51B5
+MtPyre_Summit_Text_Grunt2PostBattle:
 	.string "You don't know anything.\n"
 	.string "Quit messing around with us!$"
 
-MtPyre_Summit_Text_Grunt3Intro: @ 81B51EB
+MtPyre_Summit_Text_Grunt3Intro:
 	.string "Hey, I remember you from MT. CHIMNEY!\n"
 	.string "It's payback time!$"
 
-MtPyre_Summit_Text_Grunt3Defeat: @ 81B5224
+MtPyre_Summit_Text_Grunt3Defeat:
 	.string "Urgggh...\n"
 	.string "Beaten by some kid again!$"
 
-MtPyre_Summit_Text_Grunt3PostBattle: @ 81B5248
+MtPyre_Summit_Text_Grunt3PostBattle:
 	.string "Heh, it doesn't matter!\n"
 	.string "We bought ourselves some time!\p"
 	.string "The BOSS should have snatched what\n"
 	.string "he was after!$"
 
-MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo: @ 81B52B0
+MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo:
 	.string "ARCHIE: Not you again...\p"
 	.string "You've impeded our plans repeatedly,\n"
 	.string "but this time you're too late.\p"
@@ -48,7 +48,7 @@ MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo: @ 81B52B0
 	.string "Come on, crew!\n"
 	.string "It's SLATEPORT next!$"
 
-MtPyre_Summit_Text_RedOrbTakenTakeBlueOrb: @ 81B53AB
+MtPyre_Summit_Text_RedOrbTakenTakeBlueOrb:
 	.string "Oh, no...\n"
 	.string "This cannot happen...\p"
 	.string "How could they take the RED ORB?\p"
@@ -61,13 +61,13 @@ MtPyre_Summit_Text_RedOrbTakenTakeBlueOrb: @ 81B53AB
 	.string "Please take after that foul man and\n"
 	.string "get the other ORB back!$"
 
-MtPyre_Summit_Text_BlueOrbAndStolenRedOrb: @ 81B54BE
+MtPyre_Summit_Text_BlueOrbAndStolenRedOrb:
 	.string "The BLUE ORB you have been entrusted\n"
 	.string "with and the stolen RED ORB...\p"
 	.string "They must never be apart...\n"
 	.string "Something terrible will happen...$"
 
-MtPyre_Summit_Text_KyogreAwakened: @ 81B5540
+MtPyre_Summit_Text_KyogreAwakened:
 	.string "So...\n"
 	.string "KYOGRE has awoken...\p"
 	.string "The wondrous ORB that is said to have\n"
@@ -78,29 +78,29 @@ MtPyre_Summit_Text_KyogreAwakened: @ 81B5540
 	.string "There is perhaps a link between\n"
 	.string "KYOGRE and the CAVE OF ORIGIN...$"
 
-MtPyre_Summit_Text_AskToReturnBlueOrb: @ 81B5647
+MtPyre_Summit_Text_AskToReturnBlueOrb:
 	.string "That man, he returned the RED ORB.\p"
 	.string "Are you going to return the BLUE ORB\n"
 	.string "to its rightful place, too?$"
 
-MtPyre_Summit_Text_AskAgainToReturnBlueOrb: @ 81B56AB
+MtPyre_Summit_Text_AskAgainToReturnBlueOrb:
 	.string "What's that?!\p"
 	.string "If the balance is not restored, there\n"
 	.string "is no telling what could happen.\p"
 	.string "You will return the BLUE ORB to its\n"
 	.string "rightful place, yes?$"
 
-MtPyre_Summit_Text_PlayerHandedOverBlueOrb: @ 81B5739
+MtPyre_Summit_Text_PlayerHandedOverBlueOrb:
 	.string "{PLAYER} handed the BLUE ORB to the\n"
 	.string "old woman.$"
 
-MtPyre_Summit_Text_BlueOrbReturned: @ 81B5762
+MtPyre_Summit_Text_BlueOrbReturned:
 	.string "Yes...\n"
 	.string "The two ORBS should remain here.\p"
 	.string "It is how it should be for the good\n"
 	.string "of all HOENN...$"
 
-MtPyre_Summit_Text_KyogreTaughtUs: @ 81B57BE
+MtPyre_Summit_Text_KyogreTaughtUs:
 	.string "The spirit of the sea...\p"
 	.string "That is what KYOGRE is said to be in\n"
 	.string "POKéMON form...\p"
@@ -108,7 +108,7 @@ MtPyre_Summit_Text_KyogreTaughtUs: @ 81B57BE
 	.string "have life, the sea is alive...\p"
 	.string "KYOGRE has taught us that...$"
 
-MtPyre_Summit_Text_WillYouHearOutMyTale: @ 81B586F
+MtPyre_Summit_Text_WillYouHearOutMyTale:
 	.string "MT. PYRE is where we calm the spirits\n"
 	.string "of POKéMON that have passed on...\p"
 	.string "This is a high place where one can\n"
@@ -119,7 +119,7 @@ MtPyre_Summit_Text_WillYouHearOutMyTale: @ 81B586F
 	.string "Will you hear out my tale? A tale long\n"
 	.string "told in the HOENN region?$"
 
-MtPyre_Summit_Text_GroudonKyogreTale: @ 81B5992
+MtPyre_Summit_Text_GroudonKyogreTale:
 	.string "It happened long, long ago...\p"
 	.string "The world was wracked by a ferocious\n"
 	.string "clash between the POKéMON of the sea\l"
@@ -139,11 +139,11 @@ MtPyre_Summit_Text_GroudonKyogreTale: @ 81B5992
 	.string "the sea where eventually they\l"
 	.string "disappeared...$"
 
-MtPyre_Summit_Text_WellThatTooIsFine: @ 81B5BD7
+MtPyre_Summit_Text_WellThatTooIsFine:
 	.string "I see...\n"
 	.string "Well, that, too, is fine...$"
 
-MtPyre_Summit_Text_ArchieReturnsRedOrb: @ 81B5BFC
+MtPyre_Summit_Text_ArchieReturnsRedOrb:
 	.string "ARCHIE: You...\n"
 	.string "So you stopped KYOGRE...\p"
 	.string "I shouldn't be surprised...\p"
@@ -155,45 +155,45 @@ MtPyre_Summit_Text_ArchieReturnsRedOrb: @ 81B5BFC
 	.string "I doubt that we will cross paths again...\n"
 	.string "Farewell...$"
 
-MtPyre_Summit_Text_MagmaGrunt1Intro:: @ 81B5CFD
+MtPyre_Summit_Text_MagmaGrunt1Intro::
 	.string "I'll show you exactly how scary\n"
 	.string "TEAM MAGMA can be!$"
 
-MtPyre_Summit_Text_MagmaGrunt1Defeat:: @ 81B5D30
+MtPyre_Summit_Text_MagmaGrunt1Defeat::
 	.string "So you think you can stand up alone\n"
 	.string "to TEAM MAGMA's might...$"
 
-MtPyre_Summit_Text_MagmaGrunt1PostBattle:: @ 81B5D6D
+MtPyre_Summit_Text_MagmaGrunt1PostBattle::
 	.string "Yeah, so you are strong...\n"
 	.string "But there're a lot of us!$"
 
-MtPyre_Summit_Text_MagmaGrunt2Intro:: @ 81B5DA2
+MtPyre_Summit_Text_MagmaGrunt2Intro::
 	.string "What's up with you?\n"
 	.string "What does a single kid expect to do?$"
 
-MtPyre_Summit_Text_MagmaGrunt2Defeat:: @ 81B5DDB
+MtPyre_Summit_Text_MagmaGrunt2Defeat::
 	.string "Dang...\n"
 	.string "Too strong...$"
 
-MtPyre_Summit_Text_MagmaGrunt2PostBattle:: @ 81B5DF1
+MtPyre_Summit_Text_MagmaGrunt2PostBattle::
 	.string "You don't know anything.\n"
 	.string "Quit messing around with us!$"
 
-MtPyre_Summit_Text_MagmaGrunt3Intro:: @ 81B5E27
+MtPyre_Summit_Text_MagmaGrunt3Intro::
 	.string "Hey, I remember you from MT. CHIMNEY!\n"
 	.string "It's payback time!$"
 
-MtPyre_Summit_Text_MagmaGrunt3Defeat:: @ 81B5E60
+MtPyre_Summit_Text_MagmaGrunt3Defeat::
 	.string "Urgggh...\n"
 	.string "Beaten by some kid again!$"
 
-MtPyre_Summit_Text_MagmaGrunt3PostBattle:: @ 81B5E84
+MtPyre_Summit_Text_MagmaGrunt3PostBattle::
 	.string "Heh, it doesn't matter!\n"
 	.string "We bought ourselves some time!\p"
 	.string "The BOSS should have snatched what\n"
 	.string "he was after!$"
 
-MtPyre_Summit_Text_MaxieWeGotTheOrbLetsGo:: @ 81B5EEC
+MtPyre_Summit_Text_MaxieWeGotTheOrbLetsGo::
 	.string "MAXIE: Not you again...\p"
 	.string "You've impeded our plans repeatedly,\n"
 	.string "but this time you're too late.\p"
@@ -205,7 +205,7 @@ MtPyre_Summit_Text_MaxieWeGotTheOrbLetsGo:: @ 81B5EEC
 	.string "Come on, crew!\n"
 	.string "It's SLATEPORT next!$"
 
-MtPyre_Summit_Text_BlueOrbTakenTakeRedOrb:: @ 81B5FE6
+MtPyre_Summit_Text_BlueOrbTakenTakeRedOrb::
 	.string "Oh, no...\n"
 	.string "This cannot happen...\p"
 	.string "How could they take the BLUE ORB?\p"
@@ -218,13 +218,13 @@ MtPyre_Summit_Text_BlueOrbTakenTakeRedOrb:: @ 81B5FE6
 	.string "Please take after that foul man and\n"
 	.string "get the other ORB back!$"
 
-MtPyre_Summit_Text_RedOrbAndStolenBlueOrb:: @ 81B60F9
+MtPyre_Summit_Text_RedOrbAndStolenBlueOrb::
 	.string "The RED ORB you have been entrusted\n"
 	.string "with and the stolen BLUE ORB...\p"
 	.string "They must never be apart...\n"
 	.string "Something terrible will happen...$"
 
-MtPyre_Summit_Text_GroudonAwakened:: @ 81B617B
+MtPyre_Summit_Text_GroudonAwakened::
 	.string "So...\n"
 	.string "GROUDON has awoken...\p"
 	.string "The wondrous ORB that is said to have\n"
@@ -235,29 +235,29 @@ MtPyre_Summit_Text_GroudonAwakened:: @ 81B617B
 	.string "There is perhaps a link between\n"
 	.string "GROUDON and the CAVE OF ORIGIN...$"
 
-MtPyre_Summit_Text_AskToReturnRedOrb:: @ 81B6283
+MtPyre_Summit_Text_AskToReturnRedOrb::
 	.string "That man, he returned the BLUE ORB.\p"
 	.string "Are you going to return the RED ORB\n"
 	.string "to its rightful place, too?$"
 
-MtPyre_Summit_Text_AskAgainToReturnRedOrb:: @ 81B62E7
+MtPyre_Summit_Text_AskAgainToReturnRedOrb::
 	.string "What's that?!\p"
 	.string "If the balance is not restored, there\n"
 	.string "is no telling what could happen.\p"
 	.string "You will return the RED ORB to its\n"
 	.string "rightful place, yes?$"
 
-MtPyre_Summit_Text_PlayerHandedOverRedOrb: @ 81B6374
+MtPyre_Summit_Text_PlayerHandedOverRedOrb:
 	.string "{PLAYER} handed the RED ORB to the\n"
 	.string "old woman.$"
 
-MtPyre_Summit_Text_RedOrbReturned:: @ 81B639C
+MtPyre_Summit_Text_RedOrbReturned::
 	.string "Yes...\n"
 	.string "The two ORBS should remain here.\p"
 	.string "It is how it should be for the good\n"
 	.string "of all HOENN...$"
 
-MtPyre_Summit_Text_GroudonTaughtUs:: @ 81B63F8
+MtPyre_Summit_Text_GroudonTaughtUs::
 	.string "The spirit of the land...\p"
 	.string "That is what GROUDON is said to be in\n"
 	.string "POKéMON form...\p"
@@ -265,7 +265,7 @@ MtPyre_Summit_Text_GroudonTaughtUs:: @ 81B63F8
 	.string "have life, this very land is alive...\p"
 	.string "GROUDON has taught us that...$"
 
-MtPyre_Summit_Text_WillYouHearOutMyTaleRuby:: @ 81B64B3
+MtPyre_Summit_Text_WillYouHearOutMyTaleRuby::
 	.string "MT. PYRE is where we calm the spirits\n"
 	.string "of POKéMON that have passed on...\p"
 	.string "This is a high place where one can\n"
@@ -276,7 +276,7 @@ MtPyre_Summit_Text_WillYouHearOutMyTaleRuby:: @ 81B64B3
 	.string "Will you hear out my tale? A tale long\n"
 	.string "told in the HOENN region?$"
 
-MtPyre_Summit_Text_GroudonKyogreTaleRuby:: @ 81B65D6
+MtPyre_Summit_Text_GroudonKyogreTaleRuby::
 	.string "It happened long, long ago...\p"
 	.string "The world was wracked by a ferocious\n"
 	.string "clash between the POKéMON of the land\l"
@@ -296,11 +296,11 @@ MtPyre_Summit_Text_GroudonKyogreTaleRuby:: @ 81B65D6
 	.string "under the ground where eventually\l"
 	.string "they disappeared...$"
 
-MtPyre_Summit_Text_WellThatTooIsFineRuby:: @ 81B6823
+MtPyre_Summit_Text_WellThatTooIsFineRuby::
 	.string "I see...\n"
 	.string "Well, that, too, is fine...$"
 
-MtPyre_Summit_Text_MaxieReturnsBlueOrb:: @ 81B6848
+MtPyre_Summit_Text_MaxieReturnsBlueOrb::
 	.string "MAXIE: You...\n"
 	.string "So you stopped GROUDON...\p"
 	.string "I shouldn't be surprised...\p"

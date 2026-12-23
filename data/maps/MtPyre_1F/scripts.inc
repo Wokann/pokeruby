@@ -1,7 +1,7 @@
-MtPyre_1F_MapScripts:: @ 815D322
+MtPyre_1F_MapScripts::
 	.byte 0
 
-MtPyre_1F_EventScript_CleanseTagWoman:: @ 815D323
+MtPyre_1F_EventScript_CleanseTagWoman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_CLEANSE_TAG, MtPyre_1F_EventScript_ReceivedCleanseTag
@@ -12,15 +12,15 @@ MtPyre_1F_EventScript_CleanseTagWoman:: @ 815D323
 	release
 	end
 
-MtPyre_1F_EventScript_ReceivedCleanseTag:: @ 815D352
+MtPyre_1F_EventScript_ReceivedCleanseTag::
 	msgbox MtPyre_1F_Text_ExplainCleanseTag, MSGBOX_DEFAULT
 	release
 	end
 
-MtPyre_1F_EventScript_PokefanF:: @ 815D35C
+MtPyre_1F_EventScript_PokefanF::
 	msgbox MtPyre_1F_Text_ComeToPayRespects, MSGBOX_NPC
 	end
 
-MtPyre_1F_EventScript_Man:: @ 815D365
+MtPyre_1F_EventScript_Man::
 	msgbox MtPyre_1F_Text_RestingPlaceOfZigzagoon, MSGBOX_NPC
 	end
