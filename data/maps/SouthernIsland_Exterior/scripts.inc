@@ -1,12 +1,12 @@
-SouthernIsland_Exterior_MapScripts:: @ 8160AD6
+SouthernIsland_Exterior_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SouthernIsland_Exterior_OnTransition
 	.byte 0
 
-SouthernIsland_Exterior_OnTransition:: @ 8160ADC
+SouthernIsland_Exterior_OnTransition:
 	setflag FLAG_LANDMARK_SOUTHERN_ISLAND
 	end
 
-SouthernIsland_Exterior_EventScript_Sailor:: @ 8160AE0
+SouthernIsland_Exterior_EventScript_Sailor::
 	lock
 	faceplayer
 	msgbox EventTicket_Text_SouthernIslandSailBack, MSGBOX_YESNO
@@ -23,28 +23,29 @@ SouthernIsland_Exterior_EventScript_Sailor:: @ 8160AE0
 	release
 	end
 
-SouthernIsland_Exterior_EventScript_AsYouLike:: @ 8160B25
+SouthernIsland_Exterior_EventScript_AsYouLike::
 	msgbox EventTicket_Text_AsYouLike, MSGBOX_DEFAULT
 	release
 	end
 
-Ferry_EventScript_DepartIslandSouth:: @ 8160B2F
+Ferry_EventScript_DepartIslandSouth::
 	applywaitmovement LOCALID_PLAYER, Ferry_Movement_DepartIslandBoardSouth
 	return
 
-Ferry_EventScript_DepartIslandWest:: @ 8160B3A
+Ferry_EventScript_DepartIslandWest::
 	applywaitmovement LOCALID_PLAYER, Ferry_Movement_DepartIslandBoardWest
 	return
 
-Ferry_Movement_DepartIslandBoardSouth:: @ 8160B45
+Ferry_Movement_DepartIslandBoardSouth::
 	walk_down
 	step_end
 
-Ferry_Movement_DepartIslandBoardWest:: @ 8160B47
+Ferry_Movement_DepartIslandBoardWest::
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-SouthernIsland_Exterior_EventScript_Sign:: @ 8160B4A
+SouthernIsland_Exterior_EventScript_Sign::
 	msgbox SouthernIsland_Exterior_Text_Sign, MSGBOX_SIGN
 	end
+

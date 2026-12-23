@@ -1,17 +1,17 @@
-SouthernIsland_Interior_MapScripts:: @ 8160B53
+SouthernIsland_Interior_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SouthernIsland_Interior_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SouthernIsland_Interior_OnTransition
 	.byte 0
 
-SouthernIsland_Interior_OnResume:: @ 8160B5E
+SouthernIsland_Interior_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_RemoveLati
 	end
 
-SouthernIsland_Interior_EventScript_RemoveLati:: @ 8160B68
+SouthernIsland_Interior_EventScript_RemoveLati::
 	removeobject LOCALID_SOUTHERN_ISLAND_LATI
 	return
 
-SouthernIsland_Interior_OnTransition:: @ 8160B6C
+SouthernIsland_Interior_OnTransition:
 	.ifdef SAPPHIRE
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LATIOS
 	.else
@@ -20,27 +20,27 @@ SouthernIsland_Interior_OnTransition:: @ 8160B6C
 	call SouthernIsland_Interior_EventScript_SetUpPlayerGfx
 	end
 
-SouthernIsland_Interior_EventScript_SetUpPlayerGfx:: @ 8160B77
+SouthernIsland_Interior_EventScript_SetUpPlayerGfx::
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, SouthernIsland_Interior_EventScript_SetBrendanGfx
 	goto_if_eq VAR_RESULT, FEMALE, SouthernIsland_Interior_EventScript_SetMayGfx
 	end
 
-SouthernIsland_Interior_EventScript_SetBrendanGfx:: @ 8160B8F
+SouthernIsland_Interior_EventScript_SetBrendanGfx::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
 	return
 
-SouthernIsland_Interior_EventScript_SetMayGfx:: @ 8160B95
+SouthernIsland_Interior_EventScript_SetMayGfx::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
 	return
 
-SouthernIsland_Interior_EventScript_TryLatiEncounter:: @ 8160B9B
+SouthernIsland_Interior_EventScript_TryLatiEncounter::
 	lockall
-	setvar VAR_0x8008, 12
+	setvar VAR_0x8008, 12  @ Player's Y coordinate. Not read
 	goto SouthernIsland_Interior_EventScript_Lati
 	end
 
-SouthernIsland_Interior_EventScript_Lati:: @ 8160BA7
+SouthernIsland_Interior_EventScript_Lati::
 	goto_if_set FLAG_ENCOUNTERED_LATIAS_OR_LATIOS, SouthernIsland_Interior_EventScript_Sign
 	goto_if_unset FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, SouthernIsland_Interior_EventScript_Sign
 	setflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
@@ -66,18 +66,18 @@ SouthernIsland_Interior_EventScript_Lati:: @ 8160BA7
 	releaseall
 	end
 
-SouthernIsland_Interior_EventScript_Sign:: @ 8160C08
+SouthernIsland_Interior_EventScript_Sign::
 	msgbox SouthernIsland_Interior_Text_Sign, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SouthernIsland_Interior_Movement_CameraPanUp:: @ 8160C12
+SouthernIsland_Interior_Movement_CameraPanUp:
 	walk_up
 	walk_up
 	walk_up
 	step_end
 
-SouthernIsland_Interior_Movement_CameraPanDown:: @ 8160C16
+SouthernIsland_Interior_Movement_CameraPanDown:
 	delay_16
 	delay_16
 	delay_16
@@ -91,7 +91,7 @@ SouthernIsland_Interior_Movement_CameraPanDown:: @ 8160C16
 	walk_in_place_faster_up
 	step_end
 
-SouthernIsland_Interior_Movement_LatiApproach:: @ 8160C22
+SouthernIsland_Interior_Movement_LatiApproach:
 	walk_down
 	walk_down
 	walk_down
