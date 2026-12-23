@@ -5188,11 +5188,11 @@ static const struct OamData sOam_64x64 =
 };
 
 static const struct SpriteFrameImage sImageTable_ReelTimePikachu[] = {
-    {sReelTimeGfxPtr + 0x0000, 0x800},
-    {sReelTimeGfxPtr + 0x0800, 0x800},
-    {sReelTimeGfxPtr + 0x1000, 0x800},
-    {sReelTimeGfxPtr + 0x1800, 0x800},
-    {sReelTimeGfxPtr + 0x2000, 0x800}
+    {sReelTimeGfxPtr + (0 * 0x800), 0x800},
+    {sReelTimeGfxPtr + (1 * 0x800), 0x800},
+    {sReelTimeGfxPtr + (2 * 0x800), 0x800},
+    {sReelTimeGfxPtr + (3 * 0x800), 0x800},
+    {sReelTimeGfxPtr + (4 * 0x800), 0x800}
 };
 
 static const struct SpriteFrameImage sImageTable_ReelTimeMachineAntennae[] = {
@@ -5200,7 +5200,7 @@ static const struct SpriteFrameImage sImageTable_ReelTimeMachineAntennae[] = {
 };
 
 static const struct SpriteFrameImage sImageTable_ReelTimeMachine[] = {
-    {sReelTimeGfxPtr + 0x2B00, 0x500}
+    {sReelTimeGfxPtr + 0x2800 + 0x300, 0x500}
 };
 
 static const struct SpriteFrameImage sImageTable_BrokenReelTimeMachine[] = {
@@ -5276,6 +5276,7 @@ static const struct SpriteFrameImage sImageTable_DigitalDisplay_Reg[] = {
 static const struct SpriteFrameImage sImageTable_DigitalDisplay_AButton[] = {
     {eSlotMachineGfxBuffer + 0x1C00, 0x200},
     {eSlotMachineGfxBuffer + 0x1E00, 0x200},
+    // The flashing and static animations only select frames 0 and 1.
     {eSlotMachineGfxBuffer + 0x1E00, 0x200} // is this a typo?
 };
 
