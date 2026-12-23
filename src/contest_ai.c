@@ -295,12 +295,13 @@ static bool8 GetContestantIdByTurn(u8 turn);
 static void AIStackPushVar(const u8 *ptr);
 static bool8 AIStackPop(void);
 
+
 void ContestAI_ResetAI(u8 contestantAI)
 {
     int i;
     memset(&eContestAI, 0, sizeof(struct ContestAIInfo));
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
         eContestAI.moveScores[i] = 100;
 
     eContestAI.contestantId = contestantAI;
@@ -310,9 +311,9 @@ void ContestAI_ResetAI(u8 contestantAI)
 
 u8 ContestAI_GetActionToUse(void)
 {
-    while(eContestAI.aiFlags != 0)
+    while (eContestAI.aiFlags != 0)
     {
-        if(eContestAI.aiFlags & 1)
+        if (eContestAI.aiFlags & 1)
         {
             eContestAI.aiState = CONTESTAI_SETTING_UP;
             ContestAI_DoAIProcessing();
@@ -324,6 +325,8 @@ u8 ContestAI_GetActionToUse(void)
 
     while (1)
     {
+        // Randomly choose a move index. If it's the move
+        // with the highest (or tied highest) score, return
         u8 moveIndex = MOD(Random(), MAX_MON_MOVES);
         u8 score = eContestAI.moveScores[moveIndex];
         int i;
@@ -339,7 +342,7 @@ u8 ContestAI_GetActionToUse(void)
 
 static void ContestAI_DoAIProcessing(void)
 {
-    while(eContestAI.aiState != CONTESTAI_FINISHED)
+    while (eContestAI.aiState != CONTESTAI_FINISHED)
     {
         switch(eContestAI.aiState)
         {
@@ -348,26 +351,29 @@ static void ContestAI_DoAIProcessing(void)
             case CONTESTAI_SETTING_UP:
                 gAIScriptPtr = gContestAI_ScriptsTable[eContestAI.currentAIFlag];
 
-                if(gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex] == MOVE_NONE)
+                if (gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex] == MOVE_NONE)
                     eContestAI.nextMove = MOVE_NONE; // don't process a move that doesn't exist.
                 else
                     eContestAI.nextMove = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
                 eContestAI.aiState++;
                 break;
             case CONTESTAI_PROCESSING:
-                if(eContestAI.nextMove != MOVE_NONE)
+                if (eContestAI.nextMove != MOVE_NONE)
+                {
                     sContestAICmdTable[*gAIScriptPtr](); // run the command.
+                }
                 else
                 {
                     eContestAI.moveScores[eContestAI.nextMoveIndex] = 0; // don't consider a move that doesn't exist.
                     eContestAI.aiAction |= AI_ACTION_DONE;
                 }
-                if(eContestAI.aiAction & AI_ACTION_DONE)
+                if (eContestAI.aiAction & AI_ACTION_DONE)
                 {
                     eContestAI.nextMoveIndex++;
-                    if(eContestAI.nextMoveIndex < MAX_MON_MOVES)
+                    if (eContestAI.nextMoveIndex < MAX_MON_MOVES)
                         eContestAI.aiState = CONTESTAI_SETTING_UP;
                     else
+                        // aiState = CONTESTAI_FINISHED
                         eContestAI.aiState++;
                     eContestAI.aiAction &= ~AI_ACTION_DONE;
                 }
@@ -380,8 +386,8 @@ static u8 GetContestantIdByTurn(u8 turn)
 {
     int i;
 
-    for(i = 0; i < CONTESTANT_COUNT; i++)
-        if(eContestAppealResults.turnOrder[i] == turn)
+    for (i = 0; i < CONTESTANT_COUNT; i++)
+        if (eContestAppealResults.turnOrder[i] == turn)
             break;
 
     return i;
@@ -411,7 +417,7 @@ static void ContestAICmd_if_appeal_num_less_than(void)
 {
     ContestAICmd_get_appeal_num();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -421,7 +427,7 @@ static void ContestAICmd_if_appeal_num_more_than(void)
 {
     ContestAICmd_get_appeal_num();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -431,7 +437,7 @@ static void ContestAICmd_if_appeal_num_eq(void)
 {
     ContestAICmd_get_appeal_num();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -441,7 +447,7 @@ static void ContestAICmd_if_appeal_num_not_eq(void)
 {
     ContestAICmd_get_appeal_num();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -457,7 +463,7 @@ static void ContestAICmd_if_excitement_less_than(void)
 {
     ContestAICmd_get_excitement();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -467,7 +473,7 @@ static void ContestAICmd_if_excitement_more_than(void)
 {
     ContestAICmd_get_excitement();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -477,7 +483,7 @@ static void ContestAICmd_if_excitement_eq(void)
 {
     ContestAICmd_get_excitement();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -487,7 +493,7 @@ static void ContestAICmd_if_excitement_not_eq(void)
 {
     ContestAICmd_get_excitement();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -503,7 +509,7 @@ static void ContestAICmd_if_user_order_less_than(void)
 {
     ContestAICmd_get_user_order();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -513,7 +519,7 @@ static void ContestAICmd_if_user_order_more_than(void)
 {
     ContestAICmd_get_user_order();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -523,7 +529,7 @@ static void ContestAICmd_if_user_order_eq(void)
 {
     ContestAICmd_get_user_order();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -533,7 +539,7 @@ static void ContestAICmd_if_user_order_not_eq(void)
 {
     ContestAICmd_get_user_order();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -549,7 +555,7 @@ static void ContestAICmd_if_user_condition_less_than(void)
 {
     ContestAICmd_get_user_condition();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -559,7 +565,7 @@ static void ContestAICmd_if_user_condition_more_than(void)
 {
     ContestAICmd_get_user_condition();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -569,7 +575,7 @@ static void ContestAICmd_if_user_condition_eq(void)
 {
     ContestAICmd_get_user_condition();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -579,7 +585,7 @@ static void ContestAICmd_if_user_condition_not_eq(void)
 {
     ContestAICmd_get_user_condition();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -595,7 +601,7 @@ static void ContestAICmd_if_points_less_than(void)
 {
     ContestAICmd_get_points();
 
-    if(eContestAI.scriptResult < (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult < (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -605,7 +611,7 @@ static void ContestAICmd_if_points_more_than(void)
 {
     ContestAICmd_get_points();
 
-    if(eContestAI.scriptResult > (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult > (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -615,7 +621,7 @@ static void ContestAICmd_if_points_eq(void)
 {
     ContestAICmd_get_points();
 
-    if(eContestAI.scriptResult == (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult == (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -625,7 +631,7 @@ static void ContestAICmd_if_points_not_eq(void)
 {
     ContestAICmd_get_points();
 
-    if(eContestAI.scriptResult != (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult != (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -641,7 +647,7 @@ static void ContestAICmd_if_preliminary_points_less_than(void)
 {
     ContestAICmd_get_preliminary_points();
 
-    if(eContestAI.scriptResult < (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult < (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -651,7 +657,7 @@ static void ContestAICmd_if_preliminary_points_more_than(void)
 {
     ContestAICmd_get_preliminary_points();
 
-    if(eContestAI.scriptResult > (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult > (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -661,7 +667,7 @@ static void ContestAICmd_if_preliminary_points_eq(void)
 {
     ContestAICmd_get_preliminary_points();
 
-    if(eContestAI.scriptResult == (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult == (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -671,7 +677,7 @@ static void ContestAICmd_if_preliminary_points_not_eq(void)
 {
     ContestAICmd_get_preliminary_points();
 
-    if(eContestAI.scriptResult != (s16)T1_READ_16(gAIScriptPtr + 0))
+    if (eContestAI.scriptResult != (s16)T1_READ_16(gAIScriptPtr + 0))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -687,7 +693,7 @@ static void ContestAICmd_if_contest_type_eq(void)
 {
     ContestAICmd_get_contest_type();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -697,7 +703,7 @@ static void ContestAICmd_if_contest_type_not_eq(void)
 {
     ContestAICmd_get_contest_type();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -713,7 +719,7 @@ static void ContestAICmd_if_move_excitement_less_than(void)
 {
     ContestAICmd_get_move_excitement();
 
-    if(eContestAI.scriptResult < (s8)gAIScriptPtr[0])
+    if (eContestAI.scriptResult < (s8)gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -723,7 +729,7 @@ static void ContestAICmd_if_move_excitement_more_than(void)
 {
     ContestAICmd_get_move_excitement();
 
-    if(eContestAI.scriptResult > (s8)gAIScriptPtr[0])
+    if (eContestAI.scriptResult > (s8)gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -733,7 +739,7 @@ static void ContestAICmd_if_move_excitement_eq(void)
 {
     ContestAICmd_get_move_excitement();
 
-    if(eContestAI.scriptResult == (s8)gAIScriptPtr[0])
+    if (eContestAI.scriptResult == (s8)gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -743,7 +749,7 @@ static void ContestAICmd_if_move_excitement_not_eq(void)
 {
     ContestAICmd_get_move_excitement();
 
-    if(eContestAI.scriptResult != (s8)gAIScriptPtr[0])
+    if (eContestAI.scriptResult != (s8)gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -761,7 +767,7 @@ static void ContestAICmd_if_move_effect_eq(void)
 {
     ContestAICmd_get_move_effect();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -771,7 +777,7 @@ static void ContestAICmd_if_move_effect_not_eq(void)
 {
     ContestAICmd_get_move_effect();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -789,7 +795,7 @@ static void ContestAICmd_if_move_effect_type_eq(void)
 {
     ContestAICmd_get_move_effect_type();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -799,7 +805,7 @@ static void ContestAICmd_if_move_effect_type_not_eq(void)
 {
     ContestAICmd_get_move_effect_type();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -811,14 +817,14 @@ static void ContestAICmd_check_most_appealing_move(void)
     u16 move = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
     u8 appeal = gContestEffects[gContestMoves[move].effect].appeal;
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
         u16 newMove = gContestMons[eContestAI.contestantId].moves[i];
-        if(newMove != MOVE_NONE && appeal < gContestEffects[gContestMoves[newMove].effect].appeal)
+        if (newMove != MOVE_NONE && appeal < gContestEffects[gContestMoves[newMove].effect].appeal)
             break;
     }
 
-    if(i == MAX_MON_MOVES)
+    if (i == MAX_MON_MOVES)
         eContestAI.scriptResult = TRUE;
     else
         eContestAI.scriptResult = FALSE;
@@ -830,7 +836,7 @@ static void ContestAICmd_if_most_appealing_move(void)
 {
     ContestAICmd_check_most_appealing_move();
 
-    if(eContestAI.scriptResult != FALSE)
+    if (eContestAI.scriptResult != FALSE)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -842,14 +848,14 @@ static void ContestAICmd_check_most_jamming_move(void)
     u16 move = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
     u8 jam = gContestEffects[gContestMoves[move].effect].jam;
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
         u16 newMove = gContestMons[eContestAI.contestantId].moves[i];
-        if(newMove != MOVE_NONE && jam < gContestEffects[gContestMoves[newMove].effect].jam)
+        if (newMove != MOVE_NONE && jam < gContestEffects[gContestMoves[newMove].effect].jam)
             break;
     }
 
-    if(i == MAX_MON_MOVES)
+    if (i == MAX_MON_MOVES)
         eContestAI.scriptResult = TRUE;
     else
         eContestAI.scriptResult = FALSE;
@@ -861,7 +867,7 @@ static void ContestAICmd_if_most_jamming_move(void)
 {
     ContestAICmd_check_most_jamming_move();
 
-    if(eContestAI.scriptResult != FALSE)
+    if (eContestAI.scriptResult != FALSE)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -879,7 +885,7 @@ static void ContestAICmd_if_num_move_hearts_less_than(void)
 {
     ContestAICmd_get_num_move_hearts();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -889,7 +895,7 @@ static void ContestAICmd_if_num_move_hearts_more_than(void)
 {
     ContestAICmd_get_num_move_hearts();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -899,7 +905,7 @@ static void ContestAICmd_if_num_move_hearts_eq(void)
 {
     ContestAICmd_get_num_move_hearts();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -909,7 +915,7 @@ static void ContestAICmd_if_num_move_hearts_not_eq(void)
 {
     ContestAICmd_get_num_move_hearts();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -927,7 +933,7 @@ static void ContestAICmd_if_num_move_jam_hearts_less_than(void)
 {
     ContestAICmd_get_num_move_jam_hearts();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -937,7 +943,7 @@ static void ContestAICmd_if_num_move_jam_hearts_more_than(void)
 {
     ContestAICmd_get_num_move_jam_hearts();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -947,7 +953,7 @@ static void ContestAICmd_if_num_move_jam_hearts_eq(void)
 {
     ContestAICmd_get_num_move_jam_hearts();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -957,7 +963,7 @@ static void ContestAICmd_if_num_move_jam_hearts_not_eq(void)
 {
     ContestAICmd_get_num_move_jam_hearts();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -968,8 +974,8 @@ static void ContestAICmd_get_move_used_count(void)
     s16 result;
     u16 move = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
 
-    if(move != eContestantStatus[eContestAI.contestantId].prevMove)
-        result = 0; // move is unique and not reused.
+    if (move != eContestantStatus[eContestAI.contestantId].prevMove)
+        result = 0; // The move differs from the previous turn.
     else
         result = eContestantStatus[eContestAI.contestantId].moveRepeatCount + 1;
 
@@ -981,7 +987,7 @@ static void ContestAICmd_if_most_used_count_less_than(void)
 {
     ContestAICmd_get_move_used_count();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -991,7 +997,7 @@ static void ContestAICmd_if_most_used_count_more_than(void)
 {
     ContestAICmd_get_move_used_count();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1001,7 +1007,7 @@ static void ContestAICmd_if_most_used_count_eq(void)
 {
     ContestAICmd_get_move_used_count();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1011,7 +1017,7 @@ static void ContestAICmd_if_most_used_count_not_eq(void)
 {
     ContestAICmd_get_move_used_count();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1023,7 +1029,7 @@ static void ContestAICmd_check_combo_starter(void)
     int i;
     u16 move = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
         if (gContestMons[eContestAI.contestantId].moves[i])
         {
@@ -1069,7 +1075,7 @@ static void ContestAICmd_check_combo_finisher(void)
     int i;
     u16 move = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
         if (gContestMons[eContestAI.contestantId].moves[i])
         {
@@ -1114,10 +1120,10 @@ static void ContestAICmd_check_would_finish_combo(void)
     u8 result = FALSE;
     u16 move = gContestMons[eContestAI.contestantId].moves[eContestAI.nextMoveIndex];
 
-    if(eContestantStatus[eContestAI.contestantId].prevMove)
+    if (eContestantStatus[eContestAI.contestantId].prevMove)
         result = AreMovesContestCombo(eContestantStatus[eContestAI.contestantId].prevMove, move);
 
-    if(result)
+    if (result)
         result = TRUE;
 
     eContestAI.scriptResult = result;
@@ -1156,7 +1162,7 @@ static void ContestAICmd_if_condition_less_than(void)
 {
     ContestAICmd_get_condition();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1166,7 +1172,7 @@ static void ContestAICmd_if_condition_more_than(void)
 {
     ContestAICmd_get_condition();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1176,7 +1182,7 @@ static void ContestAICmd_if_condition_eq(void)
 {
     ContestAICmd_get_condition();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1186,7 +1192,7 @@ static void ContestAICmd_if_condition_not_eq(void)
 {
     ContestAICmd_get_condition();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1197,7 +1203,7 @@ static void ContestAICmd_get_used_combo_starter(void)
     u16 result = FALSE;
     u8 contestant = GetContestantIdByTurn(gAIScriptPtr[1]);
 
-    if(IsContestantAllowedToCombo(contestant))
+    if (IsContestantAllowedToCombo(contestant))
         result = gContestMoves[eContestantStatus[contestant].prevMove].comboStarterId ? TRUE : FALSE;
 
     eContestAI.scriptResult = result;
@@ -1208,7 +1214,7 @@ static void ContestAICmd_if_used_combo_starter_less_than(void)
 {
     ContestAICmd_get_used_combo_starter();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1218,7 +1224,7 @@ static void ContestAICmd_if_used_combo_starter_more_than(void)
 {
     ContestAICmd_get_used_combo_starter();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1228,7 +1234,7 @@ static void ContestAICmd_if_used_combo_starter_eq(void)
 {
     ContestAICmd_get_used_combo_starter();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1238,7 +1244,7 @@ static void ContestAICmd_if_used_combo_starter_not_eq(void)
 {
     ContestAICmd_get_used_combo_starter();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1246,7 +1252,7 @@ static void ContestAICmd_if_used_combo_starter_not_eq(void)
 
 static void ContestAICmd_check_can_participate(void)
 {
-    if(Contest_IsMonsTurnDisabled(GetContestantIdByTurn(gAIScriptPtr[1])))
+    if (Contest_IsMonsTurnDisabled(GetContestantIdByTurn(gAIScriptPtr[1])))
         eContestAI.scriptResult = FALSE;
     else
         eContestAI.scriptResult = TRUE;
@@ -1314,7 +1320,7 @@ static void ContestAICmd_if_points_more_than_mon(void)
 {
     ContestAICmd_get_points_diff();
 
-    if(eContestAI.scriptResult < 0)
+    if (eContestAI.scriptResult < 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1324,7 +1330,7 @@ static void ContestAICmd_if_points_less_than_mon(void)
 {
     ContestAICmd_get_points_diff();
 
-    if(eContestAI.scriptResult > 0)
+    if (eContestAI.scriptResult > 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1334,7 +1340,7 @@ static void ContestAICmd_if_points_eq_mon(void)
 {
     ContestAICmd_get_points_diff();
 
-    if(eContestAI.scriptResult == 0)
+    if (eContestAI.scriptResult == 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1344,7 +1350,7 @@ static void ContestAICmd_if_points_not_eq_mon(void)
 {
     ContestAICmd_get_points_diff();
 
-    if(eContestAI.scriptResult != 0)
+    if (eContestAI.scriptResult != 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1362,7 +1368,7 @@ static void ContestAICmd_if_preliminary_points_more_than_mon(void)
 {
     ContestAICmd_get_preliminary_points_diff();
 
-    if(eContestAI.scriptResult < 0)
+    if (eContestAI.scriptResult < 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1372,7 +1378,7 @@ static void ContestAICmd_if_preliminary_points_less_than_mon(void)
 {
     ContestAICmd_get_preliminary_points_diff();
 
-    if(eContestAI.scriptResult > 0)
+    if (eContestAI.scriptResult > 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1382,7 +1388,7 @@ static void ContestAICmd_if_preliminary_points_eq_mon(void)
 {
     ContestAICmd_get_preliminary_points_diff();
 
-    if(eContestAI.scriptResult == 0)
+    if (eContestAI.scriptResult == 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1392,7 +1398,7 @@ static void ContestAICmd_if_preliminary_points_not_eq_mon(void)
 {
     ContestAICmd_get_preliminary_points_diff();
 
-    if(eContestAI.scriptResult != 0)
+    if (eContestAI.scriptResult != 0)
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 0);
     else
         gAIScriptPtr += 4;
@@ -1412,7 +1418,7 @@ static void ContestAICmd_if_used_moves_effect_less_than(void)
 {
     ContestAICmd_get_used_moves_effect();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1422,7 +1428,7 @@ static void ContestAICmd_if_used_moves_effect_more_than(void)
 {
     ContestAICmd_get_used_moves_effect();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1432,7 +1438,7 @@ static void ContestAICmd_if_used_moves_effect_eq(void)
 {
     ContestAICmd_get_used_moves_effect();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1442,7 +1448,7 @@ static void ContestAICmd_if_used_moves_effect_not_eq(void)
 {
     ContestAICmd_get_used_moves_effect();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1462,7 +1468,7 @@ static void ContestAICmd_if_used_moves_excitement_less_than(void)
 {
     ContestAICmd_get_used_moves_excitement();
 
-    if(eContestAI.scriptResult < gAIScriptPtr[0])
+    if (eContestAI.scriptResult < gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1472,7 +1478,7 @@ static void ContestAICmd_if_used_moves_excitement_more_than(void)
 {
     ContestAICmd_get_used_moves_excitement();
 
-    if(eContestAI.scriptResult > gAIScriptPtr[0])
+    if (eContestAI.scriptResult > gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1482,7 +1488,7 @@ static void ContestAICmd_if_used_moves_excitement_eq(void)
 {
     ContestAICmd_get_used_moves_excitement();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1492,7 +1498,7 @@ static void ContestAICmd_if_used_moves_excitement_not_eq(void)
 {
     ContestAICmd_get_used_moves_excitement();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1512,7 +1518,7 @@ static void ContestAICmd_if_used_moves_effect_type_eq(void)
 {
     ContestAICmd_get_used_moves_effect_type();
 
-    if(eContestAI.scriptResult == gAIScriptPtr[0])
+    if (eContestAI.scriptResult == gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1522,7 +1528,7 @@ static void ContestAICmd_if_used_moves_effect_type_not_eq(void)
 {
     ContestAICmd_get_used_moves_effect_type();
 
-    if(eContestAI.scriptResult != gAIScriptPtr[0])
+    if (eContestAI.scriptResult != gAIScriptPtr[0])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
     else
         gAIScriptPtr += 5;
@@ -1561,7 +1567,7 @@ static void ContestAICmd_addvar_duplicate(void)
 
 static void ContestAICmd_if_less_than(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] < T1_READ_16(gAIScriptPtr + 2))
+    if (eContestAI.vars[gAIScriptPtr[1]] < T1_READ_16(gAIScriptPtr + 2))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
     else
         gAIScriptPtr += 8;
@@ -1569,7 +1575,7 @@ static void ContestAICmd_if_less_than(void)
 
 static void ContestAICmd_if_greater_than(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] > T1_READ_16(gAIScriptPtr + 2))
+    if (eContestAI.vars[gAIScriptPtr[1]] > T1_READ_16(gAIScriptPtr + 2))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
     else
         gAIScriptPtr += 8;
@@ -1577,7 +1583,7 @@ static void ContestAICmd_if_greater_than(void)
 
 static void ContestAICmd_if_eq(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] == T1_READ_16(gAIScriptPtr + 2))
+    if (eContestAI.vars[gAIScriptPtr[1]] == T1_READ_16(gAIScriptPtr + 2))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
     else
         gAIScriptPtr += 8;
@@ -1585,7 +1591,7 @@ static void ContestAICmd_if_eq(void)
 
 static void ContestAICmd_if_not_eq(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] != T1_READ_16(gAIScriptPtr + 2))
+    if (eContestAI.vars[gAIScriptPtr[1]] != T1_READ_16(gAIScriptPtr + 2))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 4);
     else
         gAIScriptPtr += 8;
@@ -1593,7 +1599,7 @@ static void ContestAICmd_if_not_eq(void)
 
 static void ContestAICmd_if_less_than_var(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] < (eContestAI.vars[gAIScriptPtr[2]]))
+    if (eContestAI.vars[gAIScriptPtr[1]] < (eContestAI.vars[gAIScriptPtr[2]]))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
     else
         gAIScriptPtr += 7;
@@ -1601,7 +1607,7 @@ static void ContestAICmd_if_less_than_var(void)
 
 static void ContestAICmd_if_greater_than_var(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] > (eContestAI.vars[gAIScriptPtr[2]]))
+    if (eContestAI.vars[gAIScriptPtr[1]] > (eContestAI.vars[gAIScriptPtr[2]]))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
     else
         gAIScriptPtr += 7;
@@ -1609,7 +1615,7 @@ static void ContestAICmd_if_greater_than_var(void)
 
 static void ContestAICmd_if_eq_var(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] == (eContestAI.vars[gAIScriptPtr[2]]))
+    if (eContestAI.vars[gAIScriptPtr[1]] == (eContestAI.vars[gAIScriptPtr[2]]))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
     else
         gAIScriptPtr += 7;
@@ -1617,15 +1623,18 @@ static void ContestAICmd_if_eq_var(void)
 
 static void ContestAICmd_if_not_eq_var(void)
 {
-    if(eContestAI.vars[gAIScriptPtr[1]] != (eContestAI.vars[gAIScriptPtr[2]]))
+    if (eContestAI.vars[gAIScriptPtr[1]] != (eContestAI.vars[gAIScriptPtr[2]]))
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 3);
     else
         gAIScriptPtr += 7;
 }
 
+// UB: Should just be comparing to gAIScriptPtr[1] in the functions below
+// The values passed via gAIScriptPtr[1] range from 0-255
+// and vars is an s16[3], so this goes way out of bounds
 static void ContestAICmd_if_random_less_than(void)
 {
-    if((Random() & 0xFF) < eContestAI.vars[gAIScriptPtr[1]])
+    if ((Random() & 0xFF) < eContestAI.vars[gAIScriptPtr[1]])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
@@ -1633,13 +1642,12 @@ static void ContestAICmd_if_random_less_than(void)
 
 static void ContestAICmd_if_random_greater_than(void)
 {
-    if((Random() & 0xFF) > eContestAI.vars[gAIScriptPtr[1]])
+    if ((Random() & 0xFF) > eContestAI.vars[gAIScriptPtr[1]])
         gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
     else
         gAIScriptPtr += 6;
 }
 
-// jump
 static void ContestAICmd_goto(void)
 {
     gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 1);
@@ -1653,17 +1661,15 @@ static void ContestAICmd_call(void)
 
 static void ContestAICmd_end(void)
 {
-    if(!AIStackPop())
+    if (!AIStackPop())
         eContestAI.aiAction |= AI_ACTION_DONE;
 }
 
-// push stack?
 static void AIStackPushVar(const u8 *ptr)
 {
     eContestAI.stack[eContestAI.stackSize++] = ptr;
 }
 
-// pop stack?
 static bool8 AIStackPop(void)
 {
     if (eContestAI.stackSize != 0)
@@ -1683,12 +1689,11 @@ static void ContestAICmd_check_user_has_exciting_move(void)
     int result = FALSE;
     int i;
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if(gContestMons[eContestAI.contestantId].moves[i])
+        if (gContestMons[eContestAI.contestantId].moves[i])
         {
-            // why is it using gSharedMem + 0x19325? that does not exist...
-            if(Contest_GetMoveExcitement(gContestMons[eContestAI.contestantId].moves[i]) == 1)
+            if (Contest_GetMoveExcitement(gContestMons[eContestAI.contestantId].moves[i]) == 1)
             {
                 result = TRUE;
                 break;
@@ -1720,16 +1725,20 @@ static void ContestAICmd_if_user_doesnt_have_exciting_move(void)
         gAIScriptPtr += 4;
 }
 
+// BUG: This is checking if the user has a specific move, but when it's used in the AI script
+//      they're checking for an effect. Checking for a specific effect would make more sense,
+//      but given that effects are normally read as a single byte and this reads 2 bytes, it
+//      seems reading a move was intended and the AI script is using it incorrectly.
 static void ContestAICmd_check_user_has_move(void)
 {
     int hasMove = FALSE;
     int i;
     u16 targetMove = T1_READ_16(gAIScriptPtr + 1);
 
-    for(i = 0; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
         u16 move = gContestMons[eContestAI.contestantId].moves[i];
-        if(move == targetMove)
+        if (move == targetMove)
         {
             hasMove = TRUE;
             break;
