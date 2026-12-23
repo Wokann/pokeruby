@@ -1,2 +1,3 @@
-ShoalCave_HighTideInnerRoom_MapScripts:: @ 815E489
+ShoalCave_HighTideInnerRoom_MapScripts::
 	.byte 0
+

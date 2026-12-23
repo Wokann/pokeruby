@@ -1,20 +1,20 @@
-ShoalCave_LowTideLowerRoom_MapScripts:: @ 815E3F3
+ShoalCave_LowTideLowerRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, ShoalCave_LowTideLowerRoom_OnLoad
 	.byte 0
 
-ShoalCave_LowTideLowerRoom_OnLoad:: @ 815E3F9
+ShoalCave_LowTideLowerRoom_OnLoad:
 	call ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatiles
 	end
 
-ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatiles:: @ 815E3FF
+ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatiles::
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_4, ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatilesEnd
 	setmetatile 18, 2, METATILE_Cave_ShoalCave_DirtPile_Large, TRUE
 	return
 
-ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatilesEnd:: @ 815E412
+ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatilesEnd::
 	return
 
-ShoalCave_LowTideLowerRoom_EventScript_ShoalSalt4:: @ 815E413
+ShoalCave_LowTideLowerRoom_EventScript_ShoalSalt4::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_4, ShoalCave_LowTideLowerRoom_EventScript_ReceivedShoalSalt
 	giveitem ITEM_SHOAL_SALT
@@ -25,12 +25,12 @@ ShoalCave_LowTideLowerRoom_EventScript_ShoalSalt4:: @ 815E413
 	releaseall
 	end
 
-ShoalCave_LowTideLowerRoom_EventScript_ReceivedShoalSalt:: @ 815E445
+ShoalCave_LowTideLowerRoom_EventScript_ReceivedShoalSalt::
 	msgbox ShoalCave_Text_WasShoalSaltNowNothing, MSGBOX_DEFAULT
 	releaseall
 	end
 
-ShoalCave_LowTideLowerRoom_EventScript_BlackBelt:: @ 815E44F
+ShoalCave_LowTideLowerRoom_EventScript_BlackBelt::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_FOCUS_BAND, ShoalCave_LowTideLowerRoom_EventScript_ReceivedFocusBand
@@ -41,7 +41,7 @@ ShoalCave_LowTideLowerRoom_EventScript_BlackBelt:: @ 815E44F
 	release
 	end
 
-ShoalCave_LowTideLowerRoom_EventScript_ReceivedFocusBand:: @ 815E47E
+ShoalCave_LowTideLowerRoom_EventScript_ReceivedFocusBand::
 	msgbox ShoalCave_LowTideLowerRoom_Text_EverythingStartsWithFocus, MSGBOX_DEFAULT
 	release
 	end

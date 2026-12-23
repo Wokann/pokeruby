@@ -1,65 +1,65 @@
-ShoalCave_LowTideInnerRoom_MapScripts:: @ 815E192
+ShoalCave_LowTideInnerRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, ShoalCave_LowTideInnerRoom_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, ShoalCave_LowTideInnerRoom_OnTransition
 	.byte 0
 
-ShoalCave_LowTideInnerRoom_OnTransition:: @ 815E19D
+ShoalCave_LowTideInnerRoom_OnTransition:
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideInnerRoom_EventScript_SetHighTide
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetLowTide
 
-ShoalCave_LowTideInnerRoom_EventScript_SetHighTide:: @ 815E1AB
+ShoalCave_LowTideInnerRoom_EventScript_SetHighTide::
 	setmaplayoutindex LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetLowTide:: @ 815E1AF
+ShoalCave_LowTideInnerRoom_EventScript_SetLowTide::
 	setmaplayoutindex LAYOUT_SHOAL_CAVE_LOW_TIDE_INNER_ROOM
 	end
 
-ShoalCave_LowTideInnerRoom_OnLoad:: @ 815E1B3
+ShoalCave_LowTideInnerRoom_OnLoad:
 	call ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles:: @ 815E1B9
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles::
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_1, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2
 	setmetatile 31, 8, METATILE_Cave_ShoalCave_DirtPile_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2:: @ 815E1DA
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles2::
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_2, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3
 	setmetatile 14, 26, METATILE_Cave_ShoalCave_DirtPile_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3:: @ 815E1FB
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles3::
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_1, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4
 	setmetatile 41, 20, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4:: @ 815E213
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles4::
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_2, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5
 	setmetatile 41, 10, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5:: @ 815E22B
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles5::
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_3, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6
 	setmetatile 6, 9, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6:: @ 815E243
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatiles6::
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_4, ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatilesEnd
 	setmetatile 16, 13, METATILE_Cave_ShoalCave_BlueStone_Large, TRUE
 	return
 
-ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatilesEnd:: @ 815E256
+ShoalCave_LowTideInnerRoom_EventScript_SetShoalItemMetatilesEnd::
 	return
 
-ShoalCave_LowTideInnerRoom_EventScript_ShoalShell1:: @ 815E257
+ShoalCave_LowTideInnerRoom_EventScript_ShoalShell1::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_1, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
@@ -70,12 +70,12 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell1:: @ 815E257
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell:: @ 815E289
+ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell::
 	msgbox ShoalCave_Text_WasShoallShellNowNothing, MSGBOX_DEFAULT
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ShoalShell2:: @ 815E293
+ShoalCave_LowTideInnerRoom_EventScript_ShoalShell2::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_2, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
@@ -86,7 +86,7 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell2:: @ 815E293
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ShoalShell3:: @ 815E2C5
+ShoalCave_LowTideInnerRoom_EventScript_ShoalShell3::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_3, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
@@ -97,7 +97,7 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell3:: @ 815E2C5
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ShoalShell4:: @ 815E2F7
+ShoalCave_LowTideInnerRoom_EventScript_ShoalShell4::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SHELL_4, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalShell
 	giveitem ITEM_SHOAL_SHELL
@@ -108,7 +108,7 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalShell4:: @ 815E2F7
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt1:: @ 815E329
+ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt1::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_1, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalSalt
 	giveitem ITEM_SHOAL_SALT
@@ -119,12 +119,12 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt1:: @ 815E329
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalSalt:: @ 815E35B
+ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalSalt::
 	msgbox ShoalCave_Text_WasShoalSaltNowNothing, MSGBOX_DEFAULT
 	releaseall
 	end
 
-ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt2:: @ 815E365
+ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt2::
 	lockall
 	goto_if_set FLAG_RECEIVED_SHOAL_SALT_2, ShoalCave_LowTideInnerRoom_EventScript_ReceivedShoalSalt
 	giveitem ITEM_SHOAL_SALT
