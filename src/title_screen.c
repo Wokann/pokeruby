@@ -501,7 +501,9 @@ static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite)
             sprite->invisible = TRUE;
     }
     else
+    {
         sprite->invisible = FALSE;
+    }
 }
 
 static void CreatePressStartBanner(s16 x, s16 y)
