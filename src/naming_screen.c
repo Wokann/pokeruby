@@ -60,10 +60,10 @@ enum {
 };
 
 enum {
-    PALTAG_MENU,
+    PALTAG_MENU, // Also the PC icon
     PALTAG_PAGE_SWAP_LOWER,
     PALTAG_PAGE_SWAP_UPPER,
-    PALTAG_PAGE_SWAP_OTHERS,
+    PALTAG_PAGE_SWAP_OTHERS, // Also the input arrow/underscore
     PALTAG_PAGE_SWAP,
     PALTAG_CURSOR,
     PALTAG_BACK_BUTTON,
