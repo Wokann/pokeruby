@@ -11,39 +11,42 @@
 #include "constants/field_effects.h"
 #include "constants/songs.h"
 
-static void UpdateObjectReflectionSprite(struct Sprite *reflectionSprite);
-static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *reflectionSprite);
-static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteNum);
-static void LoadObjectRegularReflectionPalette(struct ObjectEvent *objectEvent, u8 paletteIndex);
-static void FadeFootprintsTireTracks_Step0(struct Sprite *sprite);
-static void FadeFootprintsTireTracks_Step1(struct Sprite *sprite);
-static void UpdateAshFieldEffect_Wait(struct Sprite *sprite);
-static void UpdateAshFieldEffect_Show(struct Sprite *sprite);
-static void UpdateAshFieldEffect_End(struct Sprite *sprite);
-static void UpdateGrassFieldEffectSubpriority(struct Sprite *sprite, u8 elevation, u8 subpriority);
-static void UpdateFeetInFlowingWaterFieldEffect(struct Sprite *sprite);
-static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite);
-static void SynchronizeSurfPosition(struct ObjectEvent *playerObj, struct Sprite *sprite);
-static void UpdateBobbingEffect(struct ObjectEvent *playerObj, struct Sprite *playerSprite, struct Sprite *sprite);
-static void SpriteCB_UnderwaterSurfBlob(struct Sprite *sprite);
-static u32 ShowDisguiseFieldEffect(u8 fldEff, u8 fldEffObj, u8 paletteNum);
-
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF // duplicate of define in event_object_movement.c
 
-#define sJumpElevation data[0]
-#define sJumpFldEff    data[1]
-#define sWaitFldEff    data[0]
+static void UpdateObjectReflectionSprite(struct Sprite *);
+static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+static void LoadObjectHighBridgeReflectionPalette(struct ObjectEvent *, u8);
+static void LoadObjectRegularReflectionPalette(struct ObjectEvent *, u8);
+static void UpdateGrassFieldEffectSubpriority(struct Sprite *, u8, u8);
+static void FadeFootprintsTireTracks_Step0(struct Sprite *);
+static void FadeFootprintsTireTracks_Step1(struct Sprite *);
+static void UpdateFeetInFlowingWaterFieldEffect(struct Sprite *);
+static void UpdateAshFieldEffect_Wait(struct Sprite *);
+static void UpdateAshFieldEffect_Show(struct Sprite *);
+static void UpdateAshFieldEffect_End(struct Sprite *);
+static void SynchronizeSurfAnim(struct ObjectEvent *, struct Sprite *);
+static void SynchronizeSurfPosition(struct ObjectEvent *, struct Sprite *);
+static void UpdateBobbingEffect(struct ObjectEvent *, struct Sprite *, struct Sprite *);
+static void SpriteCB_UnderwaterSurfBlob(struct Sprite *);
+static u32 ShowDisguiseFieldEffect(u8, u8, u8);
 
-#define sReflectionObjEventId      data[0]
-#define sReflectionObjEventLocalId data[1]
-#define sReflectionVerticalOffset  data[2]
-#define sIsStillReflection         data[7]
+// Data used by all the field effects that share UpdateJumpImpactEffect
+#define sJumpElevation  data[0]
+#define sJumpFldEff     data[1]
+
+// Data used by all the field effects that share WaitFieldEffectSpriteAnim
+#define sWaitFldEff  data[0]
+
+#define sReflectionObjEventId       data[0]
+#define sReflectionObjEventLocalId  data[1]
+#define sReflectionVerticalOffset   data[2]
+#define sIsStillReflection          data[7]
 
 void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, bool8 stillReflection)
 {
     struct Sprite *reflectionSprite;
 
-    reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->x, sprite->y, 0x98)];
+    reflectionSprite = &gSprites[CreateCopySpriteAt(sprite, sprite->x, sprite->y, 152)];
     reflectionSprite->callback = UpdateObjectReflectionSprite;
     reflectionSprite->oam.priority = 3;
     reflectionSprite->oam.paletteNum = gReflectionEffectPaletteMap[reflectionSprite->oam.paletteNum];
@@ -76,7 +79,9 @@ static void LoadObjectReflectionPalette(struct ObjectEvent *objectEvent, struct 
         [BRIDGE_TYPE_POND_HIGH - 1] = 44
     };
     reflectionSprite->sReflectionVerticalOffset = 0;
-    if (!GetObjectEventGraphicsInfo(objectEvent->graphicsId)->disableReflectionPaletteLoad && ((bridgeType = MetatileBehavior_GetBridgeType(objectEvent->previousMetatileBehavior)) || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior))))
+    if (!GetObjectEventGraphicsInfo(objectEvent->graphicsId)->disableReflectionPaletteLoad
+     && ((bridgeType = MetatileBehavior_GetBridgeType(objectEvent->previousMetatileBehavior))
+      || (bridgeType = MetatileBehavior_GetBridgeType(objectEvent->currentMetatileBehavior))))
     {
         reflectionSprite->sReflectionVerticalOffset = bridgeReflectionVerticalOffsets[bridgeType - 1];
         LoadObjectHighBridgeReflectionPalette(objectEvent, reflectionSprite->oam.paletteNum);
@@ -214,6 +219,7 @@ const u16 gShadowVerticalOffsets[] = {
     16
 };
 
+// Sprite data for FLDEFF_SHADOW
 #define sLocalId  data[0]
 #define sMapNum   data[1]
 #define sMapGroup data[2]
@@ -267,11 +273,12 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 #undef sMapGroup
 #undef sYOffset
 
+// Sprite data for FLDEFF_TALL_GRASS and FLDEFF_LONG_GRASS
 #define sElevation   data[0]
 #define sX           data[1]
 #define sY           data[2]
-#define sMapNum      data[3]
-#define sLocalId     data[3] >> 8
+#define sMapNum      data[3]      // Lower 8 bits
+#define sLocalId     data[3] >> 8 // Upper 8 bits
 #define sMapGroup    data[4]
 #define sCurrentMap  data[5]
 #define sObjectMoved data[7]
@@ -451,6 +458,7 @@ void UpdateLongGrassFieldEffect(struct Sprite *sprite)
 #undef sCurrentMap
 #undef sObjectMoved
 
+// Triggered by GROUND_EFFECT_FLAG_LAND_IN_LONG_GRASS when a jump lands in long grass.
 u32 FldEff_JumpLongGrass(void)
 {
     u8 spriteId;
@@ -468,6 +476,7 @@ u32 FldEff_JumpLongGrass(void)
     return 0;
 }
 
+// Sprite data for FLDEFF_SHORT_GRASS
 #define sLocalId  data[0]
 #define sMapNum   data[1]
 #define sMapGroup data[2]
@@ -531,9 +540,10 @@ void UpdateShortGrassFieldEffect(struct Sprite *sprite)
 #undef sPrevX
 #undef sPrevY
 
-#define sState  data[0]
-#define sTimer  data[1]
-#define sFldEff data[7]
+// Sprite data for FLDEFF_SAND_FOOTPRINTS, FLDEFF_DEEP_SAND_FOOTPRINTS, and FLDEFF_BIKE_TIRE_TRACKS
+#define sState   data[0]
+#define sTimer   data[1]
+#define sFldEff  data[7]
 
 u32 FldEff_SandFootprints(void)
 {
@@ -611,15 +621,14 @@ static void FadeFootprintsTireTracks_Step1(struct Sprite *sprite)
     sprite->sTimer++;
     UpdateObjectEventSpriteInvisibility(sprite, sprite->invisible);
     if (sprite->sTimer > 56)
-    {
         FieldEffectStop(sprite, sprite->sFldEff);
-    }
 }
 
 #undef sState
 #undef sTimer
 #undef sFldEff
 
+// Sprite data for FLDEFF_SPLASH
 #define sLocalId  data[0]
 #define sMapNum   data[1]
 #define sMapGroup data[2]
@@ -700,6 +709,7 @@ u32 FldEff_JumpBigSplash(void)
     return 0;
 }
 
+// Sprite data for FLDEFF_FEET_IN_FLOWING_WATER
 #define sLocalId  data[0]
 #define sMapNum   data[1]
 #define sMapGroup data[2]
@@ -774,6 +784,7 @@ u32 FldEff_Ripple(void)
     return 0;
 }
 
+// Sprite data for FLDEFF_HOT_SPRINGS_WATER
 #define sLocalId  data[0]
 #define sMapNum   data[1]
 #define sMapGroup data[2]
@@ -888,6 +899,7 @@ u32 FldEff_WaterSurfacing(void)
     return 0;
 }
 
+// Sprite data for FLDEFF_ASH
 #define sState      data[0]
 #define sX          data[1]
 #define sY          data[2]
@@ -898,8 +910,8 @@ void StartAshFieldEffect(s16 x, s16 y, u16 metatileId, s16 delay)
 {
     gFieldEffectArguments[0] = x;
     gFieldEffectArguments[1] = y;
-    gFieldEffectArguments[2] = 0x52;
-    gFieldEffectArguments[3] = 1;
+    gFieldEffectArguments[2] = 82; // subpriority
+    gFieldEffectArguments[3] = 1; // priority
     gFieldEffectArguments[4] = metatileId;
     gFieldEffectArguments[5] = delay;
     FieldEffectStart(FLDEFF_ASH);
@@ -968,6 +980,7 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #undef sMetatileId
 #undef sDelay
 
+// Sprite data for FLDEFF_SURF_BLOB
 #define sBitfield     data[0]
 #define sPlayerOffset data[1]
 #define sPlayerObjId  data[2]
@@ -997,6 +1010,7 @@ u32 FldEff_SurfBlob(void)
     return spriteId;
 }
 
+
 void SetSurfBlob_BobState(u8 spriteId, u8 state)
 {
     gSprites[spriteId].sBitfield = (gSprites[spriteId].sBitfield & ~0xF) | (state & 0xF);
@@ -1018,6 +1032,7 @@ static u8 GetSurfBlob_BobState(struct Sprite *sprite)
     return sprite->sBitfield & 0xF;
 }
 
+// The only call to SetSurfBlob_DontSyncAnim passes FALSE.
 static u8 GetSurfBlob_DontSyncAnim(struct Sprite *sprite)
 {
     return (sprite->sBitfield & 0xF0) >> 4;
@@ -1040,6 +1055,7 @@ void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
 
 static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite)
 {
+    // Indexes into sAnimTable_SurfBlob
     u8 surfBlobDirectionAnims[] = {
         [DIR_NONE] = 0,
         [DIR_SOUTH] = 0,
@@ -1168,6 +1184,7 @@ u32 FldEff_Dust(void)
     return 0;
 }
 
+// Sprite data for FLDEFF_SAND_PILE
 #define sLocalId  data[0]
 #define sMapNum   data[1]
 #define sMapGroup data[2]
@@ -1247,14 +1264,13 @@ u32 FldEff_Bubbles(void)
 
 void UpdateBubblesFieldEffect(struct Sprite *sprite)
 {
+    // The mask discards the half-pixel increment, so sY stays zero and the sprite never moves up.
     sprite->sY += ((1 << 8) / 2);
     sprite->sY &= (1 << 8);
     sprite->y -= sprite->sY >> 8;
     UpdateObjectEventSpriteInvisibility(sprite, FALSE);
     if (sprite->invisible || sprite->animEnded)
-    {
         FieldEffectStop(sprite, FLDEFF_BUBBLES);
-    }
 }
 
 #undef sY
@@ -1276,6 +1292,7 @@ u32 FldEff_BerryTreeGrowthSparkle(void)
     return 0;
 }
 
+// Sprite data for FLDEFF_TREE_DISGUISE / FLDEFF_MOUNTAIN_DISGUISE / FLDEFF_SAND_DISGUISE
 #define sState      data[0]
 #define sFldEff     data[1]
 #define sLocalId    data[2]
@@ -1288,12 +1305,10 @@ u32 ShowTreeDisguiseFieldEffect(void)
     return ShowDisguiseFieldEffect(FLDEFF_TREE_DISGUISE, FLDEFFOBJ_TREE_DISGUISE, 4);
 }
 
-
 u32 ShowMountainDisguiseFieldEffect(void)
 {
     return ShowDisguiseFieldEffect(FLDEFF_MOUNTAIN_DISGUISE, FLDEFFOBJ_MOUNTAIN_DISGUISE, 3);
 }
-
 
 u32 ShowSandDisguiseFieldEffect(void)
 {
@@ -1330,9 +1345,7 @@ void UpdateDisguiseFieldEffect(struct Sprite *sprite)
     struct Sprite *linkedSprite;
 
     if (TryGetObjectEventIdByLocalIdAndMap(sprite->sLocalId, sprite->sMapNum, sprite->sMapGroup, &objectEventId))
-    {
         FieldEffectStop(sprite, sprite->sFldEff);
-    }
 
     graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[objectEventId].graphicsId);
     linkedSprite = &gSprites[gObjectEvents[objectEventId].spriteId];
@@ -1340,27 +1353,24 @@ void UpdateDisguiseFieldEffect(struct Sprite *sprite)
     sprite->x = linkedSprite->x;
     sprite->y = (graphicsInfo->height >> 1) + linkedSprite->y - 16;
     sprite->subpriority = linkedSprite->subpriority - 1;
+
     if (sprite->sState == 1)
     {
-        sprite->sState ++;
+        sprite->sState++;
         StartSpriteAnim(sprite, 1);
     }
+
     if (sprite->sState == 2 && sprite->animEnded)
-    {
         sprite->sReadyToEnd = TRUE;
-    }
+
     if (sprite->sState == 3)
-    {
         FieldEffectStop(sprite, sprite->sFldEff);
-    }
 }
 
 void StartRevealDisguise(struct ObjectEvent *objectEvent)
 {
     if (objectEvent->directionSequenceIndex == 1)
-    {
         gSprites[objectEvent->fieldEffectSpriteId].sState++;
-    }
 }
 
 bool8 UpdateRevealDisguise(struct ObjectEvent *objectEvent)
@@ -1368,13 +1378,11 @@ bool8 UpdateRevealDisguise(struct ObjectEvent *objectEvent)
     struct Sprite *sprite;
 
     if (objectEvent->directionSequenceIndex == 2)
-    {
         return TRUE;
-    }
+
     if (objectEvent->directionSequenceIndex == 0)
-    {
         return TRUE;
-    }
+
     sprite = &gSprites[objectEvent->fieldEffectSpriteId];
     if (sprite->sReadyToEnd)
     {
@@ -1392,6 +1400,7 @@ bool8 UpdateRevealDisguise(struct ObjectEvent *objectEvent)
 #undef sMapGroup
 #undef sReadyToEnd
 
+// Sprite data for FLDEFF_SPARKLE
 #define sFinished data[0]
 #define sEndTimer data[1]
 
@@ -1402,7 +1411,7 @@ u32 FldEff_Sparkle(void)
     gFieldEffectArguments[0] += MAP_OFFSET;
     gFieldEffectArguments[1] += MAP_OFFSET;
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SMALL_SPARKLE], gFieldEffectArguments[0], gFieldEffectArguments[1], 0x52);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SMALL_SPARKLE], gFieldEffectArguments[0], gFieldEffectArguments[1], 82);
     if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].oam.priority = gFieldEffectArguments[2];
