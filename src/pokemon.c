@@ -30,6 +30,7 @@ COMMON_DATA struct Pokemon gEnemyParty[PARTY_SIZE] = {0};
 
 #include "data/battle_moves.h"
 
+// Used in an unreferenced function in RS.
 const struct CombinedMove gCombinedMoves[2] =
 {
     {MOVE_EMBER, MOVE_GUST, MOVE_HEAT_WAVE},
