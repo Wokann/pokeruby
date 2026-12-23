@@ -159,6 +159,8 @@ struct UsePokeblockSession
     /*0x66*/ s16 pokeblockStatBoosts[CONDITION_COUNT];
 };
 
+#define CONDITION_MONS_LOADED 3
+
 struct PokenavState
 {
     /*0x0000*/ u16 portraitPaletteBuffers[6][0x40];
@@ -256,10 +258,10 @@ struct PokenavState
     /*0x87E4*/ struct Sprite *partyPokeballSprites[PARTY_SIZE + 1];
     /*0x8800*/ struct Sprite *conditionSparkleSprites[MAX_CONDITION_SPARKLES];
     /*0x8828*/ u8 playerPartyCount;
-    /*0x8829*/ u8 nameText[3][64];
-    /*0x88E9*/ u8 locationText[3][24];
-    /*0x8931*/ u8 numSparkles[3];
-    /*0x8934*/ u8 monMarks[3];
+    /*0x8829*/ u8 nameText[CONDITION_MONS_LOADED][64];
+    /*0x88E9*/ u8 locationText[CONDITION_MONS_LOADED][24];
+    /*0x8931*/ u8 numSparkles[CONDITION_MONS_LOADED];
+    /*0x8934*/ u8 monMarks[CONDITION_MONS_LOADED];
     /*0x8937*/ u8 conditionMonIsValid[5];
     /*0x893C*/ struct PokenavMonListItem monData[TOTAL_BOXES_COUNT * IN_BOX_COUNT + PARTY_SIZE];
     /*0x8FE4*/ u16 listCount;
@@ -270,7 +272,7 @@ struct PokenavState
     /*0x8fea*/ s8 nextLoadIdDown;
     /*0x8feb*/ s8 nextLoadIdUp;
     /*0x8fec*/ s8 toLoadId;
-    /*0x8fee*/ u16 toLoadListIndex;
+    /*0x8fee*/ s16 toLoadListIndex;
 
     /*0x8FF0*/ struct ConditionGraph graph;
 
@@ -312,11 +314,11 @@ struct PokenavState
     /*0xD162*/ u8 unkD162;
     /*0xD164*/ struct UsePokeblockSession info;
     /*0xD1D4*/ u8 fillerD1D6[0x2];
-    /*0xD1D6*/ u16 conditionMonSpecies[3];
+    /*0xD1D6*/ u16 conditionMonSpecies[CONDITION_MONS_LOADED];
     /*0xD1DC*/ u16 portraitPaletteOffset;
     /*0xD1DE*/ u16 portraitTileStart;
     /*0xD1E0*/ u8 *portraitVramDest;
-    /*0xD1E4*/ u8 spriteGfxBuffers[3][0x2000];
+    /*0xD1E4*/ u8 spriteGfxBuffers[CONDITION_MONS_LOADED][0x2000];
     /*0x131E4*/ u8 spriteGfxScratchBuffer[0x1000];
 };
 
