@@ -1,49 +1,49 @@
-Route125_MapScripts:: @ 8151F1E
+Route125_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route125_OnTransition
 	.byte 0
 
-Route125_OnTransition:: @ 8151F24
+Route125_OnTransition:
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetLegendaryWeather
 	end
 
-Route125_EventScript_Cody:: @ 8151F2E
+Route125_EventScript_Cody::
 	trainerbattle_single TRAINER_CODY, Route125_Text_CodyIntro, Route125_Text_CodyDefeat
 	msgbox Route125_Text_CodyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_Stan:: @ 8151F45
+Route125_EventScript_Stan::
 	trainerbattle_single TRAINER_STAN, Route125_Text_StanIntro, Route125_Text_StanDefeat
 	msgbox Route125_Text_StanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_Tanya:: @ 8151F5C
+Route125_EventScript_Tanya::
 	trainerbattle_single TRAINER_TANYA, Route125_Text_TanyaIntro, Route125_Text_TanyaDefeat
 	msgbox Route125_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_Sharon:: @ 8151F73
+Route125_EventScript_Sharon::
 	trainerbattle_single TRAINER_SHARON, Route125_Text_SharonIntro, Route125_Text_SharonDefeat
 	msgbox Route125_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_Ernest:: @ 8151F8A
+Route125_EventScript_Ernest::
 	trainerbattle_single TRAINER_ERNEST_1, Route125_Text_ErnestIntro, Route125_Text_ErnestDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route125_EventScript_RematchErnest
 	msgbox Route125_Text_ErnestPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_RematchErnest:: @ 8151FB1
+Route125_EventScript_RematchErnest::
 	trainerbattle_rematch TRAINER_ERNEST_1, Route125_Text_ErnestRematchIntro, Route125_Text_ErnestRematchDefeat
 	msgbox Route125_Text_ErnestRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_Kim:: @ 8151FC8
+Route125_EventScript_Kim::
 	trainerbattle_double TRAINER_KIM_AND_IRIS, Route125_Text_KimIntro, Route125_Text_KimDefeat, Route125_Text_KimNotEnoughMons
 	msgbox Route125_Text_KimPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route125_EventScript_Iris:: @ 8151FE3
+Route125_EventScript_Iris::
 	trainerbattle_double TRAINER_KIM_AND_IRIS, Route125_Text_IrisIntro, Route125_Text_IrisDefeat, Route125_Text_IrisNotEnoughMons
 	msgbox Route125_Text_IrisPostBattle, MSGBOX_AUTOCLOSE
 	end
