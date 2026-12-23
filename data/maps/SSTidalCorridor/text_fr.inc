@@ -18,7 +18,7 @@ SSTidal_Text_MadeLandInLilycove::
 	.string "Nous avons touché terre à NENUCRIQUE.\n"
 	.string "Merci d'avoir navigué avec nous.$"
 
-SSTidalCorridor_Text_CanRestInCabin2::
+SSTidalCorridor_Text_CanRestInCabin2:
 	.string "A mon avis, nous ne toucherons pas\n"
 	.string "terre avant un petit moment.\p"
 	.string "Allez vous reposer dans votre cabine.\n"
@@ -26,22 +26,22 @@ SSTidalCorridor_Text_CanRestInCabin2::
 	.string "Le lit est mou et cotonneux.\n"
 	.string "Croyez-moi, il est confortable!$"
 
-SSTidalCorridor_Text_WeveArrived::
+SSTidalCorridor_Text_WeveArrived:
 	.string "Nous sommes arrivés!$"
 
-SSTidalCorridor_Text_VisitOtherCabins::
+SSTidalCorridor_Text_VisitOtherCabins:
 	.string "Entrez dans les autres cabines. Les\n"
 	.string "DRESSEURS qui s'ennuient sur le ferry\l"
 	.string "seront partants pour un combat.$"
 
-SSTidalCorridor_Text_EnjoyYourCruise::
+SSTidalCorridor_Text_EnjoyYourCruise:
 	.string "Amusez-vous bien pendant la croisière!$"
 
-SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole::
+SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole:
 	.string "Le hublot offre une belle vue sur\n"
 	.string "l'horizon.$"
 
-SSTidalCorridor_Text_BrineyWelcomeAboard::
+SSTidalCorridor_Text_BrineyWelcomeAboard:
 	.string "M. MARCO: Bienvenue à bord, {PLAYER}{KUN}!\p"
 	.string "Ils m'ont nommé capitaine du MARINA,\n"
 	.string "à titre honorifique!\p"
@@ -52,17 +52,17 @@ SSTidalCorridor_Text_BrineyWelcomeAboard::
 	.string "Disons simplement que ça a réveillé\n"
 	.string "mon âme de marin!$"
 
-SSTidalCorridor_Text_Peeko::
+SSTidalCorridor_Text_Peeko:
 	.string "PIKO: Pihioo pihikooo...$"
 
-SSTidalCorridor_Text_Cabin1::
+SSTidalCorridor_Text_Cabin1:
 	.string "Cabine 1$"
 
-SSTidalCorridor_Text_Cabin2::
+SSTidalCorridor_Text_Cabin2:
 	.string "Cabine 2$"
 
-SSTidalCorridor_Text_Cabin3::
+SSTidalCorridor_Text_Cabin3:
 	.string "Cabine 3$"
 
-SSTidalCorridor_Text_Cabin4::
+SSTidalCorridor_Text_Cabin4:
 	.string "Cabine 4$"

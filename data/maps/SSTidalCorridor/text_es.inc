@@ -16,7 +16,7 @@ SSTidal_Text_MadeLandInLilycove::
 	.string "Hemos arribado a CIUDAD CALAGUA.\n"
 	.string "Gracias por navegar con nosotros.$"
 
-SSTidalCorridor_Text_CanRestInCabin2::
+SSTidalCorridor_Text_CanRestInCabin2:
 	.string "Creo que aún tardaremos algún tiempo\n"
 	.string "en llegar a puerto.\p"
 	.string "Puedes descansar en un camarote si\n"
@@ -24,22 +24,22 @@ SSTidalCorridor_Text_CanRestInCabin2::
 	.string "Tiene una cama blandita y cómoda.\n"
 	.string "¡Vas a dormir como un bebé!$"
 
-SSTidalCorridor_Text_WeveArrived::
+SSTidalCorridor_Text_WeveArrived:
 	.string "¡Hemos llegado a puerto!$"
 
-SSTidalCorridor_Text_VisitOtherCabins::
+SSTidalCorridor_Text_VisitOtherCabins:
 	.string "Visita otros camarotes, si quieres.\n"
 	.string "Sin duda habrá ENTRENADORES aburridos\l"
 	.string "del viaje que estarán deseando luchar.$"
 
-SSTidalCorridor_Text_EnjoyYourCruise::
+SSTidalCorridor_Text_EnjoyYourCruise:
 	.string "¡Disfruta del crucero!$"
 
-SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole::
+SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole:
 	.string "La línea del horizonte se pierde\n"
 	.string "en el infinito.$"
 
-SSTidalCorridor_Text_BrineyWelcomeAboard::
+SSTidalCorridor_Text_BrineyWelcomeAboard:
 	.string "SR. ARENQUE: ¡Hola, {PLAYER}{KUN}!\p"
 	.string "¡Me han hecho capitán honorario\n"
 	.string "del S.S. MAREA!\p"
@@ -49,17 +49,17 @@ SSTidalCorridor_Text_BrineyWelcomeAboard::
 	.string "se me despertó el bichito del mar.\n"
 	.string "¡Tengo alma de marinero!$"
 
-SSTidalCorridor_Text_Peeko::
+SSTidalCorridor_Text_Peeko:
 	.string "PEEKO: Piko, pikopikopiko...$"
 
-SSTidalCorridor_Text_Cabin1::
+SSTidalCorridor_Text_Cabin1:
 	.string "Camarote 1$"
 
-SSTidalCorridor_Text_Cabin2::
+SSTidalCorridor_Text_Cabin2:
 	.string "Camarote 2$"
 
-SSTidalCorridor_Text_Cabin3::
+SSTidalCorridor_Text_Cabin3:
 	.string "Camarote 3$"
 
-SSTidalCorridor_Text_Cabin4::
+SSTidalCorridor_Text_Cabin4:
 	.string "Camarote 4$"

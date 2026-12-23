@@ -1,15 +1,15 @@
-SSTidalCorridor_MapScripts:: @ 815FC94
+SSTidalCorridor_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SSTidalCorridor_OnFrame
 	.byte 0
 
-SSTidalCorridor_OnFrame:: @ 815FC9A
+SSTidalCorridor_OnFrame:
 	map_script_2 VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_SLATEPORT, SSTidalCorridor_EventScript_DepartSlateportForLilycove
 	map_script_2 VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_LILYCOVE, SSTidalCorridor_EventScript_DepartLilycoveForSlateport
 	map_script_2 VAR_SS_TIDAL_STATE, SS_TIDAL_EXIT_CURRENTS_RIGHT, SSTidalCorridor_EventScript_HalfwayToLilycove
 	map_script_2 VAR_SS_TIDAL_STATE, SS_TIDAL_EXIT_CURRENTS_LEFT, SSTidalCorridor_EventScript_ArrivedInSlateport
 	.2byte 0
 
-SSTidalCorridor_EventScript_DepartSlateportForLilycove:: @ 815FCBC
+SSTidalCorridor_EventScript_DepartSlateportForLilycove::
 	special SetSSTidalFlag
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT
 	lockall
@@ -18,7 +18,7 @@ SSTidalCorridor_EventScript_DepartSlateportForLilycove:: @ 815FCBC
 	releaseall
 	end
 
-SSTidalCorridor_EventScript_DepartLilycoveForSlateport:: @ 815FCD2
+SSTidalCorridor_EventScript_DepartLilycoveForSlateport::
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_LILYCOVE
 	lockall
 	playse SE_DING_DONG
@@ -26,26 +26,26 @@ SSTidalCorridor_EventScript_DepartLilycoveForSlateport:: @ 815FCD2
 	releaseall
 	end
 
-SSTidalRooms_EventScript_HalfwayToSlateport:: @ 815FCE5
+SSTidalRooms_EventScript_HalfwayToSlateport::
 	special SetSSTidalFlag
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT
 	playse SE_DING_DONG
 	msgbox SSTidal_Text_FastCurrentsHopeYouEnjoyVoyage, MSGBOX_DEFAULT
 	return
 
-SSTidalRooms_EventScript_ArrivedInLilycove:: @ 815FCF9
+SSTidalRooms_EventScript_ArrivedInLilycove::
 	special ResetSSTidalFlag
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_LILYCOVE
 	playse SE_DING_DONG
 	msgbox SSTidal_Text_MadeLandInLilycove, MSGBOX_DEFAULT
 	return
 
-SSTidalCorridor_EventScript_ReachedStepCount:: @ 815FD0D
+SSTidalCorridor_EventScript_ReachedStepCount::
 	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT, SSTidalCorridor_EventScript_HalfwayToLilycove
 	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT, SSTidalCorridor_EventScript_ArrivedInSlateport
 	end
 
-SSTidalCorridor_EventScript_HalfwayToLilycove:: @ 815FD24
+SSTidalCorridor_EventScript_HalfwayToLilycove::
 	special ResetSSTidalFlag
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_LILYCOVE
 	lockall
@@ -54,7 +54,7 @@ SSTidalCorridor_EventScript_HalfwayToLilycove:: @ 815FD24
 	releaseall
 	end
 
-SSTidalCorridor_EventScript_ArrivedInSlateport:: @ 815FD3A
+SSTidalCorridor_EventScript_ArrivedInSlateport::
 	special ResetSSTidalFlag
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_SLATEPORT
 	lockall
@@ -63,14 +63,14 @@ SSTidalCorridor_EventScript_ArrivedInSlateport:: @ 815FD3A
 	releaseall
 	end
 
-SSTidalRooms_EventScript_ArrivedInSlateport:: @ 815FD50
+SSTidalRooms_EventScript_ArrivedInSlateport::
 	special ResetSSTidalFlag
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_SLATEPORT
 	playse SE_DING_DONG
 	msgbox SSTidal_Text_MadeLandInSlateport, MSGBOX_DEFAULT
 	return
 
-SSTidalRooms_EventScript_ProgessCruiseAfterBed:: @ 815FD64
+SSTidalRooms_EventScript_ProgessCruiseAfterBed::
 	switch VAR_SS_TIDAL_STATE
 	case SS_TIDAL_DEPART_SLATEPORT, SSTidalRooms_EventScript_ArrivedInLilycove
 	case SS_TIDAL_HALFWAY_LILYCOVE, SSTidalRooms_EventScript_ArrivedInLilycove
@@ -78,11 +78,11 @@ SSTidalRooms_EventScript_ProgessCruiseAfterBed:: @ 815FD64
 	case SS_TIDAL_HALFWAY_SLATEPORT, SSTidalRooms_EventScript_ArrivedInSlateport
 	return
 
-SSTidalCorridor_EventScript_Briney:: @ 815FD96
+SSTidalCorridor_EventScript_Briney::
 	msgbox SSTidalCorridor_Text_BrineyWelcomeAboard, MSGBOX_NPC
 	end
 
-SSTidalCorridor_EventScript_Peeko:: @ 815FD9F
+SSTidalCorridor_EventScript_Peeko::
 	lock
 	faceplayer
 	waitse
@@ -92,23 +92,23 @@ SSTidalCorridor_EventScript_Peeko:: @ 815FD9F
 	release
 	end
 
-SSTidalCorridor_EventScript_Cabin1Sign:: @ 815FDB2
+SSTidalCorridor_EventScript_Cabin1Sign::
 	msgbox SSTidalCorridor_Text_Cabin1, MSGBOX_SIGN
 	end
 
-SSTidalCorridor_EventScript_Cabin2Sign:: @ 815FDBB
+SSTidalCorridor_EventScript_Cabin2Sign::
 	msgbox SSTidalCorridor_Text_Cabin2, MSGBOX_SIGN
 	end
 
-SSTidalCorridor_EventScript_Cabin3Sign:: @ 815FDC4
+SSTidalCorridor_EventScript_Cabin3Sign::
 	msgbox SSTidalCorridor_Text_Cabin3, MSGBOX_SIGN
 	end
 
-SSTidalCorridor_EventScript_Cabin4Sign:: @ 815FDCD
+SSTidalCorridor_EventScript_Cabin4Sign::
 	msgbox SSTidalCorridor_Text_Cabin4, MSGBOX_SIGN
 	end
 
-SSTidalCorridor_EventScript_ExitSailor:: @ 815FDD6
+SSTidalCorridor_EventScript_ExitSailor::
 	lock
 	faceplayer
 	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_LAND_LILYCOVE, SSTidalCorridor_EventScript_ExitLilycove
@@ -117,7 +117,7 @@ SSTidalCorridor_EventScript_ExitSailor:: @ 815FDD6
 	release
 	end
 
-SSTidalCorridor_EventScript_ExitLilycove:: @ 815FDF8
+SSTidalCorridor_EventScript_ExitLilycove::
 	setrespawn HEAL_LOCATION_LILYCOVE_CITY
 	msgbox SSTidalCorridor_Text_WeveArrived, MSGBOX_DEFAULT
 	call_if_set FLAG_RECEIVED_TM_SNATCH, SSTidalCorridor_EventScript_HideSnatchGiver
@@ -126,7 +126,7 @@ SSTidalCorridor_EventScript_ExitLilycove:: @ 815FDF8
 	release
 	end
 
-SSTidalCorridor_EventScript_ExitSlateport:: @ 815FE17
+SSTidalCorridor_EventScript_ExitSlateport::
 	setrespawn HEAL_LOCATION_SLATEPORT_CITY
 	msgbox SSTidalCorridor_Text_WeveArrived, MSGBOX_DEFAULT
 	call_if_set FLAG_RECEIVED_TM_SNATCH, SSTidalCorridor_EventScript_HideSnatchGiver
@@ -135,11 +135,11 @@ SSTidalCorridor_EventScript_ExitSlateport:: @ 815FE17
 	release
 	end
 
-SSTidalCorridor_EventScript_HideSnatchGiver:: @ 815FE36
+SSTidalCorridor_EventScript_HideSnatchGiver::
 	setflag FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER
 	return
 
-SSTidalCorridor_EventScript_Porthole:: @ 815FE3A
+SSTidalCorridor_EventScript_Porthole::
 	lockall
 	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_DEPART_SLATEPORT, SSTidalCorridor_EventScript_LookThroughPorthole
 	goto_if_eq VAR_SS_TIDAL_STATE, SS_TIDAL_HALFWAY_SLATEPORT, SSTidalCorridor_EventScript_LookThroughPorthole
@@ -147,11 +147,11 @@ SSTidalCorridor_EventScript_Porthole:: @ 815FE3A
 	releaseall
 	end
 
-SSTidalCorridor_EventScript_LookThroughPorthole:: @ 815FE5B
+SSTidalCorridor_EventScript_LookThroughPorthole::
 	special LookThroughPorthole
 	end
 
-SSTidalCorridor_EventScript_Sailor:: @ 815FE60
+SSTidalCorridor_EventScript_Sailor::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_SS_TIDAL_TRAINERS, SSTidalCorridor_EventScript_EnjoyYourCruise
@@ -160,12 +160,12 @@ SSTidalCorridor_EventScript_Sailor:: @ 815FE60
 	release
 	end
 
-SSTidalCorridor_EventScript_EnjoyYourCruise:: @ 815FE7A
+SSTidalCorridor_EventScript_EnjoyYourCruise::
 	msgbox SSTidalCorridor_Text_EnjoyYourCruise, MSGBOX_DEFAULT
 	release
 	end
 
-SSTidalCorridor_EventScript_CheckIfTrainersDefeated:: @ 815FE84
+SSTidalCorridor_EventScript_CheckIfTrainersDefeated::
 	goto_if_not_defeated TRAINER_PHILLIP, SSTidalCorridor_EventScript_TrainerNotDefeated
 	goto_if_not_defeated TRAINER_LEONARD, SSTidalCorridor_EventScript_TrainerNotDefeated
 	goto_if_not_defeated TRAINER_COLTON, SSTidalCorridor_EventScript_TrainerNotDefeated
@@ -178,5 +178,5 @@ SSTidalCorridor_EventScript_CheckIfTrainersDefeated:: @ 815FE84
 	goto SSTidalCorridor_EventScript_EnjoyYourCruise
 	return
 
-SSTidalCorridor_EventScript_TrainerNotDefeated:: @ 815FED5
+SSTidalCorridor_EventScript_TrainerNotDefeated::
 	return
