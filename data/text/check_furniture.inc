@@ -1,27 +1,27 @@
-Text_PictureBookShelf: @ 81C6A69
+Text_PictureBookShelf:
 	.string "There's a set of POKéMON picture books.$"
 
-Text_BookShelf: @ 81C6A91
+Text_BookShelf:
 	.string "It's filled with all sorts of books.$"
 
-Text_PokemonCenterBookShelf: @ 81C6AB6
+Text_PokemonCenterBookShelf:
 	.string "POKéMON magazines!\n"
 	.string "POKéMON PAL...\p"
 	.string "POKéMON HANDBOOK...\n"
 	.string "ADORABLE POKéMON...$"
 
-Text_Vase: @ 81C6B00
+Text_Vase:
 	.string "This vase looks expensive...\n"
 	.string "Peered inside...\p"
 	.string "But, it was empty.$"
 
-Text_EmptyTrashCan: @ 81C6B41
+Text_EmptyTrashCan:
 	.string "It's empty.$"
 
-Text_ShopShelf: @ 81C6B4D
+Text_ShopShelf:
 	.string "The shelves brim with all sorts of\n"
 	.string "POKéMON merchandise.$"
 
-Text_Blueprint: @ 81C6B85
+Text_Blueprint:
 	.string "A blueprint of some sort?\n"
 	.string "It's too complicated!$"
