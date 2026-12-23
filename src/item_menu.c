@@ -593,7 +593,9 @@ void ClearBag(void)
     u16 i;
 
     for (i = 0; i < POCKETS_COUNT; i++)
+    {
         ClearItemSlots(gBagPockets[i].itemSlots, gBagPockets[i].capacity);
+    }
     ResetBagScrollPositions();
 }
 
@@ -802,16 +804,13 @@ static void ChangePocket(u16 *tileMapBuffer, s8 delta)
 
 static void SwapItemSlots(struct ItemSlot *firstSlot, struct ItemSlot *secondSlot)
 {
-    struct ItemSlot temp = *firstSlot;
-
-    *firstSlot = *secondSlot;
-    *secondSlot = temp;
+    struct ItemSlot temp;
+    SWAP(*firstSlot, *secondSlot, temp);
 }
 
 static void CompactItemsInBagPocket(struct BagPocket bagPocket)
 {
-    u16 i;
-    u16 j;
+    u16 i, j;
 
     for (i = 0; i < bagPocket.capacity - 1; i++)
     {
@@ -825,8 +824,7 @@ static void CompactItemsInBagPocket(struct BagPocket bagPocket)
 
 static void SortBerriesOrTMHMs(struct BagPocket bagPocket)
 {
-    u16 i;
-    u16 j;
+    u16 i, j;
 
     for (i = 0; i < bagPocket.capacity; i++)
     {
