@@ -310,6 +310,7 @@ extern const u8 sCaughtBall_Gfx[];
 #endif
 
 #include "data/pokemon/pokedex_orders.h"
+
 static const struct OamData sOamData_ScrollBar =
 {
     .y = DISPLAY_HEIGHT,
@@ -326,6 +327,7 @@ static const struct OamData sOamData_ScrollBar =
     .paletteNum = 0,
     .affineParam = 0
 };
+
 static const struct OamData sOamData_ScrollArrow =
 {
     .y = DISPLAY_HEIGHT,
@@ -342,6 +344,7 @@ static const struct OamData sOamData_ScrollArrow =
     .paletteNum = 0,
     .affineParam = 0
 };
+
 static const struct OamData sOamData_InterfaceText =
 {
     .y = DISPLAY_HEIGHT,
@@ -358,6 +361,7 @@ static const struct OamData sOamData_InterfaceText =
     .paletteNum = 0,
     .affineParam = 0,
 };
+
 static const struct OamData sOamData_RotatingPokeBall =
 {
     .y = DISPLAY_HEIGHT,
@@ -374,6 +378,7 @@ static const struct OamData sOamData_RotatingPokeBall =
     .paletteNum = 0,
     .affineParam = 0
 };
+
 static const struct OamData sOamData_SeenOwnText =
 {
     .y = DISPLAY_HEIGHT,
@@ -390,6 +395,7 @@ static const struct OamData sOamData_SeenOwnText =
     .paletteNum = 0,
     .affineParam = 0
 };
+
 static const struct OamData sOamData_Dex8x16 =
 {
     .y = DISPLAY_HEIGHT,
@@ -406,118 +412,142 @@ static const struct OamData sOamData_Dex8x16 =
     .paletteNum = 0,
     .affineParam = 0
 };
+
 static const union AnimCmd sSpriteAnim_ScrollBar[] =
 {
     ANIMCMD_FRAME(3, 30),
     ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_ScrollArrow[] =
 {
     ANIMCMD_FRAME(1, 30),
     ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_RotatingPokeBall[] =
 {
     ANIMCMD_FRAME(16, 30),
     ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_StartButton[] =
 {
     ANIMCMD_FRAME(32, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SearchText[] =
 {
     ANIMCMD_FRAME(64, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SelectButton[] =
 {
     ANIMCMD_FRAME(96, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_MenuText[] =
 {
     ANIMCMD_FRAME(128, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenText[] =
 {
     ANIMCMD_FRAME(160, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_OwnText[] =
 {
     ANIMCMD_FRAME(192, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit0[] =
 {
     ANIMCMD_FRAME(224, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit1[] =
 {
     ANIMCMD_FRAME(226, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit2[] =
 {
     ANIMCMD_FRAME(228, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit3[] =
 {
     ANIMCMD_FRAME(230, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit4[] =
 {
     ANIMCMD_FRAME(232, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit5[] =
 {
     ANIMCMD_FRAME(234, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit6[] =
 {
     ANIMCMD_FRAME(236, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit7[] =
 {
     ANIMCMD_FRAME(238, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit8[] =
 {
     ANIMCMD_FRAME(240, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_SeenOwnDigit9[] =
 {
     ANIMCMD_FRAME(242, 30),
-    ANIMCMD_END,
+    ANIMCMD_END
 };
+
 static const union AnimCmd sSpriteAnim_DexListStartMenuCursor[] =
 {
     ANIMCMD_FRAME(4, 30),
     ANIMCMD_END
 };
+
 static const union AnimCmd *const sSpriteAnimTable_ScrollBar[] =
 {
     sSpriteAnim_ScrollBar
 };
+
 static const union AnimCmd *const sSpriteAnimTable_ScrollArrow[] =
 {
     sSpriteAnim_ScrollArrow
 };
+
 static const union AnimCmd *const sSpriteAnimTable_RotatingPokeBall[] =
 {
     sSpriteAnim_RotatingPokeBall
 };
+
 static const union AnimCmd *const sSpriteAnimTable_InterfaceText[] =
 {
     sSpriteAnim_StartButton,
@@ -525,11 +555,13 @@ static const union AnimCmd *const sSpriteAnimTable_InterfaceText[] =
     sSpriteAnim_SelectButton,
     sSpriteAnim_MenuText
 };
+
 static const union AnimCmd *const sSpriteAnimTable_SeenOwnText[] =
 {
     sSpriteAnim_SeenText,
     sSpriteAnim_OwnText
 };
+
 static const union AnimCmd *const sSpriteAnimTable_SeenOwnNumber[] =
 {
     sSpriteAnim_SeenOwnDigit0,
@@ -543,6 +575,7 @@ static const union AnimCmd *const sSpriteAnimTable_SeenOwnNumber[] =
     sSpriteAnim_SeenOwnDigit8,
     sSpriteAnim_SeenOwnDigit9,
 };
+
 static const union AnimCmd *const sSpriteAnimTable_DexListStartMenuCursor[] =
 {
     sSpriteAnim_DexListStartMenuCursor
@@ -559,6 +592,7 @@ static const struct SpriteTemplate sScrollBarSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_Scrollbar,
 };
+
 static const struct SpriteTemplate sScrollArrowSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -569,6 +603,7 @@ static const struct SpriteTemplate sScrollArrowSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ScrollArrow,
 };
+
 static const struct SpriteTemplate sInterfaceTextSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -579,6 +614,7 @@ static const struct SpriteTemplate sInterfaceTextSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_DexListInterfaceText,
 };
+
 static const struct SpriteTemplate sRotatingPokeBallSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -589,6 +625,7 @@ static const struct SpriteTemplate sRotatingPokeBallSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_RotatingPokeBall,
 };
+
 static const struct SpriteTemplate sSeenOwnTextSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -599,6 +636,7 @@ static const struct SpriteTemplate sSeenOwnTextSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_SeenOwnInfo,
 };
+
 static const struct SpriteTemplate sDexSeenOwnNumberSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -609,6 +647,7 @@ static const struct SpriteTemplate sDexSeenOwnNumberSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_SeenOwnInfo,
 };
+
 static const struct SpriteTemplate sDexListStartMenuCursorSpriteTemplate =
 {
     .tileTag = TAG_DEX_INTERFACE,
@@ -619,11 +658,13 @@ static const struct SpriteTemplate sDexListStartMenuCursorSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_DexListStartMenuCursor,
 };
+
 static const struct CompressedSpriteSheet sInterfaceSpriteSheet[] =
 {
     {gPokedexInterface_Gfx, 0x1F00, TAG_DEX_INTERFACE},
     {NULL, 0, 0},
 };
+
 static const struct SpritePalette sInterfaceSpritePalette[] =
 {
     {gPokedexBgHoenn_Pal, TAG_DEX_INTERFACE},
@@ -634,7 +675,9 @@ static const struct SpritePalette sInterfaceSpritePalette[] =
 static const u8 sScrollMonIncrements[] = {2, 4, 8, 16, 32};
 static const u8 sScrollTimers[] = {16, 8, 4, 2, 1};
 const u8 gEmptySpacce_83A05F6[] = {0, 0};  // Padding, maybe?
+
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
+
 #if GERMAN
 #include "data/pokemon/german/pokedex_text.h"
 #elif ITALIAN
@@ -647,7 +690,9 @@ ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 #include "data/pokemon/pokedex_text.h"
 #endif
 #include "data/pokemon/pokedex_entries.h"
+
 static const u16 sSizeScreenSilhouette_Pal[PLTT_SIZE_4BPP / sizeof(u16)] = {0};
+
 #include "data/pokemon_graphics/footprint_table.h"
 static const u8 sText_ClearTo0[] = _("{CLEAR_TO 0}");
 const u8 gMonFootprint_UnusedQuestionMark[] = INCGFX_U8("graphics/pokemon/question_mark/footprint.png", ".1bpp");
@@ -779,7 +824,7 @@ static const struct SpriteTemplate sMonOrTrainerPicSpriteTemplate =
 // First character in range followed by number of characters in range for upper and lowercase
 static const u8 sLetterSearchRanges[][4] =
 {
-    {0, 0, 0, 0}, // Name not specified
+    {0, 0, 0, 0}, // Name not specified, shouldn't be reached
     [NAME_ABC] = {CHAR_A, 3, CHAR_a, 3},
     [NAME_DEF] = {CHAR_D, 3, CHAR_d, 3},
     [NAME_GHI] = {CHAR_G, 3, CHAR_g, 3},
@@ -792,12 +837,12 @@ static const u8 sLetterSearchRanges[][4] =
 };
 
 #define LETTER_IN_RANGE_UPPER(letter, range) \
-    ((letter) >= sLetterSearchRanges[range][0] \
-  && (letter) < sLetterSearchRanges[range][0] + sLetterSearchRanges[range][1])
+    ((letter) >= sLetterSearchRanges[range][0]                                  \
+  && (letter) < sLetterSearchRanges[range][0] + sLetterSearchRanges[range][1])  \
 
 #define LETTER_IN_RANGE_LOWER(letter, range) \
-    ((letter) >= sLetterSearchRanges[range][2] \
-  && (letter) < sLetterSearchRanges[range][2] + sLetterSearchRanges[range][3])
+    ((letter) >= sLetterSearchRanges[range][2]                                  \
+  && (letter) < sLetterSearchRanges[range][2] + sLetterSearchRanges[range][3])  \
 
 static const struct SearchMenuTopBarItem sSearchMenuTopBarItems[SEARCH_TOPBAR_COUNT] =
 {
@@ -823,6 +868,7 @@ static const struct SearchMenuTopBarItem sSearchMenuTopBarItems[SEARCH_TOPBAR_CO
         .highlightWidth = 5,
     },
 };
+
 static const struct SearchMenuItem sSearchMenuItems[SEARCH_COUNT] =
 {
     [SEARCH_NAME] =
@@ -1110,12 +1156,14 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
         0xFF
     },
 };
+
 static const struct SearchOptionText sDexModeOptions[] =
 {
     [DEX_MODE_HOENN]    = {gText_DexHoennDescription, gText_DexHoennTitle},
     [DEX_MODE_NATIONAL] = {gText_DexNatDescription,   gText_DexNatTitle},
     {NULL, NULL},
 };
+
 static const struct SearchOptionText sDexOrderOptions[] =
 {
     [ORDER_NUMERICAL]    = {gText_DexSortNumericalDescription, gText_DexSortNumericalTitle},
@@ -1126,6 +1174,7 @@ static const struct SearchOptionText sDexOrderOptions[] =
     [ORDER_SMALLEST]     = {gText_DexSortSmallestDescription,  gText_DexSortSmallestTitle},
     {NULL, NULL},
 };
+
 static const struct SearchOptionText sDexSearchNameOptions[] =
 {
     {gText_DexEmptyString, gText_DexSearchDontSpecify},
@@ -1140,6 +1189,7 @@ static const struct SearchOptionText sDexSearchNameOptions[] =
     [NAME_YZ]  = {gText_DexEmptyString, gText_DexSearchAlphaYZ},
     {NULL, NULL},
 };
+
 static const struct SearchOptionText sDexSearchColorOptions[] =
 {
     {gText_DexEmptyString, gText_DexSearchDontSpecify},
@@ -1155,6 +1205,7 @@ static const struct SearchOptionText sDexSearchColorOptions[] =
     [BODY_COLOR_PINK + 1]   = {gText_DexEmptyString, gText_DexSearchColorPink},
     {NULL, NULL},
 };
+
 static const struct SearchOptionText sDexSearchTypeOptions[NUMBER_OF_MON_TYPES + 1] = // + 2 for "None" and terminator, - 1 for Mystery
 {
     {gText_DexEmptyString, gText_DexSearchTypeNone},
@@ -1177,6 +1228,7 @@ static const struct SearchOptionText sDexSearchTypeOptions[NUMBER_OF_MON_TYPES +
     {gText_DexEmptyString, gTypeNames[TYPE_DARK]},
     {NULL, NULL},
 };
+
 static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NATIONAL};
 static const u8 sOrderOptions[] =
 {
@@ -1187,6 +1239,7 @@ static const u8 sOrderOptions[] =
     ORDER_TALLEST,
     ORDER_SMALLEST,
 };
+
 static const u8 sDexSearchTypeIds[NUMBER_OF_MON_TYPES] =
 {
     TYPE_NONE,

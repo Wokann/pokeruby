@@ -26,6 +26,7 @@ const u16 gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_OLD_UNOWN_X,
     NATIONAL_DEX_OLD_UNOWN_Y,
     NATIONAL_DEX_OLD_UNOWN_Z,
+    // Actual Pokémon start here.
     NATIONAL_DEX_EKANS,
     NATIONAL_DEX_ABRA,
     NATIONAL_DEX_ABSOL,
@@ -441,6 +442,7 @@ const u16 gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_OLD_UNOWN_X,
     NATIONAL_DEX_OLD_UNOWN_Y,
     NATIONAL_DEX_OLD_UNOWN_Z,
+    // Actual Pokémon start here.
     NATIONAL_DEX_ABRA,
     NATIONAL_DEX_ABSOL,
     NATIONAL_DEX_AERODACTYL,
@@ -829,7 +831,8 @@ const u16 gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_ZUBAT,
 };
 #elif GERMAN
-const u16 gPokedexOrder_Alphabetical[] = {
+const u16 gPokedexOrder_Alphabetical[] =
+{
     NATIONAL_DEX_OLD_UNOWN_B,
     NATIONAL_DEX_OLD_UNOWN_C,
     NATIONAL_DEX_OLD_UNOWN_D,
@@ -855,6 +858,7 @@ const u16 gPokedexOrder_Alphabetical[] = {
     NATIONAL_DEX_OLD_UNOWN_X,
     NATIONAL_DEX_OLD_UNOWN_Y,
     NATIONAL_DEX_OLD_UNOWN_Z,
+    // Actual Pokémon start here.
     NATIONAL_DEX_HUNTAIL, // Aalabyss
     NATIONAL_DEX_ABRA, // Abra
     NATIONAL_DEX_ABSOL, // Absol
@@ -1633,6 +1637,7 @@ const u16 gPokedexOrder_Weight[] =
     NATIONAL_DEX_METAGROSS,
     NATIONAL_DEX_GROUDON,
 };
+
 const u16 gPokedexOrder_Height[] =
 {
     NATIONAL_DEX_DIGLETT,
