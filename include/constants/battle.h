@@ -88,10 +88,11 @@ enum BattlerId
 #define B_OUTCOME_LOST                 2
 #define B_OUTCOME_DREW                 3
 #define B_OUTCOME_RAN                  4
-#define B_OUTCOME_PLAYER_TELEPORTED    5
+#define B_OUTCOME_PLAYER_TELEPORTED    5 // Teleport by either side or a forced end to a wild battle.
 #define B_OUTCOME_MON_FLED             6
 #define B_OUTCOME_CAUGHT               7
 #define B_OUTCOME_NO_SAFARI_BALLS      8
+// Unlike Emerald, gEndTurnFuncsTable has no entries for outcomes 9 and 10.
 #define B_OUTCOME_FORFEITED            9
 #define B_OUTCOME_MON_TELEPORTED       10
 #define B_OUTCOME_LINK_BATTLE_RAN      (1 << 7) // 128
