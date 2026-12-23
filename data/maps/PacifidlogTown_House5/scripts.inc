@@ -1,7 +1,7 @@
-PacifidlogTown_House5_MapScripts:: @ 8154393
+PacifidlogTown_House5_MapScripts::
 	.byte 0
 
-PacifidlogTown_House5_EventScript_MirageIslandWatcher:: @ 8154394
+PacifidlogTown_House5_EventScript_MirageIslandWatcher::
 	lock
 	faceplayer
 	specialvar VAR_RESULT, IsMirageIslandPresent
@@ -10,11 +10,11 @@ PacifidlogTown_House5_EventScript_MirageIslandWatcher:: @ 8154394
 	release
 	end
 
-PacifidlogTown_House5_EventScript_MirageIslandPresent:: @ 81543B0
+PacifidlogTown_House5_EventScript_MirageIslandPresent::
 	msgbox PacifidlogTown_House5_Text_CanSeeMirageIslandToday, MSGBOX_DEFAULT
 	release
 	end
 
-PacifidlogTown_House5_EventScript_Gentleman:: @ 81543BA
+PacifidlogTown_House5_EventScript_Gentleman::
 	msgbox PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather, MSGBOX_NPC
 	end

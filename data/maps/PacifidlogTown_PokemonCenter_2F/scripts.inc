@@ -1,17 +1,18 @@
-PacifidlogTown_PokemonCenter_2F_MapScripts:: @ 8154132
+PacifidlogTown_PokemonCenter_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, CableClub_OnFrame
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, CableClub_OnWarp
 	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad
 	.byte 0
 
-PacifidlogTown_PokemonCenter_2F_EventScript_ColosseumLocal: @ 8154142
+PacifidlogTown_PokemonCenter_2F_EventScript_ColosseumLocal:
 	call CableClub_EventScript_Colosseum
 	end
 
-PacifidlogTown_PokemonCenter_2F_EventScript_TradeCenterLocal: @ 8154148
+PacifidlogTown_PokemonCenter_2F_EventScript_TradeCenterLocal:
 	call CableClub_EventScript_TradeCenter
 	end
 
-PacifidlogTown_PokemonCenter_2F_EventScript_RecordCorner:: @ 815414E
+PacifidlogTown_PokemonCenter_2F_EventScript_RecordCorner::
 	call CableClub_EventScript_RecordCorner
 	end
+

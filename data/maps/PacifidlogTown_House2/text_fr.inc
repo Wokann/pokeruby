@@ -1,4 +1,4 @@
-PacifidlogTown_House2_Text_ChairmansYoungerBrotherOnVacation::
+PacifidlogTown_House2_Text_ChairmansYoungerBrotherOnVacation:
 	.string "Hum-hum!\p"
 	.string "Je suis la personne la plus influente\n"
 	.string "du FAN CLUB POKéMON. Je suis\l"
@@ -6,49 +6,49 @@ PacifidlogTown_House2_Text_ChairmansYoungerBrotherOnVacation::
 	.string "Je suis ici en vacances, avec mon\n"
 	.string "POKéMON, bien entendu.$"
 
-PacifidlogTown_House2_Text_AhYourPokemon::
+PacifidlogTown_House2_Text_AhYourPokemon:
 	.string "Ah!\n"
 	.string "Ton POKéMON...$"
 
-PacifidlogTown_House2_Text_AdoringPokemonTakeThis::
+PacifidlogTown_House2_Text_AdoringPokemonTakeThis:
 	.string "Il t'aime énormément, pas de doute.\p"
 	.string "Un POKéMON aussi adorable et adoré\n"
 	.string "mérite bien une CT comme ça, non?$"
 
-PacifidlogTown_House2_Text_PutInSomeMoreEffort::
+PacifidlogTown_House2_Text_PutInSomeMoreEffort:
 	.string "Hmm... Ce n'est pas mal, mais ce n'est\n"
 	.string "pas génial non plus.\p"
 	.string "Toi, en tant que DRESSEUR, tu dois faire\n"
 	.string "plus d'efforts.$"
 
-PacifidlogTown_House2_Text_ViciousPokemonTakeThis::
+PacifidlogTown_House2_Text_ViciousPokemonTakeThis:
 	.string "Il a un regard mauvais.\p"
 	.string "Un POKéMON aussi effrayant mérite\n"
 	.string "une CT comme ça.$"
 
-PacifidlogTown_House2_Text_ExplainReturnFrustration::
+PacifidlogTown_House2_Text_ExplainReturnFrustration:
 	.string "Lorsqu'un POKéMON t'aime beaucoup,\n"
 	.string "la puissance de RETOUR est augmentée.\p"
 	.string "S'il ne t'aime pas, la puissance de\n"
 	.string "FRUSTRATION est augmentée.$"
 
-PacifidlogTown_House2_Text_GetGoodTMInXDays::
+PacifidlogTown_House2_Text_GetGoodTMInXDays:
 	.string "Ah, oui. Dans environ {STR_VAR_1} jours, je\n"
 	.string "devrais recevoir une ou deux bonnes CT.\p"
 	.string "Reviens me voir à ce moment-là.\n"
 	.string "Je te donnerai une CT qui correspond\l"
 	.string "à ton POKéMON.$"
 
-PacifidlogTown_House2_Text_Rurii::
+PacifidlogTown_House2_Text_Rurii:
 	.string "AZURILL: Uriii.$"
 
-PacifidlogTown_House2_Text_VeryFriendlyWithTrainer::
+PacifidlogTown_House2_Text_VeryFriendlyWithTrainer:
 	.string "Il a l'air d'être très ami avec le\n"
 	.string "DRESSEUR.$"
 
-PacifidlogTown_House2_Text_Rururi::
+PacifidlogTown_House2_Text_Rururi:
 	.string "AZURILL: Uuuurill!$"
 
-PacifidlogTown_House2_Text_DoesntLikeTrainerVeryMuch::
+PacifidlogTown_House2_Text_DoesntLikeTrainerVeryMuch:
 	.string "Il n'a pas l'air d'aimer beaucoup le\n"
 	.string "DRESSEUR.$"

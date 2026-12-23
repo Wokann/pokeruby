@@ -1,4 +1,4 @@
-PacifidlogTown_House3_Text_WillingToTradeIt::
+PacifidlogTown_House3_Text_WillingToTradeIt:
 	.string "Bonjour, DRESSEUR. Voudrais-tu\n"
 	.string "échanger des POKéMON avec moi?\p"
 	.string "Ici, à PACIFIVILLE, je ne peux\n"
@@ -20,7 +20,7 @@ PacifidlogTown_House3_Text_NowWereFriends::
 	.string "Puisque nous avons fait un échange,\n"
 	.string "nous sommes amis, non?$"
 
-PacifidlogTown_House3_Text_IsThatAPokedex::
+PacifidlogTown_House3_Text_IsThatAPokedex:
 	.string "C'est un POKéDEX?\p"
 	.string "Tu as rencontré beaucoup de POKéMON\n"
 	.string "différents?\p"

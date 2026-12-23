@@ -1,7 +1,7 @@
-PacifidlogTown_House3_MapScripts:: @ 815429D
+PacifidlogTown_House3_MapScripts::
 	.byte 0
 
-PacifidlogTown_House3_EventScript_Trader:: @ 815429E
+PacifidlogTown_House3_EventScript_Trader::
 	lock
 	faceplayer
 	goto_if_set FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED, PacifidlogTown_House3_EventScript_TradeCompleted
@@ -28,22 +28,22 @@ PacifidlogTown_House3_EventScript_Trader:: @ 815429E
 	release
 	end
 
-PacifidlogTown_House3_EventScript_DeclineTrade:: @ 8154320
+PacifidlogTown_House3_EventScript_DeclineTrade::
 	msgbox PacifidlogTown_House3_Text_ImDisappointed, MSGBOX_DEFAULT
 	release
 	end
 
-PacifidlogTown_House3_EventScript_NotRequestedMon:: @ 815432A
+PacifidlogTown_House3_EventScript_NotRequestedMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox PacifidlogTown_House3_Text_ThatsNoMon, MSGBOX_DEFAULT
 	release
 	end
 
-PacifidlogTown_House3_EventScript_TradeCompleted:: @ 8154338
+PacifidlogTown_House3_EventScript_TradeCompleted::
 	msgbox PacifidlogTown_House3_Text_NowWereFriends, MSGBOX_DEFAULT
 	release
 	end
 
-PacifidlogTown_House3_EventScript_Girl:: @ 8154342
+PacifidlogTown_House3_EventScript_Girl::
 	msgbox PacifidlogTown_House3_Text_IsThatAPokedex, MSGBOX_NPC
 	end

@@ -1,28 +1,28 @@
-PacifidlogTown_MapScripts:: @ 814E8EE
+PacifidlogTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PacifidlogTown_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, PacifidlogTown_OnResume
 	.byte 0
 
-PacifidlogTown_OnTransition:: @ 814E8F9
+PacifidlogTown_OnTransition:
 	setflag FLAG_VISITED_PACIFIDLOG_TOWN
 	end
 
-PacifidlogTown_OnResume:: @ 814E8FD
+PacifidlogTown_OnResume:
 	setstepcallback STEP_CB_PACIFIDLOG_BRIDGE
 	end
 
-PacifidlogTown_EventScript_NinjaBoy:: @ 814E900
+PacifidlogTown_EventScript_NinjaBoy::
 	msgbox PacifidlogTown_Text_NeatHousesOnWater, MSGBOX_NPC
 	end
 
-PacifidlogTown_EventScript_Girl:: @ 814E909
+PacifidlogTown_EventScript_Girl::
 	msgbox PacifidlogTown_Text_FastRunningCurrent, MSGBOX_NPC
 	end
 
-PacifidlogTown_EventScript_Fisherman:: @ 814E912
+PacifidlogTown_EventScript_Fisherman::
 	msgbox PacifidlogTown_Text_FishAndDiveLifestyle, MSGBOX_NPC
 	end
 
-PacifidlogTown_EventScript_TownSign:: @ 814E91B
+PacifidlogTown_EventScript_TownSign::
 	msgbox PacifidlogTown_Text_TownSign, MSGBOX_SIGN
 	end

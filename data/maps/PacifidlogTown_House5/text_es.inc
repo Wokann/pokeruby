@@ -1,11 +1,11 @@
-PacifidlogTown_House5_Text_CantSeeMirageIslandToday::
+PacifidlogTown_House5_Text_CantSeeMirageIslandToday:
 	.string "Hoy no se ve la ISLA ESPEJISMO...$"
 
-PacifidlogTown_House5_Text_CanSeeMirageIslandToday::
+PacifidlogTown_House5_Text_CanSeeMirageIslandToday:
 	.string "¡Ay, ay, ay! ¡Sí, la veo!\n"
 	.string "¡Hoy sí que veo la ISLA ESPEJISMO!$"
 
-PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather::
+PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather:
 	.string "La ISLA ESPEJISMO...\p"
 	.string "es visible o invisible dependiendo de\n"
 	.string "las condiciones meteorológicas que\l"
