@@ -534,32 +534,32 @@ static void Task_ShowPreliminaryResults(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
-        case 0:
-            if (eContestResults.pointsFlashing == FALSE)
-            {
-                UpdateContestResultBars(FALSE, gTasks[taskId].tCounter++);
-                if (eContestResults.numBarsUpdating == 0)
-                {
-                    gTasks[taskId].tState = 2;
-                }
-                else
-                {
-                    gTasks[taskId].tState++;
-                }
-            }
-            break;
-        case 1:
+    case 0:
+        if (eContestResults.pointsFlashing == FALSE)
+        {
+            UpdateContestResultBars(FALSE, gTasks[taskId].tCounter++);
             if (eContestResults.numBarsUpdating == 0)
             {
-                gTasks[taskId].tState = 0;
+                gTasks[taskId].tState = 2;
             }
-            break;
-        case 2:
-            StartTextBoxSlideOut(0x440);
+            else
+            {
+                gTasks[taskId].tState++;
+            }
+        }
+        break;
+    case 1:
+        if (eContestResults.numBarsUpdating == 0)
+        {
             gTasks[taskId].tState = 0;
-            gTasks[taskId].tCounter = 0;
-            gTasks[taskId].func = Task_AnnounceRound2Results;
-            break;
+        }
+        break;
+    case 2:
+        StartTextBoxSlideOut(0x440);
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].tCounter = 0;
+        gTasks[taskId].func = Task_AnnounceRound2Results;
+        break;
     }
 }
 
@@ -584,31 +584,31 @@ static void Task_ShowRound2Results(u8 taskId)
 {
     switch (gTasks[taskId].tState)
     {
-        case 0:
-            if (eContestResults.pointsFlashing == FALSE)
-            {
-                UpdateContestResultBars(TRUE, gTasks[taskId].tCounter++);
-                if (eContestResults.numBarsUpdating == 0)
-                {
-                    gTasks[taskId].tState = 2;
-                }
-                else
-                {
-                    gTasks[taskId].tState++;
-                }
-            }
-            break;
-        case 1:
+    case 0:
+        if (eContestResults.pointsFlashing == FALSE)
+        {
+            UpdateContestResultBars(TRUE, gTasks[taskId].tCounter++);
             if (eContestResults.numBarsUpdating == 0)
             {
-                gTasks[taskId].tState = 0;
+                gTasks[taskId].tState = 2;
             }
-            break;
-        case 2:
-            StartTextBoxSlideOut(0x440);
+            else
+            {
+                gTasks[taskId].tState++;
+            }
+        }
+        break;
+    case 1:
+        if (eContestResults.numBarsUpdating == 0)
+        {
             gTasks[taskId].tState = 0;
-            gTasks[taskId].func = Task_AnnounceWinner;
-            break;
+        }
+        break;
+    case 2:
+        StartTextBoxSlideOut(0x440);
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].func = Task_AnnounceWinner;
+        break;
     }
 }
 
@@ -624,63 +624,63 @@ static void Task_AnnounceWinner(u8 taskId)
 
     switch (gTasks[taskId].tState)
     {
-        case 0:
-            if (eContestResults.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
-                gTasks[taskId].tState++;
-            break;
-        case 1:
+    case 0:
+        if (eContestResults.slidingTextBoxState == SLIDING_TEXT_OFFSCREEN)
+            gTasks[taskId].tState++;
+        break;
+    case 1:
+        if (++gTasks[taskId].tTimer == 31)
+        {
+            gTasks[taskId].tTimer = 0;
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 2:
+        for (i = 0; i < CONTESTANT_COUNT; i++)
+        {
+            newTaskId = CreateTask(Task_DrawFinalStandingNumber, 10);
+            gTasks[newTaskId].tFinalStanding = gContestFinalStandings[i];
+            gTasks[newTaskId].tMonIndex = i;
+        }
+        gTasks[taskId].tState++;
+        break;
+    case 3:
+        if (eContestResults.numStandingsPrinted == CONTESTANT_COUNT)
+        {
             if (++gTasks[taskId].tTimer == 31)
             {
                 gTasks[taskId].tTimer = 0;
+                CreateTask(Task_StartHighlightWinnersBox, 10);
                 gTasks[taskId].tState++;
-            }
-            break;
-        case 2:
-            for (i = 0; i < CONTESTANT_COUNT; i++)
-            {
-                newTaskId = CreateTask(Task_DrawFinalStandingNumber, 10);
-                gTasks[newTaskId].tFinalStanding = gContestFinalStandings[i];
-                gTasks[newTaskId].tMonIndex = i;
-            }
-            gTasks[taskId].tState++;
-            break;
-        case 3:
-            if (eContestResults.numStandingsPrinted == CONTESTANT_COUNT)
-            {
-                if (++gTasks[taskId].tTimer == 31)
-                {
-                    gTasks[taskId].tTimer = 0;
-                    CreateTask(Task_StartHighlightWinnersBox, 10);
-                    gTasks[taskId].tState++;
-                    GET_CONTEST_WINNER_ID(i);
-                    BounceMonIconInBox(i, 14);
-                }
-            }
-            break;
-        case 4:
-            if (++gTasks[taskId].tTimer == 21)
-            {
-                gTasks[taskId].tTimer = 0;
                 GET_CONTEST_WINNER_ID(i);
-                if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
-                {
-                    StringCopy(gStringVar1, gLinkPlayers[i].name);
-                }
-                else
-                {
-                    StringCopy(gStringVar1, gContestMons[i].trainerName);
-                }
-                StringCopy(gStringVar2, gContestMons[i].nickname);
-                StringExpandPlaceholders(winnerTextBuffer, gText_ContestantsMonWon);
-                DrawResultsTextWindow(winnerTextBuffer, eContestResults.slidingTextBoxSpriteId);
-                StartTextBoxSlideIn(GetResultsTextWindowX(winnerTextBuffer), TEXT_BOX_Y, 0xffff, 0x440);
-                gTasks[taskId].tState++;
+                BounceMonIconInBox(i, 14);
             }
-            break;
-        case 5:
-            gTasks[taskId].tState = 0;
-            gTasks[taskId].func = Task_ShowWinnerMonBanner;
-            break;
+        }
+        break;
+    case 4:
+        if (++gTasks[taskId].tTimer == 21)
+        {
+            gTasks[taskId].tTimer = 0;
+            GET_CONTEST_WINNER_ID(i);
+            if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+            {
+                StringCopy(gStringVar1, gLinkPlayers[i].name);
+            }
+            else
+            {
+                StringCopy(gStringVar1, gContestMons[i].trainerName);
+            }
+            StringCopy(gStringVar2, gContestMons[i].nickname);
+            StringExpandPlaceholders(winnerTextBuffer, gText_ContestantsMonWon);
+            DrawResultsTextWindow(winnerTextBuffer, eContestResults.slidingTextBoxSpriteId);
+            StartTextBoxSlideIn(GetResultsTextWindowX(winnerTextBuffer), TEXT_BOX_Y, 0xffff, 0x440);
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 5:
+        gTasks[taskId].tState = 0;
+        gTasks[taskId].func = Task_ShowWinnerMonBanner;
+        break;
     }
 }
 
@@ -695,80 +695,80 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
 
     switch (gTasks[taskId].tState)
     {
-        case 0:
-            gBattle_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
-            gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2);
-            GET_CONTEST_WINNER_ID(i);
-            species = gContestMons[i].species;
-            personality = gContestMons[i].personality;
-            otId = gContestMons[i].otId;
-            HandleLoadSpecialPokePic(gMonFrontPicTable + species, gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)gSharedMem, gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], species, personality);
-            pokePal = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
-            LoadCompressedSpritePalette(pokePal);
-            SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);
-            gMultiuseSpriteTemplate.paletteTag = pokePal->tag;
-            spriteId = CreateSprite(&gMultiuseSpriteTemplate, DISPLAY_WIDTH + 32, DISPLAY_HEIGHT / 2, 10);
-            gSprites[spriteId].data[1] = species;
-            gSprites[spriteId].oam.priority = 0;
-            gSprites[spriteId].callback = SpriteCB_WinnerMonSlideIn;
-            eContestResults.winnerMonSpriteId = spriteId;
-            LoadCompressedSpriteSheet(&sSpriteSheet_Confetti);
-            LoadCompressedSpritePalette(&sSpritePalette_Confetti);
-            CreateTask(Task_CreateConfetti, 10);
+    case 0:
+        gBattle_WIN0H = WIN_RANGE(0, DISPLAY_WIDTH);
+        gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2);
+        GET_CONTEST_WINNER_ID(i);
+        species = gContestMons[i].species;
+        personality = gContestMons[i].personality;
+        otId = gContestMons[i].otId;
+        HandleLoadSpecialPokePic(gMonFrontPicTable + species, gMonFrontPicCoords[species].size, gMonFrontPicCoords[species].y_offset, (void *)gSharedMem, gMonSpriteGfxPtrs[B_POSITION_OPPONENT_LEFT], species, personality);
+        pokePal = GetMonSpritePalStructFromOtIdPersonality(species, otId, personality);
+        LoadCompressedSpritePalette(pokePal);
+        SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);
+        gMultiuseSpriteTemplate.paletteTag = pokePal->tag;
+        spriteId = CreateSprite(&gMultiuseSpriteTemplate, DISPLAY_WIDTH + 32, DISPLAY_HEIGHT / 2, 10);
+        gSprites[spriteId].data[1] = species;
+        gSprites[spriteId].oam.priority = 0;
+        gSprites[spriteId].callback = SpriteCB_WinnerMonSlideIn;
+        eContestResults.winnerMonSpriteId = spriteId;
+        LoadCompressedSpriteSheet(&sSpriteSheet_Confetti);
+        LoadCompressedSpritePalette(&sSpritePalette_Confetti);
+        CreateTask(Task_CreateConfetti, 10);
+        gTasks[taskId].tState++;
+        break;
+    case 1:
+        if (++gTasks[taskId].data[3] == 1)
+        {
+            u8 counter;
+            gTasks[taskId].data[3] = 0;
+            gTasks[taskId].tCounter += 2;
+            if (gTasks[taskId].tCounter > 0x20)
+                gTasks[taskId].tCounter = 0x20;
+            counter = gTasks[taskId].tCounter;
+            gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2 - counter, DISPLAY_HEIGHT / 2 + counter);
+            if (counter == 0x20)
+            {
+                gTasks[taskId].tState++;
+            }
+        }
+        break;
+    case 2:
+        if (eContestResults.winnerMonSlidingState == SLIDING_MON_ENTERED)
+        {
             gTasks[taskId].tState++;
-            break;
-        case 1:
-            if (++gTasks[taskId].data[3] == 1)
-            {
-                u8 counter;
-                gTasks[taskId].data[3] = 0;
-                gTasks[taskId].tCounter += 2;
-                if (gTasks[taskId].tCounter > 0x20)
-                    gTasks[taskId].tCounter = 0x20;
-                counter = gTasks[taskId].tCounter;
-                gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2 - counter, DISPLAY_HEIGHT / 2 + counter);
-                if (counter == 0x20)
-                {
-                    gTasks[taskId].tState++;
-                }
-            }
-            break;
-        case 2:
-            if (eContestResults.winnerMonSlidingState == SLIDING_MON_ENTERED)
+        }
+        break;
+    case 3:
+        if (++gTasks[taskId].tTimer == 121)
+        {
+            gTasks[taskId].tTimer = 0;
+            gSprites[eContestResults.winnerMonSpriteId].callback = SpriteCB_WinnerMonSlideOut;
+            gTasks[taskId].tState++;
+        }
+        break;
+    case 4:
+        if (eContestResults.winnerMonSlidingState == SLIDING_MON_EXITED)
+        {
+            u8 top = (gBattle_WIN0V >> 8);
+            top += 2;
+            if (top > DISPLAY_HEIGHT / 2)
+                top = DISPLAY_HEIGHT / 2;
+            gBattle_WIN0V = WIN_RANGE(top, DISPLAY_HEIGHT - top);
+            if (top == DISPLAY_HEIGHT / 2)
             {
                 gTasks[taskId].tState++;
             }
-            break;
-        case 3:
-            if (++gTasks[taskId].tTimer == 121)
-            {
-                gTasks[taskId].tTimer = 0;
-                gSprites[eContestResults.winnerMonSpriteId].callback = SpriteCB_WinnerMonSlideOut;
-                gTasks[taskId].tState++;
-            }
-            break;
-        case 4:
-            if (eContestResults.winnerMonSlidingState == SLIDING_MON_EXITED)
-            {
-                u8 top = (gBattle_WIN0V >> 8);
-                top += 2;
-                if (top > DISPLAY_HEIGHT / 2)
-                    top = DISPLAY_HEIGHT / 2;
-                gBattle_WIN0V = WIN_RANGE(top, DISPLAY_HEIGHT - top);
-                if (top == DISPLAY_HEIGHT / 2)
-                {
-                    gTasks[taskId].tState++;
-                }
-            }
-            break;
-        case 5:
-            if (eContestResults.winnerMonSlidingState == SLIDING_MON_EXITED)
-            {
-                eContestResults.destroyConfetti = TRUE;
-                gTasks[taskId].tState = 0;
-                gTasks[taskId].func = Task_SetSeenWinnerMon;
-            }
-            break;
+        }
+        break;
+    case 5:
+        if (eContestResults.winnerMonSlidingState == SLIDING_MON_EXITED)
+        {
+            eContestResults.destroyConfetti = TRUE;
+            gTasks[taskId].tState = 0;
+            gTasks[taskId].func = Task_SetSeenWinnerMon;
+        }
+        break;
     }
 }
 
