@@ -1473,7 +1473,7 @@ u8 gDebugBattlePartyEditorColumn;
 u8 gDebugBattlePartyEditorRow;
 u8 gDebugBattlePartyEditorMoveSlot;
 
-extern const u32 gDebugBattleMoveCursorTilemapOffsets[][4];
+extern const u32 gDebugBattleMoveCursorTilemapOffsets[NUM_BATTLE_SIDES][MAX_MON_MOVES];
 
 void CB2_StartDebugBattlePartyEditor(void)
 {
@@ -1640,13 +1640,13 @@ void CB2_DebugBattlePartyEditor(void)
         DoSoftReset();
     if (gMain.newKeysRaw == SELECT_BUTTON)
     {
-        if (gDebugBattlePartyEditorRow < 6)
+        if (gDebugBattlePartyEditorRow < PARTY_SIZE)
         {
             gDebugBattlePartyEditorMoveSlot = 0;
             ShowDebugBattleMoveCursor();
             SetMainCallback2(CB2_DebugBattleMoveEditor);
         }
-        if (gDebugBattlePartyEditorColumn == 0 && gDebugBattlePartyEditorRow == 6)
+        if (gDebugBattlePartyEditorColumn == 0 && gDebugBattlePartyEditorRow == PARTY_SIZE)
         {
             gMain.savedCallback = CB2_InitDebugBattlePartyEditor;
             CreateMon(
@@ -1671,7 +1671,7 @@ void CB2_DebugBattlePartyEditor(void)
                 break;
             }
         }
-        if (gDebugBattlePartyEditorColumn == 1 && gDebugBattlePartyEditorRow == 6)
+        if (gDebugBattlePartyEditorColumn == 1 && gDebugBattlePartyEditorRow == PARTY_SIZE)
         {
             // This is really weird
             moveSlotOrOptions = (gSaveBlock2.optionsBattleSceneOff | (gSaveBlock2.optionsSound << 1));
@@ -1692,7 +1692,7 @@ void CB2_DebugBattlePartyEditor(void)
         if (gDebugBattlePartyEditorRow != 0)
             gDebugBattlePartyEditorRow--;
         else
-            gDebugBattlePartyEditorRow = 6;
+            gDebugBattlePartyEditorRow = PARTY_SIZE;
         DrawAllDebugBattleMoves();
         DrawDebugBattleAbilities(gDebugBattlePartyEditorRow * 5);
         ShowDebugBattlePartyCursor();
@@ -1700,7 +1700,7 @@ void CB2_DebugBattlePartyEditor(void)
     if (gMain.newKeysRaw == DPAD_DOWN)
     {
         HideDebugBattlePartyCursor();
-        if (gDebugBattlePartyEditorRow == 6)
+        if (gDebugBattlePartyEditorRow == PARTY_SIZE)
             gDebugBattlePartyEditorRow = 0;
         else
             gDebugBattlePartyEditorRow++;
@@ -1791,7 +1791,7 @@ void CB2_DebugBattlePartyEditor(void)
             DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
             break;
         default:
-            if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
+            if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < PARTY_SIZE)
             {
                 SetDebugBattleMonGender(1);
             }
@@ -1852,7 +1852,7 @@ void CB2_DebugBattlePartyEditor(void)
             DrawDebugBattlePartyField(gDebugBattlePartyEditorColumn + gDebugBattlePartyEditorRow * 5);
             break;
         default:
-            if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
+            if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < PARTY_SIZE)
             {
                 SetDebugBattleMonGender(1);
             }
@@ -1874,7 +1874,7 @@ void CB2_DebugBattlePartyEditor(void)
     }
     if (JOY_REPEAT(L_BUTTON))
     {
-        if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
+        if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < PARTY_SIZE)
         {
             SetDebugBattleMonGender(1);
         }
@@ -1901,7 +1901,7 @@ void CB2_DebugBattlePartyEditor(void)
     }
     if (JOY_REPEAT(R_BUTTON))
     {
-        if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < 6)
+        if (gDebugBattlePartyEditorColumn == 4 && gDebugBattlePartyEditorRow < PARTY_SIZE)
         {
             SetDebugBattleMonGender(1);
         }
@@ -2602,7 +2602,7 @@ void debug_ShowCurrentAnimAudioOptions(void)
 #endif
 }
 
-extern const u32 gDebugBattlePartyCursorTilemapOffsets[][0x23];
+extern const u32 gDebugBattlePartyCursorTilemapOffsets[NUM_BATTLE_SIDES][DEBUG_BATTLE_FIELD_COUNT];
 
 // Shows a cursor
 void ShowDebugBattlePartyCursor(void)
