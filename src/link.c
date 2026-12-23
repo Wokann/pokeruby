@@ -206,15 +206,15 @@ static void InitLinkTestBG(u8 paletteNum, u8 bgNum, u8 screenBaseBlock, u8 charB
 
     switch (bgNum)
     {
-    case 1:
-        REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(screenBaseBlock) | BGCNT_CHARBASE(charBaseBlock);
-        break;
-    case 2:
-        REG_BG2CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(screenBaseBlock) | BGCNT_CHARBASE(charBaseBlock);
-        break;
-    case 3:
-        REG_BG3CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(screenBaseBlock) | BGCNT_CHARBASE(charBaseBlock);
-        break;
+        case 1:
+            REG_BG1CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(screenBaseBlock) | BGCNT_CHARBASE(charBaseBlock);
+            break;
+        case 2:
+            REG_BG2CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(screenBaseBlock) | BGCNT_CHARBASE(charBaseBlock);
+            break;
+        case 3:
+            REG_BG3CNT = BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(screenBaseBlock) | BGCNT_CHARBASE(charBaseBlock);
+            break;
     }
 }
 
@@ -472,115 +472,115 @@ static void ProcessRecvCmds(u8 unusedParam)
             continue;
         switch (gRecvCmds[0][i])
         {
-        case LINKCMD_SEND_LINK_TYPE:
-            InitLocalLinkPlayer();
-            gLocalLinkPlayerBlock.linkPlayer = gLocalLinkPlayer;
-            memcpy(gLocalLinkPlayerBlock.magic1, sASCIIGameFreakInc, sizeof(gLocalLinkPlayerBlock.magic1) - 1);
-            memcpy(gLocalLinkPlayerBlock.magic2, sASCIIGameFreakInc, sizeof(gLocalLinkPlayerBlock.magic2) - 1);
-            InitBlockSend(&gLocalLinkPlayerBlock, sizeof(gLocalLinkPlayerBlock));
-            break;
-        case LINKCMD_BLENDER_SEND_KEYS:
-            gLinkPartnersHeldKeys[i] = gRecvCmds[1][i];
-            break;
-        case LINKCMD_DUMMY_1:
-            gLinkDummy2 = 1;
-            break;
-        case LINKCMD_DUMMY_2:
-            gLinkDummy2 = 1;
-            break;
-        case LINKCMD_INIT_BLOCK:
-        {
-            struct BlockTransfer *blockRecv = &sBlockRecv[i];
-            blockRecv->pos = 0;
-            blockRecv->size = gRecvCmds[1][i];
-            blockRecv->multiplayerId = gRecvCmds[2][i];
-            break;
-        }
-        case LINKCMD_CONT_BLOCK:
-            if (sBlockRecv[i].size > BLOCK_BUFFER_SIZE)
+            case LINKCMD_SEND_LINK_TYPE:
+                InitLocalLinkPlayer();
+                gLocalLinkPlayerBlock.linkPlayer = gLocalLinkPlayer;
+                memcpy(gLocalLinkPlayerBlock.magic1, sASCIIGameFreakInc, sizeof(gLocalLinkPlayerBlock.magic1) - 1);
+                memcpy(gLocalLinkPlayerBlock.magic2, sASCIIGameFreakInc, sizeof(gLocalLinkPlayerBlock.magic2) - 1);
+                InitBlockSend(&gLocalLinkPlayerBlock, sizeof(gLocalLinkPlayerBlock));
+                break;
+            case LINKCMD_BLENDER_SEND_KEYS:
+                gLinkPartnersHeldKeys[i] = gRecvCmds[1][i];
+                break;
+            case LINKCMD_DUMMY_1:
+                gLinkDummy2 = 1;
+                break;
+            case LINKCMD_DUMMY_2:
+                gLinkDummy2 = 1;
+                break;
+            case LINKCMD_INIT_BLOCK:
             {
-                u16 *buffer = (u16 *)gSharedMem;
-                u16 j;
-                for (j = 0; j < CMD_LENGTH - 1; j++)
-                    buffer[(sBlockRecv[i].pos / sizeof(u16)) + j] = gRecvCmds[j + 1][i];
+                struct BlockTransfer *blockRecv = &sBlockRecv[i];
+                blockRecv->pos = 0;
+                blockRecv->size = gRecvCmds[1][i];
+                blockRecv->multiplayerId = gRecvCmds[2][i];
+                break;
             }
-            else
-            {
-                u16 j;
-                for (j = 0; j < CMD_LENGTH - 1; j++)
-                    gBlockRecvBuffer[i][(sBlockRecv[i].pos / sizeof(u16)) + j] = gRecvCmds[j + 1][i];
-            }
-
-            sBlockRecv[i].pos += (CMD_LENGTH - 1) * sizeof(u16);
-
-            if (sBlockRecv[i].pos >= sBlockRecv[i].size)
-            {
-                if (gRemoteLinkPlayersNotReceived[i] == TRUE)
+            case LINKCMD_CONT_BLOCK:
+                if (sBlockRecv[i].size > BLOCK_BUFFER_SIZE)
                 {
-                    struct LinkPlayerBlock *block = (struct LinkPlayerBlock *)&gBlockRecvBuffer[i];
-                    struct LinkPlayer *linkPlayer = &gLinkPlayers[i];
-                    *linkPlayer = block->linkPlayer;
+                    u16 *buffer = (u16 *)gSharedMem;
+                    u16 j;
+                    for (j = 0; j < CMD_LENGTH - 1; j++)
+                        buffer[(sBlockRecv[i].pos / sizeof(u16)) + j] = gRecvCmds[j + 1][i];
+                }
+                else
+                {
+                    u16 j;
+                    for (j = 0; j < CMD_LENGTH - 1; j++)
+                        gBlockRecvBuffer[i][(sBlockRecv[i].pos / sizeof(u16)) + j] = gRecvCmds[j + 1][i];
+                }
 
-                    if (strcmp(block->magic1, sASCIIGameFreakInc)
-                     || strcmp(block->magic2, sASCIIGameFreakInc))
+                sBlockRecv[i].pos += (CMD_LENGTH - 1) * sizeof(u16);
+
+                if (sBlockRecv[i].pos >= sBlockRecv[i].size)
+                {
+                    if (gRemoteLinkPlayersNotReceived[i] == TRUE)
                     {
-                        SetMainCallback2(CB2_LinkError);
+                        struct LinkPlayerBlock *block = (struct LinkPlayerBlock *)&gBlockRecvBuffer[i];
+                        struct LinkPlayer *linkPlayer = &gLinkPlayers[i];
+                        *linkPlayer = block->linkPlayer;
+
+                        if (strcmp(block->magic1, sASCIIGameFreakInc)
+                         || strcmp(block->magic2, sASCIIGameFreakInc))
+                        {
+                            SetMainCallback2(CB2_LinkError);
+                        }
+                        else
+                        {
+                            HandleReceiveRemoteLinkPlayer(i);
+                        }
+
+                        ConvertInternationalString(gLinkPlayers[i].name, gLinkPlayers[i].language);
                     }
                     else
                     {
-                        HandleReceiveRemoteLinkPlayer(i);
+                        SetBlockReceivedFlag(i);
+#if DEBUG
+                        Debug_SetLinkBlockReceivedFlag(i);
+#endif
                     }
+                }
+                break;
+            case LINKCMD_READY_CLOSE_LINK:
+                gReadyToCloseLink[i] = TRUE;
+                break;
+            case LINKCMD_READY_EXIT_STANDBY:
+                gReadyToExitStandby[i] = TRUE;
+                break;
+            case LINKCMD_BLENDER_NO_PBLOCK_SPACE:
+                SetBerryBlenderLinkCallback();
+                break;
+            case LINKCMD_SEND_ITEM:
+                SetPlayerBerryData(i, gRecvCmds[1][i]);
+                break;
+            case LINKCMD_SEND_BLOCK_REQ:
+#if defined(ENGLISH)
+                SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
+#else
+                if (gBlockRequestState == BLOCK_REQ_ARMED)
+                {
+                    gBlockRequestState = BLOCK_REQ_PENDING;
+                    gDeferredBlockRequestType = gRecvCmds[1][i];
+                }
+                else if (gBlockRequestState == BLOCK_REQ_PENDING || gBlockRequestState == BLOCK_REQ_CATEGORY_READY)
+                {
+                    SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
 
-                    ConvertInternationalString(gLinkPlayers[i].name, gLinkPlayers[i].language);
+                    if (gBlockRequestState == BLOCK_REQ_PENDING)
+                        gBlockRequestState = BLOCK_REQ_ARMED;
+                    else
+                        gBlockRequestState = BLOCK_REQ_INACTIVE;
                 }
                 else
                 {
-                    SetBlockReceivedFlag(i);
-#if DEBUG
-                    Debug_SetLinkBlockReceivedFlag(i);
-#endif
+                    SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
                 }
-            }
-            break;
-        case LINKCMD_READY_CLOSE_LINK:
-            gReadyToCloseLink[i] = TRUE;
-            break;
-        case LINKCMD_READY_EXIT_STANDBY:
-            gReadyToExitStandby[i] = TRUE;
-            break;
-        case LINKCMD_BLENDER_NO_PBLOCK_SPACE:
-            SetBerryBlenderLinkCallback();
-            break;
-        case LINKCMD_SEND_ITEM:
-            SetPlayerBerryData(i, gRecvCmds[1][i]);
-            break;
-        case LINKCMD_SEND_BLOCK_REQ:
-#if defined(ENGLISH)
-            SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
-#else
-            if (gBlockRequestState == BLOCK_REQ_ARMED)
-            {
-                gBlockRequestState = BLOCK_REQ_PENDING;
-                gDeferredBlockRequestType = gRecvCmds[1][i];
-            }
-            else if (gBlockRequestState == BLOCK_REQ_PENDING || gBlockRequestState == BLOCK_REQ_CATEGORY_READY)
-            {
-                SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
-
-                if (gBlockRequestState == BLOCK_REQ_PENDING)
-                    gBlockRequestState = BLOCK_REQ_ARMED;
-                else
-                    gBlockRequestState = BLOCK_REQ_INACTIVE;
-            }
-            else
-            {
-                SendBlock(0, gBlockRequests[gRecvCmds[1][i]].address, gBlockRequests[gRecvCmds[1][i]].size);
-            }
 #endif
-            break;
-        case LINKCMD_SEND_HELD_KEYS:
-            gLinkPartnersHeldKeys[i] = gRecvCmds[1][i];
-            break;
+                break;
+            case LINKCMD_SEND_HELD_KEYS:
+                gLinkPartnersHeldKeys[i] = gRecvCmds[1][i];
+                break;
         }
     }
 }
@@ -589,63 +589,63 @@ static void BuildSendCmd(u16 command)
 {
     switch (command)
     {
-    case LINKCMD_SEND_LINK_TYPE:
-        gSendCmd[0] = LINKCMD_SEND_LINK_TYPE;
-        gSendCmd[1] = gLinkType;
-        break;
-    case LINKCMD_READY_EXIT_STANDBY:
-        gSendCmd[0] = LINKCMD_READY_EXIT_STANDBY;
-        break;
-    case LINKCMD_BLENDER_SEND_KEYS:
-        gSendCmd[0] = LINKCMD_BLENDER_SEND_KEYS;
-        gSendCmd[1] = gMain.heldKeys;
-        break;
-    case LINKCMD_DUMMY_1:
-        gSendCmd[0] = LINKCMD_DUMMY_1;
-        break;
-    case LINKCMD_DUMMY_2:
-        gSendCmd[0] = LINKCMD_DUMMY_2;
-        break;
-    case LINKCMD_SEND_EMPTY:
-        gSendCmd[0] = LINKCMD_SEND_EMPTY;
-        gSendCmd[1] = 0;
-        break;
-    case LINKCMD_SEND_0xEE:
-    {
-        u8 i;
-
-        gSendCmd[0] = LINKCMD_SEND_0xEE;
-
-        for (i = 0; i < 5; i++)
-            gSendCmd[i + 1] = 0xEE;
-
-        break;
-    }
-    case LINKCMD_INIT_BLOCK:
-        gSendCmd[0] = LINKCMD_INIT_BLOCK;
-        gSendCmd[1] = sBlockSend.size;
-        gSendCmd[2] = sBlockSend.multiplayerId + 128;
-        break;
-    case LINKCMD_BLENDER_NO_PBLOCK_SPACE:
-        gSendCmd[0] = LINKCMD_BLENDER_NO_PBLOCK_SPACE;
-        break;
-    case LINKCMD_SEND_ITEM:
-        gSendCmd[0] = LINKCMD_SEND_ITEM;
-        gSendCmd[1] = gSpecialVar_ItemId;
-        break;
-    case LINKCMD_SEND_BLOCK_REQ:
-        gSendCmd[0] = LINKCMD_SEND_BLOCK_REQ;
-        gSendCmd[1] = gBlockRequestType;
-        break;
-    case LINKCMD_READY_CLOSE_LINK:
-        gSendCmd[0] = LINKCMD_READY_CLOSE_LINK;
-        break;
-    case LINKCMD_SEND_HELD_KEYS:
-        if (gHeldKeyCodeToSend == LINK_KEY_CODE_NULL || gLinkTransferringData)
+        case LINKCMD_SEND_LINK_TYPE:
+            gSendCmd[0] = LINKCMD_SEND_LINK_TYPE;
+            gSendCmd[1] = gLinkType;
             break;
-        gSendCmd[0] = LINKCMD_SEND_HELD_KEYS;
-        gSendCmd[1] = gHeldKeyCodeToSend;
-        break;
+        case LINKCMD_READY_EXIT_STANDBY:
+            gSendCmd[0] = LINKCMD_READY_EXIT_STANDBY;
+            break;
+        case LINKCMD_BLENDER_SEND_KEYS:
+            gSendCmd[0] = LINKCMD_BLENDER_SEND_KEYS;
+            gSendCmd[1] = gMain.heldKeys;
+            break;
+        case LINKCMD_DUMMY_1:
+            gSendCmd[0] = LINKCMD_DUMMY_1;
+            break;
+        case LINKCMD_DUMMY_2:
+            gSendCmd[0] = LINKCMD_DUMMY_2;
+            break;
+        case LINKCMD_SEND_EMPTY:
+            gSendCmd[0] = LINKCMD_SEND_EMPTY;
+            gSendCmd[1] = 0;
+            break;
+        case LINKCMD_SEND_0xEE:
+        {
+            u8 i;
+
+            gSendCmd[0] = LINKCMD_SEND_0xEE;
+
+            for (i = 0; i < 5; i++)
+                gSendCmd[i + 1] = 0xEE;
+
+            break;
+        }
+        case LINKCMD_INIT_BLOCK:
+            gSendCmd[0] = LINKCMD_INIT_BLOCK;
+            gSendCmd[1] = sBlockSend.size;
+            gSendCmd[2] = sBlockSend.multiplayerId + 128;
+            break;
+        case LINKCMD_BLENDER_NO_PBLOCK_SPACE:
+            gSendCmd[0] = LINKCMD_BLENDER_NO_PBLOCK_SPACE;
+            break;
+        case LINKCMD_SEND_ITEM:
+            gSendCmd[0] = LINKCMD_SEND_ITEM;
+            gSendCmd[1] = gSpecialVar_ItemId;
+            break;
+        case LINKCMD_SEND_BLOCK_REQ:
+            gSendCmd[0] = LINKCMD_SEND_BLOCK_REQ;
+            gSendCmd[1] = gBlockRequestType;
+            break;
+        case LINKCMD_READY_CLOSE_LINK:
+            gSendCmd[0] = LINKCMD_READY_CLOSE_LINK;
+            break;
+        case LINKCMD_SEND_HELD_KEYS:
+            if (gHeldKeyCodeToSend == LINK_KEY_CODE_NULL || gLinkTransferringData)
+                break;
+            gSendCmd[0] = LINKCMD_SEND_HELD_KEYS;
+            gSendCmd[1] = gHeldKeyCodeToSend;
+            break;
     }
 }
 
@@ -1300,34 +1300,34 @@ static void CB2_PrintErrorMessage(void)
 
     switch (gMain.state)
     {
-    case 0:
-        Menu_PrintTextPixelCoords(gText_CommErrorCheckConnections, 20, 56, 1);
+        case  00:
+            Menu_PrintTextPixelCoords(gText_CommErrorCheckConnections, 20, 56, 1);
 #if DEBUG
-        StringCopy(array, sColorCodes);
+            StringCopy(array, sColorCodes);
 
-        ConvertIntToHexStringN(array2, sErrorLinkStatus, STR_CONV_MODE_LEADING_ZEROS, 8);
-        StringAppend(array, array2);
+            ConvertIntToHexStringN(array2, sErrorLinkStatus, STR_CONV_MODE_LEADING_ZEROS, 8);
+            StringAppend(array, array2);
 
-        StringAppend(array, sEmptyString);
+            StringAppend(array, sEmptyString);
 
-        ConvertIntToHexStringN(array2, sErrorLastSendQueueCount, STR_CONV_MODE_LEADING_ZEROS, 2);
-        StringAppend(array, array2);
+            ConvertIntToHexStringN(array2, sErrorLastSendQueueCount, STR_CONV_MODE_LEADING_ZEROS, 2);
+            StringAppend(array, array2);
 
-        StringAppend(array, sEmptyString);
+            StringAppend(array, sEmptyString);
 
-        ConvertIntToHexStringN(array2, sErrorLastRecvQueueCount, STR_CONV_MODE_LEADING_ZEROS, 2);
-        StringAppend(array, array2);
+            ConvertIntToHexStringN(array2, sErrorLastRecvQueueCount, STR_CONV_MODE_LEADING_ZEROS, 2);
+            StringAppend(array, array2);
 
-        Menu_PrintText(array, 2, 15);
+            Menu_PrintText(array, 2, 15);
 #endif
-        break;
-    case 30:
-    case 60:
-        PlaySE(SE_BOO);
-        break;
-    case 90:
-        PlaySE(SE_BOO);
-        break;
+            break;
+        case  30:
+        case  60:
+            PlaySE(SE_BOO);
+            break;
+        case  90:
+            PlaySE(SE_BOO);
+            break;
     }
 
     if (gMain.state != 200)
@@ -1418,40 +1418,41 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
 
     switch (gLink.state)
     {
-    case LINK_STATE_START0:
-        DisableSerial();
-        gLink.state = LINK_STATE_START1;
-        break;
-    case LINK_STATE_START1:
-        if (*shouldAdvanceLinkState == 1)
-        {
-            EnableSerial();
-            gLink.state = LINK_STATE_HANDSHAKE;
-        }
-        break;
-    case LINK_STATE_HANDSHAKE:
-        switch (*shouldAdvanceLinkState)
-        {
-        case 1:
-            if (gLink.isMaster == LINK_MASTER && gLink.playerCount > 1)
-                gLink.handshakeAsMaster = TRUE;
+        case LINK_STATE_START0:
+            DisableSerial();
+            gLink.state = LINK_STATE_START1;
             break;
-        case 2:
-            gLink.state = LINK_STATE_START0;
-            REG_SIOMLT_SEND = 0;
+        case LINK_STATE_START1:
+            if (*shouldAdvanceLinkState == 1)
+            {
+                EnableSerial();
+                gLink.state = LINK_STATE_HANDSHAKE;
+            }
             break;
-        default:
-            CheckMasterOrSlave();
+        case LINK_STATE_HANDSHAKE:
+            switch (*shouldAdvanceLinkState)
+            {
+                case 1:
+                    if (gLink.isMaster == LINK_MASTER && gLink.playerCount > 1)
+                        gLink.handshakeAsMaster = TRUE;
+                    break;
+                case 2:
+                    gLink.state = LINK_STATE_START0;
+                    REG_SIOMLT_SEND = 0;
+                    break;
+                default:
+                    CheckMasterOrSlave();
+                    break;
+            }
             break;
-        }
-        break;
-    case LINK_STATE_INIT_TIMER:
-        InitTimer();
-        gLink.state = LINK_STATE_CONN_ESTABLISHED;
-    case LINK_STATE_CONN_ESTABLISHED:
-        EnqueueSendCmd(sendCmd);
-        DequeueRecvCmds(recvCmds);
-        break;
+        case LINK_STATE_INIT_TIMER:
+            InitTimer();
+            gLink.state = LINK_STATE_CONN_ESTABLISHED;
+            // fallthrough
+        case LINK_STATE_CONN_ESTABLISHED:
+            EnqueueSendCmd(sendCmd);
+            DequeueRecvCmds(recvCmds);
+            break;
     }
     *shouldAdvanceLinkState = 0;
     retVal = gLink.localId;
@@ -1602,23 +1603,23 @@ void LinkVSync(void)
     {
         switch (gLink.state)
         {
-        case LINK_STATE_HANDSHAKE:
-            StartTransfer();
-            break;
-        case LINK_STATE_CONN_ESTABLISHED:
-            if (gLink.serialIntrCounter > CMD_LENGTH)
-            {
-                if (gLink.lag == LAG_MASTER)
+            case LINK_STATE_HANDSHAKE:
+                StartTransfer();
+                break;
+            case LINK_STATE_CONN_ESTABLISHED:
+                if (gLink.serialIntrCounter > CMD_LENGTH)
+                {
+                    if (gLink.lag == LAG_MASTER)
+                        return;
+                    gLink.serialIntrCounter = 0;
+                }
+                else if (gLink.hardwareError != TRUE)
+                {
+                    gLink.lag = LAG_MASTER;
                     return;
-                gLink.serialIntrCounter = 0;
-            }
-            else if (gLink.hardwareError != TRUE)
-            {
-                gLink.lag = LAG_MASTER;
-                return;
-            }
-            StartTransfer();
-            break;
+                }
+                StartTransfer();
+                break;
         }
     }
     else if (gLink.state == LINK_STATE_CONN_ESTABLISHED || gLink.state == LINK_STATE_HANDSHAKE)
@@ -1650,26 +1651,26 @@ void SerialCB(void)
     gLink.localId = SIO_MULTI_CNT->id;
     switch (gLink.state)
     {
-    case LINK_STATE_CONN_ESTABLISHED:
-        gLink.hardwareError = SIO_MULTI_CNT->error;
-        DoRecv();
-        DoSend();
-        SendRecvDone();
-        break;
-    case LINK_STATE_HANDSHAKE:
-        if (DoHandshake())
-        {
-            if (gLink.isMaster)
+        case LINK_STATE_CONN_ESTABLISHED:
+            gLink.hardwareError = SIO_MULTI_CNT->error;
+            DoRecv();
+            DoSend();
+            SendRecvDone();
+            break;
+        case LINK_STATE_HANDSHAKE:
+            if (DoHandshake())
             {
-                gLink.state = LINK_STATE_INIT_TIMER;
-                gLink.serialIntrCounter = CMD_LENGTH;
+                if (gLink.isMaster)
+                {
+                    gLink.state = LINK_STATE_INIT_TIMER;
+                    gLink.serialIntrCounter = CMD_LENGTH;
+                }
+                else
+                {
+                    gLink.state = LINK_STATE_CONN_ESTABLISHED;
+                }
             }
-            else
-            {
-                gLink.state = LINK_STATE_CONN_ESTABLISHED;
-            }
-        }
-        break;
+            break;
     }
     gLink.serialIntrCounter++;
     sNumVBlanksWithoutSerialIntr = 0;
