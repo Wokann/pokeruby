@@ -1,28 +1,36 @@
 #include "global.h"
-#include "bard_music.h"
-#include "mauville_old_man.h"
-#include "easy_chat.h"
-#include "constants/easy_chat.h"
-#include "event_data.h"
-#include "event_scripts.h"
-#include "field_message_box.h"
-#include "m4a.h"
-#include "menu.h"
-#include "overworld.h"
-#include "random.h"
-#include "script.h"
-#include "constants/event_objects.h"
 #include "constants/songs.h"
-#include "sound.h"
+#include "constants/event_objects.h"
+#include "mauville_old_man.h"
+#include "event_data.h"
 #include "string_util.h"
-#include "strings.h"
+#include "easy_chat.h"
+#include "script.h"
+#include "random.h"
+#include "event_scripts.h"
 #include "task.h"
+#include "menu.h"
+#include "m4a.h"
+#include "bard_music.h"
+#include "sound.h"
+#include "strings.h"
+#include "overworld.h"
+#include "field_message_box.h"
 #include "trader.h"
 #include "constants/mauville_old_man.h"
+#include "constants/easy_chat.h"
+
+static void InitGiddyTaleList(void);
+static void StartBardSong(bool8 useNewSongLyrics);
+static void Task_BardSong(u8 taskId);
+static void StorytellerSetup(void);
+static void Storyteller_ResetFlag(void);
+
+static u8 sSelectedStory;
 
 COMMON_DATA struct BardSong gBardSong = {0};
 
-EWRAM_DATA static u16 sUnusedPitchTableIndex = 0;  // Written by Task_BardSong but never read.
+static EWRAM_DATA u16 sUnusedPitchTableIndex = 0;  // Written by Task_BardSong but never read.
 
 static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS] =
 {
@@ -64,8 +72,7 @@ static const u16 sDefaultBardSongLyrics[NUM_BARD_SONG_WORDS] =
 #endif
 };
 
-static const u8 *const sGiddyAdjectives[] =
-{
+static const u8 *const sGiddyAdjectives[] = {
     GiddyText_SoPretty,
     GiddyText_SoDarling,
     GiddyText_SoRelaxed,
@@ -73,11 +80,13 @@ static const u8 *const sGiddyAdjectives[] =
     GiddyText_SoDesirable,
     GiddyText_SoExciting,
     GiddyText_SoAmusing,
-    GiddyText_SoMagical,
+    GiddyText_SoMagical
 };
 
-static const u8 *const sGiddyQuestions[] =
-{
+// Non-random lines Giddy can say. Not all are strictly
+// questions, but most are, and the player will receive
+// a Yes/No prompt afterwards regardless.
+static const u8 *const sGiddyQuestions[GIDDY_MAX_QUESTIONS] = {
     GiddyText_ISoWantToGoOnAVacation,
     GiddyText_IBoughtCrayonsWith120Colors,
     GiddyText_WouldntItBeNiceIfWeCouldFloat,
@@ -85,14 +94,8 @@ static const u8 *const sGiddyQuestions[] =
     GiddyText_WhatsTheBottomOfTheSeaLike,
     GiddyText_WhenYouSeeTheSettingSunDoesIt,
     GiddyText_LyingBackInTheGreenGrass,
-    GiddyText_SecretBasesAreSoWonderful,
+    GiddyText_SecretBasesAreSoWonderful
 };
-
-static void InitGiddyTaleList(void);
-static void Task_BardSong(u8 taskId);
-static void StartBardSong(bool8 useNewSongLyrics);
-static void StorytellerSetup(void);
-static void Storyteller_ResetFlag(void);
 
 static void SetupBard(void)
 {
@@ -203,10 +206,7 @@ void Script_GetCurrentMauvilleMan(void)
 
 void HasBardSongBeenChanged(void)
 {
-    u16 *scriptResult = &gSpecialVar_Result; // why??
-    struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
-
-    *scriptResult = bard->hasChangedSong;
+    gSpecialVar_Result = (&gSaveBlock1.oldMan.bard)->hasChangedSong;
 }
 
 void SaveBardSongLyrics(void)
@@ -225,24 +225,27 @@ void SaveBardSongLyrics(void)
     bard->hasChangedSong = TRUE;
 }
 
-// Copies lyrics into gStringVar4
+// Copies lyrics into gStringVar4.
+// gSpecialVar_0x8004 is used in these functions to indicate which song should be played.
+// If it's set to 0 the Bard's current song should be played, otherwise the new user-provided song should be played.
+// Its set in the scripts right before 'PlayBardSong' is called.
 static void PrepareSongText(void)
 {
     struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
-    u16 specialVar = gSpecialVar_0x8004;  // It's a bit odd to use this temp variable, but it seems needed to match.
-    u16 *lyrics;
+    u16 *lyrics = !gSpecialVar_0x8004 ? bard->songLyrics : bard->newSongLyrics;
+    u8 *wordEnd = gStringVar4;
+    u8 *str = wordEnd;
     u16 paragraphNum;
-    u8 *wordEnd;
-    u8 *str;
 
-    lyrics = bard->newSongLyrics;
-    if (specialVar == 0)
-        lyrics = bard->songLyrics;
-    wordEnd = gStringVar4;
-    str = wordEnd;
-    // Put three words on each line
+    // Easy chat "words" aren't strictly single words, e.g. in English EC_WORD_MATCH_UP is the string "MATCH UP".
+    // The bard song needs to know when it's at the end of an easy chat word and not just at a space in
+    // the middle of one, so the loop below will replace spaces in each easy chat word with CHAR_BARD_WORD_DELIMIT.
+    // When it comes time to print the song's text all the CHAR_BARD_WORD_DELIMIT will get replaced with CHAR_SPACE.
+    //
+    // The song text will be displayed in two paragraphs, each containing 3 easy chat words (2 on the first line and 1 on the second).
     for (paragraphNum = 0; paragraphNum < 2; paragraphNum++)
     {
+        // Line 1, 1st word
         wordEnd = CopyEasyChatWord(wordEnd, *(lyrics++));
         while (wordEnd != str)
         {
@@ -254,6 +257,7 @@ static void PrepareSongText(void)
         str++;
         *(wordEnd++) = CHAR_SPACE;
 
+        // Line 1, 2nd word
         wordEnd = CopyEasyChatWord(wordEnd, *(lyrics++));
         while (wordEnd != str)
         {
@@ -265,6 +269,7 @@ static void PrepareSongText(void)
         str++;
         *(wordEnd++) = CHAR_NEWLINE;
 
+        // Line 2, 1st word
         wordEnd = CopyEasyChatWord(wordEnd, *(lyrics++));
         while (wordEnd != str)
         {
@@ -275,6 +280,8 @@ static void PrepareSongText(void)
 
         if (paragraphNum == 0)
         {
+            // Erase the 1st paragraph for displaying the 2nd.
+            // The == 0 check assumes there are only 2 paragraphs.
             *(wordEnd++) = EXT_CTRL_CODE_BEGIN;
             *(wordEnd++) = EXT_CTRL_CODE_FILL_WINDOW;
         }
@@ -290,17 +297,12 @@ void PlayBardSong(void)
 
 void HasHipsterTaughtWord(void)
 {
-    u16 *scriptResult = &gSpecialVar_Result; // again??
-    struct MauvilleManHipster *hipster = &gSaveBlock1.oldMan.hipster;
-
-    *scriptResult = hipster->taughtWord;
+    gSpecialVar_Result = (&gSaveBlock1.oldMan.hipster)->taughtWord;
 }
 
 void SetHipsterTaughtWord(void)
 {
-    struct MauvilleManHipster *hipster = &gSaveBlock1.oldMan.hipster;
-
-    hipster->taughtWord = TRUE;
+    (&gSaveBlock1.oldMan.hipster)->taughtWord = TRUE;
 }
 
 void HipsterTryTeachWord(void)
@@ -309,6 +311,7 @@ void HipsterTryTeachWord(void)
 
     if (word == EC_EMPTY_WORD)
     {
+        // All words already unlocked
         gSpecialVar_Result = FALSE;
     }
     else
@@ -340,12 +343,13 @@ void GenerateGiddyLine(void)
     if (giddy->taleCounter == 0)
         InitGiddyTaleList();
 
-    if (giddy->randomWords[giddy->taleCounter] != EC_EMPTY_WORD) // is not the last element of the array?
+    // EC_EMPTY_WORD selects a preset line instead of a random word and adjective.
+    if (giddy->randomWords[giddy->taleCounter] != EC_EMPTY_WORD)
     {
         u8 *stringPtr;
         u32 adjective = Random();
-
         adjective %= ARRAY_COUNT(sGiddyAdjectives);
+
         stringPtr = CopyEasyChatWord(gStringVar4, giddy->randomWords[giddy->taleCounter]);
         stringPtr = StringCopy(stringPtr, GiddyText_Is);
         stringPtr = StringCopy(stringPtr, sGiddyAdjectives[adjective]);
@@ -356,6 +360,7 @@ void GenerateGiddyLine(void)
         StringCopy(gStringVar4, sGiddyQuestions[giddy->questionList[giddy->questionNum++]]);
     }
 
+    // 10% chance for Giddy to stop telling tales.
     if (!(Random() % 10))
         giddy->taleCounter = GIDDY_MAX_TALES;
     else
@@ -367,9 +372,8 @@ void GenerateGiddyLine(void)
 static void InitGiddyTaleList(void)
 {
     struct MauvilleManGiddy *giddy = &gSaveBlock1.oldMan.giddy;
-    u16 wordGroupsAndCount[][2] =
-    {
-        {EC_GROUP_POKEMON, 0},
+    u16 wordGroupsAndCount[][2] = {
+        {EC_GROUP_POKEMON,   0},
         {EC_GROUP_LIFESTYLE, 0},
         {EC_GROUP_HOBBIES,   0},
         {EC_GROUP_MOVE_1,    0},
@@ -379,21 +383,18 @@ static void InitGiddyTaleList(void)
     u16 i;
     u16 totalWords;
     u16 temp;
-    u16 var;
+    u16 var; // re-used
 
+    // Shuffle question list
     for (i = 0; i < GIDDY_MAX_QUESTIONS; i++)
-    {
         giddy->questionList[i] = i;
-    }
-
     for (i = 0; i < GIDDY_MAX_QUESTIONS; i++)
     {
         var = Random() % (i + 1);
-        temp = giddy->questionList[i];
-        giddy->questionList[i] = giddy->questionList[var];
-        giddy->questionList[var] = temp;
+        SWAP(giddy->questionList[i], giddy->questionList[var], temp);
     }
 
+    // Count total number of words in above word groups
     totalWords = 0;
     for (i = 0; i < ARRAY_COUNT(wordGroupsAndCount); i++)
     {
@@ -408,19 +409,25 @@ static void InitGiddyTaleList(void)
         var = Random() % 10;
         if (var < 3 && temp < GIDDY_MAX_QUESTIONS)
         {
+            // 30% chance for word to be empty (in which case Giddy
+            // will say one of his non-random questions), unless
+            // the limit for questions has been reached already.
             giddy->randomWords[i] = EC_EMPTY_WORD;
             temp++;
         }
         else
         {
+            // Use the word counts to select a group.
+            // BUG: The loop tests the tale index i instead of var. For random words
+            // in the last four tales it skips the search and uses EC_GROUP_POKEMON.
             s16 randWord = Random() % totalWords;
             for (var = 0; i < ARRAY_COUNT(wordGroupsAndCount); var++)
-            {
                 if ((randWord -= wordGroupsAndCount[var][1]) <= 0)
                     break;
-            }
             if (var == ARRAY_COUNT(wordGroupsAndCount))
                 var = 0;
+
+            // Save the randomly selected word
             giddy->randomWords[i] = GetRandomEasyChatWordFromUnlockedGroup(wordGroupsAndCount[var][0]);
         }
     }
@@ -428,16 +435,12 @@ static void InitGiddyTaleList(void)
 
 static void ResetBardFlag(void)
 {
-    struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
-
-    bard->hasChangedSong = FALSE;
+    (&gSaveBlock1.oldMan.bard)->hasChangedSong = FALSE;
 }
 
 static void ResetHipsterFlag(void)
 {
-    struct MauvilleManHipster *hipster = &gSaveBlock1.oldMan.hipster;
-
-    hipster->taughtWord = FALSE;
+    (&gSaveBlock1.oldMan.hipster)->taughtWord = FALSE;
 }
 
 static void ResetTraderFlag(void)
@@ -472,6 +475,9 @@ void ResetMauvilleOldManFlag(void)
     SetMauvilleOldManObjEventGfx();
 }
 
+// States and task data for Task_BardSong.
+// The function BardSing receives this task as an
+// argument and reads its state as well.
 enum {
     BARD_STATE_INIT,
     BARD_STATE_WAIT_BGM,
@@ -480,9 +486,6 @@ enum {
     BARD_STATE_WAIT_WORD,
     BARD_STATE_PAUSE,
 };
-
-#define BARD_SONG_BASE_VOLUME 0x100
-#define BARD_SONG_BASE_PITCH  0x200
 
 #define tState              data[0]
 #define tWordState          data[1]
@@ -498,11 +501,15 @@ enum {
 
 static void StartBardSong(bool8 useNewSongLyrics)
 {
-    u8 taskId = CreateTask(Task_BardSong, 0x50);
+    u8 taskId = CreateTask(Task_BardSong, 80);
 
     gTasks[taskId].tUseNewSongLyrics = useNewSongLyrics;
 }
 
+#define BARD_SONG_BASE_VOLUME 0x100
+#define BARD_SONG_BASE_PITCH  0x200
+
+// Sing one frame of the bard's song. 'task' is a pointer to Task_BardSong, which handles changing the states in here.
 static void BardSing(struct Task *task, struct BardSong *song)
 {
     switch (task->tState)
@@ -608,12 +615,13 @@ static void BardSing(struct Task *task, struct BardSong *song)
 
 static void Task_BardSong(u8 taskId)
 {
-    struct Task *task = &gTasks[taskId];  // r5
+    struct Task *task = &gTasks[taskId];
 
     BardSing(task, &gBardSong);
+
     switch (task->tState)
     {
-    case BARD_STATE_INIT:  // Initialize song
+    case BARD_STATE_INIT:
         PrepareSongText();
         Text_InitWindowWithTemplate(gMenuWindowPtr, &gMenuTextWindowTemplate);
         Text_StartPrinter(gMenuWindowPtr, gStringVar4, 2, 4, 15);
@@ -624,45 +632,51 @@ static void Task_BardSong(u8 taskId)
         FadeOutBGMTemporarily(4);
         task->tState = BARD_STATE_WAIT_BGM;
         break;
-    case BARD_STATE_WAIT_BGM:  // Wait for BGM to end
+    case BARD_STATE_WAIT_BGM:
         if (IsBGMPausedOrStopped())
             task->tState = BARD_STATE_GET_WORD;
         break;
-    case BARD_STATE_GET_WORD:  // Initialize word
-        {
-            struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
-            u8 *str = gStringVar4 + task->tCharIndex;
-            u16 wordLen = 0;
+    case BARD_STATE_GET_WORD:
+    {
+        struct MauvilleManBard *bard = &gSaveBlock1.oldMan.bard;
+        u8 *str = &gStringVar4[task->tCharIndex];
+        u16 wordLen = 0;
 
-            while (*str != CHAR_SPACE
-                && *str != CHAR_NEWLINE
-                && *str != EXT_CTRL_CODE_BEGIN
-                && *str != EOS)
-            {
-                str++;
-                wordLen++;
-            }
-            if (!task->tUseNewSongLyrics)
-                sUnusedPitchTableIndex = WORD_TO_PITCH_TABLE_INDEX(bard->songLyrics[task->tLyricsIndex]);
-            else
-                sUnusedPitchTableIndex = WORD_TO_PITCH_TABLE_INDEX(bard->newSongLyrics[task->tLyricsIndex]);
-            gBardSong.length /= wordLen;
-            if (gBardSong.length <= 0)
-                gBardSong.length = 1;
-            task->tLyricsIndex++;
-            if (task->tDelay == 0)
-            {
-                task->tState = BARD_STATE_HANDLE_WORD;
-                task->tWordState = 0;
-            }
-            else
-            {
-                task->tState = BARD_STATE_PAUSE;
-                task->tWordState = 0;
-            }
+        // Read letters until delimiter
+        while (*str != CHAR_SPACE
+            && *str != CHAR_NEWLINE
+            && *str != EXT_CTRL_CODE_BEGIN
+            && *str != EOS)
+        {
+            str++;
+            wordLen++;
         }
+
+        if (!task->tUseNewSongLyrics)
+            sUnusedPitchTableIndex = WORD_TO_PITCH_TABLE_INDEX(bard->songLyrics[task->tLyricsIndex]);
+        else
+            sUnusedPitchTableIndex = WORD_TO_PITCH_TABLE_INDEX(bard->newSongLyrics[task->tLyricsIndex]);
+
+        gBardSong.length /= wordLen;
+        if (gBardSong.length <= 0)
+            gBardSong.length = 1;
+
+        task->tLyricsIndex++;
+
+        if (task->tDelay == 0)
+        {
+            task->tState = BARD_STATE_HANDLE_WORD;
+            task->tWordState = 0;
+        }
+        else
+        {
+            task->tState = BARD_STATE_PAUSE;
+            task->tWordState = 0;
+        }
+    }
         break;
     case BARD_STATE_PAUSE:
+        // Wait before singing next word
         if (task->tDelay == 0)
             task->tState = BARD_STATE_HANDLE_WORD;
         else
@@ -671,6 +685,7 @@ static void Task_BardSong(u8 taskId)
     case BARD_STATE_HANDLE_WORD:
         if (gStringVar4[task->tCharIndex] == EOS)
         {
+            // End song
             FadeInNewBGM(MUS_POKE_CENTER, 6);
             m4aMPlayFadeOutTemporarily(&gMPlayInfo_SE2, 2);
             ScriptContext_Enable();
@@ -678,6 +693,7 @@ static void Task_BardSong(u8 taskId)
         }
         else if (gStringVar4[task->tCharIndex] == CHAR_SPACE)
         {
+            // End of easy chat word, move on to the next one.
             Text_PrintWindowSimple(gMenuWindowPtr);
             task->tCharIndex++;
             task->tState = BARD_STATE_GET_WORD;
@@ -685,25 +701,31 @@ static void Task_BardSong(u8 taskId)
         }
         else if (gStringVar4[task->tCharIndex] == CHAR_NEWLINE)
         {
+            // Handle newline
             task->tCharIndex++;
             task->tState = BARD_STATE_GET_WORD;
             task->tDelay = 0;
         }
         else if (gStringVar4[task->tCharIndex] == EXT_CTRL_CODE_BEGIN)
         {
+            // Handle ctrl code
+            // The only expected ctrl codes are those for clearing the end of the paragraph,
+            // so this assumes there's a new word coming and does a short delay before the next paragraph.
             task->tCharIndex += 2;  // skip over control codes
             task->tState = BARD_STATE_GET_WORD;
             task->tDelay = 8;
         }
         else if (gStringVar4[task->tCharIndex] == CHAR_BARD_WORD_DELIMIT)
         {
-            gStringVar4[task->tCharIndex] = CHAR_SPACE;  // restore it back to a space
+            // Space within the current easy chat word (see PrepareSongText), just replace it with a real space.
+            gStringVar4[task->tCharIndex] = CHAR_SPACE;
             Text_PrintWindowSimple(gMenuWindowPtr);
             task->tCharIndex++;
             task->tDelay = 0;
         }
         else
         {
+            // Handle regular word
             switch (task->tWordState)
             {
             case 0:
@@ -723,6 +745,8 @@ static void Task_BardSong(u8 taskId)
         }
         break;
     case BARD_STATE_WAIT_WORD:
+        // Wait for word to finish being sung.
+        // BardSing will continue to play it.
         task->tDelay--;
         if (task->tDelay == 0)
             task->tState = BARD_STATE_HANDLE_WORD;
@@ -919,25 +943,23 @@ static void ScrambleStatList(u8 *arr, s32 count)
     {
         u32 a = Random() % count;
         u32 b = Random() % count;
-        u8 temp = arr[a];
-        arr[a] = arr[b];
-        arr[b] = temp;
+        u8 temp;
+        SWAP(arr[a], arr[b], temp);
     }
 }
 
-// What purpose does this struct even serve? Only the length field is used.
+// Only numStories is read. Why are the other two fields stored here?
 static const struct {u32 numStories; struct MauvilleManStoryteller *unused1; u32 unused2;} sStorytellerStoryListInfo =
 {
     ARRAY_COUNT(sStorytellerStories),
     &gSaveBlock1.oldMan.storyteller,  // unused
-    12,                                    // unused
+    12,                               // unused
 };
 
 static bool8 StorytellerInitializeRandomStat(void)
 {
     u8 storyIds[sStorytellerStoryListInfo.numStories];
-    s32 i;
-    s32 j;
+    s32 i, j;
 
     ScrambleStatList(storyIds, ARRAY_COUNT(sStorytellerStories));
     for (i = 0; i < (s32)ARRAY_COUNT(sStorytellerStories); i++)
@@ -989,8 +1011,6 @@ static void PrintStoryList(void)
     Menu_PrintText(gText_StorytellerCancel, 1, 2 + i * 2);
 }
 
-static u8 sSelectedStory;
-
 static void Task_StoryListMenu(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -1027,7 +1047,7 @@ static void Task_StoryListMenu(u8 taskId)
 // Sets gSpecialVar_Result to TRUE if player selected a story
 void StorytellerStoryListMenu(void)
 {
-    CreateTask(Task_StoryListMenu, 0x50);
+    CreateTask(Task_StoryListMenu, 80);
 }
 
 void Script_StorytellerDisplayStory(void)
