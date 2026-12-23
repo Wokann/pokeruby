@@ -37,6 +37,7 @@ EWRAM_DATA static u8 sPreviousBoxOption = OPTION_WITHDRAW;
 EWRAM_DATA static struct ChooseBoxMenu *sChooseBoxMenu = NULL;
 
 // Main callbacks
+static void EnterPokeStorage(u8 boxOption);
 void CB2_InitPokeStorage(void);
 static void VBlankCB_PokeStorage(void);
 static void CB2_PokeStorage(void);
@@ -481,7 +482,7 @@ static void CreateMainMenu(u8 whichMenu)
     InitMenu(0, 1, 1, OPTIONS_COUNT, whichMenu, 12);
 }
 
-void CB2_ExitPokeStorage(void)
+static void CB2_ExitPokeStorage(void)
 {
     sPreviousBoxOption = gPokemonStorageSystemPtr->boxOption;
     gFieldCallback = FieldTask_ReturnToPcMenu;
@@ -581,7 +582,7 @@ void Debug_InitFirstStorageBoxMon(void)
 //  and for the Jump feature.
 //------------------------------------------------------------------------------
 
-void LoadChooseBoxMenuGfx(struct ChooseBoxMenu *menu, u16 tileTag, u16 palTag, u8 subpriority)
+static void LoadChooseBoxMenuGfx(struct ChooseBoxMenu *menu, u16 tileTag, u16 palTag, u8 subpriority)
 {
     struct SpritePalette palette = {
         sChooseBoxMenu_Pal, palTag
@@ -600,25 +601,25 @@ void LoadChooseBoxMenuGfx(struct ChooseBoxMenu *menu, u16 tileTag, u16 palTag, u
     menu->subpriority = subpriority;
 }
 
-void FreeChooseBoxMenu(void)
+static void FreeChooseBoxMenu(void)
 {
     FreeSpritePaletteByTag(sChooseBoxMenu->paletteTag);
     FreeSpriteTilesByTag(sChooseBoxMenu->tileTag);
     FreeSpriteTilesByTag(sChooseBoxMenu->tileTag + 1);
 }
 
-void CreateChooseBoxMenuSprites(u8 curBox)
+static void CreateChooseBoxMenuSprites(u8 curBox)
 {
     ChooseBoxMenu_CreateSprites(curBox);
 }
 
-void DestroyChooseBoxMenuSprites(void)
+static void DestroyChooseBoxMenuSprites(void)
 {
     ChooseBoxMenu_DestroySprites();
 }
 
 // For the popout window when choosing a box to deposit in or jump to
-u8 HandleChooseBoxMenuInput(void)
+static u8 HandleChooseBoxMenuInput(void)
 {
     if (JOY_NEW(B_BUTTON))
     {
@@ -908,7 +909,7 @@ static const struct SpritePalette sWaveformSpritePalette =
 
 // .text
 
-void EnterPokeStorage(u8 boxOption)
+static void EnterPokeStorage(u8 boxOption)
 {
     sCurrentBoxOption = boxOption;
     gPokemonStorageSystemPtr->boxOption = boxOption;

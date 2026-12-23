@@ -588,17 +588,6 @@ extern u8 gBattleControllerData[MAX_BATTLERS_COUNT];
 extern u8 gDebugBattleFlags;
 
 // battle_main.c
-void CB2_PreInitMultiBattle(void);
-void CB2_EndLinkBattle(void);
-void EndLinkBattleInSteps(void);
-void BattleIntroDrawTrainersOrMonsSprites(void);
-void BattleIntroPrintOpponentSendsOut(void);
-void BattleIntroOpponentSendsOutMonAnimation(void);
-void BattleIntroRecordMonsToDex(void);
-void BattleIntroPlayerSendsOutMonAnimation(void);
-void TryDoEventsBeforeFirstTurn(void);
-void HandleTurnActionSelectionState(void);
-
 #if DEBUG
 void CB2_StartDebugBattlePartyEditor(void);
 #endif // DEBUG

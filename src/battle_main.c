@@ -90,12 +90,15 @@ extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
 
 static void CB2_InitBattleInternal(void);
+static void CB2_PreInitMultiBattle(void);
 static void CB2_HandleStartMultiBattle(void);
 static void CB2_HandleStartBattle(void);
 static void SpriteCB_DebugBattleTransition(struct Sprite *sprite);
 void SpriteCB_DebugBattleTransition_Main(struct Sprite *sprite);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 static void BattleMainCB1(void);
+static void CB2_EndLinkBattle(void);
+static void EndLinkBattleInSteps(void);
 static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
 static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
 static void SpriteCB_Flicker(struct Sprite *sprite);
@@ -108,10 +111,17 @@ static void SpriteCB_BounceEffect(struct Sprite *sprite);
 static void BattleStartClearSetData(void);
 static void BattleIntroGetMonsData(void);
 static void BattleIntroPrepareBackgroundSlide(void);
+static void BattleIntroDrawTrainersOrMonsSprites(void);
 static void BattleIntroDrawPartySummaryScreens(void);
 static void BattleIntroPrintTrainerWantsToBattle(void);
 static void BattleIntroPrintWildMonAttacked(void);
+static void BattleIntroPrintOpponentSendsOut(void);
 static void BattleIntroPrintPlayerSendsOut(void);
+static void BattleIntroOpponentSendsOutMonAnimation(void);
+static void BattleIntroRecordMonsToDex(void);
+static void BattleIntroPlayerSendsOutMonAnimation(void);
+static void TryDoEventsBeforeFirstTurn(void);
+static void HandleTurnActionSelectionState(void);
 static void RunTurnActionsFunctions(void);
 static void SetActionsAndBattlersTurnOrder(void);
 static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void);
@@ -672,7 +682,7 @@ void PrepareOwnMultiPartnerBuffer(void)
     memcpy(eMultiTxBuffer.multiBattleMons, gMultiPartnerParty, MULTI_PARTY_SIZE * sizeof(struct MultiPartnerMenuPokemon));
 }
 
-void CB2_PreInitMultiBattle(void)
+static void CB2_PreInitMultiBattle(void)
 {
     u8 playerMultiplayerId;
     MainCallback *pSavedCallback;
@@ -1379,7 +1389,7 @@ void CB2_InitEndLinkBattle(void)
     gBattleCommunication[MULTIUSE_STATE] = 0;
 }
 
-void CB2_EndLinkBattle(void)
+static void CB2_EndLinkBattle(void)
 {
     EndLinkBattleInSteps();
     AnimateSprites();
@@ -1388,7 +1398,7 @@ void CB2_EndLinkBattle(void)
     RunTasks();
 }
 
-void EndLinkBattleInSteps(void)
+static void EndLinkBattleInSteps(void)
 {
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
@@ -3783,7 +3793,7 @@ static void BattleIntroPrepareBackgroundSlide(void)
     }
 }
 
-void BattleIntroDrawTrainersOrMonsSprites(void)
+static void BattleIntroDrawTrainersOrMonsSprites(void)
 {
     u8 *ptr;
     s32 i;
@@ -3951,7 +3961,7 @@ static void BattleIntroPrintWildMonAttacked(void)
     }
 }
 
-void BattleIntroPrintOpponentSendsOut(void)
+static void BattleIntroPrintOpponentSendsOut(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -3960,7 +3970,7 @@ void BattleIntroPrintOpponentSendsOut(void)
     }
 }
 
-void BattleIntroOpponentSendsOutMonAnimation(void)
+static void BattleIntroOpponentSendsOutMonAnimation(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -3982,7 +3992,7 @@ void BattleIntroOpponentSendsOutMonAnimation(void)
     }
 }
 
-void BattleIntroRecordMonsToDex(void)
+static void BattleIntroRecordMonsToDex(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -4012,7 +4022,7 @@ static void BattleIntroPrintPlayerSendsOut(void)
     }
 }
 
-void BattleIntroPlayerSendsOutMonAnimation(void)
+static void BattleIntroPlayerSendsOutMonAnimation(void)
 {
     if (gBattleControllerExecFlags == 0)
     {
@@ -4057,7 +4067,7 @@ void BattleIntroSwitchInPlayerMons(void)
     }
 }
 
-void TryDoEventsBeforeFirstTurn(void)
+static void TryDoEventsBeforeFirstTurn(void)
 {
     s32 i;
     s32 j;
@@ -4320,7 +4330,7 @@ enum
 };
 
 
-void HandleTurnActionSelectionState(void)
+static void HandleTurnActionSelectionState(void)
 {
     s32 i;
 

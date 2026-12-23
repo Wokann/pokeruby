@@ -184,7 +184,7 @@ void InitMonIconFields(void)
     gPokemonStorageSystemPtr->unkUnused1 = 0;
 }
 
-void CreateMovingMonIcon(void)
+static void CreateMovingMonIcon(void)
 {
     u32 personality = GetMonData(&gPokemonStorageSystemPtr->movingMon, MON_DATA_PERSONALITY);
     u16 species = GetMonData(&gPokemonStorageSystemPtr->movingMon, MON_DATA_SPECIES_OR_EGG);
@@ -193,7 +193,7 @@ void CreateMovingMonIcon(void)
     gPokemonStorageSystemPtr->movingMonSprite->callback = SpriteCB_HeldMon;
 }
 
-void InitBoxMonSprites(u8 boxId)
+static void InitBoxMonSprites(u8 boxId)
 {
     struct BoxPokemon *box = gPokemonStorage.boxes[boxId];
     u16 i;
@@ -216,7 +216,7 @@ void InitBoxMonSprites(u8 boxId)
     }
 }
 
-void CreateBoxMonIconAtPos(u8 boxPosition)
+static void CreateBoxMonIconAtPos(u8 boxPosition)
 {
     struct BoxPokemon *mon = gPokemonStorage.boxes[StorageGetCurrentBox()] + boxPosition;
     u16 species = GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG);
@@ -344,7 +344,7 @@ static u8 CreateBoxMonIconsInColumn(u8 boxPosition, u16 distance, s16 speed)
 #undef sDelay
 #undef sScrollOutX
 
-void InitBoxMonIconScroll(u8 boxId, s8 direction)
+static void InitBoxMonIconScroll(u8 boxId, s8 direction)
 {
     gPokemonStorageSystemPtr->iconScrollState = 0;
     gPokemonStorageSystemPtr->iconScrollToBoxId = boxId;
@@ -361,7 +361,7 @@ void InitBoxMonIconScroll(u8 boxId, s8 direction)
     StartBoxMonIconsScrollOut(gPokemonStorageSystemPtr->iconScrollSpeed);
 }
 
-bool8 UpdateBoxMonIconScroll(void)
+static bool8 UpdateBoxMonIconScroll(void)
 {
     if (gPokemonStorageSystemPtr->iconScrollDistance != 0)
         gPokemonStorageSystemPtr->iconScrollDistance--;
@@ -534,7 +534,7 @@ static void SpriteCB_MovePartyMonToNextSlot(struct Sprite *sprite)
 #undef sSpeedY
 #undef sMoveSteps
 
-void DestroyMovingMonIcon(void)
+static void DestroyMovingMonIcon(void)
 {
     if (gPokemonStorageSystemPtr->movingMonSprite != NULL)
     {
@@ -562,7 +562,7 @@ void MovePartySprites(s16 yDelta)
     }
 }
 
-void DestroyPartyMonIcon(u8 partyId)
+static void DestroyPartyMonIcon(u8 partyId)
 {
     if (gPokemonStorageSystemPtr->partySprites[partyId] != NULL)
     {
@@ -585,7 +585,7 @@ void DestroyAllPartyMonIcons(void)
     }
 }
 
-void SetMovingMonSprite(u8 mode, u8 id)
+static void SetMovingMonSprite(u8 mode, u8 id)
 {
     if (mode == MODE_PARTY)
     {
@@ -606,7 +606,7 @@ void SetMovingMonSprite(u8 mode, u8 id)
     gPokemonStorageSystemPtr->movingMonSprite->subpriority = 7;
 }
 
-void SetPlacedMonSprite(u8 boxId, u8 position)
+static void SetPlacedMonSprite(u8 boxId, u8 position)
 {
     if (boxId == TOTAL_BOXES_COUNT) // party mon
     {
@@ -624,7 +624,7 @@ void SetPlacedMonSprite(u8 boxId, u8 position)
     gPokemonStorageSystemPtr->movingMonSprite = NULL;
 }
 
-void SaveMonSpriteAtPos(u8 boxId, u8 position)
+static void SaveMonSpriteAtPos(u8 boxId, u8 position)
 {
     if (boxId == TOTAL_BOXES_COUNT) // party mon
         gPokemonStorageSystemPtr->shiftMonSpritePtr = &gPokemonStorageSystemPtr->partySprites[position];
@@ -635,7 +635,7 @@ void SaveMonSpriteAtPos(u8 boxId, u8 position)
     gPokemonStorageSystemPtr->shiftTimer = 0;
 }
 
-bool8 MoveShiftingMons(void)
+static bool8 MoveShiftingMons(void)
 {
     if (gPokemonStorageSystemPtr->shiftTimer == 16)
         return FALSE;
@@ -666,7 +666,7 @@ bool8 MoveShiftingMons(void)
     return TRUE;
 }
 
-void SetReleaseMon(u8 mode, u8 position)
+static void SetReleaseMon(u8 mode, u8 position)
 {
     switch (mode)
     {
@@ -692,7 +692,7 @@ void SetReleaseMon(u8 mode, u8 position)
     }
 }
 
-bool8 TryHideReleaseMonSprite(void)
+static bool8 TryHideReleaseMonSprite(void)
 {
     if (*gPokemonStorageSystemPtr->releaseMonSpritePtr == NULL
     || (*gPokemonStorageSystemPtr->releaseMonSpritePtr)->invisible)
@@ -704,7 +704,7 @@ bool8 TryHideReleaseMonSprite(void)
     return TRUE;
 }
 
-void DestroyReleaseMonIcon(void)
+static void DestroyReleaseMonIcon(void)
 {
     if (*gPokemonStorageSystemPtr->releaseMonSpritePtr != NULL)
     {
