@@ -3795,7 +3795,7 @@ void BattleIntroDrawTrainersOrMonsSprites(void)
         for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
         {
             if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-             && GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
+                && GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
             {
                 ptr = (u8 *)&gBattleMons[gActiveBattler];
                 for (i = 0; i < sizeof(struct BattlePokemon); i++)
