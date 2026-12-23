@@ -1,37 +1,36 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "math_util.h"
-#include "random.h"
-#include "graphics.h"
-#include "ewram.h"
 #include "event_data.h"
+#include "ewram.h"
 #include "field_screen_effect.h"
-#include "constants/game_stat.h"
+#include "graphics.h"
 #include "m4a.h"
 #include "main.h"
+#include "math_util.h"
 #include "menu.h"
 #include "menu_cursor.h"
 #include "menu_helpers.h"
 #include "overworld.h"
 #include "palette.h"
-#include "pokemon.h"
-#include "roulette.h"
-#include "constants/roulette.h"
-#include "constants/coins.h"
 #include "palette_util.h"
+#include "pokemon.h"
+#include "random.h"
+#include "roulette.h"
 #include "rtc.h"
-#include "constants/songs.h"
-#include "sound.h"
+#include "scanline_effect.h"
 #include "script.h"
-#include "constants/species.h"
+#include "sound.h"
 #include "sprite.h"
-
-#include "strings.h"
 #include "string_util.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
 #include "trig.h"
-#include "scanline_effect.h"
+#include "constants/coins.h"
+#include "constants/game_stat.h"
+#include "constants/rgb.h"
+#include "constants/roulette.h"
+#include "constants/songs.h"
+#include "constants/species.h"
 
 #define BALLS_PER_ROUND 6
 
@@ -122,8 +121,39 @@
 
 #define MAX_MULTIPLIER 12
 
+#define PALTAG_SHADOW 1
+#define PALTAG_BALL 2
+#define PALTAG_BALL_COUNTER 3
+#define PALTAG_CURSOR 4
+#define PALTAG_INTERFACE 5
+#define PALTAG_SHROOMISH 6
+#define PALTAG_TAILLOW   7
+#define PALTAG_GRID_ICONS 8
+#define PALTAG_WYNAUT    9
+#define PALTAG_AZURILL   10
+#define PALTAG_SKITTY    11
+#define PALTAG_MAKUHITA  12
+#define PALTAG_EXTRA_1   13
+#define PALTAG_EXTRA_2   14
+#define PALTAG_EXTRA_3   15
+#define PALTAG_EXTRA_4   16
+
+#define GFXTAG_WHEEL_ICONS 0
+#define GFXTAG_HEADERS 4
+#define GFXTAG_GRID_ICONS 5
+#define GFXTAG_WHEEL_CENTER 6
+#define GFXTAG_CREDIT 7
+#define GFXTAG_CREDIT_DIGIT 8
+#define GFXTAG_MULTIPLIER 9
+#define GFXTAG_BALL_COUNTER 10
+#define GFXTAG_CURSOR 11
+
+// 2 different Roulette tables with 2 different rates (normal vs service day special)
+// & 1 gets which table, >> 7 gets if ROULETTE_SPECIAL_RATE is set
 #define GET_MIN_BET_ID(var) (((var) & 1) + (((var) >> 7) * 2))
 
+// Having Shroomish or Taillow in the party can make rolls more consistent in length
+// It also increases the likelihood that, if they appear to unstick a ball, they'll move it to a slot the player bet on
 #define HAS_SHROOMISH  (1 << 0)
 #define HAS_TAILLOW    (1 << 1)
 
@@ -142,6 +172,8 @@ enum {
     SELECT_STATE_ERASE = 0xFF,
 };
 
+// Roulette uses a large amount of sprites, and stores ids for these in a single array
+// Many are looped over rather than referenced directly
 enum {
     SPR_WHEEL_BALL_1,
     SPR_WHEEL_BALL_2,
@@ -209,65 +241,15 @@ enum {
     SPR_63,
 };
 
+// Start points for sprite IDs that are looped over
+#define SPR_WHEEL_BALLS SPR_WHEEL_BALL_1
 #define SPR_WHEEL_ICONS SPR_WHEEL_ICON_ORANGE_WYNAUT
+#define SPR_BALL_COUNTER SPR_BALL_COUNTER_1
+#define SPR_CREDIT_DIGITS SPR_CREDIT_DIG_1
+#define SPR_GRID_ICONS SPR_GRID_ICON_ORANGE_WYNAUT
 #define SPR_POKE_HEADERS SPR_POKE_HEADER_1
-
-struct Roulette /* ewram + 0x19000 */
-{
-    u8 unk0;
-    u8 shroomishShadowTimer;
-    u8 partySpeciesFlags;
-    bool8 useTaillow:5;
-    bool8 ballStuck:1;
-    bool8 ballUnstuck:1;
-    bool8 ballRolling:1;
-    u8 tableId:2;
-    u8 unused:5;
-    bool8 isSpecialRate:1;
-    u32 hitFlags;
-    u8 hitSquares[BALLS_PER_ROUND];
-    u8 pokeHits[NUM_BOARD_POKES];
-    u8 colorHits[NUM_BOARD_COLORS];
-    u8 minBet;
-    u8 curBallNum:4;
-    u8 unk1:4;
-    u8 betSelection[BALLS_PER_ROUND];
-    u8 wheelDelayTimer;
-    u8 wheelSpeed;
-    u8 wheelDelay;
-    s16 wheelAngle;
-    s16 gridX;
-    s16 selectionRectDrawState;
-    s16 updateGridHighlight;
-    struct OamMatrix wheelRotation;
-    u16 shroomishShadowAlpha;
-    struct Sprite *ball;
-    u8 spriteIds[MAX_SPRITES]; // Sprite IDs
-    u8 curBallSpriteId;
-    u8 ballState;
-    u8 hitSlot;
-    u8 stuckHitSlot;
-    s16 ballTravelDist;
-    s16 ballTravelDistFast;
-    s16 ballTravelDistMed;
-    s16 ballTravelDistSlow;
-    float ballAngle;
-    float ballAngleSpeed;
-    float ballAngleAccel;
-    float ballDistToCenter;
-    float ballFallSpeed;
-    float ballFallAccel;
-    float varA0;
-    u8 playTaskId;
-    u8 spinTaskId;
-    u8 filler_1[2];
-    u16 taskWaitDelay;
-    u16 taskWaitKey;
-    TaskFunc nextTask;
-    u8 filler_2[4];
-    TaskFunc prevTask;
-    struct RouletteFlashUtil flashUtil;
-}; // size: 0x17C
+#define SPR_COLOR_HEADERS SPR_COLOR_HEADER_1
+#define SPR_GRID_BALLS SPR_GRID_BALL_1
 
 struct Shroomish
 {
@@ -285,7 +267,7 @@ struct Taillow
 
 struct RouletteTable
 {
-    u8 minBet;
+    u8 minBet; // Never read
     u8 randDistanceHigh;
     u8 randDistanceLow;
     u8 wheelSpeed;
@@ -295,18 +277,18 @@ struct RouletteTable
     struct Taillow taillow;
     u16 ballSpeed;
     u16 baseTravelDist;
-    float var1C;
+    f32 var1C;
 };
 
 struct GridSelection
 {
     u8 spriteIdOffset;
     u8 baseMultiplier:4;
-    u8 column:4;
-    u8 row;
+    u8 column:4; // Never read
+    u8 row;      // Never read
     u8 x;
     u8 y;
-    u8 var05;
+    u8 var05;    // Never read
     u8 tilemapOffset;
     u8 var07;
     u32 flag;
@@ -317,11 +299,68 @@ struct GridSelection
 
 struct RouletteSlot
 {
-    u8 id1;
-    u8 id2;
+    u8 id1; // Never read
+    u8 id2; // Never read
     u8 gridSquare;
     u32 flag;
 };
+
+struct Roulette /* ewram + 0x19000 */
+{
+    u8 unk0; // Never read
+    u8 shroomishShadowTimer;
+    u8 partySpeciesFlags;
+    bool8 useTaillow:5;
+    bool8 ballStuck:1;
+    bool8 ballUnstuck:1;
+    bool8 ballRolling:1; // Never read
+    u8 tableId:2;
+    u8 unused:5;
+    bool8 isSpecialRate:1;
+    u32 hitFlags;
+    u8 hitSquares[BALLS_PER_ROUND];
+    u8 pokeHits[NUM_BOARD_POKES];
+    u8 colorHits[NUM_BOARD_COLORS];
+    u8 minBet;
+    u8 curBallNum:4; // Never actually gets incremented, tracked with tBallNum instead
+    u8 unk1:4; // Never read
+    u8 betSelection[BALLS_PER_ROUND]; // All entries are cleared, but only the first stores a bet
+    u8 wheelDelayTimer;
+    u8 wheelSpeed;
+    u8 wheelDelay;
+    s16 wheelAngle;
+    s16 gridX;
+    s16 selectionRectDrawState;
+    s16 updateGridHighlight;
+    struct OamMatrix wheelRotation;
+    u16 shroomishShadowAlpha;
+    struct Sprite *ball;
+    u8 spriteIds[MAX_SPRITES];
+    u8 curBallSpriteId;
+    u8 ballState;
+    u8 hitSlot;
+    u8 stuckHitSlot;
+    s16 ballTravelDist; // Never read
+    s16 ballTravelDistFast;
+    s16 ballTravelDistMed;
+    s16 ballTravelDistSlow;
+    f32 ballAngle;
+    f32 ballAngleSpeed;
+    f32 ballAngleAccel;
+    f32 ballDistToCenter;
+    f32 ballFallSpeed;
+    f32 ballFallAccel;
+    f32 varA0;
+    u8 playTaskId;
+    u8 spinTaskId;
+    u8 filler_1[2];
+    u16 taskWaitDelay;
+    u16 taskWaitKey;
+    TaskFunc nextTask;
+    u8 filler_2[4];
+    TaskFunc prevTask;
+    struct RouletteFlashUtil flashUtil;
+}; // size: 0x17C
 
 #if DEBUG
 void *gRouletteDebugState;
@@ -779,12 +818,11 @@ static const struct RouletteSlot sRouletteSlots[] =
     },
 };
 
-static const u8 sTableMinBets[] = {
-    1, 3,
-    1, 6,
-};
+static const u8 sTableMinBets[] = {1, 3, 1, 6};
 
-static const struct RouletteTable sRouletteTables[] = {
+static const struct RouletteTable sRouletteTables[] =
+{
+    // Left table
     {
         .minBet = 1,
         .randDistanceHigh = DEGREES_PER_SLOT * 2,
@@ -804,7 +842,9 @@ static const struct RouletteTable sRouletteTables[] = {
         .ballSpeed = 10,
         .baseTravelDist = 360,
         .var1C = -0.5f
-    }, {
+    },
+    // Right table
+    {
         .minBet = 3,
         .randDistanceHigh = DEGREES_PER_SLOT,
         .randDistanceLow = DEGREES_PER_SLOT / 2,
@@ -826,6 +866,7 @@ static const struct RouletteTable sRouletteTables[] = {
     }
 };
 
+// Data to flash the color indicator for each slot on the roulette wheel
 static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS + 1] =
 {
     { // F_FLASH_COLOR_O_WYNAUT
@@ -960,6 +1001,8 @@ static const struct RouletteFlashSettings sFlashData_Colors[NUM_ROULETTE_SLOTS +
     },
 };
 
+// Data to flash any Pokémon icon (F_FLASH_ICON) on the roulette wheel. One entry for each color row
+// Each poke icon flashes with the tint of the row color it belongs to, so the Pokémon itself is irrelevant
 static const struct RouletteFlashSettings sFlashData_PokeIcons[NUM_BOARD_COLORS] =
 {
     [GET_ROW_IDX(ROW_ORANGE)] = {
@@ -994,12 +1037,14 @@ static const struct RouletteFlashSettings sFlashData_PokeIcons[NUM_BOARD_COLORS]
     }
 };
 
-static const struct YesNoFuncTable sYesNoTable_AcceptMinBet = {
+static const struct YesNoFuncTable sYesNoTable_AcceptMinBet =
+{
     Task_AcceptMinBet,
     Task_DeclineMinBet
 };
 
-static const struct YesNoFuncTable sYesNoTable_KeepPlaying = {
+static const struct YesNoFuncTable sYesNoTable_KeepPlaying =
+{
     Task_ContinuePlaying,
     Task_StopPlaying
 };
@@ -1012,11 +1057,11 @@ EWRAM_DATA u8 gRouletteDebugForceBallStuck = 0;
 
 static void CB2_Roulette(void)
 {
-	RunTasks();
-	AnimateSprites();
-	BuildOamBuffer();
-	if (sRoulette->flashUtil.enabled)
-	   RouletteFlash_Run(&sRoulette->flashUtil);
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    if (sRoulette->flashUtil.enabled)
+        RouletteFlash_Run(&sRoulette->flashUtil);
 }
 
 static void VBlankCB_Roulette(void)
@@ -1039,10 +1084,10 @@ static void VBlankCB_Roulette(void)
         REG_BG0CNT = BGCNT_SCREENBASE(31);
         DmaCopy16(3, &gBGTilemapBuffers[2][224], (void *)BG_SCREEN_ADDR(31) + 0x1C0, 0x340);
         sRoulette->selectionRectDrawState = SELECT_STATE_UPDATE;
-    break;
+        break;
     case SELECT_STATE_UPDATE:
         DmaCopy16(3, &gBGTilemapBuffers[2][224], (void *)BG_SCREEN_ADDR(31) + 0x1C0, 0x340);
-    break;
+        break;
     case SELECT_STATE_ERASE:
         REG_BG0CNT = BGCNT_SCREENBASE(31) | BGCNT_CHARBASE(2);
         DmaFill16(3, 0, (void *)BG_SCREEN_ADDR(31) + 0x1C0, 0x340);
@@ -1057,7 +1102,8 @@ static void InitRouletteTableData(void)
     u8 i;
     u32 minBet;
     const struct RouletteTable *tables;
-    u16 bgColors[] = {RGB(24, 4, 10), RGB(10, 19, 6), RGB(24, 4, 10)};
+    u16 bgColors[3] = {RGB(24, 4, 10), RGB(10, 19, 6), RGB(24, 4, 10)}; // 3rd is never used, same as 1st
+
     memset(sRoulette, 0, sizeof(*sRoulette));
     sRoulette->tableId = (gSpecialVar_0x8004 & 1);
     if (gSpecialVar_0x8004 & ROULETTE_SPECIAL_RATE)
@@ -1067,10 +1113,15 @@ static void InitRouletteTableData(void)
     sRoulette->wheelDelay   = tables[sRoulette->tableId].wheelDelay;
     sRoulette->minBet = minBet = sTableMinBets[sRoulette->tableId + sRoulette->isSpecialRate * 2];
     sRoulette->unk1 = 1;
+
+    // Left table (with min bet of 1) has red background, other table has green
     if (minBet == 1)
         gPlttBufferUnfaded[BG_PLTT_ID(0)] = gPlttBufferUnfaded[BG_PLTT_ID(5) + 1] = gPlttBufferFaded[BG_PLTT_ID(0)] = gPlttBufferFaded[BG_PLTT_ID(5) + 1] = bgColors[0];
     else
         gPlttBufferUnfaded[BG_PLTT_ID(0)] = gPlttBufferUnfaded[BG_PLTT_ID(5) + 1] = gPlttBufferFaded[BG_PLTT_ID(0)] = gPlttBufferFaded[BG_PLTT_ID(5) + 1] = bgColors[1];
+
+    // Init flash util for flashing the selected colors on the wheel
+    // + 1 for the additional entry to flash the outer edges on a win
     RouletteFlash_Reset((&sRoulette->flashUtil));
     for (i = 0; i < NUM_ROULETTE_SLOTS + 1; i++)
         RouletteFlash_Add((&sRoulette->flashUtil), i, &sFlashData_Colors[i]);
@@ -1089,6 +1140,7 @@ static void InitRouletteTableData(void)
     RtcCalcLocalTime();
 }
 
+// Task data for the roulette game tasks, starting with Task_StartPlaying
 #define tMultiplier      data[2]
 #define tSelectionId     data[4]
 #define tWonBet          data[5]
@@ -1276,6 +1328,7 @@ static void UpdateGridSelectionRect(u8 selectionId)
         FillTilemapRect(&gBGTilemapBuffers[2][0], 0, 14, 7, 16, 13);
         SetTilemapRect(&gBGTilemapBuffers[2][0], ewram18800 + 0x140, 14, tileY, 16, 3);
         break;
+    // Individual square
     default:
         tileX = (GET_COL(selectionId) * 3 + 14);
         tileY = ((selectionId - 1) / 5 * 3 + 7);
@@ -1309,12 +1362,15 @@ static void Task_SelectFirstEmptySquare(u8 taskId)
 
     if (sRoulette->hitFlags & F_ORANGE_ROW)
     {
+        // If the whole orange row is filled, get first in green row
         for (i = SQU_GREEN_WYNAUT; (i < SQU_GREEN_MAKUHITA); i++)
             if ((sRoulette->hitFlags & sGridSelections[i].flag) == 0)
                 break;
     }
     else
     {
+        // Otherwise get first in orange row
+        // With only 6 balls both rows can't be filled, no need to check purple row
         for (i = SQU_ORANGE_WYNAUT; (i < SQU_ORANGE_MAKUHITA + 1); i++)
             if ((sRoulette->hitFlags & sGridSelections[i].flag) == 0)
                 break;
@@ -1337,15 +1393,15 @@ static bool8 CanMoveSelectionInDir(s16 *selectionId, u8 dir)
     originalSelection = (u8)*selectionId;
     switch (dir)
     {
-    case 0:
-    case 1:
+    case 0: // UP
+    case 1: // DOWN
         minSelection = GET_COL(*selectionId);
         maxSelection = minSelection + ROW_PURPLE;
         if (minSelection == SELECTION_NONE)
             minSelection = 5;
         break;
-    case 2:
-    case 3:
+    case 2: // LEFT
+    case 3: // RIGHT
         minSelection = GET_ROW(*selectionId);
         maxSelection = minSelection + COL_MAKUHITA;
         if (minSelection == SELECTION_NONE)
@@ -1402,13 +1458,16 @@ static void ProcessBetGridInput(u8 taskId)
         sRoulette->flashUtil.palettes[FLASH_ICON_2].available = FALSE;
         sRoulette->flashUtil.palettes[FLASH_ICON].available = FALSE;
         FlashSelectionOnWheel(gTasks[taskId].tSelectionId);
+
+        // Switch all the poke (column) headers to gray outlines
         for (i = 0; i < NUM_BOARD_POKES; i++)
         {
             gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].oam.tileNum =
             gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].sheetTileStart
             + (*gSprites[sRoulette->spriteIds[i + SPR_POKE_HEADERS]].anims)->type;
         }
-        if ((u16)(gTasks[taskId].tSelectionId - 1) < COL_MAKUHITA && !(sRoulette->hitFlags & sGridSelections[gTasks[taskId].tSelectionId].flag) )
+        // If the current selection is a column with at least 1 unhit space, fill in the header
+        if ((u16)(gTasks[taskId].tSelectionId - 1) < COL_MAKUHITA && !(sRoulette->hitFlags & sGridSelections[gTasks[taskId].tSelectionId].flag))
         {
             headerOffset = gTasks[taskId].tSelectionId - 1;
             gSprites[sRoulette->spriteIds[headerOffset + SPR_POKE_HEADERS]].oam.tileNum =
@@ -1444,26 +1503,32 @@ static void Task_PlaceBet(u8 taskId)
 static void Task_HandleBetGridInput(u8 taskId)
 {
     ProcessBetGridInput(taskId);
+
+    // Flash selection rect
     switch (gTasks[taskId].data[1])
     {
     case 0:
         UpdateGridSelectionRect(gTasks[taskId].tSelectionId);
-        gTasks[taskId].data[1]+= 1;
-    break;
+        gTasks[taskId].data[1]++;
+        break;
     case 30:
         UpdateGridSelectionRect(SELECTION_NONE);
-        gTasks[taskId].data[1]+= 1;
-    break;
+        gTasks[taskId].data[1]++;
+        break;
     case 59:
         gTasks[taskId].data[1] = 0;
-    break;
+        break;
     default:
         gTasks[taskId].data[1]++;
     }
+
     if (JOY_NEW(A_BUTTON))
     {
-        if ((sRoulette->hitFlags & sGridSelections[gTasks[taskId].tSelectionId].flag))
+        if (sRoulette->hitFlags & sGridSelections[gTasks[taskId].tSelectionId].flag)
+        {
+            // This square or all squares in the selected row or column have already been hit
             PlaySE(SE_BOO);
+        }
         else
         {
             m4aSongNumStart(SE_SHOP);
@@ -1476,8 +1541,10 @@ static void Task_SlideGridOffscreen(u8 taskId)
 {
     if (gTasks[taskId].data[1]-- > 0)
     {
+        // Slide wheel over
         if (gTasks[taskId].data[1] > 2)
             gSpriteCoordOffsetX += 2;
+        // Slide grid over
         if ((sRoulette->gridX += 4) == 104)
             gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]].callback = &SpriteCallbackDummy;
     }
@@ -1490,13 +1557,18 @@ static void Task_SlideGridOffscreen(u8 taskId)
     }
 }
 
+// Each table has a set base distance used to determine how far the ball will travel
+// Each roll a random value is generated to add onto this distance
+// The random offset ranges from -(n / 2) to (n - 1) / 2 for the returned value n.
+// i.e. the lower this value is, the closer the roll will be to a consistent distance
+// Odds of a lower value increase as play continues, if the player has Shroomish and/or Taillow in the party, and dependent on the time
 static u8 GetRandomForBallTravelDistance(u16 ballNum, u16 rand)
 {
     u8 timeh;
     switch (sRoulette->partySpeciesFlags)
     {
-    case HAS_SHROOMISH: // SHROOMISH
-    case HAS_TAILLOW: // TAILLOW
+    case HAS_SHROOMISH:
+    case HAS_TAILLOW:
         // one of the two is in party
         timeh = gLocalTime.hours - 4;
         if (!(timeh > 5))
@@ -1604,12 +1676,14 @@ static void Task_InitBallRoll(u8 taskId)
     u16 travelDist = 0;
     u16 rand;
     u16 randmod;
-    u16 startAngles[] = {0, 180, 90, 270};
+    u16 startAngles[4] = {0, 180, 90, 270}; // possible angles to start ball from
+
     rand = Random();
     randmod = rand % 100;
     sRoulette->curBallSpriteId = gTasks[taskId].tBallNum;
     sRoulette->stuckHitSlot = travelDist;
     sRoulette->hitSlot = travelDist;
+    // travelDist is still zero (BALL_STATE_ROLLING)
     sRoulette->ballState = travelDist;
     randTravelMod = GetRandomForBallTravelDistance(gTasks[taskId].tTotalBallNum, rand);
     randTravelDist = (rand % randTravelMod) - (randTravelMod / 2);
@@ -1622,12 +1696,12 @@ static void Task_InitBallRoll(u8 taskId)
     else
         startAngleId = (1 - startAngleId) * 2;
     sRoulette->ballTravelDist = travelDist = sRouletteTables[sRoulette->tableId].baseTravelDist + randTravelDist;
-    //
+
     travelDist = S16TOPOSFLOAT(travelDist) / 5.0f;
     sRoulette->ballTravelDistFast = travelDist * 3;
     sRoulette->ballTravelDistMed = travelDist;
     sRoulette->ballTravelDistSlow = travelDist;
-    //
+
     sRoulette->ballAngle = S16TOPOSFLOAT(startAngles[(rand & 1) + startAngleId]);
     sRoulette->ballAngleSpeed = S16TOPOSFLOAT(sRouletteTables[sRoulette->tableId].ballSpeed);
     sRoulette->ballAngleAccel = ((sRoulette->ballAngleSpeed * 0.5f) - sRoulette->ballAngleSpeed) / S16TOPOSFLOAT(travelDist * 3);
@@ -1654,8 +1728,10 @@ static void Task_RollBall(u8 taskId)
 
 static void Task_RecordBallHit(u8 taskId)
 {
+    // Wait for ball to finish rolling
     if (sRoulette->ballState != BALL_STATE_ROLLING)
     {
+        // If the ball got stuck, wait for it to be unstuck
         if (sRoulette->ballStuck)
         {
             if (sRoulette->ballUnstuck)
@@ -1695,8 +1771,11 @@ static void Task_SlideGridOnscreen(u8 taskId)
 {
     if (gTasks[taskId].data[1]-- > 0)
     {
+        // Slide wheel over
         if (gTasks[taskId].data[1] > 2)
             gSpriteCoordOffsetX -= 2;
+
+        // Slide grid over
         if ((sRoulette->gridX -= 4) == 104)
             gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]].callback = SpriteCB_GridSquare;
     }
@@ -1718,10 +1797,12 @@ static void Task_FlashBallOnWinningSquare(u8 taskId)
         switch (gTasks[taskId].data[1] % 16)
         {
         case 8:
+            // Winning square occluded by ball
             ShowHideGridIcons(FALSE, 255);
             ShowHideGridBalls(FALSE, 255);
             break;
         case 0:
+            // Winning square uncovered
             ShowHideGridIcons(FALSE, (u8)gTasks[taskId].tWinningSquare);
             ShowHideGridBalls(FALSE, (u8)gTasks[taskId].tBallNum - 1);
             break;
@@ -1858,23 +1939,27 @@ static void Task_TryPrintEndTurnMsg(u8 taskId)
     {
         if (gTasks[taskId].tBallNum == BALLS_PER_ROUND)
         {
+            // Reached Ball 6, clear board
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(Roulette_Text_BoardWillBeCleared, 1, 15);
             StartTaskAfterDelayOrInput(taskId, &Task_ClearBoard, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         else if (gTasks[taskId].tCoins == MAX_COINS)
         {
+            // Player maxed out coins
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(Roulette_Text_CoinCaseIsFull, 1, 15);
             StartTaskAfterDelayOrInput(taskId, Task_AskKeepPlaying, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         else
         {
+            // No special msg, ask to continue
             gTasks[taskId].func = Task_AskKeepPlaying;
         }
     }
     else
     {
+        // Not enough coins for another bet
         Menu_DrawStdWindowFrame(0, 14, 29, 19);
         Menu_PrintText(Roulette_Text_NoCoinsLeft, 1, 15);
         StartTaskAfterDelayOrInput(taskId, Task_StopPlaying, 60, A_BUTTON | B_BUTTON);
@@ -1917,7 +2002,7 @@ static void ExitRoulette(u8 taskId)
     gTasks[taskId].func = Task_ExitRoulette;
 }
 
-static void Task_ExitRoulette(u8 taskId) // end roulette ?
+static void Task_ExitRoulette(u8 taskId)
 {
     if (UpdatePaletteFade() == 0)
     {
@@ -1964,7 +2049,7 @@ static void StartTaskAfterDelayOrInput(u8 taskId, TaskFunc task, u16 delay, u16 
     sRoulette->nextTask = task;
     sRoulette->taskWaitDelay = delay;
     if (delay == NO_DELAY && key == 0)
-        sRoulette->taskWaitKey = 0xffff;
+        sRoulette->taskWaitKey = 0xFFFF;
     else
         sRoulette->taskWaitKey = key;
     gTasks[taskId].func = Task_WaitForNextTask;
@@ -2021,6 +2106,7 @@ static u8 RecordHit(u8 taskId, u8 slotId)
         sRoulette->hitSquares[gTasks[taskId].tBallNum - 1] = sRouletteSlots[slotId].gridSquare;
         gTasks[taskId].tWinningSquare = sRouletteSlots[slotId].gridSquare;
         sRoulette->hitFlags |= sRouletteSlots[slotId].flag;
+        // If hit every color of a poke, set column completed
         for (i = 0; i < NUM_BOARD_POKES; i++)
         {
             if (sRouletteSlots[slotId].flag & columnFlags[i])
@@ -2028,6 +2114,7 @@ static u8 RecordHit(u8 taskId, u8 slotId)
             if (sRoulette->pokeHits[i] > NUM_BOARD_COLORS - 1)
                 sRoulette->hitFlags |= columnFlags[i];
         }
+        // If hit every poke of a color, set row completed
         for (j = 0; j < NUM_BOARD_COLORS; j++)
         {
             if (sRouletteSlots[slotId].flag & rowFlags[j])
@@ -2079,6 +2166,7 @@ static void FlashSelectionOnWheel(u8 selectionId)
     case ROW_ORANGE:
     case ROW_GREEN:
     case ROW_PURPLE:
+        // Flash colors of row selection
         for (i = (selectionId + 1); i < (selectionId + 5); i++)
             if (!(sRoulette->hitFlags & sGridSelections[i].flag))
                 flashFlags |= sGridSelections[i].flashFlags;
@@ -2086,13 +2174,16 @@ static void FlashSelectionOnWheel(u8 selectionId)
         break;
     default:
     {
+        // Selection is either a column or individual square
         struct RouletteFlashSettings iconFlash[NUM_BOARD_COLORS];
         memcpy(iconFlash, sFlashData_PokeIcons, sizeof iconFlash);
         if (selectionId >= COL_WYNAUT && selectionId <= COL_MAKUHITA)
-            numSelected = NUM_BOARD_COLORS;
+            numSelected = NUM_BOARD_COLORS; // Selection is full column
         else
             numSelected = 1;
         palOffset = GET_ROW_IDX(selectionId);
+        // The specific color of the poke it references doesn't matter, because the icons of a poke share a palette
+        // So it just uses the first sprite ID of each
         switch (GET_COL(selectionId))
         {
             case COL_WYNAUT:
@@ -2110,6 +2201,7 @@ static void FlashSelectionOnWheel(u8 selectionId)
         }
         if (numSelected == 1)
         {
+            // Selection is individual square, add entry in flash util for its icon
             if (!(sRoulette->hitFlags & sGridSelections[selectionId].flag))
             {
                 iconFlash[GET_ROW_IDX(selectionId)].paletteOffset += palOffset;
@@ -2120,6 +2212,8 @@ static void FlashSelectionOnWheel(u8 selectionId)
         }
         else
         {
+            // Selection is full column, add entry in flash util for each unhit space's icon
+            // If there is only 1 unhit space, also add its flags so its color will flash as well
             for (i = 0; i < NUM_BOARD_COLORS; i++)
             {
                 u8 columnSlotId = i * 5 + selectionId + 5;
@@ -2132,9 +2226,11 @@ static void FlashSelectionOnWheel(u8 selectionId)
                     numSelected--;
                 }
             }
+            // If there was more than 1 space in the column, reset flags; only icons will flash
             if (numSelected != 2)
                 flashFlags = 0;
         }
+        // Do flash
         RouletteFlash_Enable(&sRoulette->flashUtil, flashFlags |= sGridSelections[selectionId].flashFlags);
         break;
     }
@@ -2150,6 +2246,8 @@ static void DrawGridBackground(u8 selectionId)
     vu8 tilemapOffset;
     u8 selectionIds[NUM_BOARD_POKES >= NUM_BOARD_COLORS ? NUM_BOARD_POKES + 1 : NUM_BOARD_COLORS + 1];
     u8 numSquares;
+    // Highlight selected square
+    // (just buffers the highlight, it's actually drawn in VBlankCB_Roulette)
     sRoulette->updateGridHighlight = TRUE;
     ShowHideGridIcons(FALSE, 0);
     SetTilemapRect(gBGTilemapBuffers[1], ewram18800, 14, 7, 16, 13);
@@ -2158,17 +2256,18 @@ static void DrawGridBackground(u8 selectionId)
     case SELECTION_NONE:
         return;
     case COL_WYNAUT ... COL_MAKUHITA:
-        numSquares = NUM_BOARD_COLORS + 1;
+        numSquares = NUM_BOARD_COLORS + 1; // For each poke column, 3 colors and a header
         for (i = 0; i < numSquares; i++)
             selectionIds[i] = i * ROW_ORANGE + selectionId;
         break;
     case ROW_ORANGE:
     case ROW_GREEN:
     case ROW_PURPLE:
-        numSquares = NUM_BOARD_POKES + 1;
+        numSquares = NUM_BOARD_POKES + 1; // For each color row, 4 pokes and a header
         for (i = 0; i < numSquares; i++)
             selectionIds[i] = i + selectionId;
         break;
+    // Individual square
     default:
         numSquares = 1;
         selectionIds[0] = selectionId;
@@ -2177,6 +2276,8 @@ static void DrawGridBackground(u8 selectionId)
     {
         tilemapOffset = sGridSelections[selectionIds[i]].tilemapOffset;
         x = sGridSelections[selectionIds[i]].x;
+        // Grid square highlight is drawn in 9 segments, starting from the top left of the square
+        // Each iteration of this loop draws 3 segments to form a single horizontal segment
         for (j = 0; j < 3; j++)
         {
             y = (sGridSelections[selectionIds[i]].y + j) * 32;
@@ -2196,15 +2297,18 @@ static u8 GetMultiplier(u8 selectionId)
     {
     case NUM_BOARD_COLORS:
         selectionId = GET_ROW_IDX(selectionId);
+        // If already hit all pokes of this color, multiplier is 0
         if (sRoulette->colorHits[selectionId] > NUM_BOARD_POKES - 1)
             return 0;
         return multipliers[sRoulette->colorHits[selectionId] + 1];
     case NUM_BOARD_POKES:
         selectionId = GET_COL_IDX(selectionId);
+        // If already hit all colors of this poke, multiplier is 0
         if (sRoulette->pokeHits[selectionId] > NUM_BOARD_COLORS - 1)
             return 0;
         return multipliers[sRoulette->pokeHits[selectionId] + 2];
     case NUM_ROULETTE_SLOTS:
+        // If square has been hit already, multiplier is 0
         if (sRoulette->hitFlags & sGridSelections[selectionId].flag)
             return 0;
         return multipliers[ARRAY_COUNT(multipliers) - 1];
@@ -2314,12 +2418,14 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
     {
         if ((gSpecialVar_0x8004 & ROULETTE_SPECIAL_RATE) && (gSpecialVar_0x8004 & 1))
         {
+            // Special rate for Game Corner service day (only at second table)
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(Roulette_Text_SpecialRateTable, 1, 15);
-            StartTaskAfterDelayOrInput(taskId , Task_PrintMinBet, NO_DELAY, A_BUTTON | B_BUTTON);
+            StartTaskAfterDelayOrInput(taskId, Task_PrintMinBet, NO_DELAY, A_BUTTON | B_BUTTON);
         }
         else
         {
+            // Print minimum bet
             StringExpandPlaceholders(gStringVar4, Roulette_Text_PlayMinimumWagerIsX);
             Menu_DrawStdWindowFrame(0, 14, 29, 19);
             Menu_PrintText(gStringVar4, 1, 15);
@@ -2328,6 +2434,7 @@ static void Task_PrintRouletteEntryMsg(u8 taskId)
     }
     else
     {
+        // Not enough for minimum bet
         StringExpandPlaceholders(gStringVar4, Roulette_Text_NotEnoughCoins);
         Menu_DrawStdWindowFrame(0, 14, 29, 19);
         Menu_PrintText(gStringVar4, 1, 15);
@@ -2473,42 +2580,6 @@ void PlayRoulette(void)
     taskId = CreateTask(Task_PrintRouletteEntryMsg, 0);
     gTasks[taskId].tCoins = gSaveBlock1.coins;
 }
-
-#define PALTAG_SHADOW 1
-#define PALTAG_BALL 2
-#define PALTAG_BALL_COUNTER 3
-#define PALTAG_CURSOR 4
-#define PALTAG_INTERFACE 5
-#define PALTAG_SHROOMISH 6
-#define PALTAG_TAILLOW   7
-#define PALTAG_GRID_ICONS 8
-#define PALTAG_WYNAUT    9
-#define PALTAG_AZURILL   10
-#define PALTAG_SKITTY    11
-#define PALTAG_MAKUHITA  12
-#define PALTAG_EXTRA_1   13
-#define PALTAG_EXTRA_2   14
-#define PALTAG_EXTRA_3   15
-#define PALTAG_EXTRA_4   16
-
-#define GFXTAG_WHEEL_ICONS 0
-#define GFXTAG_HEADERS 4
-#define GFXTAG_GRID_ICONS 5
-#define GFXTAG_WHEEL_CENTER 6
-#define GFXTAG_CREDIT 7
-#define GFXTAG_CREDIT_DIGIT 8
-#define GFXTAG_MULTIPLIER 9
-#define GFXTAG_BALL_COUNTER 10
-#define GFXTAG_CURSOR 11
-
-
-
-#define SPR_WHEEL_BALLS SPR_WHEEL_BALL_1
-#define SPR_BALL_COUNTER SPR_BALL_COUNTER_1
-#define SPR_CREDIT_DIGITS SPR_CREDIT_DIG_1
-#define SPR_GRID_ICONS SPR_GRID_ICON_ORANGE_WYNAUT
-#define SPR_COLOR_HEADERS SPR_COLOR_HEADER_1
-#define SPR_GRID_BALLS SPR_GRID_BALL_1
 
 static u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 radius, u16 *angle);
 static void UNUSED DestroyGridSprites(void);
@@ -2695,22 +2766,25 @@ const union AnimCmd *const gAnims_RouletteShadow[] = {
     gAnim_RouletteShadow
 };
 
-static const union AffineAnimCmd sAffineAnim_Unused2[] = {
+static const union AffineAnimCmd sAffineAnim_Unused2[] =
+{
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_Unused2[] = {
+static const union AffineAnimCmd *const sAffineAnims_Unused2[] =
+{
     sAffineAnim_Unused2
 };
 
 static const struct CompressedSpriteSheet sSpriteSheet_WheelIcons =
 {
     .data = sWheelIcons_Gfx,
-    .size = 0xc00,
-    .tag = GFXTAG_WHEEL_ICONS,
+    .size = 0xC00,
+    .tag = GFXTAG_WHEEL_ICONS
 };
 
-static const union AnimCmd sAnim_WheelIcons[] = {
+static const union AnimCmd sAnim_WheelIcons[] =
+{
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_FRAME(32, 0),
     ANIMCMD_FRAME(64, 0),
@@ -2726,51 +2800,63 @@ static const union AnimCmd sAnim_WheelIcons[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_OrangeWynaut[] = {
+static const union AnimCmd *const sAnim_WheelIcon_OrangeWynaut[] =
+{
     &sAnim_WheelIcons[0]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_GreenAzurill[] = {
+static const union AnimCmd *const sAnim_WheelIcon_GreenAzurill[] =
+{
     &sAnim_WheelIcons[1]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_PurpleSkitty[] = {
+static const union AnimCmd *const sAnim_WheelIcon_PurpleSkitty[] =
+{
     &sAnim_WheelIcons[2]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_OrangeMakuhita[] = {
+static const union AnimCmd *const sAnim_WheelIcon_OrangeMakuhita[] =
+{
     &sAnim_WheelIcons[3]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_GreenWynaut[] = {
+static const union AnimCmd *const sAnim_WheelIcon_GreenWynaut[] =
+{
     &sAnim_WheelIcons[4]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_PurpleAzurill[] = {
+static const union AnimCmd *const sAnim_WheelIcon_PurpleAzurill[] =
+{
     &sAnim_WheelIcons[5]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_OrangeSkitty[] = {
+static const union AnimCmd *const sAnim_WheelIcon_OrangeSkitty[] =
+{
     &sAnim_WheelIcons[6]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_GreenMakuhita[] = {
+static const union AnimCmd *const sAnim_WheelIcon_GreenMakuhita[] =
+{
     &sAnim_WheelIcons[7]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_PurpleWynaut[] = {
+static const union AnimCmd *const sAnim_WheelIcon_PurpleWynaut[] =
+{
     &sAnim_WheelIcons[8]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_OrangeAzurill[] = {
+static const union AnimCmd *const sAnim_WheelIcon_OrangeAzurill[] =
+{
     &sAnim_WheelIcons[9]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_GreenSkitty[] = {
+static const union AnimCmd *const sAnim_WheelIcon_GreenSkitty[] =
+{
     &sAnim_WheelIcons[10]
 };
 
-static const union AnimCmd *const sAnim_WheelIcon_PurpleMakuhita[] = {
+static const union AnimCmd *const sAnim_WheelIcon_PurpleMakuhita[] =
+{
     &sAnim_WheelIcons[11]
 };
 
@@ -2778,17 +2864,18 @@ static const struct CompressedSpriteSheet sSpriteSheet_Headers =
 {
     .data = gRouletteHeaders_Gfx,
     .size = 0x1600,
-    .tag = GFXTAG_HEADERS,
+    .tag = GFXTAG_HEADERS
 };
 
 static const struct CompressedSpriteSheet sSpriteSheet_GridIcons =
 {
     .data = sGridIcons_Gfx,
     .size = 0x400,
-    .tag = GFXTAG_GRID_ICONS,
+    .tag = GFXTAG_GRID_ICONS
 };
 
-static const union AnimCmd sAnim_Headers[] = {
+static const union AnimCmd sAnim_Headers[] =
+{
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_FRAME(16, 0),
     ANIMCMD_FRAME(32, 0),
@@ -2803,7 +2890,8 @@ static const union AnimCmd sAnim_Headers[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_GridIcons[] = {
+static const union AnimCmd sAnim_GridIcons[] =
+{
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_FRAME(4, 0),
     ANIMCMD_FRAME(8, 0),
@@ -2811,47 +2899,58 @@ static const union AnimCmd sAnim_GridIcons[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnim_WynautHeader[] = {
+static const union AnimCmd *const sAnim_WynautHeader[] =
+{
     &sAnim_Headers[0]
 };
 
-static const union AnimCmd *const sAnim_AzurillHeader[] = {
+static const union AnimCmd *const sAnim_AzurillHeader[] =
+{
     &sAnim_Headers[2]
 };
 
-static const union AnimCmd *const sAnim_SkittyHeader[] = {
+static const union AnimCmd *const sAnim_SkittyHeader[] =
+{
     &sAnim_Headers[4]
 };
 
-static const union AnimCmd *const sAnim_MakuhitaHeader[] = {
+static const union AnimCmd *const sAnim_MakuhitaHeader[] =
+{
     &sAnim_Headers[6]
 };
 
-static const union AnimCmd *const sAnim_OrangeHeader[] = {
+static const union AnimCmd *const sAnim_OrangeHeader[] =
+{
     &sAnim_Headers[8]
 };
 
-static const union AnimCmd *const sAnim_GreenHeader[] = {
+static const union AnimCmd *const sAnim_GreenHeader[] =
+{
     &sAnim_Headers[9]
 };
 
-static const union AnimCmd *const sAnim_PurpleHeader[] = {
+static const union AnimCmd *const sAnim_PurpleHeader[] =
+{
     &sAnim_Headers[10]
 };
 
-static const union AnimCmd *const sAnim_GridIcon_Wynaut[] = {
+static const union AnimCmd *const sAnim_GridIcon_Wynaut[] =
+{
     &sAnim_GridIcons[0]
 };
 
-static const union AnimCmd *const sAnim_GridIcon_Azurill[] = {
+static const union AnimCmd *const sAnim_GridIcon_Azurill[] =
+{
     &sAnim_GridIcons[1]
 };
 
-static const union AnimCmd *const sAnim_GridIcon_Skitty[] = {
+static const union AnimCmd *const sAnim_GridIcon_Skitty[] =
+{
     &sAnim_GridIcons[2]
 };
 
-static const union AnimCmd *const sAnim_GridIcon_Makuhita[] = {
+static const union AnimCmd *const sAnim_GridIcon_Makuhita[] =
+{
     &sAnim_GridIcons[3]
 };
 
@@ -2864,7 +2963,7 @@ static const struct SpriteTemplate sSpriteTemplates_PokeHeaders[NUM_BOARD_POKES]
         .anims = sAnim_WynautHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_HEADERS,
@@ -2873,7 +2972,7 @@ static const struct SpriteTemplate sSpriteTemplates_PokeHeaders[NUM_BOARD_POKES]
         .anims = sAnim_AzurillHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_HEADERS,
@@ -2882,7 +2981,7 @@ static const struct SpriteTemplate sSpriteTemplates_PokeHeaders[NUM_BOARD_POKES]
         .anims = sAnim_SkittyHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_HEADERS,
@@ -2891,7 +2990,7 @@ static const struct SpriteTemplate sSpriteTemplates_PokeHeaders[NUM_BOARD_POKES]
         .anims = sAnim_MakuhitaHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     }
 };
 
@@ -2904,7 +3003,7 @@ static const struct SpriteTemplate sSpriteTemplates_ColorHeaders[NUM_BOARD_COLOR
         .anims = sAnim_OrangeHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_HEADERS,
@@ -2913,7 +3012,7 @@ static const struct SpriteTemplate sSpriteTemplates_ColorHeaders[NUM_BOARD_COLOR
         .anims = sAnim_GreenHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_HEADERS,
@@ -2922,7 +3021,7 @@ static const struct SpriteTemplate sSpriteTemplates_ColorHeaders[NUM_BOARD_COLOR
         .anims = sAnim_PurpleHeader,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     }
 };
 
@@ -2935,7 +3034,7 @@ static const struct SpriteTemplate sSpriteTemplates_GridIcons[NUM_BOARD_POKES] =
         .anims = sAnim_GridIcon_Wynaut,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_GRID_ICONS,
@@ -2944,7 +3043,7 @@ static const struct SpriteTemplate sSpriteTemplates_GridIcons[NUM_BOARD_POKES] =
         .anims = sAnim_GridIcon_Azurill,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_GRID_ICONS,
@@ -2953,7 +3052,7 @@ static const struct SpriteTemplate sSpriteTemplates_GridIcons[NUM_BOARD_POKES] =
         .anims = sAnim_GridIcon_Skitty,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     },
     {
         .tileTag = GFXTAG_GRID_ICONS,
@@ -2962,10 +3061,12 @@ static const struct SpriteTemplate sSpriteTemplates_GridIcons[NUM_BOARD_POKES] =
         .anims = sAnim_GridIcon_Makuhita,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_GridSquare,
+        .callback = SpriteCB_GridSquare
     }
 };
 
+// Wheel icons are listed clockwise starting from 1 oclock on the roulette wheel (with Poké Ball upside right)
+// They go Wynaut -> Azurill -> Skitty -> Makuhita, and Orange -> Green -> Purple
 static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOTS] =
 {
     {
@@ -2975,7 +3076,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_OrangeWynaut,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -2984,7 +3085,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_GreenAzurill,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -2993,7 +3094,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_PurpleSkitty,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3002,7 +3103,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_OrangeMakuhita,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3011,7 +3112,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_GreenWynaut,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3020,7 +3121,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_PurpleAzurill,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3029,7 +3130,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_OrangeSkitty,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3038,7 +3139,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_GreenMakuhita,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3047,7 +3148,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_PurpleWynaut,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3056,7 +3157,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_OrangeAzurill,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3065,7 +3166,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_GreenSkitty,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     },
     {
         .tileTag = GFXTAG_WHEEL_ICONS,
@@ -3074,7 +3175,7 @@ static const struct SpriteTemplate sSpriteTemplates_WheelIcons[NUM_ROULETTE_SLOT
         .anims = sAnim_WheelIcon_PurpleMakuhita,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_WheelIcon,
+        .callback = SpriteCB_WheelIcon
     }
 };
 
@@ -3119,50 +3220,57 @@ static const struct CompressedSpriteSheet sSpriteSheets_Interface[] =
     {
         .data = gRouletteCredit_Gfx,
         .size = 0x400,
-        .tag = GFXTAG_CREDIT,
+        .tag = GFXTAG_CREDIT
     },
     {
         .data = gRouletteNumbers_Gfx,
         .size = 0x280,
-        .tag = GFXTAG_CREDIT_DIGIT,
+        .tag = GFXTAG_CREDIT_DIGIT
     },
     {
         .data = gRouletteMultiplier_Gfx,
         .size = 0x500,
-        .tag = GFXTAG_MULTIPLIER,
+        .tag = GFXTAG_MULTIPLIER
     },
     {
         .data = sBallCounter_Gfx,
         .size = 0x140,
-        .tag = GFXTAG_BALL_COUNTER,
+        .tag = GFXTAG_BALL_COUNTER
     },
     {
         .data = sCursor_Gfx,
         .size = 0x200,
-        .tag = GFXTAG_CURSOR,
+        .tag = GFXTAG_CURSOR
     },
     {}
 };
 
-static const union AnimCmd sAnim_CreditDigit[] = {
-    ANIMCMD_FRAME(0, 0),
-    ANIMCMD_FRAME(2, 0),
-    ANIMCMD_FRAME(4, 0),
-    ANIMCMD_FRAME(6, 0),
-    ANIMCMD_FRAME(8, 0),
-    ANIMCMD_FRAME(10, 0),
-    ANIMCMD_FRAME(12, 0),
-    ANIMCMD_FRAME(14, 0),
-    ANIMCMD_FRAME(16, 0),
-    ANIMCMD_FRAME(18, 0),
-    // ANIMCMD_END
+static const union AnimCmd sAnim_CreditDigit[] =
+{
+    ANIMCMD_FRAME(0, 0),  // 0
+    ANIMCMD_FRAME(2, 0),  // 1
+    ANIMCMD_FRAME(4, 0),  // 2
+    ANIMCMD_FRAME(6, 0),  // 3
+    ANIMCMD_FRAME(8, 0),  // 4
+    ANIMCMD_FRAME(10, 0), // 5
+    ANIMCMD_FRAME(12, 0), // 6
+    ANIMCMD_FRAME(14, 0), // 7
+    ANIMCMD_FRAME(16, 0), // 8
+    ANIMCMD_FRAME(18, 0), // 9
+    // BUG: Animation not terminated properly
+    // Doesn't matter in practice, the frames are set directly and not looped
+#ifdef BUGFIX
+    ANIMCMD_END
+#endif
 };
 
-static const union AnimCmd *const sAnims_CreditDigit[] = {
+static const union AnimCmd *const sAnims_CreditDigit[] =
+{
     sAnim_CreditDigit
 };
 
-static const union AnimCmd sAnim_Multiplier[] = {
+static const union AnimCmd sAnim_Multiplier[] =
+{
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_FRAME(8, 0),
     ANIMCMD_FRAME(16, 0),
@@ -3171,11 +3279,13 @@ static const union AnimCmd sAnim_Multiplier[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_Multiplier[] = {
+static const union AnimCmd *const sAnims_Multiplier[] =
+{
     sAnim_Multiplier
 };
 
-static const union AnimCmd sAnim_BallCounter[] = {
+static const union AnimCmd sAnim_BallCounter[] =
+{
     ANIMCMD_FRAME(0, 0),
     ANIMCMD_FRAME(2, 0),
     ANIMCMD_FRAME(4, 0),
@@ -3184,7 +3294,8 @@ static const union AnimCmd sAnim_BallCounter[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_BallCounter[] = {
+static const union AnimCmd *const sAnims_BallCounter[] =
+{
     sAnim_BallCounter
 };
 
@@ -3196,7 +3307,7 @@ static const struct SpriteTemplate sSpriteTemplate_Credit =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_CreditDigit =
@@ -3207,7 +3318,7 @@ static const struct SpriteTemplate sSpriteTemplate_CreditDigit =
     .anims = sAnims_CreditDigit,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_Multiplier =
@@ -3218,7 +3329,7 @@ static const struct SpriteTemplate sSpriteTemplate_Multiplier =
     .anims = sAnims_Multiplier,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_GridSquare,
+    .callback = SpriteCB_GridSquare
 };
 
 static const struct SpriteTemplate sSpriteTemplate_BallCounter =
@@ -3229,9 +3340,10 @@ static const struct SpriteTemplate sSpriteTemplate_BallCounter =
     .anims = sAnims_BallCounter,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
+// NOTE: This cursor is only used to identify the winning square on the grid
 static const struct SpriteTemplate sSpriteTemplate_Cursor =
 {
     .tileTag = GFXTAG_CURSOR,
@@ -3240,7 +3352,7 @@ static const struct SpriteTemplate sSpriteTemplate_Cursor =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct OamData sOam_Ball =
@@ -3272,7 +3384,8 @@ const struct SpriteFrameImage gRouletteBallImages[] =
     }
 };
 
-static const union AnimCmd sAnim_Ball_RollFast[] = {
+static const union AnimCmd sAnim_Ball_RollFast[] =
+{
     ANIMCMD_FRAME(0, 5),
     ANIMCMD_FRAME(1, 5),
     ANIMCMD_FRAME(2, 5),
@@ -3280,7 +3393,8 @@ static const union AnimCmd sAnim_Ball_RollFast[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_Ball_RollMedium[] = {
+static const union AnimCmd sAnim_Ball_RollMedium[] =
+{
     ANIMCMD_FRAME(0, 10),
     ANIMCMD_FRAME(1, 10),
     ANIMCMD_FRAME(2, 10),
@@ -3288,7 +3402,8 @@ static const union AnimCmd sAnim_Ball_RollMedium[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_Ball_RollSlow[] = {
+static const union AnimCmd sAnim_Ball_RollSlow[] =
+{
     ANIMCMD_FRAME(0, 15),
     ANIMCMD_FRAME(1, 15),
     ANIMCMD_FRAME(2, 15),
@@ -3296,7 +3411,8 @@ static const union AnimCmd sAnim_Ball_RollSlow[] = {
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_Ball_StopOnFrame1[] = {
+static const union AnimCmd sAnim_Ball_StopOnFrame1[] =
+{
     ANIMCMD_FRAME(1, 2),
     ANIMCMD_FRAME(2, 5),
     ANIMCMD_FRAME(1, 5),
@@ -3304,7 +3420,8 @@ static const union AnimCmd sAnim_Ball_StopOnFrame1[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Ball_StopOnFrame3[] = {
+static const union AnimCmd sAnim_Ball_StopOnFrame3[] =
+{
     ANIMCMD_FRAME(1, 2),
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_FRAME(1, 4),
@@ -3313,7 +3430,8 @@ static const union AnimCmd sAnim_Ball_StopOnFrame3[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Ball_StopOnFrame4[] = {
+static const union AnimCmd sAnim_Ball_StopOnFrame4[] =
+{
     ANIMCMD_FRAME(0, 2),
     ANIMCMD_FRAME(1, 5),
     ANIMCMD_FRAME(2, 5),
@@ -3321,12 +3439,14 @@ static const union AnimCmd sAnim_Ball_StopOnFrame4[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Ball_Still[] = {
+static const union AnimCmd sAnim_Ball_Still[] =
+{
     ANIMCMD_FRAME(3, 0),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Ball_StopOnFrame2[] = {
+static const union AnimCmd sAnim_Ball_StopOnFrame2[] =
+{
     ANIMCMD_FRAME(2, 2),
     ANIMCMD_FRAME(1, 5),
     ANIMCMD_FRAME(0, 5),
@@ -3334,7 +3454,8 @@ static const union AnimCmd sAnim_Ball_StopOnFrame2[] = {
     ANIMCMD_END
 };
 
-static const union AnimCmd *const sAnims_Ball[] = {
+static const union AnimCmd *const sAnims_Ball[] =
+{
     sAnim_Ball_RollFast,
     sAnim_Ball_RollMedium,
     sAnim_Ball_RollSlow,
@@ -3354,7 +3475,7 @@ static const struct SpriteTemplate sSpriteTemplate_Ball =
     .anims = sAnims_Ball,
     .images = gRouletteBallImages,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct OamData sOam_WheelCenter =
@@ -3371,7 +3492,7 @@ static const struct CompressedSpriteSheet sSpriteSheet_WheelCenter =
 {
     .data = gRouletteCenter_Gfx,
     .size = 0x800,
-    .tag = GFXTAG_WHEEL_CENTER,
+    .tag = GFXTAG_WHEEL_CENTER
 };
 
 static const struct SpriteTemplate sSpriteTemplate_WheelCenter =
@@ -3382,7 +3503,7 @@ static const struct SpriteTemplate sSpriteTemplate_WheelCenter =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_WheelCenter,
+    .callback = SpriteCB_WheelCenter
 };
 
 static const struct OamData sOam_Shroomish =
@@ -3435,7 +3556,8 @@ const struct SpriteFrameImage gRouletteShroomishTaillowImages[] =
     }
 };
 
-static const union AnimCmd sAnim_Shroomish[] = {
+static const union AnimCmd sAnim_Shroomish[] =
+{
     ANIMCMD_FRAME(0, 6),
     ANIMCMD_FRAME(1, 6),
     // jump here
@@ -3446,50 +3568,58 @@ static const union AnimCmd sAnim_Shroomish[] = {
     ANIMCMD_JUMP(2)
 };
 
-static const union AnimCmd sAnim_Taillow_WingDown_Left[] = {
+static const union AnimCmd sAnim_Taillow_WingDown_Left[] =
+{
     ANIMCMD_FRAME(5, 10),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Taillow_WingDown_Right[] = {
+static const union AnimCmd sAnim_Taillow_WingDown_Right[] =
+{
     ANIMCMD_FRAME(5, 10, .hFlip = TRUE),
     ANIMCMD_END
 };
 
-static const union AnimCmd sAnim_Taillow_FlapSlow_Left[] = {
+static const union AnimCmd sAnim_Taillow_FlapSlow_Left[] =
+{
     ANIMCMD_FRAME(5, 20),
     ANIMCMD_FRAME(6, 20),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_Taillow_FlapSlow_Right[] = {
+static const union AnimCmd sAnim_Taillow_FlapSlow_Right[] =
+{
     ANIMCMD_FRAME(5, 20, .hFlip = TRUE),
     ANIMCMD_FRAME(6, 20, .hFlip = TRUE),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_Taillow_FlapFast_Left[] = {
+static const union AnimCmd sAnim_Taillow_FlapFast_Left[] =
+{
     ANIMCMD_FRAME(5, 10),
     ANIMCMD_FRAME(6, 10),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd sAnim_Taillow_FlapFast_Right[] = {
+static const union AnimCmd sAnim_Taillow_FlapFast_Right[] =
+{
     ANIMCMD_FRAME(5, 10, .hFlip = TRUE),
     ANIMCMD_FRAME(6, 10, .hFlip = TRUE),
     ANIMCMD_JUMP(0)
 };
 
-static const union AnimCmd *const sAnims_Shroomish[] = {
+static const union AnimCmd *const sAnims_Shroomish[] =
+{
     sAnim_Shroomish
 };
 
-static const union AnimCmd *const sAnims_Taillow[] = {
-    sAnim_Taillow_WingDown_Left,
+static const union AnimCmd *const sAnims_Taillow[] =
+{
+    sAnim_Taillow_WingDown_Left,   // While gliding in
     sAnim_Taillow_WingDown_Right,
-    sAnim_Taillow_FlapSlow_Left,
+    sAnim_Taillow_FlapSlow_Left,   // While carrying ball
     sAnim_Taillow_FlapSlow_Right,
-    sAnim_Taillow_FlapFast_Left,
+    sAnim_Taillow_FlapFast_Left,   // While flying off
     sAnim_Taillow_FlapFast_Right
 };
 
@@ -3501,7 +3631,7 @@ static const struct SpriteTemplate sSpriteTemplate_Shroomish =
     .anims = sAnims_Shroomish,
     .images = gRouletteShroomishTaillowImages,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCallbackDummy,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_Taillow =
@@ -3512,7 +3642,7 @@ static const struct SpriteTemplate sSpriteTemplate_Taillow =
     .anims = sAnims_Taillow,
     .images = gRouletteShroomishTaillowImages,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_Taillow,
+    .callback = SpriteCB_Taillow
 };
 
 static const struct OamData sOam_ShroomishBallShadow =
@@ -3558,13 +3688,15 @@ const struct SpriteFrameImage gRouletteUnstickMonShadowImages[] =
     }
 };
 
-static const union AffineAnimCmd sAffineAnim_Unused3[] = {
+static const union AffineAnimCmd sAffineAnim_Unused3[] =
+{
     AFFINEANIMCMD_FRAME(128, 128, 0,  0),
     AFFINEANIMCMD_FRAME(  2,   2, 0, 60),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd sAffineAnim_TaillowShadow[] = {
+static const union AffineAnimCmd sAffineAnim_TaillowShadow[] =
+{
     AFFINEANIMCMD_FRAME(256, 256, 0,  0),
     AFFINEANIMCMD_FRAME( -2,   0, 0, 15),
     AFFINEANIMCMD_FRAME( -1,  -2, 0, 15),
@@ -3572,25 +3704,30 @@ static const union AffineAnimCmd sAffineAnim_TaillowShadow[] = {
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_Unused3[] = {
+static const union AffineAnimCmd *const sAffineAnims_Unused3[] =
+{
     sAffineAnim_Unused3
 };
 
-static const union AffineAnimCmd *const sAffineAnims_TaillowShadow[] = {
+static const union AffineAnimCmd *const sAffineAnims_TaillowShadow[] =
+{
     sAffineAnim_TaillowShadow
 };
 
-static const union AffineAnimCmd sAffineAnim_Unused4[] = {
+static const union AffineAnimCmd sAffineAnim_Unused4[] =
+{
     AFFINEANIMCMD_FRAME(256, 256, 0, 0),
     AFFINEANIMCMD_END
 };
 
-static const union AffineAnimCmd *const sAffineAnims_Unused4[] = {
+static const union AffineAnimCmd *const sAffineAnims_Unused4[] =
+{
     sAffineAnim_Unused4
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ShroomishShadow[] =
 {
+    // Ball's shadow as it flies up
     {
         .tileTag = TAG_NONE,
         .paletteTag = PALTAG_SHADOW,
@@ -3598,8 +3735,9 @@ static const struct SpriteTemplate sSpriteTemplate_ShroomishShadow[] =
         .anims = gAnims_RouletteShadow,
         .images = gRouletteShroomishBallShadowImages,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCallbackDummy,
+        .callback = SpriteCallbackDummy
     },
+    // Shroomish's Shadow
     {
         .tileTag = TAG_NONE,
         .paletteTag = PALTAG_SHADOW,
@@ -3607,7 +3745,7 @@ static const struct SpriteTemplate sSpriteTemplate_ShroomishShadow[] =
         .anims = gAnims_RouletteShadow,
         .images = gRouletteUnstickMonShadowImages,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_Shroomish,
+        .callback = SpriteCB_Shroomish
     }
 };
 
@@ -3619,7 +3757,7 @@ static const struct SpriteTemplate sSpriteTemplate_TaillowShadow =
     .anims = gAnims_RouletteShadow,
     .images = gRouletteUnstickMonShadowImages,
     .affineAnims = sAffineAnims_TaillowShadow,
-    .callback = SpriteCB_Taillow,
+    .callback = SpriteCB_Taillow
 };
 
 void LoadOrFreeRouletteSpritePalettesAndLoadGfx(bool8 free)
@@ -3642,11 +3780,11 @@ static u8 CreateWheelIconSprite(const struct SpriteTemplate *template, u8 radius
 {
     u16 prevAngle;
     u8 spriteId = CreateSprite(template, 116, 80, template->oam->y);
-    gSprites[spriteId].data[0]            = *angle;
+    gSprites[spriteId].data[0] = *angle;
     gSprites[spriteId].data[1]            = radius;
     gSprites[spriteId].coordOffsetEnabled = TRUE;
-    gSprites[spriteId].animPaused         = TRUE;
-    gSprites[spriteId].affineAnimPaused   = TRUE;
+    gSprites[spriteId].animPaused = TRUE;
+    gSprites[spriteId].affineAnimPaused = TRUE;
     prevAngle = *angle;
     *angle += DEGREES_PER_SLOT;
     if (*angle >= 360)
@@ -3696,7 +3834,7 @@ static void CreateGridSprites(void)
     }
 }
 
-static void UNUSED DestroyGridSprites(void) //destroy all sprites at 29
+static void UNUSED DestroyGridSprites(void)
 {
     u8 i;
     for (i = 0; i < NUM_ROULETTE_SLOTS; i++)
@@ -3709,6 +3847,7 @@ static void ShowHideGridIcons(bool8 hideAll, u8 hideSquare)
     switch (hideAll)
     {
     case TRUE:
+        // Hide grid icons and headers
         for (i = 0; i < NUM_GRID_SELECTIONS; i++)
             gSprites[sRoulette->spriteIds[SPR_GRID_ICONS + i]].invisible = TRUE;
         break;
@@ -3717,11 +3856,12 @@ static void ShowHideGridIcons(bool8 hideAll, u8 hideSquare)
         {
             if (!(sRoulette->hitFlags & sRouletteSlots[i].flag))
                 gSprites[sRoulette->spriteIds[SPR_GRID_ICONS + i]].invisible = FALSE;
-            else if(!(sRouletteSlots[i].gridSquare == hideSquare))
+            else if (!(sRouletteSlots[i].gridSquare == hideSquare))
                 gSprites[sRoulette->spriteIds[SPR_GRID_ICONS + i]].invisible = TRUE;
             else
                 gSprites[sRoulette->spriteIds[SPR_GRID_ICONS + i]].invisible = FALSE;
         }
+        // Always show grid headers
         for (; i < NUM_GRID_SELECTIONS; i++)
             gSprites[sRoulette->spriteIds[SPR_GRID_ICONS + i]].invisible = FALSE;
         break;
@@ -3747,12 +3887,12 @@ static void ShowHideGridBalls(bool8 hideAll, u8 hideBallId)
     u8 i = 0;
     if (hideAll)
     {
-        for ( ; i < BALLS_PER_ROUND; i++)
+        for (; i < BALLS_PER_ROUND; i++)
             gSprites[sRoulette->spriteIds[SPR_GRID_BALLS + i]].invisible = TRUE;
     }
     else
     {
-        for ( ; i < BALLS_PER_ROUND; i++)
+        for (; i < BALLS_PER_ROUND; i++)
         {
             if (!(sRoulette->hitSquares[i]) || (i == hideBallId))
             {
@@ -3777,8 +3917,8 @@ static void ShowHideWinSlotCursor(u8 selectionId)
     else
     {
         gSprites[sRoulette->spriteIds[SPR_WIN_SLOT_CURSOR]].invisible = FALSE;
-        gSprites[sRoulette->spriteIds[SPR_WIN_SLOT_CURSOR]].x    = (sGridSelections[selectionId].x + 2) * 8;
-        gSprites[sRoulette->spriteIds[SPR_WIN_SLOT_CURSOR]].y    = (sGridSelections[selectionId].y + 2) * 8;
+        gSprites[sRoulette->spriteIds[SPR_WIN_SLOT_CURSOR]].x = (sGridSelections[selectionId].x + 2) * 8;
+        gSprites[sRoulette->spriteIds[SPR_WIN_SLOT_CURSOR]].y = (sGridSelections[selectionId].y + 2) * 8;
     }
 }
 
@@ -3800,7 +3940,7 @@ static void CreateWheelIconSprites(void)
             u8 spriteId;
             spriteId =
                 sRoulette->spriteIds[SPR_WHEEL_ICONS + i * NUM_BOARD_POKES + j] = CreateWheelIconSprite(&sSpriteTemplates_WheelIcons[i * NUM_BOARD_POKES + j], 40, &angle);
-            gSprites[spriteId].animPaused       = TRUE;
+            gSprites[spriteId].animPaused = TRUE;
             gSprites[spriteId].affineAnimPaused = TRUE;
         }
     }
@@ -3850,6 +3990,7 @@ static void CreateInterfaceSprites(void)
     gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]].animPaused = TRUE;
     for (i = 0; i < BALLS_PER_ROUND / 2; i++)
     {
+        // Each ball counter sprite has 2 balls
         sRoulette->spriteIds[SPR_BALL_COUNTER + i] = CreateSprite(&sSpriteTemplate_BallCounter, (s16)(i * 16 + 192), 36, 4);
         gSprites[sRoulette->spriteIds[SPR_BALL_COUNTER + i]].invisible = TRUE;
         gSprites[sRoulette->spriteIds[SPR_BALL_COUNTER + i]].animPaused = TRUE;
@@ -3882,6 +4023,7 @@ static void SetCreditDigits(u16 num)
     }
 }
 
+// Identical to GetMultiplier but with different data array
 static u8 GetMultiplierAnimId(u8 selectionId)
 {
     u8 animIds[] = {0, 1, 2, 3, 4};
@@ -3912,10 +4054,8 @@ static u8 GetMultiplierAnimId(u8 selectionId)
 static void SetMultiplierSprite(u8 selectionId)
 {
     struct Sprite *sprite = &gSprites[sRoulette->spriteIds[SPR_MULTIPLIER]];
-    sprite->animCmdIndex  = GetMultiplierAnimId(selectionId);
-    sprite->oam.tileNum   =
-        sprite->sheetTileStart
-        + (*sprite->anims + sprite->animCmdIndex)->type;
+    sprite->animCmdIndex = GetMultiplierAnimId(selectionId);
+    sprite->oam.tileNum = sprite->sheetTileStart + (*sprite->anims + sprite->animCmdIndex)->type;
 }
 
 static void SetBallCounterNumLeft(u8 numBalls)
@@ -3983,13 +4123,15 @@ static void CreateWheelCenterSprite(void)
     LZ77UnCompWram(sSpriteSheet_WheelCenter.data, gSharedMem);
     s.data = gSharedMem;
     s.size = sSpriteSheet_WheelCenter.size;
-    s.tag  = sSpriteSheet_WheelCenter.tag;
+    s.tag = sSpriteSheet_WheelCenter.tag;
     LoadSpriteSheet(&s);
+    // This sprite id isn't saved because it doesn't need to be referenced again
+    // but by virtue of creation order it's SPR_WHEEL_CENTER
     spriteId = CreateSprite(&sSpriteTemplate_WheelCenter, 116, 80, 81);
-    gSprites[spriteId].data[0]            = sRoulette->wheelAngle;
-    gSprites[spriteId].data[1]            = 0;
-    gSprites[spriteId].animPaused         = TRUE;
-    gSprites[spriteId].affineAnimPaused   = TRUE;
+    gSprites[spriteId].data[0] = sRoulette->wheelAngle;
+    gSprites[spriteId].data[1] = 0;
+    gSprites[spriteId].animPaused = TRUE;
+    gSprites[spriteId].affineAnimPaused = TRUE;
     gSprites[spriteId].coordOffsetEnabled = TRUE;
 }
 
@@ -4012,7 +4154,7 @@ static void CreateWheelBallSprites(void)
             sRoulette->spriteIds[i] = CreateSprite(&sSpriteTemplate_Ball, 116, 80, 57 - i);
         if (spriteid != MAX_SPRITES)
         {
-            gSprites[sRoulette->spriteIds[i]].invisible          = TRUE;
+            gSprites[sRoulette->spriteIds[i]].invisible = TRUE;
             gSprites[sRoulette->spriteIds[i]].coordOffsetEnabled = TRUE;
         }
     }
@@ -4034,6 +4176,7 @@ static void HideWheelBalls(void)
     }
 }
 
+// Sprite data for the roulette ball
 #define sStuckOnWheelLeft data[0] // if true, ball got stuck in left half of wheel, else got stuck in right half
 #define sState            data[1]
 #define sSlotMidpointDist data[2]
@@ -4051,9 +4194,12 @@ static void HideWheelBalls(void)
     UpdateBallRelativeWheelAngle(sprite);                                                           \
     sprite->sBallWheelAngle = (sprite->sBallWheelAngle / DEGREES_PER_SLOT) * DEGREES_PER_SLOT + 15; \
     sprite->callback = SpriteCB_BallLandInSlot;                                                     \
-    m4aSongNumStartOrChange(SE_BRIDGE_WALK);                                                              \
+    m4aSongNumStartOrChange(SE_BRIDGE_WALK);                                                        \
 }
 
+// "wheelAngle" and "sBallAngle" are relative to the screen (e.g. 180 degrees for either is always screen bottom)
+// "sBallWheelAngle" is the ball's angle relative to the wheel
+//   e.g. if the ball is screen right (90), but wheel is upside down (180), sBallWheelAngle is 270 (because the ball is wheel left)
 static s16 UpdateBallRelativeWheelAngle(struct Sprite *sprite)
 {
     if (sRoulette->wheelAngle > sprite->sBallAngle)
@@ -4063,13 +4209,16 @@ static s16 UpdateBallRelativeWheelAngle(struct Sprite *sprite)
             sprite->sBallWheelAngle -= 360;
     }
     else
+    {
         sprite->sBallWheelAngle = sprite->sBallAngle - sRoulette->wheelAngle;
+    }
+
     return sprite->sBallWheelAngle;
 }
 
 static u8 UpdateSlotBelowBall(struct Sprite *sprite)
 {
-    sRoulette->hitSlot = (u8)(((float)(s16)UpdateBallRelativeWheelAngle(sprite)) / (float)DEGREES_PER_SLOT);
+    sRoulette->hitSlot = (u8)(((f32)(s16)UpdateBallRelativeWheelAngle(sprite)) / (f32)DEGREES_PER_SLOT);
     return sRoulette->hitSlot;
 }
 
@@ -4079,16 +4228,19 @@ static s16 GetBallDistanceToSlotMidpoint(struct Sprite *sprite)
     u16 distanceToMidpoint;
     if (angleIntoSlot == SLOT_MIDPOINT)
     {
+        // Ball is at midpoint, ok to drop into slot
         distanceToMidpoint = 0;
         return sprite->sSlotMidpointDist = distanceToMidpoint;
     }
     else if (angleIntoSlot > SLOT_MIDPOINT - 1)
     {
+        // Ball has passed midpoint, travel to midpoint of next slot
         distanceToMidpoint = (u16)((DEGREES_PER_SLOT - 1) + SLOT_MIDPOINT - angleIntoSlot);
         return sprite->sSlotMidpointDist = distanceToMidpoint;
     }
     else
     {
+        // Ball hasn't reached midpoint of this slot yet
         distanceToMidpoint = (u16)(SLOT_MIDPOINT - angleIntoSlot);
         return sprite->sSlotMidpointDist = distanceToMidpoint;
     }
@@ -4099,10 +4251,12 @@ static void UpdateBallPos(struct Sprite *sprite)
     s16 sin, cos;
     sRoulette->ballAngleSpeed += sRoulette->ballAngleAccel;
     sRoulette->ballAngle += sRoulette->ballAngleSpeed;
+
     if (sRoulette->ballAngle >= 360)
         sRoulette->ballAngle -= 360.0f;
     else if (sRoulette->ballAngle < 0.0f)
         sRoulette->ballAngle += 360.0f;
+
     sprite->sBallAngle = sRoulette->ballAngle;
     sRoulette->ballFallSpeed += sRoulette->ballFallAccel;
     sRoulette->ballDistToCenter += sRoulette->ballFallSpeed;
@@ -4118,6 +4272,7 @@ static void UpdateBallPos(struct Sprite *sprite)
     }
 }
 
+// Snap to the bottom of the slot and continue to spin with the wheel
 static void SpriteCB_BallLandInSlot(struct Sprite *sprite)
 {
     s16 sin, cos;
@@ -4131,6 +4286,8 @@ static void SpriteCB_BallLandInSlot(struct Sprite *sprite)
     sprite->y2 += gSpriteCoordOffsetY;
 }
 
+// The below SpriteCB_UnstickBall_* callbacks handle the ball while its being cleared by Shroomish/Taillow
+// For what Shroomish/Taillow do during this sequence, see SpriteCB_Shroomish / SpriteCB_Taillow
 static void SpriteCB_UnstickBall_ShroomishBallFall(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
@@ -4164,7 +4321,7 @@ static void SpriteCB_UnstickBall_ShroomishBallFall(struct Sprite *sprite)
 
 static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
 {
-    float slotOffset, ballFallDist, ballFallSpeed;
+    f32 slotOffset, ballFallDist, ballFallSpeed;
     const struct RouletteTable *p;
     UpdateBallPos(sprite);
     switch (sprite->sBallAngle)
@@ -4172,10 +4329,10 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
     case 0:
         if (sprite->sStuckOnWheelLeft != TRUE)
         {
-            slotOffset = ((float)sprite->data[7]);
+            slotOffset = ((f32)sprite->data[7]);
             p = sRouletteTables;
-            ballFallDist = (slotOffset * ((float)(s32)p[sRoulette->tableId].randDistanceHigh) + (float)((s32)p[sRoulette->tableId].randDistanceLow - 1));
-            ballFallSpeed = (slotOffset / ((float)(s32)p[sRoulette->tableId].shroomish.fallSlowdown));
+            ballFallDist = (slotOffset * ((f32)(s32)p[sRoulette->tableId].randDistanceHigh) + (f32)((s32)p[sRoulette->tableId].randDistanceLow - 1));
+            ballFallSpeed = (slotOffset / ((f32)(s32)p[sRoulette->tableId].shroomish.fallSlowdown));
         }
         else
         {
@@ -4185,10 +4342,10 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
     case 180:
         if (sprite->sStuckOnWheelLeft != FALSE)
         {
-            slotOffset = ((float)sprite->data[7]);
+            slotOffset = ((f32)sprite->data[7]);
             p = sRouletteTables;
-            ballFallDist = (slotOffset * ((float)(s32)p[sRoulette->tableId].randDistanceHigh) + (float)((s32)p[sRoulette->tableId].randDistanceLow - 1));
-            ballFallSpeed = -(slotOffset / ((float)(s32)p[sRoulette->tableId].shroomish.fallSlowdown));
+            ballFallDist = (slotOffset * ((f32)(s32)p[sRoulette->tableId].randDistanceHigh) + (f32)((s32)p[sRoulette->tableId].randDistanceLow - 1));
+            ballFallSpeed = -(slotOffset / ((f32)(s32)p[sRoulette->tableId].shroomish.fallSlowdown));
         }
         else
         {
@@ -4201,17 +4358,17 @@ static void SpriteCB_UnstickBall_Shroomish(struct Sprite *sprite)
     sRoulette->ballFallSpeed = ballFallSpeed;
     sRoulette->ballFallAccel = -((ballFallSpeed + ballFallSpeed) / ballFallDist + (2.0f / (ballFallDist * ballFallDist)));
     sRoulette->ballAngleSpeed = 0.0f;
-    sprite->animPaused    = FALSE;
-    sprite->animNum       = 0;
+    sprite->animPaused = FALSE;
+    sprite->animNum = 0;
     sprite->animBeginning = TRUE;
-    sprite->animEnded     = FALSE;
-    sprite->callback      = SpriteCB_UnstickBall_ShroomishBallFall;
-    sprite->data[2]       = 0;
+    sprite->animEnded = FALSE;
+    sprite->callback = SpriteCB_UnstickBall_ShroomishBallFall;
+    sprite->data[2] = 0;
 }
 
 static void SpriteCB_UnstickBall_TaillowDrop(struct Sprite *sprite)
 {
-    sprite->y2 = (s32)(((float)sprite->data[2]) * 0.05f * ((float)sprite->data[2])) - 45;
+    sprite->y2 = (s32)(((f32)sprite->data[2]) * 0.05f * ((f32)sprite->data[2])) - 45;
     sprite->data[2]++;
     if (sprite->data[2] > 29 && sprite->y2 >= 0)
     {
@@ -4245,12 +4402,12 @@ static void SpriteCB_UnstickBall_TaillowPickUp(struct Sprite *sprite)
         }
         else
         {
-            sprite->animPaused    = FALSE;
-            sprite->animNum       = 1;
+            sprite->animPaused = FALSE;
+            sprite->animNum = 1;
             sprite->animBeginning = TRUE;
-            sprite->animEnded     = FALSE;
-            sprite->data[2]       = 0;
-            sprite->callback      = SpriteCB_UnstickBall_TaillowDrop;
+            sprite->animEnded = FALSE;
+            sprite->data[2] = 0;
+            sprite->callback = SpriteCB_UnstickBall_TaillowDrop;
             m4aSongNumStart(SE_BALL_THROW);
         }
     }
@@ -4300,16 +4457,20 @@ static void SpriteCB_UnstickBall(struct Sprite *sprite)
 static void SpriteCB_RollBall_TryLandAdjacent(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
+
     if (sprite->data[2]-- == 16)
         sRoulette->ballFallSpeed *= -1.0f;
+
     if (sprite->data[2] == 0)
     {
         if (!sprite->sStillStuck)
         {
+            // Ball can successfully fall into adjacent space
             LandBall()
         }
         else
         {
+            // Ball is stuck, need Shroomish/Taillow to clear ball
             sprite->animPaused = TRUE;
             m4aSongNumStart(SE_BALL_BOUNCE_1);
             SetBallStuck(sprite);
@@ -4332,7 +4493,7 @@ void SpriteCB_DebugForceBallStuck(struct Sprite *sprite)
     }
     else
     {
-        sRoulette->ballAngleSpeed = ({float f = sRouletteTables[sRoulette->tableId].var1C; f * 2;});
+        sRoulette->ballAngleSpeed = ({f32 f = sRouletteTables[sRoulette->tableId].var1C; f * 2;});
         sRoulette->stuckHitSlot = sRoulette->hitSlot;
     }
     sprite->data[0] = 1;
@@ -4411,11 +4572,13 @@ static void SpriteCB_RollBall_Slow(struct Sprite *sprite)
         UpdateSlotBelowBall(sprite);
         if (!GetBallDistanceToSlotMidpoint(sprite))
         {
+            // Reached slot to land in
             const struct RouletteTable *p;
+
             sRoulette->ballAngleAccel = 0.0f;
             p = sRouletteTables;
-            sRoulette->ballAngleSpeed -= ((float)(p[sRoulette->tableId].wheelSpeed))
-                / ((float)(s16)(p[sRoulette->tableId].wheelDelay + 1));
+            sRoulette->ballAngleSpeed -= ((f32)(p[sRoulette->tableId].wheelSpeed))
+                / ((f32)(s16)(p[sRoulette->tableId].wheelDelay + 1));
             sprite->sState = 4;
 #if DEBUG
             if (gRouletteDebugForceBallStuck != 0)
@@ -4442,15 +4605,15 @@ static void SpriteCB_RollBall_Slow(struct Sprite *sprite)
 static void SpriteCB_RollBall_Medium(struct Sprite *sprite)
 {
     UpdateBallPos(sprite);
-    if (!(sRoulette->ballDistToCenter > 40.f))
+    if (!(sRoulette->ballDistToCenter > 40.0f))
     {
-        sRoulette->ballFallSpeed = - (        4.0f / (float)((u16)sRoulette->ballTravelDistSlow));
-        sRoulette->ballAngleAccel = - (sRoulette->ballAngleSpeed / (float)((u16)sRoulette->ballTravelDistSlow));
-        sprite->animNum       = 2;
+        sRoulette->ballFallSpeed = -(4.0f / (f32)((u16)sRoulette->ballTravelDistSlow));
+        sRoulette->ballAngleAccel = -(sRoulette->ballAngleSpeed / (f32)((u16)sRoulette->ballTravelDistSlow));
+        sprite->animNum = 2;
         sprite->animBeginning = TRUE;
-        sprite->animEnded     = FALSE;
+        sprite->animEnded = FALSE;
         sprite->sState = 3;
-        sprite->callback      = SpriteCB_RollBall_Slow;
+        sprite->callback = SpriteCB_RollBall_Slow;
     }
 }
 
@@ -4460,13 +4623,13 @@ static void SpriteCB_RollBall_Fast(struct Sprite *sprite)
     if (!(sRoulette->ballDistToCenter > 60.0f))
     {
         m4aSongNumStartOrChange(SE_ROULETTE_BALL2);
-        sRoulette->ballFallSpeed = - (                20.0f / (float)((u16)sRoulette->ballTravelDistMed));
-        sRoulette->ballAngleAccel =   ((1.0f - sRoulette->ballAngleSpeed) / (float)((u16)sRoulette->ballTravelDistMed));
-        sprite->animNum       = 1;
+        sRoulette->ballFallSpeed = -(20.0f / (f32)((u16)sRoulette->ballTravelDistMed));
+        sRoulette->ballAngleAccel = ((1.0f - sRoulette->ballAngleSpeed) / (f32)((u16)sRoulette->ballTravelDistMed));
+        sprite->animNum = 1;
         sprite->animBeginning = TRUE;
-        sprite->animEnded     = FALSE;
+        sprite->animEnded = FALSE;
         sprite->sState = 2;
-        sprite->callback      = SpriteCB_RollBall_Medium;
+        sprite->callback = SpriteCB_RollBall_Medium;
     }
 }
 
@@ -4476,9 +4639,10 @@ static void SpriteCB_RollBall_Start(struct Sprite *sprite)
     sprite->data[2] = 0;
     UpdateBallPos(sprite);
     sprite->invisible = FALSE;
-    sprite->callback  = SpriteCB_RollBall_Fast;
+    sprite->callback = SpriteCB_RollBall_Fast;
 }
 
+// Sprite data for Shroomish / its shadows
 #define sMonSpriteId        data[4]
 #define sBallShadowSpriteId data[5]
 #define sMonShadowSpriteId  data[6]
@@ -4529,7 +4693,7 @@ static void CreateTaillowSprite(struct Sprite *ball)
     StartSpriteAnim(&gSprites[sRoulette->spriteIds[SPR_CLEAR_MON]], ball->sStuckOnWheelLeft);
     sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1] = CreateSprite(&sSpriteTemplate_TaillowShadow, coords[ball->sStuckOnWheelLeft][0], coords[ball->sStuckOnWheelLeft][1], 51);
     gSprites[sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1]].affineAnimPaused = TRUE;
-    gSprites[sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1]].animPaused       = TRUE;
+    gSprites[sRoulette->spriteIds[SPR_CLEAR_MON_SHADOW_1]].animPaused = TRUE;
     ball->data[7] = (t * (p = sRouletteTables)[sRoulette->tableId].randDistanceHigh) + (p[sRoulette->tableId].taillow.baseDropDelay + 45);
     for (; i < 2; i++)
     {
@@ -4562,6 +4726,8 @@ static void SetBallStuck(struct Sprite *sprite)
     sRoulette->ballFallSpeed = 0.0f;
     sRoulette->ballAngleSpeed = sRouletteTables[sRoulette->tableId].var1C;
 
+    // Determine which quadrant the ball got stuck in
+    // Use either Shroomish or Taillow to clear the ball depending on where it's stuck
     angle = (sRoulette->tableId * DEGREES_PER_SLOT + 33) + (0x1 - sRoulette->useTaillow) * 15;
     for (i = 0; i < 4; i++)
     {
@@ -4600,6 +4766,7 @@ static void SetBallStuck(struct Sprite *sprite)
     else
         maxSlotToCheck += slotsToSkip;
 
+    // Identify open slots on the wheel that the stuck ball could be moved to
     for (i = slotsToSkip; i < maxSlotToCheck; i++)
     {
         if (!(sRoulette->hitFlags & sRouletteSlots[slotId].flag))
@@ -4611,8 +4778,11 @@ static void SetBallStuck(struct Sprite *sprite)
         slotId = (slotId + 1) % NUM_ROULETTE_SLOTS;
     }
 
+    // Determine which identified slot the ball should be moved to
+    // The below slot ids are relative to the slot the ball got stuck on
     if ((sRoulette->useTaillow + 1) & sRoulette->partySpeciesFlags)
     {
+        // Favor the first matching slot if the low byte is below 192. A random pick can also select it.
         if (betSlotId && (rand & 0xFF) < 0xc0)
             sprite->data[7] = betSlotId;
         else
@@ -4641,6 +4811,7 @@ static const u16 sShroomishShadowAlphas[] = {
 
 static void SpriteCB_ShroomishExit(struct Sprite *sprite)
 {
+    // Delay for screen shaking, then exit left
     if (sprite->data[1]++ >= sprite->data[3])
     {
         sprite->x -= 2;
@@ -4655,6 +4826,7 @@ static void SpriteCB_ShroomishExit(struct Sprite *sprite)
     }
 }
 
+// Handles both the screen shake and ball shadow effect for when Shroomish unsticks the ball
 static void SpriteCB_ShroomishShakeScreen(struct Sprite *sprite)
 {
     s16 screenShakeOffsets[3][4] = {
@@ -4668,12 +4840,14 @@ static void SpriteCB_ShroomishShakeScreen(struct Sprite *sprite)
     {
         if (sprite->data[1] & 1)
         {
+            // Shake screen
             gSpriteCoordOffsetY = screenShakeOffsets[sprite->data[2] / 2][sprite->data[7]];
             p = screenShakeIdx = sprite->data[7] + 1;
             if (screenShakeIdx < 0)
                 p += 3;
             sprite->data[7] = screenShakeIdx - ((p >> 2) * 4);
         }
+        // Flicker shadow
         sprite->invisible ^= 1;
     }
     else
@@ -4686,7 +4860,7 @@ static void SpriteCB_ShroomishShakeScreen(struct Sprite *sprite)
 
 static void SpriteCB_ShroomishFall(struct Sprite *sprite)
 {
-    float timer;
+    f32 timer;
     sprite->data[1]++;
     timer = sprite->data[1];
     sprite->y2 = timer * 0.039f * timer;
@@ -4769,7 +4943,7 @@ static void SpriteCB_Taillow_FlyAway(struct Sprite *sprite)
     else
     {
         sprite->callback   = &SpriteCallbackDummy;
-        sprite->invisible  = TRUE;
+        sprite->invisible = TRUE;
         sprite->animPaused = TRUE;
         m4aSongNumStop(SE_TAILLOW_WING_FLAP);
         DestroySprite(sprite);
@@ -4812,10 +4986,10 @@ static void SpriteCB_Taillow_PickUpBall(struct Sprite *sprite)
 
 static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite)
 {
-    s8 xMoveOffsets[2] = {-1, 1}; //sign
+    s8 xMoveOffsets[2] = {-1, 1};
     s8 yMoveOffsets[8][2] = {
-        {2,  0},
-        {2,  0},
+        {2, 0},
+        {2, 0},
         {2, -1},
         {2, -1},
         {2, -1},
@@ -4828,7 +5002,7 @@ static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite)
         sprite->x += xMoveOffsets[sRoulette->ball->sStuckOnWheelLeft] * 2;
         if (IsSEPlaying())
         {
-            s8 pan =  -((116 - sprite->x) / 2);
+            s8 pan = -((116 - sprite->x) / 2);
             m4aMPlayPanpotControl(&gMPlayInfo_SE1, TRACKS_ALL, pan);
             m4aMPlayPanpotControl(&gMPlayInfo_SE2, TRACKS_ALL, pan);
         }
@@ -4856,7 +5030,7 @@ static void SpriteCB_Taillow_FlyIn(struct Sprite *sprite)
 
 static void SpriteCB_TaillowShadow_FlyIn(struct Sprite *sprite)
 {
-    s8 moveDir[2] = {-1, 1}; //sign
+    s8 moveDir[2] = {-1, 1};
     if (sprite->data[1]-- >= 0)
     {
         sprite->x += moveDir[sRoulette->ball->sStuckOnWheelLeft] * 2;
