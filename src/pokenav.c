@@ -156,13 +156,13 @@ bool8 LoadPokenavBackgroundStep(void)
     switch (gPokenavState->setupStep)
     {
     case 0:
-        LZ77UnCompVram(gPokenavHoennMapMisc_Gfx, BG_CHAR_ADDR(3));
+        LZ77UnCompVram(gPokenavHeader_Gfx, BG_CHAR_ADDR(3));
         break;
     case 1:
-        LZ77UnCompVram(gPokenavBackground_Tilemap, BG_SCREEN_ADDR(27));
+        LZ77UnCompVram(gPokenavHeader_Tilemap, BG_SCREEN_ADDR(27));
         break;
     case 2:
-        LoadPalette(gPokenavHoennMap_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+        LoadPalette(gPokenavHeader_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         break;
     case 3:
         InitPokenavPaletteGradient(0);

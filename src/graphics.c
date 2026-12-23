@@ -1595,26 +1595,26 @@ const u16 gPokenavOptionsAlt_Pal[] = INCGFX_U16("graphics/pokenav/options/option
 const u16 gPokenavLeftHeader_Pal[] = INCGFX_U16("graphics/pokenav/left_headers/palette.pal", ".gbapal");
 #if GERMAN
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/german/hoenn_map.png", ".4bpp.lz");
-const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/german/map_misc2.png", ".4bpp.lz");
+const u8 gPokenavHeader_Gfx[] = INCGFX_U8("graphics/pokenav/german/header.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/german/zoom_tiles.png", ".4bpp.lz");
 #elif ITALIAN
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/italian/hoenn_map.png", ".4bpp.lz");
-const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/italian/map_misc2.png", ".4bpp.lz");
+const u8 gPokenavHeader_Gfx[] = INCGFX_U8("graphics/pokenav/italian/header.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/italian/zoom_tiles.png", ".4bpp.lz", "-num_tiles 74");
 #elif FRENCH
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/french/hoenn_map.png", ".4bpp.lz");
-const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/french/map_misc2.png", ".4bpp.lz");
+const u8 gPokenavHeader_Gfx[] = INCGFX_U8("graphics/pokenav/french/header.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/french/zoom_tiles.png", ".4bpp.lz", "-num_tiles 73");
 #elif SPANISH
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/spanish/hoenn_map.png", ".4bpp.lz");
-const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/spanish/map_misc2.png", ".4bpp.lz");
+const u8 gPokenavHeader_Gfx[] = INCGFX_U8("graphics/pokenav/spanish/header.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/spanish/zoom_tiles.png", ".4bpp.lz", "-num_tiles 74");
 #else
 const u32 gPokenavLeftHeaderHoennMap_Gfx[] = INCGFX_U32("graphics/pokenav/left_headers/hoenn_map.png", ".4bpp.lz");
-const u8 gPokenavHoennMapMisc_Gfx[] = INCGFX_U8("graphics/pokenav/map_misc2.png", ".4bpp.lz");
+const u8 gPokenavHeader_Gfx[] = INCGFX_U8("graphics/pokenav/header.png", ".4bpp.lz");
 const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/zoom_tiles.png", ".4bpp.lz");
 #endif
-const u16 gPokenavHoennMap_Pal[] = INCGFX_U16("graphics/pokenav/map_menu.pal", ".gbapal");
+const u16 gPokenavHeader_Pal[] = INCGFX_U16("graphics/pokenav/header.pal", ".gbapal");
 #if GERMAN
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
 const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/options/german/condition_menu.4bpp", ".lz");
@@ -2020,13 +2020,13 @@ const u8 gBagScreenLabels_Tilemap[] = INCBIN_U8("graphics/interface/bag_screen_l
 #include "data/graphics/slot_machine.h"
 
 #if ITALIAN
-const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/italian/background.bin", ".lz");
+const u8 gPokenavHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/italian/header.bin", ".lz");
 #elif FRENCH
-const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/french/background.bin", ".lz");
+const u8 gPokenavHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/french/header.bin", ".lz");
 #elif SPANISH
-const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/spanish/background.bin", ".lz");
+const u8 gPokenavHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/spanish/header.bin", ".lz");
 #else
-const u8 gPokenavBackground_Tilemap[] = INCGFX_U8("graphics/pokenav/background.bin", ".lz");
+const u8 gPokenavHeader_Tilemap[] = INCGFX_U8("graphics/pokenav/header.bin", ".lz");
 #endif
 #if GERMAN
 const u8 gPokenavBottomToolbar_Tilemap[] = INCBIN_U8("graphics/pokenav/german/bottom_toolbar.bin");
