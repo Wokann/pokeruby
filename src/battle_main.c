@@ -58,22 +58,6 @@
 #include "constants/species.h"
 #include "constants/trainers.h"
 
-struct UnknownStruct7
-{
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-};
-
-struct UnknownStruct8
-{
-    u8 unk0[7];
-    u8 unk7;
-    u8 unk8[18];
-    u8 unk1A;
-};
-
 #if DEBUG
 extern void HandleInputChooseAction(void);
 #endif
