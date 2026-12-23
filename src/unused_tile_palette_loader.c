@@ -45,7 +45,7 @@ u8 UnusedTilePaletteLoader_LoadTiles(struct UnusedTilePaletteLoader *loader, con
         s32 tileCount;
         s32 nextTileOffset;
 
-        // Couldn't get it to match any other way
+        // The repeated bound lets AGBCC share one capacity check at the end of the loop.
         if (loader->tileDescriptorCount < ARRAY_COUNT(loader->tiles) && descriptors->tileData == NULL)
             return 0;
         if (loader->tileDescriptorCount >= ARRAY_COUNT(loader->tiles))
@@ -79,7 +79,7 @@ u8 UnusedTilePaletteLoader_LoadPalettes(struct UnusedTilePaletteLoader *loader, 
 {
     while (TRUE)
     {
-        // Couldn't get it to match any other way
+        // The repeated bound lets AGBCC share one capacity check at the end of the loop.
         if (loader->paletteCount < ARRAY_COUNT(loader->palettes) && descriptors->paletteData == NULL)
             return 0;
         if (loader->paletteCount >= ARRAY_COUNT(loader->palettes))
