@@ -1,25 +1,25 @@
 #include "global.h"
-#include "overworld.h"
-#include "constants/rgb.h"
 #include "event_scripts.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "field_weather.h"
+#include "fldeff.h"
+#include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
-#include "fldeff.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "wild_encounter.h"
 #include "constants/field_effects.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
+
 static void FieldCallback_SweetScent(void);
 static void StartSweetScentFieldEffect(void);
 static void TrySweetScentEncounter(u8 taskId);
 static void FailSweetScentEncounter(u8 taskId);
-
 
 bool8 SetUpFieldMove_SweetScent(void)
 {
@@ -42,7 +42,6 @@ bool8 FldEff_SweetScent(void)
     SetWeatherScreenFadeOut();
 #endif
     taskId = CreateFieldMoveTask();
-
     gTasks[taskId].data[8] = (u32)StartSweetScentFieldEffect >> 16;
     gTasks[taskId].data[9] = (u32)StartSweetScentFieldEffect;
     return FALSE;
