@@ -272,7 +272,6 @@ struct RouletteTable
     u8 randDistanceLow;
     u8 wheelSpeed;
     u8 wheelDelay;
-    u8 v[3];
     struct Shroomish shroomish;
     struct Taillow taillow;
     u16 ballSpeed;
@@ -290,11 +289,9 @@ struct GridSelection
     u8 y;
     u8 var05;    // Never read
     u8 tilemapOffset;
-    u8 var07;
     u32 flag;
     u32 inSelectionFlags;
     u16 flashFlags;
-    u16 var12;
 };
 
 struct RouletteSlot
@@ -482,11 +479,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 7,
         .var05 = 0,
         .tilemapOffset = 0,
-        .var07 = 0,
         .flag = 0,
         .inSelectionFlags = 0,
         .flashFlags = 0,
-        .var12 = 0,
     },
     [COL_WYNAUT] = {
         .spriteIdOffset = 12,
@@ -497,11 +492,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 7,
         .var05 = 0,
         .tilemapOffset = 0,
-        .var07 = 0,
         .flag = F_WYNAUT_COL,
         .inSelectionFlags = F_WYNAUT_COL | F_ORANGE_WYNAUT | F_GREEN_WYNAUT | F_PURPLE_WYNAUT,
         .flashFlags = F_FLASH_COLUMN,
-        .var12 = 0,
     },
     [COL_AZURILL] = {
         .spriteIdOffset = 13,
@@ -512,11 +505,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 7,
         .var05 = 0,
         .tilemapOffset = 0,
-        .var07 = 0,
         .flag = F_AZURILL_COL,
         .inSelectionFlags = F_AZURILL_COL | F_ORANGE_AZURILL | F_GREEN_AZURILL | F_PURPLE_AZURILL,
         .flashFlags = F_FLASH_COLUMN,
-        .var12 = 0,
     },
     [COL_SKITTY] = {
         .spriteIdOffset = 14,
@@ -527,11 +518,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 7,
         .var05 = 0,
         .tilemapOffset = 0,
-        .var07 = 0,
         .flag = F_SKITTY_COL,
         .inSelectionFlags = F_SKITTY_COL | F_ORANGE_SKITTY | F_GREEN_SKITTY | F_PURPLE_SKITTY,
         .flashFlags = F_FLASH_COLUMN,
-        .var12 = 0,
     },
     [COL_MAKUHITA] = {
         .spriteIdOffset = 15,
@@ -542,11 +531,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 7,
         .var05 = 0,
         .tilemapOffset = 0,
-        .var07 = 0,
         .flag = F_MAKUHITA_COL,
         .inSelectionFlags = F_MAKUHITA_COL | F_ORANGE_MAKUHITA | F_GREEN_MAKUHITA | F_PURPLE_MAKUHITA,
         .flashFlags = F_FLASH_COLUMN,
-        .var12 = 0,
     },
     [ROW_ORANGE] = {
         .spriteIdOffset = 16,
@@ -557,11 +544,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 10,
         .var05 = 0,
         .tilemapOffset = 12,
-        .var07 = 0,
         .flag = F_ORANGE_ROW,
         .inSelectionFlags = F_ORANGE_ROW | F_ORANGE_WYNAUT | F_ORANGE_AZURILL | F_ORANGE_SKITTY | F_ORANGE_MAKUHITA,
         .flashFlags = F_FLASH_COLOR_O_WYNAUT | F_FLASH_COLOR_O_AZURILL | F_FLASH_COLOR_O_SKITTY | F_FLASH_COLOR_O_MAKUHITA,
-        .var12 = 0,
     },
     [SQU_ORANGE_WYNAUT] = {
         .spriteIdOffset = 0,
@@ -572,11 +557,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 10,
         .var05 = 3,
         .tilemapOffset = 3,
-        .var07 = 0,
         .flag = F_ORANGE_WYNAUT,
         .inSelectionFlags = F_ORANGE_WYNAUT,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_O_WYNAUT,
-        .var12 = 0,
     },
     [SQU_ORANGE_AZURILL] = {
         .spriteIdOffset = 9,
@@ -587,11 +570,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 10,
         .var05 = 3,
         .tilemapOffset = 3,
-        .var07 = 0,
         .flag = F_ORANGE_AZURILL,
         .inSelectionFlags = F_ORANGE_AZURILL,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_O_AZURILL,
-        .var12 = 0,
     },
     [SQU_ORANGE_SKITTY] = {
         .spriteIdOffset = 6,
@@ -602,11 +583,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 10,
         .var05 = 3,
         .tilemapOffset = 3,
-        .var07 = 0,
         .flag = F_ORANGE_SKITTY,
         .inSelectionFlags = F_ORANGE_SKITTY,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_O_SKITTY,
-        .var12 = 0,
     },
     [SQU_ORANGE_MAKUHITA] = {
         .spriteIdOffset = 3,
@@ -617,11 +596,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 10,
         .var05 = 3,
         .tilemapOffset = 3,
-        .var07 = 0,
         .flag = F_ORANGE_MAKUHITA,
         .inSelectionFlags = F_ORANGE_MAKUHITA,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_O_MAKUHITA,
-        .var12 = 0,
     },
     [ROW_GREEN] = {
         .spriteIdOffset = 17,
@@ -632,11 +609,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 13,
         .var05 = 3,
         .tilemapOffset = 15,
-        .var07 = 0,
         .flag = F_GREEN_ROW,
         .inSelectionFlags = F_GREEN_ROW | F_GREEN_WYNAUT | F_GREEN_AZURILL | F_GREEN_SKITTY | F_GREEN_MAKUHITA,
         .flashFlags = F_FLASH_COLOR_G_WYNAUT | F_FLASH_COLOR_G_AZURILL | F_FLASH_COLOR_G_SKITTY | F_FLASH_COLOR_G_MAKUHITA,
-        .var12 = 0,
     },
     [SQU_GREEN_WYNAUT] = {
         .spriteIdOffset = 4,
@@ -647,11 +622,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 13,
         .var05 = 6,
         .tilemapOffset = 6,
-        .var07 = 0,
         .flag = F_GREEN_WYNAUT,
         .inSelectionFlags = F_GREEN_WYNAUT,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_G_WYNAUT,
-        .var12 = 0,
     },
     [SQU_GREEN_AZURILL] = {
         .spriteIdOffset = 1,
@@ -662,11 +635,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 13,
         .var05 = 6,
         .tilemapOffset = 6,
-        .var07 = 0,
         .flag = F_GREEN_AZURILL,
         .inSelectionFlags = F_GREEN_AZURILL,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_G_AZURILL,
-        .var12 = 0,
     },
     [SQU_GREEN_SKITTY] = {
         .spriteIdOffset = 10,
@@ -677,11 +648,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 13,
         .var05 = 6,
         .tilemapOffset = 6,
-        .var07 = 0,
         .flag = F_GREEN_SKITTY,
         .inSelectionFlags = F_GREEN_SKITTY,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_G_SKITTY,
-        .var12 = 0,
     },
     [SQU_GREEN_MAKUHITA] = {
         .spriteIdOffset = 7,
@@ -692,11 +661,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 13,
         .var05 = 6,
         .tilemapOffset = 6,
-        .var07 = 0,
         .flag = F_GREEN_MAKUHITA,
         .inSelectionFlags = F_GREEN_MAKUHITA,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_G_MAKUHITA,
-        .var12 = 0,
     },
     [ROW_PURPLE] = {
         .spriteIdOffset = 18,
@@ -707,11 +674,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 16,
         .var05 = 6,
         .tilemapOffset = 18,
-        .var07 = 0,
         .flag = F_PURPLE_ROW,
         .inSelectionFlags = F_PURPLE_ROW | F_PURPLE_WYNAUT | F_PURPLE_AZURILL | F_PURPLE_SKITTY | F_PURPLE_MAKUHITA,
         .flashFlags = F_FLASH_COLOR_P_WYNAUT | F_FLASH_COLOR_P_AZURILL | F_FLASH_COLOR_P_SKITTY | F_FLASH_COLOR_P_MAKUHITA,
-        .var12 = 0,
     },
     [SQU_PURPLE_WYNAUT] = {
         .spriteIdOffset = 8,
@@ -722,11 +687,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 16,
         .var05 = 9,
         .tilemapOffset = 9,
-        .var07 = 0,
         .flag = F_PURPLE_WYNAUT,
         .inSelectionFlags = F_PURPLE_WYNAUT,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_P_WYNAUT,
-        .var12 = 0,
     },
     [SQU_PURPLE_AZURILL] = {
         .spriteIdOffset = 5,
@@ -737,11 +700,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 16,
         .var05 = 9,
         .tilemapOffset = 9,
-        .var07 = 0,
         .flag = F_PURPLE_AZURILL,
         .inSelectionFlags = F_PURPLE_AZURILL,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_P_AZURILL,
-        .var12 = 0,
     },
     [SQU_PURPLE_SKITTY] = {
         .spriteIdOffset = 2,
@@ -752,11 +713,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 16,
         .var05 = 9,
         .tilemapOffset = 9,
-        .var07 = 0,
         .flag = F_PURPLE_SKITTY,
         .inSelectionFlags = F_PURPLE_SKITTY,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_P_SKITTY,
-        .var12 = 0,
     },
     [SQU_PURPLE_MAKUHITA] = {
         .spriteIdOffset = 11,
@@ -767,11 +726,9 @@ static const struct GridSelection sGridSelections[NUM_GRID_SELECTIONS + 1] =
         .y = 16,
         .var05 = 9,
         .tilemapOffset = 9,
-        .var07 = 0,
         .flag = F_PURPLE_MAKUHITA,
         .inSelectionFlags = F_PURPLE_MAKUHITA,
         .flashFlags = F_FLASH_ICON | F_FLASH_COLOR_P_MAKUHITA,
-        .var12 = 0,
     },
 };
 
