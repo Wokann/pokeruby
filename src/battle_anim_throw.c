@@ -799,6 +799,7 @@ static void SpriteCB_Ball_Throw(struct Sprite *sprite)
 {
     u16 targetX = sprite->sTargetXArg;
     u16 targetY = sprite->sTargetYArg;
+
     sprite->sOffsetX = sprite->x;
     sprite->sTargetX = targetX;
     sprite->sOffsetY = sprite->y;
@@ -1272,6 +1273,7 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
     {
         FreeOamMatrix(gSprites[gBattlerSpriteIds[*battler]].oam.matrixNum);
         DestroySprite(&gSprites[gBattlerSpriteIds[*battler]]);
+
         sprite->sState = 0;
         sprite->callback = SpriteCB_Ball_FadeOut;
     }
@@ -1381,7 +1383,7 @@ static void SpriteCB_Ball_Release_Wait(struct Sprite *sprite)
 
     if (sprite->animEnded)
         sprite->invisible = TRUE;
-    
+
     if (gSprites[gBattlerSpriteIds[gBattleAnimTarget]].affineAnimEnded)
     {
         StartSpriteAffineAnim(&gSprites[gBattlerSpriteIds[gBattleAnimTarget]], BATTLER_AFFINE_NORMAL);
@@ -1448,6 +1450,7 @@ static void SpriteCB_Ball_Block_Step(struct Sprite *sprite)
 
 #undef sDy
 #undef sDx
+
 #undef sFrame
 
 u8 AnimateBallOpenParticles(u8 x, u8 y, u8 priority, u8 subpriority, u8 ballId)
@@ -2206,6 +2209,7 @@ static void SpriteCB_ShinyStars_Diagonal(struct Sprite *sprite)
 #undef tStarIdx
 #undef tNumStars
 #undef tTimer
+
 #undef sTaskId
 #undef sPhase
 #undef sTimer

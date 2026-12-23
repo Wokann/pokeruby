@@ -1173,6 +1173,7 @@ static void AnimTask_MistBallFog_Step(u8 taskId)
             REG_BG1CNT_BITFIELD.charBaseBlock = 0;
 
         gTasks[taskId].data[12]++;
+
         // fall through
     case 4:
         gBattle_BG1_X = 0;

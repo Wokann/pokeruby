@@ -2056,7 +2056,6 @@ static void AnimGuillotinePincer_Step3(struct Sprite *sprite)
 // Scales up the target mon sprite, and sets the palette to grayscale.
 // Used in MOVE_DISABLE.
 // No args.
-
 void AnimTask_GrowAndGrayscale(u8 taskId)
 {
     u8 spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
@@ -2081,7 +2080,6 @@ static void AnimTask_GrowAndGrayscale_Step(u8 taskId)
 // Shrinks and grows the attacking mon several times. Also creates transparent versions of the
 // mon's sprite while it is shrinking.
 // No args.
-
 void AnimTask_Minimize(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -2168,7 +2166,6 @@ static void CreateMinimizeSprite(struct Task *task, u8 taskId)
 {
     s16 matrixNum; // u16 in Emerald
     s16 spriteId = CloneBattlerSpriteWithBlend(ANIM_ATTACKER);
-
     if (spriteId >= 0)
     {
         matrixNum = AllocOamMatrix();

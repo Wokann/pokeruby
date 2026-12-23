@@ -1801,6 +1801,7 @@ u8 DidPlayerInputABerryMasterWifePhrase(void)
         if (*phraseCursor == EOS && *wifePhraseText == EOS)
             return i + 1;
     }
+
     return 0;
 }
 

@@ -838,6 +838,7 @@ void StartMonScrollingBgMask(u8 taskId, int UNUSED unused, u16 scrollSpeed, u8 b
 
     LZDecompressVram(gfx, animBgData.bgTiles);
     LoadCompressedPalette(palette, BG_PLTT_ID(animBgData.paletteId), PLTT_SIZE_4BPP);
+
     gBattle_BG1_X = 0;
     gBattle_BG1_Y = 0;
     gTasks[taskId].data[1] = scrollSpeed;
@@ -946,7 +947,6 @@ void AnimTask_CopyPalUnfadedToBackup(u8 taskId)
     memcpy(dest, &((u8 *)gPlttBufferUnfaded)[paletteIndex * (int)PLTT_SIZE_4BPP], PLTT_SIZE_4BPP);
     DestroyAnimVisualTask(taskId);
 }
-
 
 void AnimTask_CopyPalUnfadedFromBackup(u8 taskId)
 {

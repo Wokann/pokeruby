@@ -470,9 +470,7 @@ void AnimTask_MoveAttackerMementoShadow(u8 taskId)
     task->data[0] = 0;
     task->data[1] = 0;
     task->data[2] = 0;
-
     SetAllBattlersSpritePriority(3);
-
     for (i = 0; i < 112; i++)
     {
         gScanlineEffectRegBuffers[0][i] = task->data[10];
@@ -905,7 +903,7 @@ void AnimTask_MetallicShine(u8 taskId)
     gBattle_BG1_Y = -gSprites[spriteId].y + 32;
     paletteNum = 16 + gSprites[spriteId].oam.paletteNum;
 
-    if (cmd->useColor  == 0)
+    if (cmd->useColor == 0)
         SetGrayscaleOrOriginalPalette(paletteNum, FALSE);
     else
         BlendPalette(BG_PLTT_ID(paletteNum), 16, 11, cmd->color);

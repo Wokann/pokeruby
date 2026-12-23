@@ -38,6 +38,7 @@ static void AnimSkyAttackBird(struct Sprite *);
 static void AnimSkyAttackBird_Step(struct Sprite *);
 static void AnimTask_AnimateGustTornadoPalette_Step(u8);
 
+
 const struct SpriteTemplate gEllipticalGustSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GUST,
@@ -363,6 +364,7 @@ const struct SpriteTemplate gSkyAttackBirdSpriteTemplate =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimSkyAttackBird,
 };
+
 
 static void AnimEllipticalGust(struct Sprite *sprite)
 {

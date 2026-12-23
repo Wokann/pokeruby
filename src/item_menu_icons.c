@@ -123,10 +123,12 @@ const struct CompressedSpriteSheet gBagMaleSpriteSheet =
 {
     gBagMaleTiles, (POCKETS_COUNT + 1) * 64 * TILE_SIZE_4BPP, TAG_BAG_GFX
 };
+
 const struct CompressedSpriteSheet gBagFemaleSpriteSheet =
 {
     gBagFemaleTiles, (POCKETS_COUNT + 1) * 64 * TILE_SIZE_4BPP, TAG_BAG_GFX
 };
+
 const struct CompressedSpritePalette gBagPaletteTable =
 {
     gBagPalette, TAG_BAG_GFX
@@ -652,6 +654,7 @@ u8 CreateSpinningBerrySprite(u8 berryId, u8 x, u8 y, bool8 startAffine)
     spriteId = CreateSprite(&sBerryPicRotatingSpriteTemplate, x, y, 0);
     if (startAffine == TRUE)
         StartSpriteAffineAnim(&gSprites[spriteId], 1);
+
     return spriteId;
 }
 

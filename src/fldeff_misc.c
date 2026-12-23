@@ -633,6 +633,7 @@ u32 FldEff_SecretBasePCTurnOn(void)
     u8 taskId;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+
     taskId = CreateTask(Task_SecretBasePCTurnOn, 0);
     gTasks[taskId].tX = x;
     gTasks[taskId].tY = y;
@@ -792,7 +793,6 @@ void ShatterSecretBaseBreakableDoor(s16 x, s16 y)
 }
 
 #define tMetatileID data[0]
-
 static void Task_SecretBaseMusicNoteMatSound(u8 taskId)
 {
     if (gTasks[taskId].data[1] == 7)
@@ -840,7 +840,6 @@ void PlaySecretBaseMusicNoteMatSound(s16 metatileId)
     gTasks[taskId].tMetatileID = metatileId;
     gTasks[taskId].data[1] = 0;
 }
-
 #undef tMetatileID
 
 static void SpriteCB_GlitterMatSparkle(struct Sprite *sprite)
@@ -973,11 +972,13 @@ void InteractWithShieldOrTVDecoration(void)
     case METATILE_SecretBase_GoldShield_Base1:
         ConvertIntToDecimalStringN(gStringVar1, 100, STR_CONV_MODE_LEFT_ALIGN, 3);
         StringCopy(gStringVar2, gText_Gold);
+
         gSpecialVar_Result = 0;
         break;
     case METATILE_SecretBase_SilverShield_Base1:
         ConvertIntToDecimalStringN(gStringVar1, 50, STR_CONV_MODE_LEFT_ALIGN, 2);
         StringCopy(gStringVar2, gText_Silver);
+
         gSpecialVar_Result = 0;
         break;
     case METATILE_SecretBase_TV:

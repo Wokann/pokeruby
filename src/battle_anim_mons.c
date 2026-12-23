@@ -122,6 +122,7 @@ u8 GetBattlerSpriteCoord(u8 battler, u8 coordType)
         if (coordType == BATTLER_COORD_Y_PIC_OFFSET && battler == 3)
             coordType = BATTLER_COORD_Y;
     }
+
     switch (coordType)
     {
     case BATTLER_COORD_X:
@@ -166,6 +167,7 @@ u8 GetBattlerSpriteCoord(u8 battler, u8 coordType)
             retVal = GetBattlerSpriteFinal_Y(battler, species, FALSE);
         break;
     }
+
     return retVal;
 }
 
@@ -295,6 +297,7 @@ u8 GetBattlerSpriteCoord2(u8 battler, u8 coordType)
 {
     u16 species;
     struct BattleSpriteInfo *spriteInfo;
+
     if (coordType == BATTLER_COORD_Y_PIC_OFFSET || coordType == BATTLER_COORD_Y_PIC_OFFSET_DEFAULT)
     {
         if (IsContest())
@@ -1318,7 +1321,8 @@ u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target, 
         shift = gBattleAnimAttacker + 16;
         selectedPalettes |= 1 << shift;
     }
-    if (target) {
+    if (target)
+    {
         shift = gBattleAnimTarget + 16;
         selectedPalettes |= 1 << shift;
     }
@@ -2094,6 +2098,7 @@ s16 GetBattlerSpriteCoordAttr(u8 battler, u8 attr)
                 species = spriteInfo->transformSpecies;
                 personality = gTransformedPersonalities[battler];
             }
+
             if (species == SPECIES_UNOWN)
             {
                 letter = GET_UNOWN_LETTER(personality);
@@ -2125,6 +2130,7 @@ s16 GetBattlerSpriteCoordAttr(u8 battler, u8 attr)
                 species = spriteInfo->transformSpecies;
                 personality = gTransformedPersonalities[battler];
             }
+
             if (species == SPECIES_UNOWN)
             {
                 letter = GET_UNOWN_LETTER(personality);
@@ -2300,6 +2306,7 @@ void AnimTask_AttackerPunchWithTrace(u8 taskId)
     u16 src;
     u16 dest;
     struct Task *task = &gTasks[taskId];
+
     task->tBattlerSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     task->tMoveSpeed = (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER) ? -8 : 8;
     task->tState = 0;
@@ -2317,6 +2324,7 @@ void AnimTask_AttackerPunchWithTrace(u8 taskId)
         task->tPriority = 2;
     else
         task->tPriority = 3;
+
     CpuCopy32(&gPlttBufferUnfaded[src], &gPlttBufferFaded[dest], PLTT_SIZE_4BPP);
     BlendPalette(dest, PLTT_ID(1), gBattleAnimArgs[1], gBattleAnimArgs[0]);
     task->func = AnimTask_AttackerPunchWithTrace_Step;
@@ -2390,6 +2398,7 @@ static void AnimBattlerTrace(struct Sprite *sprite)
 #undef tPaletteNum
 #undef tNumTracesActive
 #undef tPriority
+
 #undef sActiveTime
 #undef sTaskId
 #undef sSpriteId

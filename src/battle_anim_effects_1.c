@@ -5435,6 +5435,7 @@ static void AnimWavyMusicNotes_Step(struct Sprite *sprite)
     s16 y;
     int x;
     u8 index;
+
     sprite->sMoveTimer++;
     trigIdx = sprite->sMoveTimer * 5 - ((sprite->sMoveTimer * 5 / 256) << 8);
     sprite->sX += sprite->sVelocX;
