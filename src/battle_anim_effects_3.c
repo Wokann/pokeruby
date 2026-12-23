@@ -1,9 +1,7 @@
 #include "global.h"
-#include "constants/rgb.h"
 #include "battle.h"
-#include "battle_gfx_sfx_util.h"
 #include "battle_anim.h"
-#include "util.h"
+#include "battle_gfx_sfx_util.h"
 #include "contest.h"
 #include "data.h"
 #include "decompress.h"
@@ -13,13 +11,17 @@
 #include "random.h"
 #include "scanline_effect.h"
 #include "sound.h"
+#include "sprite.h"
+#include "task.h"
 #include "trig.h"
+#include "util.h"
+#include "constants/battle.h"
+#include "constants/battle_anim.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
+
 extern const struct SpriteTemplate gThoughtBubbleSpriteTemplate;
-
-
-
 
 static void AnimBlackSmoke(struct Sprite *sprite);
 static void AnimBlackSmoke_Step(struct Sprite *sprite);
@@ -119,7 +121,7 @@ static void AnimTask_SlackOffSquish_Step(u8 taskId);
 
 const union AnimCmd gScratchAnimCmds[] =
 {
-    ANIMCMD_FRAME(0 , 4),
+    ANIMCMD_FRAME(0, 4),
     ANIMCMD_FRAME(16, 4),
     ANIMCMD_FRAME(32, 4),
     ANIMCMD_FRAME(48, 4),
@@ -294,7 +296,7 @@ const union AnimCmd *const gLetterZAnimTable[] =
 const union AffineAnimCmd gLetterZAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(-7, -7, -3, 16),
-    AFFINEANIMCMD_FRAME(0x7, 0x7, 3, 16),
+    AFFINEANIMCMD_FRAME(7, 7, 3, 16),
     AFFINEANIMCMD_JUMP(0),
 };
 
@@ -449,10 +451,10 @@ const union AnimCmd *const gTriAttackTriangleAnimTable[] =
 
 const union AffineAnimCmd gTriAttackTriangleAffineAnimCmds[] =
 {
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 5, 40),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 10, 10),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 15, 10),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 20, 40),
+    AFFINEANIMCMD_FRAME(0, 0, 5, 40),
+    AFFINEANIMCMD_FRAME(0, 0, 10, 10),
+    AFFINEANIMCMD_FRAME(0, 0, 15, 10),
+    AFFINEANIMCMD_FRAME(0, 0, 20, 40),
     AFFINEANIMCMD_JUMP(0),
 };
 
@@ -585,9 +587,9 @@ const union AffineAnimCmd gSwallowDeformMonAffineAnimCmds[] =
 
 const s8 gMorningSunLightBeamCoordsTable[] =
 {
-    0xE8, 
-    0x18, 
-    0xFC, 
+    0xE8,
+    0x18,
+    0xFC,
     0x00,
 };
 
@@ -787,14 +789,14 @@ const union AffineAnimCmd gYawnCloudAffineAnimCmds1[] =
 {
     AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
     AFFINEANIMCMD_FRAME(-8, -8, 0, 8),
-    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 8),
+    AFFINEANIMCMD_FRAME(8, 8, 0, 8),
     AFFINEANIMCMD_JUMP(0),
 };
 
 const union AffineAnimCmd gYawnCloudAffineAnimCmds2[] =
 {
     AFFINEANIMCMD_FRAME(0xC0, 0xC0, 0, 0),
-    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 8),
+    AFFINEANIMCMD_FRAME(8, 8, 0, 8),
     AFFINEANIMCMD_FRAME(-8, -8, 0, 8),
     AFFINEANIMCMD_JUMP(0),
 };
@@ -802,7 +804,7 @@ const union AffineAnimCmd gYawnCloudAffineAnimCmds2[] =
 const union AffineAnimCmd gYawnCloudAffineAnimCmds3[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 8),
+    AFFINEANIMCMD_FRAME(8, 8, 0, 8),
     AFFINEANIMCMD_FRAME(-8, -8, 0, 8),
     AFFINEANIMCMD_JUMP(0),
 };
@@ -829,14 +831,14 @@ const union AffineAnimCmd gSmokeBallEscapeCloudAffineAnimCmds1[] =
 {
     AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
     AFFINEANIMCMD_FRAME(-4, -6, 0, 16),
-    AFFINEANIMCMD_FRAME(0x4, 0x6, 0, 16),
+    AFFINEANIMCMD_FRAME(4, 6, 0, 16),
     AFFINEANIMCMD_JUMP(0),
 };
 
 const union AffineAnimCmd gSmokeBallEscapeCloudAffineAnimCmds2[] =
 {
     AFFINEANIMCMD_FRAME(0xC0, 0xC0, 0, 0),
-    AFFINEANIMCMD_FRAME(0x4, 0x6, 0, 16),
+    AFFINEANIMCMD_FRAME(4, 6, 0, 16),
     AFFINEANIMCMD_FRAME(-4, -6, 0, 16),
     AFFINEANIMCMD_JUMP(0),
 };
@@ -844,7 +846,7 @@ const union AffineAnimCmd gSmokeBallEscapeCloudAffineAnimCmds2[] =
 const union AffineAnimCmd gSmokeBallEscapeCloudAffineAnimCmds3[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0x4, 0x6, 0, 16),
+    AFFINEANIMCMD_FRAME(4, 6, 0, 16),
     AFFINEANIMCMD_FRAME(-4, -6, 0, 16),
     AFFINEANIMCMD_JUMP(0),
 };
@@ -852,7 +854,7 @@ const union AffineAnimCmd gSmokeBallEscapeCloudAffineAnimCmds3[] =
 const union AffineAnimCmd gSmokeBallEscapeCloudAffineAnimCmds4[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0x8, 0xA, 0, 30),
+    AFFINEANIMCMD_FRAME(8, 10, 0, 30),
     AFFINEANIMCMD_FRAME(-8, -10, 0, 16),
     AFFINEANIMCMD_JUMP(0),
 };
@@ -865,10 +867,6 @@ const union AffineAnimCmd *const gSmokeBallEscapeCloudAffineAnimTable[] =
     gSmokeBallEscapeCloudAffineAnimCmds4,
 };
 
-//arg[0]: frame (0-3)
-//arg[1]: x
-//arg[2]: y
-//arg[3]: ??? (time on screen?)
 const struct SpriteTemplate gSmokeBallEscapeCloudSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PINK_CLOUD,
@@ -981,14 +979,14 @@ const struct SpriteTemplate gAssistPawprintSpriteTemplate =
 
 const union AffineAnimCmd gBarrageBallAffineAnimCmds1[] =
 {
-    AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 24),
+    AFFINEANIMCMD_FRAME(0, 0, -4, 24),
     AFFINEANIMCMD_END,
 };
 
 const union AffineAnimCmd gBarrageBallAffineAnimCmds2[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, -64, 0),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 24),
+    AFFINEANIMCMD_FRAME(0, 0, 4, 24),
     AFFINEANIMCMD_END,
 };
 
@@ -1024,7 +1022,7 @@ const union AffineAnimCmd gSmellingSaltsSquishAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(0, -16, 0, 6),
     AFFINEANIMCMD_FRAME(0, 16, 0, 6),
-    AFFINEANIMCMD_END,//0
+    AFFINEANIMCMD_END,
 };
 
 const struct SpriteTemplate gSmellingSaltExclamationSpriteTemplate =
@@ -1119,14 +1117,14 @@ const union AnimCmd *const gKnockOffStrikeAnimTable[] =
 const union AffineAnimCmd gKnockOffStrikeAffineanimCmds1[] =
 {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 8),
+    AFFINEANIMCMD_FRAME(0, 0, -4, 8),
     AFFINEANIMCMD_END,
 };
 
 const union AffineAnimCmd gKnockOffStrikeAffineanimCmds2[] =
 {
     AFFINEANIMCMD_FRAME(-0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_FRAME(0x0, 0x0, 4, 8),
+    AFFINEANIMCMD_FRAME(0, 0, 4, 8),
     AFFINEANIMCMD_END,
 };
 
@@ -1149,7 +1147,7 @@ const struct SpriteTemplate gKnockOffStrikeSpriteTemplate =
 
 const union AffineAnimCmd gRecycleSpriteAffineAnimCmds[] =
 {
-    AFFINEANIMCMD_FRAME(0x0, 0x0, -4, 64),
+    AFFINEANIMCMD_FRAME(0, 0, -4, 64),
     AFFINEANIMCMD_JUMP(0),
 };
 
@@ -1215,7 +1213,6 @@ void AnimTask_SmokescreenImpact(u8 taskId)
         GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + 8,
         FALSE);
     DestroyAnimVisualTask(taskId);
-
 }
 
 static void AnimWhiteHalo(struct Sprite *sprite)
@@ -1751,7 +1748,7 @@ void AnimTask_RapinSpinMonElevation(u8 taskId)
     struct ScanlineEffectParams scanlineParams;
     struct Task *task = &gTasks[taskId];
 
-    if (gBattleAnimArgs[0] == 0)
+    if (!gBattleAnimArgs[0])
     {
         battlerY = GetBattlerYCoordWithElevation(gBattleAnimAttacker);
         toBG2 = GetBattlerSpriteBGPriorityRank(gBattleAnimAttacker);
@@ -1790,7 +1787,7 @@ void AnimTask_RapinSpinMonElevation(u8 taskId)
     task->data[9] = hiddenBgX;
     task->data[10] = gBattleAnimArgs[2];
 
-    if (gBattleAnimArgs[2] == 0)
+    if (!gBattleAnimArgs[2])
     {
         task->data[11] = hiddenBgX;
         initialBgX = task->data[8];
@@ -1855,7 +1852,7 @@ static void RapinSpinMonElevation_Step(u8 taskId)
         if (task->data[7])
             task->data[12] = task->data[8];
         else
-            task->data[12] = task->data[9];        
+            task->data[12] = task->data[9];
     }
 
     i = task->data[0];
@@ -2246,8 +2243,8 @@ void AnimTask_TransformMon(u8 taskId)
     int i, j;
     u8 position;
     struct BattleAnimBgData animBg;
-    u8 *src;
     u8 *dest;
+    u8 *src;
     u16 *bgTilemap;
     u16 stretch;
 
@@ -2312,11 +2309,9 @@ void AnimTask_TransformMon(u8 taskId)
             }
 
             if (IsSpeciesNotUnown(gContestResources__moveAnim.targetSpecies))
-                gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].affineAnims =
-                    gAffineAnims_BattleSpriteContest;
+                gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].affineAnims = gAffineAnims_BattleSpriteContest;
             else
-                gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].affineAnims =
-                    gAffineAnims_BattleSpriteOpponentSide;
+                gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].affineAnims = gAffineAnims_BattleSpriteOpponentSide;
 
             StartSpriteAffineAnim(&gSprites[gBattlerSpriteIds[gBattleAnimAttacker]], BATTLER_AFFINE_NORMAL);
         }
@@ -2415,7 +2410,7 @@ void AnimTask_MorningSunLightBeam(u8 taskId)
             gTasks[taskId].data[4] = 0;
             if (++gTasks[taskId].data[1] > 12)
                 gTasks[taskId].data[1] = 12;
-            
+
             REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].data[1], 16 - gTasks[taskId].data[1]);
 
             if (gTasks[taskId].data[1] == 12)
@@ -2428,7 +2423,7 @@ void AnimTask_MorningSunLightBeam(u8 taskId)
 
         REG_BLDALPHA = BLDALPHA_BLEND(gTasks[taskId].data[1], 16 - gTasks[taskId].data[1]);
 
-        if (gTasks[taskId].data[1] == 0)
+        if (!gTasks[taskId].data[1])
         {
             gBattle_BG1_X = gMorningSunLightBeamCoordsTable[gTasks[taskId].data[2]] + gTasks[taskId].data[10];
             if (++gTasks[taskId].data[2] == 4)
@@ -2473,7 +2468,7 @@ static void AnimGreenStar(struct Sprite *sprite)
     xOffset &= 0x3F;
     if (xOffset > 31)
         xOffset = 32 - xOffset;
-    
+
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + xOffset;
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 32;
     sprite->data[1] = gBattleAnimArgs[0];
@@ -2646,7 +2641,7 @@ void AnimTask_DoomDesireLightBeam(u8 taskId)
 
         if (!IsContest())
             REG_BG1CNT_BITFIELD.charBaseBlock = 0;
-        
+
         REG_BG1CNT_BITFIELD.priority = 1;
         gBattle_BG1_X = 0;
         gBattle_BG1_Y = 0;
@@ -2657,6 +2652,8 @@ void AnimTask_DoomDesireLightBeam(u8 taskId)
     }
 }
 
+// Briefly vertically grows and shrinks the attacking mon's sprite.
+// No args.
 void AnimTask_StrongFrustrationGrowAndShrink(u8 taskId)
 {
     if (gTasks[taskId].data[0] == 0)
@@ -2667,12 +2664,13 @@ void AnimTask_StrongFrustrationGrowAndShrink(u8 taskId)
     else
     {
         if (!RunAffineAnimFromTaskData(&gTasks[taskId]))
-        {
             DestroyAnimVisualTask(taskId);
-        }
     }
 }
 
+// Animates an anger mark near the mon's head.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
 static void AnimWeakFrustrationAngerMark(struct Sprite *sprite)
 {
     if (sprite->data[0] == 0)
@@ -2696,6 +2694,10 @@ static void AnimWeakFrustrationAngerMark(struct Sprite *sprite)
     }
 }
 
+// Rocks the mon back and forth. This is done on a pivot so it is done via rotation.
+// arg 0: which battler
+// arg 1: number of rocks
+// arg 2: rotation speed increase
 void AnimTask_RockMonBackAndForth(u8 taskId)
 {
     u8 side;
@@ -2790,6 +2792,10 @@ static void AnimTask_RockMonBackAndForth_Step(u8 taskId)
     }
 }
 
+// Floats a petal across the screen towards the target mon's side.
+// arg 0: initial y position, reduced by 30 for an opposing attacker
+// arg 1: sprite anim num
+// arg 2: copied to data[2] but not used by the movement callback
 static void AnimSweetScentPetal(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
@@ -2833,6 +2839,8 @@ static void AnimSweetScentPetal_Step(struct Sprite *sprite)
     }
 }
 
+// Moves the mon sprite in a flailing back-and-forth motion.
+// arg 0: which battler
 void AnimTask_FlailMovement(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -2904,7 +2912,7 @@ static void AnimTask_FlailMovement_Step(u8 taskId)
     SetSpriteRotScale(task->data[15], 0x100, 0x100, task->data[2]);
     SetBattlerSpriteYOffsetFromRotation(task->data[15]);
     gSprites[task->data[15]].x2 = -(((temp = task->data[2]) >= 0 ? task->data[2] : temp + 63) >> 6);
-    
+
     if (++task->data[1] > 8)
     {
         if (task->data[12])
@@ -2921,6 +2929,10 @@ static void AnimTask_FlailMovement_Step(u8 taskId)
     }
 }
 
+// Makes a spark-like projectile fall on top of the mon.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
+// arg 2: which battler
 static void AnimPainSplitProjectile(struct Sprite *sprite)
 {
     if (!sprite->data[0])
@@ -2955,6 +2967,9 @@ static void AnimPainSplitProjectile(struct Sprite *sprite)
     }
 }
 
+// Performs one of several affine transformations on the mon sprite.
+// arg 0: which battler
+// arg 1: which transformation
 void AnimTask_PainSplitMovement(u8 taskId)
 {
     u8 spriteId;
@@ -3012,6 +3027,8 @@ void AnimTask_PainSplitMovement(u8 taskId)
     }
 }
 
+// Move a piece of confetti in a slightly-random speed across the screen.
+// arg 0: start at the left edge for ANIM_ATTACKER or the right edge for ANIM_TARGET
 static void AnimFlatterConfetti(struct Sprite *sprite)
 {
     u8 tileOffset;
@@ -3065,6 +3082,10 @@ static void AnimFlatterConfetti_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
+// Uses a spotlight sprite as a light mask to illuminate the target mon. The spotlight grows and shrinks.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
+// arg 2: duration of fully-opened spotlight
 static void AnimFlatterSpotlight(struct Sprite *sprite)
 {
     REG_WINOUT = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ;
@@ -3112,6 +3133,9 @@ static void AnimFlatterSpotlight_Step(struct Sprite *sprite)
     }
 }
 
+// Spins an orb around the attacking mon, while its path radius grows and shrinks.
+// arg 0: duration of each phase (expansion and contraction)
+// arg 1: initial wave offset
 static void AnimReversalOrb(struct Sprite *sprite)
 {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
@@ -3133,7 +3157,7 @@ static void AnimReversalOrb_Step(struct Sprite *sprite)
     else
         sprite->subpriority = GetBattlerSpriteSubpriority(gBattleAnimAttacker) + 1;
 
-    if (sprite->data[5] == 0)
+    if (!sprite->data[5])
     {
         sprite->data[2] += 0x400;
         sprite->data[3] += 0x100;
@@ -3266,6 +3290,8 @@ static void AnimTask_RolePlaySilhouette_Step2(u8 taskId)
     }
 }
 
+// Performs a wavy transformation on the mon's sprite, and fades out.
+// arg 0: which battler
 void AnimTask_AcidArmor(u8 taskId)
 {
     u8 battler;
@@ -3442,6 +3468,8 @@ static void AnimTask_AcidArmor_Step(u8 taskId)
     }
 }
 
+// Runs an affine animation that makes it look like the mon is inhaling deeply.
+// arg 0: which battler
 void AnimTask_DeepInhale(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -3498,6 +3526,8 @@ static void UpdateYawnCloudPosition(struct Sprite *sprite)
     sprite->y = sprite->data[5] >> 4;
 }
 
+// Drifts a cloud in a wavy path towards the target mon.
+// arg 0: which affine anim
 static void AnimYawnCloud(struct Sprite *sprite)
 {
     s16 destX = sprite->x;
@@ -3531,6 +3561,11 @@ static void AnimYawnCloud_Step(struct Sprite *sprite)
     }
 }
 
+// Animates a cloud coming from the smoke ball.
+// arg 0: affine anim num
+// arg 1: initial x pixel offset
+// arg 2: initial y pixel offset
+// arg 3: time until destroyed
 static void AnimSmokeBallEscapeCloud(struct Sprite *sprite)
 {
     sprite->data[0] = gBattleAnimArgs[3];
@@ -3680,21 +3715,29 @@ void AnimTask_SlideMonForFocusBand(u8 taskId)
     gTasks[taskId].func = AnimTask_SlideMonForFocusBand_Step1;
 }
 
-#define IDX_ACTIVE_SPRITES 2
-#define tState             data[0]
-#define tTimer             data[1]
-#define tActiveSprites     data[IDX_ACTIVE_SPRITES]
-#define tNumSquishes       data[3]
-#define tBaseX             data[4]
-#define tBaseY             data[5]
-#define tSubpriority       data[6]
-#define tBattlerSpriteId   data[15]
-#define sTimer             data[0]
-#define sVelocX            data[1]
-#define sVelocY            data[2]
-#define sTaskId            data[3]
-#define sActiveSpritesIdx  data[4]
+#define IDX_ACTIVE_SPRITES 2  // Used by the sprite callback to modify the number of active sprites
 
+// Task data for AnimTask_SquishAndSweatDroplets
+#define tState           data[0]
+#define tTimer           data[1]
+#define tActiveSprites   data[IDX_ACTIVE_SPRITES]
+#define tNumSquishes     data[3]
+#define tBaseX           data[4]
+#define tBaseY           data[5]
+#define tSubpriority     data[6]
+// data[7]-data[15] used by PrepareAffineAnimInTaskData
+#define tBattlerSpriteId data[15]
+
+// Sprite data for AnimFacadeSweatDrop
+#define sTimer            data[0]
+#define sVelocX           data[1]
+#define sVelocY           data[2]
+#define sTaskId           data[3]
+#define sActiveSpritesIdx data[4]
+
+// Squashes and stretches the mon while emitting sweat droplets.
+// arg 0: battler
+// arg 1: num squishes
 void AnimTask_SquishAndSweatDroplets(u8 taskId)
 {
     u8 battler;
@@ -3790,7 +3833,7 @@ static void CreateSweatDroplets(u8 taskId, bool8 lowerDroplets)
         if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].sTimer = 0;
-            gSprites[spriteId].sVelocX = i < 2 ? -2 : 2;
+            gSprites[spriteId].sVelocX = i < 2 ? -2 : 2; // First two travel left, remaining travel right
             gSprites[spriteId].sVelocY = -1;
             gSprites[spriteId].sTaskId = taskId;
             gSprites[spriteId].sActiveSpritesIdx = IDX_ACTIVE_SPRITES;
@@ -3825,6 +3868,9 @@ static void AnimFacadeSweatDrop(struct Sprite *sprite)
 #undef sTaskId
 #undef sActiveSpritesIdx
 
+// Blends the mon sprite's color with a rotating set of colors.
+// arg 0: battler
+// arg 1: duration
 void AnimTask_FacadeColorBlend(u8 taskId)
 {
     u8 spriteId;
@@ -3843,7 +3889,7 @@ static void AnimTask_FacadeColorBlend_Step(u8 taskId)
         BlendPalette(gTasks[taskId].data[2], 16, 8, gFacadeBlendColors[gTasks[taskId].data[0]]);
         if (++gTasks[taskId].data[0] > 23)
             gTasks[taskId].data[0] = 0;
-        
+
         gTasks[taskId].data[1]--;
     }
     else
@@ -3853,6 +3899,7 @@ static void AnimTask_FacadeColorBlend_Step(u8 taskId)
     }
 }
 
+// The sliding circle effect used by Refresh and Aromatherapy
 void AnimTask_StatusClearedEffect(u8 taskId)
 {
     StartMonScrollingBgMask(
@@ -3869,28 +3916,32 @@ void AnimTask_StatusClearedEffect(u8 taskId)
         gCureBubblesPal);
 }
 
+// Moves a noise line from the mon.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
+// arg 2: which direction (0 = upward, 1 = downward, 2 = horizontal)
 static void AnimRoarNoiseLine(struct Sprite *sprite)
 {
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
         gBattleAnimArgs[0] = -gBattleAnimArgs[0];
-    
+
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[0];
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[1];
     if (gBattleAnimArgs[2] == 0)
     {
-        sprite->data[0] = 640;
-        sprite->data[1] = -640;
+        sprite->data[0] = 0x280;
+        sprite->data[1] = -0x280;
     }
     else if (gBattleAnimArgs[2] == 1)
     {
         sprite->vFlip = 1;
-        sprite->data[0] = 640;
-        sprite->data[1] = 640;
+        sprite->data[0] = 0x280;
+        sprite->data[1] = 0x280;
     }
     else
     {
         StartSpriteAnim(sprite, 1);
-        sprite->data[0] = 640;
+        sprite->data[0] = 0x280;
     }
 
     if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
@@ -3912,22 +3963,28 @@ static void AnimRoarNoiseLine_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
-#define IDX_ACTIVE_SPRITES 10
-#define tState             data[0]
-#define tTimer             data[1]
-#define tPairNum           data[2]
-#define tPairMax           data[5]
-#define tDotOffset         data[6]
-#define tIsContest         data[7]
-#define tActiveSprites     data[IDX_ACTIVE_SPRITES]
-#define tStartX            data[11]
-#define tStartY            data[12]
-#define tEndX              data[13]
-#define tEndY              data[14]
-#define sTimer             data[0]
-#define sTaskId            data[1]
-#define sActiveSpritesIdx  data[2]
+#define IDX_ACTIVE_SPRITES 10  // Used by the sprite callback to modify the number of active sprites
 
+// Task data for AnimTask_GlareEyeDots
+#define tState         data[0]
+#define tTimer         data[1]
+#define tPairNum       data[2]
+#define tPairMax       data[5]
+#define tDotOffset     data[6]
+#define tIsContest     data[7]
+#define tActiveSprites data[IDX_ACTIVE_SPRITES]
+#define tStartX        data[11]
+#define tStartY        data[12]
+#define tEndX          data[13]
+#define tEndY          data[14]
+
+// Sprite data for AnimGlareEyeDot
+#define sTimer            data[0]
+#define sTaskId           data[1]
+#define sActiveSpritesIdx data[2]
+
+// Makes a series of dots in a trail from the attacker to the target.
+// arg 0: unused
 void AnimTask_GlareEyeDots(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -4078,6 +4135,12 @@ static void AnimGlareEyeDot(struct Sprite *sprite)
 #undef sTaskId
 #undef sActiveSpritesIdx
 
+// Moves a pawprint in a straight line.
+// arg 0: initial x position
+// arg 1: initial y position
+// arg 2: destination x position
+// arg 3: destination y position
+// arg 4: duration
 static void AnimAssistPawprint(struct Sprite *sprite)
 {
     sprite->x = gBattleAnimArgs[0];
@@ -4089,6 +4152,8 @@ static void AnimAssistPawprint(struct Sprite *sprite)
     sprite->callback = InitAndRunAnimFastLinearTranslation;
 }
 
+// Moves a ball in an arc twoards the target, and rotates the ball while arcing.
+// No args.
 void AnimTask_BarrageBall(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -4107,7 +4172,7 @@ void AnimTask_BarrageBall(u8 taskId)
         InitAnimArcTranslation(&gSprites[task->data[15]]);
         if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
             StartSpriteAffineAnim(&gSprites[task->data[15]], 1);
-        
+
         task->func = AnimTask_BarrageBall_Step;
     }
     else
@@ -4159,6 +4224,10 @@ static void AnimTask_BarrageBall_Step(u8 taskId)
     }
 }
 
+// Moves a hand back and forth in a squishing motion.
+// arg 0: which battler
+// arg 1: 0 for the flipped left hand, 1 for the right hand
+// arg 2: num squishes
 static void AnimSmellingSaltsHand(struct Sprite *sprite)
 {
     u8 battler;
@@ -4231,6 +4300,9 @@ static void AnimSmellingSaltsHand_Step(struct Sprite *sprite)
     }
 }
 
+// Repeatedly changes the mon sprite's vertical scale while shifting it sideways.
+// arg 0: which mon
+// arg 1: number of squishes
 void AnimTask_SmellingSaltsSquish(u8 taskId)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
@@ -4275,6 +4347,10 @@ static void AnimTask_SmellingSaltsSquish_Step(u8 taskId)
     }
 }
 
+// Blinks an exclamation image over the mon a few times.
+// arg 0: which mon
+// arg 1: blink delay
+// arg 2: number of blinks
 static void AnimSmellingSaltExclamation(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
@@ -4310,6 +4386,8 @@ static void AnimSmellingSaltExclamation_Step(struct Sprite *sprite)
     }
 }
 
+// Claps a hand several times.
+// arg 0: which hand
 static void AnimHelpingHandClap(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[0] == 0)
@@ -4380,7 +4458,7 @@ static void AnimHelpingHandClap_Step(struct Sprite *sprite)
         sprite->x2 = sprite->data[7] * (gSineTable[sprite->data[1] * 10] >> 3);
         if (sprite->data[1] == 15)
             sprite->oam.tileNum += 16;
-        
+
         if (sprite->data[1] == 18)
         {
             sprite->data[1] = 0;
@@ -4411,6 +4489,8 @@ static void AnimHelpingHandClap_Step(struct Sprite *sprite)
     }
 }
 
+// Repeatedly moves the attacking mon in a horizontal lunging motion.
+// No args.
 void AnimTask_HelpingHandAttackerMovement(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -4525,6 +4605,8 @@ static void AnimTask_HelpingHandAttackerMovement_Step(u8 taskId)
     }
 }
 
+// Moves a magnifying glass around in straight lines.
+// arg 0: magnifying glass target mon
 static void AnimForesightMagnifyingGlass(struct Sprite *sprite)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
@@ -4658,17 +4740,24 @@ static void AnimMeteorMashStar_Step(struct Sprite *sprite)
             sprite->x + sprite->x2,
             sprite->y + sprite->y2, 5);
     }
-    
+
     if (sprite->data[5] == sprite->data[4])
         DestroyAnimSprite(sprite);
 
     sprite->data[5]++;
 }
 
+// Moves a shooting star across the screen that leaves little twinkling stars behind its path.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
+// arg 2: destination x pixel offset
+// arg 3: destination y pixel offset
+// arg 4: duration
 static void AnimMeteorMashStar(struct Sprite *sprite)
 {
-    GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2); // unused local variable
-    GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET); // unused local variable
+    // Both target coordinates are read, but their return values are discarded.
+    GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
 
     if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER || IsContest())
     {
@@ -4725,7 +4814,7 @@ void AnimTask_MonToSubstitute(u8 taskId)
 
         for (i = 0; i < NUM_TASK_DATA; i++)
             gTasks[taskId].data[i] = 0;
-        
+
         gTasks[taskId].func = AnimTask_MonToSubstituteDoll;
     }
 }
@@ -4783,6 +4872,8 @@ static void AnimTask_MonToSubstituteDoll(u8 taskId)
     }
 }
 
+// Moves down an X that flickers and disappears.
+// No args.
 static void AnimBlockX(struct Sprite *sprite)
 {
     s16 y2;
@@ -4819,7 +4910,7 @@ static void AnimBlockX_Step(struct Sprite *sprite)
     case 1:
         sprite->data[1] += 4;
         sprite->y2 = -(gSineTable[sprite->data[1]] >> 3);
-        if (sprite->data[1] > 127)
+        if (sprite->data[1] > 0x7F)
         {
             PlaySE12WithPanning(SE_M_SKETCH, BattleAnimAdjustPanning(SOUND_PAN_TARGET));
             sprite->data[1] = 0;
@@ -4830,7 +4921,7 @@ static void AnimBlockX_Step(struct Sprite *sprite)
     case 2:
         sprite->data[1] += 6;
         sprite->y2 = -(gSineTable[sprite->data[1]] >> 4);
-        if (sprite->data[1] > 127)
+        if (sprite->data[1] > 0x7F)
         {
             sprite->data[1] = 0;
             sprite->y2 = 0;
@@ -4858,6 +4949,8 @@ static void AnimBlockX_Step(struct Sprite *sprite)
     }
 }
 
+// Quickly moves two clones of the target mon back and forth.
+// No args.
 void AnimTask_OdorSleuthMovement(u8 taskId)
 {
     s16 spriteId1, spriteId2;
@@ -4976,7 +5069,7 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
     u16 species;
     u8 subpriority;
     bool8 isBackPic;
-    s16 x;	
+    s16 x;
     s16 startX;
 
     switch (gTasks[taskId].data[0])
