@@ -1,39 +1,49 @@
 #include "global.h"
 #include "battle_tower.h"
+#include "event_data.h"
+#include "battle_setup.h"
+#include "overworld.h"
+#include "random.h"
+#include "text.h"
+#include "main.h"
 #include "battle.h"
+#include "easy_chat.h"
+#include "battle_transition.h"
+#include "new_game.h"
+#include "string_util.h"
+#include "data.h"
+#include "tv.h"
 #include "battle_main.h"
 #include "battle_message.h"
-#include "battle_setup.h"
-#include "battle_transition.h"
-#include "constants/battle_tower_mons.h"
-#include "constants/battle_tower_trainers.h"
-#include "constants/battle_tower.h"
-#include "constants/characters.h"
-#include "constants/easy_chat.h"
-#include "constants/event_objects.h"
-#include "constants/items.h"
-#include "constants/moves.h"
-#include "constants/species.h"
-#include "constants/vars.h"
 #include "script_pokemon_util.h"
-#include "data.h"
-#include "easy_chat.h"
-#include "event_data.h"
 #include "ewram.h"
 #include "item.h"
-#include "main.h"
-#include "new_game.h"
-#include "overworld.h"
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokemon.h"
-#include "random.h"
 #include "save.h"
-#include "string_util.h"
 #include "task.h"
-#include "text.h"
-#include "tv.h"
+#include "constants/battle_tower.h"
+#include "constants/items.h"
 #include "constants/trainers.h"
+#include "constants/event_objects.h"
+#include "constants/moves.h"
+#include "constants/battle_tower_mons.h"
+#include "constants/battle_tower_trainers.h"
+#include "constants/characters.h"
+#include "constants/easy_chat.h"
+#include "constants/species.h"
+#include "constants/vars.h"
+
+// This file's functions.
+static void ResetBattleTowerStreak(u8 levelType);
+extern void SetBattleTowerTrainerGfxId(u8 trainerId);
+static void SetTowerInterviewData(void);
+static void ValidateBattleTowerRecordChecksums(void);
+static void SaveCurrentWinStreak(void);
+static void CopyEReaderTrainerFarewellMessage(void);
+static void ClearBattleTowerRecord(struct RSBattleTowerRecord *record);
+static void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid);
 
 #if ENGLISH
 #include "data/battle_tower/trainers.h"
@@ -148,7 +158,7 @@ const u8 gTowerMaleFacilityClasses[30] =
     FACILITY_CLASS_PKMN_BREEDER_M,
     FACILITY_CLASS_PKMN_RANGER_M,
     FACILITY_CLASS_BUG_CATCHER,
-    FACILITY_CLASS_HIKER,
+    FACILITY_CLASS_HIKER
 };
 
 const u8 gTowerFemaleFacilityClasses[20] =
@@ -172,7 +182,7 @@ const u8 gTowerFemaleFacilityClasses[20] =
     FACILITY_CLASS_PICNICKER,
     FACILITY_CLASS_PKMN_BREEDER_F,
     FACILITY_CLASS_PKMN_RANGER_F,
-    FACILITY_CLASS_LASS,
+    FACILITY_CLASS_LASS
 };
 
 const u8 gTowerMaleTrainerGfxIds[30] =
@@ -206,7 +216,7 @@ const u8 gTowerMaleTrainerGfxIds[30] =
     OBJ_EVENT_GFX_MAN_4,
     OBJ_EVENT_GFX_CAMPER,
     OBJ_EVENT_GFX_BUG_CATCHER,
-    OBJ_EVENT_GFX_HIKER,
+    OBJ_EVENT_GFX_HIKER
 };
 
 const u8 gTowerFemaleTrainerGfxIds[20] =
@@ -230,7 +240,7 @@ const u8 gTowerFemaleTrainerGfxIds[20] =
     OBJ_EVENT_GFX_PICNICKER,
     OBJ_EVENT_GFX_WOMAN_2,
     OBJ_EVENT_GFX_PICNICKER,
-    OBJ_EVENT_GFX_LASS,
+    OBJ_EVENT_GFX_LASS
 };
 
 const u16 gBattleTowerBannedSpecies[] =
@@ -272,15 +282,6 @@ static const u16 sLongStreakPrizes[] =
     ITEM_SCOPE_LENS,
     ITEM_CHOICE_BAND,
 };
-
-static void ResetBattleTowerStreak(u8 levelType);
-static void ValidateBattleTowerRecordChecksums(void);
-static void CopyEReaderTrainerFarewellMessage(void);
-extern void SetBattleTowerTrainerGfxId(u8 trainerId);
-static void SaveCurrentWinStreak(void);
-static void SetTowerInterviewData(void);
-static void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid);
-static void ClearBattleTowerRecord(struct RSBattleTowerRecord *record);
 
 void SetBattleTowerLobbyState(void)
 {
@@ -329,7 +330,7 @@ void SetBattleTowerLobbyState(void)
     ValidateBattleTowerRecordChecksums();
 }
 
-void ResetBattleTowerStreak(u8 levelType)
+static void ResetBattleTowerStreak(u8 levelType)
 {
     gSaveBlock2.battleTower.challengeStatus[levelType] = BATTLE_TOWER_CHALLENGE_STATUS_INACTIVE;
     gSaveBlock2.battleTower.curChallengeBattleNum[levelType] = 1;
@@ -407,7 +408,7 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
             u32 recordHasData = 0;
             u32 checksum = 0;
 
-            for (j = 0; j < sizeof(struct RSBattleTowerRecord) / sizeof(u32) - 1; j++)
+            for (j = 0; j < sizeof(struct RSBattleTowerRecord) / sizeof(u32) - 1; j++) // Exclude the final checksum word.
             {
                 recordHasData |= record[j];
                 checksum += record[j];
@@ -437,9 +438,8 @@ bool8 ChooseSpecialBattleTowerTrainer(void)
     return retVal;
 }
 
-// Chooses the next battle tower trainer id opponent. It keeps track of the
-// trainer who have already been battled in the current 7-battle challenge
-// to ensure no duplicates are fought.
+// Choose a special opponent first. For regular trainers, exclude IDs
+// already fought in the current seven-battle challenge.
 void ChooseNextBattleTowerTrainer(void)
 {
     int i;
@@ -506,7 +506,7 @@ void ChooseNextBattleTowerTrainer(void)
     }
 
     SetBattleTowerTrainerGfxId(gSaveBlock2.battleTower.battleTowerTrainerId);
-    // Don't bother saving this trainer, since it's the last one in the challenge.
+    // No need to save the last regular trainer in the challenge.
     if (gSaveBlock2.battleTower.curChallengeBattleNum[levelType] < BATTLE_TOWER_STAGES_PER_CHALLENGE)
         gSaveBlock2.battleTower.battledTrainerIds[gSaveBlock2.battleTower.curChallengeBattleNum[levelType] - 1] = gSaveBlock2.battleTower.battleTowerTrainerId;
 }
@@ -562,7 +562,8 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
     u16 slotIds[6];
     s32 i, j, k;
     s32 slotsCount = 0;
-    struct RSBattleTowerRecord *newRecord = record; // Needed to match.
+    // Using record directly swaps the initial register moves in agbcc.
+    struct RSBattleTowerRecord *newRecord = record;
 
     // Find a record slot of the same player and replace it.
     for (i = 0; i < BATTLE_TOWER_RECORD_COUNT; i++)
@@ -577,7 +578,7 @@ void PutNewBattleTowerRecord(struct RSBattleTowerRecord *record)
         {
             for (k = 0; k < PLAYER_NAME_LENGTH; k++)
             {
-            // Incorrect index being used
+            // BUG: Without BUGFIX, j is still TRAINER_ID_LENGTH, so only the fifth name byte is compared.
             #ifdef BUGFIX
                 #define INDEX k
             #else
@@ -669,7 +670,7 @@ u8 GetBattleTowerOpponentClass(void)
         return gFacilityClassToTrainerClass[gBattleTowerTrainers[gSaveBlock2.battleTower.battleTowerTrainerId].facilityClass];
 }
 
-void GetBattleTowerTrainerName(u8* dest)
+void GetBattleTowerTrainerName(u8 *dest)
 {
     s32 i;
 
@@ -706,13 +707,13 @@ void FillBattleTowerTrainerParty(void)
 
     battleMonsOffset = 0;
     monPoolSize = 60;
+    // Once a move set contains Frustration, friendship stays at zero for later party members.
     friendship = MAX_FRIENDSHIP;
 
     ZeroEnemyPartyMons();
 
-    // Different trainers have access to different sets of pokemon to use in battle.
-    // The pokemon later in gBattleTowerLevel100Mons or gBattleTowerLevel50Mons are
-    // stronger. Additionally, the later trainers' pokemon are granted higher IVs.
+    // Higher regular trainer IDs use later parts of the level 50 and 100
+    // pools and receive higher IVs, up to MAX_PER_STAT_IVS.
     if (gSaveBlock2.battleTower.battleTowerTrainerId < 20)
     {
         fixedIV = 6;
@@ -812,7 +813,7 @@ void FillBattleTowerTrainerParty(void)
             if (j != partyIndex)
                 continue;
 
-            // Ensure this pokemon's held item isn't a duplicate.
+            // Multiple party members can hold no item, but cannot share an item.
             for (j = 0; j < partyIndex; j++)
             {
                 if (GetMonData(&gEnemyParty[j], MON_DATA_HELD_ITEM, NULL) != ITEM_NONE
@@ -823,10 +824,7 @@ void FillBattleTowerTrainerParty(void)
             if (j != partyIndex)
                 continue;
 
-            // Ensure this exact pokemon index isn't a duplicate. This check doesn't seem necessary
-            // because the species and held items were already checked directly above. Perhaps this
-            // is leftover code before the logic for duplicate species and held items was added.
-            //for (j = 0; j < partyIndex && chosenMonIndices[j] != battleMonIndex; j++);
+            // A repeated index would already have failed the species check.
             for (j = 0; j < partyIndex; j++)
             {
                 if (chosenMonIndices[j] == battleMonIndex)
@@ -921,7 +919,7 @@ u8 AppendCaughtBannedMonSpeciesName(u16 species, u8 curIndexToAppend, s32 numBan
     return curIndexToAppend;
 }
 
-void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid)
+static void AppendIfValid(u16 species, u16 heldItem, u16 hp, u8 battleTowerLevelType, u8 monLevel, u16 *validPartySpecies, u16 *validPartyHeldItems, u8 *numValid)
 {
     s32 i;
     u32 counter = 0;
@@ -1073,7 +1071,7 @@ void DoSpecialTrainerBattle(void)
 
     switch (gSpecialVar_0x8004)
     {
-    case SPECIAL_BATTLE_TOWER: // battle tower battle
+    case SPECIAL_BATTLE_TOWER:
         gBattleTypeFlags = (BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_TRAINER);
         gTrainerBattleOpponent_A = 0;
 
@@ -1084,7 +1082,7 @@ void DoSpecialTrainerBattle(void)
         transition = GetSpecialBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
-    case SPECIAL_BATTLE_SECRET_BASE: // secret base battle
+    case SPECIAL_BATTLE_SECRET_BASE:
         for (i = 0; i < PARTY_SIZE; i++)
         {
             u16 itemBefore = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
@@ -1096,7 +1094,7 @@ void DoSpecialTrainerBattle(void)
         transition = GetSpecialBattleTransition();
         BattleTransition_StartOnField(transition);
         break;
-    case SPECIAL_BATTLE_EREADER: // e-reader trainer battle
+    case SPECIAL_BATTLE_EREADER:
         ZeroEnemyPartyMons();
 
         for (i = 0; i < BATTLE_TOWER_PARTY_SIZE; i++)
@@ -1334,7 +1332,7 @@ void BattleTower_SoftReset(void)
     DoSoftReset();
 }
 
-void ValidateBattleTowerRecordChecksums(void)
+static void ValidateBattleTowerRecordChecksums(void)
 {
     u32 j;
     s32 recordIndex;
@@ -1342,7 +1340,7 @@ void ValidateBattleTowerRecordChecksums(void)
     u32 checksum;
 
     checksum = 0;
-    for (j = 0; j < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; j++)
+    for (j = 0; j < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; j++) // Exclude the final checksum word.
         checksum += record[j];
 
     if (gSaveBlock2.battleTower.playerRecord.checksum != checksum)
@@ -1352,7 +1350,7 @@ void ValidateBattleTowerRecordChecksums(void)
     {
         record = (u32 *)(&gSaveBlock2.battleTower.records[recordIndex]);
         checksum = 0;
-        for (j = 0; j < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; j++)
+        for (j = 0; j < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; j++) // Exclude the final checksum word.
             checksum += record[j];
 
         if (gSaveBlock2.battleTower.records[recordIndex].checksum != checksum)
@@ -1365,11 +1363,11 @@ void CalcRubyBattleTowerChecksum(struct RSBattleTowerRecord *record)
     u32 i;
 
     record->checksum = 0;
-    for (i = 0; i < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; i++)
+    for (i = 0; i < (sizeof(struct RSBattleTowerRecord) / sizeof(u32)) - 1; i++) // Exclude the final checksum word.
         record->checksum += ((u32 *)record)[i];
 }
 
-void ClearBattleTowerRecord(struct RSBattleTowerRecord *record)
+static void ClearBattleTowerRecord(struct RSBattleTowerRecord *record)
 {
     u32 i;
 
@@ -1377,7 +1375,7 @@ void ClearBattleTowerRecord(struct RSBattleTowerRecord *record)
         ((u32 *)record)[i] = 0;
 }
 
-void SetTowerInterviewData(void)
+static void SetTowerInterviewData(void)
 {
     s32 i;
 
@@ -1459,13 +1457,11 @@ void AwardBattleTowerRibbons(void)
         IncrementGameStat(GAME_STAT_RECEIVED_RIBBONS);
 }
 
-// This is a leftover debugging function that is used to populate the E-Reader
-// trainer with the player's current data.
+// Populate the E-Reader trainer from the player's data with a fixed win streak and farewell phrases.
 void FillEReaderTrainerWithPlayerData(void)
 {
     struct BattleTowerEReaderTrainer *ereaderTrainer = &gSaveBlock2.battleTower.ereaderTrainer;
     s32 i, j;
-
 
     if (gSaveBlock2.playerGender != MALE)
     {
@@ -1529,7 +1525,7 @@ void ValidateEReaderTrainer(void)
     ereaderTrainer = &gSaveBlock2.battleTower.ereaderTrainer;
 
     checksum = 0;
-    for (i = 0; i < sizeof(struct BattleTowerEReaderTrainer) / sizeof(u32) - 1; i++)
+    for (i = 0; i < sizeof(struct BattleTowerEReaderTrainer) / sizeof(u32) - 1; i++) // Exclude the final checksum word.
         checksum |= ((u32 *)ereaderTrainer)[i];
 
     if (checksum == 0)
@@ -1539,7 +1535,7 @@ void ValidateEReaderTrainer(void)
     }
 
     checksum = 0;
-    for (i = 0; i < sizeof(struct BattleTowerEReaderTrainer) / sizeof(u32) - 1; i++)
+    for (i = 0; i < sizeof(struct BattleTowerEReaderTrainer) / sizeof(u32) - 1; i++) // Exclude the final checksum word.
         checksum += ((u32 *)ereaderTrainer)[i];
 
     if (gSaveBlock2.battleTower.ereaderTrainer.checksum != checksum)
@@ -1554,7 +1550,7 @@ void SetEReaderTrainerChecksum(struct BattleTowerEReaderTrainer *ereaderTrainer)
     s32 i;
 
     ereaderTrainer->checksum = 0;
-    for (i = 0; i < sizeof(struct BattleTowerEReaderTrainer) / sizeof(u32) - 1; i++)
+    for (i = 0; i < sizeof(struct BattleTowerEReaderTrainer) / sizeof(u32) - 1; i++) // Exclude the final checksum word.
         ereaderTrainer->checksum += ((u32 *)ereaderTrainer)[i];
 }
 
@@ -1571,7 +1567,7 @@ void CopyEReaderTrainerGreeting(void)
     BattleTowerSpeechToString(gSaveBlock2.battleTower.ereaderTrainer.greeting);
 }
 
-void CopyEReaderTrainerFarewellMessage(void)
+static void CopyEReaderTrainerFarewellMessage(void)
 {
     if (gBattleOutcome == B_OUTCOME_DREW)
         gStringVar4[0] = EOS;
