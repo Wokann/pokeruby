@@ -2260,7 +2260,7 @@ static void Task_DoAppeals(u8 taskId)
         return;
     case APPEALSTATE_PRINT_COMBO_MSG:
         appealStateValue = eContestantStatus[contestant].completedCombo;
-        if (eContestantStatus[contestant].completedCombo != 0)
+        if (eContestantStatus[contestant].completedCombo)
         {
             // Finished combo
             ContestClearGeneralTextWindow();
@@ -5149,13 +5149,13 @@ static void CalculateAppealMoveImpact(u8 contestant)
             eContestantStatus[contestant].appeal += eContestantStatus[contestant].condition * 3;
         else
             eContestantStatus[contestant].appeal += eContestantStatus[contestant].condition;
-        eContestantStatus[contestant].completedCombo = 0;
+        eContestantStatus[contestant].completedCombo = FALSE;
         eContestantStatus[contestant].usedComboMove = FALSE;
         if (IsContestantAllowedToCombo(contestant))
         {
             bool8 completedCombo = AreMovesContestCombo(eContestantStatus[contestant].prevMove, eContestantStatus[contestant].currMove);
 
-            if (completedCombo != 0 && eContestantStatus[contestant].hasJudgesAttention)
+            if (completedCombo && eContestantStatus[contestant].hasJudgesAttention)
             {
                 eContestantStatus[contestant].completedCombo = completedCombo;
                 eContestantStatus[contestant].usedComboMove = TRUE;
