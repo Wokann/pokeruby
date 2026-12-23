@@ -689,7 +689,8 @@ static const u16 sMovesForbiddenToCopy[] =
     METRONOME_FORBIDDEN_END
 };
 
-static const u8 sFlailHpScaleToPowerTable[] = //reversal+flail HP thresholds to power
+// Flail and Reversal: inclusive upper HP threshold (out of 48), base power.
+static const u8 sFlailHpScaleToPowerTable[] =
 {
     1, 200,
     4, 150,
@@ -713,8 +714,7 @@ static const u16 sNaturePowerMoves[] =
     [BATTLE_ENVIRONMENT_PLAIN]      = MOVE_SWIFT
 };
 
-// weight-based damage table for Low Kick
-// format: min. weight (hectograms), base power
+// Low Kick: exclusive upper weight limit (hectograms), base power.
 static const u16 sWeightToDamageTable[] =
 {
     100, 20,
