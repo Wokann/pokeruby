@@ -39,7 +39,7 @@ extern ScrCmdFunc gMysteryEventScriptCmdTableEnd[];
 #define mStatus data[2]
 #define mValid data[3]
 
-static EWRAM_DATA struct ScriptContext sMysteryEventScriptContext = {0};
+EWRAM_DATA static struct ScriptContext sMysteryEventScriptContext = {0};
 
 static bool32 CheckCompatibility(u16 languageMask16, u32 languageMask32, u16 compatibilityMask, u32 version)
 {
@@ -100,6 +100,7 @@ void SetMysteryEventScriptStatus(u32 status)
 static u32 CalcByteArraySum(const u8 *data, u32 length)
 {
     u32 sum, i;
+
     for (sum = 0, i = 0; i < length; i++)
         sum += data[i];
     return sum;
@@ -107,25 +108,25 @@ static u32 CalcByteArraySum(const u8 *data, u32 length)
 
 static u32 ReadMysteryEventScriptWord(u8 *src)
 {
-    return src[0] | (src[1] << 8) | (src[2] << 16) | (src[3] << 24);
+    return T1_READ_32(src);
 }
 
 static void WriteMysteryEventScriptWord(u8 *dest, u32 word)
 {
-    dest[0] = word;
-    dest[1] = word >> 8;
-    dest[2] = word >> 16;
-    dest[3] = word >> 24;
+    T2_WRITE_32(dest, word);
 }
 
+// These helpers only handle me_checkcompat (0x11 bytes) followed by me_checksum
+// or me_crc. Both store the result, data start and data end as 32-bit words.
 bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 *sourceScript)
 {
     int sourceScriptAddress = (int)sourceScript;
-    if (script[0x0] == 1 && script[0x11] == 15 && !ReadMysteryEventScriptWord(script + 0x12))
+
+    if (script[0] == 1 && script[0x11] == 15 && !ReadMysteryEventScriptWord(script + 0x12))
     {
         int dataStartAddress = ReadMysteryEventScriptWord(script + 0x16) - sourceScriptAddress + (int)script;
         int sourceDataEndAddress = ReadMysteryEventScriptWord(script + 0x1A);
-        int checksum = CalcByteArraySum((u8*)dataStartAddress, sourceDataEndAddress - sourceScriptAddress + (int)script - dataStartAddress);
+        int checksum = CalcByteArraySum((u8 *)dataStartAddress, sourceDataEndAddress - sourceScriptAddress + (int)script - dataStartAddress);
         WriteMysteryEventScriptWord(script + 0x12, checksum);
         return TRUE;
     }
@@ -136,11 +137,12 @@ bool8 TrySetMysteryEventScriptChecksum(u8 *script, const u8 *sourceScript)
 bool8 TrySetMysteryEventScriptCRC(u8 *script, const u8 *sourceScript)
 {
     int sourceScriptAddress = (int)sourceScript;
-    if (script[0x0] == 1 && script[0x11] == 16 && !ReadMysteryEventScriptWord(script + 0x12))
+
+    if (script[0] == 1 && script[0x11] == 16 && !ReadMysteryEventScriptWord(script + 0x12))
     {
         int dataStartAddress = ReadMysteryEventScriptWord(script + 0x16) - sourceScriptAddress + (int)script;
         int sourceDataEndAddress = ReadMysteryEventScriptWord(script + 0x1A);
-        int crc = CalcCRC16((u8*)dataStartAddress, sourceDataEndAddress - sourceScriptAddress + (int)script - dataStartAddress);
+        int crc = CalcCRC16((u8 *)dataStartAddress, sourceDataEndAddress - sourceScriptAddress + (int)script - dataStartAddress);
         WriteMysteryEventScriptWord(script + 0x12, crc);
         return TRUE;
     }
