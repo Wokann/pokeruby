@@ -1,4 +1,4 @@
-DewfordTown_Gym_Text_GymGuideAdvice::
+DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Ehi, cosa mi racconti, {PLAYER},\n"
 	.string "futuro CAMPIONE?\p"
 	.string "Il CAPOPALESTRA di BLURUVIA, RUDI,\n"
@@ -14,7 +14,7 @@ DewfordTown_Gym_Text_GymGuideAdvice::
 	.string "man mano che sconfiggi gli ALLENATORI!\p"
 	.string "Forza, allora, dacci dentro!$"
 
-DewfordTown_Gym_Text_GymGuidePostVictory::
+DewfordTown_Gym_Text_GymGuidePostVictory:
 	.string "Ehi! È fin troppo chiaro qui dentro!\p"
 	.string "Anche il tuo futuro splende!$"
 
@@ -44,21 +44,21 @@ DewfordTown_Gym_Text_TessaPostBattle::
 	.string "Anzi no, diventerò CAMPIONE della\n"
 	.string "LEGA POKéMON!$"
 
-DewfordTown_Gym_Text_LauraIntro::
+DewfordTown_Gym_Text_LauraIntro:
 	.string "Non osare snobbarmi!\n"
 	.string "Te ne pentirai!$"
 
-DewfordTown_Gym_Text_LauraDefeat::
+DewfordTown_Gym_Text_LauraDefeat:
 	.string "Nooooooo!\n"
 	.string "Ho perso!$"
 
-DewfordTown_Gym_Text_LauraPostBattle::
+DewfordTown_Gym_Text_LauraPostBattle:
 	.string "Lotto nel buio per aumentare\n"
 	.string "il mio coraggio!\p"
 	.string "Ma, a causa del buio, non ho mai\n"
 	.string "visto RUDI in faccia...$"
 
-DewfordTown_Gym_Text_BrawlyIntro::
+DewfordTown_Gym_Text_BrawlyIntro:
 	.string "Sono RUDI!\n"
 	.string "Il CAPOPALESTRA di BLURUVIA!\p"
 	.string "Ho l'irruenza delle onde maestose\n"
@@ -67,17 +67,17 @@ DewfordTown_Gym_Text_BrawlyIntro::
 	.string "Hai intenzione di sfidarmi?\n"
 	.string "Fammi vedere cosa sai fare!$"
 
-DewfordTown_Gym_Text_BrawlyDefeat::
+DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "Ehi! Hai superato ogni mia aspettativa!\p"
 	.string "Mi hai travolto!\p"
 	.string "Sto brancolando nel buio...\n"
 	.string "Prendi la MEDAGLIA di questa PALESTRA!$"
 
-DewfordTown_Gym_Text_ReceivedKnuckleBadge::
+DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} riceve la MEDAGLIA PUGNO\n"
 	.string "da RUDI.$"
 
-DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis::
+DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "Con la MEDAGLIA PUGNO ti obbediranno\n"
 	.string "tutti i POKéMON fino al livello 30, anche\l"
 	.string "quelli ottenuti da uno scambio.\p"
@@ -86,20 +86,20 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis::
 	.string "Infine, se vuoi, potrai usare anche\n"
 	.string "questa MACCHINA TECNICA.$"
 
-DewfordTown_Gym_Text_ExplainBulkUp::
+DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "La MT08 contiene GRANFISICO.\p"
 	.string "Si tratta di una mossa che aumenta\n"
 	.string "le statistiche d'ATTACCO e di DIFESA.$"
 
-DewfordTown_Gym_Text_BrawlyPostBattle::
+DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "Vedo il tuo talento diventare un'onda\n"
 	.string "gigante e causare un giorno una bufera\l"
 	.string "di sbigottimento tra gli ALLENATORI!$"
 
-DewfordTown_Gym_Text_GymStatue::
+DewfordTown_Gym_Text_GymStatue:
 	.string "PALESTRA POKéMON di BLURUVIA$"
 
-DewfordTown_Gym_Text_GymStatueCertified::
+DewfordTown_Gym_Text_GymStatueCertified:
 	.string "PALESTRA POKéMON di BLURUVIA\p"
 	.string "ALLENATORE CERTIFICATO da RUDI:\n"
 	.string "{PLAYER}$"

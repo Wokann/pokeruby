@@ -1,12 +1,12 @@
-DewfordTown_MapScripts:: @ 814DFF8
+DewfordTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_OnTransition
 	.byte 0
 
-DewfordTown_OnTransition:: @ 814DFFE
+DewfordTown_OnTransition:
 	setflag FLAG_VISITED_DEWFORD_TOWN
 	end
 
-DewfordTown_EventScript_Briney:: @ 814E002
+DewfordTown_EventScript_Briney::
 	lock
 	faceplayer
 	goto_if_unset FLAG_DELIVERED_STEVEN_LETTER, DewfordTown_EventScript_ReturnToPetalburgPrompt
@@ -20,56 +20,56 @@ DewfordTown_EventScript_Briney:: @ 814E002
 	case MULTI_B_PRESSED, DewfordTown_EventScript_CancelSailSelect
 	end
 
-DewfordTown_EventScript_ChoosePetalburg:: @ 814E04B
+DewfordTown_EventScript_ChoosePetalburg::
 	msgbox DewfordTown_Text_PetalburgWereSettingSail, MSGBOX_DEFAULT
 	closemessage
 	goto DewfordTown_EventScript_SailToPetalburg
 	release
 	end
 
-DewfordTown_EventScript_ChooseSlateport:: @ 814E05B
+DewfordTown_EventScript_ChooseSlateport::
 	msgbox DewfordTown_Text_SlateportWereSettingSail, MSGBOX_DEFAULT
 	closemessage
 	goto DewfordTown_EventScript_SailToSlateport
 	release
 	end
 
-DewfordTown_EventScript_CancelSailSelect:: @ 814E06B
+DewfordTown_EventScript_CancelSailSelect::
 	msgbox DewfordTown_Text_JustTellMeWhenYouNeedToSetSail, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
 
-DewfordTown_EventScript_ReturnToPetalburgPrompt:: @ 814E076
+DewfordTown_EventScript_ReturnToPetalburgPrompt::
 	msgbox DewfordTown_Text_SetSailBackToPetalburg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, DewfordTown_EventScript_SailBackToPetalburg
 	msgbox DewfordTown_Text_GoDeliverIllBeWaiting, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_SailBackToPetalburg:: @ 814E093
+DewfordTown_EventScript_SailBackToPetalburg::
 	msgbox DewfordTown_Text_PetalburgWereSettingSail2, MSGBOX_DEFAULT
 	closemessage
 	goto DewfordTown_EventScript_SailToPetalburg
 	end
 
-DewfordTown_EventScript_Woman:: @ 814E0A2
+DewfordTown_EventScript_Woman::
 	msgbox DewfordTown_Text_TinyIslandCommunity, MSGBOX_NPC
 	end
 
-DewfordTown_EventScript_TownSign:: @ 814E0AB
+DewfordTown_EventScript_TownSign::
 	msgbox DewfordTown_Text_TownSign, MSGBOX_SIGN
 	end
 
-DewfordTown_EventScript_GymSign:: @ 814E0B4
+DewfordTown_EventScript_GymSign::
 	msgbox DewfordTown_Text_GymSign, MSGBOX_SIGN
 	end
 
-DewfordTown_EventScript_HallSign:: @ 814E0BD
+DewfordTown_EventScript_HallSign::
 	msgbox DewfordTown_Text_HallSign, MSGBOX_SIGN
 	end
 
-DewfordTown_EventScript_OldRodFisherman:: @ 814E0C6
+DewfordTown_EventScript_OldRodFisherman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_OLD_ROD, DewfordTown_EventScript_HowsFishing
@@ -78,7 +78,7 @@ DewfordTown_EventScript_OldRodFisherman:: @ 814E0C6
 	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_NotGettingItchToFish
 	end
 
-DewfordTown_EventScript_GiveOldRod:: @ 814E0F0
+DewfordTown_EventScript_GiveOldRod::
 	msgbox DewfordTown_Text_GiveYouOneOfMyRods, MSGBOX_DEFAULT
 	giveitem ITEM_OLD_ROD
 	setflag FLAG_RECEIVED_OLD_ROD
@@ -86,12 +86,12 @@ DewfordTown_EventScript_GiveOldRod:: @ 814E0F0
 	release
 	end
 
-DewfordTown_EventScript_NotGettingItchToFish:: @ 814E111
+DewfordTown_EventScript_NotGettingItchToFish::
 	msgbox DewfordTown_Text_ThatsTooBadThen, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_HowsFishing:: @ 814E11B
+DewfordTown_EventScript_HowsFishing::
 	message DewfordTown_Text_HowsYourFishing
 	waitmessage
 	multichoice 20, 8, MULTI_HOWS_FISHING, TRUE
@@ -99,17 +99,17 @@ DewfordTown_EventScript_HowsFishing:: @ 814E11B
 	goto_if_eq VAR_RESULT, 1, DewfordTown_EventScript_FishingNotSoGood
 	end
 
-DewfordTown_EventScript_FishingExcellent:: @ 814E13D
+DewfordTown_EventScript_FishingExcellent::
 	msgbox DewfordTown_Text_GreatHaulInSomeBigOnes, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_FishingNotSoGood:: @ 814E147
+DewfordTown_EventScript_FishingNotSoGood::
 	msgbox DewfordTown_Text_FishingAdvice, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_SailToPetalburg:: @ 814E151
+DewfordTown_EventScript_SailToPetalburg::
 	call EventScript_BackupMrBrineyLocation
 	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
 	setobjectsubpriority LOCALID_PLAYER, MAP_DEWFORD_TOWN, 0
@@ -138,7 +138,7 @@ DewfordTown_EventScript_SailToPetalburg:: @ 814E151
 	release
 	end
 
-DewfordTown_EventScript_SailToSlateport:: @ 814E1D8
+DewfordTown_EventScript_SailToSlateport::
 	call EventScript_BackupMrBrineyLocation
 	setobjectsubpriority LOCALID_DEWFORD_BRINEY, MAP_DEWFORD_TOWN, 0
 	setobjectsubpriority LOCALID_PLAYER, MAP_DEWFORD_TOWN, 1
@@ -172,15 +172,15 @@ DewfordTown_EventScript_SailToSlateport:: @ 814E1D8
 	release
 	end
 
-DewfordTown_EventScript_LandedSlateportDeliverGoods:: @ 814E281
+DewfordTown_EventScript_LandedSlateportDeliverGoods::
 	msgbox DewfordTown_Text_BrineyLandedInSlateportDeliverGoods, MSGBOX_DEFAULT
 	return
 
-DewfordTown_EventScript_LandedSlateport:: @ 814E28A
+DewfordTown_EventScript_LandedSlateport::
 	msgbox DewfordTown_Text_BrineyLandedInSlateport, MSGBOX_DEFAULT
 	return
 
-DewfordTown_Movement_SailToPetalburg:: @ 814E293
+DewfordTown_Movement_SailToPetalburg:
 	walk_up
 	walk_up
 	walk_fast_up
@@ -377,7 +377,7 @@ DewfordTown_Movement_SailToPetalburg:: @ 814E293
 	walk_up
 	step_end
 
-DewfordTown_Movement_SailToSlateport:: @ 814E356
+DewfordTown_Movement_SailToSlateport:
 	walk_right
 	walk_fast_right
 	walk_fast_right
@@ -551,34 +551,34 @@ DewfordTown_Movement_SailToSlateport:: @ 814E356
 	walk_fast_up
 	step_end
 
-DewfordTown_Movement_PlayerBoardBoat:: @ 814E402
+DewfordTown_Movement_PlayerBoardBoat:
 	walk_right
 	walk_up
 	step_end
 
-DewfordTown_Movement_ExitBoatPetalburg:: @ 814E405
+DewfordTown_Movement_ExitBoatPetalburg:
 	walk_up
 	walk_up
 	walk_up
 	step_end
 
-DewfordTown_Movement_ExitBoatSlateport:: @ 814E409
+DewfordTown_Movement_ExitBoatSlateport:
 	walk_up
 	walk_up
 	walk_up
 	walk_in_place_faster_down
 	step_end
 
-DewfordTown_Movement_BrineyBoardBoat:: @ 814E40E
+DewfordTown_Movement_BrineyBoardBoat:
 	walk_up
 	step_end
 
-DewfordTown_Movement_BrineyExitBoat:: @ 814E410
+DewfordTown_Movement_BrineyExitBoat:
 	walk_up
 	walk_up
 	step_end
 
-DewfordTown_EventScript_TrendyPhraseBoy:: @ 814E413
+DewfordTown_EventScript_TrendyPhraseBoy::
 	lock
 	faceplayer
 	call Common_EventScript_BufferTrendyPhrase
@@ -587,12 +587,12 @@ DewfordTown_EventScript_TrendyPhraseBoy:: @ 814E413
 	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_RejectTrendyPhrase
 	end
 
-DewfordTown_EventScript_ConfirmTrendyPhrase:: @ 814E439
+DewfordTown_EventScript_ConfirmTrendyPhrase::
 	msgbox DewfordTown_Text_YeahDefinitionOfInRightNow, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_RejectTrendyPhrase:: @ 814E443
+DewfordTown_EventScript_RejectTrendyPhrase::
 	msgbox DewfordTown_Text_TellMeWhatsNewAndIn, MSGBOX_DEFAULT
 	setvar VAR_0x8004, EASY_CHAT_TYPE_TRENDY_PHRASE
 	call Common_ShowEasyChatScreen
@@ -602,24 +602,24 @@ DewfordTown_EventScript_RejectTrendyPhrase:: @ 814E443
 	goto_if_eq VAR_RESULT, FALSE, DewfordTown_EventScript_CancelNewTrendyPhrase
 	end
 
-DewfordTown_EventScript_GiveNewTrendyPhrase:: @ 814E46E
+DewfordTown_EventScript_GiveNewTrendyPhrase::
 	incrementgamestat GAME_STAT_STARTED_TRENDS
 	goto_if_eq VAR_0x8004, FALSE, DewfordTown_EventScript_PhraseNotTrendyEnough
 	msgbox DewfordTown_Text_OfCourseIKnowAboutThat, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_CancelNewTrendyPhrase:: @ 814E485
+DewfordTown_EventScript_CancelNewTrendyPhrase::
 	msgbox DewfordTown_Text_HearOfAnyTrendsComeShareWithMe, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_PhraseNotTrendyEnough:: @ 814E48F
+DewfordTown_EventScript_PhraseNotTrendyEnough::
 	msgbox DewfordTown_Text_XHuhIThinkYIsCool, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_EventScript_PinnacleOfCool:: @ 814E499
+DewfordTown_EventScript_PinnacleOfCool::
 	msgbox DewfordTown_Text_PinnacleOfCool, MSGBOX_DEFAULT
 	release
 	end

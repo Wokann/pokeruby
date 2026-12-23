@@ -1,13 +1,13 @@
-DewfordTown_PokemonCenter_1F_MapScripts:: @ 8153014
+DewfordTown_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_PokemonCenter_1F_OnTransition
 	.byte 0
 
-DewfordTown_PokemonCenter_1F_OnTransition:: @ 815301A
+DewfordTown_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_DEWFORD_TOWN
 	call Common_EventScript_UpdateBrineyLocation
 	end
 
-DewfordTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153023
+DewfordTown_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_DEWFORD_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -15,10 +15,10 @@ DewfordTown_PokemonCenter_1F_EventScript_Nurse:: @ 8153023
 	release
 	end
 
-DewfordTown_PokemonCenter_1F_EventScript_PokefanF:: @ 8153031
+DewfordTown_PokemonCenter_1F_EventScript_PokefanF::
 	msgbox DewfordTown_PokemonCenter_1F_Text_StoneCavern, MSGBOX_NPC
 	end
 
-DewfordTown_PokemonCenter_1F_EventScript_Man:: @ 815303A
+DewfordTown_PokemonCenter_1F_EventScript_Man::
 	msgbox DewfordTown_PokemonCenter_1F_Text_FaintedMonCanUseHM, MSGBOX_NPC
 	end

@@ -1,4 +1,4 @@
-DewfordTown_Gym_Text_GymGuideAdvice::
+DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Eh, ¿cómo lo llevas, {PLAYER}?\n"
 	.string "¿Camino del CAMPEONATO?\p"
 	.string "MARCIAL, el LÍDER del GIMNASIO de\n"
@@ -16,7 +16,7 @@ DewfordTown_Gym_Text_GymGuideAdvice::
 	.string "te encuentres en tu camino.\p"
 	.string "Bueno, ¡ve a por él!$"
 
-DewfordTown_Gym_Text_GymGuidePostVictory::
+DewfordTown_Gym_Text_GymGuidePostVictory:
 	.string "¡Guau! ¡Ahora sí que hay luz\n"
 	.string "para dar y tomar!\p"
 	.string "¡Y tu futuro también parece brillante!$"
@@ -47,21 +47,21 @@ DewfordTown_Gym_Text_TessaPostBattle::
 	.string "No, ¡seré CAMPEONA de la LIGA\n"
 	.string "POKéMON!$"
 
-DewfordTown_Gym_Text_LauraIntro::
+DewfordTown_Gym_Text_LauraIntro:
 	.string "¡No me lleves la contraria!\n"
 	.string "¡Vas a perder porque lo digo yo!$"
 
-DewfordTown_Gym_Text_LauraDefeat::
+DewfordTown_Gym_Text_LauraDefeat:
 	.string "¡Buaaaaaa!\n"
 	.string "¡No es justooo!$"
 
-DewfordTown_Gym_Text_LauraPostBattle::
+DewfordTown_Gym_Text_LauraPostBattle:
 	.string "Lucho en la oscuridad para quitarme\n"
 	.string "todos los miedos.\p"
 	.string "Pero, al estar tan oscuro, nunca he\n"
 	.string "podido ver la cara de MARCIAL...$"
 
-DewfordTown_Gym_Text_BrawlyIntro::
+DewfordTown_Gym_Text_BrawlyIntro:
 	.string "¡Soy MARCIAL!\n"
 	.string "¡El LÍDER del GIMNASIO de AZULIZA!\p"
 	.string "He templado mi carácter entre las\n"
@@ -70,18 +70,18 @@ DewfordTown_Gym_Text_BrawlyIntro::
 	.string "¿Quieres desafiarme?\n"
 	.string "Vamos a ver de qué eres capaz...$"
 
-DewfordTown_Gym_Text_BrawlyDefeat::
+DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "¡Guau y doble guau! ¡Eres peor que\n"
 	.string "un maremoto! No lo esperaba...\p"
 	.string "¡Estoy hundido en la miseria!\p"
 	.string "De acuerdo. Te la has ganado.\n"
 	.string "¡Toma esta MEDALLA de GIMNASIO!$"
 
-DewfordTown_Gym_Text_ReceivedKnuckleBadge::
+DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} recibió la MEDALLA PUÑO\n"
 	.string "de MARCIAL.$"
 
-DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis::
+DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "Con la MEDALLA PUÑO te obedecerán\n"
 	.string "todos los POKéMON hasta el nivel 30,\l"
 	.string "incluso los que has intercambiado.\p"
@@ -90,20 +90,20 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis::
 	.string "Si quieres, puedes usar también esta\n"
 	.string "MÁQUINA TÉCNICA.$"
 
-DewfordTown_Gym_Text_ExplainBulkUp::
+DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "La MT08 contiene CORPULENCIA.\p"
 	.string "Es un movimiento que aumenta las\n"
 	.string "habilidades de ATAQUE y DEFENSA.$"
 
-DewfordTown_Gym_Text_BrawlyPostBattle::
+DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "¡Puedo ver que tu talento crecerá\n"
 	.string "tanto que dejarás atónitos a todos\l"
 	.string "los ENTRENADORES de HOENN!$"
 
-DewfordTown_Gym_Text_GymStatue::
+DewfordTown_Gym_Text_GymStatue:
 	.string "GIMNASIO POKéMON de PUEBLO AZULIZA$"
 
-DewfordTown_Gym_Text_GymStatueCertified::
+DewfordTown_Gym_Text_GymStatueCertified:
 	.string "GIMNASIO POKéMON de PUEBLO AZULIZA\p"
 	.string "NUEVOS ENTRENADORES CERTIFICADOS:\n"
 	.string "{PLAYER}$"

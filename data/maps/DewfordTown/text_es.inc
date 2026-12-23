@@ -1,18 +1,18 @@
-DewfordTown_Text_TinyIslandCommunity::
+DewfordTown_Text_TinyIslandCommunity:
 	.string "PUEBLO AZULIZA es una islita de nada,\n"
 	.string "pero si se crea una moda aquí,\l"
 	.string "enseguida nos copian todos.$"
 
-DewfordTown_Text_TownSign::
+DewfordTown_Text_TownSign:
 	.string "PUEBLO AZULIZA\n"
 	.string "“Una isla en medio del mar”.$"
 
-DewfordTown_Text_GymSign::
+DewfordTown_Text_GymSign:
 	.string "GIMNASIO POKéMON de PUEBLO AZULIZA\n"
 	.string "LÍDER: MARCIAL\l"
 	.string "“¡Soy como un maremoto!”.$"
 
-DewfordTown_Text_HallSign::
+DewfordTown_Text_HallSign:
 	.string "CLUB de AZULIZA\n"
 	.string "“¡Sabemos todo de todo y aún más!”.$"
 
@@ -22,16 +22,16 @@ Route104_Text_LandedInDewfordDeliverLetter::
 	.string "Supongo que has venido a entregar esa\n"
 	.string "CARTA a, ¿cómo se llama...?, ¡MÁXIMO!$"
 
-DewfordTown_Text_SetSailBackToPetalburg::
+DewfordTown_Text_SetSailBackToPetalburg:
 	.string "SR. ARENQUE: ¿Has entregado la CARTA?\p"
 	.string "¿O quieres volver a PETALIA?$"
 
-DewfordTown_Text_PetalburgWereSettingSail2::
+DewfordTown_Text_PetalburgWereSettingSail2:
 	.string "SR. ARENQUE: ¡Pues rumbo a PETALIA!\p"
 	.string "¡Levad anclas!\n"
 	.string "¡PEEKO, bonito, nos vamos!$"
 
-DewfordTown_Text_GoDeliverIllBeWaiting::
+DewfordTown_Text_GoDeliverIllBeWaiting:
 	.string "SR. ARENQUE: Vale, pues ve a entregar\n"
 	.string "la CARTA. Yo te espero aquí.$"
 
@@ -41,35 +41,35 @@ DewfordTown_Text_BrineyLandedInDewford::
 	.string "Cuando quieras volver a hacerte\n"
 	.string "a la mar, llámame.$"
 
-DewfordTown_Text_WhereAreWeBound::
+DewfordTown_Text_WhereAreWeBound:
 	.string "SR. ARENQUE: ¡Ah, del barco!\n"
 	.string "¡Yo levo anclas cuando quieras!\p"
 	.string "Venga, ¿adónde vamos?$"
 
-DewfordTown_Text_PetalburgWereSettingSail::
+DewfordTown_Text_PetalburgWereSettingSail:
 	.string "SR. ARENQUE: ¿A PETALIA, dices?\p"
 	.string "¡Levad anclas!\n"
 	.string "¡PEEKO, bonito, nos vamos!$"
 
-DewfordTown_Text_SlateportWereSettingSail::
+DewfordTown_Text_SlateportWereSettingSail:
 	.string "SR. ARENQUE: ¿A CIUDAD PORTUAL, dices?\p"
 	.string "¡Levad anclas!\n"
 	.string "¡PEEKO, bonito, nos vamos!$"
 
-DewfordTown_Text_JustTellMeWhenYouNeedToSetSail::
+DewfordTown_Text_JustTellMeWhenYouNeedToSetSail:
 	.string "SR. ARENQUE: Cuando quieras volver a\n"
 	.string "hacerte a la mar, llámame.$"
 
-DewfordTown_Text_GettingItchToFish::
+DewfordTown_Text_GettingItchToFish:
 	.string "Éste es un buen lugar de pesca.\n"
 	.string "¿Tú también te mueres de ganas\l"
 	.string "por echar el anzuelo?$"
 
-DewfordTown_Text_GiveYouOneOfMyRods::
+DewfordTown_Text_GiveYouOneOfMyRods:
 	.string "¡Me gusta lo que oigo!\p"
 	.string "¡Por eso te voy a dar una de mis CAÑAS!$"
 
-DewfordTown_Text_ThrowInFishingAdvice::
+DewfordTown_Text_ThrowInFishingAdvice:
 	.string "Y, como regalito extra, te voy a dar\n"
 	.string "un par de consejos...\p"
 	.string "Primero, mira hacia el agua y lanza\n"
@@ -81,19 +81,19 @@ DewfordTown_Text_ThrowInFishingAdvice::
 	.string "necesitarás saber cuándo tirar de\l"
 	.string "la CAÑA para hacerte con ellas.$"
 
-DewfordTown_Text_ThatsTooBadThen::
+DewfordTown_Text_ThatsTooBadThen:
 	.string "¿Ésas tenemos?\n"
 	.string "Pues peor para ti...$"
 
-DewfordTown_Text_HowsYourFishing::
+DewfordTown_Text_HowsYourFishing:
 	.string "¡Hey!\n"
 	.string "¿Cómo va la pesca?$"
 
-DewfordTown_Text_GreatHaulInSomeBigOnes::
+DewfordTown_Text_GreatHaulInSomeBigOnes:
 	.string "¿En serio? ¡Genial!\n"
 	.string "¡Atrapa una buena pieza!$"
 
-DewfordTown_Text_FishingAdvice::
+DewfordTown_Text_FishingAdvice:
 	.string "Bueno, bueno, no hay que deprimirse...\n"
 	.string "Te voy a dar un par de consejos...\p"
 	.string "Primero, mira hacia el agua y lanza\n"
@@ -105,7 +105,7 @@ DewfordTown_Text_FishingAdvice::
 	.string "necesitarás saber cuándo tirar de\l"
 	.string "la CAÑA para hacerte con ellas.$"
 
-DewfordTown_Text_XIsTheBiggestHappeningThingRight::
+DewfordTown_Text_XIsTheBiggestHappeningThingRight:
 	.string "¡Yo soy el más guay, por eso me\n"
 	.string "sé todo lo que está a la última!\p"
 	.string "Dime, ¿has oído hablar de\n"
@@ -119,13 +119,13 @@ DewfordTown_Text_XIsTheBiggestHappeningThingRight::
 	.string "“{STR_VAR_1}”\l"
 	.string "es lo que está de moda, ¿a que sí?$"
 
-DewfordTown_Text_TellMeWhatsNewAndIn::
+DewfordTown_Text_TellMeWhatsNewAndIn:
 	.string "¿Cómo?\n"
 	.string "¿Que no es lo que más mola?\p"
 	.string "Bueno, pues entonces dime qué es\n"
 	.string "lo más “in” del momento...$"
 
-DewfordTown_Text_OfCourseIKnowAboutThat::
+DewfordTown_Text_OfCourseIKnowAboutThat:
 	.string "¿Eh?\n"
 	.string "¿“{STR_VAR_2}”?\p"
 	.string "Qué cosa...\p"
@@ -143,18 +143,18 @@ DewfordTown_Text_OfCourseIKnowAboutThat::
 	.string "Ahora, “{STR_VAR_2}”\n"
 	.string "es lo que le chifla a todo el mundo.$"
 
-DewfordTown_Text_XHuhIThinkYIsCool::
+DewfordTown_Text_XHuhIThinkYIsCool:
 	.string "¿Eh?\n"
 	.string "¿“{STR_VAR_2}”?\p"
 	.string "Pues a mí me parece que\n"
 	.string "“{STR_VAR_1}”\l"
 	.string "es lo que mola de verdad.$"
 
-DewfordTown_Text_HearOfAnyTrendsComeShareWithMe::
+DewfordTown_Text_HearOfAnyTrendsComeShareWithMe:
 	.string "Bueno, si oyes de alguna nueva moda\n"
 	.string "que cause furor, ven a decírmelo, ¿eh?$"
 
-DewfordTown_Text_YeahDefinitionOfInRightNow::
+DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "¡Por supuestísimo!\p"
 	.string "Si hay algo que está a la última,\n"
 	.string "es “{STR_VAR_1}”.$"

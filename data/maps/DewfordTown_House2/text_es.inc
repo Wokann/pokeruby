@@ -1,4 +1,4 @@
-DewfordTown_House2_Text_WantYouToHaveSilkScarf::
+DewfordTown_House2_Text_WantYouToHaveSilkScarf:
 	.string "¡Recrea la vista en esto!\p"
 	.string "Es un PAÑUELO de SEDA. Es lo último\n"
 	.string "de lo último. Una preciosidad.\p"
@@ -7,19 +7,19 @@ DewfordTown_House2_Text_WantYouToHaveSilkScarf::
 	.string "¡Me has caído bien!\n"
 	.string "¡Toma, te lo voy a dar!$"
 
-DewfordTown_House2_Text_NoRoom::
+DewfordTown_House2_Text_NoRoom:
 	.string "Anda, ¿no tienes sitio?\p"
 	.string "Escúchame bien: todo el mundo tendría\n"
 	.string "que tener un PAÑUELO como éste.\l"
 	.string "¡Yo daría lo que fuera por tenerlo!$"
 
-DewfordTown_House2_Text_ExplainSilkScarf::
+DewfordTown_House2_Text_ExplainSilkScarf:
 	.string "El PAÑUELO de SEDA aumenta la potencia\n"
 	.string "de los movimientos de tipo NORMAL.\p"
 	.string "Es un PAÑUELO maravilloso que sienta\n"
 	.string "de miedo a casi cualquier POKéMON.$"
 
-DewfordTown_House2_Text_BrawlySoCool::
+DewfordTown_House2_Text_BrawlySoCool:
 	.string "¡Guau! ¿Has cruzado todo el mar para\n"
 	.string "venir a AZULIZA?\p"
 	.string "¿Has venido aquí porque has oído\n"

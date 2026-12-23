@@ -1,4 +1,4 @@
-DewfordTown_Gym_Text_GymGuideAdvice::
+DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hé, comment ça va, futur MAITRE\n"
 	.string "{PLAYER}?\p"
 	.string "BASTIEN, le CHAMPION D'ARENE\n"
@@ -16,7 +16,7 @@ DewfordTown_Gym_Text_GymGuideAdvice::
 	.string "vaincu les DRESSEURS sur ton chemin.\p"
 	.string "Bon, allez, c'est parti!$"
 
-DewfordTown_Gym_Text_GymGuidePostVictory::
+DewfordTown_Gym_Text_GymGuidePostVictory:
 	.string "Ouah! Il y a trop de lumière, ici!\p"
 	.string "Toi aussi, tu as l'air d'être une lumière!$"
 
@@ -47,21 +47,21 @@ DewfordTown_Gym_Text_TessaPostBattle::
 	.string "Non, je deviendrai MAITRE de la\n"
 	.string "LIGUE POKéMON!$"
 
-DewfordTown_Gym_Text_LauraIntro::
+DewfordTown_Gym_Text_LauraIntro:
 	.string "Comment oses-tu me provoquer?\n"
 	.string "Bon, tu ne viendras pas pleurer!$"
 
-DewfordTown_Gym_Text_LauraDefeat::
+DewfordTown_Gym_Text_LauraDefeat:
 	.string "Ouiiiiiiiiiin!\n"
 	.string "J'ai perdu!$"
 
-DewfordTown_Gym_Text_LauraPostBattle::
+DewfordTown_Gym_Text_LauraPostBattle:
 	.string "J'ai l'habitude de me battre dans le noir\n"
 	.string "pour endurcir mon cœur.\p"
 	.string "Mais il fait toujours si noir que je n'ai\n"
 	.string "jamais vu le visage de BASTIEN...$"
 
-DewfordTown_Gym_Text_BrawlyIntro::
+DewfordTown_Gym_Text_BrawlyIntro:
 	.string "Je suis BASTIEN!\n"
 	.string "Le CHAMPION D'ARENE de MYOKARA!\p"
 	.string "J'ai résisté aux vagues déchaînées\n"
@@ -70,18 +70,18 @@ DewfordTown_Gym_Text_BrawlyIntro::
 	.string "Alors, comme ça, tu viens me défier?\n"
 	.string "Voyons donc de quoi tu es capable!$"
 
-DewfordTown_Gym_Text_BrawlyDefeat::
+DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "Pfffou, bon sang! Tu as fait plus de\n"
 	.string "vagues que je ne l'aurais imaginé!\p"
 	.string "Tu m'as submergé!\p"
 	.string "Je l'admets, tu m'as vaincu.\n"
 	.string "Prends ce BADGE!$"
 
-DewfordTown_Gym_Text_ReceivedKnuckleBadge::
+DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} reçoit le BADGE POING\n"
 	.string "de la part de BASTIEN.$"
 
-DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis::
+DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "Le BADGE POING oblige tous les POKéMON\n"
 	.string "jusqu'au niveau 30, même ceux échangés,\l"
 	.string "à obéir sans poser de question.\p"
@@ -90,20 +90,20 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis::
 	.string "Si tu veux, tu peux aussi utiliser cette\n"
 	.string "CAPSULE TECHNIQUE.$"
 
-DewfordTown_Gym_Text_ExplainBulkUp::
+DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "Cette CT08 contient GONFLETTE.\p"
 	.string "C'est une technique qui permet de\n"
 	.string "booster l'ATTAQUE et la DEFENSE.$"
 
-DewfordTown_Gym_Text_BrawlyPostBattle::
+DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "Je vois que tes talents ont causé un\n"
 	.string "raz-de-marée d'admiration parmi les\l"
 	.string "DRESSEURS, l'autre jour!$"
 
-DewfordTown_Gym_Text_GymStatue::
+DewfordTown_Gym_Text_GymStatue:
 	.string "ARENE POKéMON du VILLAGE MYOKARA$"
 
-DewfordTown_Gym_Text_GymStatueCertified::
+DewfordTown_Gym_Text_GymStatueCertified:
 	.string "ARENE POKéMON du VILLAGE MYOKARA\p"
 	.string "NOUVEAU DRESSEUR RECONNU PAR BASTIEN:\n"
 	.string "{PLAYER}$"

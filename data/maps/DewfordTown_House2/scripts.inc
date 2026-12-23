@@ -1,7 +1,7 @@
-DewfordTown_House2_MapScripts:: @ 81535DB
+DewfordTown_House2_MapScripts::
 	.byte 0
 
-DewfordTown_House2_EventScript_Man:: @ 81535DC
+DewfordTown_House2_EventScript_Man::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SILK_SCARF, DewfordTown_House2_EventScript_ExplainSilkScarf
@@ -12,16 +12,16 @@ DewfordTown_House2_EventScript_Man:: @ 81535DC
 	release
 	end
 
-DewfordTown_House2_EventScript_NoRoomForScarf:: @ 815360B
+DewfordTown_House2_EventScript_NoRoomForScarf::
 	msgbox DewfordTown_House2_Text_NoRoom, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_House2_EventScript_ExplainSilkScarf:: @ 8153615
+DewfordTown_House2_EventScript_ExplainSilkScarf::
 	msgbox DewfordTown_House2_Text_ExplainSilkScarf, MSGBOX_DEFAULT
 	release
 	end
 
-DewfordTown_House2_EventScript_Boy:: @ 815361F
+DewfordTown_House2_EventScript_Boy::
 	msgbox DewfordTown_House2_Text_BrawlySoCool, MSGBOX_NPC
 	end
