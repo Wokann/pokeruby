@@ -120,7 +120,6 @@ void SpriteCB_ShowUnusedContestantRankingSprite(struct Sprite *);
 void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *);
 static void CreateJudgeAttentionEyeTask(void);
 static void CreateUnusedBlendTask(void);
-void Unused_EndBlinkingState(u8 a, int unused);
 static void UNUSED ContestDebugTogglePointTotal(void);
 static void ContestDebugDoPrint(void);
 static void DrawContestantWindows(void);
@@ -191,6 +190,7 @@ static void SetBlendForContestantBoxBlink(void);
 static void ResetBlendForContestantBoxBlink(void);
 static void SpriteCB_BlinkContestantBox(struct Sprite *sprite);
 static void SpriteCB_EndBlinkContestantBox(struct Sprite *sprite);
+static void ClearContestantBoxBlinkFlag(u8 contestant, int unused);
 static void SpriteCB_JudgeSpeechBubble(struct Sprite *sprite);
 static u8 StartApplauseOverflowAnimation(void);
 static void Task_ApplauseOverflowAnimation(u8 taskId);
@@ -1937,7 +1937,7 @@ static void Task_DoAppeals(u8 taskId)
         else
         {
             ContestClearGeneralTextWindow();
-            Unused_EndBlinkingState(contestant, 0);
+            ClearContestantBoxBlinkFlag(contestant, 0);
             gTasks[taskId].tCounter = 0;
             gTasks[taskId].tState = APPEALSTATE_SLIDE_MON_IN;
         }
@@ -2568,7 +2568,7 @@ static void Task_DoAppeals(u8 taskId)
         return;
     case APPEALSTATE_START_TURN_END_DELAY:
         for (i = 0; i < CONTESTANT_COUNT; i++)
-            Unused_EndBlinkingState(i, 1);
+            ClearContestantBoxBlinkFlag(i, 1);
         gTasks[taskId].tCounter = 0;
         gTasks[taskId].tState = APPEALSTATE_TURN_END_DELAY;
         return;
@@ -4871,7 +4871,7 @@ static void SpriteCB_EndBlinkContestantBox(struct Sprite *sprite)
     ResetBlendForContestantBoxBlink();
 }
 
-void Unused_EndBlinkingState(u8 contestant, int unused)
+static void ClearContestantBoxBlinkFlag(u8 contestant, int unused)
 {
     eContestGfxState[contestant].boxBlinking = FALSE;
 }
