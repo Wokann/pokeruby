@@ -1033,6 +1033,8 @@ static void Task_HandleInput(u8 taskId)
     }
 }
 
+#define tMaxMoveIndex data[0]
+
 static void Task_HandleReplaceMoveInput(u8 taskId)
 {
     if (gPaletteFade.active)
@@ -1040,12 +1042,12 @@ static void Task_HandleReplaceMoveInput(u8 taskId)
 
     if (JOY_NEW(DPAD_UP))
     {
-        gTasks[taskId].data[0] = MAX_MON_MOVES;
+        gTasks[taskId].tMaxMoveIndex = MAX_MON_MOVES;
         ChangeSelectedMove(taskId, -1, &sMonSummaryScreen.firstMoveIndex);
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        gTasks[taskId].data[0] = MAX_MON_MOVES;
+        gTasks[taskId].tMaxMoveIndex = MAX_MON_MOVES;
         ChangeSelectedMove(taskId, 1, &sMonSummaryScreen.firstMoveIndex);
     }
     else if (JOY_NEW(DPAD_LEFT) || GetLRKeysPressed() == MENU_L_PRESSED)
@@ -1092,12 +1094,12 @@ static void Task_HandleInput_MoveSelect(u8 taskId)
 
     if (JOY_NEW(DPAD_UP))
     {
-        gTasks[taskId].data[0] = MAX_MON_MOVES;
+        gTasks[taskId].tMaxMoveIndex = MAX_MON_MOVES;
         ChangeSelectedMove(taskId, -1, &sMonSummaryScreen.firstMoveIndex);
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        gTasks[taskId].data[0] = MAX_MON_MOVES;
+        gTasks[taskId].tMaxMoveIndex = MAX_MON_MOVES;
         ChangeSelectedMove(taskId, 1, &sMonSummaryScreen.firstMoveIndex);
     }
     else if (JOY_NEW(A_BUTTON))
@@ -1148,12 +1150,12 @@ static void Task_HandleInput_MovePositionSwitch(u8 taskId)
 {
     if (JOY_NEW(DPAD_UP))
     {
-        gTasks[taskId].data[0] = MAX_MON_MOVES - 1;
+        gTasks[taskId].tMaxMoveIndex = MAX_MON_MOVES - 1;
         ChangeSelectedMove(taskId, -1, &sMonSummaryScreen.secondMoveIndex);
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        gTasks[taskId].data[0] = MAX_MON_MOVES - 1;
+        gTasks[taskId].tMaxMoveIndex = MAX_MON_MOVES - 1;
         ChangeSelectedMove(taskId, 1, &sMonSummaryScreen.secondMoveIndex);
     }
     else if (JOY_NEW(A_BUTTON))
@@ -1282,7 +1284,7 @@ static void ChangeSelectedMove(u8 taskId, s8 direction, u8 *moveIndexPtr)
     shouldPrintMoveDetails = TRUE;
     PlaySE(SE_SELECT);
     newMoveIndex = *moveIndexPtr;
-    maxMoveIndex = (s8)gTasks[taskId].data[0];
+    maxMoveIndex = (s8)gTasks[taskId].tMaxMoveIndex;
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         newMoveIndex += direction;
@@ -1366,13 +1368,15 @@ static void CloseMoveSelectMode(u8 taskId)
     gTasks[taskId].func = Task_HandleInput;
 }
 
+#define tSetupState data[0]
+
 static void Task_SetHandleReplaceMoveInput(u8 taskId)
 {
-    switch (gTasks[taskId].data[0])
+    switch (gTasks[taskId].tSetupState)
     {
     case 5:
         CreateMoveSelectorSprites(SPRITE_ARR_ID_MOVE_SELECTOR1);
-        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].tSetupState = 0;
         gTasks[taskId].func = Task_HandleReplaceMoveInput;
         break;
     case 0:
@@ -1387,10 +1391,12 @@ static void Task_SetHandleReplaceMoveInput(u8 taskId)
         PrintNewMoveDetailsOrCancelText(&sMonSummaryScreen.currentMon);
         // fall through
     default:
-        gTasks[taskId].data[0]++;
+        gTasks[taskId].tSetupState++;
         break;
     }
 }
+
+#undef tSetupState
 
 static void SetDefaultTilemaps(void)
 {
@@ -1410,12 +1416,14 @@ static void SetDefaultTilemaps(void)
     }
 }
 
+#define tScrollState data[0]
+
 static void PssScrollLeft(u8 taskId)
 {
     u8 moveSelectionModeOffset;
-    s16 *taskData = gTasks[taskId].data;
+    s16 *data = gTasks[taskId].data;
 
-    switch (taskData[0])
+    switch (tScrollState)
     {
     case 0:
         if (sMonSummaryScreen.bgDisplayOrder == 0)
@@ -1441,7 +1449,7 @@ static void PssScrollLeft(u8 taskId)
                 REG_BG1CNT = (REG_BG1CNT & 0xE0FF) + 0xA00;
         }
 
-        taskData[0]++;
+        tScrollState++;
         break;
     case 1:
         if (sMonSummaryScreen.bgDisplayOrder == 0)
@@ -1452,7 +1460,7 @@ static void PssScrollLeft(u8 taskId)
             {
                 REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 2;
                 REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 1;
-                taskData[0]++;
+                tScrollState++;
             }
         }
         else
@@ -1463,7 +1471,7 @@ static void PssScrollLeft(u8 taskId)
             {
                 REG_BG1CNT = (REG_BG1CNT & 0xFFFC) + 1;
                 REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 2;
-                taskData[0]++;
+                tScrollState++;
             }
         }
         break;
@@ -1486,17 +1494,17 @@ static void PssScrollLeft(u8 taskId)
             else
                 sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
         }
-        taskData[0]++;
+        tScrollState++;
         break;
     case 3:
         DrawSummaryScreenNavigationDots();
         PrintSummaryWindowHeaderText();
-        taskData[0]++;
+        tScrollState++;
         break;
     case 4:
         sTextPrinterFunctions[sMonSummaryScreen.currPageIndex](&sMonSummaryScreen.currentMon);
         sMonSummaryScreen.bgDisplayOrder ^= 1;
-        taskData[0]++;
+        tScrollState++;
         break;
     case 5:
         if (Overworld_IsRecvQueueAtMax() != TRUE)
@@ -1507,20 +1515,20 @@ static void PssScrollLeft(u8 taskId)
 
 static void PssScrollRight(u8 taskId)
 {
-    s16 *taskData = gTasks[taskId].data;
+    s16 *data = gTasks[taskId].data;
 
-    switch (taskData[0])
+    switch (tScrollState)
     {
     case 0:
         if (sMonSummaryScreen.bgDisplayOrder == 0)
         {
             gBattle_BG2_X = 0;
-            taskData[0]++;
+            tScrollState++;
         }
         else
         {
             gBattle_BG1_X = 0;
-            taskData[0]++;
+            tScrollState++;
         }
         break;
     case 1:
@@ -1551,20 +1559,20 @@ static void PssScrollRight(u8 taskId)
             REG_BG2CNT = (REG_BG2CNT & 0xFFFC) + 2;
         }
 
-        taskData[0]++;
+        tScrollState++;
         break;
     case 2:
         if (sMonSummaryScreen.bgDisplayOrder == 0)
         {
             gBattle_BG2_X += 32;
             if (gBattle_BG2_X == 0x100)
-                taskData[0]++;
+                tScrollState++;
         }
         else
         {
             gBattle_BG1_X += 32;
             if (gBattle_BG1_X == 0x100)
-                taskData[0]++;
+                tScrollState++;
         }
         break;
     case 3:
@@ -1585,17 +1593,17 @@ static void PssScrollRight(u8 taskId)
             else
                 sMonSummaryScreen.headerActionTextId = PSS_HEADER_TEXT_EMPTY;
         }
-        taskData[0]++;
+        tScrollState++;
         break;
     case 4:
         DrawSummaryScreenNavigationDots();
         PrintSummaryWindowHeaderText();
-        taskData[0]++;
+        tScrollState++;
         break;
     case 5:
         sTextPrinterFunctions[sMonSummaryScreen.currPageIndex](&sMonSummaryScreen.currentMon);
         sMonSummaryScreen.bgDisplayOrder ^= 1;
-        taskData[0]++;
+        tScrollState++;
         break;
     case 6:
         if (Overworld_IsRecvQueueAtMax() != TRUE)
@@ -1609,7 +1617,7 @@ static void ChangePage(u8 taskId, s8 direction)
     sMonSummaryScreen.currPageIndex += direction;
     gSavedTaskFuncForLinkRecvQueueSpace = gTasks[taskId].func;
     HidePageSpecificSprites();
-    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].tScrollState = 0;
 
     if (direction == -1)
     {
@@ -1621,6 +1629,8 @@ static void ChangePage(u8 taskId, s8 direction)
         gTasks[taskId].func(taskId);
     }
 }
+
+#undef tScrollState
 
 static void SummaryScreenHandleLeftRightInput(u8 taskId, s8 direction)
 {
@@ -1975,7 +1985,7 @@ static void Task_HandleInputCantForgetHMsMoves(u8 taskId)
     else if (JOY_NEW(DPAD_UP))
     {
         gTasks[taskId].func = Task_HandleReplaceMoveInput;
-        data[0] = MAX_MON_MOVES;
+        tMaxMoveIndex = MAX_MON_MOVES;
         tShowMoveDetailsAfterHmMessage = 1;
         sMonSummaryScreen.firstMoveIndex = tMoveIndexBeforeHmMessage;
         ChangeSelectedMove(taskId, -1, &sMonSummaryScreen.firstMoveIndex);
@@ -1983,7 +1993,7 @@ static void Task_HandleInputCantForgetHMsMoves(u8 taskId)
     else if (JOY_NEW(DPAD_DOWN))
     {
         gTasks[taskId].func = Task_HandleReplaceMoveInput;
-        data[0] = MAX_MON_MOVES;
+        tMaxMoveIndex = MAX_MON_MOVES;
         tShowMoveDetailsAfterHmMessage = 1;
         sMonSummaryScreen.firstMoveIndex = tMoveIndexBeforeHmMessage;
         ChangeSelectedMove(taskId, 1, &sMonSummaryScreen.firstMoveIndex);
@@ -2031,14 +2041,15 @@ static void ShowCantForgetHMsWindow(u8 taskId, u8 moveIndex)
     tHmMessageFrameCounter = 0;
     tMoveIndexBeforeHmMessage = moveIndex;
 
-    PositionPowerAccSlidingWindow(-2, 4);
-    PositionAppealJamSlidingWindow(-2, 4);
+    PositionPowerAccSlidingWindow(-2, MAX_MON_MOVES);
+    PositionAppealJamSlidingWindow(-2, MAX_MON_MOVES);
     Menu_EraseWindowRect(11, 15, 28, 18);
     Menu_PrintText(gText_HMMovesCantBeForgotten2, 11, 15);
 
     gTasks[taskId].func = Task_HandleInputCantForgetHMsMoves;
 }
 
+#undef tMaxMoveIndex
 #undef tShowMoveDetailsAfterHmMessage
 #undef tHmMessageFrameCounter
 #undef tMoveIndexBeforeHmMessage
