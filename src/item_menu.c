@@ -467,7 +467,7 @@ static bool8 SetupBagMenu(void)
         ResetBagItemListRedrawPause();
 #if DEBUG
         if (gLinkOpen == TRUE)
-            InitDebugHexPrinter((void *)(VRAM + 0xF5E0), 0x8000, (void *)(VRAM + 0xF800), 0);
+            InitDebugHexPrinter(BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x3AF), 2 * BG_CHAR_SIZE, BG_SCREEN_ADDR(31), 0);
 #endif
         return TRUE;
     }

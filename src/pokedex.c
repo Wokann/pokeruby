@@ -1887,13 +1887,13 @@ static bool8 LoadPokedexListPage(u8 page)
         ResetOtherVideoRegisters(0);
         REG_BG2VOFS = sPokedexView->initialVOffset;
         LZ77UnCompVram(gPokedexMenu_Gfx, (void *)(VRAM));
-        LZ77UnCompVram(gPokedexList_Tilemap, (void *)(VRAM + 0x6800));
-        LZ77UnCompVram(gPokedexListUnderlay_Tilemap, (void *)(VRAM + 0x7800));
-        DmaClear16(3, VRAM + 0x6000, 0x500);
+        LZ77UnCompVram(gPokedexList_Tilemap, BG_SCREEN_ADDR(13));
+        LZ77UnCompVram(gPokedexListUnderlay_Tilemap, BG_SCREEN_ADDR(15));
+        DmaClear16(3, BG_SCREEN_ADDR(12), 0x500);
         if (page == PAGE_MAIN)
-            LZ77UnCompVram(gPokedexStartMenuMain_Tilemap, (void *)(VRAM + 0x6500));
+            LZ77UnCompVram(gPokedexStartMenuMain_Tilemap, BG_SCREEN_ADDR(12) + 0x500);
         else
-            LZ77UnCompVram(gPokedexStartMenuSearchResults_Tilemap, (void *)(VRAM + 0x6500));
+            LZ77UnCompVram(gPokedexStartMenuSearchResults_Tilemap, BG_SCREEN_ADDR(12) + 0x500);
         ResetPaletteFade();
         if (page == PAGE_MAIN)
             sPokedexView->isSearchResults = FALSE;
@@ -1914,7 +1914,7 @@ static bool8 LoadPokedexListPage(u8 page)
     case 2:
         Text_LoadWindowTemplate(&gPokedexListWindowTemplate);
         InitMenuWindow(&gPokedexListWindowTemplate);
-        LZ77UnCompVram(sCaughtBall_Gfx, (void *)(VRAM + 0xFF80));
+        LZ77UnCompVram(sCaughtBall_Gfx, BG_CHAR_ADDR(2) + TILE_OFFSET_4BPP(0x3FC));
         gMain.state++;
         break;
     case 3:
@@ -2950,7 +2950,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         break;
     case 1:
         LZ77UnCompVram(gPokedexMenu_Gfx, (void *)VRAM);
-        LZ77UnCompVram(gPokedexInfoScreen_Tilemap, (void *)(VRAM + 0x7800));
+        LZ77UnCompVram(gPokedexInfoScreen_Tilemap, BG_SCREEN_ADDR(15));
         DrawFootprint(sPokedexListItem->dexNum, 2, 0x3FC);
         gMain.state++;
         break;
@@ -3206,14 +3206,14 @@ static void Task_LoadCryScreen(u8 taskId)
         break;
     case 1:
         LZ77UnCompVram(gPokedexMenu_Gfx, (void *)VRAM);
-        LZ77UnCompVram(gPokedexCryScreen_Tilemap, (void *)(VRAM + 0x7000));
+        LZ77UnCompVram(gPokedexCryScreen_Tilemap, BG_SCREEN_ADDR(14));
         gMain.state++;
         break;
     case 2:
         LoadScreenSelectBarSubmenu(0xD);
         HighlightSubmenuScreenSelectBarItem(CRY_SCREEN, 0xD);
         LoadPokedexBgPalette();
-        DmaClear16(3, (void *)(VRAM + 0xF800), 0x500);
+        DmaClear16(3, BG_SCREEN_ADDR(31), 0x500);
         gMain.state++;
         break;
     case 3:
@@ -3393,7 +3393,7 @@ static void Task_LoadSizeScreen(u8 taskId)
         break;
     case 1:
         LZ77UnCompVram(gPokedexMenu_Gfx, (void *)VRAM);
-        LZ77UnCompVram(gPokedexSizeScreen_Tilemap, (void *)(VRAM + 0x7000));
+        LZ77UnCompVram(gPokedexSizeScreen_Tilemap, BG_SCREEN_ADDR(14));
         gMain.state++;
         break;
     case 2:
@@ -3508,14 +3508,14 @@ static void Task_SwitchScreensFromSizeScreen(u8 taskId)
 
 static void LoadScreenSelectBarMain(u16 screenBase)
 {
-    LZ77UnCompVram(gPokedexScreenSelectBarMain_Tilemap, (void *)(VRAM + screenBase * BG_SCREEN_SIZE));
-    DmaClear16(3, (void *)(VRAM + screenBase * BG_SCREEN_SIZE + 0xC0), 0x440);
+    LZ77UnCompVram(gPokedexScreenSelectBarMain_Tilemap, BG_SCREEN_ADDR(screenBase));
+    DmaClear16(3, BG_SCREEN_ADDR(screenBase) + 0xC0, 0x440);
 }
 
 static void LoadScreenSelectBarSubmenu(u16 screenBase)
 {
-    LZ77UnCompVram(gPokedexScreenSelectBarSubmenu_Tilemap, (void *)(VRAM + screenBase * BG_SCREEN_SIZE));
-    DmaClear16(3, (void *)(VRAM + screenBase * BG_SCREEN_SIZE + 0xC0), 0x440);
+    LZ77UnCompVram(gPokedexScreenSelectBarSubmenu_Tilemap, BG_SCREEN_ADDR(screenBase));
+    DmaClear16(3, BG_SCREEN_ADDR(screenBase) + 0xC0, 0x440);
 }
 
 static void HighlightScreenSelectBarItem(u8 selectedScreen, u16 screenBase)
@@ -3665,13 +3665,13 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         }
         break;
     case 1:
-        LZ77UnCompVram(gPokedexMenu_Gfx, (void *)(VRAM + 0x4000));
-        LZ77UnCompVram(gPokedexInfoScreen_Tilemap, (void *)(VRAM + 0x7800));
+        LZ77UnCompVram(gPokedexMenu_Gfx, BG_CHAR_ADDR(1));
+        LZ77UnCompVram(gPokedexInfoScreen_Tilemap, BG_SCREEN_ADDR(15));
         for (i = 0; i < 0x280; i++)
         {
-            u16 tilemapEntry = *(u16 *)(BG_VRAM + 0x7800 + 2 * i);
+            u16 tilemapEntry = *(u16 *)(BG_SCREEN_ADDR(15) + 2 * i);
             tilemapEntry += 0x2000;
-            *(u16 *)(BG_VRAM + 0x7800 + 2 * i) = tilemapEntry;
+            *(u16 *)(BG_SCREEN_ADDR(15) + 2 * i) = tilemapEntry;
         }
         DrawFootprint(gTasks[taskId].tDexNum, 2, 0x3FC);
         ResetPaletteFade();
@@ -3681,7 +3681,7 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
     case 2:
         Text_LoadWindowTemplate(&gPokedexInfoAndSearchWindowTemplate);
         InitMenuWindow(&gPokedexInfoAndSearchWindowTemplate);
-        DmaClear16(3, (void *)(VRAM + 0xC000), 0x200);
+        DmaClear16(3, BG_SCREEN_ADDR(24), 0x200);
         gTasks[taskId].tState++;
         break;
     case 3:
@@ -3746,8 +3746,8 @@ static void Task_HandleCaughtMonPageInput(u8 taskId)
 
             Menu_EraseWindowRect(2, 13, 27, 19);
             Menu_PrintText(gPokedexEntries[dexNum].descriptionPage2, 2, 13);
-            (*(u16 *)(BG_VRAM + 0x7ACA))++;
-            (*(u16 *)(BG_VRAM + 0x7B0A))++;
+            (*(u16 *)(BG_SCREEN_ADDR(15) + 0x2CA))++;
+            (*(u16 *)(BG_SCREEN_ADDR(15) + 0x30A))++;
             gTasks[taskId].tHasShownSecondDescriptionPage = 1;
             PlaySE(SE_PIN);
         }
@@ -3779,7 +3779,7 @@ static void Task_ExitCaughtMonPage(u8 taskId)
         const u32 *lzPaletteData;
 
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
-        CpuCopy16(gBattleTextboxTilemap, (void *)(VRAM + 0xC000), 0x1000);
+        CpuCopy16(gBattleTextboxTilemap, BG_SCREEN_ADDR(24), 0x1000);
         LoadBattleMenuWindowGfx();
         species = NationalPokedexNumToSpecies(gTasks[taskId].tDexNum);
         otId = ((u16)gTasks[taskId].tOtIdHi << 16) | (u16)gTasks[taskId].tOtIdLo;
@@ -3823,8 +3823,8 @@ static void TogglePokedexDescriptionPage(void)
             Menu_EraseWindowRect(2, 13, 27, 19);
             Menu_PrintText(gPokedexEntries[sPokedexListItem->dexNum].descriptionPage2, 2, 13);
             sPokedexView->descriptionPageNum = 1;
-            (*(u16 *)(BG_VRAM + 0x7ACA))++;
-            (*(u16 *)(BG_VRAM + 0x7B0A))++;
+            (*(u16 *)(BG_SCREEN_ADDR(15) + 0x2CA))++;
+            (*(u16 *)(BG_SCREEN_ADDR(15) + 0x30A))++;
             PlaySE(SE_PIN);
         }
         else
@@ -3832,8 +3832,8 @@ static void TogglePokedexDescriptionPage(void)
             Menu_EraseWindowRect(2, 13, 27, 19);
             Menu_PrintText(gPokedexEntries[sPokedexListItem->dexNum].descriptionPage1, 2, 13);
             sPokedexView->descriptionPageNum = 0;
-            (*(u16 *)(BG_VRAM + 0x7ACA))--;
-            (*(u16 *)(BG_VRAM + 0x7B0A))--;
+            (*(u16 *)(BG_SCREEN_ADDR(15) + 0x2CA))--;
+            (*(u16 *)(BG_SCREEN_ADDR(15) + 0x30A))--;
             PlaySE(SE_PIN);
         }
     }
@@ -4631,6 +4631,8 @@ static u8 LoadSearchMenu(void)
 #define tCursorPos              data[14]
 #define tScrollOffset           data[15]
 
+#define SEARCH_TILEMAP(x, y) (*(u16 *)(BG_SCREEN_ADDR(15) + (y) * 64 + (x) * 2))
+
 static void Task_LoadSearchMenu(u8 taskId)
 {
     u16 i;
@@ -4644,16 +4646,16 @@ static void Task_LoadSearchMenu(u8 taskId)
             sPokedexView->currentPage = PAGE_SEARCH;
             ResetOtherVideoRegisters(0);
             LZ77UnCompVram(gPokedexSearchMenu_Gfx, (void *)VRAM);
-            LZ77UnCompVram(gPokedexSearchMenuNational_Tilemap, (void *)(VRAM + 0x7800));
+            LZ77UnCompVram(gPokedexSearchMenuNational_Tilemap, BG_SCREEN_ADDR(15));
             LoadPalette(gPokedexSearchMenu_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(4 * 16 - 1));
             if (!IsNationalPokedexEnabled())
             {
                 for (i = 0; i < 17; i++)
                 {
-                    ((u16 *)(VRAM + 0x7A80))[i] = ((u16 *)(VRAM + 0x7B00))[i];
-                    ((u16 *)(VRAM + 0x7AC0))[i] = ((u16 *)(VRAM + 0x7B40))[i];
-                    ((u16 *)(VRAM + 0x7B00))[i] = 1;
-                    ((u16 *)(VRAM + 0x7B40))[i] = 1;
+                    SEARCH_TILEMAP(i, 10) = SEARCH_TILEMAP(i, 12);
+                    SEARCH_TILEMAP(i, 11) = SEARCH_TILEMAP(i, 13);
+                    SEARCH_TILEMAP(i, 12) = 1;
+                    SEARCH_TILEMAP(i, 13) = 1;
                 }
             }
             gMain.state = 1;
@@ -5010,23 +5012,22 @@ static void Task_ExitSearchWaitForFade(u8 taskId)
         DestroyTask(taskId);
 }
 
-#define VRAM_ADDR(a, b, c) *(u16 *)(BG_VRAM + (15 * BG_SCREEN_SIZE) + (c) * 64 + ((b) + (a))*2)
 void SetSearchRectHighlight(u8 flags, u8 x, u8 y, u8 width)
 {
     u16 i, temp;
 
     for (i = 0; i < width; i++)
     {
-        temp = VRAM_ADDR(i, x, y);
+        temp = SEARCH_TILEMAP(x + i, y);
         temp &= 0x0fff;
         temp |= flags << 12;
 
-        VRAM_ADDR(i, x, y) = temp;
+        SEARCH_TILEMAP(x + i, y) = temp;
 
-        temp = VRAM_ADDR(i, x, y + 1);
+        temp = SEARCH_TILEMAP(x + i, y + 1);
         temp &= 0x0fff;
         temp |= flags << 12;
-        VRAM_ADDR(i, x, y + 1) = temp;
+        SEARCH_TILEMAP(x + i, y + 1) = temp;
     }
 }
 
@@ -5199,21 +5200,21 @@ static void DrawOrEraseSearchParameterBox(bool8 erase)
 
     if (!erase)
     {
-        *((u16 *)(VRAM + 0x7800 + 0x22)) = 0xC0B;
+        SEARCH_TILEMAP(17, 0) = 0xC0B;
         for (i = 0x12; i < 0x1D; i++)
-            *((u16 *)(VRAM + 0x7800 + i * 2)) = 0x80D;
-        *((u16 *)(VRAM + 0x7800 + 0x3A)) = 0x80B;
+            SEARCH_TILEMAP(i, 0) = 0x80D;
+        SEARCH_TILEMAP(29, 0) = 0x80B;
         for (j = 1; j < 13; j++)
         {
-            *((u16 *)(VRAM + 0x7800 + 0x22 + j * 64)) = 0x40A;
+            SEARCH_TILEMAP(17, j) = 0x40A;
             for (i = 0x12; i < 0x1D; i++)
-                *((u16 *)(VRAM + 0x7800 + j * 64 + i * 2)) = 2;
-            *((u16 *)(VRAM + 0x7800 + 0x3A + j * 64)) = 0xA;
+                SEARCH_TILEMAP(i, j) = 2;
+            SEARCH_TILEMAP(29, j) = 0xA;
         }
-        *((u16 *)(VRAM + 0x7800 + 0x362)) = 0x40B;
+        SEARCH_TILEMAP(17, 13) = 0x40B;
         for (i = 0x12; i < 0x1D; i++)
-            *((u16 *)(VRAM + 0x7800 + 0x340 + i * 2)) = 0xD;
-        *((u16 *)(VRAM + 0x7800 + 0x37A)) = 0xB;
+            SEARCH_TILEMAP(i, 13) = 0xD;
+        SEARCH_TILEMAP(29, 13) = 0xB;
     }
     else
     {
@@ -5221,7 +5222,7 @@ static void DrawOrEraseSearchParameterBox(bool8 erase)
         {
             for (i = 0x11; i < 0x1E; i++)
             {
-                *((u16 *)(VRAM + 0x7800 + j * 64 + i * 2)) = 0x4F;
+                SEARCH_TILEMAP(i, j) = 0x4F;
             }
         }
     }
