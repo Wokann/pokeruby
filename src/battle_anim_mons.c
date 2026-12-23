@@ -873,15 +873,18 @@ bool8 IsBattlerSpritePresent(u8 battler)
     {
         if (gBattleAnimAttacker == battler)
             return TRUE;
-        if (gBattleAnimTarget == battler)
+        else if (gBattleAnimTarget == battler)
             return TRUE;
-        return FALSE;
+        else
+            return FALSE;
     }
     else
     {
         if (gBattlerPositions[battler] == 0xff)
+        {
             return FALSE;
-        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        }
+        else if (GetBattlerSide(battler) != B_SIDE_PLAYER)
         {
             if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) != 0)
                 return TRUE;
@@ -891,8 +894,8 @@ bool8 IsBattlerSpritePresent(u8 battler)
             if (GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_HP) != 0)
                 return TRUE;
         }
-        return FALSE;
     }
+    return FALSE;
 }
 
 bool8 IsDoubleBattle(void)
@@ -946,7 +949,8 @@ u8 GetBattleBgPaletteNum(void)
 {
     if (IsContest())
         return 1;
-    return 2;
+    else
+        return 2;
 }
 
 void UpdateAnimBg3ScreenSize(bool8 largeScreenSize)
@@ -1191,9 +1195,13 @@ static bool8 ShouldRotScaleSpeciesBeFlipped(void)
     {
         if (gSprites[GetAnimBattlerSpriteId(ANIM_ATTACKER)].data[2] == SPECIES_UNOWN)
             return FALSE;
-        return TRUE;
+        else
+            return TRUE;
     }
-    return FALSE;
+    else
+    {
+        return FALSE;
+    }
 }
 
 void PrepareBattlerSpriteForRotScale(u8 spriteId, u8 objMode)
@@ -1856,7 +1864,7 @@ void *LoadPointerFromVars(s16 lo, s16 hi)
 void PrepareEruptAnimTaskData(struct Task *task, u8 spriteId, s16 xScaleStart, s16 yScaleStart, s16 xScaleEnd, s16 yScaleEnd, u16 duration)
 {
     task->data[8] = duration;
-    task->data[15] = spriteId; // spriteId
+    task->data[15] = spriteId;
     task->data[9] = xScaleStart;
     task->data[10] = yScaleStart;
     task->data[13] = xScaleEnd;
