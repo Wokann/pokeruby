@@ -1,10 +1,11 @@
-MtChimney_CableCarStation_Text_CableCarReadyGetOn:: @ 819256A
+MtChimney_CableCarStation_Text_CableCarReadyGetOn:
 	.string "The CABLE CAR is ready to go down.\n"
 	.string "Would you like to be on it?$"
 
-Route112_CableCarStation_Text_StepThisWay:: @ 81925A9
-MtChimney_CableCarStation_Text_StepThisWay:: @ 81925A9
+Route112_CableCarStation_Text_StepThisWay::
+MtChimney_CableCarStation_Text_StepThisWay:
 	.string "Please step this way.$"
 
-MtChimney_CableCarStation_Text_RideAnotherTime:: @ 81925BF
+MtChimney_CableCarStation_Text_RideAnotherTime:
 	.string "Please ride with us another time.$"
+

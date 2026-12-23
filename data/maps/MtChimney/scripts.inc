@@ -1,27 +1,27 @@
-MtChimney_MapScripts:: @ 815CF7C
+MtChimney_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, MtChimney_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, MtChimney_OnTransition
 	.byte 0
 
-MtChimney_OnTransition:: @ 815CF87
+MtChimney_OnTransition:
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 1
 	call Common_EventScript_SetupEvilTeamGfxIds
 	end
 
-MtChimney_OnResume:: @ 815CF92
+MtChimney_OnResume:
 	setstepcallback STEP_CB_ASH
 	end
 
-MtChimney_EventScript_LavaCookieLady:: @ 815CF95
+MtChimney_EventScript_LavaCookieLady::
 	lock
 	faceplayer
 	showmoneybox 0, 0
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_DeclineLavaCookie
-	checkmoney 200, FALSE
+	checkmoney 200
 	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_NotEnoughMoney
 	msgbox MtChimney_Text_ThankYouDear, MSGBOX_DEFAULT
-	checkitemspace ITEM_LAVA_COOKIE, 1
+	checkitemspace ITEM_LAVA_COOKIE
 	call_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RemoveMoney
 	giveitem ITEM_LAVA_COOKIE
 	goto_if_eq VAR_RESULT, FALSE, MtChimney_EventScript_BagIsFull
@@ -29,30 +29,30 @@ MtChimney_EventScript_LavaCookieLady:: @ 815CF95
 	release
 	end
 
-MtChimney_EventScript_BagIsFull:: @ 815CFF3
+MtChimney_EventScript_BagIsFull::
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	hidemoneybox 0, 0
 	release
 	end
 
-MtChimney_EventScript_RemoveMoney:: @ 815D000
-	removemoney 200, FALSE
+MtChimney_EventScript_RemoveMoney::
+	removemoney 200
 	updatemoneybox 0, 0
 	return
 
-MtChimney_EventScript_DeclineLavaCookie:: @ 815D00B
+MtChimney_EventScript_DeclineLavaCookie::
 	msgbox MtChimney_Text_OhFineThen, MSGBOX_DEFAULT
 	hidemoneybox 0, 0
 	release
 	end
 
-MtChimney_EventScript_NotEnoughMoney:: @ 815D018
+MtChimney_EventScript_NotEnoughMoney::
 	msgbox MtChimney_Text_YouveNotGotTheMoney, MSGBOX_DEFAULT
 	hidemoneybox 0, 0
 	release
 	end
 
-MtChimney_Movement_GoodLeaderApproachPlayerEast:: @ 815D025
+MtChimney_Movement_GoodLeaderApproachPlayerEast:
 	walk_up
 	walk_up
 	walk_up
@@ -62,7 +62,7 @@ MtChimney_Movement_GoodLeaderApproachPlayerEast:: @ 815D025
 	walk_right
 	step_end
 
-MtChimney_Movement_GoodLeaderExitEast:: @ 815D02D
+MtChimney_Movement_GoodLeaderExitEast:
 	walk_left
 	walk_down
 	walk_down
@@ -73,7 +73,7 @@ MtChimney_Movement_GoodLeaderExitEast:: @ 815D02D
 	walk_down
 	step_end
 
-MtChimney_Movement_GoodLeaderApproachPlayerNorth:: @ 815D036
+MtChimney_Movement_GoodLeaderApproachPlayerNorth:
 	walk_up
 	walk_up
 	walk_up
@@ -83,7 +83,7 @@ MtChimney_Movement_GoodLeaderApproachPlayerNorth:: @ 815D036
 	walk_right
 	step_end
 
-MtChimney_Movement_GoodLeaderExitNorth:: @ 815D03E
+MtChimney_Movement_GoodLeaderExitNorth:
 	walk_left
 	walk_left
 	walk_down
@@ -95,7 +95,7 @@ MtChimney_Movement_GoodLeaderExitNorth:: @ 815D03E
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused1: @ 815D048
+MtChimney_Movement_Unused1:
 	walk_down
 	walk_down
 	walk_down
@@ -115,7 +115,7 @@ MtChimney_Movement_Unused1: @ 815D048
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused2: @ 815D05A
+MtChimney_Movement_Unused2:
 	walk_down
 	walk_down
 	walk_down
@@ -126,7 +126,7 @@ MtChimney_Movement_Unused2: @ 815D05A
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused3: @ 815D063
+MtChimney_Movement_Unused3:
 	walk_right
 	walk_down
 	walk_down
@@ -143,7 +143,7 @@ MtChimney_Movement_Unused3: @ 815D063
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused4: @ 815D072
+MtChimney_Movement_Unused4:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -170,7 +170,7 @@ MtChimney_Movement_Unused4: @ 815D072
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused5: @ 815D08B
+MtChimney_Movement_Unused5:
 	delay_16
 	delay_16
 	delay_16
@@ -183,7 +183,7 @@ MtChimney_Movement_Unused5: @ 815D08B
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused6: @ 815D096
+MtChimney_Movement_Unused6:
 	delay_16
 	walk_left
 	walk_down
@@ -201,7 +201,7 @@ MtChimney_Movement_Unused6: @ 815D096
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused7: @ 815D0A6
+MtChimney_Movement_Unused7:
 	delay_16
 	walk_left
 	walk_left
@@ -220,7 +220,7 @@ MtChimney_Movement_Unused7: @ 815D0A6
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused8: @ 815D0B7
+MtChimney_Movement_Unused8:
 	delay_16
 	walk_down
 	walk_left
@@ -230,7 +230,7 @@ MtChimney_Movement_Unused8: @ 815D0B7
 	walk_in_place_faster_down
 	step_end
 
-MtChimney_Movement_Unused9: @ 815D0BF
+MtChimney_Movement_Unused9:
 	walk_down
 	walk_down
 	walk_down
@@ -246,11 +246,11 @@ MtChimney_Movement_Unused9: @ 815D0BF
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused10: @ 815D0CD
+MtChimney_Movement_Unused10:
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused11: @ 815D0CF
+MtChimney_Movement_Unused11:
 	walk_down
 	walk_down
 	walk_down
@@ -260,7 +260,7 @@ MtChimney_Movement_Unused11: @ 815D0CF
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused12: @ 815D0D7
+MtChimney_Movement_Unused12:
 	delay_16
 	delay_16
 	walk_in_place_faster_left
@@ -272,7 +272,7 @@ MtChimney_Movement_Unused12: @ 815D0D7
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused13: @ 815D0E1
+MtChimney_Movement_Unused13:
 	delay_16
 	delay_16
 	delay_16
@@ -285,20 +285,20 @@ MtChimney_Movement_Unused13: @ 815D0E1
 	walk_down
 	step_end
 
-MtChimney_Movement_Unused14: @ 815D0EC
+MtChimney_Movement_Unused14:
 	lock_facing_direction
 	walk_fast_left
 	unlock_facing_direction
 	face_right
 	step_end
 
-MtChimney_Movement_Unused15: @ 815D0F1
+MtChimney_Movement_Unused15:
 	walk_left
 	walk_in_place_faster_right
 	delay_16
 	step_end
 
-MtChimney_EventScript_BusyGoodGrunt1:: @ 815D0F5
+MtChimney_EventScript_BusyGoodGrunt1::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_AquaOutnumbersUs, MSGBOX_SIGN
 	.else
@@ -306,7 +306,7 @@ MtChimney_EventScript_BusyGoodGrunt1:: @ 815D0F5
 	.endif
 	end
 
-MtChimney_EventScript_BusyGoodGrunt2:: @ 815D0FE
+MtChimney_EventScript_BusyGoodGrunt2::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_LessHabitatForPokemonAndPeople, MSGBOX_SIGN
 	.else
@@ -314,7 +314,7 @@ MtChimney_EventScript_BusyGoodGrunt2:: @ 815D0FE
 	.endif
 	end
 
-MtChimney_EventScript_BusyGoodGrunt3:: @ 815D107
+MtChimney_EventScript_BusyGoodGrunt3::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_AquaExpandingSeaIsInsane, MSGBOX_SIGN
 	.else
@@ -322,7 +322,7 @@ MtChimney_EventScript_BusyGoodGrunt3:: @ 815D107
 	.endif
 	end
 
-MtChimney_EventScript_EvilTeamAdmin:: @ 815D110
+MtChimney_EventScript_EvilTeamAdmin::
 	.ifdef SAPPHIRE
 	trainerbattle_single TRAINER_MT_CHIMNEY_ADMIN, MtChimney_Text_MattIntro, MtChimney_Text_MattDefeat
 	msgbox MtChimney_Text_MattPostBattle, MSGBOX_AUTOCLOSE
@@ -332,7 +332,7 @@ MtChimney_EventScript_EvilTeamAdmin:: @ 815D110
 	.endif
 	end
 
-MtChimney_EventScript_Grunt2:: @ 815D127
+MtChimney_EventScript_Grunt2::
 	.ifdef SAPPHIRE
 	trainerbattle_single TRAINER_MT_CHIMNEY_GRUNT_2, MtChimney_Text_AquaGrunt2Intro, MtChimney_Text_AquaGrunt2Defeat
 	msgbox MtChimney_Text_AquaGrunt2PostBattle, MSGBOX_AUTOCLOSE
@@ -342,7 +342,7 @@ MtChimney_EventScript_Grunt2:: @ 815D127
 	.endif
 	end
 
-MtChimney_EventScript_BusyEvilGrunt1:: @ 815D13E
+MtChimney_EventScript_BusyEvilGrunt1::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_TeamMagmaAlwaysMessingWithPlans, MSGBOX_SIGN
 	.else
@@ -350,7 +350,7 @@ MtChimney_EventScript_BusyEvilGrunt1:: @ 815D13E
 	.endif
 	end
 
-MtChimney_EventScript_BusyEvilGrunt2: @ 815D147
+MtChimney_EventScript_BusyEvilGrunt2:
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_MeteoritesPackAmazingPowerSapphire, MSGBOX_SIGN
 	.else
@@ -358,7 +358,7 @@ MtChimney_EventScript_BusyEvilGrunt2: @ 815D147
 	.endif
 	end
 
-MtChimney_EventScript_BusyEvilGrunt3:: @ 815D150
+MtChimney_EventScript_BusyEvilGrunt3::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_StompTeamMagmaExpandSea, MSGBOX_SIGN
 	.else
@@ -366,7 +366,7 @@ MtChimney_EventScript_BusyEvilGrunt3:: @ 815D150
 	.endif
 	end
 
-MtChimney_EventScript_BusyEvilGrunt4:: @ 815D159
+MtChimney_EventScript_BusyEvilGrunt4::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_StayOutOfWayExpandingSea, MSGBOX_SIGN
 	.else
@@ -374,7 +374,7 @@ MtChimney_EventScript_BusyEvilGrunt4:: @ 815D159
 	.endif
 	end
 
-MtChimney_EventScript_BusyEvilGrunt5:: @ 815D162
+MtChimney_EventScript_BusyEvilGrunt5::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_HoseThemDown, MSGBOX_SIGN
 	.else
@@ -382,7 +382,7 @@ MtChimney_EventScript_BusyEvilGrunt5:: @ 815D162
 	.endif
 	end
 
-MtChimney_EventScript_EvilTeamPoochyena:: @ 815D16B
+MtChimney_EventScript_EvilTeamPoochyena::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_BushaaSapphire, MSGBOX_SIGN
 	.else
@@ -390,7 +390,7 @@ MtChimney_EventScript_EvilTeamPoochyena:: @ 815D16B
 	.endif
 	end
 
-MtChimney_EventScript_GoodTeamPoochyena:: @ 815D174
+MtChimney_EventScript_GoodTeamPoochyena::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_BufohSapphire, MSGBOX_SIGN
 	.else
@@ -398,7 +398,7 @@ MtChimney_EventScript_GoodTeamPoochyena:: @ 815D174
 	.endif
 	end
 
-MtChimney_EventScript_MeteoriteMachine:: @ 815D17D
+MtChimney_EventScript_MeteoriteMachine::
 	lockall
 	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_EventScript_MachineOn
 	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_EventScript_MachineOff
@@ -410,55 +410,55 @@ MtChimney_EventScript_MeteoriteMachine:: @ 815D17D
 	releaseall
 	end
 
-MtChimney_EventScript_LeaveMeteoriteAlone:: @ 815D1BC
+MtChimney_EventScript_LeaveMeteoriteAlone::
 	msgbox MtChimney_Text_PlayerLeftMeteorite, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MtChimney_EventScript_MachineOff:: @ 815D1C6
+MtChimney_EventScript_MachineOff::
 	msgbox MtChimney_Text_MachineMakesNoResponse, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MtChimney_EventScript_MachineOn:: @ 815D1D0
+MtChimney_EventScript_MachineOn::
 	msgbox MtChimney_Text_MeteoriteFittedOnMachine, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MtChimney_EventScript_RouteSign:: @ 815D1DA
+MtChimney_EventScript_RouteSign::
 	msgbox MtChimney_Text_RouteSign, MSGBOX_SIGN
 	end
 
-MtChimney_EventScript_Shelby:: @ 815D1E3
+MtChimney_EventScript_Shelby::
 	trainerbattle_single TRAINER_SHELBY_1, MtChimney_Text_ShelbyIntro, MtChimney_Text_ShelbyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MtChimney_EventScript_RematchShelby
 	msgbox MtChimney_Text_ShelbyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MtChimney_EventScript_RematchShelby:: @ 815D20A
+MtChimney_EventScript_RematchShelby::
 	trainerbattle_rematch TRAINER_SHELBY_1, MtChimney_Text_ShelbyRematchIntro, MtChimney_Text_ShelbyRematchDefeat
 	msgbox MtChimney_Text_ShelbyPostRematch, MSGBOX_AUTOCLOSE
 	end
 
-MtChimney_EventScript_Melissa:: @ 815D221
+MtChimney_EventScript_Melissa::
 	trainerbattle_single TRAINER_MELISSA, MtChimney_Text_MelissaIntro, MtChimney_Text_MelissaDefeat
 	msgbox MtChimney_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MtChimney_EventScript_Sheila:: @ 815D238
+MtChimney_EventScript_Sheila::
 	trainerbattle_single TRAINER_SHEILA, MtChimney_Text_SheilaIntro, MtChimney_Text_SheilaDefeat
 	msgbox MtChimney_Text_SheilaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-MtChimney_EventScript_Shirley:: @ 815D24F
+MtChimney_EventScript_Shirley::
 	trainerbattle_single TRAINER_SHIRLEY, MtChimney_Text_ShirleyIntro, MtChimney_Text_ShirleyDefeat
 	msgbox MtChimney_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 @ Emitted later in data/event_scripts.s to preserve the original ROM order.
 	.macro MtChimney_LeaderScripts
-MtChimney_EventScript_GoodLeader:: @ 81B2C95
+MtChimney_EventScript_GoodLeader::
 	lock
 	faceplayer
 	call_if_unset FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_EventScript_GoodLeaderGoStopEvilTeam
@@ -469,7 +469,7 @@ MtChimney_EventScript_GoodLeader:: @ 81B2C95
 	release
 	end
 
-MtChimney_EventScript_GoodLeaderGoStopEvilTeam:: @ 81B2CB9
+MtChimney_EventScript_GoodLeaderGoStopEvilTeam::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_MaxieGoStopTeamAqua, MSGBOX_DEFAULT
 	.else
@@ -477,7 +477,7 @@ MtChimney_EventScript_GoodLeaderGoStopEvilTeam:: @ 81B2CB9
 	.endif
 	return
 
-MtChimney_EventScript_GoodLeaderBusyFighting:: @ 81B2CC2
+MtChimney_EventScript_GoodLeaderBusyFighting::
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_MaxieIHaveMyHandsFull, MSGBOX_DEFAULT
 	.else
@@ -485,7 +485,7 @@ MtChimney_EventScript_GoodLeaderBusyFighting:: @ 81B2CC2
 	.endif
 	return
 
-MtChimney_EventScript_EvilLeader:: @ 81B2CCB
+MtChimney_EventScript_EvilLeader::
 	lockall
 	.ifdef SAPPHIRE
 	msgbox MtChimney_Text_MeteoriteWillDeactivateVolcano, MSGBOX_DEFAULT
@@ -540,19 +540,19 @@ MtChimney_EventScript_EvilLeader:: @ 81B2CCB
 	releaseall
 	end
 
-MtChimney_EventScript_GoodLeaderApproachPlayerEast:: @ 81B2D7D
+MtChimney_EventScript_GoodLeaderApproachPlayerEast::
 	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_GoodLeaderApproachPlayerEast
 	return
 
-MtChimney_EventScript_GoodLeaderApproachPlayerNorth:: @ 81B2D88
+MtChimney_EventScript_GoodLeaderApproachPlayerNorth::
 	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_GoodLeaderApproachPlayerNorth
 	return
 
-MtChimney_EventScript_GoodLeaderExitEast:: @ 81B2D93
+MtChimney_EventScript_GoodLeaderExitEast::
 	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_GoodLeaderExitEast
 	return
 
-MtChimney_EventScript_GoodLeaderExitNorth:: @ 81B2D9E
+MtChimney_EventScript_GoodLeaderExitNorth::
 	applywaitmovement LOCALID_MT_CHIMNEY_GOOD_LEADER, MtChimney_Movement_GoodLeaderExitNorth
 	return
 	.endm

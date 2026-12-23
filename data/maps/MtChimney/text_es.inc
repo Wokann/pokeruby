@@ -1,107 +1,107 @@
-MtChimney_Text_LavaCookiesJust200::
+MtChimney_Text_LavaCookiesJust200:
 	.string "Las GALLETAS LAVA son la especialidad\n"
 	.string "del MONTE CENIZO.\p"
 	.string "Prueba una. Son sólo 200¥.$"
 
-MtChimney_Text_ThankYouDear::
+MtChimney_Text_ThankYouDear:
 	.string "¡Muchas gracias!$"
 
-MtChimney_Text_YouveNotGotTheMoney::
+MtChimney_Text_YouveNotGotTheMoney:
 	.string "Pero vamos a ver: si no tienes dinero,\n"
 	.string "no puedes comprar nada de nada.$"
 
-MtChimney_Text_OhFineThen::
+MtChimney_Text_OhFineThen:
 	.string "Bueno. Tú te lo pierdes...$"
 
-MtChimney_Text_MeteoriteFittedOnMachine::
+MtChimney_Text_MeteoriteFittedOnMachine:
 	.string "Hay un METEORITO dentro de\n"
 	.string "una extraña máquina...\p"
 	.string "Parece que la máquina está almacenando\n"
 	.string "energía dentro del METEORITO.$"
 
-MtChimney_Text_RemoveTheMeteorite::
+MtChimney_Text_RemoveTheMeteorite:
 	.string "Hay un METEORITO dentro de\n"
 	.string "una extraña máquina...\p"
 	.string "¿Quieres sacar el METEORITO?$"
 
-MtChimney_Text_PlayerRemovedMeteorite::
+MtChimney_Text_PlayerRemovedMeteorite:
 	.string "{PLAYER} sacó el METEORITO de la\n"
 	.string "extraña máquina.$"
 
-MtChimney_Text_PlayerLeftMeteorite::
+MtChimney_Text_PlayerLeftMeteorite:
 	.string "{PLAYER} dejó el METEORITO\n"
 	.string "donde estaba.$"
 
-MtChimney_Text_MachineMakesNoResponse::
+MtChimney_Text_MachineMakesNoResponse:
 	.string "Esta extraña máquina...\n"
 	.string "No responde...$"
 
-MtChimney_Text_RouteSign::
+MtChimney_Text_RouteSign:
 	.string "{DOWN_ARROW} DESFILADERO\n"
 	.string "PUEBLO LAVACALDA MÁS ADELANTE$"
 
-MtChimney_Text_ShelbyIntro::
+MtChimney_Text_ShelbyIntro:
 	.string "He estado en las fuentes termales y\n"
 	.string "he descansado mis pobres huesos.\l"
 	.string "¡Ahora me siento fuerte como un toro!$"
 
-MtChimney_Text_ShelbyDefeat::
+MtChimney_Text_ShelbyDefeat:
 	.string "Vaya, vaya, vaya...\n"
 	.string "Tienes un estilo increíble luchando.$"
 
-MtChimney_Text_ShelbyPostBattle::
+MtChimney_Text_ShelbyPostBattle:
 	.string "Soy una POKéABU con mucha experiencia,\n"
 	.string "pero aún me pueden dar una lección...$"
 
-MtChimney_Text_ShelbyRematchIntro::
+MtChimney_Text_ShelbyRematchIntro:
 	.string "Si eres capaz de fundir tu corazón con\n"
 	.string "los de tus POKéMON, sin duda lograrás\l"
 	.string "todo lo que te propongas.$"
 
-MtChimney_Text_ShelbyRematchDefeat::
+MtChimney_Text_ShelbyRematchDefeat:
 	.string "Vaya, vaya, vaya...\n"
 	.string "Tienes un estilo increíble luchando.$"
 
-MtChimney_Text_ShelbyPostRematch::
+MtChimney_Text_ShelbyPostRematch:
 	.string "Es posible que tu corazón y los de tus\n"
 	.string "POKéMON sean sólo uno.$"
 
-MtChimney_Text_MelissaIntro::
+MtChimney_Text_MelissaIntro:
 	.string "Estoy la mar de nerviosa. Tengo que\n"
 	.string "descargar adrenalina. ¡Vamos a luchar!$"
 
-MtChimney_Text_MelissaDefeat::
+MtChimney_Text_MelissaDefeat:
 	.string "Me he quedado la mar de tranquila...$"
 
-MtChimney_Text_MelissaPostBattle::
+MtChimney_Text_MelissaPostBattle:
 	.string "No hay nada como un poco de ejercicio\n"
 	.string "para recuperar el buen humor.$"
 
-MtChimney_Text_SheilaIntro::
+MtChimney_Text_SheilaIntro:
 	.string "Por fin he llegado al MONTE CENIZO.\n"
 	.string "¡Y ahora quiero un combate POKéMON!$"
 
-MtChimney_Text_SheilaDefeat::
+MtChimney_Text_SheilaDefeat:
 	.string "Tu manera de luchar...\n"
 	.string "¡es como una erupción volcánica!$"
 
-MtChimney_Text_SheilaPostBattle::
+MtChimney_Text_SheilaPostBattle:
 	.string "Pues sí, por fin he llegado al MONTE\n"
 	.string "CENIZO y no me voy a dedicar\l"
 	.string "sólo a hacer visitas...\p"
 	.string "También quiero luchar un poquito\n"
 	.string "y comprar GALLETAS de recuerdo.$"
 
-MtChimney_Text_ShirleyIntro::
+MtChimney_Text_ShirleyIntro:
 	.string "Desde que fui a los baños termales,\n"
 	.string "me siento como nueva.\l"
 	.string "¡Seguro que te gano!$"
 
-MtChimney_Text_ShirleyDefeat::
+MtChimney_Text_ShirleyDefeat:
 	.string "¡Achís!\n"
 	.string "¡Creo que he pillado frío!$"
 
-MtChimney_Text_ShirleyPostBattle::
+MtChimney_Text_ShirleyPostBattle:
 	.string "Mejor me vuelvo a los baños...\n"
 	.string "¿Te apuntas?\p"
 	.string "Ya, ya sé que tienes cosas más\n"
@@ -256,7 +256,7 @@ MtChimney_Text_AquaExpandingSeaIsInsane::
 MtChimney_Text_BufohSapphire::
 	.string "¡Guau, guau, guau!$"
 
-MtChimney_Text_MeteoriteWillActivateVolcano::
+MtChimney_Text_MeteoriteWillActivateVolcano:
 	.string "El poder que tiene este METEORITO\n"
 	.string "es enorme...\p"
 	.string "Si se amplifica con esta máquina, la\n"
@@ -266,7 +266,7 @@ MtChimney_Text_MeteoriteWillActivateVolcano::
 	.string "erupción y expulsará lava que, al\l"
 	.string "enfriarse, expandirá la tierra firme...$"
 
-MtChimney_Text_MaxieIntro::
+MtChimney_Text_MaxieIntro:
 	.string "MAGNO:  Otra vez tú...\p"
 	.string "Escúchame bien.\n"
 	.string "Las personas vivimos en tierra firme.\p"
@@ -284,12 +284,12 @@ MtChimney_Text_MaxieIntro::
 	.string "¡Yo, MAGNO, voy a darte una lección\n"
 	.string "que no olvidarás!$"
 
-MtChimney_Text_MaxieDefeat::
+MtChimney_Text_MaxieDefeat:
 	.string "¡¿Qué?!\p"
 	.string "¡¿A mí, al gran MAGNO, me han dado\n"
 	.string "una lección?!$"
 
-MtChimney_Text_MaxieYouHaventSeenLastOfMagma::
+MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	.string "MAGNO: Me importa un comino.\n"
 	.string "Abandonaré mis planes para el MONTE\l"
 	.string "CENIZO, pero sólo por el momento...\p"
@@ -297,44 +297,44 @@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma::
 	.string "¡El EQUIPO MAGMA es el mejor!\p"
 	.string "¡Que no se te olvide!$"
 
-MtChimney_Text_TabithaIntro::
+MtChimney_Text_TabithaIntro:
 	.string "¡Je, je, je!\p"
 	.string "¡Así que has llegado hasta aquí!\p"
 	.string "¡Pero ya es demasiado tarde!\n"
 	.string "¡He entregado el METEORITO de la\l"
 	.string "CASCADA METEORO al JEFE!$"
 
-MtChimney_Text_TabithaDefeat::
+MtChimney_Text_TabithaDefeat:
 	.string "Je..., je..., je...\n"
 	.string "He perdido...\p"
 	.string "Menos mal que no me enfrenté a ti\n"
 	.string "en la CASCADA METEORO...$"
 
-MtChimney_Text_TabithaPostBattle::
+MtChimney_Text_TabithaPostBattle:
 	.string "¡Je, je, je!\p"
 	.string "Me habrás vencido a mí, pero contra\n"
 	.string "el JEFE no tienes nada que hacer.\p"
 	.string "¡Si no quieres sufrir una derrota\n"
 	.string "escandalosa, mejor esfúmate!$"
 
-MtChimney_Text_Grunt2Intro::
+MtChimney_Text_Grunt2Intro:
 	.string "Nosotros, los del EQUIPO MAGMA, estamos\n"
 	.string "trabajando duro en beneficio de todos.\p"
 	.string "Porque, si hay más tierra, habrá más\n"
 	.string "sitios donde vivir.\l"
 	.string "¡Todo el mundo será más feliz!$"
 
-MtChimney_Text_Grunt2Defeat::
+MtChimney_Text_Grunt2Defeat:
 	.string "¿Eh?\n"
 	.string "¿Qué quieres decir con que he perdido?$"
 
-MtChimney_Text_Grunt2PostBattle::
+MtChimney_Text_Grunt2PostBattle:
 	.string "Nuestro JEFE dice que todo el mundo\n"
 	.string "será más feliz...\p"
 	.string "¿Pero por qué todo el mundo parece\n"
 	.string "llevarnos la contraria?$"
 
-MtChimney_Text_TeamAquaAlwaysMessingWithPlans::
+MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
 	.string "Esos estúpidos del EQUIPO AQUA...\n"
 	.string "¡Siempre se meten en medio!$"
 
@@ -351,7 +351,7 @@ MtChimney_Text_StayOutOfWayExpandingLand::
 	.string "¡Queremos expandir la tierra firme\n"
 	.string "en beneficio de todos!$"
 
-MtChimney_Text_DouseThemInFire::
+MtChimney_Text_DouseThemInFire:
 	.string "¡Eso, eso!\n"
 	.string "¡Abrasémoslos!$"
 
@@ -359,10 +359,10 @@ MtChimney_Text_KeepMakingMoreLand:
 	.string "¡Seguiremos luchando por expandir\n"
 	.string "la tierra firme!$"
 
-MtChimney_Text_Bufoh::
+MtChimney_Text_Bufoh:
 	.string "¡Guaguaguauuuu!$"
 
-MtChimney_Text_ArchieGoStopTeamMagma::
+MtChimney_Text_ArchieGoStopTeamMagma:
 	.string "AQUILES: ¡Oh, {PLAYER}{KUN}!\p"
 	.string "¡Tienes que detener al EQUIPO\n"
 	.string "MAGMA por mí!\p"
@@ -372,14 +372,14 @@ MtChimney_Text_ArchieGoStopTeamMagma::
 	.string "¡Es todo parte de su plan para\n"
 	.string "expandir la tierra firme!$"
 
-MtChimney_Text_ArchieIHaveMyHandsFull::
+MtChimney_Text_ArchieIHaveMyHandsFull:
 	.string "AQUILES: ¡{PLAYER}{KUN}!\p"
 	.string "¡Tienes que detener al EQUIPO\n"
 	.string "MAGMA por mí!\p"
 	.string "¡Controlar a estos malhechores es\n"
 	.string "demasiado, incluso para mí!$"
 
-MtChimney_Text_ArchieThankYou::
+MtChimney_Text_ArchieThankYou:
 	.string "AQUILES: ¡Gracias, {PLAYER}{KUN}!\p"
 	.string "Con tu ayuda hemos desbaratado los\n"
 	.string "planes del EQUIPO MAGMA.\p"
@@ -389,11 +389,11 @@ MtChimney_Text_ArchieThankYou::
 	.string "con sus malvados proyectos.\p"
 	.string "{PLAYER}{KUN}, nos vemos.$"
 
-MtChimney_Text_MagmaOutnumbersUs::
+MtChimney_Text_MagmaOutnumbersUs:
 	.string "Vaya... El EQUIPO MAGMA nos supera\n"
 	.string "en número. ¡No podemos con ellos!$"
 
-MtChimney_Text_LessHabitatForWaterPokemon::
+MtChimney_Text_LessHabitatForWaterPokemon:
 	.string "Si expanden la tierra, el hábitat de los\n"
 	.string "POKéMON de tipo AGUA se reducirá.$"
 
@@ -401,6 +401,6 @@ MtChimney_Text_MagmaExpandingLandIsInsane::
 	.string "El EQUIPO MAGMA quiere expandir la\n"
 	.string "tierra firme. ¿No es una locura?$"
 
-MtChimney_Text_Bushaa::
+MtChimney_Text_Bushaa:
 	.string "¡Guau, guau, guau!$"
 	.endm
