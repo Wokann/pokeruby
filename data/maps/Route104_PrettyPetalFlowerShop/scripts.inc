@@ -1,19 +1,19 @@
-Route104_PrettyPetalFlowerShop_MapScripts:: @ 815BDE4
+Route104_PrettyPetalFlowerShop_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route104_PrettyPetalFlowerShop_OnTransition
 	.byte 0
 
-Route104_PrettyPetalFlowerShop_OnTransition:: @ 815BDEA
+Route104_PrettyPetalFlowerShop_OnTransition:
 	setflag FLAG_LANDMARK_FLOWER_SHOP
 	goto_if_unset FLAG_MET_PRETTY_PETAL_SHOP_OWNER, Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner
 	goto_if_unset FLAG_BADGE03_GET, Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner
 	setflag FLAG_TEMP_1
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner:: @ 815BE03
+Route104_PrettyPetalFlowerShop_EventScript_MoveShopOwner::
 	setobjectxyperm LOCALID_FLOWER_SHOP_OWNER, 4, 6
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_ShopOwner:: @ 815BE0B
+Route104_PrettyPetalFlowerShop_EventScript_ShopOwner::
 	lock
 	faceplayer
 	goto_if_set FLAG_TEMP_1, Route104_PrettyPetalFlowerShop_EventScript_SellDecorations
@@ -26,22 +26,22 @@ Route104_PrettyPetalFlowerShop_EventScript_ShopOwner:: @ 815BE0B
 	release
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_AlreadyMet:: @ 815BE4A
+Route104_PrettyPetalFlowerShop_EventScript_AlreadyMet::
 	msgbox Route104_PrettyPetalFlowerShop_Text_LearnAboutBerries, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, Route104_PrettyPetalFlowerShop_EventScript_ExplainBerries
 	call_if_eq VAR_RESULT, NO, Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries
 	release
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_ExplainBerries:: @ 815BE6A
+Route104_PrettyPetalFlowerShop_EventScript_ExplainBerries::
 	msgbox Route104_PrettyPetalFlowerShop_Text_BerriesExplanation, MSGBOX_DEFAULT
 	return
 
-Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries:: @ 815BE73
+Route104_PrettyPetalFlowerShop_EventScript_DontExplainBerries::
 	msgbox Route104_PrettyPetalFlowerShop_Text_FlowersBringHappiness, MSGBOX_DEFAULT
 	return
 
-Route104_PrettyPetalFlowerShop_EventScript_SellDecorations:: @ 815BE7C
+Route104_PrettyPetalFlowerShop_EventScript_SellDecorations::
 	message gText_PlayerWhatCanIDoForYou
 	waitmessage
 	pokemartdecoration2 Route104_PrettyPetalFlowerShop_Pokemart_Plants
@@ -50,7 +50,7 @@ Route104_PrettyPetalFlowerShop_EventScript_SellDecorations:: @ 815BE7C
 	end
 
 	.align 2
-Route104_PrettyPetalFlowerShop_Pokemart_Plants:: @ 815BE94
+Route104_PrettyPetalFlowerShop_Pokemart_Plants:
 	.2byte DECOR_RED_PLANT
 	.2byte DECOR_TROPICAL_PLANT
 	.2byte DECOR_PRETTY_FLOWERS
@@ -59,7 +59,7 @@ Route104_PrettyPetalFlowerShop_Pokemart_Plants:: @ 815BE94
 	.2byte DECOR_GORGEOUS_PLANT
 	pokemartlistend
 
-Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl:: @ 815BEA4
+Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl::
 	lock
 	faceplayer
 	goto_if_unset FLAG_RECEIVED_WAILMER_PAIL, Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail
@@ -67,7 +67,7 @@ Route104_PrettyPetalFlowerShop_EventScript_WailmerPailGirl:: @ 815BEA4
 	release
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail:: @ 815BEB9
+Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail::
 	msgbox Route104_PrettyPetalFlowerShop_Text_YouCanHaveThis, MSGBOX_DEFAULT
 	giveitem ITEM_WAILMER_PAIL
 	msgbox Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
@@ -75,7 +75,7 @@ Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail:: @ 815BEB9
 	release
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl:: @ 815BEDA
+Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl::
 	lock
 	faceplayer
 	dotimebasedevents
@@ -90,7 +90,7 @@ Route104_PrettyPetalFlowerShop_EventScript_RandomBerryGirl:: @ 815BEDA
 	release
 	end
 
-Route104_PrettyPetalFlowerShop_EventScript_AlreadyReceivedBerry:: @ 815BF1A
+Route104_PrettyPetalFlowerShop_EventScript_AlreadyReceivedBerry::
 	msgbox Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries, MSGBOX_DEFAULT
 	release
 	end

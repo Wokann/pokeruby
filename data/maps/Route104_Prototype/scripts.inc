@@ -1,7 +1,7 @@
-Route104_Prototype_MapScripts:: @ 8160C4A
+Route104_Prototype_MapScripts::
 	.byte 0
 
-Route104_Prototype_EventScript_StaffMember1:: @ 8160C4B
+Route104_Prototype_EventScript_StaffMember1::
 	lock
 	faceplayer
 	goto_if_not_defeated TRAINER_BRIANNA_1, Route104_Prototype_EventScript_StaffMember1TrainersNotDefeated
@@ -16,12 +16,12 @@ Route104_Prototype_EventScript_StaffMember1:: @ 8160C4B
 	release
 	end
 
-Route104_Prototype_EventScript_StaffMember1TrainersNotDefeated:: @ 8160C99
+Route104_Prototype_EventScript_StaffMember1TrainersNotDefeated::
 	msgbox Route104_Prototype_Text_StaffMember1AskDefeatAllTrainers, MSGBOX_DEFAULT
 	release
 	end
 
-Route104_Prototype_EventScript_StaffMember2:: @ 8160CA3
+Route104_Prototype_EventScript_StaffMember2::
 	lock
 	faceplayer
 	goto_if_not_defeated TRAINER_BRIANNA_1, Route104_Prototype_EventScript_StaffMember2TrainersNotDefeated
@@ -36,12 +36,12 @@ Route104_Prototype_EventScript_StaffMember2:: @ 8160CA3
 	release
 	end
 
-Route104_Prototype_EventScript_StaffMember2TrainersNotDefeated:: @ 8160CF1
+Route104_Prototype_EventScript_StaffMember2TrainersNotDefeated::
 	msgbox Route104_Prototype_Text_StaffMember2AskDefeatAllTrainers, MSGBOX_DEFAULT
 	release
 	end
 
-Route104_Prototype_EventScript_SoftReset:: @ 8160CFB
+Route104_Prototype_EventScript_SoftReset::
 	closemessage
 	delay 60
 	fadescreen FADE_TO_BLACK
@@ -51,48 +51,48 @@ Route104_Prototype_EventScript_SoftReset:: @ 8160CFB
 	release
 	end
 
-Route104_Prototype_EventScript_Man:: @ 8160D0A
+Route104_Prototype_EventScript_Man::
 	msgbox Route104_Prototype_Text_Man, MSGBOX_NPC
 	end
 
-Route104_Prototype_EventScript_Boy:: @ 8160D13
+Route104_Prototype_EventScript_Boy::
 	msgbox Route104_Prototype_Text_Boy, MSGBOX_NPC
 	end
 
-Route104_Prototype_EventScript_WelcomeSign:: @ 8160D1C
+Route104_Prototype_EventScript_WelcomeSign::
 	msgbox Route104_Prototype_Text_WelcomeSign, MSGBOX_SIGN
 	end
 
-Route104_Prototype_EventScript_BattleSign:: @ 8160D25
+Route104_Prototype_EventScript_BattleSign::
 	msgbox Route104_Prototype_Text_BattleSign, MSGBOX_SIGN
 	end
 
-Route104_Prototype_EventScript_Cindy:: @ 8160D2E
+Route104_Prototype_EventScript_Cindy::
 	trainerbattle_single TRAINER_CINDY_2, Route104_Prototype_Text_CindyIntro, Route104_Prototype_Text_CindyDefeat
 	msgbox Route104_Prototype_Text_CindyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route104_Prototype_EventScript_AmyAndLiv:: @ 8160D45
+Route104_Prototype_EventScript_AmyAndLiv::
 	trainerbattle_double TRAINER_AMY_AND_LIV_3, Route104_Prototype_Text_AmyAndLivIntro, Route104_Prototype_Text_AmyAndLivDefeat, Route104_Prototype_Text_AmyAndLivNotEnoughMons
 	msgbox Route104_Prototype_Text_AmyAndLivPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route104_Prototype_EventScript_GinaAndMia:: @ 8160D60
+Route104_Prototype_EventScript_GinaAndMia::
 	trainerbattle_double TRAINER_GINA_AND_MIA_2, Route104_Prototype_Text_GinaAndMiaIntro, Route104_Prototype_Text_GinaAndMiaDefeat, Route104_Prototype_Text_GinaAndMiaNotEnoughMons
 	msgbox Route104_Prototype_Text_GinaAndMiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route104_Prototype_EventScript_Mike:: @ 8160D7B
+Route104_Prototype_EventScript_Mike::
 	trainerbattle_single TRAINER_MIKE_1, Route104_Prototype_Text_MikeIntro, Route104_Prototype_Text_MikeDefeat
 	msgbox Route104_Prototype_Text_MikePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route104_Prototype_EventScript_Brianna:: @ 8160D92
+Route104_Prototype_EventScript_Brianna::
 	trainerbattle_single TRAINER_BRIANNA_1, Route104_Prototype_Text_BriannaIntro, Route104_Prototype_Text_BriannaDefeat
 	msgbox Route104_Prototype_Text_BriannaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route104_Prototype_EventScript_Lucas:: @ 8160DA9
+Route104_Prototype_EventScript_Lucas::
 	trainerbattle_single TRAINER_LUCAS_2, Route104_Prototype_Text_LucasIntro, Route104_Prototype_Text_LucasDefeat
 	msgbox Route104_Prototype_Text_LucasPostBattle, MSGBOX_AUTOCLOSE
 	end

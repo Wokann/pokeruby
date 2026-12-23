@@ -1,8 +1,8 @@
-Route104_MrBrineysHouse_Text_WaitUpPeeko::
+Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	.string "M. MARCO: Attends, mon p'tit!\n"
 	.string "PIKO, viens ici!$"
 
-Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford::
+Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 	.string "Hein? Tu es {PLAYER}{KUN}!\n"
 	.string "Tu as sauvé mon PIKO adoré!\l"
 	.string "Nous te devons une fière chandelle!\p"
@@ -19,19 +19,19 @@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford::
 	.string "Tu as frappé à la bonne porte!\n"
 	.string "On met le cap sur MYOKARA.$"
 
-Route104_MrBrineysHouse_Text_SetSailForDewford::
+Route104_MrBrineysHouse_Text_SetSailForDewford:
 	.string "M. MARCO: VILLAGE MYOKARA,\n"
 	.string "nous voilà!\p"
 	.string "Levons l'ancre!\n"
 	.string "PIKO, mon chouchou, on met les voiles!$"
 
-Route104_MrBrineysHouse_Text_DeclineDeliverySail::
+Route104_MrBrineysHouse_Text_DeclineDeliverySail:
 	.string "M. MARCO: Ah bon?\n"
 	.string "Ta livraison peut attendre?\p"
 	.string "Dans ce cas, reviens me voir quand tu\n"
 	.string "voudras mettre les voiles!$"
 
-Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford::
+Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford:
 	.string "M. MARCO: Ohé!\n"
 	.string "Je vois très bien ce que tu veux dire!\p"
 	.string "Tu dois livrer une LETTRE à MYOKARA\n"
@@ -40,7 +40,7 @@ Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford::
 	.string "l'homme de la situation!\p"
 	.string "On mettra d'abord le cap sur MYOKARA.$"
 
-Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford::
+Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford:
 	.string "M. MARCO: Ohé!\n"
 	.string "Je vois très bien ce que tu veux dire!\p"
 	.string "Tu dois livrer un paquet au CAPT. POUPE\n"
@@ -49,12 +49,12 @@ Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford::
 	.string "l'homme de la situation!\p"
 	.string "On mettra d'abord le cap sur MYOKARA.$"
 
-Route104_MrBrineysHouse_Text_WhereAreWeBound::
+Route104_MrBrineysHouse_Text_WhereAreWeBound:
 	.string "M. MARCO: Ohé!\n"
 	.string "Je peux appareiller quand tu veux!\p"
 	.string "Bien! Où va-t-on, mon pote?$"
 
-Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail::
+Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:
 	.string "M. MARCO: Ah bon?\n"
 	.string "Bah, PIKO te doit la vie.\p"
 	.string "Tu peux revenir quand tu veux et\n"
@@ -66,5 +66,5 @@ Route104_MrBrineysHouse_Text_LandedInPetalburg:
 	.string "Tu peux revenir quand tu veux et\n"
 	.string "je mettrai les voiles pour toi!$"
 
-Route104_MrBrineysHouse_Text_Peeko::
+Route104_MrBrineysHouse_Text_Peeko:
 	.string "PIKO: Pii pi-hiorou!$"

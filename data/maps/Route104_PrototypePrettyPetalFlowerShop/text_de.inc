@@ -1,4 +1,4 @@
-Route104_PrototypePrettyPetalFlowerShop_Text_Girl:: @ 819B436
+Route104_PrototypePrettyPetalFlowerShop_Text_Girl::
 	.string "Ich muss heute zu Hause bleiben.\p"
 	.string "Meine großen Schwestern sind wegge-\n"
 	.string "gangen. Sie wollen alles vorbereiten.\p"

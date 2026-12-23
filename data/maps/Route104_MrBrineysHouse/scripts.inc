@@ -1,25 +1,25 @@
-Route104_MrBrineysHouse_MapScripts:: @ 815BCB2
+Route104_MrBrineysHouse_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route104_MrBrineysHouse_OnTransition
 	.byte 0
 
-Route104_MrBrineysHouse_OnTransition:: @ 815BCB8
+Route104_MrBrineysHouse_OnTransition:
 	setflag FLAG_LANDMARK_MR_BRINEY_HOUSE
 	call_if_eq VAR_BRINEY_HOUSE_STATE, 1, Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos
 	call_if_set FLAG_RECEIVED_POKENAV, Route104_MrBrineysHouse_EventScript_HideRustboroRival
 	end
 
-Route104_MrBrineysHouse_EventScript_HideRustboroRival:: @ 815BCD0
+Route104_MrBrineysHouse_EventScript_HideRustboroRival::
 	setflag FLAG_HIDE_RUSTBORO_CITY_RIVAL
 	return
 
-Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos:: @ 815BCD4
+Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos::
 	setobjectxyperm LOCALID_BRINEYS_HOUSE_BRINEY, 9, 3
 	setobjectmovementtype LOCALID_BRINEYS_HOUSE_BRINEY, MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_LEFT_UP_RIGHT
 	setobjectxyperm LOCALID_BRINEYS_HOUSE_PEEKO, 9, 6
 	setobjectmovementtype LOCALID_BRINEYS_HOUSE_PEEKO, MOVEMENT_TYPE_WALK_SEQUENCE_LEFT_UP_RIGHT_DOWN
 	return
 
-Route104_MrBrineysHouse_EventScript_Briney:: @ 815BCEB
+Route104_MrBrineysHouse_EventScript_Briney::
 	lock
 	faceplayer
 	call_if_unset FLAG_MR_BRINEY_SAILING_INTRO, Route104_MrBrineysHouse_EventScript_SailingIntro
@@ -28,7 +28,7 @@ Route104_MrBrineysHouse_EventScript_Briney:: @ 815BCEB
 	goto Route104_MrBrineysHouse_EventScript_WhereAreWeBound
 	end
 
-Route104_MrBrineysHouse_EventScript_SailingIntro:: @ 815BD0E
+Route104_MrBrineysHouse_EventScript_SailingIntro::
 	setflag FLAG_MR_BRINEY_SAILING_INTRO
 	msgbox Route104_MrBrineysHouse_Text_WaitUpPeeko, MSGBOX_DEFAULT
 	msgbox Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford, MSGBOX_YESNO
@@ -36,7 +36,7 @@ Route104_MrBrineysHouse_EventScript_SailingIntro:: @ 815BD0E
 	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	end
 
-Route104_MrBrineysHouse_EventScript_WhereAreWeBound:: @ 815BD32
+Route104_MrBrineysHouse_EventScript_WhereAreWeBound::
 	message Route104_MrBrineysHouse_Text_WhereAreWeBound
 	waitmessage
 	multichoicedefault 21, 8, MULTI_BRINEY_OFF_DEWFORD, 1, FALSE
@@ -46,29 +46,29 @@ Route104_MrBrineysHouse_EventScript_WhereAreWeBound:: @ 815BD32
 	case MULTI_B_PRESSED, Route104_MrBrineysHouse_EventScript_DeclineSailing
 	end
 
-Route104_MrBrineysHouse_EventScript_SailBothDeliveries:: @ 815BD65
+Route104_MrBrineysHouse_EventScript_SailBothDeliveries::
 	msgbox Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
 	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	end
 
-Route104_MrBrineysHouse_EventScript_SailDeliverPackage:: @ 815BD7E
+Route104_MrBrineysHouse_EventScript_SailDeliverPackage::
 	msgbox Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing
 	goto Route104_MrBrineysHouse_EventScript_SailToDewford
 	end
 
-Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing:: @ 815BD97
+Route104_MrBrineysHouse_EventScript_DeclineDeliverySailing::
 	msgbox Route104_MrBrineysHouse_Text_DeclineDeliverySail, MSGBOX_DEFAULT
 	release
 	end
 
-Route104_MrBrineysHouse_EventScript_DeclineSailing:: @ 815BDA1
+Route104_MrBrineysHouse_EventScript_DeclineSailing::
 	msgbox Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail, MSGBOX_DEFAULT
 	release
 	end
 
-Route104_MrBrineysHouse_EventScript_SailToDewford:: @ 815BDAB
+Route104_MrBrineysHouse_EventScript_SailToDewford::
 	msgbox Route104_MrBrineysHouse_Text_SetSailForDewford, MSGBOX_DEFAULT
 	call EventScript_BackupMrBrineyLocation
 	setvar VAR_BOARD_BRINEY_BOAT_ROUTE104_STATE, 1
@@ -80,7 +80,7 @@ Route104_MrBrineysHouse_EventScript_SailToDewford:: @ 815BDAB
 	releaseall
 	end
 
-Route104_MrBrineysHouse_EventScript_Peeko:: @ 815BDD1
+Route104_MrBrineysHouse_EventScript_Peeko::
 	lock
 	faceplayer
 	waitse

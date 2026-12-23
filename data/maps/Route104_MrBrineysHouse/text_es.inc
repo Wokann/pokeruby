@@ -1,8 +1,8 @@
-Route104_MrBrineysHouse_Text_WaitUpPeeko::
+Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	.string "SR. ARENQUE: ¡Un segundo, grumete!\n"
 	.string "¡PEEKO, para de una vez!$"
 
-Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford::
+Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 	.string "¿Eh? ¡Si eres {PLAYER}{KUN}!\n"
 	.string "¡Tú salvaste a mi PEEKO del alma!\l"
 	.string "¡Te debo una muy gorda!\p"
@@ -17,18 +17,18 @@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford::
 	.string "¡Hablas con el hombre adecuado!\n"
 	.string "Vamos a poner rumbo a AZULIZA.$"
 
-Route104_MrBrineysHouse_Text_SetSailForDewford::
+Route104_MrBrineysHouse_Text_SetSailForDewford:
 	.string "SR. ARENQUE: ¡Rumbo a AZULIZA!\p"
 	.string "¡Levad anclas!\n"
 	.string "¡PEEKO, bonito, nos vamos!$"
 
-Route104_MrBrineysHouse_Text_DeclineDeliverySail::
+Route104_MrBrineysHouse_Text_DeclineDeliverySail:
 	.string "SR. ARENQUE: ¿Ah, sí?\n"
 	.string "¿Tus recados pueden esperar?\p"
 	.string "Cuando quieras volver a hacerte\n"
 	.string "a la mar, llámame.$"
 
-Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford::
+Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford:
 	.string "SR. ARENQUE: ¡Ah, del barco!\n"
 	.string "¡Sé exactamente lo que vas a decir!\p"
 	.string "Tienes que entregar una CARTA al\n"
@@ -37,7 +37,7 @@ Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford::
 	.string "¡Hablas con el hombre adecuado!\p"
 	.string "Primero pondremos rumbo a AZULIZA.$"
 
-Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford::
+Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford:
 	.string "SR. ARENQUE: ¡Ah, del barco!\n"
 	.string "¡Sé exactamente lo que vas a decir!\p"
 	.string "Tienes que entregar un paquete al\n"
@@ -46,12 +46,12 @@ Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford::
 	.string "¡Hablas con el hombre adecuado!\p"
 	.string "Primero pondremos rumbo a AZULIZA.$"
 
-Route104_MrBrineysHouse_Text_WhereAreWeBound::
+Route104_MrBrineysHouse_Text_WhereAreWeBound:
 	.string "SR. ARENQUE: ¡Ah, del barco!\n"
 	.string "¡Yo levo anclas cuando quieras!\p"
 	.string "Venga, ¿adónde vamos?$"
 
-Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail::
+Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:
 	.string "SR. ARENQUE: ¿Ah, sí?\n"
 	.string "Bueno, PEEKO te debe la vida.\p"
 	.string "Cuando quieras volver a hacerte\n"
@@ -63,5 +63,5 @@ Route104_MrBrineysHouse_Text_LandedInPetalburg:
 	.string "Cuando quieras volver a hacerte\n"
 	.string "a la mar, llámame.$"
 
-Route104_MrBrineysHouse_Text_Peeko::
+Route104_MrBrineysHouse_Text_Peeko:
 	.string "PEEKO: ¡Pi, pikooooo!$"

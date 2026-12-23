@@ -1,8 +1,8 @@
-Route104_MrBrineysHouse_Text_WaitUpPeeko::
+Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	.string "SIG. MARINO: Ehi, aspetta!\n"
 	.string "Un attimo, PEEKO!$"
 
-Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford::
+Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
 	.string "Mhmm? Ma sei {PLAYER}{KUN}!\n"
 	.string "Hai salvato il mio amatissimo PEEKO!\l"
 	.string "Siamo in debito con te!\p"
@@ -17,18 +17,18 @@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford::
 	.string "Hai trovato l'uomo giusto!\n"
 	.string "Salpiamo per BLURUVIA?$"
 
-Route104_MrBrineysHouse_Text_SetSailForDewford::
+Route104_MrBrineysHouse_Text_SetSailForDewford:
 	.string "SIG. MARINO: BLURUVIA, aspettaci!\p"
 	.string "Su le ancore! PEEKO, mio prediletto, \n"
 	.string "stiamo per salpare!$"
 
-Route104_MrBrineysHouse_Text_DeclineDeliverySail::
+Route104_MrBrineysHouse_Text_DeclineDeliverySail:
 	.string "SIG. MARINO: Come dici?\n"
 	.string "Le consegne possono aspettare?\p"
 	.string "Allora vai e torna da me quando decidi\n"
 	.string "di salpare.$"
 
-Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford::
+Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford:
 	.string "SIG. MARINO: Ehi!\n"
 	.string "So esattamente cosa stavi per dire!\p"
 	.string "Hai una LETTERA da portare a BLURUVIA \n"
@@ -37,7 +37,7 @@ Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford::
 	.string "Io sono l'uomo giusto per questo!\p"
 	.string "Prima, partiremo per BLURUVIA.$"
 
-Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford::
+Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford:
 	.string "SIG. MARINO: Ehi!\n"
 	.string "So esattamente cosa stavi per dire!\p"
 	.string "Hai da consegnare un pacchetto\n"
@@ -46,12 +46,12 @@ Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford::
 	.string "Io sono l'uomo giusto per questo!\p"
 	.string "Prima, partiremo per BLURUVIA.$"
 
-Route104_MrBrineysHouse_Text_WhereAreWeBound::
+Route104_MrBrineysHouse_Text_WhereAreWeBound:
 	.string "SIG. MARINO: Ehi!\n"
 	.string "Per te, partirei in ogni momento!\p"
 	.string "Dimmi, allora, dove siamo diretti?$"
 
-Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail::
+Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail:
 	.string "SIG. MARINO: Come?\n"
 	.string "Beh, PEEKO ti deve la vita.\p"
 	.string "Allora vai e torna da me quando decidi\n"
@@ -63,5 +63,5 @@ Route104_MrBrineysHouse_Text_LandedInPetalburg:
 	.string "Allora vai e torna da me quando decidi\n"
 	.string "di salpare.$"
 
-Route104_MrBrineysHouse_Text_Peeko::
+Route104_MrBrineysHouse_Text_Peeko:
 	.string "PEEKO: Pee peekkooo!$"
