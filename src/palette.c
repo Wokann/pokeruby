@@ -35,8 +35,8 @@ struct PaletteStruct
     bool32 active:1;
     bool32 flag:1;
     u32 baseDestOffset:9;
-    u16 destOffset:10;
-    u16 srcIndex:7;
+    u32 destOffset:10;
+    u32 srcIndex:7;
     u8 countdown1;
     u8 countdown2;
 };

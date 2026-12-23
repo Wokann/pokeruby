@@ -46,7 +46,7 @@ struct TrainerCardData
     /*0x0E*/ bool8 badgeCount[NUM_BADGES];
     /*0x16*/ u8 filler_16[10];
     /*0x20*/ u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][0x10];
-    /*0x60*/ MainCallback *callback2;
+    /*0x60*/ MainCallback callback2;
     /*0x64*/ struct TrainerCard trainerCard;
     /*0x9C*/ u8 language;
 };
@@ -728,7 +728,7 @@ bool8 TrainerCard_FadeOut(struct Task *task)
 bool8 TrainerCard_WaitForFadeOutToFinishAndQuit(struct Task *task)
 {
     if (!gPaletteFade.active)
-        SetMainCallback2((MainCallback)sData->callback2);
+        SetMainCallback2(sData->callback2);
     return FALSE;
 }
 
