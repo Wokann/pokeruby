@@ -29,6 +29,7 @@ struct BagPocket
 };
 
 extern const struct Item gItems[];
+extern const struct BagPocket gBagPockets[POCKETS_COUNT];
 
 void CopyItemName(u16 itemId, u8 *dst);
 bool8 IsBagPocketNonEmpty(u8 pocket);

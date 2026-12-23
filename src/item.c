@@ -9,8 +9,6 @@
 #include "constants/hold_effects.h"
 #include "constants/characters.h"
 
-extern struct BagPocket gBagPockets[POCKETS_COUNT];
-
 #if GERMAN
 #include "data/text/german/item_descriptions.h"
 #elif ITALIAN
@@ -142,8 +140,7 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
     return TRUE;
 }
 
-// TODO: Match the const definition of gBagPockets in item_menu.c.
-// Adding const to the declaration above changes the code generated for AddBagItem.
+// Use pointer arithmetic for capacity so AGBCC reloads it after memcpy.
 bool8 AddBagItem(u16 itemId, u16 count)
 {
     u8 i;
@@ -155,14 +152,14 @@ bool8 AddBagItem(u16 itemId, u16 count)
         return FALSE;
     pocket = GetItemPocket(itemId) - 1;
     // Copy the bag pocket
-    memcpy(newItems, gBagPockets[pocket].itemSlots, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
+    memcpy(newItems, gBagPockets[pocket].itemSlots, (gBagPockets + pocket)->capacity * sizeof(struct ItemSlot));
     if (pocket != BERRIES_POCKET)
         slotCapacity = MAX_BAG_ITEM_CAPACITY;
     else
         slotCapacity = MAX_BERRY_CAPACITY;
 
     // Use any item slots that already contain this item
-    for (i = 0; i < gBagPockets[pocket].capacity; i++)
+    for (i = 0; i < (gBagPockets + pocket)->capacity; i++)
     {
         if (newItems[i].itemId == itemId)
         {
@@ -170,7 +167,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
             {
                 newItems[i].quantity += count;
                 // Copy pocket back into the bag.
-                memcpy(gBagPockets[pocket].itemSlots, newItems, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
+                memcpy(gBagPockets[pocket].itemSlots, newItems, (gBagPockets + pocket)->capacity * sizeof(struct ItemSlot));
                 return TRUE;
             }
             if (pocket == TMHM_POCKET || pocket == BERRIES_POCKET)
@@ -185,7 +182,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
     // Put any remaining items into new item slots.
     if (count > 0)
     {
-        for (i = 0; i < gBagPockets[pocket].capacity; i++)
+        for (i = 0; i < (gBagPockets + pocket)->capacity; i++)
         {
             if (newItems[i].itemId == ITEM_NONE)
             {
@@ -205,7 +202,7 @@ bool8 AddBagItem(u16 itemId, u16 count)
 
   copy_items:
     // Copy pocket back into the bag.
-    memcpy(gBagPockets[pocket].itemSlots, newItems, gBagPockets[pocket].capacity * sizeof(struct ItemSlot));
+    memcpy(gBagPockets[pocket].itemSlots, newItems, (gBagPockets + pocket)->capacity * sizeof(struct ItemSlot));
     return TRUE;
 }
 
