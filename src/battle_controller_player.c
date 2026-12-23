@@ -882,7 +882,7 @@ void Debug_HandleMoveTestInput(void)
         EndBounceEffect(gActiveBattler, BOUNCE_MON);
         gBattlerAttacker = gActiveBattler;
         if ((gMain.heldKeysRaw & B_BUTTON) && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
-            gBattlerTarget = gBattlerAttacker ^ BIT_FLANK;
+            gBattlerTarget = BATTLE_PARTNER(gBattlerAttacker);
         else if ((gMain.heldKeysRaw & A_BUTTON) && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
             gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
         else
@@ -896,7 +896,7 @@ void Debug_HandleMoveTestInput(void)
         EndBounceEffect(gActiveBattler, BOUNCE_MON);
         gBattlerTarget = gActiveBattler;
         if ((gMain.heldKeysRaw & B_BUTTON) && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
-            gBattlerAttacker = gBattlerTarget ^ BIT_FLANK;
+            gBattlerAttacker = BATTLE_PARTNER(gBattlerTarget);
         else if ((gMain.heldKeysRaw & A_BUTTON) && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
             gBattlerAttacker = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
         else

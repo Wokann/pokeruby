@@ -1403,7 +1403,7 @@ static void OpponentHandleChooseMove(void)
             {
                 if (gBattleMoves[move].target == MOVE_TARGET_SELECTED)
                 {
-                    targetBattler = GetBattlerAtPosition(GetBattlerPosition(gActiveBattler) ^ BIT_FLANK);
+                    targetBattler = GetBattlerAtPosition(BATTLE_PARTNER(GetBattlerPosition(gActiveBattler)));
                 }
                 else
                 {
