@@ -2045,13 +2045,13 @@ Common_EventScript_PlayerHandedOverTheItem::
 .endif
 .endif
 
-EventScript_SelectWithoutRegisteredItem:: @ 81A14AF
+EventScript_SelectWithoutRegisteredItem::
 	msgbox gText_SelectWithoutRegisteredItem, MSGBOX_SIGN
 	end
 
 	.include "data/scripts/field_poison.inc"
 
-Common_EventScript_NopReturn:: @ 81A14DC
+Common_EventScript_NopReturn::
 	return
 
 	.include "data/scripts/debug.inc"

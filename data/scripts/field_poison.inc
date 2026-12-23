@@ -1,4 +1,4 @@
-EventScript_FieldPoison:: @ 81A14B8
+EventScript_FieldPoison::
 	lockall
 	special TryFieldPoisonWhiteOut
 	goto_if_eq VAR_RESULT, FLDPSN_WHITEOUT, EventScript_FieldWhiteOut
