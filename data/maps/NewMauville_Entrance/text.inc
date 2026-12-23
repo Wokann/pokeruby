@@ -1,9 +1,10 @@
-NewMauville_Entrance_Text_DoorIsLocked:: @ 81982C0
+NewMauville_Entrance_Text_DoorIsLocked:
 	.string "The door is closed.$"
 
-NewMauville_Entrance_Text_UseBasementKey:: @ 81982D4
+NewMauville_Entrance_Text_UseBasementKey:
 	.string "Use the BASEMENT KEY?$"
 
-NewMauville_Entrance_Text_UsedBasementKey:: @ 81982EA
+NewMauville_Entrance_Text_UsedBasementKey:
 	.string "{PLAYER} used the BASEMENT KEY.\p"
 	.string "The door opened!$"
+

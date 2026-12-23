@@ -1,29 +1,29 @@
-NewMauville_Inside_MapScripts:: @ 815E55F
+NewMauville_Inside_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, NewMauville_Inside_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, NewMauville_Inside_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, NewMauville_Inside_OnLoad
 	.byte 0
 
-NewMauville_Inside_OnResume:: @ 815E56F
+NewMauville_Inside_OnResume:
 	call_if_eq VAR_TEMP_1, 1, NewMauville_Inside_EventScript_SetBarrierStateBlueButton
 	call_if_eq VAR_TEMP_2, 1, NewMauville_Inside_EventScript_SetBarrierStateGreenButton
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, NewMauville_Inside_EventScript_RemoveVoltorb
 	end
 
-NewMauville_Inside_EventScript_RemoveVoltorb:: @ 815E58F
+NewMauville_Inside_EventScript_RemoveVoltorb::
 	removeobject VAR_LAST_TALKED
 	return
 
-NewMauville_Inside_OnTransition:: @ 815E593
+NewMauville_Inside_OnTransition:
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	end
 
-NewMauville_Inside_OnLoad:: @ 815E59E
+NewMauville_Inside_OnLoad:
 	call_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
 	end
 
-NewMauville_Inside_EventScript_BlueButton:: @ 815E5AA
+NewMauville_Inside_EventScript_BlueButton::
 	lockall
 	setvar VAR_TEMP_1, 1
 	setvar VAR_TEMP_2, 0
@@ -33,7 +33,7 @@ NewMauville_Inside_EventScript_BlueButton:: @ 815E5AA
 	releaseall
 	end
 
-NewMauville_Inside_EventScript_GreenButton:: @ 815E5C2
+NewMauville_Inside_EventScript_GreenButton::
 	lockall
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 1
@@ -43,7 +43,7 @@ NewMauville_Inside_EventScript_GreenButton:: @ 815E5C2
 	releaseall
 	end
 
-NewMauville_Inside_EventScript_SetBarrierStateBlueButton:: @ 815E5DA
+NewMauville_Inside_EventScript_SetBarrierStateBlueButton::
 	setmetatile 23, 34, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
 	setmetatile 23, 35, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
 	setmetatile 23, 36, METATILE_BikeShop_Floor_Shadow_Top, FALSE
@@ -83,7 +83,7 @@ NewMauville_Inside_EventScript_SetBarrierStateBlueButton:: @ 815E5DA
 	setmetatile 18, 36, METATILE_BikeShop_Button_Green, FALSE
 	return
 
-NewMauville_Inside_EventScript_SetBarrierStateGreenButton:: @ 815E728
+NewMauville_Inside_EventScript_SetBarrierStateGreenButton::
 	setmetatile 23, 34, METATILE_BikeShop_Barrier_Blue_Top, TRUE
 	setmetatile 23, 35, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
 	setmetatile 23, 36, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
@@ -123,7 +123,7 @@ NewMauville_Inside_EventScript_SetBarrierStateGreenButton:: @ 815E728
 	setmetatile 30, 38, METATILE_BikeShop_Button_Blue, FALSE
 	return
 
-NewMauville_Inside_EventScript_RedButton:: @ 815E876
+NewMauville_Inside_EventScript_RedButton::
 	lockall
 	msgbox NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped, MSGBOX_DEFAULT
 	call NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
@@ -131,7 +131,7 @@ NewMauville_Inside_EventScript_RedButton:: @ 815E876
 	releaseall
 	end
 
-NewMauville_Inside_EventScript_SetGeneratorOffMetatiles:: @ 815E88B
+NewMauville_Inside_EventScript_SetGeneratorOffMetatiles::
 	setmetatile 33, 6, METATILE_BikeShop_Button_Pressed, FALSE
 	setmetatile 32, 2, METATILE_BikeShop_Generator_Off_Tile0, TRUE
 	setmetatile 33, 2, METATILE_BikeShop_Generator_Off_Tile1, TRUE
@@ -144,19 +144,19 @@ NewMauville_Inside_EventScript_SetGeneratorOffMetatiles:: @ 815E88B
 	special DrawWholeMapView
 	return
 
-NewMauville_Inside_EventScript_Generator:: @ 815E8E0
+NewMauville_Inside_EventScript_Generator::
 	lockall
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_GeneratorOff
 	msgbox NewMauville_Inside_Text_GeneratorRadiatingHeat, MSGBOX_DEFAULT
 	releaseall
 	end
 
-NewMauville_Inside_EventScript_GeneratorOff:: @ 815E8F6
+NewMauville_Inside_EventScript_GeneratorOff::
 	msgbox NewMauville_Inside_Text_GeneratorQuietedDown, MSGBOX_DEFAULT
 	releaseall
 	end
 
-NewMauville_Inside_EventScript_Voltorb1:: @ 815E900
+NewMauville_Inside_EventScript_Voltorb1::
 	lock
 	faceplayer
 	setwildbattle SPECIES_VOLTORB, 25, ITEM_NONE
@@ -171,7 +171,7 @@ NewMauville_Inside_EventScript_Voltorb1:: @ 815E900
 	release
 	end
 
-NewMauville_Inside_EventScript_Voltorb2:: @ 815E91E
+NewMauville_Inside_EventScript_Voltorb2::
 	lock
 	faceplayer
 	setwildbattle SPECIES_VOLTORB, 25, ITEM_NONE
@@ -186,7 +186,7 @@ NewMauville_Inside_EventScript_Voltorb2:: @ 815E91E
 	release
 	end
 
-NewMauville_Inside_EventScript_Voltorb3:: @ 815E93C
+NewMauville_Inside_EventScript_Voltorb3::
 	lock
 	faceplayer
 	setwildbattle SPECIES_VOLTORB, 25, ITEM_NONE

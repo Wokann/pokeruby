@@ -1,9 +1,9 @@
-NewMauville_Entrance_Text_DoorIsLocked:: @ 81982C0
+NewMauville_Entrance_Text_DoorIsLocked:
 	.string "Die Tür ist geschlossen.$"
 
-NewMauville_Entrance_Text_UseBasementKey:: @ 81982D4
+NewMauville_Entrance_Text_UseBasementKey:
 	.string "Den KELLERÖFFNER benutzen?$"
 
-NewMauville_Entrance_Text_UsedBasementKey:: @ 81982EA
+NewMauville_Entrance_Text_UsedBasementKey:
 	.string "{PLAYER} benutzt den KELLERÖFFNER.\p"
 	.string "Die Tür öffnet sich.$"

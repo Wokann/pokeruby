@@ -1,13 +1,13 @@
-NewMauville_Entrance_MapScripts:: @ 815E48A
+NewMauville_Entrance_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, NewMauville_Entrance_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, NewMauville_Entrance_OnTransition
 	.byte 0
 
-NewMauville_Entrance_OnLoad:: @ 815E495
+NewMauville_Entrance_OnLoad:
 	call_if_eq VAR_NEW_MAUVILLE_STATE, 0, NewMauville_Entrance_EventScript_CloseDoor
 	end
 
-NewMauville_Entrance_EventScript_CloseDoor:: @ 815E4A1
+NewMauville_Entrance_EventScript_CloseDoor::
 	setmetatile 3, 0, METATILE_Facility_NewMauvilleDoor_Closed_Tile0, TRUE
 	setmetatile 4, 0, METATILE_Facility_NewMauvilleDoor_Closed_Tile1, TRUE
 	setmetatile 5, 0, METATILE_Facility_NewMauvilleDoor_Closed_Tile2, TRUE
@@ -16,15 +16,15 @@ NewMauville_Entrance_EventScript_CloseDoor:: @ 815E4A1
 	setmetatile 5, 1, METATILE_Facility_NewMauvilleDoor_Closed_Tile5, TRUE
 	return
 
-NewMauville_Entrance_OnTransition:: @ 815E4D8
+NewMauville_Entrance_OnTransition:
 	setflag FLAG_LANDMARK_NEW_MAUVILLE
 	end
 
-NewMauville_Entrance_EventScript_Door:: @ 815E4DC
+NewMauville_Entrance_EventScript_Door::
 	lockall
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	msgbox NewMauville_Entrance_Text_DoorIsLocked, MSGBOX_DEFAULT
-	checkitem ITEM_BASEMENT_KEY, 1
+	checkitem ITEM_BASEMENT_KEY
 	goto_if_eq VAR_RESULT, FALSE, NewMauville_Entrance_EventScript_DontOpenDoor
 	msgbox NewMauville_Entrance_Text_UseBasementKey, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, NewMauville_Entrance_EventScript_DontOpenDoor
@@ -41,6 +41,6 @@ NewMauville_Entrance_EventScript_Door:: @ 815E4DC
 	releaseall
 	end
 
-NewMauville_Entrance_EventScript_DontOpenDoor:: @ 815E55D
+NewMauville_Entrance_EventScript_DontOpenDoor::
 	releaseall
 	end
