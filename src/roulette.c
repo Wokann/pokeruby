@@ -2152,7 +2152,9 @@ static bool8 IsHitInBetSelection(u8 gridSquare, u8 betSelection)
             return 3;
             break;
         case COL_WYNAUT ... COL_MAKUHITA:
-            if (hit == betSelection + ROW_ORANGE || hit == betSelection + ROW_GREEN || hit == betSelection + ROW_PURPLE)
+            if (hit == betSelection + ROW_ORANGE
+             || hit == betSelection + ROW_GREEN
+             || hit == betSelection + ROW_PURPLE)
                 return TRUE;
             break;
         case ROW_ORANGE:

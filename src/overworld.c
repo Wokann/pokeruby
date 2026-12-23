@@ -2647,7 +2647,7 @@ static void UNUSED DestroyLinkPlayerObject(u8 linkPlayerId)
     struct LinkPlayerObjectEvent *linkPlayerObjEvent = &gLinkPlayerObjectEvents[linkPlayerId];
     u8 objEventId = linkPlayerObjEvent->objEventId;
     struct ObjectEvent *objEvent = &gObjectEvents[objEventId];
-    if (objEvent->spriteId != MAX_SPRITES )
+    if (objEvent->spriteId != MAX_SPRITES)
         DestroySprite(&gSprites[objEvent->spriteId]);
     linkPlayerObjEvent->active = FALSE;
     objEvent->active = FALSE;

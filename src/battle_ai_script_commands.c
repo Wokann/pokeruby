@@ -1330,7 +1330,7 @@ static void Cmd_if_status_not_in_party(void)
     s32 i;
     u32 statusToCompareTo;
 
-    switch (gAIScriptPtr[1])
+    switch(gAIScriptPtr[1])
     {
     case AI_USER:
         party = partyPtr = gEnemyParty;
@@ -1545,7 +1545,7 @@ static void Cmd_if_doesnt_have_move(void)
     s32 i;
     const u16 *movePtr = (u16 *)(gAIScriptPtr + 2);
 
-    switch (gAIScriptPtr[1])
+    switch(gAIScriptPtr[1])
     {
     case AI_USER:
     case 3:

@@ -4093,7 +4093,7 @@ static void FillContestantWindowBgs(void)
 {
     u8 i;
 
-    for (i = 0; i < CONTESTANT_COUNT; i++)
+    for(i = 0; i < CONTESTANT_COUNT; i++)
     {
         DmaClear16(3, (void *)(VRAM + 0xC000 + (86 + i * 160) * 2), 16);
         DmaClear16(3, (void *)(VRAM + 0xC000 + (118 + i * 160) * 2), 16);
@@ -6148,7 +6148,7 @@ bool8 SaveContestWinner(u8 rank)
         gCurContestWinner.trainerId = gContestMons[i].otId;
         gCurContestWinner.species = gContestMons[i].species;
         StringCopy(gCurContestWinner.monName, gContestMons[i].nickname);
-        if (gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
+        if(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK)
             StringCopy(gCurContestWinner.trainerName, gLinkPlayers[i].name);
         else
             StringCopy(gCurContestWinner.trainerName, gContestMons[i].trainerName);

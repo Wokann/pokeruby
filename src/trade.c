@@ -1139,7 +1139,7 @@ static u8 GetNewCursorPosition(u8 oldPosition, u8 direction)
 {
     int i;
     u8 newPosition = 0;
-    for (i = 0; i < PARTY_SIZE; i ++)
+    for (i = 0; i < PARTY_SIZE; i++)
     {
         if (gTradeMenu->optionsActive[sCursorMoveDestinations[oldPosition][direction][i]] == TRUE)
         {
@@ -1646,7 +1646,7 @@ static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
     u16 moves[MAX_MON_MOVES];
     if (gTradeMenu->isEgg[whichParty][partyIdx] == FALSE)
     {
-        for (i = 0; i < MAX_MON_MOVES; i ++)
+        for (i = 0; i < MAX_MON_MOVES; i++)
         {
             if (whichParty == TRADE_PLAYER)
                 moves[i] = GetMonData(&gPlayerParty[partyIdx], MON_DATA_MOVE1 + i, NULL);
@@ -1655,7 +1655,7 @@ static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
         }
 
         StringCopy(str, sText_EmptyString);
-        for (i = 0; i < MAX_MON_MOVES; i ++)
+        for (i = 0; i < MAX_MON_MOVES; i++)
         {
             if (moves[i] != MOVE_NONE)
                 StringAppend(str, gMoveNames[moves[i]]);
@@ -2053,7 +2053,7 @@ static void ComputePartyHPBarLevels(u8 whichParty)
 static void SetTradePartyHPBarSprites(void)
 {
     int i, j;
-    for (i = 0; i < 2; i ++)
+    for (i = 0; i < 2; i++)
     {
         for (j = 0; j < gTradeMenu->partyCounts[i]; j ++)
         {

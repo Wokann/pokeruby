@@ -2428,7 +2428,7 @@ static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2
             sTVShowMixingCurSlot = GetPokeNewsSlotIfActive(*pokeNews[j], i);
             if (sTVShowMixingCurSlot != -1)
             {
-                for (k = 0; k < sTVShowNewsMixingNumPlayers-1; k++)
+                for (k = 0; k < sTVShowNewsMixingNumPlayers - 1; k++)
                 {
                     sCurTVShowSlot = GetFirstEmptyPokeNewsSlot(*pokeNews[(j + k + 1) % sTVShowNewsMixingNumPlayers]);
                     if (sCurTVShowSlot != -1)
@@ -2562,7 +2562,7 @@ static void DoTVShowBravoTrainerPokemonProfile(void)
 
     gSpecialVar_Result = FALSE;
     state = sTVShowState;
-    switch(state)
+    switch (state)
     {
     case 0:
         TVShowConvertInternationalString(gStringVar1, bravoTrainer->playerName, bravoTrainer->language);

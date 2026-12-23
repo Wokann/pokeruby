@@ -2326,7 +2326,7 @@ void DoesContestCategoryHaveMuseumPainting(void)
 {
     u16 contestWinner;
 
-    switch(gSpecialVar_ContestCategory)
+    switch (gSpecialVar_ContestCategory)
     {
     case CONTEST_CATEGORY_COOL:
         contestWinner = CONTEST_WINNER_MUSEUM_COOL - 1;
@@ -2579,7 +2579,7 @@ static void Task_ShowContestEntryMonPic(u8 taskId)
         sprite = &gSprites[task->data[2]];
         FreeSpritePaletteByTag(GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum));
 
-        if (sprite->oam.affineMode)
+        if(sprite->oam.affineMode)
             FreeOamMatrix(sprite->oam.matrixNum);
 
         DestroySprite(sprite);

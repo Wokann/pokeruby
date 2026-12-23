@@ -1738,16 +1738,18 @@ static bool8 DoHandshake(void)
     // 1. There are multiple players.
     // 2. The number of players agrees with the last attempt.
     // 3. Player no. 0 is identifying as the master.
-    if (gLink.playerCount > 1
-     && gLink.playerCount == sHandshakePlayerCount
-     && gLink.handshakeBuffer[0] == MASTER_HANDSHAKE)
+    if (gLink.playerCount > 1 && gLink.playerCount == sHandshakePlayerCount && gLink.handshakeBuffer[0] == MASTER_HANDSHAKE)
+    {
         return TRUE;
-
+    }
     if (gLink.playerCount > 1)
+    {
         gLink.handshakeCode = (minRecv & 3) + 1;
+    }
     else
+    {
         gLink.handshakeCode = 0;
-
+    }
     sHandshakePlayerCount = gLink.playerCount;
     return FALSE;
 }

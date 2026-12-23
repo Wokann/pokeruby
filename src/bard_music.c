@@ -294,7 +294,7 @@ s32 CalcWordSounds(struct BardSong *song, const struct BardSoundTemplate *soundT
     s32 j;
     s32 basePitchTableIndex;
 
-    for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i++)
+    for (i = 0; i < MAX_BARD_SOUNDS_PER_WORD; i ++)
     {
         song->sounds[i].songId = soundTemplates[i].songId;
         if (soundTemplates[i].songId != PHONEME_ID_NONE)

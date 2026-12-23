@@ -1117,7 +1117,7 @@ static void Mailbox_DrawMailboxMenu(u8 taskId)
 // Mailbox_ProcessInput
 static void Mailbox_ProcessInput(u8 taskId)
 {
-    if(!gPaletteFade.active)
+    if (!gPaletteFade.active)
     {
         if (JOY_REPEAT(DPAD_UP))
         {
@@ -1239,7 +1239,7 @@ static void Mailbox_DoMailRead(u8 taskId)
 
 static void Mailbox_FadeAndReadMail(u8 taskId)
 {
-    if(!gPaletteFade.active)
+    if (!gPaletteFade.active)
     {
         ReadMail(&gSaveBlock1.mail[eMailboxInfo.itemsAbove + PARTY_SIZE + eMailboxInfo.cursorPos], Mailbox_ReturnToFieldFromReadMail, TRUE);
         DestroyTask(taskId);
@@ -1327,7 +1327,7 @@ static void Mailbox_Give(u8 taskId)
 
 static void Mailbox_DoGiveMailPokeMenu(u8 taskId) // Mailbox_DoGiveMailPokeMenu
 {
-    if(!gPaletteFade.active)
+    if (!gPaletteFade.active)
     {
         SetMainCallback2(CB2_ShowPartyMenuForItemUse);
         gPokemonItemUseType = ITEM_USE_GIVE_MAIL;
