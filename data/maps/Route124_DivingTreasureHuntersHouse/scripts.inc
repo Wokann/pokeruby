@@ -1,12 +1,12 @@
-Route124_DivingTreasureHuntersHouse_MapScripts:: @ 8163DFA
+Route124_DivingTreasureHuntersHouse_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route124_DivingTreasureHuntersHouse_OnTransition
 	.byte 0
 
-Route124_DivingTreasureHuntersHouse_OnTransition:: @ 8163E00
+Route124_DivingTreasureHuntersHouse_OnTransition:
 	setflag FLAG_LANDMARK_HUNTERS_HOUSE
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_TreasureHunter:: @ 8163E04
+Route124_DivingTreasureHuntersHouse_EventScript_TreasureHunter::
 	lock
 	faceplayer
 	goto_if_set FLAG_MET_DIVING_TREASURE_HUNTER, Route124_DivingTreasureHuntersHouse_EventScript_SkipGreeting
@@ -15,63 +15,63 @@ Route124_DivingTreasureHuntersHouse_EventScript_TreasureHunter:: @ 8163E04
 	goto Route124_DivingTreasureHuntersHouse_EventScript_CheckPlayerHasShard
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_SkipGreeting:: @ 8163E20
+Route124_DivingTreasureHuntersHouse_EventScript_SkipGreeting::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards, MSGBOX_DEFAULT
 	goto Route124_DivingTreasureHuntersHouse_EventScript_CheckPlayerHasShard
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_CheckPlayerHasShard:: @ 8163E2E
+Route124_DivingTreasureHuntersHouse_EventScript_CheckPlayerHasShard::
 	call Route124_DivingTreasureHuntersHouse_EventScript_GetPlayersShards
 	goto_if_eq VAR_TEMP_1, 0, Route124_DivingTreasureHuntersHouse_EventScript_NoShards
 	goto Route124_DivingTreasureHuntersHouse_EventScript_HasShard
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_GetPlayersShards:: @ 8163E44
+Route124_DivingTreasureHuntersHouse_EventScript_GetPlayersShards::
 	setvar VAR_TEMP_1, 0
-	checkitem ITEM_RED_SHARD, 1
+	checkitem ITEM_RED_SHARD
 	call_if_eq VAR_RESULT, TRUE, Route124_DivingTreasureHuntersHouse_EventScript_HasRedShard
-	checkitem ITEM_YELLOW_SHARD, 1
+	checkitem ITEM_YELLOW_SHARD
 	call_if_eq VAR_RESULT, TRUE, Route124_DivingTreasureHuntersHouse_EventScript_HasYellowShard
-	checkitem ITEM_BLUE_SHARD, 1
+	checkitem ITEM_BLUE_SHARD
 	call_if_eq VAR_RESULT, TRUE, Route124_DivingTreasureHuntersHouse_EventScript_HasBlueShard
-	checkitem ITEM_GREEN_SHARD, 1
+	checkitem ITEM_GREEN_SHARD
 	call_if_eq VAR_RESULT, TRUE, Route124_DivingTreasureHuntersHouse_EventScript_HasGreenShard
 	return
 
-Route124_DivingTreasureHuntersHouse_EventScript_HasRedShard:: @ 8163E8A
+Route124_DivingTreasureHuntersHouse_EventScript_HasRedShard::
 	addvar VAR_TEMP_1, 1
 	return
 
-Route124_DivingTreasureHuntersHouse_EventScript_HasYellowShard:: @ 8163E90
+Route124_DivingTreasureHuntersHouse_EventScript_HasYellowShard::
 	addvar VAR_TEMP_1, 2
 	return
 
-Route124_DivingTreasureHuntersHouse_EventScript_HasBlueShard:: @ 8163E96
+Route124_DivingTreasureHuntersHouse_EventScript_HasBlueShard::
 	addvar VAR_TEMP_1, 4
 	return
 
-Route124_DivingTreasureHuntersHouse_EventScript_HasGreenShard:: @ 8163E9C
+Route124_DivingTreasureHuntersHouse_EventScript_HasGreenShard::
 	addvar VAR_TEMP_1, 8
 	return
 
-Route124_DivingTreasureHuntersHouse_EventScript_HasShard:: @ 8163EA2
+Route124_DivingTreasureHuntersHouse_EventScript_HasShard::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou, MSGBOX_DEFAULT
 	goto Route124_DivingTreasureHuntersHouse_EventScript_ShowTradeOptions
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShowTradeOptions:: @ 8163EB0
+Route124_DivingTreasureHuntersHouse_EventScript_ShowTradeOptions::
 	message Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade
 	waitmessage
 	switch VAR_TEMP_1
-	case 1, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsR
-	case 2, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsY
-	case 3, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRY
-	case 4, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsB
-	case 5, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRB
-	case 6, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYB
-	case 7, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYB
-	case 8, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsG
-	case 9, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRG
+	case 1,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsR
+	case 2,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsY
+	case 3,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRY
+	case 4,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsB
+	case 5,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRB
+	case 6,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYB
+	case 7,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYB
+	case 8,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsG
+	case 9,  Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRG
 	case 10, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYG
 	case 11, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYG
 	case 12, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsBG
@@ -80,7 +80,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShowTradeOptions:: @ 8163EB0
 	case 15, Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYBG
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsR:: @ 8163F61
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsR::
 	multichoice 0, 0, MULTI_SHARDS_R, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -88,7 +88,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsR:: @ 8163F61
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsY:: @ 8163F87
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsY::
 	multichoice 0, 0, MULTI_SHARDS_Y, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeYellowShard
@@ -96,7 +96,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsY:: @ 8163F87
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRY:: @ 8163FAD
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRY::
 	multichoice 0, 0, MULTI_SHARDS_RY, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -105,7 +105,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRY:: @ 8163FAD
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsB:: @ 8163FDE
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsB::
 	multichoice 0, 0, MULTI_SHARDS_B, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeBlueShard
@@ -113,7 +113,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsB:: @ 8163FDE
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRB:: @ 8164004
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRB::
 	multichoice 0, 0, MULTI_SHARDS_RB, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -122,7 +122,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRB:: @ 8164004
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYB:: @ 8164035
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYB::
 	multichoice 0, 0, MULTI_SHARDS_YB, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeYellowShard
@@ -131,7 +131,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYB:: @ 8164035
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYB:: @ 8164066
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYB::
 	multichoice 0, 0, MULTI_SHARDS_RYB, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -141,7 +141,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYB:: @ 8164066
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsG:: @ 81640A2
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsG::
 	multichoice 0, 0, MULTI_SHARDS_G, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeGreenShard
@@ -149,7 +149,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsG:: @ 81640A2
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRG:: @ 81640C8
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRG::
 	multichoice 0, 0, MULTI_SHARDS_RG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -158,7 +158,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRG:: @ 81640C8
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYG:: @ 81640F9
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYG::
 	multichoice 0, 0, MULTI_SHARDS_YG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeYellowShard
@@ -167,7 +167,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYG:: @ 81640F9
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYG:: @ 816412A
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYG::
 	multichoice 0, 0, MULTI_SHARDS_RYG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -177,7 +177,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYG:: @ 816412A
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsBG:: @ 8164166
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsBG::
 	multichoice 0, 0, MULTI_SHARDS_BG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeBlueShard
@@ -186,7 +186,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsBG:: @ 8164166
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRBG:: @ 8164197
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRBG::
 	multichoice 0, 0, MULTI_SHARDS_RBG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -196,7 +196,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRBG:: @ 8164197
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYBG:: @ 81641D3
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYBG::
 	multichoice 0, 0, MULTI_SHARDS_YBG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeYellowShard
@@ -206,7 +206,7 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsYBG:: @ 81641D3
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYBG:: @ 816420F
+Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYBG::
 	multichoice 0, 0, MULTI_SHARDS_RYBG, FALSE
 	switch VAR_RESULT
 	case 0, Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard
@@ -217,39 +217,39 @@ Route124_DivingTreasureHuntersHouse_EventScript_ShardOptionsRYBG:: @ 816420F
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard:: @ 8164256
+Route124_DivingTreasureHuntersHouse_EventScript_TradeRedShard::
 	setvar VAR_0x8008, ITEM_RED_SHARD
 	setvar VAR_0x8009, ITEM_FIRE_STONE
 	goto Route124_DivingTreasureHuntersHouse_EventScript_TryTradeShard
 
-Route124_DivingTreasureHuntersHouse_EventScript_TradeYellowShard:: @ 8164265
+Route124_DivingTreasureHuntersHouse_EventScript_TradeYellowShard::
 	setvar VAR_0x8008, ITEM_YELLOW_SHARD
 	setvar VAR_0x8009, ITEM_THUNDER_STONE
 	goto Route124_DivingTreasureHuntersHouse_EventScript_TryTradeShard
 
-Route124_DivingTreasureHuntersHouse_EventScript_TradeBlueShard:: @ 8164274
+Route124_DivingTreasureHuntersHouse_EventScript_TradeBlueShard::
 	setvar VAR_0x8008, ITEM_BLUE_SHARD
 	setvar VAR_0x8009, ITEM_WATER_STONE
 	goto Route124_DivingTreasureHuntersHouse_EventScript_TryTradeShard
 
-Route124_DivingTreasureHuntersHouse_EventScript_TradeGreenShard:: @ 8164283
+Route124_DivingTreasureHuntersHouse_EventScript_TradeGreenShard::
 	setvar VAR_0x8008, ITEM_GREEN_SHARD
 	setvar VAR_0x8009, ITEM_LEAF_STONE
 	goto Route124_DivingTreasureHuntersHouse_EventScript_TryTradeShard
 
-Route124_DivingTreasureHuntersHouse_EventScript_TryTradeShard:: @ 8164292
+Route124_DivingTreasureHuntersHouse_EventScript_TryTradeShard::
 	bufferitemname STR_VAR_1, VAR_0x8008
 	bufferitemname STR_VAR_2, VAR_0x8009
 	msgbox Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
-	checkitemspace VAR_0x8009, 1
+	checkitemspace VAR_0x8009
 	goto_if_eq VAR_RESULT, TRUE, Route124_DivingTreasureHuntersHouse_EventScript_TradeShard
 	checkitem VAR_0x8008, 2
 	goto_if_eq VAR_RESULT, FALSE, Route124_DivingTreasureHuntersHouse_EventScript_TradeShard
 	goto Route124_DivingTreasureHuntersHouse_EventScript_BagFull
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_TradeShard:: @ 81642D3
+Route124_DivingTreasureHuntersHouse_EventScript_TradeShard::
 	removeitem VAR_0x8008
 	giveitem VAR_0x8009
 	msgbox Route124_DivingTreasureHuntersHouse_Text_ItsADeal, MSGBOX_DEFAULT
@@ -260,25 +260,25 @@ Route124_DivingTreasureHuntersHouse_EventScript_TradeShard:: @ 81642D3
 	goto Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_BagFull:: @ 8164315
+Route124_DivingTreasureHuntersHouse_EventScript_BagFull::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_BagFull, MSGBOX_DEFAULT
 	release
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade:: @ 816431F
+Route124_DivingTreasureHuntersHouse_EventScript_DeclineTrade::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind, MSGBOX_DEFAULT
 	release
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_NoShards:: @ 8164329
+Route124_DivingTreasureHuntersHouse_EventScript_NoShards::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards, MSGBOX_DEFAULT
 	release
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_EndTrade:: @ 8164333
+Route124_DivingTreasureHuntersHouse_EventScript_EndTrade::
 	release
 	end
 
-Route124_DivingTreasureHuntersHouse_EventScript_ShardTradeBoard:: @ 8164335
+Route124_DivingTreasureHuntersHouse_EventScript_ShardTradeBoard::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard, MSGBOX_SIGN
 	end

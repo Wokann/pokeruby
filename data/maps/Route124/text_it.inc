@@ -1,2 +1,2 @@
-Route124_Text_HuntersHouse::
+Route124_Text_HuntersHouse:
 	.string "CASA del CERCATESORI$"

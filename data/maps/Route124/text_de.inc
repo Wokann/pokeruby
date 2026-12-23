@@ -1,2 +1,2 @@
-Route124_Text_HuntersHouse:: @ 8171ED1
+Route124_Text_HuntersHouse:
 	.string "HAUS DES SCHATZTAUCHERS$"
