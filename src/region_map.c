@@ -1336,12 +1336,21 @@ void TrySetPlayerIconBlink(void)
 u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 {
     if (regionMapId == MAPSEC_SECRET_BASE)
+    {
         return GetSecretBaseMapName(dest);
-    if (regionMapId < MAPSEC_NONE)
+    }
+    else if (regionMapId < MAPSEC_NONE)
+    {
         return StringCopy(dest, gRegionMapEntries[regionMapId].name);
-    if (padLength == 0)
-        padLength = 18;
-    return StringFill(dest, CHAR_SPACE, padLength);
+    }
+    else
+    {
+        if (padLength == 0)
+        {
+            padLength = 18;
+        }
+        return StringFill(dest, CHAR_SPACE, padLength);
+    }
 }
 
 u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
