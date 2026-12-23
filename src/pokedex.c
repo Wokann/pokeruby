@@ -2985,7 +2985,7 @@ static void Task_LoadInfoScreen(u8 taskId)
         else
         {
             Menu_PrintText(sExpandedPlaceholder_PokedexDescription, 2, 13);
-            LoadPalette(gPlttBufferUnfaded + 1, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(16 - 1));
+            LoadPalette(&gPlttBufferUnfaded[BG_PLTT_ID(0) + 1], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(16 - 1));
         }
         gMain.state++;
         break;

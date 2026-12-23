@@ -1392,11 +1392,11 @@ static void Task_Scene3_LoadBattleStreaks(u8 taskId)
         ((u16 *)(VRAM + 0x3900))[i] = 0xF000;
     for (i = 0; i < 0x80; i++)
         ((u16 *)(VRAM + 0x3C00))[i] = 0xF002;
-    gPlttBufferUnfaded[0xF0] = RGB_WHITE;
-    gPlttBufferFaded[0xF0] = RGB_WHITE;
+    gPlttBufferUnfaded[BG_PLTT_ID(15)] = RGB_WHITE;
+    gPlttBufferFaded[BG_PLTT_ID(15)] = RGB_WHITE;
     SetIntroBattleBackgroundColor(1);
-    gPlttBufferUnfaded[0xF2] = RGB_BLACK;
-    gPlttBufferFaded[0xF2] = RGB_BLACK;
+    gPlttBufferUnfaded[BG_PLTT_ID(15) + 2] = RGB_BLACK;
+    gPlttBufferFaded[BG_PLTT_ID(15) + 2] = RGB_BLACK;
     LZ77UnCompVram(sIntroStreaks_Gfx, BG_CHAR_ADDR(1));
     LZ77UnCompVram(sIntroStreaks_Tilemap, BG_SCREEN_ADDR(14));
     LoadPalette(sIntroStreaks_Pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
