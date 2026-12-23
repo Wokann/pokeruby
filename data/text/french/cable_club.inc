@@ -67,6 +67,7 @@ gText_AwaitingLinkup::
 	.string "Connexion en cours...\n"
 	.string "Bouton B: Annuler$"
 
+@ Unused
 CableClub_Text_OkayToSaveProgress::
 	.string "Votre partie doit être sauvegardée\n"
 	.string "avant la connexion. Sauvegarder?$"

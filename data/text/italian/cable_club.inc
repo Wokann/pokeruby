@@ -70,6 +70,7 @@ gText_AwaitingLinkup::
 	.string "In attesa di collegamento...\n"
 	.string "... ... Pulsante B: Annulla$"
 
+@ Unused
 CableClub_Text_OkayToSaveProgress::
 	.string "Prima del collegamento, devi salvare\n"
 	.string "i progressi di gioco. Vuoi salvare?$"

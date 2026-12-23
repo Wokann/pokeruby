@@ -1,4 +1,4 @@
-CableClub_OnWarp: @ 81A3D03
+CableClub_OnWarp:
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_TurnAttendant
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_TurnAttendant
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_TurnAttendant
@@ -6,11 +6,11 @@ CableClub_OnWarp: @ 81A3D03
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, CableClub_EventScript_TurnAttendant
 	.2byte 0
 
-CableClub_EventScript_TurnAttendant:: @ 81A3D2D
+CableClub_EventScript_TurnAttendant::
 	turnobject VAR_0x8007, DIR_EAST
 	end
 
-CableClub_OnLoad: @ 81A3D32
+CableClub_OnLoad:
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_OnLoadFromColosseum
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_OnLoadFromColosseum
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_OnLoadFromColosseum
@@ -18,19 +18,19 @@ CableClub_OnLoad: @ 81A3D32
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, CableClub_EventScript_OnLoadFromRecordCorner
 	end
 
-CableClub_EventScript_OnLoadFromColosseum:: @ 81A3D6A
+CableClub_EventScript_OnLoadFromColosseum::
 	setmetatile 5, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
-CableClub_EventScript_OnLoadFromTradeCenter:: @ 81A3D74
+CableClub_EventScript_OnLoadFromTradeCenter::
 	setmetatile 8, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
-CableClub_EventScript_OnLoadFromRecordCorner:: @ 81A3D7E
+CableClub_EventScript_OnLoadFromRecordCorner::
 	setmetatile 11, 3, METATILE_PokemonCenter_Floor_Plain_Alt, FALSE
 	end
 
-CableClub_OnFrame: @ 81A3D88
+CableClub_OnFrame:
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_ExitLinkRoom
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_ExitLinkRoom
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_ExitLinkRoom
@@ -38,17 +38,17 @@ CableClub_OnFrame: @ 81A3D88
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_RECORD_CORNER, CableClub_EventScript_ExitRecordCorner
 	.2byte 0
 
-CableClub_EventScript_PlayerExitRecordCorner:: @ 81A3DB2
+CableClub_EventScript_PlayerExitRecordCorner::
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
 	applywaitmovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
 	goto_if_eq VAR_0x8007, LOCALID_NONE, CableClub_EventScript_ExitRecordCornerRet
 	applywaitmovement VAR_0x8007, Movement_AttendantFaceDown
 
-CableClub_EventScript_ExitRecordCornerRet:: @ 81A3DD9
+CableClub_EventScript_ExitRecordCornerRet::
 	return
 
-CableClub_EventScript_CloseLinkAndExitLinkRoom:: @ 81A3DDA
+CableClub_EventScript_CloseLinkAndExitLinkRoom::
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
 	goto_if_eq VAR_0x8007, LOCALID_NONE, CableClub_EventScript_PlayerExitLinkRoom
@@ -57,11 +57,11 @@ CableClub_EventScript_CloseLinkAndExitLinkRoom:: @ 81A3DDA
 	applywaitmovement VAR_0x8007, Movement_AttendantFaceDown
 	return
 
-CableClub_EventScript_PlayerExitLinkRoom:: @ 81A3E0C
+CableClub_EventScript_PlayerExitLinkRoom::
 	applywaitmovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
 	return
 
-CableClub_EventScript_ExitTradeCenter:: @ 81A3E17
+CableClub_EventScript_ExitTradeCenter::
 	lockall
 	call CableClub_EventScript_PlayerExitTradeCenter
 	setmetatile 8, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
@@ -70,7 +70,7 @@ CableClub_EventScript_ExitTradeCenter:: @ 81A3E17
 	releaseall
 	end
 
-CableClub_EventScript_PlayerExitTradeCenter:: @ 81A3E30
+CableClub_EventScript_PlayerExitTradeCenter::
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
 	goto_if_eq VAR_0x8007, LOCALID_NONE, CableClub_EventScript_PlayerExitLinkRoom
@@ -85,13 +85,13 @@ CableClub_EventScript_PlayerExitTradeCenter:: @ 81A3E30
 	applywaitmovement VAR_0x8007, Movement_AttendantFaceDown
 	return
 
-CableClub_EventScript_ExitRecordCorner:: @ 81A3E7B
+CableClub_EventScript_ExitRecordCorner::
 	call CableClub_EventScript_PlayerExitRecordCorner
 	setmetatile 11, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
 	special DrawWholeMapView
 	end
 
-CableClub_EventScript_ExitLinkRoom:: @ 81A3E8D
+CableClub_EventScript_ExitLinkRoom::
 	lockall
 	call CableClub_EventScript_CloseLinkAndExitLinkRoom
 	setmetatile 5, 3, METATILE_PokemonCenter_CounterBarrier, TRUE
@@ -100,7 +100,7 @@ CableClub_EventScript_ExitLinkRoom:: @ 81A3E8D
 	releaseall
 	end
 
-CableClub_EventScript_Colosseum:: @ 81A3EA6
+CableClub_EventScript_Colosseum::
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_ColosseumAdjustments
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	lock
@@ -108,7 +108,7 @@ CableClub_EventScript_Colosseum:: @ 81A3EA6
 	message CableClub_Text_WelcomeColosseum
 	waitmessage
 
-CableClub_EventScript_ColosseumSelect:: @ 81A3EBC
+CableClub_EventScript_ColosseumSelect::
 	multichoice 17, 6, MULTI_YESNOINFO, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_TryEnterColosseum
@@ -116,7 +116,7 @@ CableClub_EventScript_ColosseumSelect:: @ 81A3EBC
 	case 2, CableClub_EventScript_BattleModeInfo
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
 
-CableClub_EventScript_TryEnterColosseum:: @ 81A3EF2
+CableClub_EventScript_TryEnterColosseum::
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	call CableClub_EventScript_SelectBattleMode
@@ -131,7 +131,7 @@ CableClub_EventScript_TryEnterColosseum:: @ 81A3EF2
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_AbortLink
 	goto_if_eq VAR_RESULT, LINKUP_CONNECTION_ERROR, CableClub_EventScript_AbortLinkConnectionError
 
-CableClub_EventScript_EnterColosseum:: @ 81A3F5E
+CableClub_EventScript_EnterColosseum::
 	special HealPlayerParty
 	special SavePlayerParty
 	special LoadPlayerBag
@@ -157,13 +157,13 @@ CableClub_EventScript_EnterColosseum:: @ 81A3F5E
 	special DoCableClubWarp
 	end
 
-CableClub_EventScript_WarpTo4PColosseum:: @ 81A3FCD
+CableClub_EventScript_WarpTo4PColosseum::
 	special SetCableClubWarp
 	warp MAP_BATTLE_COLOSSEUM_4P, WARP_ID_NONE, 5, 8
 	special DoCableClubWarp
 	end
 
-CableClub_EventScript_BattleModeInfo:: @ 81A3FDD
+CableClub_EventScript_BattleModeInfo::
 	message CableClub_Text_ExplainBattleModes
 	waitmessage
 	waitbuttonpress
@@ -171,7 +171,7 @@ CableClub_EventScript_BattleModeInfo:: @ 81A3FDD
 	waitmessage
 	goto CableClub_EventScript_ColosseumSelect
 
-CableClub_EventScript_SelectBattleMode:: @ 81A3FEF
+CableClub_EventScript_SelectBattleMode::
 	message CableClub_Text_PlayWhichBattleMode
 	waitmessage
 	multichoice 0, 0, MULTI_BATTLE_MODE, FALSE
@@ -182,67 +182,67 @@ CableClub_EventScript_SelectBattleMode:: @ 81A3FEF
 	case 3, CableClub_EventScript_CancelBattleMode
 	case MULTI_B_PRESSED, CableClub_EventScript_CancelBattleMode
 
-CableClub_EventScript_CancelBattleMode:: @ 81A4036
+CableClub_EventScript_CancelBattleMode::
 	setvar VAR_0x8004, 0
 	return
 
-CableClub_EventScript_MultiBattleMode:: @ 81A403C
+CableClub_EventScript_MultiBattleMode::
 	setvar VAR_0x8004, USING_MULTI_BATTLE
 	return
 
-CableClub_EventScript_DoubleBattleMode:: @ 81A4042
+CableClub_EventScript_DoubleBattleMode::
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, CableClub_EventScript_NeedTwoMonsForDoubleBattle
 	setvar VAR_0x8004, USING_DOUBLE_BATTLE
 	return
 
-CableClub_EventScript_NeedTwoMonsForDoubleBattle:: @ 81A4056
+CableClub_EventScript_NeedTwoMonsForDoubleBattle::
 	message CableClub_Text_NeedTwoMonsForDoubleBattle
 	waitmessage
 	waitbuttonpress
 	goto CableClub_EventScript_SelectBattleMode
 
-CableClub_EventScript_SingleBattleMode:: @ 81A4062
+CableClub_EventScript_SingleBattleMode::
 	setvar VAR_0x8004, USING_SINGLE_BATTLE
 	return
 
-CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers:: @ 81A4068
+CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers::
 	switch VAR_0x8004
 	case USING_SINGLE_BATTLE, CableClub_EventScript_AbortLinkWrongNumberForSingleBattle
 	case USING_DOUBLE_BATTLE, CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle
-	case USING_MULTI_BATTLE, CableClub_EventScript_AbortLinkNeedFourPlayers
+	case USING_MULTI_BATTLE,  CableClub_EventScript_AbortLinkNeedFourPlayers
 	goto CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants
 
-CableClub_EventScript_AbortLinkNeedFourPlayers:: @ 81A4093
+CableClub_EventScript_AbortLinkNeedFourPlayers::
 	special CloseLink
 	message CableClub_Text_NeedFourPlayers
 	waitmessage
 	waitbuttonpress
 	goto CableClub_EventScript_ConfirmNumberAndRestart
 
-CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle:: @ 81A40A2
+CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle::
 	special CloseLink
 	message CableClub_Text_CantDoubleBattleWithXPlayers
 	waitmessage
 	waitbuttonpress
 	goto CableClub_EventScript_ConfirmNumberAndRestart
 
-CableClub_EventScript_AbortLinkWrongNumberForSingleBattle:: @ 81A40B1
+CableClub_EventScript_AbortLinkWrongNumberForSingleBattle::
 	special CloseLink
 	message CableClub_Text_CantSingleBattleWithXPlayers
 	waitmessage
 	waitbuttonpress
 	goto CableClub_EventScript_ConfirmNumberAndRestart
 
-CableClub_EventScript_ConfirmNumberAndRestart:: @ 81A40C0
-	special CloseLink
+CableClub_EventScript_ConfirmNumberAndRestart::
+	special CloseLink  @ Redundant
 	message CableClub_Text_PleaseConfirmNumberAndRestart
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
-CableClub_EventScript_TradeCenter:: @ 81A40CC
+CableClub_EventScript_TradeCenter::
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_TradeCenterInspections
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	lock
@@ -251,7 +251,7 @@ CableClub_EventScript_TradeCenter:: @ 81A40CC
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortLink
 	goto_if_eq VAR_RESULT, YES, CableClub_EventScript_TryEnterTradeCenter
 
-CableClub_EventScript_TryEnterTradeCenter:: @ 81A40FA
+CableClub_EventScript_TryEnterTradeCenter::
 	call CableClub_EventScript_CheckPartyTradeRequirements
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	call Common_EventScript_SaveGame
@@ -266,7 +266,7 @@ CableClub_EventScript_TryEnterTradeCenter:: @ 81A40FA
 	goto_if_eq VAR_RESULT, LINKUP_FAILED, CableClub_EventScript_AbortLink
 	goto_if_eq VAR_RESULT, LINKUP_CONNECTION_ERROR, CableClub_EventScript_AbortLinkConnectionError
 
-CableClub_EventScript_EnterTradeCenter:: @ 81A4166
+CableClub_EventScript_EnterTradeCenter::
 	setvar VAR_0x8004, USING_TRADE_CENTER
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
@@ -286,7 +286,7 @@ CableClub_EventScript_EnterTradeCenter:: @ 81A4166
 	release
 	goto CableClub_EventScript_CableClubWarp
 
-CableClub_EventScript_CheckPartyTradeRequirements:: @ 81A41BB
+CableClub_EventScript_CheckPartyTradeRequirements::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_lt VAR_RESULT, 2, CableClub_EventScript_NeedTwoMonsToTrade
 	specialvar VAR_RESULT, DoesPartyHaveEnigmaBerry
@@ -294,21 +294,21 @@ CableClub_EventScript_CheckPartyTradeRequirements:: @ 81A41BB
 	setvar VAR_RESULT, TRUE
 	return
 
-CableClub_EventScript_NeedTwoMonsToTrade:: @ 81A41E1
+CableClub_EventScript_NeedTwoMonsToTrade::
 	message CableClub_Text_NeedTwoMonsToTrade
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, FALSE
 	return
 
-CableClub_EventScript_CantTradeEnigmaBerry:: @ 81A41EE
+CableClub_EventScript_CantTradeEnigmaBerry::
 	message CableClub_Text_CantTradeEnigmaBerry
 	waitmessage
 	waitbuttonpress
 	setvar VAR_RESULT, FALSE
 	return
 
-CableClub_EventScript_RecordCorner:: @ 81A41FB
+CableClub_EventScript_RecordCorner::
 	goto_if_unset FLAG_VISITED_MAUVILLE_CITY, CableClub_EventScript_RecordCornerPreparation
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	lock
@@ -317,7 +317,7 @@ CableClub_EventScript_RecordCorner:: @ 81A41FB
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortLink
 	goto_if_eq VAR_RESULT, YES, CableClub_EventScript_TryEnterRecordCorner
 
-CableClub_EventScript_TryEnterRecordCorner:: @ 81A4229
+CableClub_EventScript_TryEnterRecordCorner::
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink
 	message gText_PleaseWaitForLink
@@ -332,7 +332,7 @@ CableClub_EventScript_TryEnterRecordCorner:: @ 81A4229
 	goto_if_eq VAR_RESULT, LINKUP_CONNECTION_ERROR, CableClub_EventScript_AbortLinkConnectionError
 	goto_if_eq VAR_RESULT, LINKUP_FOREIGN_GAME, CableClub_EventScript_AbortLinkForeignGame
 
-CableClub_EventScript_EnterRecordCorner:: @ 81A4294
+CableClub_EventScript_EnterRecordCorner::
 	setvar VAR_0x8004, USING_RECORD_CORNER
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
 	messageautoscroll CableClub_Text_PleaseEnter
@@ -352,7 +352,7 @@ CableClub_EventScript_EnterRecordCorner:: @ 81A4294
 	release
 	goto CableClub_EventScript_CableClubWarp
 
-CableClub_EventScript_AbortLinkForeignGame:: @ 81A42E9
+CableClub_EventScript_AbortLinkForeignGame::
 	special CloseLink
 	message CableClub_Text_CantMixWithJapaneseGame
 	waitmessage
@@ -360,7 +360,7 @@ CableClub_EventScript_AbortLinkForeignGame:: @ 81A42E9
 	release
 	end
 
-CableClub_EventScript_AbortLinkConnectionError:: @ 81A42F5
+CableClub_EventScript_AbortLinkConnectionError::
 	special CloseLink
 	message Text_LinkErrorPleaseReset
 	waitmessage
@@ -368,7 +368,7 @@ CableClub_EventScript_AbortLinkConnectionError:: @ 81A42F5
 	release
 	end
 
-CableClub_EventScript_AbortLinkSomeoneNotReady:: @ 81A4301
+CableClub_EventScript_AbortLinkSomeoneNotReady::
 	special CloseLink
 	message Text_SomeoneIsNotReadyToLink
 	waitmessage
@@ -376,7 +376,7 @@ CableClub_EventScript_AbortLinkSomeoneNotReady:: @ 81A4301
 	release
 	end
 
-CableClub_EventScript_AbortLinkDifferentSelections:: @ 81A430D
+CableClub_EventScript_AbortLinkDifferentSelections::
 	special CloseLink
 	message Text_PlayersMadeDifferentSelections
 	waitmessage
@@ -384,7 +384,7 @@ CableClub_EventScript_AbortLinkDifferentSelections:: @ 81A430D
 	release
 	end
 
-CableClub_EventScript_AbortLink:: @ 81A4319
+CableClub_EventScript_AbortLink::
 	special CloseLink
 	message CableClub_Text_PleaseVisitAgain
 	waitmessage
@@ -392,12 +392,12 @@ CableClub_EventScript_AbortLink:: @ 81A4319
 	release
 	end
 
-CableClub_EventScript_CableClubWarp:: @ 81A4325
+CableClub_EventScript_CableClubWarp::
 	special SetCableClubWarp
 	special DoCableClubWarp
 	end
 
-CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants:: @ 81A432D
+CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants::
 	special CloseLink
 	message CableClub_Text_IncorrectNumberOfParticipants
 	waitmessage
@@ -405,46 +405,46 @@ CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants:: @ 81A432D
 	release
 	end
 
-CableClub_EventScript_TradeCenterInspections:: @ 81A4339
+CableClub_EventScript_TradeCenterInspections::
 	msgbox gText_SorryTradeCenterInspections, MSGBOX_NPC
 	end
 
-CableClub_EventScript_ColosseumAdjustments:: @ 81A4342
+CableClub_EventScript_ColosseumAdjustments::
 	msgbox gText_SorryColosseumAdjustments, MSGBOX_NPC
 	end
 
-CableClub_EventScript_RecordCornerPreparation:: @ 81A434B
+CableClub_EventScript_RecordCornerPreparation::
 	msgbox gText_SorryRecordCornerPreparation, MSGBOX_NPC
 	end
 
-Movement_AttendantFaceDown: @ 81A4354
+Movement_AttendantFaceDown:
 	face_down
 	step_end
 
-Movement_AttendantFaceRight: @ 81A4356
+Movement_AttendantFaceRight:
 	face_right
 	step_end
 
-Movement_PlayerExitLinkRoom: @ 81A4358
+Movement_PlayerExitLinkRoom:
 	walk_down
 	walk_down
 	step_end
 
-Movement_PlayerApproachLinkRoomRight: @ 81A435B
+Movement_PlayerApproachLinkRoomRight:
 	walk_right
 	walk_up
 	walk_up
 	step_end
 
-Movement_PlayerEnterLinkRoom: @ 81A435F
+Movement_PlayerEnterLinkRoom:
 	walk_up
 	step_end
 
-Movement_PlayerFaceAttendantLeft: @ 81A4361
+Movement_PlayerFaceAttendantLeft:
 	face_left
 	step_end
 
-EventScript_CableBoxResults:: @ 81A4363
+EventScript_CableBoxResults::
 	lockall
 	special ShowLinkBattleRecords
 	waitbuttonpress
@@ -452,17 +452,17 @@ EventScript_CableBoxResults:: @ 81A4363
 	releaseall
 	end
 
-EventScript_BattleColosseum_2P_PlayerSpot0:: @ 81A436F
+EventScript_BattleColosseum_2P_PlayerSpot0::
 	setvar VAR_0x8005, 0
 	special ColosseumPlayerSpotTriggered
 	end
 
-EventScript_BattleColosseum_2P_PlayerSpot1:: @ 81A4379
+EventScript_BattleColosseum_2P_PlayerSpot1::
 	setvar VAR_0x8005, 1
 	special ColosseumPlayerSpotTriggered
 	end
 
-EventScript_BattleColosseum_4P_PlayerSpot0:: @ 81A4383
+EventScript_BattleColosseum_4P_PlayerSpot0::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
@@ -470,7 +470,7 @@ EventScript_BattleColosseum_4P_PlayerSpot0:: @ 81A4383
 	special ColosseumPlayerSpotTriggered
 	end
 
-EventScript_BattleColosseum_4P_PlayerSpot1:: @ 81A439E
+EventScript_BattleColosseum_4P_PlayerSpot1::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
@@ -478,7 +478,7 @@ EventScript_BattleColosseum_4P_PlayerSpot1:: @ 81A439E
 	special ColosseumPlayerSpotTriggered
 	end
 
-EventScript_BattleColosseum_4P_PlayerSpot2:: @ 81A43B9
+EventScript_BattleColosseum_4P_PlayerSpot2::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
@@ -486,7 +486,7 @@ EventScript_BattleColosseum_4P_PlayerSpot2:: @ 81A43B9
 	special ColosseumPlayerSpotTriggered
 	end
 
-EventScript_BattleColosseum_4P_PlayerSpot3:: @ 81A43D4
+EventScript_BattleColosseum_4P_PlayerSpot3::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BattleColosseum_4P_CancelSpotTrigger
@@ -494,54 +494,56 @@ EventScript_BattleColosseum_4P_PlayerSpot3:: @ 81A43D4
 	special ColosseumPlayerSpotTriggered
 	end
 
-EventScript_BattleColosseum_4P_CancelSpotTrigger:: @ 81A43EF
+EventScript_BattleColosseum_4P_CancelSpotTrigger::
 	end
 
-EventScript_TradeCenter_Chair0:: @ 81A43F0
+EventScript_TradeCenter_Chair0::
 	setvar VAR_0x8005, 0
 	special PlayerEnteredTradeSeat
 	end
 
-EventScript_TradeCenter_Chair1:: @ 81A43FA
+EventScript_TradeCenter_Chair1::
 	setvar VAR_0x8005, 1
 	special PlayerEnteredTradeSeat
 	end
 
-EventScript_TradeCenter_Chair2:: @ 81A4404
+/* Never used */
+EventScript_TradeCenter_Chair2::
 	setvar VAR_0x8005, 2
 	special PlayerEnteredTradeSeat
 	end
 
-EventScript_TradeCenter_Chair3:: @ 81A440E
+/* Never used */
+EventScript_TradeCenter_Chair3::
 	setvar VAR_0x8005, 3
 	special PlayerEnteredTradeSeat
 	end
 
-EventScript_RecordCenter_Spot0:: @ 81A4418
+EventScript_RecordCenter_Spot0::
 	setvar VAR_0x8005, 0
 	special RecordMixingPlayerSpotTriggered
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
-EventScript_RecordCenter_Spot1:: @ 81A442D
+EventScript_RecordCenter_Spot1::
 	setvar VAR_0x8005, 1
 	special RecordMixingPlayerSpotTriggered
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
-EventScript_RecordCenter_Spot2:: @ 81A4442
+EventScript_RecordCenter_Spot2::
 	setvar VAR_0x8005, 2
 	special RecordMixingPlayerSpotTriggered
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
-EventScript_RecordCenter_Spot3:: @ 81A4457
+EventScript_RecordCenter_Spot3::
 	setvar VAR_0x8005, 3
 	special RecordMixingPlayerSpotTriggered
 	goto_if_ne VAR_TEMP_RECORD_MIX_GIFT_ITEM, ITEM_NONE, RecordCorner_EventScript_ReceivedGiftItem
 	end
 
-RecordCorner_EventScript_ReceivedGiftItem:: @ 81A446C
+RecordCorner_EventScript_ReceivedGiftItem::
 	bufferitemname STR_VAR_2, VAR_TEMP_RECORD_MIX_GIFT_ITEM
 	message RecordCorner_Text_PlayerSentOverOneX
 	waitmessage
@@ -549,7 +551,7 @@ RecordCorner_EventScript_ReceivedGiftItem:: @ 81A446C
 	releaseall
 	end
 
-CableClub_EventScript_ReadTrainerCard:: @ 81A4479
+CableClub_EventScript_ReadTrainerCard::
 	message CableClub_Text_GotToLookAtTrainerCard
 	waitmessage
 	waitbuttonpress
@@ -557,7 +559,7 @@ CableClub_EventScript_ReadTrainerCard:: @ 81A4479
 	special Script_ShowLinkTrainerCard
 	end
 
-CableClub_EventScript_ReadTrainerCardColored:: @ 81A4487
+CableClub_EventScript_ReadTrainerCardColored::
 	message CableClub_Text_GotToLookAtColoredTrainerCard
 	waitmessage
 	waitbuttonpress
@@ -565,14 +567,14 @@ CableClub_EventScript_ReadTrainerCardColored:: @ 81A4487
 	special Script_ShowLinkTrainerCard
 	end
 
-CableClub_EventScript_TooBusyToNotice:: @ 81A4495
+CableClub_EventScript_TooBusyToNotice::
 	message CableClub_Text_TooBusyToNotice
 	waitmessage
 	waitbuttonpress
 	closemessage
 	end
 
-BattleColosseum_2P_EventScript_Attendant:: @ 81A449E
+BattleColosseum_2P_EventScript_Attendant::
 	special Script_FacePlayer
 	message BattleColosseum_2P_Text_TakePlaceStartBattle
 	waitmessage
@@ -581,7 +583,7 @@ BattleColosseum_2P_EventScript_Attendant:: @ 81A449E
 	closemessage
 	end
 
-TradeCenter_EventScript_Attendant:: @ 81A44AD
+TradeCenter_EventScript_Attendant::
 	special Script_FacePlayer
 	message TradeCenter_Text_TakeSeatStartTrade
 	waitmessage
@@ -590,7 +592,7 @@ TradeCenter_EventScript_Attendant:: @ 81A44AD
 	closemessage
 	end
 
-RecordCorner_EventScript_Attendant:: @ 81A44BC
+RecordCorner_EventScript_Attendant::
 	goto_if_ne VAR_TEMP_MIXED_RECORDS, FALSE, RecordCorner_EventScript_AlreadyMixed
 	special Script_FacePlayer
 	message RecordCorner_Text_TakeSeatAndWait
@@ -600,7 +602,7 @@ RecordCorner_EventScript_Attendant:: @ 81A44BC
 	closemessage
 	end
 
-RecordCorner_EventScript_AlreadyMixed:: @ 81A44D6
+RecordCorner_EventScript_AlreadyMixed::
 	special Script_FacePlayer
 	message RecordCorner_Text_ThanksForComing
 	waitmessage
@@ -609,19 +611,19 @@ RecordCorner_EventScript_AlreadyMixed:: @ 81A44D6
 	closemessage
 	end
 
-EventScript_ConfirmLeaveCableClubRoom:: @ 81A44E5
+EventScript_ConfirmLeaveCableClubRoom::
 	msgbox Text_TerminateLinkConfirmation, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, EventScript_TerminateLink
 	erasebox 0, 0, 29, 19
 	end
 
-EventScript_TerminateLink:: @ 81A44FE
+EventScript_TerminateLink::
 	messageautoscroll Text_TerminateLinkPleaseWait
 	waitmessage
 	special ExitLinkRoom
 	end
 
-EventScript_DoLinkRoomExit:: @ 81A4508
+EventScript_DoLinkRoomExit::
 	special CleanupLinkRoomState
 	special ReturnFromLinkRoom
 	end

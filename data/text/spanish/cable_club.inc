@@ -71,6 +71,7 @@ gText_AwaitingLinkup::
 	.string "Esperando conexión...\n"
 	.string "(...) Botón B: cancelar$"
 
+@ Unused
 CableClub_Text_OkayToSaveProgress::
 	.string "Debes guardar la partida antes de\n"
 	.string "realizar la conexión. ¿Continuar?$"
