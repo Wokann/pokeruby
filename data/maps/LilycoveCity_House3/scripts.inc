@@ -1,13 +1,13 @@
-LilycoveCity_House3_MapScripts:: @ 8159BE4
+LilycoveCity_House3_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_House3_OnTransition
 	.byte 0
 
-LilycoveCity_House3_OnTransition:: @ 8159BEA
+LilycoveCity_House3_OnTransition:
 	random 4
 	copyvar VAR_TEMP_1, VAR_RESULT
 	end
 
-LilycoveCity_House3_EventScript_PokefanF:: @ 8159BF3
+LilycoveCity_House3_EventScript_PokefanF::
 	lock
 	faceplayer
 	msgbox LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks, MSGBOX_YESNO
@@ -18,14 +18,14 @@ LilycoveCity_House3_EventScript_PokefanF:: @ 8159BF3
 	release
 	end
 
-LilycoveCity_House3_EventScript_DeclinePokeblockLearn:: @ 8159C1D
+LilycoveCity_House3_EventScript_DeclinePokeblockLearn::
 	msgbox LilycoveCity_House3_Text_OhAreYouSure, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
-LilycoveCity_House3_EventScript_Man:: @ 8159C32
+LilycoveCity_House3_EventScript_Man::
 	lock
 	faceplayer
 	msgbox LilycoveCity_House3_Text_HappyToHaveQuadruplets, MSGBOX_DEFAULT
@@ -34,7 +34,7 @@ LilycoveCity_House3_EventScript_Man:: @ 8159C32
 	release
 	end
 
-LilycoveCity_House3_EventScript_GameBoyKid1:: @ 8159C49
+LilycoveCity_House3_EventScript_GameBoyKid1::
 	lock
 	faceplayer
 	switch VAR_TEMP_1
@@ -44,7 +44,7 @@ LilycoveCity_House3_EventScript_GameBoyKid1:: @ 8159C49
 	case 3, LilycoveCity_House3_EventScript_WereDoingContest
 	end
 
-LilycoveCity_House3_EventScript_GameBoyKid2:: @ 8159C7D
+LilycoveCity_House3_EventScript_GameBoyKid2::
 	lock
 	faceplayer
 	switch VAR_TEMP_1
@@ -54,7 +54,7 @@ LilycoveCity_House3_EventScript_GameBoyKid2:: @ 8159C7D
 	case 3, LilycoveCity_House3_EventScript_WereDoingContest
 	end
 
-LilycoveCity_House3_EventScript_GameBoyKid3:: @ 8159CB1
+LilycoveCity_House3_EventScript_GameBoyKid3::
 	lock
 	faceplayer
 	switch VAR_TEMP_1
@@ -64,7 +64,7 @@ LilycoveCity_House3_EventScript_GameBoyKid3:: @ 8159CB1
 	case 3, LilycoveCity_House3_EventScript_WereDoingContest
 	end
 
-LilycoveCity_House3_EventScript_GameBoyKid4:: @ 8159CE5
+LilycoveCity_House3_EventScript_GameBoyKid4::
 	lock
 	faceplayer
 	switch VAR_TEMP_1
@@ -74,22 +74,22 @@ LilycoveCity_House3_EventScript_GameBoyKid4:: @ 8159CE5
 	case 3, LilycoveCity_House3_EventScript_WereDoingContest
 	end
 
-LilycoveCity_House3_EventScript_WereDoingMultiBattle:: @ 8159D19
+LilycoveCity_House3_EventScript_WereDoingMultiBattle::
 	msgbox LilycoveCity_House3_Text_GoingToWinMultiBattles, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_House3_EventScript_WereMixingRecords:: @ 8159D23
+LilycoveCity_House3_EventScript_WereMixingRecords::
 	msgbox LilycoveCity_House3_Text_LikeMixingAtRecordCorner, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_House3_EventScript_WereBlendingBerries:: @ 8159D2D
+LilycoveCity_House3_EventScript_WereBlendingBerries::
 	msgbox LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_House3_EventScript_WereDoingContest:: @ 8159D37
+LilycoveCity_House3_EventScript_WereDoingContest::
 	msgbox LilycoveCity_House3_Text_GoingToEnterContest, MSGBOX_DEFAULT
 	release
 	end

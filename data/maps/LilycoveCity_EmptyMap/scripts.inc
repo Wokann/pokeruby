@@ -1,2 +1,2 @@
-LilycoveCity_EmptyMap_MapScripts:: @ 8159AAC
+LilycoveCity_EmptyMap_MapScripts::
 	.byte 0

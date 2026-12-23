@@ -1,7 +1,7 @@
-LilycoveCity_DepartmentStore_5F_MapScripts:: @ 815A060
+LilycoveCity_DepartmentStore_5F_MapScripts::
 	.byte 0
 
-LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarLeft:: @ 815A061
+LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarLeft::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -12,7 +12,7 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarLeft:: @ 815A061
 	end
 
 	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:: @ 815A078
+LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:
 	.2byte DECOR_PICHU_DOLL
 	.2byte DECOR_PIKACHU_DOLL
 	.2byte DECOR_MARILL_DOLL
@@ -27,7 +27,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Dolls:: @ 815A078
 	.2byte DECOR_GULPIN_DOLL
 	pokemartlistend
 
-LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft:: @ 815A094
+LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -38,7 +38,7 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidLeft:: @ 815A094
 	end
 
 	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:: @ 815A0AC
+LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:
 	.2byte DECOR_PIKA_CUSHION
 	.2byte DECOR_ROUND_CUSHION
 	.2byte DECOR_ZIGZAG_CUSHION
@@ -50,7 +50,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Cushions:: @ 815A0AC
 	.2byte DECOR_WATER_CUSHION
 	pokemartlistend
 
-LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight:: @ 815A0C2
+LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -61,7 +61,7 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkMidRight:: @ 815A0C2
 	end
 
 	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Posters:: @ 815A0DC
+LilycoveCity_DepartmentStore_5F_Pokemart_Posters:
 	.2byte DECOR_BALL_POSTER
 	.2byte DECOR_GREEN_POSTER
 	.2byte DECOR_RED_POSTER
@@ -73,7 +73,7 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Posters:: @ 815A0DC
 	.2byte DECOR_SKY_POSTER
 	pokemartlistend
 
-LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight:: @ 815A0F2
+LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight::
 	lock
 	faceplayer
 	message gText_HowMayIServeYou
@@ -84,7 +84,7 @@ LilycoveCity_DepartmentStore_5F_EventScript_ClerkFarRight:: @ 815A0F2
 	end
 
 	.align 2
-LilycoveCity_DepartmentStore_5F_Pokemart_Mats:: @ 815A10C
+LilycoveCity_DepartmentStore_5F_Pokemart_Mats:
 	.2byte DECOR_SURF_MAT
 	.2byte DECOR_THUNDER_MAT
 	.2byte DECOR_FIRE_BLAST_MAT
@@ -97,14 +97,14 @@ LilycoveCity_DepartmentStore_5F_Pokemart_Mats:: @ 815A10C
 	.2byte DECOR_SPIN_MAT
 	pokemartlistend
 
-LilycoveCity_DepartmentStore_5F_EventScript_PokefanF:: @ 815A124
+LilycoveCity_DepartmentStore_5F_EventScript_PokefanF::
 	msgbox LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_5F_EventScript_Woman:: @ 815A12D
+LilycoveCity_DepartmentStore_5F_EventScript_Woman::
 	msgbox LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_5F_EventScript_LittleGirl:: @ 815A136
+LilycoveCity_DepartmentStore_5F_EventScript_LittleGirl::
 	msgbox LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon, MSGBOX_NPC
 	end

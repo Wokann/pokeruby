@@ -1,12 +1,12 @@
-LilycoveCity_Harbor_MapScripts:: @ 8159893
+LilycoveCity_Harbor_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_Harbor_OnTransition
 	.byte 0
 
-LilycoveCity_Harbor_OnTransition:: @ 8159899
+LilycoveCity_Harbor_OnTransition:
 	setescapewarp MAP_LILYCOVE_CITY, WARP_ID_NONE, 12, 33
 	end
 
-LilycoveCity_Harbor_EventScript_FerryAttendant:: @ 81598A2
+LilycoveCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
 	checkitem ITEM_EON_TICKET, 1
@@ -14,13 +14,13 @@ LilycoveCity_Harbor_EventScript_FerryAttendant:: @ 81598A2
 	goto LilycoveCity_Harbor_EventScript_FerryUnavailable
 	end
 
-LilycoveCity_Harbor_EventScript_FerryUnavailable:: @ 81598BA
+LilycoveCity_Harbor_EventScript_FerryUnavailable::
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_CheckSSTicket
 	msgbox LilycoveCity_Harbor_Text_FerryUnavailable, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_CheckSSTicket:: @ 81598CD
+LilycoveCity_Harbor_EventScript_CheckSSTicket::
 	msgbox LilycoveCity_Harbor_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET, 1
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_Harbor_EventScript_NoTicket
@@ -29,7 +29,7 @@ LilycoveCity_Harbor_EventScript_CheckSSTicket:: @ 81598CD
 	goto LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect
 	end
 
-LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect:: @ 81598F1
+LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect::
 	multichoicedefault 18, 6, MULTI_SSTIDAL_LILYCOVE, 2, FALSE
 	switch VAR_RESULT
 	case 0, LilycoveCity_Harbor_EventScript_GoToSlateport
@@ -38,12 +38,12 @@ LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect:: @ 81598F1
 	case MULTI_B_PRESSED, LilycoveCity_Harbor_EventScript_ExitSailSelect
 	end
 
-LilycoveCity_Harbor_EventScript_NoTicket:: @ 8159929
+LilycoveCity_Harbor_EventScript_NoTicket::
 	msgbox LilycoveCity_Harbor_Text_NoTicket, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_GoToSlateport:: @ 8159933
+LilycoveCity_Harbor_EventScript_GoToSlateport::
 	msgbox LilycoveCity_Harbor_Text_SlateportItIs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	setvar VAR_SS_TIDAL_STATE, SS_TIDAL_BOARD_LILYCOVE
@@ -53,7 +53,7 @@ LilycoveCity_Harbor_EventScript_GoToSlateport:: @ 8159933
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_GoToBattleTower:: @ 815995B
+LilycoveCity_Harbor_EventScript_GoToBattleTower::
 	msgbox LilycoveCity_Harbor_Text_BattleTowerItIs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
 	call LilycoveCity_Harbor_EventScript_BoardFerry
@@ -62,13 +62,13 @@ LilycoveCity_Harbor_EventScript_GoToBattleTower:: @ 815995B
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind:: @ 815997E
+LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind::
 	message LilycoveCity_Harbor_Text_WhereWouldYouLikeToGo
 	waitmessage
 	goto LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect
 	end
 
-LilycoveCity_Harbor_EventScript_BoardFerry:: @ 815998A
+LilycoveCity_Harbor_EventScript_BoardFerry::
 	msgbox LilycoveCity_Harbor_Text_PleaseBoard, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
@@ -82,20 +82,20 @@ LilycoveCity_Harbor_EventScript_BoardFerry:: @ 815998A
 	call Common_EventScript_FerryDepart
 	return
 
-LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast:: @ 81599CE
+LilycoveCity_Harbor_EventScript_PlayerBoardFerryEast::
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryEast
 	return
 
-LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth:: @ 81599D9
+LilycoveCity_Harbor_EventScript_PlayerBoardFerryNorth::
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth
 	return
 
-LilycoveCity_Harbor_EventScript_ExitSailSelect:: @ 81599E4
+LilycoveCity_Harbor_EventScript_ExitSailSelect::
 	msgbox LilycoveCity_Harbor_Text_SailAnotherTime, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_EonTicket:: @ 81599EE
+LilycoveCity_Harbor_EventScript_EonTicket::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	goto_if_set FLAG_ENCOUNTERED_LATIAS_OR_LATIOS, LilycoveCity_Harbor_EventScript_FerryUnavailable
 	goto_if_unset FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, LilycoveCity_Harbor_EventScript_FerryUnavailable
@@ -125,20 +125,20 @@ LilycoveCity_Harbor_EventScript_EonTicket:: @ 81599EE
 	release
 	end
 
-LilycoveCity_Harbor_Movement_PlayerBoardFerryEast:: @ 8159A86
+LilycoveCity_Harbor_Movement_PlayerBoardFerryEast:
 	walk_right
 	walk_in_place_faster_up
 	step_end
 
-LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth:: @ 8159A89
+LilycoveCity_Harbor_Movement_PlayerBoardFerryNorth:
 	walk_up
 	step_end
 
-LilycoveCity_Harbor_Movement_UnusedBoardFerry:: @ 8159A8B
+LilycoveCity_Harbor_Movement_UnusedBoardFerry:
 	walk_up
 	step_end
 
-LilycoveCity_Harbor_EventScript_Sailor:: @ 8159A8D
+LilycoveCity_Harbor_EventScript_Sailor::
 	lock
 	faceplayer
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_SailorFerryAvailable
@@ -146,7 +146,7 @@ LilycoveCity_Harbor_EventScript_Sailor:: @ 8159A8D
 	release
 	end
 
-LilycoveCity_Harbor_EventScript_SailorFerryAvailable:: @ 8159AA2
+LilycoveCity_Harbor_EventScript_SailorFerryAvailable::
 	msgbox LilycoveCity_Harbor_Text_SailorFerryAvailable, MSGBOX_DEFAULT
 	release
 	end

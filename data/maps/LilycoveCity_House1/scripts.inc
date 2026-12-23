@@ -1,11 +1,11 @@
-LilycoveCity_House1_MapScripts:: @ 8159B85
+LilycoveCity_House1_MapScripts::
 	.byte 0
 
-LilycoveCity_House1_EventScript_ExpertM:: @ 8159B86
+LilycoveCity_House1_EventScript_ExpertM::
 	msgbox LilycoveCity_House1_Text_PokemonPartnersNotTools, MSGBOX_NPC
 	end
 
-LilycoveCity_House1_EventScript_Kecleon:: @ 8159B8F
+LilycoveCity_House1_EventScript_Kecleon::
 	lock
 	faceplayer
 	waitse

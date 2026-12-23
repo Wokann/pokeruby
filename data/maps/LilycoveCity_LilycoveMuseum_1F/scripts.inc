@@ -1,11 +1,11 @@
-LilycoveCity_LilycoveMuseum_1F_MapScripts:: @ 815841B
+LilycoveCity_LilycoveMuseum_1F_MapScripts::
 	.byte 0
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_Greeter:: @ 815841C
+LilycoveCity_LilycoveMuseum_1F_EventScript_Greeter::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_WelcomeToLilycoveMuseum, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_Curator:: @ 8158425
+LilycoveCity_LilycoveMuseum_1F_EventScript_Curator::
 	lockall
 	applymovement LOCALID_MUSEUM_1F_CURATOR, Common_Movement_FacePlayer
 	message LilycoveCity_LilycoveMuseum_1F_Text_ImCuratorHaveYouViewedOurPaintings
@@ -15,22 +15,22 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_Curator:: @ 8158425
 	goto_if_eq VAR_RESULT, 1, LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet:: @ 815844F
+LilycoveCity_LilycoveMuseum_1F_EventScript_NotYet::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_NotDisturbYouTakeYourTime, MSGBOX_NPC
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_SawPaintings:: @ 8158458
+LilycoveCity_LilycoveMuseum_1F_EventScript_SawPaintings::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_HaveYouAnInterestInPaintings, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested
 	goto_if_eq VAR_RESULT, YES, LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested:: @ 8158477
+LilycoveCity_LilycoveMuseum_1F_EventScript_NotInterested::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_HonoredYoudVisitInSpiteOfThat, MSGBOX_SIGN
 	releaseall
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings:: @ 8158481
+LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_ExcellentCanYouComeWithMe, MSGBOX_SIGN
 	applywaitmovement LOCALID_MUSEUM_1F_CURATOR, LilycoveCity_LilycoveMuseum_1F_Movement_CuratorEnterStairs
 	removeobject LOCALID_MUSEUM_1F_CURATOR
@@ -40,113 +40,113 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_InterestedInPaintings:: @ 8158481
 	case DIR_EAST, LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorEast
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorNorth:: @ 81584BD
+LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorNorth::
 	lockall
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorNorth
 	warp MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, WARP_ID_NONE, 11, 8
 	waitstate
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorWest:: @ 81584D2
+LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorWest::
 	lockall
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorWest
 	warp MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, WARP_ID_NONE, 11, 8
 	waitstate
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorEast:: @ 81584E7
+LilycoveCity_LilycoveMuseum_1F_EventScript_FollowCuratorEast::
 	lockall
 	applywaitmovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorEast
 	warp MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F, WARP_ID_NONE, 11, 8
 	waitstate
 	end
 
-LilycoveCity_LilycoveMuseum_1F_Movement_CuratorEnterStairs:: @ 81584FC
+LilycoveCity_LilycoveMuseum_1F_Movement_CuratorEnterStairs:
 	walk_up
 	step_end
 
-LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorWest:: @ 81584FE
+LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorWest:
 	walk_left
 	walk_up
 	step_end
 
-LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorEast:: @ 8158501
+LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorEast:
 	walk_right
 	walk_up
 	step_end
 
-LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorNorth:: @ 8158504
+LilycoveCity_LilycoveMuseum_1F_Movement_FollowCuratorNorth:
 	walk_up
 	walk_up
 	step_end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_OldPainting:: @ 8158507
+LilycoveCity_LilycoveMuseum_1F_EventScript_OldPainting::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_VeryOldPainting, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_FantasyPainting:: @ 8158510
+LilycoveCity_LilycoveMuseum_1F_EventScript_FantasyPainting::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_OddLandscapeFantasticScenery, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_WomanPainting:: @ 8158519
+LilycoveCity_LilycoveMuseum_1F_EventScript_WomanPainting::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfBeautifulWoman, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_LegendaryPokemonPainting:: @ 8158522
+LilycoveCity_LilycoveMuseum_1F_EventScript_LegendaryPokemonPainting::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfLegendaryPokemon, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_GrassPokemonPainting:: @ 815852B
+LilycoveCity_LilycoveMuseum_1F_EventScript_GrassPokemonPainting::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfGrassPokemon, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_BerryPainting:: @ 8158534
+LilycoveCity_LilycoveMuseum_1F_EventScript_BerryPainting::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfBerries, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_EventScript_BirdSculpture:: @ 815853D
+LilycoveCity_LilycoveMuseum_EventScript_BirdSculpture::
 	msgbox LilycoveCity_LilycoveMuseum_Text_BirdPokemonSculptureReplica, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_PokeBallSculpture:: @ 8158546
+LilycoveCity_LilycoveMuseum_1F_EventScript_PokeBallSculpture::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_BigPokeBallCarvedFromStone, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_StoneTablet:: @ 815854F
+LilycoveCity_LilycoveMuseum_1F_EventScript_StoneTablet::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_StoneTabletWithAncientText, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_SchoolKidM:: @ 8158558
+LilycoveCity_LilycoveMuseum_1F_EventScript_SchoolKidM::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_MustntForgetLoveForFineArts, MSGBOX_NPC
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_Artist1:: @ 8158561
+LilycoveCity_LilycoveMuseum_1F_EventScript_Artist1::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_ThisMuseumIsInspiration, MSGBOX_NPC
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_NinjaBoy:: @ 815856A
+LilycoveCity_LilycoveMuseum_1F_EventScript_NinjaBoy::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_ThisLadyIsPretty, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_Woman1:: @ 8158573
+LilycoveCity_LilycoveMuseum_1F_EventScript_Woman1::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_ThisPokemonIsAdorable, MSGBOX_SIGN
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_Woman2:: @ 815857C
+LilycoveCity_LilycoveMuseum_1F_EventScript_Woman2::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_HeardMuseumGotNewPaintings, MSGBOX_NPC
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_PsychicM:: @ 8158585
+LilycoveCity_LilycoveMuseum_1F_EventScript_PsychicM::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_CuratorHasBeenCheerful, MSGBOX_NPC
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_Artist2:: @ 815858E
+LilycoveCity_LilycoveMuseum_1F_EventScript_Artist2::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_AimToSeeGreatPaintings, MSGBOX_NPC
 	lockall
 	applywaitmovement LOCALID_MUSEUM_1F_ARTIST_2, Common_Movement_FaceOriginalDirection
 	releaseall
 	end
 
-LilycoveCity_LilycoveMuseum_1F_EventScript_FatMan:: @ 81585A3
+LilycoveCity_LilycoveMuseum_1F_EventScript_FatMan::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_MuseumTouristDestination, MSGBOX_NPC
 	end

@@ -1,12 +1,12 @@
-LilycoveCity_PokemonCenter_1F_MapScripts:: @ 8159327
+LilycoveCity_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_PokemonCenter_1F_OnTransition
 	.byte 0
 
-LilycoveCity_PokemonCenter_1F_OnTransition:: @ 815932D
+LilycoveCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_LILYCOVE_CITY
 	end
 
-LilycoveCity_PokemonCenter_1F_EventScript_Nurse:: @ 8159331
+LilycoveCity_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_LILYCOVE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -14,11 +14,11 @@ LilycoveCity_PokemonCenter_1F_EventScript_Nurse:: @ 8159331
 	release
 	end
 
-LilycoveCity_PokemonCenter_1F_EventScript_Boy:: @ 815933F
+LilycoveCity_PokemonCenter_1F_EventScript_Boy::
 	msgbox LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon, MSGBOX_NPC
 	end
 
-LilycoveCity_PokemonCenter_1F_EventScript_Maniac:: @ 8159348
+LilycoveCity_PokemonCenter_1F_EventScript_Maniac::
 	lock
 	faceplayer
 	goto_if_set FLAG_BADGE07_GET, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
@@ -26,7 +26,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_Maniac:: @ 8159348
 	release
 	end
 
-LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone:: @ 815935D
+LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone::
 	msgbox LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels, MSGBOX_DEFAULT
 	release
 	end

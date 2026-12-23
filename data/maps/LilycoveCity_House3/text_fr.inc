@@ -1,4 +1,4 @@
-LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
+LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks:
 	.string "Oh, ça alors! Tu voyages en solitaire?\n"
 	.string "Mais tu es si jeune! C'est bien pour toi!\p"
 	.string "Je suis sûre que tu pourrais apprendre\n"
@@ -10,12 +10,12 @@ LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
 	.string "Tu veux apprendre des choses de la\n"
 	.string "spécialiste des {POKEBLOCK}S?$"
 
-LilycoveCity_House3_Text_OhAreYouSure::
+LilycoveCity_House3_Text_OhAreYouSure:
 	.string "Tu ne veux vraiment pas?\p"
 	.string "Tu ne devrais pas toujours vouloir\n"
 	.string "tout faire toi-même, mon p'tit!$"
 
-LilycoveCity_House3_Text_ExplainPokeblocks::
+LilycoveCity_House3_Text_ExplainPokeblocks:
 	.string "Oh, bien! Quelle âme avertie!\n"
 	.string "C'est un peu long, alors écoute bien!\p"
 	.string "C'est bon, je peux commencer?\p"
@@ -45,27 +45,27 @@ LilycoveCity_House3_Text_ExplainPokeblocks::
 	.string "aimante, le monde ne serait que bonheur.\p"
 	.string "N'abandonne pas, mon p'tit.$"
 
-LilycoveCity_House3_Text_HappyToHaveQuadruplets::
+LilycoveCity_House3_Text_HappyToHaveQuadruplets:
 	.string "Quand ma femme a mis au monde des\n"
 	.string "quadruplés, ça a été un choc!\p"
 	.string "Mais maintenant, je suis heureux de les\n"
 	.string "voir jouer ensemble.$"
 
-LilycoveCity_House3_Text_GoingToWinMultiBattles::
+LilycoveCity_House3_Text_GoingToWinMultiBattles:
 	.string "On va faire des COMBATS MULTI, mais\n"
 	.string "je sais que je vais gagner.$"
 
-LilycoveCity_House3_Text_LikeMixingAtRecordCorner::
+LilycoveCity_House3_Text_LikeMixingAtRecordCorner:
 	.string "On aime bien échanger des données\n"
 	.string "au CENTRE DE DONNEES.\p"
 	.string "Mais qu'est-ce qu'on va échanger\n"
 	.string "au juste?$"
 
-LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender::
+LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender:
 	.string "On va faire de super {POKEBLOCK}S\n"
 	.string "avec un MIXEUR!$"
 
-LilycoveCity_House3_Text_GoingToEnterContest::
+LilycoveCity_House3_Text_GoingToEnterContest:
 	.string "Je veux que tu voies à quel point mon\n"
 	.string "POKéMON est fort. Alors on va tous\l"
 	.string "les deux participer à un CONCOURS.$"

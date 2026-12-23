@@ -1,4 +1,4 @@
-LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
+LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks:
 	.string "¡Ahí va! ¿Estás viajando sin compañía?\n"
 	.string "¡Si eres muy joven! ¡Qué valiente eres!\p"
 	.string "Seguro que mis hijos podrían aprender\n"
@@ -9,12 +9,12 @@ LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
 	.string "¿Te apetece aprender un par\n"
 	.string "de cosas de mí?$"
 
-LilycoveCity_House3_Text_OhAreYouSure::
+LilycoveCity_House3_Text_OhAreYouSure:
 	.string "¿Seguro? ¿De verdad?\p"
 	.string "¡A veces también hay que pedir\n"
 	.string "ayuda a los demás, sabes!$"
 
-LilycoveCity_House3_Text_ExplainPokeblocks::
+LilycoveCity_House3_Text_ExplainPokeblocks:
 	.string "¡Muy bien! ¡Se ve que piensas!\n"
 	.string "Esto va a ser un poco largo, así\l"
 	.string "que escucha.\p"
@@ -45,25 +45,25 @@ LilycoveCity_House3_Text_ExplainPokeblocks::
 	.string "el mundo sería un lugar mejor.\p"
 	.string "¡Ánimo y no te rindas!$"
 
-LilycoveCity_House3_Text_HappyToHaveQuadruplets::
+LilycoveCity_House3_Text_HappyToHaveQuadruplets:
 	.string "Cuando mi mujer tuvo cuatrillizos,\n"
 	.string "casi me dio un ataque...\p"
 	.string "Pero ahora, cuando los veo jugar\n"
 	.string "juntos, me siento tan feliz...$"
 
-LilycoveCity_House3_Text_GoingToWinMultiBattles::
+LilycoveCity_House3_Text_GoingToWinMultiBattles:
 	.string "Estamos entablando COMBATES\n"
 	.string "MÚLTIPLES y sé que voy a ganar.$"
 
-LilycoveCity_House3_Text_LikeMixingAtRecordCorner::
+LilycoveCity_House3_Text_LikeMixingAtRecordCorner:
 	.string "Nos encanta mezclar cosas en el\n"
 	.string "CENTRO de RÉCORDS.\p"
 	.string "Pero ¿qué se mezcla allí?$"
 
-LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender::
+LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender:
 	.string "Vamos a hacer {POKEBLOCK}S buenísimos\n"
 	.string "con una LICUABAYAS.$"
 
-LilycoveCity_House3_Text_GoingToEnterContest::
+LilycoveCity_House3_Text_GoingToEnterContest:
 	.string "Quiero poder fardar de POKéMON, por\n"
 	.string "eso vamos a apuntarnos a un CONCURSO.$"

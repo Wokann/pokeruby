@@ -86,7 +86,7 @@ LilycoveCity_ContestLobby_Text_PleaseComeThroughThisWay:
 	.string "Acompáñame por aquí.\n"
 	.string "¡Buena suerte!$"
 
-LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint::
+LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint:
 	.string "¡Felicidades!\p"
 	.string "He dibujado un retrato de tu POKéMON\n"
 	.string "para conmemorar su victoria.\p"
@@ -98,7 +98,7 @@ LilycoveCity_ContestLobby_Text_ScreenDisplaysPainting:
 	.string "La pantalla cambia para mostrar\n"
 	.string "el cuadro.$"
 
-LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum::
+LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum:
 	.string "¿Qué te parece? A mí me gusta mucho,\n"
 	.string "pero me gustaría saber tu opinión.\p"
 	.string "Yo diría que una obra de este calibre\n"
@@ -107,7 +107,7 @@ LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum::
 	.string "está buscando cuadros?\p"
 	.string "¿Crees que debería llevarles el mío?$"
 
-LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum::
+LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum:
 	.string "¿En serio? Entonces voy a llevar mi\n"
 	.string "cuadro corriendo.\p"
 	.string "Y también le voy a poner un título.\p"
@@ -115,41 +115,41 @@ LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum::
 	.string "Por favor, ve a comprobar si es así...\n"
 	.string "¡Gracias!$"
 
-LilycoveCity_ContestLobby_Text_TakeMementoOfPainting::
+LilycoveCity_ContestLobby_Text_TakeMementoOfPainting:
 	.string "¡Qué feliz estoy!\p"
 	.string "Para que siempre recuerdes la vez que\n"
 	.string "pinté a tu POKéMON, quiero darte esto.$"
 
-LilycoveCity_ContestLobby_Text_ReceivedARibbon::
+LilycoveCity_ContestLobby_Text_ReceivedARibbon:
 	.string "{PLAYER} recibió una CINTA.$"
 
-LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon::
+LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon:
 	.string "{PLAYER} le puso la CINTA a\n"
 	.string "{STR_VAR_1}.$"
 
-LilycoveCity_ContestLobby_Text_OkaySeeYou::
+LilycoveCity_ContestLobby_Text_OkaySeeYou:
 	.string "¡Hasta la próxima!$"
 
-LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum::
+LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum:
 	.string "Oooooh... Bueno, pues entonces me\n"
 	.string "lo llevo a casa...\p"
 	.string "Pero en realidad me gustaría llevarlo\n"
 	.string "al museo, ¿lo pillas?$"
 
-LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs::
+LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs:
 	.string "Muy bien, la vida es así.\n"
 	.string "Lo colgaré en casa, hala.\p"
 	.string "Pero mi próximo cuadro sí que será\n"
 	.string "asombroso. Bueno, nos vemos.$"
 
-LilycoveCity_ContestLobby_Text_MasterRankHereICome::
+LilycoveCity_ContestLobby_Text_MasterRankHereICome:
 	.string "¡Jo, jo, jo! CONCURSOS del nivel\n"
 	.string "EXPERTO, ¡allá voy!\p"
 	.string "Por fin el mundo sabrá que mi querido\n"
 	.string "POKéMON es la cosa más bonita que\l"
 	.string "existe. ¡Ha llegado la hora, jo, jo, jo!$"
 
-LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere::
+LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere:
 	.string "Aquí puedes ver un montón de\n"
 	.string "POKéMON diferentes.\p"
 	.string "Por eso me gusta pasear por\n"
@@ -170,20 +170,20 @@ LilycoveCity_ContestLobby_Text_EyesOpenToMon::
 	.string "impresionantes que piden a gritos ser\l"
 	.string "retratados por artistas como yo.$"
 
-LilycoveCity_ContestLobby_Text_ToughContestIsExtreme::
+LilycoveCity_ContestLobby_Text_ToughContestIsExtreme:
 	.string "¡El CONCURSO de DUREZA es la prueba\n"
 	.string "definitiva, te lo aseguro!\p"
 	.string "Exhibiciones de fuerza bruta...\n"
 	.string "Participantes extenuados...\l"
 	.string "¡Es impresionante!$"
 
-LilycoveCity_ContestLobby_Text_LavishedCareOnMon::
+LilycoveCity_ContestLobby_Text_LavishedCareOnMon:
 	.string "Día tras día he cuidado con mimo\n"
 	.string "a este POKéMON.\p"
 	.string "Está mejorando a ojos vistas.\n"
 	.string "¡Hoy la victoria es mía!$"
 
-LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily::
+LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily:
 	.string "He hecho {POKEBLOCK}S con mi madre, mi padre\n"
 	.string "y mi hermana mayor. ¡Han salido muy bien!\p"
 	.string "Parece que, cuanta más gente participe,\n"

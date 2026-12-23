@@ -1,4 +1,4 @@
-LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
+LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks:
 	.string "Oh! Viaggi per conto tuo?\n"
 	.string "Sei così giovane, complimenti!\p"
 	.string "I miei figli dovrebbero prendere\n"
@@ -9,11 +9,11 @@ LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks::
 	.string "Vuoi carpire qualche segreto\n"
 	.string "dall'ESPERTA {POKEMELLE}?$"
 
-LilycoveCity_House3_Text_OhAreYouSure::
+LilycoveCity_House3_Text_OhAreYouSure:
 	.string "Oh? Davvero?\p"
 	.string "Non dovresti sempre fare di testa tua!$"
 
-LilycoveCity_House3_Text_ExplainPokeblocks::
+LilycoveCity_House3_Text_ExplainPokeblocks:
 	.string "Oh, la tua è una mossa intelligente!\n"
 	.string "Stammi a sentire attentamente!\p"
 	.string "Iniziamo?\p"
@@ -44,26 +44,26 @@ LilycoveCity_House3_Text_ExplainPokeblocks::
 	.string "sarebbe un posto migliore.\p"
 	.string "Non mollare mai, tesorino!$"
 
-LilycoveCity_House3_Text_HappyToHaveQuadruplets::
+LilycoveCity_House3_Text_HappyToHaveQuadruplets:
 	.string "Quando mia moglie ha dato alla luce\n"
 	.string "quattro gemelli, mi è venuto un colpo!\p"
 	.string "Adesso vederli giocare insieme\n"
 	.string "mi riempie di gioia.$"
 
-LilycoveCity_House3_Text_GoingToWinMultiBattles::
+LilycoveCity_House3_Text_GoingToWinMultiBattles:
 	.string "Facciamo LOTTE MULTIPLE, ma so\n"
 	.string "già che vincerò.$"
 
-LilycoveCity_House3_Text_LikeMixingAtRecordCorner::
+LilycoveCity_House3_Text_LikeMixingAtRecordCorner:
 	.string "Ci piace scambiare cose al BANCO\n"
 	.string "REGISTRO.\p"
 	.string "Ma che cosa ci si scambia?$"
 
-LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender::
+LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender:
 	.string "Faremo super {POKEMELLE}\n"
 	.string "con un MIXER BACCHE!$"
 
-LilycoveCity_House3_Text_GoingToEnterContest::
+LilycoveCity_House3_Text_GoingToEnterContest:
 	.string "Voglio che tutti vedano quant'è\n"
 	.string "grintoso il nostro POKéMON, quindi\l"
 	.string "andiamo ad iscriverci a una GARA.$"

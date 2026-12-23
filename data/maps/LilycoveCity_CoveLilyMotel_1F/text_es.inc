@@ -1,4 +1,4 @@
-LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot::
+LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot:
 	.string "Qué interesante: han duplicado\n"
 	.string "el número de clientes usando\l"
 	.string "POKéMON como reclamo.\p"
@@ -14,11 +14,11 @@ LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithEvilTeam::
 	.string "{EVIL_TEAM}, no vienen turistas, así que\l"
 	.string "no esperaba a nadie...$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV::
+LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV:
 	.string "¡Oye, quita de ahí, que no\n"
 	.string "eres transparente!$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem::
+LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem:
 	.string "¡Increíble! ¿Me estás diciendo que un\n"
 	.string "POKéMON encontró un objeto perdido?\p"
 	.string "Qué interesante: si tuviéramos un\n"
@@ -36,7 +36,7 @@ LilycoveCity_CoveLilyMotel_1F_Text_HeardEvilTeamHideoutBusted::
 	.string "Son todos de la misma empresa...\n"
 	.string "¿Cómo era? Ah, sí, GAME algo...$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar::
+LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
 	.string "¡Increíble! ¿Me estás diciendo que un\n"
 	.string "POKéMON guardián pilló a un ladrón?\p"
 	.string "Qué interesante: si tuviéramos un\n"
@@ -44,7 +44,7 @@ LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar::
 	.string "¡podríamos ofrecer el mejor servicio\n"
 	.string "de seguridad a nuestros huéspedes!$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner::
+LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner:
 	.string "Oh, disculpa. Estaba viendo la tele\n"
 	.string "y no te he visto llegar.\p"
 	.string "Ah, sí. Acaba de llegar un gran\n"

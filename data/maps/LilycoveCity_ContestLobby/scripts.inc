@@ -1,23 +1,25 @@
-LilycoveCity_ContestLobby_MapScripts:: @ 8158866
+LilycoveCity_ContestLobby_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_ContestLobby_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LilycoveCity_ContestLobby_OnFrame
 	.byte 0
 
-LilycoveCity_ContestLobby_OnTransition:: @ 8158871
+@ Some scripts for this room are split into data/scripts/contest_hall and data/scripts/berry_blender
+
+LilycoveCity_ContestLobby_OnTransition:
 	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	end
 
-LilycoveCity_ContestLobby_OnFrame:: @ 8158877
+LilycoveCity_ContestLobby_OnFrame:
 	map_script_2 VAR_LILYCOVE_CONTEST_LOBBY_STATE, 1, LilycoveCity_ContestLobby_EventScript_TryDoContestArtist
 	map_script_2 VAR_LILYCOVE_CONTEST_LOBBY_STATE, 2, LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist
 	.2byte 0
 
-LilycoveCity_ContestLobby_EventScript_TryDoContestArtist:: @ 8158889
+LilycoveCity_ContestLobby_EventScript_TryDoContestArtist::
 	goto_if_set FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR, LilycoveCity_ContestLobby_EventScript_ContestArtist
 	setvar VAR_LILYCOVE_CONTEST_LOBBY_STATE, 0
 	end
 
-LilycoveCity_ContestLobby_EventScript_ContestArtist:: @ 8158898
+LilycoveCity_ContestLobby_EventScript_ContestArtist::
 	lockall
 	addobject LOCALID_CONTEST_LOBBY_ARTIST
 	applymovement LOCALID_CONTEST_LOBBY_ARTIST, LilycoveCity_ContestLobby_Movement_ArtistApproachPlayer
@@ -34,7 +36,7 @@ LilycoveCity_ContestLobby_EventScript_ContestArtist:: @ 8158898
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum:: @ 81588DE
+LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum::
 	msgbox LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum, MSGBOX_DEFAULT
 	closemessage
 	special SaveMuseumContestPainting
@@ -48,7 +50,7 @@ LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum:: @ 81588DE
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePainting:: @ 8158918
+LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePainting::
 	msgbox LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseum
 	msgbox LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs, MSGBOX_DEFAULT
@@ -59,7 +61,7 @@ LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePainting:: @ 8158918
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon:: @ 8158948
+LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon::
 	incrementgamestat GAME_STAT_RECEIVED_RIBBONS
 	special BufferContestWinnerMonName
 	applywaitmovement LOCALID_CONTEST_LOBBY_ARTIST, LilycoveCity_ContestLobby_Movement_ArtistBeginToExit
@@ -75,7 +77,7 @@ LilycoveCity_ContestLobby_EventScript_ReceivedArtistRibbon:: @ 8158948
 	closemessage
 	return
 
-LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons:: @ 8158994
+LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons::
 	specialvar VAR_0x8004, CountPlayerMuseumPaintings
 	switch VAR_0x8004
 	case 1, LilycoveCity_ContestLobby_EventScript_ShowPatron1
@@ -85,27 +87,27 @@ LilycoveCity_ContestLobby_EventScript_UpdateMuseumPatrons:: @ 8158994
 	case 5, LilycoveCity_ContestLobby_EventScript_ShowTourists
 	return
 
-LilycoveCity_ContestLobby_EventScript_ShowPatron1:: @ 81589D6
+LilycoveCity_ContestLobby_EventScript_ShowPatron1::
 	clearflag FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_1
 	return
 
-LilycoveCity_ContestLobby_EventScript_ShowPatron2:: @ 81589DA
+LilycoveCity_ContestLobby_EventScript_ShowPatron2::
 	clearflag FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_2
 	return
 
-LilycoveCity_ContestLobby_EventScript_ShowPatron3:: @ 81589DE
+LilycoveCity_ContestLobby_EventScript_ShowPatron3::
 	clearflag FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_3
 	return
 
-LilycoveCity_ContestLobby_EventScript_ShowPatron4:: @ 81589E2
+LilycoveCity_ContestLobby_EventScript_ShowPatron4::
 	clearflag FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_4
 	return
 
-LilycoveCity_ContestLobby_EventScript_ShowTourists:: @ 81589E6
+LilycoveCity_ContestLobby_EventScript_ShowTourists::
 	clearflag FLAG_HIDE_LILYCOVE_MUSEUM_TOURISTS
 	return
 
-LilycoveCity_ContestLobby_EventScript_SetPaintingFlag:: @ 81589EA
+LilycoveCity_ContestLobby_EventScript_SetPaintingFlag::
 	switch VAR_CONTEST_CATEGORY
 	case CONTEST_CATEGORY_COOL, LilycoveCity_ContestLobby_EventScript_MadeCoolPainting
 	case CONTEST_CATEGORY_BEAUTY, LilycoveCity_ContestLobby_EventScript_MadeBeautyPainting
@@ -114,27 +116,27 @@ LilycoveCity_ContestLobby_EventScript_SetPaintingFlag:: @ 81589EA
 	case CONTEST_CATEGORY_TOUGH, LilycoveCity_ContestLobby_EventScript_MadeToughPainting
 	return
 
-LilycoveCity_ContestLobby_EventScript_MadeCoolPainting:: @ 8158A27
+LilycoveCity_ContestLobby_EventScript_MadeCoolPainting::
 	setflag FLAG_COOL_PAINTING_MADE
 	return
 
-LilycoveCity_ContestLobby_EventScript_MadeBeautyPainting:: @ 8158A2B
+LilycoveCity_ContestLobby_EventScript_MadeBeautyPainting::
 	setflag FLAG_BEAUTY_PAINTING_MADE
 	return
 
-LilycoveCity_ContestLobby_EventScript_MadeCutePainting:: @ 8158A2F
+LilycoveCity_ContestLobby_EventScript_MadeCutePainting::
 	setflag FLAG_CUTE_PAINTING_MADE
 	return
 
-LilycoveCity_ContestLobby_EventScript_MadeSmartPainting:: @ 8158A33
+LilycoveCity_ContestLobby_EventScript_MadeSmartPainting::
 	setflag FLAG_SMART_PAINTING_MADE
 	return
 
-LilycoveCity_ContestLobby_EventScript_MadeToughPainting:: @ 8158A37
+LilycoveCity_ContestLobby_EventScript_MadeToughPainting::
 	setflag FLAG_TOUGH_PAINTING_MADE
 	return
 
-LilycoveCity_ContestLobby_Movement_ArtistApproachPlayer:: @ 8158A3B
+LilycoveCity_ContestLobby_Movement_ArtistApproachPlayer:
 	walk_down
 	walk_down
 	walk_down
@@ -144,7 +146,7 @@ LilycoveCity_ContestLobby_Movement_ArtistApproachPlayer:: @ 8158A3B
 	walk_right
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ArtistExit:: @ 8158A43
+LilycoveCity_ContestLobby_Movement_ArtistExit:
 	walk_down
 	walk_down
 	walk_down
@@ -155,17 +157,17 @@ LilycoveCity_ContestLobby_Movement_ArtistExit:: @ 8158A43
 	walk_down
 	step_end
 
-LilycoveCity_ContestLobby_Movement_PlayerFaceArtist:: @ 8158A4C
+LilycoveCity_ContestLobby_Movement_PlayerFaceArtist:
 	walk_in_place_faster_left
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ArtistBeginToExit:: @ 8158A4E
+LilycoveCity_ContestLobby_Movement_ArtistBeginToExit:
 	walk_down
 	walk_down
 	walk_down
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ArtistReturnToPlayer:: @ 8158A52
+LilycoveCity_ContestLobby_Movement_ArtistReturnToPlayer:
 	delay_16
 	delay_16
 	delay_16
@@ -176,12 +178,12 @@ LilycoveCity_ContestLobby_Movement_ArtistReturnToPlayer:: @ 8158A52
 	walk_in_place_faster_right
 	step_end
 
-LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist:: @ 8158A5B
+LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist::
 	goto_if_set FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR, LilycoveCity_ContestLobby_EventScript_LinkContestArtist
 	setvar VAR_LILYCOVE_CONTEST_LOBBY_STATE, 0
 	end
 
-LilycoveCity_ContestLobby_EventScript_LinkContestArtist:: @ 8158A6A
+LilycoveCity_ContestLobby_EventScript_LinkContestArtist::
 	lockall
 	addobject LOCALID_CONTEST_LOBBY_LINK_ARTIST
 	applymovement LOCALID_CONTEST_LOBBY_LINK_ARTIST, LilycoveCity_ContestLobby_Movement_LinkArtistApproachPlayer
@@ -196,7 +198,7 @@ LilycoveCity_ContestLobby_EventScript_LinkContestArtist:: @ 8158A6A
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePaintingLink
 	end
 
-LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink:: @ 8158AAE
+LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink::
 	msgbox LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum, MSGBOX_DEFAULT
 	closemessage
 	special SaveMuseumContestPainting
@@ -210,7 +212,7 @@ LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink:: @ 8158AAE
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePaintingLink:: @ 8158AE8
+LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePaintingLink::
 	msgbox LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, LilycoveCity_ContestLobby_EventScript_TakePaintingToMuseumLink
 	msgbox LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs, MSGBOX_DEFAULT
@@ -221,7 +223,7 @@ LilycoveCity_ContestLobby_EventScript_ConfirmDontTakePaintingLink:: @ 8158AE8
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_ReceivedLinkArtistRibbon:: @ 8158B18
+LilycoveCity_ContestLobby_EventScript_ReceivedLinkArtistRibbon::
 	incrementgamestat GAME_STAT_RECEIVED_RIBBONS
 	special BufferContestWinnerMonName
 	applywaitmovement LOCALID_CONTEST_LOBBY_LINK_ARTIST, LilycoveCity_ContestLobby_Movement_LinkArtistBeginExit
@@ -237,7 +239,7 @@ LilycoveCity_ContestLobby_EventScript_ReceivedLinkArtistRibbon:: @ 8158B18
 	closemessage
 	return
 
-LilycoveCity_ContestLobby_Movement_LinkArtistApproachPlayer:: @ 8158B64
+LilycoveCity_ContestLobby_Movement_LinkArtistApproachPlayer:
 	walk_down
 	walk_down
 	walk_down
@@ -248,7 +250,7 @@ LilycoveCity_ContestLobby_Movement_LinkArtistApproachPlayer:: @ 8158B64
 	walk_left
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkArtistExit:: @ 8158B6D
+LilycoveCity_ContestLobby_Movement_LinkArtistExit:
 	walk_down
 	walk_down
 	walk_down
@@ -259,17 +261,17 @@ LilycoveCity_ContestLobby_Movement_LinkArtistExit:: @ 8158B6D
 	walk_down
 	step_end
 
-LilycoveCity_ContestLobby_Movement_PlayerFaceLinkArtist:: @ 8158B76
+LilycoveCity_ContestLobby_Movement_PlayerFaceLinkArtist:
 	walk_in_place_faster_right
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkArtistBeginExit:: @ 8158B78
+LilycoveCity_ContestLobby_Movement_LinkArtistBeginExit:
 	walk_down
 	walk_down
 	walk_down
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer:: @ 8158B7C
+LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer:
 	delay_16
 	delay_16
 	delay_16
@@ -280,7 +282,7 @@ LilycoveCity_ContestLobby_Movement_LinkArtistReturnToPlayer:: @ 8158B7C
 	walk_in_place_faster_left
 	step_end
 
-LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist:: @ 8158B85
+LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist::
 	lockall
 	checkitem ITEM_CONTEST_PASS, 1
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ContestLobby_EventScript_RegistrationsFromFourNeedContestPass
@@ -291,18 +293,18 @@ LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist:: @ 8158B85
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_AskEnterLinkContestAgain:: @ 8158BAE
+LilycoveCity_ContestLobby_EventScript_AskEnterLinkContestAgain::
 	message LilycoveCity_ContestLobby_Text_EnterContest3
 	waitmessage
 	goto LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_RegistrationsFromFourNeedContestPass:: @ 8158BBA
+LilycoveCity_ContestLobby_EventScript_RegistrationsFromFourNeedContestPass::
 	msgbox LilycoveCity_ContestLobby_Text_RegistrationsFromFourNeedContestPass, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_SaveForLinkContest:: @ 8158BC4
+LilycoveCity_ContestLobby_EventScript_SaveForLinkContest::
 	msgbox LilycoveCity_ContestLobby_Text_ProgressWillBeSaved, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_ContestLobby_EventScript_CancelEnterLinkContest
 	call Common_EventScript_SaveGame
@@ -311,7 +313,7 @@ LilycoveCity_ContestLobby_EventScript_SaveForLinkContest:: @ 8158BC4
 	setflag FLAG_TEMP_3
 	return
 
-LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest:: @ 8158BF0
+LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest::
 	multichoice 0, 0, MULTI_ENTERINFO, FALSE
 	switch VAR_RESULT
 	case 0, LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType
@@ -320,18 +322,18 @@ LilycoveCity_ContestLobby_EventScript_AskEnterLinkContest:: @ 8158BF0
 	case MULTI_B_PRESSED, LilycoveCity_ContestLobby_EventScript_CancelEnterLinkContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_ExplainLinkContest:: @ 8158C27
+LilycoveCity_ContestLobby_EventScript_ExplainLinkContest::
 	msgbox LilycoveCity_ContestLobby_Text_Explain4PlayerContest, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelEnterLinkContest:: @ 8158C35
+LilycoveCity_ContestLobby_EventScript_CancelEnterLinkContest::
 	msgbox LilycoveCity_ContestLobby_Text_ParticipateAnotherTime, MSGBOX_DEFAULT
 	releaseall
 	clearflag FLAG_TEMP_3
 	end
 
-LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon:: @ 8158C42
+LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon::
 	msgbox LilycoveCity_ContestLobby_Text_EnterWhichPokemon3, MSGBOX_DEFAULT
 	setvar VAR_CONTEST_RANK, CONTEST_RANK_NORMAL
 	choosecontestmon
@@ -344,22 +346,22 @@ LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon:: @ 8158C42
 	goto_if_eq VAR_RESULT, CANT_ENTER_CONTEST_FAINTED, LilycoveCity_ContestLobby_EventScript_LinkCantEnterFainted
 	end
 
-LilycoveCity_ContestLobby_EventScript_LinkCantEnterLowRank:: @ 8158C96
+LilycoveCity_ContestLobby_EventScript_LinkCantEnterLowRank::
 	msgbox LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_LinkCantEnterEgg:: @ 8158CA4
+LilycoveCity_ContestLobby_EventScript_LinkCantEnterEgg::
 	msgbox LilycoveCity_ContestLobby_Text_EggCannotTakePart, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_LinkCantEnterFainted:: @ 8158CB2
+LilycoveCity_ContestLobby_EventScript_LinkCantEnterFainted::
 	msgbox LilycoveCity_ContestLobby_Text_MonInNoConditionForContest, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_EnterMonForLinkContest:: @ 8158CC0
+LilycoveCity_ContestLobby_EventScript_EnterMonForLinkContest::
 	copyvar VAR_0x8008, VAR_0x8004
 	message LilycoveCity_ContestLobby_Text_ConfirmContestMon
 	waitmessage
@@ -369,7 +371,7 @@ LilycoveCity_ContestLobby_EventScript_EnterMonForLinkContest:: @ 8158CC0
 	case YES, LilycoveCity_ContestLobby_EventScript_TrySetUpLinkContest
 	end
 
-LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType:: @ 8158CEA
+LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType::
 	call_if_unset FLAG_TEMP_3, LilycoveCity_ContestLobby_EventScript_SaveForLinkContest
 	message LilycoveCity_ContestLobby_Text_EnterWhichContest3
 	waitmessage
@@ -381,7 +383,7 @@ LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType:: @ 8158CEA
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon
 	end
 
-LilycoveCity_ContestLobby_EventScript_TrySetUpLinkContest:: @ 8158D24
+LilycoveCity_ContestLobby_EventScript_TrySetUpLinkContest::
 	message LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel
 	waitmessage
 	copyvar VAR_0x8004, VAR_RESULT
@@ -398,12 +400,12 @@ LilycoveCity_ContestLobby_EventScript_TrySetUpLinkContest:: @ 8158D24
 	case 2, LilycoveCity_ContestLobby_EventScript_CancelLinkTransmissionError
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentContest:: @ 8158D82
+LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentContest::
 	msgbox LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentChoices:: @ 8158D90
+LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentChoices::
 	special CloseLink
 	msgbox LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice, MSGBOX_DEFAULT
 	closemessage
@@ -411,7 +413,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkDifferentChoices:: @ 8158D90
 	clearflag FLAG_TEMP_3
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelLinkContest:: @ 8158DA1
+LilycoveCity_ContestLobby_EventScript_CancelLinkContest::
 	special CloseLink
 	msgbox LilycoveCity_ContestLobby_Text_ParticipateAnotherTime2, MSGBOX_DEFAULT
 	closemessage
@@ -419,7 +421,7 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkContest:: @ 8158DA1
 	clearflag FLAG_TEMP_3
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelLinkError:: @ 8158DB2
+LilycoveCity_ContestLobby_EventScript_CancelLinkError::
 	special CloseLink
 	msgbox LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain, MSGBOX_DEFAULT
 	closemessage
@@ -427,12 +429,12 @@ LilycoveCity_ContestLobby_EventScript_CancelLinkError:: @ 8158DB2
 	clearflag FLAG_TEMP_3
 	end
 
-LilycoveCity_ContestLobby_EventScript_CancelLinkTransmissionError:: @ 8158DC3
+LilycoveCity_ContestLobby_EventScript_CancelLinkTransmissionError::
 	msgbox LilycoveCity_ContestLobby_Text_TransmissionError, MSGBOX_DEFAULT
 	goto LilycoveCity_ContestLobby_EventScript_ChooseLinkContestType
 	end
 
-LilycoveCity_ContestLobby_EventScript_StartLinkContest:: @ 8158DD1
+LilycoveCity_ContestLobby_EventScript_StartLinkContest::
 	special GetContestPlayerId
 	addvar VAR_0x8004, 1
 	buffernumberstring STR_VAR_2, VAR_0x8004
@@ -442,7 +444,7 @@ LilycoveCity_ContestLobby_EventScript_StartLinkContest:: @ 8158DD1
 	goto LilycoveCity_ContestLobby_EventScript_EnterLinkContestHall
 	end
 
-LilycoveCity_ContestLobby_EventScript_EnterLinkContestHall:: @ 8158DEE
+LilycoveCity_ContestLobby_EventScript_EnterLinkContestHall::
 	call LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall
 	setvar VAR_CONTEST_HALL_STATE, 1
 	special SetLinkContestPlayerGfx
@@ -451,7 +453,7 @@ LilycoveCity_ContestLobby_EventScript_EnterLinkContestHall:: @ 8158DEE
 	call LilycoveCity_ContestLobby_EventScript_WarpToContestHall
 	end
 
-LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall:: @ 8158E0B
+LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall::
 	lockall
 	messageautoscroll LilycoveCity_ContestLobby_Text_ContestBeginShortly
 	waitmessage
@@ -480,7 +482,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToLinkContestHall:: @ 8158E0B
 	releaseall
 	return
 
-LilycoveCity_ContestLobby_Movement_PlayerWalkToLinkContestHall:: @ 8158E8E
+LilycoveCity_ContestLobby_Movement_PlayerWalkToLinkContestHall:
 	walk_right
 	walk_right
 	walk_right
@@ -493,24 +495,24 @@ LilycoveCity_ContestLobby_Movement_PlayerWalkToLinkContestHall:: @ 8158E8E
 	set_invisible
 	step_end
 
-LilycoveCity_ContestLobby_Movement_PlayerApproachLinkReceptionist:: @ 8158E99
+LilycoveCity_ContestLobby_Movement_PlayerApproachLinkReceptionist:
 	walk_in_place_faster_right
 	walk_right
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkReceptionistApproachCounter:: @ 8158E9C
+LilycoveCity_ContestLobby_Movement_LinkReceptionistApproachCounter:
 	walk_right
 	walk_right
 	walk_in_place_faster_down
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkReceptionistExitCounter:: @ 8158EA0
+LilycoveCity_ContestLobby_Movement_LinkReceptionistExitCounter:
 	walk_down
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkReceptionistWalkToContestHall:: @ 8158EA4
+LilycoveCity_ContestLobby_Movement_LinkReceptionistWalkToContestHall:
 	walk_right
 	walk_right
 	walk_right
@@ -522,11 +524,12 @@ LilycoveCity_ContestLobby_Movement_LinkReceptionistWalkToContestHall:: @ 8158EA4
 	set_invisible
 	step_end
 
-LilycoveCity_ContestLobby_Movement_LinkReceptionistFacePlayer:: @ 8158EAE
+LilycoveCity_ContestLobby_Movement_LinkReceptionistFacePlayer:
 	walk_in_place_faster_left
 	step_end
 
-LilycoveCity_ContestLobby_EventScript_ContestReceptionist:: @ 8158EB0
+@ EventScript_SpeakToContestReceptionist either ends or returns after a contest entry is submitted
+LilycoveCity_ContestLobby_EventScript_ContestReceptionist::
 	specialvar VAR_RESULT, IsContestDebugActive
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_ContestLobby_EventScript_SetDebug
 	setvar VAR_0x800B, STDSTRING_MASTER
@@ -540,8 +543,9 @@ LilycoveCity_ContestLobby_EventScript_ContestReceptionist:: @ 8158EB0
 	waitstate
 	end
 
-LilycoveCity_ContestLobby_EventScript_SetDebug:: @ 8158EE8
+LilycoveCity_ContestLobby_EventScript_SetDebug::
 	setflag FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR
+	@ BUG: copyvar treats 1 as a variable ID and dereferences NULL.
 	copyvar VAR_LILYCOVE_MUSEUM_2F_STATE, 1, warn=FALSE
 	additem ITEM_CONTEST_PASS
 	setvar VAR_0x800B, STDSTRING_MASTER
@@ -550,7 +554,7 @@ LilycoveCity_ContestLobby_EventScript_SetDebug:: @ 8158EE8
 	setflag FLAG_SYS_RIBBON_GET
 	end
 
-LilycoveCity_ContestLobby_EventScript_WarpToContestHall:: @ 8158F08
+LilycoveCity_ContestLobby_EventScript_WarpToContestHall::
 	switch VAR_CONTEST_CATEGORY
 	case CONTEST_CATEGORY_COOL, LilycoveCity_ContestLobby_EventScript_WarpToCoolContestHall
 	case CONTEST_CATEGORY_BEAUTY, LilycoveCity_ContestLobby_EventScript_WarpToBeautyContestHall
@@ -559,32 +563,32 @@ LilycoveCity_ContestLobby_EventScript_WarpToContestHall:: @ 8158F08
 	case CONTEST_CATEGORY_TOUGH, LilycoveCity_ContestLobby_EventScript_WarpToToughContestHall
 	return
 
-LilycoveCity_ContestLobby_EventScript_WarpToCoolContestHall:: @ 8158F45
+LilycoveCity_ContestLobby_EventScript_WarpToCoolContestHall::
 	setwarp MAP_CONTEST_HALL_COOL, WARP_ID_NONE, 7, 5
 	special DoContestHallWarp
 	return
 
-LilycoveCity_ContestLobby_EventScript_WarpToBeautyContestHall:: @ 8158F52
+LilycoveCity_ContestLobby_EventScript_WarpToBeautyContestHall::
 	setwarp MAP_CONTEST_HALL_BEAUTY, WARP_ID_NONE, 7, 5
 	special DoContestHallWarp
 	return
 
-LilycoveCity_ContestLobby_EventScript_WarpToCuteContestHall:: @ 8158F5F
+LilycoveCity_ContestLobby_EventScript_WarpToCuteContestHall::
 	setwarp MAP_CONTEST_HALL_CUTE, WARP_ID_NONE, 7, 5
 	special DoContestHallWarp
 	return
 
-LilycoveCity_ContestLobby_EventScript_WarpToSmartContestHall:: @ 8158F6C
+LilycoveCity_ContestLobby_EventScript_WarpToSmartContestHall::
 	setwarp MAP_CONTEST_HALL_SMART, WARP_ID_NONE, 7, 5
 	special DoContestHallWarp
 	return
 
-LilycoveCity_ContestLobby_EventScript_WarpToToughContestHall:: @ 8158F79
+LilycoveCity_ContestLobby_EventScript_WarpToToughContestHall::
 	setwarp MAP_CONTEST_HALL_TOUGH, WARP_ID_NONE, 7, 5
 	special DoContestHallWarp
 	return
 
-LilycoveCity_ContestLobby_EventScript_LeadToContestHall:: @ 8158F86
+LilycoveCity_ContestLobby_EventScript_LeadToContestHall::
 	lockall
 	applywaitmovement LOCALID_CONTEST_LOBBY_RECEPTIONIST, LilycoveCity_ContestLobby_Movement_ReceptionistApproachCounter
 	playse SE_BRIDGE_WALK
@@ -607,7 +611,7 @@ LilycoveCity_ContestLobby_EventScript_LeadToContestHall:: @ 8158F86
 	releaseall
 	return
 
-LilycoveCity_ContestLobby_Movement_PlayerWalkToContestHall:: @ 8158FFE
+LilycoveCity_ContestLobby_Movement_PlayerWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -619,24 +623,24 @@ LilycoveCity_ContestLobby_Movement_PlayerWalkToContestHall:: @ 8158FFE
 	set_invisible
 	step_end
 
-LilycoveCity_ContestLobby_Movement_PlayerApproachReceptionist:: @ 8159008
+LilycoveCity_ContestLobby_Movement_PlayerApproachReceptionist:
 	walk_in_place_faster_left
 	walk_left
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ReceptionistApproachCounter:: @ 815900B
+LilycoveCity_ContestLobby_Movement_ReceptionistApproachCounter:
 	walk_left
 	walk_left
 	walk_in_place_faster_down
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ReceptionistExitCounter:: @ 815900F
+LilycoveCity_ContestLobby_Movement_ReceptionistExitCounter:
 	walk_down
 	walk_down
 	walk_in_place_faster_up
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 8159013
+LilycoveCity_ContestLobby_Movement_ReceptionistWalkToContestHall:
 	walk_left
 	walk_left
 	walk_left
@@ -647,70 +651,70 @@ LilycoveCity_ContestLobby_Movement_ReceptionistWalkToContestHall:: @ 8159013
 	set_invisible
 	step_end
 
-LilycoveCity_ContestLobby_Movement_ReceptionistFacePlayer:: @ 815901C
+LilycoveCity_ContestLobby_Movement_ReceptionistFacePlayer:
 	walk_in_place_faster_right
 	step_end
 
-LilycoveCity_ContestLobby_EventScript_BlackBelt:: @ 815901E
+LilycoveCity_ContestLobby_EventScript_BlackBelt::
 	msgbox LilycoveCity_ContestLobby_Text_MasterRankHereICome, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_Girl:: @ 8159027
+LilycoveCity_ContestLobby_EventScript_Girl::
 	goto_if_unset FLAG_RECEIVED_CONTEST_PASS, LilycoveCity_ContestLobby_EventScript_GetContestPassVerdanturf
 	msgbox LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_GetContestPassVerdanturf:: @ 8159039
+LilycoveCity_ContestLobby_EventScript_GetContestPassVerdanturf::
 	msgbox LilycoveCity_ContestLobby_Text_GetContestPassVerdanturf, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_Artist:: @ 8159042
+LilycoveCity_ContestLobby_EventScript_Artist::
 	msgbox LilycoveCity_ContestLobby_Text_EyesOpenToMon, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_FatMan:: @ 815904B
+LilycoveCity_ContestLobby_EventScript_FatMan::
 	msgbox LilycoveCity_ContestLobby_Text_ToughContestIsExtreme, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_Fisherman:: @ 8159054
+LilycoveCity_ContestLobby_EventScript_Fisherman::
 	msgbox LilycoveCity_ContestLobby_Text_LavishedCareOnMon, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_NinjaBoy:: @ 815905D
+LilycoveCity_ContestLobby_EventScript_NinjaBoy::
 	msgbox LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_ContestWinner1:: @ 8159066
+LilycoveCity_ContestLobby_EventScript_ContestWinner1::
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_MASTER_1
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_ContestWinner2:: @ 815906D
+LilycoveCity_ContestLobby_EventScript_ContestWinner2::
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_MASTER_2
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_ContestWinner3:: @ 8159074
+LilycoveCity_ContestLobby_EventScript_ContestWinner3::
 	lockall
 	fadescreen FADE_TO_BLACK
 	showcontestpainting CONTEST_WINNER_MASTER_3
 	releaseall
 	end
 
-LilycoveCity_ContestLobby_EventScript_Blender3Boy:: @ 815907B
+LilycoveCity_ContestLobby_EventScript_Blender3Boy::
 	msgbox BerryBlender_Text_LetsGetBlendingAlready, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_Blender3Girl:: @ 8159084
+LilycoveCity_ContestLobby_EventScript_Blender3Girl::
 	msgbox BerryBlender_Text_WhatKindOfPokeblockWillIGet, MSGBOX_NPC
 	end
 
-LilycoveCity_ContestLobby_EventScript_BerryBlenderSpeedRecords:: @ 815908D
-SlateportCity_ContestLobby_EventScript_BerryBlenderSpeedRecords:: @ 815908D
+LilycoveCity_ContestLobby_EventScript_BerryBlenderSpeedRecords::
+SlateportCity_ContestLobby_EventScript_BerryBlenderSpeedRecords::
 	lockall
 	special ShowBerryBlenderRecordWindow
 	waitbuttonpress

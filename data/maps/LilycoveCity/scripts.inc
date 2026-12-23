@@ -1,9 +1,9 @@
-LilycoveCity_MapScripts:: @ 814CA15
+LilycoveCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, LilycoveCity_OnLoad
 	.byte 0
 
-LilycoveCity_OnTransition:: @ 814CA20
+LilycoveCity_OnTransition:
 	setflag FLAG_VISITED_LILYCOVE_CITY
 	setvar VAR_CONTEST_HALL_STATE, 0
 	setflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
@@ -12,7 +12,7 @@ LilycoveCity_OnTransition:: @ 814CA20
 	call Common_EventScript_SetupRivalGfxId
 	end
 
-LilycoveCity_OnLoad:: @ 814CA3F
+LilycoveCity_OnLoad:
 	.ifndef SAPPHIRE
 	setmetatile 69, 4, METATILE_General_RockWall_WaterBase, TRUE
 	setmetatile 70, 4, METATILE_Lilycove_Hideout_Entrance_TopLeft, TRUE
@@ -31,7 +31,7 @@ LilycoveCity_OnLoad:: @ 814CA3F
 	call_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_RemoveEvilTeamBaseEntrance
 	end
 
-LilycoveCity_EventScript_SetWailmerMetatiles:: @ 814CABE
+LilycoveCity_EventScript_SetWailmerMetatiles::
 	setmetatile 76, 12, METATILE_Lilycove_Wailmer0, TRUE
 	setmetatile 77, 12, METATILE_Lilycove_Wailmer1, TRUE
 	setmetatile 76, 13, METATILE_Lilycove_Wailmer2, TRUE
@@ -46,7 +46,7 @@ LilycoveCity_EventScript_SetWailmerMetatiles:: @ 814CABE
 	setmetatile 78, 17, METATILE_Lilycove_Wailmer3, TRUE
 	return
 
-LilycoveCity_EventScript_RemoveEvilTeamBaseEntrance:: @ 814CB2B
+LilycoveCity_EventScript_RemoveEvilTeamBaseEntrance::
 	setmetatile 69, 4, METATILE_General_RockWall_WaterBase, TRUE
 	setmetatile 70, 4, METATILE_General_RockWall_WaterBase, TRUE
 	setmetatile 71, 4, METATILE_General_RockWall_WaterBase, TRUE
@@ -57,7 +57,7 @@ LilycoveCity_EventScript_RemoveEvilTeamBaseEntrance:: @ 814CB2B
 	setmetatile 72, 5, METATILE_General_RockWall_SandBase, TRUE
 	return
 
-LilycoveCity_EventScript_BerryGentleman:: @ 814CB74
+LilycoveCity_EventScript_BerryGentleman::
 	lock
 	faceplayer
 	dotimebasedevents
@@ -72,16 +72,16 @@ LilycoveCity_EventScript_BerryGentleman:: @ 814CB74
 	release
 	end
 
-LilycoveCity_EventScript_ReceivedBerry:: @ 814CBB4
+LilycoveCity_EventScript_ReceivedBerry::
 	msgbox LilycoveCity_Text_PokeblocksSuitPokemon, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_EventScript_Man3:: @ 814CBBE
+LilycoveCity_EventScript_Man3::
 	msgbox LilycoveCity_Text_ContestHallInTown, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_Girl:: @ 814CBC7
+LilycoveCity_EventScript_Girl::
 	lock
 	faceplayer
 	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_GirlEvilTeamGone
@@ -89,16 +89,16 @@ LilycoveCity_EventScript_Girl:: @ 814CBC7
 	release
 	end
 
-LilycoveCity_EventScript_GirlEvilTeamGone:: @ 814CBDC
+LilycoveCity_EventScript_GirlEvilTeamGone::
 	msgbox LilycoveCity_Text_GoingToMoveDeleterForHMs, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_EventScript_RichBoy:: @ 814CBE6
+LilycoveCity_EventScript_RichBoy::
 	msgbox LilycoveCity_Text_ImFromKanto, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_Sailor2:: @ 814CBEF
+LilycoveCity_EventScript_Sailor2::
 	lock
 	faceplayer
 	goto_if_set FLAG_EVIL_TEAM_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Sailor2EvilTeamGone
@@ -106,12 +106,12 @@ LilycoveCity_EventScript_Sailor2:: @ 814CBEF
 	release
 	end
 
-LilycoveCity_EventScript_Sailor2EvilTeamGone:: @ 814CC04
+LilycoveCity_EventScript_Sailor2EvilTeamGone::
 	msgbox LilycoveCity_Text_SomeonePuntedEvilTeamOut, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_EventScript_Woman2:: @ 814CC0E
+LilycoveCity_EventScript_Woman2::
 	lock
 	faceplayer
 	goto_if_set FLAG_EVIL_TEAM_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Woman2EvilTeamGone
@@ -119,24 +119,24 @@ LilycoveCity_EventScript_Woman2:: @ 814CC0E
 	release
 	end
 
-LilycoveCity_EventScript_Woman2EvilTeamGone:: @ 814CC23
+LilycoveCity_EventScript_Woman2EvilTeamGone::
 	msgbox LilycoveCity_Text_MissingPokemonCameBack, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_EventScript_Man2:: @ 814CC2D
+LilycoveCity_EventScript_Man2::
 	msgbox LilycoveCity_Text_ImArtDealer, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_ExpertM1:: @ 814CC36
+LilycoveCity_EventScript_ExpertM1::
 	msgbox LilycoveCity_Text_SeaRemainsForeverYoung, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_ExpertF:: @ 814CC3F
+LilycoveCity_EventScript_ExpertF::
 	msgbox LilycoveCity_Text_SixtyYearsAgoHusbandProposed, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_ExpertM2:: @ 814CC48
+LilycoveCity_EventScript_ExpertM2::
 	lock
 	faceplayer
 	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_ExpertM2EvilTeamGone
@@ -144,24 +144,24 @@ LilycoveCity_EventScript_ExpertM2:: @ 814CC48
 	release
 	end
 
-LilycoveCity_EventScript_ExpertM2EvilTeamGone:: @ 814CC5D
+LilycoveCity_EventScript_ExpertM2EvilTeamGone::
 	msgbox LilycoveCity_Text_EvilTeamLotGoneForGood, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_EventScript_CitySign:: @ 814CC67
+LilycoveCity_EventScript_CitySign::
 	msgbox LilycoveCity_Text_CitySign, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_ContestHallSign:: @ 814CC70
+LilycoveCity_EventScript_ContestHallSign::
 	msgbox LilycoveCity_Text_ContestHallSign, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_MotelSign:: @ 814CC79
+LilycoveCity_EventScript_MotelSign::
 	msgbox LilycoveCity_Text_MotelSign, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_MuseumSign:: @ 814CC82
+LilycoveCity_EventScript_MuseumSign::
 	lockall
 	specialvar VAR_0x8004, CountPlayerMuseumPaintings
 	switch VAR_0x8004
@@ -170,36 +170,36 @@ LilycoveCity_EventScript_MuseumSign:: @ 814CC82
 	releaseall
 	end
 
-LilycoveCity_EventScript_MuseumSignNoPaintings:: @ 814CCA2
+LilycoveCity_EventScript_MuseumSignNoPaintings::
 	msgbox LilycoveCity_Text_MuseumSign, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LilycoveCity_EventScript_HarborSign:: @ 814CCAC
+LilycoveCity_EventScript_HarborSign::
 	lockall
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_HarborSignFerryReady
 	msgbox LilycoveCity_Text_HarborSignUnderConstruction, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LilycoveCity_EventScript_HarborSignFerryReady:: @ 814CCC0
+LilycoveCity_EventScript_HarborSignFerryReady::
 	msgbox LilycoveCity_Text_HarborSign, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LilycoveCity_EventScript_TrainerFanClubSign:: @ 814CCCA
+LilycoveCity_EventScript_TrainerFanClubSign::
 	msgbox LilycoveCity_Text_TrainerFanClubSign, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_DepartmentStoreSign:: @ 814CCD3
+LilycoveCity_EventScript_DepartmentStoreSign::
 	msgbox LilycoveCity_Text_DepartmentStoreSign, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_MoveDeletersHouseSign:: @ 814CCDC
+LilycoveCity_EventScript_MoveDeletersHouseSign::
 	msgbox LilycoveCity_Text_MoveDeletersHouseSign, MSGBOX_SIGN
 	end
 
-LilycoveCity_EventScript_WailmerTrainerGrunt:: @ 814CCE5
+LilycoveCity_EventScript_WailmerTrainerGrunt::
 	lockall
 	goto_if_set FLAG_MET_WAILMER_TRAINER, LilycoveCity_EventScript_MetWailmerTrainer
 	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
@@ -210,28 +210,28 @@ LilycoveCity_EventScript_WailmerTrainerGrunt:: @ 814CCE5
 	releaseall
 	end
 
-LilycoveCity_EventScript_MetWailmerTrainer:: @ 814CD18
+LilycoveCity_EventScript_MetWailmerTrainer::
 	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
 	releaseall
 	end
 
-LilycoveCity_EventScript_EvilTeamGrunt1:: @ 814CD22
+LilycoveCity_EventScript_EvilTeamGrunt1::
 	msgbox LilycoveCity_Text_MovedLootIntoHideoutToday, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_EvilTeamGrunt2:: @ 814CD2B
+LilycoveCity_EventScript_EvilTeamGrunt2::
 	msgbox LilycoveCity_Text_ChanceToDoBigThings, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_EvilTeamGrunt3:: @ 814CD34
+LilycoveCity_EventScript_EvilTeamGrunt3::
 	msgbox LilycoveCity_Text_DontGoNearCaveInCove, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_EvilTeamGrunt4:: @ 814CD3D
+LilycoveCity_EventScript_EvilTeamGrunt4::
 	msgbox LilycoveCity_Text_IfWorldBecomesOurs, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_Rival:: @ 814CD46
+LilycoveCity_EventScript_Rival::
 	lock
 	faceplayer
 	checkplayergender
@@ -239,7 +239,7 @@ LilycoveCity_EventScript_Rival:: @ 814CD46
 	goto_if_eq VAR_RESULT, FEMALE, LilycoveCity_EventScript_Brendan
 	end
 
-LilycoveCity_EventScript_May:: @ 814CD60
+LilycoveCity_EventScript_May::
 	playbgm MUS_ENCOUNTER_MAY, TRUE
 	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattleAgain
 	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattle
@@ -251,15 +251,15 @@ LilycoveCity_EventScript_May:: @ 814CD60
 	case 2, LilycoveCity_EventScript_BattleMayMudkip
 	end
 
-LilycoveCity_EventScript_MayAskToBattleAgain:: @ 814CDB0
+LilycoveCity_EventScript_MayAskToBattleAgain::
 	msgbox LilycoveCity_Text_MayBattleMe, MSGBOX_YESNO
 	return
 
-LilycoveCity_EventScript_MayAskToBattle:: @ 814CDB9
+LilycoveCity_EventScript_MayAskToBattle::
 	msgbox LilycoveCity_Text_MayShoppingLetsBattle, MSGBOX_YESNO
 	return
 
-LilycoveCity_EventScript_DeclineMayBattle:: @ 814CDC2
+LilycoveCity_EventScript_DeclineMayBattle::
 	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
 	msgbox LilycoveCity_Text_MayNotRaisingPokemon, MSGBOX_DEFAULT
 	savebgm MUS_DUMMY
@@ -267,7 +267,7 @@ LilycoveCity_EventScript_DeclineMayBattle:: @ 814CDC2
 	release
 	end
 
-LilycoveCity_EventScript_Brendan:: @ 814CDD3
+LilycoveCity_EventScript_Brendan::
 	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
 	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattleAgain
 	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattle
@@ -279,15 +279,15 @@ LilycoveCity_EventScript_Brendan:: @ 814CDD3
 	case 2, LilycoveCity_EventScript_BattleBrendanMudkip
 	end
 
-LilycoveCity_EventScript_BrendanAskToBattleAgain:: @ 814CE23
+LilycoveCity_EventScript_BrendanAskToBattleAgain::
 	msgbox LilycoveCity_Text_BrendanBattleMe, MSGBOX_YESNO
 	return
 
-LilycoveCity_EventScript_BrendanAskToBattle:: @ 814CE2C
+LilycoveCity_EventScript_BrendanAskToBattle::
 	msgbox LilycoveCity_Text_BrendanShoppingLetsBattle, MSGBOX_YESNO
 	return
 
-LilycoveCity_EventScript_DeclineBrendanBattle:: @ 814CE35
+LilycoveCity_EventScript_DeclineBrendanBattle::
 	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
 	msgbox LilycoveCity_Text_BrendanNoConfidence, MSGBOX_DEFAULT
 	savebgm MUS_DUMMY
@@ -295,37 +295,37 @@ LilycoveCity_EventScript_DeclineBrendanBattle:: @ 814CE35
 	release
 	end
 
-LilycoveCity_EventScript_BattleMayTreecko:: @ 814CE46
+LilycoveCity_EventScript_BattleMayTreecko::
 	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TREECKO, LilycoveCity_Text_MayDefeat
 	goto LilycoveCity_EventScript_DefeatedMay
 	end
 
-LilycoveCity_EventScript_BattleMayTorchic:: @ 814CE56
+LilycoveCity_EventScript_BattleMayTorchic::
 	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TORCHIC, LilycoveCity_Text_MayDefeat
 	goto LilycoveCity_EventScript_DefeatedMay
 	end
 
-LilycoveCity_EventScript_BattleMayMudkip:: @ 814CE66
+LilycoveCity_EventScript_BattleMayMudkip::
 	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_MUDKIP, LilycoveCity_Text_MayDefeat
 	goto LilycoveCity_EventScript_DefeatedMay
 	end
 
-LilycoveCity_EventScript_BattleBrendanTreecko:: @ 814CE76
+LilycoveCity_EventScript_BattleBrendanTreecko::
 	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TREECKO, LilycoveCity_Text_BrendanDefeat
 	goto LilycoveCity_EventScript_DefeatedBrendan
 	end
 
-LilycoveCity_EventScript_BattleBrendanTorchic:: @ 814CE86
+LilycoveCity_EventScript_BattleBrendanTorchic::
 	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TORCHIC, LilycoveCity_Text_BrendanDefeat
 	goto LilycoveCity_EventScript_DefeatedBrendan
 	end
 
-LilycoveCity_EventScript_BattleBrendanMudkip:: @ 814CE96
+LilycoveCity_EventScript_BattleBrendanMudkip::
 	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_MUDKIP, LilycoveCity_Text_BrendanDefeat
 	goto LilycoveCity_EventScript_DefeatedBrendan
 	end
 
-LilycoveCity_EventScript_DefeatedMay:: @ 814CEA6
+LilycoveCity_EventScript_DefeatedMay::
 	msgbox LilycoveCity_Text_MayGoingBackToLittleroot, MSGBOX_DEFAULT
 	setvar VAR_RESULT, FALSE
 	call_if_set FLAG_BADGE06_GET, LilycoveCity_EventScript_CheckFinalBadge
@@ -336,28 +336,28 @@ LilycoveCity_EventScript_DefeatedMay:: @ 814CEA6
 	goto LilycoveCity_EventScript_RivalFlyAway
 	end
 
-LilycoveCity_EventScript_CheckFinalBadge:: @ 814CEDE
+LilycoveCity_EventScript_CheckFinalBadge::
 	goto_if_set FLAG_BADGE08_GET, LilycoveCity_EventScript_HasFinalBadge
 	return
 
-LilycoveCity_EventScript_HasFinalBadge:: @ 814CEE8
+LilycoveCity_EventScript_HasFinalBadge::
 	setvar VAR_RESULT, TRUE
 	return
 
-LilycoveCity_EventScript_MayCollectBadges:: @ 814CEEE
+LilycoveCity_EventScript_MayCollectBadges::
 	msgbox LilycoveCity_Text_MayYouGoingToCollectBadges, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_EventScript_MayPokemonLeague:: @ 814CEF7
+LilycoveCity_EventScript_MayPokemonLeague::
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_MayBattleTower
 	msgbox LilycoveCity_Text_MayYouGoingToPokemonLeague, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_EventScript_MayBattleTower:: @ 814CF09
+LilycoveCity_EventScript_MayBattleTower::
 	msgbox LilycoveCity_Text_MayYouGoingToBattleTower, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_EventScript_DefeatedBrendan:: @ 814CF12
+LilycoveCity_EventScript_DefeatedBrendan::
 	msgbox LilycoveCity_Text_BrendanGoingBackToLittleroot, MSGBOX_DEFAULT
 	setvar VAR_RESULT, FALSE
 	call_if_set FLAG_BADGE06_GET, LilycoveCity_EventScript_CheckFinalBadge
@@ -367,20 +367,20 @@ LilycoveCity_EventScript_DefeatedBrendan:: @ 814CF12
 	goto LilycoveCity_EventScript_RivalFlyAway
 	end
 
-LilycoveCity_EventScript_BrendanCollectBadges:: @ 814CF47
+LilycoveCity_EventScript_BrendanCollectBadges::
 	msgbox LilycoveCity_Text_BrendanYouGoingToCollectBadges, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_EventScript_BrendanPokemonLeague:: @ 814CF50
+LilycoveCity_EventScript_BrendanPokemonLeague::
 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_BrendanBattleTower
 	msgbox LilycoveCity_Text_BrendanYouGoingToPokemonLeague, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_EventScript_BrendanBattleTower:: @ 814CF62
+LilycoveCity_EventScript_BrendanBattleTower::
 	msgbox LilycoveCity_Text_BrendanYouGoingToBattleTower, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_EventScript_RivalFlyAway:: @ 814CF6B
+LilycoveCity_EventScript_RivalFlyAway::
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	delay 50

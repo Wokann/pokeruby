@@ -1,7 +1,7 @@
-LilycoveCity_DepartmentStoreElevator_MapScripts:: @ 815A39B
+LilycoveCity_DepartmentStoreElevator_MapScripts::
 	.byte 0
 
-LilycoveCity_DepartmentStoreElevator_EventScript_Attendant:: @ 815A39C
+LilycoveCity_DepartmentStoreElevator_EventScript_Attendant::
 	lock
 	faceplayer
 	call_if_unset FLAG_TEMP_2, LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor
@@ -19,7 +19,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_Attendant:: @ 815A39C
 	case MULTI_B_PRESSED, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_1stFloor:: @ 815A402
+LilycoveCity_DepartmentStoreElevator_EventScript_1stFloor::
 	setdynamicwarp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F, WARP_ID_NONE, 2, 1
 	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	call LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator
@@ -27,7 +27,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_1stFloor:: @ 815A402
 	goto LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_2ndFloor:: @ 815A425
+LilycoveCity_DepartmentStoreElevator_EventScript_2ndFloor::
 	setdynamicwarp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_2F, WARP_ID_NONE, 2, 1
 	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	call LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator
@@ -35,7 +35,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_2ndFloor:: @ 815A425
 	goto LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_3rdFloor:: @ 815A448
+LilycoveCity_DepartmentStoreElevator_EventScript_3rdFloor::
 	setdynamicwarp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_3F, WARP_ID_NONE, 2, 1
 	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	call LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator
@@ -43,7 +43,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_3rdFloor:: @ 815A448
 	goto LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_4thFloor:: @ 815A46B
+LilycoveCity_DepartmentStoreElevator_EventScript_4thFloor::
 	setdynamicwarp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F, WARP_ID_NONE, 2, 1
 	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	call LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator
@@ -51,7 +51,7 @@ LilycoveCity_DepartmentStoreElevator_EventScript_4thFloor:: @ 815A46B
 	goto LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_5thFloor:: @ 815A48E
+LilycoveCity_DepartmentStoreElevator_EventScript_5thFloor::
 	setdynamicwarp MAP_LILYCOVE_CITY_DEPARTMENT_STORE_5F, WARP_ID_NONE, 2, 1
 	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F, LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	call LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator
@@ -59,18 +59,19 @@ LilycoveCity_DepartmentStoreElevator_EventScript_5thFloor:: @ 815A48E
 	goto LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect:: @ 815A4B1
+LilycoveCity_DepartmentStoreElevator_EventScript_ExitFloorSelect::
 	erasebox 0, 0, 29, 19
 	release
 	end
 
-LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator:: @ 815A4B8
+LilycoveCity_DepartmentStoreElevator_EventScript_MoveElevator::
 	erasebox 0, 0, 29, 19
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
 	special MoveElevator
 	setflag FLAG_TEMP_2
 	return
 
-LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor:: @ 815A4CF
+LilycoveCity_DepartmentStoreElevator_EventScript_SetFloor::
 	special SetDeptStoreFloor
 	return
+

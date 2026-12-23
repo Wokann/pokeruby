@@ -1,4 +1,4 @@
-LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot::
+LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot:
 	.string "Hum... Ils ont doublé leur clientèle en\n"
 	.string "faisant des POKéMON une attraction?\p"
 	.string "Je devrais peut-être faire d'un POKéMON\n"
@@ -12,11 +12,11 @@ LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithEvilTeam::
 	.string "Depuis que la TEAM {EVIL_TEAM} a débarqué en\n"
 	.string "ville, les touristes n'approchent plus.$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV::
+LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV:
 	.string "Hé, faut pas rester là!\n"
 	.string "J'vois pas la télé!$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem::
+LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem:
 	.string "Etonnant! Tu veux dire qu'un POKéMON\n"
 	.string "a trouvé un objet perdu par quelqu'un?\p"
 	.string "Ça par exemple! Si on avait un POKéMON\n"
@@ -34,7 +34,7 @@ LilycoveCity_CoveLilyMotel_1F_Text_HeardEvilTeamHideoutBusted::
 	.string "C'était une entreprise nommée... hum...\n"
 	.string "GAME quelque chose...$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar::
+LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
 	.string "Etonnant! Un POKéMON de garde a\n"
 	.string "attrapé un voleur?\p"
 	.string "Ça alors! Si on avait un POKéMON aussi\n"
@@ -42,7 +42,7 @@ LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar::
 	.string "On aimerait pouvoir garantir une\n"
 	.string "totale sécurité à notre clientèle.$"
 
-LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner::
+LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner:
 	.string "Oh, pardon! Désolé!\n"
 	.string "J'étais absorbé par la télé!\p"
 	.string "Oh, oui. Un grand groupe de clients\n"

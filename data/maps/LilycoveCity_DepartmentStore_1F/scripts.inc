@@ -1,11 +1,11 @@
-LilycoveCity_DepartmentStore_1F_MapScripts:: @ 8159D54
+LilycoveCity_DepartmentStore_1F_MapScripts::
 	.byte 0
 
-LilycoveCity_DepartmentStore_1F_EventScript_Greeter:: @ 8159D55
+LilycoveCity_DepartmentStore_1F_EventScript_Greeter::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk:: @ 8159D5E
+LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk::
 	lock
 	faceplayer
 	dotimebasedevents
@@ -42,61 +42,61 @@ LilycoveCity_DepartmentStore_1F_EventScript_LotteryClerk:: @ 8159D5E
 	goto LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPartyMon:: @ 8159E3A
+LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPartyMon::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPartyMon, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPCMon:: @ 8159E43
+LilycoveCity_DepartmentStore_1F_EventScript_TicketMatchPCMon::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPCMon, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_DepartmentStore_1F_EventScript_ComeBackTomorrow:: @ 8159E4C
+LilycoveCity_DepartmentStore_1F_EventScript_ComeBackTomorrow::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_ComeBackTomorrow, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain:: @ 8159E56
+LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_NoMatch:: @ 8159E60
+LilycoveCity_DepartmentStore_1F_EventScript_NoMatch::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_NoNumbersMatched, MSGBOX_DEFAULT
 	goto LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2:: @ 8159E6E
+LilycoveCity_DepartmentStore_1F_EventScript_PleaseVisitAgain2::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain2, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_TwoDigitMatch:: @ 8159E78
+LilycoveCity_DepartmentStore_1F_EventScript_TwoDigitMatch::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_TwoDigitsMatched, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_DepartmentStore_1F_EventScript_ThreeDigitMatch:: @ 8159E81
+LilycoveCity_DepartmentStore_1F_EventScript_ThreeDigitMatch::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_ThreeDigitsMatched, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_DepartmentStore_1F_EventScript_FourDigitMatch:: @ 8159E8A
+LilycoveCity_DepartmentStore_1F_EventScript_FourDigitMatch::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_FourDigitsMatched, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_DepartmentStore_1F_EventScript_FullMatch:: @ 8159E93
+LilycoveCity_DepartmentStore_1F_EventScript_FullMatch::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_AllFiveDigitsMatched, MSGBOX_DEFAULT
 	return
 
-LilycoveCity_DepartmentStore_1F_EventScript_RecordPrizeNoRoom:: @ 8159E9C
+LilycoveCity_DepartmentStore_1F_EventScript_RecordPrizeNoRoom::
 	copyvar VAR_POKELOT_PRIZE_ITEM, VAR_0x8005
 	goto LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize:: @ 8159EA7
+LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_NoRoomForThis, MSGBOX_DEFAULT
 	release
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_GivePrizeFromEarlier:: @ 8159EB1
+LilycoveCity_DepartmentStore_1F_EventScript_GivePrizeFromEarlier::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_PrizeWeveBeenHolding, MSGBOX_DEFAULT
 	giveitem VAR_POKELOT_PRIZE_ITEM
 	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_DepartmentStore_1F_EventScript_NoRoomForPrize
@@ -104,19 +104,19 @@ LilycoveCity_DepartmentStore_1F_EventScript_GivePrizeFromEarlier:: @ 8159EB1
 	release
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_PokefanF:: @ 8159ED7
+LilycoveCity_DepartmentStore_1F_EventScript_PokefanF::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_LittleGirl:: @ 8159EE0
+LilycoveCity_DepartmentStore_1F_EventScript_LittleGirl::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_MomBuyingMeFurniture, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_PokefanM:: @ 8159EE9
+LilycoveCity_DepartmentStore_1F_EventScript_PokefanM::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill, MSGBOX_NPC
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_Azumarill:: @ 8159EF2
+LilycoveCity_DepartmentStore_1F_EventScript_Azumarill::
 	lock
 	faceplayer
 	waitse
@@ -126,6 +126,6 @@ LilycoveCity_DepartmentStore_1F_EventScript_Azumarill:: @ 8159EF2
 	release
 	end
 
-LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign:: @ 8159F05
+LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign::
 	msgbox LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign, MSGBOX_SIGN
 	end
