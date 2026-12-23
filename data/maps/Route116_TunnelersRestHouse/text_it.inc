@@ -1,4 +1,4 @@
-Route116_TunnelersRestHouse_Text_WeHadToStopBoring::
+Route116_TunnelersRestHouse_Text_WeHadToStopBoring:
 	.string "Il TUNNEL MENFERRO...\p"
 	.string "All'inizio eravamo un'enorme squadra che\n"
 	.string "scavava con i macchinari più moderni.\l"
@@ -8,7 +8,7 @@ Route116_TunnelersRestHouse_Text_WeHadToStopBoring::
 	.string "E adesso non abbiamo nulla da fare\n"
 	.string "se non girarci i pollici...$"
 
-Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf::
+Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf:
 	.string "C'è un tizio che sta scavando per\n"
 	.string "raggiungere MENTANIA...\l"
 	.string "Tutto da solo... è disperato...\p"
@@ -16,13 +16,13 @@ Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf::
 	.string "macchine, per non disturbare i POKéMON\l"
 	.string "e per non danneggiare l'ambiente.$"
 
-Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel::
+Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel:
 	.string "Per arrivare a MENTANIA senza\n"
 	.string "passare di qua, devi raggiungere\l"
 	.string "BLURUVIA, di lì salpare per SELCEPOLI\l"
 	.string "ed attraversare CICLAMIPOLI.$"
 
-Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough::
+Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough:
 	.string "Sentito? È stato ultimato il TUNNEL\n"
 	.string "per MENTANIA!\p"
 	.string "Talvolta se speri intensamente,\n"

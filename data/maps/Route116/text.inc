@@ -1,4 +1,4 @@
-Route116_Text_ScoundrelMadeOffWithPeeko:: @ 817032A
+Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Ohhh, what am I to do?\p"
 	.string "We were on our walk, PEEKO and I, when\n"
 	.string "we were jumped by an odd thug...\p"
@@ -6,11 +6,11 @@ Route116_Text_ScoundrelMadeOffWithPeeko:: @ 817032A
 	.string "darling PEEKO!\p"
 	.string "Wrrrooooooaaaar! PEEKO!$"
 
-Route116_Text_WantToDigTunnel:: @ 81703CF
+Route116_Text_WantToDigTunnel:
 	.string "Nnn... Roar!\p"
 	.string "I want to dig that tunnel!$"
 
-Route116_Text_DiggingTunnelWhenGoonOrderedMeOut:: @ 81703F7
+Route116_Text_DiggingTunnelWhenGoonOrderedMeOut:
 	.string "Nnn... Roar!\n"
 	.string "What's going on?\p"
 	.string "I was digging the tunnel without any\n"
@@ -24,12 +24,12 @@ Route116_Text_DiggingTunnelWhenGoonOrderedMeOut:: @ 81703F7
 	.string "something stupid and startle the\l"
 	.string "POKéMON into an uproar.$"
 
-Route116_Text_GoonHightailedItOutOfTunnel:: @ 8170556
+Route116_Text_GoonHightailedItOutOfTunnel:
 	.string "Nnn... Roar!\p"
 	.string "That goofy goon hightailed it out of\n"
 	.string "the tunnel! I can go back to digging!$"
 
-Route116_Text_ThankYouTokenOfAppreciation:: @ 81705AE
+Route116_Text_ThankYouTokenOfAppreciation:
 	.string "Oh! It's you!\p"
 	.string "You're that person who not only helped\n"
 	.string "me in PETALBURG WOODS, but also got\l"
@@ -48,61 +48,61 @@ Route116_Text_ThankYouTokenOfAppreciation:: @ 81705AE
 	.string "As a token of our appreciation, this\n"
 	.string "is our gift to our wonderful TRAINER!$"
 
-Route116_Text_NewBallAvailableAtMart:: @ 81707B8
+Route116_Text_NewBallAvailableAtMart:
 	.string "Our new POKé BALL will be available\n"
 	.string "at the POKéMON MART in RUSTBORO.\p"
 	.string "Please do try it out!\n"
 	.string "Thank you and bye-bye!$"
 
-Route116_Text_BagIsJamPacked:: @ 817082A
+Route116_Text_BagIsJamPacked:
 	.string "Your BAG is jam-packed.\n"
 	.string "I can't give you this REPEAT BALL.$"
 
-Route116_Text_TokenOfAppreciation:: @ 8170865
+Route116_Text_TokenOfAppreciation:
 	.string "As a token of our appreciation for\n"
 	.string "your delivering our package, I have a\l"
 	.string "gift of a new kind of POKé BALL for our\l"
 	.string "most wonderful TRAINER!$"
 
-Route116_Text_CanYouHelpMeFindGlasses:: @ 81708EE
+Route116_Text_CanYouHelpMeFindGlasses:
 	.string "I dropped my glasses...\n"
 	.string "Can you help me find them?$"
 
-Route116_Text_MayISeeThoseGlasses:: @ 8170921
+Route116_Text_MayISeeThoseGlasses:
 	.string "Those glasses!\n"
 	.string "May I see them for a second?$"
 
-Route116_Text_NotWhatImLookingForMaybeTheyArentHere:: @ 817094D
+Route116_Text_NotWhatImLookingForMaybeTheyArentHere:
 	.string "Hmm...\n"
 	.string "These are BLACKGLASSES.\l"
 	.string "They're not what I'm looking for...\p"
 	.string "Maybe my glasses aren't around\n"
 	.string "here...$"
 
-Route116_Text_CantFindGlassesNotHere:: @ 81709B7
+Route116_Text_CantFindGlassesNotHere:
 	.string "Hmm...\n"
 	.string "I can't find my glasses anywhere...\l"
 	.string "Maybe they're not around here...$"
 
-Route116_Text_NotWhatImLookingFor:: @ 8170A03
+Route116_Text_NotWhatImLookingFor:
 	.string "Hmm...\n"
 	.string "These are BLACKGLASSES.\l"
 	.string "They're not what I'm looking for...$"
 
-Route116_Text_RouteSignRustboro:: @ 8170A46
+Route116_Text_RouteSignRustboro:
 	.string "ROUTE 116\n"
 	.string "{LEFT_ARROW} RUSTBORO CITY$"
 
-Route116_Text_RusturfTunnelSign:: @ 8170A60
+Route116_Text_RusturfTunnelSign:
 	.string "RUSTURF TUNNEL\n"
 	.string "“Linking RUSTBORO and VERDANTURF\p"
 	.string "“The tunnel project has been\n"
 	.string "canceled.”$"
 
-Route116_Text_TunnelersRestHouse:: @ 8170AB8
+Route116_Text_TunnelersRestHouse:
 	.string "TUNNELER'S REST HOUSE$"
 
-Route116_Text_TrainerTipsBToStopEvolution:: @ 8170ACE
+Route116_Text_TrainerTipsBToStopEvolution:
 	.string "TRAINER TIPS\p"
 	.string "If you want to stop a POKéMON from\n"
 	.string "evolving, press the B Button while it\l"
@@ -110,10 +110,11 @@ Route116_Text_TrainerTipsBToStopEvolution:: @ 8170ACE
 	.string "The startled POKéMON will stop.\p"
 	.string "This is called an evolution cancel.$"
 
-Route116_Text_TrainerTipsBagHasPockets:: @ 8170B7D
+Route116_Text_TrainerTipsBagHasPockets:
 	.string "TRAINER TIPS\p"
 	.string "Your BAG has several POCKETS.\p"
 	.string "Items you obtain are automatically\n"
 	.string "placed in the appropriate POCKETS.\p"
 	.string "No TRAINER can afford to be without\n"
 	.string "a BAG of their own.$"
+

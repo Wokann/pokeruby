@@ -1,4 +1,4 @@
-Route116_Text_ScoundrelMadeOffWithPeeko::
+Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Ooh, cosa farò mai?\p"
 	.string "Eravamo a passeggio, il mio PEEKO e io,\n"
 	.string "quando uno strano tipo ci ha assalito...\p"
@@ -6,11 +6,11 @@ Route116_Text_ScoundrelMadeOffWithPeeko::
 	.string "il mio amatissimo PEEKO!\p"
 	.string "Ohhh! PEEKO!$"
 
-Route116_Text_WantToDigTunnel::
+Route116_Text_WantToDigTunnel:
 	.string "Grrr...!\p"
 	.string "Voglio scavare il tunnel!$"
 
-Route116_Text_DiggingTunnelWhenGoonOrderedMeOut::
+Route116_Text_DiggingTunnelWhenGoonOrderedMeOut:
 	.string "Grrr...!\n"
 	.string "Che succede?\p"
 	.string "Scavavo il tunnel senza attrezzi,\n"
@@ -24,12 +24,12 @@ Route116_Text_DiggingTunnelWhenGoonOrderedMeOut::
 	.string "stupidaggine e provochi scompiglio fra\l"
 	.string "i POKéMON.$"
 
-Route116_Text_GoonHightailedItOutOfTunnel::
+Route116_Text_GoonHightailedItOutOfTunnel:
 	.string "Grrr...!\p"
 	.string "Quel tipaccio se n'è andato dal tunnel!\n"
 	.string "Posso tornare a scavare!$"
 
-Route116_Text_ThankYouTokenOfAppreciation::
+Route116_Text_ThankYouTokenOfAppreciation:
 	.string "Oh! Sei tu!\p"
 	.string "Non solo mi hai aiutato nel BOSCO\n"
 	.string "PETALO, ma hai ritrovato anche \l"
@@ -48,61 +48,61 @@ Route116_Text_ThankYouTokenOfAppreciation::
 	.string "Eccotela, mitico ALLENATORE, come\n"
 	.string "segno della nostra riconoscenza!$"
 
-Route116_Text_NewBallAvailableAtMart::
+Route116_Text_NewBallAvailableAtMart:
 	.string "La nostra nuova POKé BALL sarà presto\n"
 	.string "disponibile al POKéMON-MARKET di\l"
 	.string "FERRUGIPOLI.\p"
 	.string "Provala!\n"
 	.string "Grazie e arrivederci!$"
 
-Route116_Text_BagIsJamPacked::
+Route116_Text_BagIsJamPacked:
 	.string "Il tuo ZAINO è pieno zeppo.\n"
 	.string "Non posso darti questa BIS BALL.$"
 
-Route116_Text_TokenOfAppreciation::
+Route116_Text_TokenOfAppreciation:
 	.string "Come segno di riconoscenza per aver\n"
 	.string "consegnato il pacchetto, ecco un\l"
 	.string "nuovo tipo di POKé BALL, solo per te,\l"
 	.string "mitico ALLENATORE!$"
 
-Route116_Text_CanYouHelpMeFindGlasses::
+Route116_Text_CanYouHelpMeFindGlasses:
 	.string "Mi sono caduti gli occhiali...\n"
 	.string "Mi aiuti a cercarli?$"
 
-Route116_Text_MayISeeThoseGlasses::
+Route116_Text_MayISeeThoseGlasses:
 	.string "Quegli occhiali...!\n"
 	.string "Posso vederli un attimo?$"
 
-Route116_Text_NotWhatImLookingForMaybeTheyArentHere::
+Route116_Text_NotWhatImLookingForMaybeTheyArentHere:
 	.string "Uhm...\n"
 	.string "Questi sono OCCHIALINERI.\l"
 	.string "Non sono quelli che cerco...\p"
 	.string "Forse i miei occhiali non sono qui\n"
 	.string "attorno...$"
 
-Route116_Text_CantFindGlassesNotHere::
+Route116_Text_CantFindGlassesNotHere:
 	.string "Uhm...\n"
 	.string "Non trovo i miei occhiali da nessuna\l"
 	.string "parte... Forse non sono qui...$"
 
-Route116_Text_NotWhatImLookingFor::
+Route116_Text_NotWhatImLookingFor:
 	.string "Uhm...\n"
 	.string "Questi sono OCCHIALINERI.\l"
 	.string "Non sono quelli che cerco...$"
 
-Route116_Text_RouteSignRustboro::
+Route116_Text_RouteSignRustboro:
 	.string "PERCORSO 116\n"
 	.string "{LEFT_ARROW} FERRUGIPOLI$"
 
-Route116_Text_RusturfTunnelSign::
+Route116_Text_RusturfTunnelSign:
 	.string "TUNNEL MENFERRO\n"
 	.string "“Collega FERRUGIPOLI e MENTANIA.\p"
 	.string "Progetto per il tunnel sospeso”.$"
 
-Route116_Text_TunnelersRestHouse::
+Route116_Text_TunnelersRestHouse:
 	.string "LOCANDA del TUNNEL$"
 
-Route116_Text_TrainerTipsBToStopEvolution::
+Route116_Text_TrainerTipsBToStopEvolution:
 	.string "CONSIGLI UTILI\p"
 	.string "Quando un POKéMON si sta evolvendo,\n"
 	.string "puoi bloccare il processo premendo \l"
@@ -110,7 +110,7 @@ Route116_Text_TrainerTipsBToStopEvolution::
 	.string "Quest'operazione è detta annullamento\n"
 	.string "dell'evoluzione.$"
 
-Route116_Text_TrainerTipsBagHasPockets::
+Route116_Text_TrainerTipsBagHasPockets:
 	.string "CONSIGLI UTILI\p"
 	.string "Il tuo ZAINO ha diverse TASCHE.\p"
 	.string "Gli strumenti ottenuti vengono\n"

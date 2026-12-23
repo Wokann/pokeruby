@@ -1,4 +1,4 @@
-Route116_TunnelersRestHouse_Text_WeHadToStopBoring::
+Route116_TunnelersRestHouse_Text_WeHadToStopBoring:
 	.string "El TÚNEL FERVERGAL...\p"
 	.string "Al principio teníamos un equipo con el\n"
 	.string "último grito en maquinaria trabajando\l"
@@ -9,7 +9,7 @@ Route116_TunnelersRestHouse_Text_WeHadToStopBoring::
 	.string "Por eso ahora nos dedicamos a\n"
 	.string "tocarnos la barriga...$"
 
-Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf::
+Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf:
 	.string "Hay un hombre que está cavando un\n"
 	.string "TÚNEL a VERDEGAL él solito.\l"
 	.string "Parece desesperado por terminar.\p"
@@ -17,13 +17,13 @@ Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf::
 	.string "máquinas, no molestará a los POKéMON\l"
 	.string "ni causará daños medioambientales...$"
 
-Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel::
+Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel:
 	.string "Para llegar a VERDEGAL sin usar el\n"
 	.string "TÚNEL, tienes que atravesar el mar\l"
 	.string "hasta AZULIZA, navegar a CIUDAD\l"
 	.string "PORTUAL y luego viajar a MALVALONA...$"
 
-Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough::
+Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough:
 	.string "¿Te has enterado? ¡Han terminado el\n"
 	.string "TÚNEL a VERDEGAL!\p"
 	.string "A veces creo que, si lo deseas de veras,\n"

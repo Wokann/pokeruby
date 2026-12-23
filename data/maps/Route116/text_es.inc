@@ -1,4 +1,4 @@
-Route116_Text_ScoundrelMadeOffWithPeeko::
+Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Oooooh... ¿Y ahora qué hago?\p"
 	.string "Estaba paseando con mi PEEKO cuando\n"
 	.string "un gamberro con muy mala pinta se\l"
@@ -7,11 +7,11 @@ Route116_Text_ScoundrelMadeOffWithPeeko::
 	.string "PEEKO precioso!\p"
 	.string "¡Buaaaaaaaaa! ¡PEEKO, vuelve!$"
 
-Route116_Text_WantToDigTunnel::
+Route116_Text_WantToDigTunnel:
 	.string "Cavando, me paso el día cavando...\p"
 	.string "¡Cavo que te cavo para acabar el túnel!$"
 
-Route116_Text_DiggingTunnelWhenGoonOrderedMeOut::
+Route116_Text_DiggingTunnelWhenGoonOrderedMeOut:
 	.string "Cavando, me paso el día cavando...\n"
 	.string "¿Qué pasa aquí?\p"
 	.string "¡Estaba excavando el túnel con mis\n"
@@ -25,12 +25,12 @@ Route116_Text_DiggingTunnelWhenGoonOrderedMeOut::
 	.string "Me preocupa que ese golfo haga alguna\n"
 	.string "tontería y los POKéMON se alboroten.$"
 
-Route116_Text_GoonHightailedItOutOfTunnel::
+Route116_Text_GoonHightailedItOutOfTunnel:
 	.string "Cavando, me paso el día cavando...\p"
 	.string "Ese matón de pacotilla ha salido por\n"
 	.string "patas del túnel. ¡Puedo seguir cavando!$"
 
-Route116_Text_ThankYouTokenOfAppreciation::
+Route116_Text_ThankYouTokenOfAppreciation:
 	.string "¡Anda, si eres tú!\p"
 	.string "¡Recuerdo bien que no sólo me ayudaste\n"
 	.string "en el BOSQUE PETALIA, sino que también\l"
@@ -49,69 +49,69 @@ Route116_Text_ThankYouTokenOfAppreciation::
 	.string "Queremos darte esta muestra en\n"
 	.string "reconocimiento a tu gran ayuda.$"
 
-Route116_Text_NewBallAvailableAtMart::
+Route116_Text_NewBallAvailableAtMart:
 	.string "Nuestra nueva POKé BALL estará a la\n"
 	.string "venta en la TIENDA POKéMON de\l"
 	.string "CIUDAD FÉRRICA.\p"
 	.string "¡Pruébala lo antes posible!\n"
 	.string "¡Hasta la próxima!$"
 
-Route116_Text_BagIsJamPacked::
+Route116_Text_BagIsJamPacked:
 	.string "La MOCHILA está a reventar de cosas.\n"
 	.string "No puedo darte esta ACOPIO BALL.$"
 
-Route116_Text_TokenOfAppreciation::
+Route116_Text_TokenOfAppreciation:
 	.string "Como agradecimiento por haber\n"
 	.string "entregado el paquete, quiero regalarte\l"
 	.string "un nuevo tipo de POKé BALL.\l"
 	.string "¡Ideal para los grandes ENTRENADORES!$"
 
-Route116_Text_CanYouHelpMeFindGlasses::
+Route116_Text_CanYouHelpMeFindGlasses:
 	.string "Se me han caído las gafas...\n"
 	.string "¿Me ayudas a buscarlas?$"
 
-Route116_Text_MayISeeThoseGlasses::
+Route116_Text_MayISeeThoseGlasses:
 	.string "Esas gafas...\n"
 	.string "¿Puedo verlas un momento?$"
 
-Route116_Text_NotWhatImLookingForMaybeTheyArentHere::
+Route116_Text_NotWhatImLookingForMaybeTheyArentHere:
 	.string "Mmmm...\n"
 	.string "Son unas GAFAS de SOL.\l"
 	.string "No son las que busco...\p"
 	.string "Puede que mis gafas no estén\n"
 	.string "por aquí después de todo.$"
 
-Route116_Text_CantFindGlassesNotHere::
+Route116_Text_CantFindGlassesNotHere:
 	.string "Mmmm...\n"
 	.string "No puedo encontrar mis gafas...\l"
 	.string "Puede que no estén por aquí.$"
 
-Route116_Text_NotWhatImLookingFor::
+Route116_Text_NotWhatImLookingFor:
 	.string "Mmmm...\n"
 	.string "Son unas GAFAS de SOL.\l"
 	.string "No son las que busco...$"
 
-Route116_Text_RouteSignRustboro::
+Route116_Text_RouteSignRustboro:
 	.string "RUTA 116\n"
 	.string "{LEFT_ARROW} CIUDAD FÉRRICA$"
 
-Route116_Text_RusturfTunnelSign::
+Route116_Text_RusturfTunnelSign:
 	.string "TÚNEL FERVERGAL\n"
 	.string "“Conecta CIUDAD FÉRRICA y VERDEGAL.\p"
 	.string "El proyecto de construcción del\n"
 	.string "túnel ha sido cancelado”.$"
 
-Route116_Text_TunnelersRestHouse::
+Route116_Text_TunnelersRestHouse:
 	.string "POSADA del TUNELERO$"
 
-Route116_Text_TrainerTipsBToStopEvolution::
+Route116_Text_TrainerTipsBToStopEvolution:
 	.string "PISTAS para ENTRENADORES\p"
 	.string "Si quieres evitar que un POKéMON\n"
 	.string "evolucione, pulsa el Botón B cuando\l"
 	.string "vaya a hacerlo.\p"
 	.string "Esto se llama anula-evolución.$"
 
-Route116_Text_TrainerTipsBagHasPockets::
+Route116_Text_TrainerTipsBagHasPockets:
 	.string "PISTAS para ENTRENADORES\p"
 	.string "En la MOCHILA hay varios BOLSILLOS.\p"
 	.string "Los objetos se guardan en el BOLSILLO\n"
