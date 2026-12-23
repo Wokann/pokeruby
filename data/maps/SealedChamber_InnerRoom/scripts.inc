@@ -1,7 +1,7 @@
-SealedChamber_InnerRoom_MapScripts:: @ 815F1E7
+SealedChamber_InnerRoom_MapScripts::
 	.byte 0
 
-SealedChamber_InnerRoom_EventScript_BrailleBackWall:: @ 815F1E8
+SealedChamber_InnerRoom_EventScript_BrailleBackWall::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_FirstRelicanthLastWailord
 	goto_if_set FLAG_REGI_DOORS_OPENED, SealedChamber_InnerRoom_EventScript_NoEffect
@@ -27,42 +27,43 @@ SealedChamber_InnerRoom_EventScript_BrailleBackWall:: @ 815F1E8
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_NoEffect:: @ 815F247
+SealedChamber_InnerRoom_EventScript_NoEffect::
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_BrailleStoryPart1:: @ 815F249
+SealedChamber_InnerRoom_EventScript_BrailleStoryPart1::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_InThisCaveWeHaveLived
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_BrailleStoryPart2:: @ 815F257
+SealedChamber_InnerRoom_EventScript_BrailleStoryPart2::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_WeOweAllToThePokemon
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_BrailleStoryPart3:: @ 815F265
+SealedChamber_InnerRoom_EventScript_BrailleStoryPart3::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_ButWeSealedThePokemonAway
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_BrailleStoryPart4:: @ 815F273
+SealedChamber_InnerRoom_EventScript_BrailleStoryPart4::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_WeFearedIt
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_BrailleStoryPart5:: @ 815F281
+SealedChamber_InnerRoom_EventScript_BrailleStoryPart5::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_ThoseWithCourageHope
 	releaseall
 	end
 
-SealedChamber_InnerRoom_EventScript_BrailleStoryPart6:: @ 815F28F
+SealedChamber_InnerRoom_EventScript_BrailleStoryPart6::
 	lockall
 	braillemsgbox SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits
 	releaseall
 	end
+
