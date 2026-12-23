@@ -59,7 +59,7 @@ const u8 *const gContestEffectDescriptionPointers[] =
     [CONTEST_EFFECT_EXCITE_AUDIENCE_IN_ANY_CONTEST]        = gText_AppealExcitesAudienceInAnyContest,
     [CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS]  = gText_BadlyStartlesMonsGoodAppeals,
     [CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED]          = gText_AppealBestMoreCrowdExcited,
-    [CONTEST_EFFECT_DONT_EXCITE_AUDIENCE]                  = gText_TemporarilyStopCrowdExcited,
+    [CONTEST_EFFECT_DONT_EXCITE_AUDIENCE]                  = gText_TemporarilyStopCrowdExcited
 };
 
 #if GERMAN
@@ -92,7 +92,7 @@ static const u8 *const sUnusedComboMoveNameTexts[] =
     gText_Rest2,
     gText_Vicegrip,
     gText_DefenseCurl,
-    gText_LockOn,
+    gText_LockOn
 };
 
 #if GERMAN
@@ -113,7 +113,7 @@ const u8 *const gContestMoveTypeTextPointers[] =
     [CONTEST_CATEGORY_BEAUTY] = gContestMoveTypeBeautyText,
     [CONTEST_CATEGORY_CUTE]   = gContestMoveTypeCuteText,
     [CONTEST_CATEGORY_SMART]  = gContestMoveTypeSmartText,
-    [CONTEST_CATEGORY_TOUGH]  = gContestMoveTypeToughText,
+    [CONTEST_CATEGORY_TOUGH]  = gContestMoveTypeToughText
 };
 
 #if GERMAN
@@ -142,7 +142,7 @@ static const u8 *const sUnusedAppealResultTexts[] =
     gText_WorkedHardAsStandoutMon,
     gText_JudgedLookedOnExpectantly,
     gText_WorkedRatherWell,
-    gText_WorkedLittleBetterThanUsual,
+    gText_WorkedLittleBetterThanUsual
 };
 
 #if GERMAN
@@ -207,7 +207,7 @@ static const u8 *const sUnusedRoundResultTexts[] =
     gText_EmptyContestString,
     gText_EmptyContestString,
     gText_JammedAppealsMadeEvenLessNoticeable,
-    gText_EveryonesAppealsMadeSame,
+    gText_EveryonesAppealsMadeSame
 };
 
 #if GERMAN
@@ -285,7 +285,7 @@ static const u8 *const sAppealResultTexts[] =
     [CONTEST_STRING_NO_CONDITION_IMPROVE]      = gText_CouldntImproveItsCondition,
     [CONTEST_STRING_BAD_CONDITION_WEAK_APPEAL] = gText_BadConditionResultedInWeakAppeal,
     [CONTEST_STRING_UNAFFECTED]                = gText_MonWasUnaffected,
-    [CONTEST_STRING_ATTRACTED_ATTENTION]       = gText_AttractedCrowdsAttention,
+    [CONTEST_STRING_ATTRACTED_ATTENTION]       = gText_AttractedCrowdsAttention
 };
 
 #if GERMAN
@@ -306,7 +306,7 @@ static const u8 *const sContestConditions[] =
     [CONTEST_CATEGORY_BEAUTY] = gText_Contest_Beauty,
     [CONTEST_CATEGORY_CUTE]   = gText_Contest_Cuteness,
     [CONTEST_CATEGORY_SMART]  = gText_Contest_Smartness,
-    [CONTEST_CATEGORY_TOUGH]  = gText_Contest_Toughness,
+    [CONTEST_CATEGORY_TOUGH]  = gText_Contest_Toughness
 };
 
 #if GERMAN
@@ -328,7 +328,7 @@ static const u8 *const sInvalidContestMoveNames[] =
     [CONTEST_CATEGORY_CUTE]    = gText_CuteMove,
     [CONTEST_CATEGORY_SMART]   = gText_SmartMove,
     [CONTEST_CATEGORY_TOUGH]   = gText_ToughMove,
-    [CONTEST_CATEGORIES_COUNT] = gText_3QuestionMarks,
+    [CONTEST_CATEGORIES_COUNT] = gText_3QuestionMarks
 };
 
 #if GERMAN
