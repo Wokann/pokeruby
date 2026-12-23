@@ -145,7 +145,7 @@ struct UsePokeblockSession
     /*0x04*/ MainCallback exitCallback;
     /*0x08*/ struct Pokeblock *pokeblock;
     /*0x0C*/ struct Pokemon *mon;
-    /*0x10*/ u8 stringBuffer[0x40];
+    /*0x10*/ u8 stringBuffer[64];
     /*0x50*/ u8 mainState;
     /*0x51*/ u8 unused1;
     /*0x52*/ u8 timer;

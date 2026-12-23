@@ -3318,7 +3318,7 @@ void SetMenuText(u8 textId)
     u8 width;
     u8 widthInTiles;
 
-    if (gPokemonStorageSystemPtr->menuItemsCount < 7)
+    if (gPokemonStorageSystemPtr->menuItemsCount < ARRAY_COUNT(gPokemonStorageSystemPtr->menuItems))
     {
         struct StorageMenu *menu = &gPokemonStorageSystemPtr->menuItems[gPokemonStorageSystemPtr->menuItemsCount];
         menu->text = sMenuTexts[textId];
