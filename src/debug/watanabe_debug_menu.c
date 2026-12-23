@@ -2348,7 +2348,7 @@ void InitSeePokemonGraphics(void)
     DmaCopy16Defvars(3, gWatanabeGraphicsBrowserTiles, BG_SCREEN_ADDR(28), sizeof(gWatanabeGraphicsBrowserTiles));
     LoadPalette(gWatanabeGraphicsBrowserPalette, BG_PLTT_ID(8), sizeof(gWatanabeGraphicsBrowserPalette));
     backdropColor = RGB_WHITE;
-    LoadPalette(&backdropColor, 0, sizeof(backdropColor));
+    LoadPalette(&backdropColor, BG_PLTT_ID(0), sizeof(backdropColor));
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     REG_WIN0H = 0;
     REG_WIN0V = 0;
@@ -2556,14 +2556,14 @@ void Task_WatanabeDebugHandlePokemonGraphicsInput(u8 taskId)
     else if (JOY_REPEAT(DPAD_RIGHT) && gWatanabeGraphicsBrowserState->editableColorIndex < 14)
     {
         struct WatanabeGraphicsBrowserState *volatile *statePtr = &gWatanabeGraphicsBrowserState;
-        ((u16 *)PLTT)[0x81 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
+        ((u16 *)PLTT)[BG_PLTT_ID(8) + 1 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
         (*statePtr)->editableColorIndex++;
         gTasks[taskId].func = Task_WatanabeDebugRefreshPokemonPalette;
     }
     else if (JOY_REPEAT(DPAD_LEFT) && gWatanabeGraphicsBrowserState->editableColorIndex > 0)
     {
         struct WatanabeGraphicsBrowserState *volatile *statePtr = &gWatanabeGraphicsBrowserState;
-        ((u16 *)PLTT)[0x81 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
+        ((u16 *)PLTT)[BG_PLTT_ID(8) + 1 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
         (*statePtr)->editableColorIndex--;
         gTasks[taskId].func = Task_WatanabeDebugRefreshPokemonPalette;
     }
@@ -2571,11 +2571,11 @@ void Task_WatanabeDebugHandlePokemonGraphicsInput(u8 taskId)
     {
         gWatanabeGraphicsBrowserState->useShinyPalette ^= 1;
         if (gWatanabeGraphicsBrowserState->useShinyPalette)
-            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 0), gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, 0x20);
+            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 0), OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), PLTT_SIZE_4BPP);
         else
-            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 9), gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, 0x20);
-        CpuCopy16(gPlttBufferUnfaded + gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, gPlttBufferUnfaded + 0x80, 32);
-        CpuCopy16(gPlttBufferUnfaded + gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, gPlttBufferFaded + 0x80, 32);
+            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 9), OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), PLTT_SIZE_4BPP);
+        CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), gPlttBufferUnfaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+        CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), gPlttBufferFaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
         gTasks[taskId].func = Task_WatanabeDebugRefreshPokemonPalette;
     }
     else
@@ -2587,7 +2587,7 @@ void Task_WatanabeDebugHandlePokemonGraphicsInput(u8 taskId)
         }
         gWatanabeGraphicsBrowserState->palettePulsePhase += 4;
         gWatanabeGraphicsBrowserState->palettePulsePhase &= 0x1f;
-        ((u16 *)PLTT)[0xa1 + gWatanabeGraphicsBrowserState->editableColorIndex] = gWatanabePalettePulseValues[gWatanabeGraphicsBrowserState->palettePulsePhase];
+        ((u16 *)PLTT)[BG_PLTT_ID(10) + 1 + gWatanabeGraphicsBrowserState->editableColorIndex] = gWatanabePalettePulseValues[gWatanabeGraphicsBrowserState->palettePulsePhase];
     }
 }
 
@@ -2866,14 +2866,14 @@ void Task_WatanabeDebugHandleTrainerGraphicsInput(u8 taskId)
     else if (JOY_REPEAT(DPAD_RIGHT) && gWatanabeGraphicsBrowserState->editableColorIndex < 14)
     {
         struct WatanabeGraphicsBrowserState *volatile *statePtr = &gWatanabeGraphicsBrowserState;
-        ((u16 *)PLTT)[0x81 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
+        ((u16 *)PLTT)[BG_PLTT_ID(8) + 1 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
         (*statePtr)->editableColorIndex++;
         gTasks[taskId].func = Task_WatanabeDebugRefreshTrainerPalette;
     }
     else if (JOY_REPEAT(DPAD_LEFT) && gWatanabeGraphicsBrowserState->editableColorIndex > 0)
     {
         struct WatanabeGraphicsBrowserState *volatile *statePtr = &gWatanabeGraphicsBrowserState;
-        ((u16 *)PLTT)[0x81 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
+        ((u16 *)PLTT)[BG_PLTT_ID(8) + 1 + gWatanabeGraphicsBrowserState->editableColorIndex] = 0;
         (*statePtr)->editableColorIndex--;
         gTasks[taskId].func = Task_WatanabeDebugRefreshTrainerPalette;
     }
@@ -2882,21 +2882,21 @@ void Task_WatanabeDebugHandleTrainerGraphicsInput(u8 taskId)
         gWatanabeGraphicsBrowserState->useShinyPalette ^= 1;
         if (gWatanabeGraphicsBrowserState->useShinyPalette)
         {
-            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 0), gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, 0x20);
+            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 0), OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), PLTT_SIZE_4BPP);
         }
         else
         {
-            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 9), gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, 0x20);
+            LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(gWatanabeGraphicsBrowserState->graphicsId, 0, 9), OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), PLTT_SIZE_4BPP);
         }
-        CpuCopy16(gPlttBufferUnfaded + gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, gPlttBufferUnfaded + 0x80, 32);
-        CpuCopy16(gPlttBufferUnfaded + gWatanabeGraphicsBrowserState->spritePaletteNum * 16 + 0x100, gPlttBufferFaded + 0x80, 32);
+        CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), gPlttBufferUnfaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
+        CpuCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(gWatanabeGraphicsBrowserState->spritePaletteNum), gPlttBufferFaded + BG_PLTT_ID(8), PLTT_SIZE_4BPP);
         gTasks[taskId].func = Task_WatanabeDebugRefreshTrainerPalette;
     }
     else
     {
         gWatanabeGraphicsBrowserState->palettePulsePhase += 4;
         gWatanabeGraphicsBrowserState->palettePulsePhase &= 0x1f;
-        ((u16 *)PLTT)[0xa1 + gWatanabeGraphicsBrowserState->editableColorIndex] = gWatanabePalettePulseValues[gWatanabeGraphicsBrowserState->palettePulsePhase];
+        ((u16 *)PLTT)[BG_PLTT_ID(10) + 1 + gWatanabeGraphicsBrowserState->editableColorIndex] = gWatanabePalettePulseValues[gWatanabeGraphicsBrowserState->palettePulsePhase];
     }
 }
 
