@@ -591,32 +591,40 @@ static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
 {
     u8 collision = CheckForPlayerAvatarCollision(direction);
 
-    switch (collision)
+    if (collision)
     {
-    case COLLISION_LEDGE_JUMP:
-        PlayerJumpLedge(direction);
-        return;
-    default:
-        if (collision > COLLISION_ROTATING_GATE || collision < COLLISION_STOP_SURFING)
-            PlayerNotOnBikeCollide(direction);
-        return;
-    case COLLISION_NONE:
-        if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+        if (collision == COLLISION_LEDGE_JUMP)
         {
-			// speed 2 is fast, same speed as running
-            PlayerWalkFast(direction);
+            PlayerJumpLedge(direction);
             return;
-        }
-        if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER) && (heldKeys & B_BUTTON) && FlagGet(FLAG_SYS_B_DASH)
-         && RS_IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == FALSE)
-        {
-            PlayerRun(direction);
-            gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_DASH;
         }
         else
         {
-            PlayerWalkNormal(direction);
+            if (collision > COLLISION_ROTATING_GATE || collision < COLLISION_STOP_SURFING)
+            {
+                PlayerNotOnBikeCollide(direction);
+            }
+            return;
         }
+    }
+
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+    {
+        // speed 2 is fast, same speed as running
+        PlayerWalkFast(direction);
+        return;
+    }
+
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER) && (heldKeys & B_BUTTON) && FlagGet(FLAG_SYS_B_DASH)
+     && RS_IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == FALSE)
+    {
+        PlayerRun(direction);
+        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_DASH;
+        return;
+    }
+    else
+    {
+        PlayerWalkNormal(direction);
     }
 }
 
