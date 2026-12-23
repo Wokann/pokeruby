@@ -315,25 +315,30 @@ static const union AnimCmd sAnim_PressStart_4[] =
 };
 #endif
 
-// The German and French banners have two extra "Press Start" frames after the copyright frames.
-#if GERMAN || FRENCH
-#define NUM_PRESS_START_FRAMES 5
-#else
 #define NUM_PRESS_START_FRAMES 3
-#endif
 #define NUM_COPYRIGHT_FRAMES 5
 
-static const union AnimCmd *const sStartCopyrightBannerAnimTable[NUM_PRESS_START_FRAMES + NUM_COPYRIGHT_FRAMES] =
+// The German and French banners have two extra "Press Start" frames after the copyright frames.
+#if GERMAN || FRENCH
+#define NUM_EXTRA_PRESS_START_FRAMES 2
+#else
+#define NUM_EXTRA_PRESS_START_FRAMES 0
+#endif
+#define FIRST_EXTRA_PRESS_START_FRAME (NUM_PRESS_START_FRAMES + NUM_COPYRIGHT_FRAMES)
+
+static const union AnimCmd *const sStartCopyrightBannerAnimTable[FIRST_EXTRA_PRESS_START_FRAME + NUM_EXTRA_PRESS_START_FRAMES] =
 {
     sAnim_PressStart_0,
     sAnim_PressStart_1,
     sAnim_PressStart_2,
+    [NUM_PRESS_START_FRAMES] =
     sAnim_Copyright_0,
     sAnim_Copyright_1,
     sAnim_Copyright_2,
     sAnim_Copyright_3,
     sAnim_Copyright_4,
 #if GERMAN || FRENCH
+    [FIRST_EXTRA_PRESS_START_FRAME] =
     sAnim_PressStart_3,
     sAnim_PressStart_4,
 #endif
@@ -514,7 +519,7 @@ static void CreatePressStartBanner(s16 x, s16 y)
     u8 spriteId;
 
     x -= 32;
-    for (i = 0; i < 3; i++, x += 32)
+    for (i = 0; i < NUM_PRESS_START_FRAMES; i++, x += 32)
     {
         spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x, y, 0);
         StartSpriteAnim(&gSprites[spriteId], i);
@@ -522,7 +527,7 @@ static void CreatePressStartBanner(s16 x, s16 y)
     }
 #if GERMAN || FRENCH
     spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x, y, 0);
-    StartSpriteAnim(&gSprites[spriteId], 8);
+    StartSpriteAnim(&gSprites[spriteId], FIRST_EXTRA_PRESS_START_FRAME);
     gSprites[spriteId].sAnimate = TRUE;
 #if FRENCH
     x += 32;
@@ -530,7 +535,7 @@ static void CreatePressStartBanner(s16 x, s16 y)
 #else
     spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x - 0x60, y - 0x8, 0);
 #endif
-    StartSpriteAnim(&gSprites[spriteId], 9);
+    StartSpriteAnim(&gSprites[spriteId], FIRST_EXTRA_PRESS_START_FRAME + 1);
     gSprites[spriteId].sAnimate = TRUE;
 #endif
 }
@@ -544,7 +549,7 @@ static void CreateCopyrightBanner(s16 x, s16 y)
     for (i = 0; i < NUM_COPYRIGHT_FRAMES; i++, x += 32)
     {
         spriteId = CreateSprite(&sStartCopyrightBannerSpriteTemplate, x, y, 0);
-        StartSpriteAnim(&gSprites[spriteId], i + 3);
+        StartSpriteAnim(&gSprites[spriteId], i + NUM_PRESS_START_FRAMES);
     }
 }
 
