@@ -1803,19 +1803,19 @@ const u16 gHallOfFame_Pal[] = INCGFX_U16("graphics/misc/hof.png", ".gbapal");
 
 #if GERMAN
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/german/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/german/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 76");
+const u8 gEasyChatTextInputFrame_Gfx[] = INCGFX_U8("graphics/easy_chat/german/text_input_frame.png", ".4bpp.lz", "-num_tiles 76");
 #elif ITALIAN
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/italian/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/italian/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 73");
+const u8 gEasyChatTextInputFrame_Gfx[] = INCGFX_U8("graphics/easy_chat/italian/text_input_frame.png", ".4bpp.lz", "-num_tiles 73");
 #elif FRENCH
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/french/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/french/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 74");
+const u8 gEasyChatTextInputFrame_Gfx[] = INCGFX_U8("graphics/easy_chat/french/text_input_frame.png", ".4bpp.lz", "-num_tiles 74");
 #elif SPANISH
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/spanish/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/spanish/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 63");
+const u8 gEasyChatTextInputFrame_Gfx[] = INCGFX_U8("graphics/easy_chat/spanish/text_input_frame.png", ".4bpp.lz", "-num_tiles 63");
 #else
 const u32 gEasyChatMode_Gfx[] = INCGFX_U32("graphics/easy_chat/mode.png", ".4bpp.lz");
-const u8 gMenuWordGroupFrame_Gfx[] = INCGFX_U8("graphics/interface/wordgroup_frame.png", ".4bpp.lz", "-num_tiles 65");
+const u8 gEasyChatTextInputFrame_Gfx[] = INCGFX_U8("graphics/easy_chat/text_input_frame.png", ".4bpp.lz", "-num_tiles 65");
 #endif
 
 #if GERMAN
@@ -1823,8 +1823,8 @@ const u16 gEasyChatMode_Pal[] = INCGFX_U16("graphics/easy_chat/german/mode.png",
 #else
 const u16 gEasyChatMode_Pal[] = INCGFX_U16("graphics/easy_chat/mode.png", ".gbapal");
 #endif
-const u16 gMenuWordGroupFrame1_Pal[] = INCGFX_U16("graphics/interface/wordgroup_pink.pal", ".gbapal");
-const u16 gMenuWordGroupFrame2_Pal[] = INCGFX_U16("graphics/interface/wordgroup_blue.pal", ".gbapal");
+const u16 gEasyChatTextInputFramePink_Pal[] = INCGFX_U16("graphics/easy_chat/text_input_frame_pink.pal", ".gbapal");
+const u16 gEasyChatTextInputFrameBlue_Pal[] = INCGFX_U16("graphics/easy_chat/text_input_frame_blue.pal", ".gbapal");
 
 #if GERMAN
 const u32 gWallClock_Gfx[]          = INCGFX_U32("graphics/wallclock/german/clock.png", ".4bpp.lz");
@@ -1908,15 +1908,15 @@ const u16 gTilesetPalettes_General[][PLTT_SIZE_4BPP / sizeof(u16)] =
 
 const u16 gSummaryScreen_MoveEffect_Cancel_Tilemap[] = INCBIN_U16("graphics/summary_screen/effect_cancel.bin");
 #if GERMAN
-const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/german/wordgroup_layout.bin");
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/easy_chat/german/word_group.bin");
 #elif ITALIAN
-const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/italian/wordgroup_layout.bin");
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/easy_chat/italian/word_group.bin");
 #elif FRENCH
-const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/french/wordgroup_layout.bin");
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/easy_chat/french/word_group.bin");
 #elif SPANISH
-const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/spanish/wordgroup_layout.bin");
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/easy_chat/spanish/word_group.bin");
 #else
-const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/interface/wordgroup_layout.bin");
+const u8 ALIGNED(2) gEasyChatWordGroup_Tilemap[] = INCBIN_U8("graphics/easy_chat/word_group.bin");
 #endif
 const u8 gEasyChatFrame_Tilemap[] = INCBIN_U8("graphics/easy_chat/frame.bin");
 #if GERMAN

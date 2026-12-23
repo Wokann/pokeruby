@@ -976,9 +976,9 @@ void InitEasyChatBgs(void)
 
     CpuCopy16(gEasyChatWordGroup_Tilemap, gEasyChatScreen->wordGroupTilemapBuffer, sizeof(gEasyChatScreen->wordGroupTilemapBuffer));
     LZ77UnCompWram(gEasyChatInputSelect_Tilemap, gEasyChatScreen->inputSelectTilemapBuffer);
-    LZ77UnCompVram(gMenuWordGroupFrame_Gfx, BG_CHAR_ADDR(2));
+    LZ77UnCompVram(gEasyChatTextInputFrame_Gfx, BG_CHAR_ADDR(2));
     CpuCopy16(gEasyChatScreen->wordGroupTilemapBuffer, BG_SCREEN_ADDR(13), sizeof(gEasyChatScreen->wordGroupTilemapBuffer));
-    LoadPalette(gMenuWordGroupFrame1_Pal, BG_PLTT_ID(4), 2 * PLTT_SIZE_4BPP);
+    LoadPalette(gEasyChatTextInputFramePink_Pal, BG_PLTT_ID(4), 2 * PLTT_SIZE_4BPP);
 
     REG_BG2CNT = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(14) | BGCNT_TXT256x256;
 
@@ -1027,12 +1027,12 @@ void InitEasyChatFramePaletteBlend(void)
 
     for (i = 0; i < 3; i++)
     {
-        startColors[0] = R_VAL(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
-        endColors[0] = R_VAL(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
-        startColors[1] = G_VAL(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
-        endColors[1] = G_VAL(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
-        startColors[2] = B_VAL(*(gMenuWordGroupFrame2_Pal + i + 1)) << 8;
-        endColors[2] = B_VAL(*(gMenuWordGroupFrame2_Pal + i + 4)) << 8;
+        startColors[0] = R_VAL(*(gEasyChatTextInputFrameBlue_Pal + i + 1)) << 8;
+        endColors[0] = R_VAL(*(gEasyChatTextInputFrameBlue_Pal + i + 4)) << 8;
+        startColors[1] = G_VAL(*(gEasyChatTextInputFrameBlue_Pal + i + 1)) << 8;
+        endColors[1] = G_VAL(*(gEasyChatTextInputFrameBlue_Pal + i + 4)) << 8;
+        startColors[2] = B_VAL(*(gEasyChatTextInputFrameBlue_Pal + i + 1)) << 8;
+        endColors[2] = B_VAL(*(gEasyChatTextInputFrameBlue_Pal + i + 4)) << 8;
 
         for (colorComponent = 0; colorComponent < 3; colorComponent++)
             colorSteps[colorComponent] = (endColors[colorComponent] - startColors[colorComponent]) / 8;
