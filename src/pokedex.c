@@ -359,7 +359,7 @@ static const struct OamData sOamData_InterfaceText =
     .tileNum = 0,
     .priority = 0,
     .paletteNum = 0,
-    .affineParam = 0,
+    .affineParam = 0
 };
 
 static const struct OamData sOamData_RotatingPokeBall =

@@ -3634,17 +3634,17 @@ const struct SpriteFrameImage gRouletteUnstickMonShadowImages[] =
 
 static const union AffineAnimCmd sAffineAnim_Unused3[] =
 {
-    AFFINEANIMCMD_FRAME(128, 128, 0,  0),
-    AFFINEANIMCMD_FRAME(  2,   2, 0, 60),
+    AFFINEANIMCMD_FRAME(0x80, 0x80, 0, 0),
+    AFFINEANIMCMD_FRAME(2,    2,    0, 60),
     AFFINEANIMCMD_END
 };
 
 static const union AffineAnimCmd sAffineAnim_TaillowShadow[] =
 {
-    AFFINEANIMCMD_FRAME(256, 256, 0,  0),
-    AFFINEANIMCMD_FRAME( -2,   0, 0, 15),
-    AFFINEANIMCMD_FRAME( -1,  -2, 0, 15),
-    AFFINEANIMCMD_FRAME( -1,  -5, 0, 24),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-2,    0x0,   0, 15),
+    AFFINEANIMCMD_FRAME(-1,    -2,    0, 15),
+    AFFINEANIMCMD_FRAME(-1,    -5,    0, 24),
     AFFINEANIMCMD_END
 };
 
@@ -3660,7 +3660,7 @@ static const union AffineAnimCmd *const sAffineAnims_TaillowShadow[] =
 
 static const union AffineAnimCmd sAffineAnim_Unused4[] =
 {
-    AFFINEANIMCMD_FRAME(256, 256, 0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
     AFFINEANIMCMD_END
 };
 
