@@ -3629,14 +3629,14 @@ static void CreateSetStatusSprite(void)
 {
     struct Pokemon mon;
     u8 statusAnim;
-    u8 statusAndPkrs2;
+    u8 statusAnimIndex;
 
     CopyMonToSummaryStruct(&mon);
     statusAnim = GetMonAilment(&mon);
 
-    if (statusAnim)
+    if (statusAnim != 0)
     {
-        statusAndPkrs2 = statusAnim - 1;
+        statusAnimIndex = statusAnim - 1;
     }
     else
     {
@@ -3646,7 +3646,7 @@ static void CreateSetStatusSprite(void)
 
     if (sSpriteIds[SPRITE_ARR_ID_STATUS] == SPRITE_NONE)
         sSpriteIds[SPRITE_ARR_ID_STATUS] = CreateSprite(&sSpriteTemplate_StatusCondition, 64, 152, 0);
-    StartSpriteAnim(&gSprites[sSpriteIds[SPRITE_ARR_ID_STATUS]], statusAndPkrs2);
+    StartSpriteAnim(&gSprites[sSpriteIds[SPRITE_ARR_ID_STATUS]], statusAnimIndex);
 }
 
 static void CreateMonMarkingsSprite(struct Pokemon *mon)
