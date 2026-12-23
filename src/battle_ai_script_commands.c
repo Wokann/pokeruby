@@ -347,7 +347,7 @@ void BattleAI_SetupAIData(void)
         AI_THINKING_STRUCT->aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT;
 #endif
     else // otherwise, just set aiFlags to whatever flags the trainer has set in their data.
-        AI_THINKING_STRUCT->aiFlags = gTrainers[gTrainerBattleOpponent_A].aiFlags;
+       AI_THINKING_STRUCT->aiFlags = gTrainers[gTrainerBattleOpponent_A].aiFlags;
 #if DEBUG
     if (gDebugBattleFlags & BATTLE_DEBUG_OVERRIDE_AI_FLAGS)
         AI_THINKING_STRUCT->aiFlags = gDebugBattleTrainerAiFlags;
