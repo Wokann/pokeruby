@@ -1,4 +1,4 @@
-EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags:: @ 819FC13
+EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags::
 	clearflag FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
 	setflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
@@ -15,20 +15,20 @@ EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags:: @ 819FC13
 	call_if_unset FLAG_RECEIVED_HM_DIVE, EverGrandeCity_HallOfFame_EventScript_ShowHM08
 	return
 
-EverGrandeCity_HallOfFame_EventScript_ShowStevensHouseBeldum:: @ 819FC5A
+EverGrandeCity_HallOfFame_EventScript_ShowStevensHouseBeldum::
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_BELDUM_POKEBALL
 	return
 
-EverGrandeCity_HallOfFame_EventScript_ShowHM08:: @ 819FC5E
+EverGrandeCity_HallOfFame_EventScript_ShowHM08::
 	clearflag FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08
 	return
 
-EverGrandeCity_HallOfFame_EventScript_ReadyReceiveSSTicketEvent:: @ 819FC62
+EverGrandeCity_HallOfFame_EventScript_ReadyReceiveSSTicketEvent::
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 3
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 3
 	clearflag FLAG_HIDE_PLAYERS_HOUSE_DAD
 	return
 
-EverGrandeCity_HallOfFame_EventScript_ReadyLatiTVEvent:: @ 819FC70
+EverGrandeCity_HallOfFame_EventScript_ReadyLatiTVEvent::
 	setflag FLAG_SYS_TV_LATIAS_LATIOS
 	return

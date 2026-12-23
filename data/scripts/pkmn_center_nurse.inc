@@ -1,4 +1,4 @@
-Common_EventScript_PkmnCenterNurse:: @ 819FD5B
+Common_EventScript_PkmnCenterNurse::
 	lock
 	faceplayer
 	msgbox gText_WouldYouLikeToRestYourPkmn, MSGBOX_YESNO
@@ -6,7 +6,7 @@ Common_EventScript_PkmnCenterNurse:: @ 819FD5B
 	goto_if_eq VAR_RESULT, NO, EventScript_PkmnCenterNurse_Goodbye
 	end
 
-EventScript_PkmnCenterNurse_HealPkmn:: @ 819FD7C
+EventScript_PkmnCenterNurse_HealPkmn::
 	incrementgamestat GAME_STAT_USED_POKECENTER
 	message gText_IllTakeYourPkmn
 	waitmessage
@@ -19,7 +19,7 @@ EventScript_PkmnCenterNurse_HealPkmn:: @ 819FD7C
 	goto EventScript_PkmnCenterNurse_ReturnPkmn
 	end
 
-EventScript_PkmnCenterNurse_ReturnPkmn:: @ 819FDB0
+EventScript_PkmnCenterNurse_ReturnPkmn::
 	message gText_RestoredPkmnToFullHealth
 	waitmessage
 	applywaitmovement VAR_0x800B, Movement_PkmnCenterNurse_Bow
@@ -27,24 +27,24 @@ EventScript_PkmnCenterNurse_ReturnPkmn:: @ 819FDB0
 	waitmessage
 	return
 
-EventScript_PkmnCenterNurse_Goodbye:: @ 819FDC7
+EventScript_PkmnCenterNurse_Goodbye::
 	message gText_WeHopeToSeeYouAgain
 	waitmessage
 	return
 
-EventScript_PkmnCenterNurse_CheckPokerus:: @ 819FDCE
+EventScript_PkmnCenterNurse_CheckPokerus::
 	specialvar VAR_RESULT, IsPokerusInParty
 	goto_if_eq VAR_RESULT, TRUE, EventScript_PkmnCenterNurse_ExplainPokerus
 	goto_if_eq VAR_RESULT, FALSE, EventScript_PkmnCenterNurse_ReturnPkmn
 	end
 
-EventScript_PkmnCenterNurse_ExplainPokerus:: @ 819FDEA
+EventScript_PkmnCenterNurse_ExplainPokerus::
 	message gText_PokerusExplanation
 	waitmessage
 	setflag FLAG_POKERUS_EXPLAINED
 	return
 
-Movement_PkmnCenterNurse_Bow: @ 819FDF4
+Movement_PkmnCenterNurse_Bow:
 	nurse_joy_bow
 	delay_4
 	step_end

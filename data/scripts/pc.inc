@@ -1,4 +1,4 @@
-EventScript_PC:: @ 81A0009
+EventScript_PC::
 	lockall
 	setvar VAR_0x8004, PC_LOCATION_OTHER
 	special DoPCTurnOnEffect
