@@ -274,6 +274,11 @@ $(PKNAVOPTIONSGFXDIR)/german/options.4bpp: $(PKNAVOPTIONSGFXDIR)/german/hoenn_ma
                                            $(PKNAVOPTIONSGFXDIR)/german/switch_off.4bpp
 	@cat $^ >$@
 
+$(PKNAVOPTIONSGFXDIR)/condition_menu.4bpp: $(PKNAVOPTIONSGFXDIR)/party.4bpp \
+                                           $(PKNAVOPTIONSGFXDIR)/search.4bpp \
+                                           $(PKNAVOPTIONSGFXDIR)/condition_cancel.4bpp
+	@cat $^ >$@
+
 $(PKNAVOPTIONSGFXDIR)/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/cool.4bpp \
                                              $(PKNAVOPTIONSGFXDIR)/beauty.4bpp \
                                              $(PKNAVOPTIONSGFXDIR)/cute.4bpp \
@@ -295,6 +300,11 @@ $(PKNAVOPTIONSGFXDIR)/%/options.4bpp: $(PKNAVOPTIONSGFXDIR)/%/hoenn_map.4bpp \
                                       $(PKNAVOPTIONSGFXDIR)/%/trainers_eyes.4bpp \
                                       $(PKNAVOPTIONSGFXDIR)/%/ribbons.4bpp \
                                       $(PKNAVOPTIONSGFXDIR)/%/switch_off.4bpp
+	@cat $^ >$@
+
+$(PKNAVOPTIONSGFXDIR)/%/condition_menu.4bpp: $(PKNAVOPTIONSGFXDIR)/%/party.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/%/search.4bpp \
+                                             $(PKNAVOPTIONSGFXDIR)/%/condition_cancel.4bpp
 	@cat $^ >$@
 
 $(PKNAVOPTIONSGFXDIR)/%/condition_search.4bpp: $(PKNAVOPTIONSGFXDIR)/%/cool.4bpp \

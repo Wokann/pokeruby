@@ -1617,19 +1617,19 @@ const u8 gRegionMapCityZoomTiles_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/
 const u16 gPokenavHoennMap_Pal[] = INCGFX_U16("graphics/pokenav/map_menu.pal", ".gbapal");
 #if GERMAN
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
-const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/german/condition_menu.png", ".4bpp.lz");
+const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/options/german/condition_menu.4bpp", ".lz");
 #elif ITALIAN
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
-const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/italian/condition_menu.png", ".4bpp.lz");
+const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/options/italian/condition_menu.4bpp", ".lz");
 #elif FRENCH
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
-const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/french/condition_menu.png", ".4bpp.lz");
+const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/options/french/condition_menu.4bpp", ".lz");
 #elif SPANISH
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/german/zoom_tiles.png", ".gbapal");
-const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/spanish/condition_menu.png", ".4bpp.lz");
+const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/options/spanish/condition_menu.4bpp", ".lz");
 #else
 const u16 gRegionMapCityZoomTiles_Pal[] = INCGFX_U16("graphics/pokenav/region_map/zoom_tiles.png", ".gbapal");
-const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/condition_menu.png", ".4bpp.lz");
+const u8 gPokenavConditionMenu_Gfx[] = INCGFX_U8("graphics/pokenav/options/condition_menu.4bpp", ".lz");
 #endif
 const u16 gPokenavConditionMenu_Pal[] = INCGFX_U16("graphics/pokenav/options/condition.pal", ".gbapal");
 #if GERMAN
