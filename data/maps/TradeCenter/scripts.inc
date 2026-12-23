@@ -1,2 +1,3 @@
-TradeCenter_MapScripts:: @ 815F57D
+TradeCenter_MapScripts::
 	.byte 0
+
