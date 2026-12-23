@@ -915,16 +915,17 @@ static void Task_ShowMons(u8 taskId)
     }
 }
 
-#undef tDelay
 #undef tMainTaskId
+#undef tDelay
 #undef tShowMonsSceneNum
 
 #define tBikeMainTaskId data[1]
-#define tPlayer         data[2]
-#define tRival         data[3]
-#define tDelay         data[4]
-#define tSinIdx         data[5]
-#define sState         data[0]
+#define tPlayer data[2]
+#define tRival  data[3]
+#define tDelay  data[4]
+#define tSinIdx data[5]
+
+#define sState data[0]
 
 static void Task_BikeScene(u8 taskId)
 {
@@ -1151,10 +1152,10 @@ static void SetBikeScene(u8 scene, u8 taskId)
 #undef tTimer
 #undef tMainTaskId
 #undef tBikeMainTaskId
-#undef tPlayer
-#undef tRival
 #undef tDelay
 #undef tSinIdx
+#undef tRival
+#undef tPlayer
 
 static bool8 LoadBikeScene(u8 scene, u8 taskId)
 {
