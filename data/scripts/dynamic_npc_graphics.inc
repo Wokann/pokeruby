@@ -1,5 +1,4 @@
-
-Common_EventScript_SetupEvilTeamGfxIds:: @ 81A0196
+Common_EventScript_SetupEvilTeamGfxIds::
 	.ifdef SAPPHIRE
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_AQUA_MEMBER_M
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_AQUA_MEMBER_F
@@ -17,7 +16,7 @@ Common_EventScript_SetupEvilTeamGfxIds:: @ 81A0196
 	.endif
 	return
 
-Common_EventScript_SetupLegendaryGfxIds:: @ 81A01B5
+Common_EventScript_SetupLegendaryGfxIds::
 	.ifdef SAPPHIRE
 	setvar VAR_OBJ_GFX_ID_8, OBJ_EVENT_GFX_KYOGRE_FRONT
 	setvar VAR_OBJ_GFX_ID_9, OBJ_EVENT_GFX_KYOGRE_ASLEEP

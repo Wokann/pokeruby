@@ -1,67 +1,66 @@
-
-Route120_EventScript_Kecleon1:: @ 81A0539
+Route120_EventScript_Kecleon1::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 1
 	goto EventScript_Kecleon
 	end
 
-Route120_EventScript_Kecleon2:: @ 81A0546
+Route120_EventScript_Kecleon2::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 2
 	goto EventScript_Kecleon
 	end
 
-Route120_EventScript_Kecleon3:: @ 81A0553
+Route120_EventScript_Kecleon3::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 3
 	goto EventScript_Kecleon
 	end
 
-Route120_EventScript_Kecleon4:: @ 81A0560
+Route120_EventScript_Kecleon4::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 4
 	goto EventScript_Kecleon
 	end
 
-Route120_EventScript_Kecleon5:: @ 81A056D
+Route120_EventScript_Kecleon5::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 5
 	goto EventScript_Kecleon
 	end
 
-Route119_EventScript_Kecleon1:: @ 81A057A
+Route119_EventScript_Kecleon1::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 6
 	goto EventScript_Kecleon
 	end
 
-Route119_EventScript_Kecleon2:: @ 81A0587
+Route119_EventScript_Kecleon2::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 7
 	goto EventScript_Kecleon
 	end
 
-EventScript_Kecleon:: @ 81A0594
-	checkitem ITEM_DEVON_SCOPE, 1
+EventScript_Kecleon::
+	checkitem ITEM_DEVON_SCOPE
 	goto_if_eq VAR_RESULT, TRUE, EventScript_AskUseDevonScope
 	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_DEFAULT
 	release
 	end
 
-EventScript_AskUseDevonScope:: @ 81A05AE
+EventScript_AskUseDevonScope::
 	msgbox Kecleon_Text_WantToUseDevonScope, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, EventScript_BattleKecleon
 	release
 	end
 
-EventScript_BattleKecleon:: @ 81A05C3
+EventScript_BattleKecleon::
 	msgbox Kecleon_Text_UseDevonScopeMonAttacked, MSGBOX_DEFAULT
 	closemessage
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FacePlayer
@@ -84,35 +83,35 @@ EventScript_BattleKecleon:: @ 81A05C3
 	release
 	end
 
-Route120_EventScript_HideKecleon1:: @ 81A0646
+Route120_EventScript_HideKecleon1::
 	setflag FLAG_HIDE_ROUTE_120_KECLEON_1
 	return
 
-Route120_EventScript_HideKecleon2:: @ 81A064A
+Route120_EventScript_HideKecleon2::
 	setflag FLAG_HIDE_ROUTE_120_KECLEON_2
 	return
 
-Route120_EventScript_HideKecleon3:: @ 81A064E
+Route120_EventScript_HideKecleon3::
 	setflag FLAG_HIDE_ROUTE_120_KECLEON_3
 	return
 
-Route120_EventScript_HideKecleon4:: @ 81A0652
+Route120_EventScript_HideKecleon4::
 	setflag FLAG_HIDE_ROUTE_120_KECLEON_4
 	return
 
-Route120_EventScript_HideKecleon5:: @ 81A0656
+Route120_EventScript_HideKecleon5::
 	setflag FLAG_HIDE_ROUTE_120_KECLEON_5
 	return
 
-Route119_EventScript_HideKecleon1:: @ 81A065A
+Route119_EventScript_HideKecleon1::
 	setflag FLAG_HIDE_ROUTE_119_KECLEON_1
 	return
 
-Route119_EventScript_HideKecleon2:: @ 81A065E
+Route119_EventScript_HideKecleon2::
 	setflag FLAG_HIDE_ROUTE_119_KECLEON_2
 	return
 
-Movement_KecleonAppears: @ 81A0662
+Movement_KecleonAppears:
 	set_visible
 	delay_4
 	set_invisible

@@ -1,4 +1,4 @@
-Common_EventScript_SetGymTrainers:: @ 81A01C0
+Common_EventScript_SetGymTrainers::
 	switch VAR_0x8008
 	case 1, RustboroCity_Gym_SetGymTrainers
 	case 2, DewfordTown_Gym_SetGymTrainers
@@ -10,25 +10,25 @@ Common_EventScript_SetGymTrainers:: @ 81A01C0
 	case 8, SootopolisCity_Gym_SetGymTrainers
 	end
 
-RustboroCity_Gym_SetGymTrainers:: @ 81A021E
+RustboroCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_JOSH
 	settrainerflag TRAINER_TOMMY
 	return
 
-DewfordTown_Gym_SetGymTrainers:: @ 81A0225
+DewfordTown_Gym_SetGymTrainers::
 	settrainerflag TRAINER_HIDEKI
 	settrainerflag TRAINER_TESSA
 	settrainerflag TRAINER_LAURA
 	return
 
-MauvilleCity_Gym_SetGymTrainers:: @ 81A022F
+MauvilleCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_KIRK
 	settrainerflag TRAINER_SHAWN
 	settrainerflag TRAINER_BEN
 	settrainerflag TRAINER_VIVIAN
 	return
 
-LavaridgeTown_Gym_SetGymTrainers:: @ 81A023C
+LavaridgeTown_Gym_SetGymTrainers::
 	settrainerflag TRAINER_COLE
 	settrainerflag TRAINER_AXLE
 	settrainerflag TRAINER_ANDY
@@ -36,7 +36,7 @@ LavaridgeTown_Gym_SetGymTrainers:: @ 81A023C
 	settrainerflag TRAINER_SADIE
 	return
 
-PetalburgCity_Gym_SetGymTrainers:: @ 81A024C
+PetalburgCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_RANDALL
 	settrainerflag TRAINER_PARKER
 	settrainerflag TRAINER_GEORGE
@@ -46,14 +46,14 @@ PetalburgCity_Gym_SetGymTrainers:: @ 81A024C
 	settrainerflag TRAINER_JODY
 	return
 
-FortreeCity_Gym_SetGymTrainers:: @ 81A0262
+FortreeCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_JARED
 	settrainerflag TRAINER_TERRELL
 	settrainerflag TRAINER_KYLEE
 	settrainerflag TRAINER_WILL
 	return
 
-MossdeepCity_Gym_SetGymTrainers:: @ 81A026F
+MossdeepCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_PRESTON
 	settrainerflag TRAINER_VIRGIL
 	settrainerflag TRAINER_FRITZ
@@ -62,7 +62,7 @@ MossdeepCity_Gym_SetGymTrainers:: @ 81A026F
 	settrainerflag TRAINER_MAURA
 	return
 
-SootopolisCity_Gym_SetGymTrainers:: @ 81A0282
+SootopolisCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_ANDREA
 	settrainerflag TRAINER_CRISSY
 	settrainerflag TRAINER_BRIANNA

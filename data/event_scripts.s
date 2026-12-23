@@ -1846,25 +1846,25 @@ EventScript_BackupMrBrineyLocation::
 	.include "data/scripts/dynamic_npc_graphics.inc"
 	.include "data/scripts/set_gym_trainers.inc"
 
-Common_EventScript_ShowBagIsFull:: @ 81A029B
+Common_EventScript_ShowBagIsFull::
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	release
 	end
 
-Common_EventScript_BagIsFull:: @ 81A02A5
+Common_EventScript_BagIsFull::
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	return
 
-Common_EventScript_ShowNoRoomForDecor:: @ 81A02AE
+Common_EventScript_ShowNoRoomForDecor::
 	msgbox gText_NoRoomLeftForAnother, MSGBOX_DEFAULT
 	release
 	end
 
-Common_EventScript_NoRoomForDecor:: @ 81A02B8
+Common_EventScript_NoRoomForDecor::
 	msgbox gText_NoRoomLeftForAnother, MSGBOX_DEFAULT
 	return
 
-Common_EventScript_SetLegendaryWeather:: @ 81A02C1
+Common_EventScript_SetLegendaryWeather::
 	.ifdef SAPPHIRE
 	setweather WEATHER_DOWNPOUR
 	.else
@@ -1872,12 +1872,12 @@ Common_EventScript_SetLegendaryWeather:: @ 81A02C1
 	.endif
 	return
 
-Common_EventScript_PlayGymBadgeFanfare:: @ 81A02C5
+Common_EventScript_PlayGymBadgeFanfare::
 	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
 	return
 
-Common_EventScript_OutOfCenterPartyHeal:: @ 81A02CA
+Common_EventScript_OutOfCenterPartyHeal::
 	fadescreen FADE_TO_BLACK
 	playfanfare MUS_HEAL
 	waitfanfare
@@ -1885,7 +1885,7 @@ Common_EventScript_OutOfCenterPartyHeal:: @ 81A02CA
 	fadescreen FADE_FROM_BLACK
 	return
 
-EventScript_RegionMap:: @ 81A02D6
+EventScript_RegionMap::
 	lockall
 	msgbox Common_Text_LookCloserAtMap, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
@@ -1893,24 +1893,25 @@ EventScript_RegionMap:: @ 81A02D6
 	releaseall
 	end
 
-Common_EventScript_PlayBrineysBoatMusic:: @ 81A02E7
+Common_EventScript_PlayBrineysBoatMusic::
 	setflag FLAG_DONT_TRANSITION_MUSIC
 	playbgm MUS_SAILING, FALSE
 	return
 
-Common_EventScript_StopBrineysBoatMusic:: @ 81A02EF
+Common_EventScript_StopBrineysBoatMusic::
 	clearflag FLAG_DONT_TRANSITION_MUSIC
 	fadedefaultbgm
 	return
 
 	.include "data/scripts/prof_birch.inc"
 
-Common_EventScript_FerryDepart:: @ 81A040E
+@ Below could be split as ferry.inc aside from the Rusturf tunnel script
+Common_EventScript_FerryDepart::
 	delay 60
 	applywaitmovement VAR_0x8004, Movement_FerryDepart
 	return
 
-Movement_FerryDepart: @ 81A041C
+Movement_FerryDepart:
 	walk_slow_right
 	walk_slow_right
 	walk_slow_right
@@ -1920,7 +1921,7 @@ Movement_FerryDepart: @ 81A041C
 	walk_right
 	step_end
 
-EventScript_HideMrBriney:: @ 81A0424
+EventScript_HideMrBriney::
 	setflag FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN
 	setflag FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN
 	setflag FLAG_HIDE_ROUTE_109_MR_BRINEY
@@ -1932,7 +1933,7 @@ EventScript_HideMrBriney:: @ 81A0424
 	setvar VAR_BRINEY_LOCATION, 0
 	return
 
-RusturfTunnel_EventScript_SetRusturfTunnelOpen:: @ 81A0442
+RusturfTunnel_EventScript_SetRusturfTunnelOpen::
 	removeobject LOCALID_RUSTURF_TUNNEL_WANDAS_BF
 	removeobject LOCALID_RUSTURF_TUNNEL_WANDA
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDAS_BOYFRIEND
@@ -1954,7 +1955,7 @@ Movement_UnusedBoardFerry:
 	walk_up
 	step_end
 
-Common_EventScript_FerryDepartIsland:: @ 81A047C
+Common_EventScript_FerryDepartIsland::
 	call_if_eq VAR_FACING, DIR_SOUTH, Ferry_EventScript_DepartIslandSouth
 	call_if_eq VAR_FACING, DIR_WEST, Ferry_EventScript_DepartIslandWest
 	delay 30
@@ -1966,18 +1967,18 @@ Common_EventScript_FerryDepartIsland:: @ 81A047C
 	.include "data/scripts/static_pokemon.inc"
 	.include "data/scripts/kecleon.inc"
 
-Common_EventScript_NameReceivedPartyMon:: @ 81A0678
+Common_EventScript_NameReceivedPartyMon::
 	fadescreen FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
-Common_EventScript_PlayerHandedOverTheItem:: @ 81A067F
+Common_EventScript_PlayerHandedOverTheItem::
 	bufferitemname STR_VAR_1, VAR_0x8004
 	playfanfare MUS_OBTAIN_TMHM
 	message gText_PlayerHandedOverTheItem
 	waitmessage
 	waitfanfare
-	removeitem VAR_0x8004, 1
+	removeitem VAR_0x8004
 	return
 
 	.include "data/scripts/elite_four.inc"

@@ -1,4 +1,4 @@
-PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles:: @ 81A0693
+PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles::
 	applywaitmovement LOCALID_PLAYER, Common_Movement_Delay32
 	playse SE_DOOR
 	setmetatile 6, 1, METATILE_EliteFour_OpenDoor_Frame, FALSE
@@ -16,7 +16,7 @@ PokemonLeague_EliteFour_SetAdvanceToNextRoomMetatiles:: @ 81A0693
 	special DrawWholeMapView
 	return
 
-PokemonLeague_EliteFour_EventScript_WalkInCloseDoor:: @ 81A0710
+PokemonLeague_EliteFour_EventScript_WalkInCloseDoor::
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkUp6
 	playse SE_TRUCK_DOOR
 	setmetatile 5, 12, METATILE_EliteFour_EntryDoor_ClosedTop, TRUE
@@ -29,7 +29,7 @@ PokemonLeague_EliteFour_EventScript_WalkInCloseDoor:: @ 81A0710
 	return
 
 @ Essentially unused, only necessary when re-entering an Elite Four room after defeating the member, which isnt normally possible
-PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom:: @ 81A0757
+PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom::
 	setmetatile 6, 1, METATILE_EliteFour_OpenDoor_Frame, FALSE
 	setmetatile 6, 2, METATILE_EliteFour_OpenDoor_Opening, FALSE
 	setmetatile 5, 12, METATILE_EliteFour_EntryDoor_ClosedTop, TRUE
@@ -50,7 +50,7 @@ PokemonLeague_EliteFour_EventScript_ResetAdvanceToNextRoom:: @ 81A0757
 	setmetatile 12, 2, METATILE_EliteFour_LeftSpotlightOff, TRUE
 	return
 
-PokemonLeague_EliteFour_EventScript_CloseDoor:: @ 81A07FA
+PokemonLeague_EliteFour_EventScript_CloseDoor::
 	setmetatile 5, 12, METATILE_EliteFour_EntryDoor_ClosedTop, TRUE
 	setmetatile 6, 12, METATILE_EliteFour_EntryDoor_ClosedTop, TRUE
 	setmetatile 7, 12, METATILE_EliteFour_EntryDoor_ClosedTop, TRUE

@@ -1,4 +1,4 @@
-ProfBirch_EventScript_UpdateLocation:: @ 81A02F4
+ProfBirch_EventScript_UpdateLocation::
 	goto_if_eq VAR_PETALBURG_GYM_STATE, 0, Common_EventScript_NopReturn
 	call_if_eq VAR_BIRCH_STATE, 0, ProfBirch_EventScript_MoveToLab
 	call_if_eq VAR_BIRCH_STATE, 1, ProfBirch_EventScript_MoveToLab
@@ -10,28 +10,28 @@ ProfBirch_EventScript_UpdateLocation:: @ 81A02F4
 	call_if_eq VAR_BIRCH_STATE, 7, ProfBirch_EventScript_MoveToLab
 	return
 
-ProfBirch_EventScript_MoveToLab:: @ 81A0358
+ProfBirch_EventScript_MoveToLab::
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
 	clearflag FLAG_DISABLE_BIRCH_LAB_POKEDEX_RATING
 	setflag FLAG_HIDE_ROUTE_101_BIRCH
 	setflag FLAG_HIDE_ROUTE_103_BIRCH
 	return
 
-ProfBirch_EventScript_MoveToRoute101:: @ 81A0365
+ProfBirch_EventScript_MoveToRoute101::
 	clearflag FLAG_HIDE_ROUTE_101_BIRCH
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
 	setflag FLAG_DISABLE_BIRCH_LAB_POKEDEX_RATING
 	setflag FLAG_HIDE_ROUTE_103_BIRCH
 	return
 
-ProfBirch_EventScript_MoveToRoute103:: @ 81A0372
+ProfBirch_EventScript_MoveToRoute103::
 	clearflag FLAG_HIDE_ROUTE_103_BIRCH
 	setflag FLAG_HIDE_ROUTE_101_BIRCH
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
 	setflag FLAG_DISABLE_BIRCH_LAB_POKEDEX_RATING
 	return
 
-ProfBirch_EventScript_AskRatePokedex:: @ 81A037F
+ProfBirch_EventScript_AskRatePokedex::
 	lock
 	faceplayer
 	msgbox gBirchDexRatingText_ComeToShowMePokedex, MSGBOX_YESNO
@@ -40,19 +40,19 @@ ProfBirch_EventScript_AskRatePokedex:: @ 81A037F
 	release
 	end
 
-ProfBirch_EventScript_DeclineRating:: @ 81A039B
+ProfBirch_EventScript_DeclineRating::
 	msgbox gBirchDexRatingText_Cancel, MSGBOX_DEFAULT
 	release
 	end
 
-ProfBirch_EventScript_ShowRatingMessage:: @ 81A03A5
+ProfBirch_EventScript_ShowRatingMessage::
 	copyvar VAR_0x8004, VAR_0x8009
 	special ShowPokedexRatingMessage
 	waitmessage
 	waitbuttonpress
 	return
 
-ProfBirch_EventScript_RatePokedex:: @ 81A03B0
+ProfBirch_EventScript_RatePokedex::
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, ScriptGetPokedexInfo
 	copyvar VAR_0x8008, VAR_0x8005

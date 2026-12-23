@@ -1,4 +1,4 @@
-Hideout_B1F_EventScript_Electrode1:: @ 81A04FD
+Hideout_B1F_EventScript_Electrode1::
 	lock
 	faceplayer
 	setwildbattle SPECIES_ELECTRODE, 30, ITEM_NONE
@@ -13,7 +13,7 @@ Hideout_B1F_EventScript_Electrode1:: @ 81A04FD
 	release
 	end
 
-Hideout_B1F_EventScript_Electrode2:: @ 81A051B
+Hideout_B1F_EventScript_Electrode2::
 	lock
 	faceplayer
 	setwildbattle SPECIES_ELECTRODE, 30, ITEM_NONE

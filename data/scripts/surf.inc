@@ -1,4 +1,4 @@
-EventScript_UseSurf:: @ 81A0117
+EventScript_UseSurf::
 	checkpartymove MOVE_SURF
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_EndUseSurf
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -8,7 +8,7 @@ EventScript_UseSurf:: @ 81A0117
 	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
 	msgbox gText_PlayerUsedSurf, MSGBOX_DEFAULT
 	dofieldeffect FLDEFF_USE_SURF
-EventScript_ReleaseUseSurf:: @ 81A014C
+EventScript_ReleaseUseSurf::
 	releaseall
-EventScript_EndUseSurf:: @ 81A014D
+EventScript_EndUseSurf::
 	end
