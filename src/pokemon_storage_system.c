@@ -1174,8 +1174,8 @@ void PokeStorageCB_Show(void)
         break;
     case 1:
         PlaySE(SE_PC_LOGIN);
-        gPokemonStorageSystemPtr->pcScreenEffect.tileTag = 14;
-        gPokemonStorageSystemPtr->pcScreenEffect.paletteTag = 0xdad0;
+        gPokemonStorageSystemPtr->pcScreenEffect.tileTag = GFXTAG_PC_SCREEN_EFFECT;
+        gPokemonStorageSystemPtr->pcScreenEffect.paletteTag = PALTAG_PC_SCREEN_EFFECT;
         gPokemonStorageSystemPtr->pcScreenEffect.horzIncrement = 0;
         gPokemonStorageSystemPtr->pcScreenEffect.vertIncrement = 0;
         ComputerScreenOpenEffect(&gPokemonStorageSystemPtr->pcScreenEffect);
@@ -2113,8 +2113,8 @@ void PokeStorageCB_OnCloseBoxPressed(void)
         }
         break;
     case 3:
-        gPokemonStorageSystemPtr->pcScreenEffect.tileTag = 0x000e;
-        gPokemonStorageSystemPtr->pcScreenEffect.paletteTag = 0xdad0;
+        gPokemonStorageSystemPtr->pcScreenEffect.tileTag = GFXTAG_PC_SCREEN_EFFECT;
+        gPokemonStorageSystemPtr->pcScreenEffect.paletteTag = PALTAG_PC_SCREEN_EFFECT;
         gPokemonStorageSystemPtr->pcScreenEffect.horzIncrement = 20;
         gPokemonStorageSystemPtr->pcScreenEffect.vertIncrement = 0;
         ComputerScreenCloseEffect(&gPokemonStorageSystemPtr->pcScreenEffect);
@@ -2172,8 +2172,8 @@ void PokeStorageCB_OnBPressed(void)
         }
         break;
     case 3:
-        gPokemonStorageSystemPtr->pcScreenEffect.tileTag = 0x000e;
-        gPokemonStorageSystemPtr->pcScreenEffect.paletteTag = 0xdad0;
+        gPokemonStorageSystemPtr->pcScreenEffect.tileTag = GFXTAG_PC_SCREEN_EFFECT;
+        gPokemonStorageSystemPtr->pcScreenEffect.paletteTag = PALTAG_PC_SCREEN_EFFECT;
         gPokemonStorageSystemPtr->pcScreenEffect.horzIncrement = 20;
         gPokemonStorageSystemPtr->pcScreenEffect.vertIncrement = 0;
         ComputerScreenCloseEffect(&gPokemonStorageSystemPtr->pcScreenEffect);

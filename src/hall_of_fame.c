@@ -30,6 +30,7 @@
 
 #define HALL_OF_FAME_MAX_TEAMS 50
 #define TAG_CONFETTI 1001
+#define TAG_PC_SCREEN_EFFECT 1002
 
 struct HallofFameMon
 {
@@ -118,8 +119,8 @@ static const s16 sHallOfFame_MonHalfTeamPositions[PARTY_SIZE / 2][4] =
 };
 
 static const struct PCScreenEffectStruct sPCScreenEffectTemplate = {
-    .tileTag = 0x3ea,
-    .paletteTag = 0x3ea
+    .tileTag = TAG_PC_SCREEN_EFFECT,
+    .paletteTag = TAG_PC_SCREEN_EFFECT
 };
 
 static const u8 sHallOfFame_SlotOrder[PARTY_SIZE] = {
