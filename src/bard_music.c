@@ -282,6 +282,8 @@ const struct BardSoundTemplate *GetWordSoundTemplates(u16 group, u16 word)
 
     return sounds[index];
 #else
+    // BUG: Species and move tables are in group order. Using the species or move ID
+    // as an index can read past the end of the table.
     return sounds[word];
 #endif
 }
