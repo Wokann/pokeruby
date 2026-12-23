@@ -3193,7 +3193,7 @@ static void CreateCursorSprites(void)
         .anims = sAnims_Cursor,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCallbackDummy
+        .callback = SpriteCallbackDummy,
     };
 
     static const struct SpriteTemplate sSpriteTemplate_CursorShadow =
@@ -3204,13 +3204,13 @@ static void CreateCursorSprites(void)
         .anims = gDummySpriteAnimTable,
         .images = NULL,
         .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCB_CursorShadow
+        .callback = SpriteCB_CursorShadow,
     };
 
     LoadSpriteSheets(spriteSheets);
     LoadSpritePalettes(spritePalettes);
-    gPokemonStorageSystemPtr->cursorPalNums[0] = IndexOfSpritePaletteTag(PALTAG_STORAGE_CURSOR_NORMAL);
-    gPokemonStorageSystemPtr->cursorPalNums[1] = IndexOfSpritePaletteTag(PALTAG_STORAGE_CURSOR_AUTO_ACTION);
+    gPokemonStorageSystemPtr->cursorPalNums[0] = IndexOfSpritePaletteTag(PALTAG_STORAGE_CURSOR_NORMAL); // White hand, normal
+    gPokemonStorageSystemPtr->cursorPalNums[1] = IndexOfSpritePaletteTag(PALTAG_STORAGE_CURSOR_AUTO_ACTION); // Yellow hand, when auto-action is on
 
     GetCursorCoordsByPos(sCursorArea, sCursorPosition, &x, &y);
     spriteId = CreateSprite(&sSpriteTemplate_Cursor, x, y, 6);
