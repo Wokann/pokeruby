@@ -1,7 +1,10 @@
-Route109_MapScripts:: @ 814F4D2
+@ NOTE: Route 109's sail to Dewford script references local IDs from Dewford's map.
+@  These are labeled in DewfordTown/map.json
+
+Route109_MapScripts::
 	.byte 0
 
-Route109_EventScript_StartDepartForDewford:: @ 814F4D3
+Route109_EventScript_StartDepartForDewford::
 	call EventScript_BackupMrBrineyLocation
 	setobjectsubpriority LOCALID_ROUTE109_BRINEY, MAP_ROUTE109, 0
 	setobjectsubpriority LOCALID_PLAYER, MAP_ROUTE109, 0
@@ -13,22 +16,22 @@ Route109_EventScript_StartDepartForDewford:: @ 814F4D3
 	case DIR_EAST, Route109_EventScript_EnterBoatEast
 	end
 
-Route109_EventScript_EnterBoatSouth:: @ 814F518
+Route109_EventScript_EnterBoatSouth::
 	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatSouth
 	goto Route109_EventScript_DoSailToDewford
 	end
 
-Route109_EventScript_EnterBoatEast:: @ 814F528
+Route109_EventScript_EnterBoatEast::
 	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatEast
 	goto Route109_EventScript_DoSailToDewford
 	end
 
-Route109_EventScript_EnterBoatWest:: @ 814F538
+Route109_EventScript_EnterBoatWest::
 	applywaitmovement LOCALID_PLAYER, Route109_Movement_PlayerEnterBoatWest
 	goto Route109_EventScript_DoSailToDewford
 	end
 
-Route109_EventScript_DoSailToDewford:: @ 814F548
+Route109_EventScript_DoSailToDewford::
 	hideobjectat LOCALID_PLAYER, MAP_ROUTE109
 	call Common_EventScript_PlayBrineysBoatMusic
 	applymovement LOCALID_ROUTE109_BOAT, Route109_Movement_SailToDewford
@@ -55,7 +58,7 @@ Route109_EventScript_DoSailToDewford:: @ 814F548
 	release
 	end
 
-Route109_Movement_SailToDewford:: @ 814F5BF
+Route109_Movement_SailToDewford:
 	walk_in_place_faster_down
 	walk_down
 	walk_down
@@ -231,52 +234,52 @@ Route109_Movement_SailToDewford:: @ 814F5BF
 	walk_in_place_faster_down
 	step_end
 
-Route109_Movement_PlayerEnterBoatSouth:: @ 814F66D
+Route109_Movement_PlayerEnterBoatSouth:
 	walk_down
 	walk_down
 	step_end
 
-Route109_Movement_PlayerExitBoat:: @ 814F670
+Route109_Movement_PlayerExitBoat:
 	walk_down
 	walk_down
 	walk_left
 	walk_in_place_faster_right
 	step_end
 
-Route109_Movement_PlayerEnterBoatEast:: @ 814F675
+Route109_Movement_PlayerEnterBoatEast:
 	walk_right
 	walk_down
 	step_end
 
-Route109_Movement_PlayerEnterBoatWest:: @ 814F678
+Route109_Movement_PlayerEnterBoatWest:
 	walk_left
 	walk_down
 	step_end
 
-Route109_Movement_BrineyEnterBoat:: @ 814F67B
+Route109_Movement_BrineyEnterBoat:
 	walk_down
 	step_end
 
-Route109_Movement_BrineyExitBoat:: @ 814F67D
+Route109_Movement_BrineyExitBoat:
 	walk_down
 	walk_in_place_faster_left
 	step_end
 
-Route109_EventScript_MrBriney:: @ 814F680
+Route109_EventScript_MrBriney::
 	lock
 	faceplayer
 	goto_if_unset FLAG_DELIVERED_DEVON_GOODS, Route109_EventScript_HaveNotDeliveredDevonGood
 	goto Route109_EventScript_DeliveredDevonGoods
 	end
 
-Route109_EventScript_HaveNotDeliveredDevonGood:: @ 814F691
+Route109_EventScript_HaveNotDeliveredDevonGood::
 	message Route109_Text_BrineySailToDewfordQuestion
 	msgbox Route109_Text_BrineySailToDewfordQuestion, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route109_EventScript_StayHere
 	goto Route109_EventScript_SailToDewford
 	end
 
-Route109_EventScript_DeliveredDevonGoods:: @ 814F6AF
+Route109_EventScript_DeliveredDevonGoods::
 	message Route109_Text_BrineyWhereAreWeBound
 	waitmessage
 	multichoicedefault 21, 8, MULTI_BRINEY_OFF_DEWFORD, 1, FALSE
@@ -286,27 +289,27 @@ Route109_EventScript_DeliveredDevonGoods:: @ 814F6AF
 	case MULTI_B_PRESSED, Route109_EventScript_ChoseNotToSail
 	end
 
-Route109_EventScript_SailToDewford:: @ 814F6E2
+Route109_EventScript_SailToDewford::
 	msgbox Route109_Text_BrineyDewfordItIs, MSGBOX_DEFAULT
 	closemessage
 	goto Route109_EventScript_StartDepartForDewford
 	end
 
-Route109_EventScript_StayHere:: @ 814F6F1
+Route109_EventScript_StayHere::
 	msgbox Route109_Text_BrineyDeliverDevonGoods, MSGBOX_DEFAULT
 	release
 	end
 
-Route109_EventScript_ChoseNotToSail:: @ 814F6FB
+Route109_EventScript_ChoseNotToSail::
 	msgbox Route109_Text_BrineyTellMeWhenYouNeedToSail, MSGBOX_DEFAULT
 	release
 	end
 
-Route109_EventScript_SeashoreHouseGirl:: @ 814F705
+Route109_EventScript_SeashoreHouseGirl::
 	msgbox Route109_Text_ChillAtMyPapasSpot, MSGBOX_NPC
 	end
 
-Route109_EventScript_SandCastleBoy:: @ 814F70E
+Route109_EventScript_SandCastleBoy::
 	lock
 	faceplayer
 	msgbox Route109_Text_SandCastleTakingLongTime, MSGBOX_DEFAULT
@@ -315,7 +318,7 @@ Route109_EventScript_SandCastleBoy:: @ 814F70E
 	release
 	end
 
-Route109_EventScript_SoftSandGirl:: @ 814F725
+Route109_EventScript_SoftSandGirl::
 	lock
 	faceplayer
 	special GetPlayerBigGuyGirlString
@@ -329,21 +332,21 @@ Route109_EventScript_SoftSandGirl:: @ 814F725
 	release
 	end
 
-Route109_EventScript_AlreadyReceivedSoftSand:: @ 814F762
+Route109_EventScript_AlreadyReceivedSoftSand::
 	msgbox Route109_Text_WereGoingToMakeBigCastle, MSGBOX_DEFAULT
 	applywaitmovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	release
 	end
 
-Route109_EventScript_Woman:: @ 814F776
+Route109_EventScript_Woman::
 	msgbox Route109_Text_LittleKidsDartAround, MSGBOX_NPC
 	end
 
-Route109_EventScript_OldMan:: @ 814F77F
+Route109_EventScript_OldMan::
 	msgbox Route109_Text_ZigzagoonPicksUpLitter, MSGBOX_NPC
 	end
 
-Route109_EventScript_Zigzagoon:: @ 814F788
+Route109_EventScript_Zigzagoon::
 	lock
 	faceplayer
 	waitse
@@ -353,79 +356,79 @@ Route109_EventScript_Zigzagoon:: @ 814F788
 	release
 	end
 
-Route109_EventScript_SeashoreHouseSign:: @ 814F79B
+Route109_EventScript_SeashoreHouseSign::
 	msgbox Route109_Text_SeashoreHouseSign, MSGBOX_SIGN
 	end
 
-Route109_EventScript_TrainerTipsSign:: @ 814F7A4
+Route109_EventScript_TrainerTipsSign::
 	msgbox Route109_Text_TrainerTipsSign, MSGBOX_SIGN
 	end
 
-Route109_EventScript_David:: @ 814F7AD
+Route109_EventScript_David::
 	trainerbattle_single TRAINER_DAVID, Route109_Text_DavidIntro, Route109_Text_DavidDefeated
 	msgbox Route109_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Alice:: @ 814F7C4
+Route109_EventScript_Alice::
 	trainerbattle_single TRAINER_ALICE, Route109_Text_AliceIntro, Route109_Text_AliceDefeated
 	msgbox Route109_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Huey:: @ 814F7DB
+Route109_EventScript_Huey::
 	trainerbattle_single TRAINER_HUEY, Route109_Text_HueyIntro, Route109_Text_HueyDefeated
 	msgbox Route109_Text_HueyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Edmond:: @ 814F7F2
+Route109_EventScript_Edmond::
 	trainerbattle_single TRAINER_EDMOND, Route109_Text_EdmondIntro, Route109_Text_EdmondDefeated
 	msgbox Route109_Text_EdmondPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Ricky:: @ 814F809
+Route109_EventScript_Ricky::
 	trainerbattle_single TRAINER_RICKY_1, Route109_Text_RickyIntro, Route109_Text_RickyDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route109_EventScript_RickyRematch
 	msgbox Route109_Text_RickyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_RickyRematch:: @ 814F830
+Route109_EventScript_RickyRematch::
 	trainerbattle_rematch TRAINER_RICKY_1, Route109_Text_RickyRematchIntro, Route109_Text_RickyRematchDefeated
 	msgbox Route109_Text_RickyRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Lola:: @ 814F847
+Route109_EventScript_Lola::
 	trainerbattle_single TRAINER_LOLA_1, Route109_Text_LolaIntro, Route109_Text_LolaDefeated
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route109_EventScript_LolaRematch
 	msgbox Route109_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_LolaRematch:: @ 814F86E
+Route109_EventScript_LolaRematch::
 	trainerbattle_rematch TRAINER_LOLA_1, Route109_Text_LolaRematchIntro, Route109_Text_LolaRematchDefeated
 	msgbox Route109_Text_LolaRematchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Carmen:: @ 814F885
+Route109_EventScript_Carmen::
 	trainerbattle_single TRAINER_CARMEN, Route109_Text_CarmenIntro, Route109_Text_CarmenDefeated
 	msgbox Route109_Text_CarmenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Gwen:: @ 814F89C
+Route109_EventScript_Gwen::
 	trainerbattle_single TRAINER_GWEN, Route109_Text_GwenIntro, Route109_Text_GwenDefeated
 	msgbox Route109_Text_GwenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Carter:: @ 814F8B3
+Route109_EventScript_Carter::
 	trainerbattle_single TRAINER_CARTER, Route109_Text_CarterIntro, Route109_Text_CarterDefeated
 	msgbox Route109_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Paul:: @ 814F8CA
+Route109_EventScript_Paul::
 	trainerbattle_double TRAINER_MEL_AND_PAUL, Route109_Text_PaulIntro, Route109_Text_PaulDefeated, Route109_Text_PaulNotEnoughPokemon
 	msgbox Route109_Text_PaulPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_EventScript_Mel:: @ 814F8E5
+Route109_EventScript_Mel::
 	trainerbattle_double TRAINER_MEL_AND_PAUL, Route109_Text_MelIntro, Route109_Text_MelDefeated, Route109_Text_MelNotEnoughPokemon
 	msgbox Route109_Text_MelPostBattle, MSGBOX_AUTOCLOSE
 	end

@@ -1,12 +1,12 @@
-Route109_SeashoreHouse_MapScripts:: @ 8160DCA
+Route109_SeashoreHouse_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route109_SeashoreHouse_OnTransition
 	.byte 0
 
-Route109_SeashoreHouse_OnTransition:: @ 8160DD0
+Route109_SeashoreHouse_OnTransition:
 	setflag FLAG_LANDMARK_SEASHORE_HOUSE
 	end
 
-Route109_SeashoreHouse_EventScript_Owner:: @ 8160DD4
+Route109_SeashoreHouse_EventScript_Owner::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_6_SODA_POP, Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop
@@ -17,12 +17,12 @@ Route109_SeashoreHouse_EventScript_Owner:: @ 8160DD4
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_AlreadyGaveIntroduction:: @ 8160DFE
+Route109_SeashoreHouse_EventScript_AlreadyGaveIntroduction::
 	msgbox Route109_SeashoreHouse_Text_ShowMeSomeHotMatches, MSGBOX_DEFAULT
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_DefeatedTrainers:: @ 8160E08
+Route109_SeashoreHouse_EventScript_DefeatedTrainers::
 	msgbox Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles, MSGBOX_DEFAULT
 	giveitem ITEM_SODA_POP, 6
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_BagFull
@@ -30,12 +30,12 @@ Route109_SeashoreHouse_EventScript_DefeatedTrainers:: @ 8160E08
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_BagFull:: @ 8160E2C
+Route109_SeashoreHouse_EventScript_BagFull::
 	msgbox Route109_SeashoreHouse_Text_BagFull, MSGBOX_DEFAULT
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop:: @ 8160E36
+Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop::
 	showmoneybox 0, 0
 	msgbox Route109_SeashoreHouse_Text_WantToBuySodaPop, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route109_SeashoreHouse_EventScript_BuySodaPop
@@ -44,47 +44,47 @@ Route109_SeashoreHouse_EventScript_AlreadyReceivedSodaPop:: @ 8160E36
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_BuySodaPop:: @ 8160E5A
-	checkmoney 300, FALSE
+Route109_SeashoreHouse_EventScript_BuySodaPop::
+	checkmoney 300
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_NotEnoughMoney
-	checkitemspace ITEM_SODA_POP, 1
+	checkitemspace ITEM_SODA_POP
 	goto_if_eq VAR_RESULT, FALSE, Route109_SeashoreHouse_EventScript_NotEnoughSpace
 	msgbox Route109_SeashoreHouse_Text_HereYouGo, MSGBOX_DEFAULT
-	removemoney 300, FALSE
+	removemoney 300
 	updatemoneybox 0, 0
 	giveitem ITEM_SODA_POP
 	hidemoneybox 0, 0
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_NotEnoughMoney:: @ 8160E9E
+Route109_SeashoreHouse_EventScript_NotEnoughMoney::
 	msgbox Route109_SeashoreHouse_Text_NotEnoughMoney, MSGBOX_DEFAULT
 	hidemoneybox 0, 0
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_NotEnoughSpace:: @ 8160EAB
+Route109_SeashoreHouse_EventScript_NotEnoughSpace::
 	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	hidemoneybox 0, 0
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_Dwayne:: @ 8160EB8
+Route109_SeashoreHouse_EventScript_Dwayne::
 	trainerbattle_single TRAINER_DWAYNE, Route109_SeashoreHouse_Text_DwayneIntro, Route109_SeashoreHouse_Text_DwayneDefeated, Route109_SeashoreHouse_EventScript_CheckTrainersCompletion
 	msgbox Route109_SeashoreHouse_Text_DwaynePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_SeashoreHouse_EventScript_Johanna:: @ 8160ED3
+Route109_SeashoreHouse_EventScript_Johanna::
 	trainerbattle_single TRAINER_JOHANNA, Route109_SeashoreHouse_Text_JohannaIntro, Route109_SeashoreHouse_Text_JohannaDefeated, Route109_SeashoreHouse_EventScript_CheckTrainersCompletion
 	msgbox Route109_SeashoreHouse_Text_JohannaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_SeashoreHouse_EventScript_Simon:: @ 8160EEE
+Route109_SeashoreHouse_EventScript_Simon::
 	trainerbattle_single TRAINER_SIMON, Route109_SeashoreHouse_Text_SimonIntro, Route109_SeashoreHouse_Text_SimonDefeated, Route109_SeashoreHouse_EventScript_CheckTrainersCompletion
 	msgbox Route109_SeashoreHouse_Text_SimonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route109_SeashoreHouse_EventScript_CheckTrainersCompletion:: @ 8160F09
+Route109_SeashoreHouse_EventScript_CheckTrainersCompletion::
 	goto_if_not_defeated TRAINER_DWAYNE, Route109_SeashoreHouse_EventScript_TrainersNotCompleted
 	goto_if_not_defeated TRAINER_JOHANNA, Route109_SeashoreHouse_EventScript_TrainersNotCompleted
 	goto_if_not_defeated TRAINER_SIMON, Route109_SeashoreHouse_EventScript_TrainersNotCompleted
@@ -92,6 +92,6 @@ Route109_SeashoreHouse_EventScript_CheckTrainersCompletion:: @ 8160F09
 	release
 	end
 
-Route109_SeashoreHouse_EventScript_TrainersNotCompleted:: @ 8160F29
+Route109_SeashoreHouse_EventScript_TrainersNotCompleted::
 	release
 	end

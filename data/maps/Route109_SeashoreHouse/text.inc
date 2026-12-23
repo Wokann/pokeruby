@@ -1,4 +1,4 @@
-Route109_SeashoreHouse_Text_SeashoreHouseIntro:: @ 819B4D9
+Route109_SeashoreHouse_Text_SeashoreHouseIntro:
 	.string "I'm the owner of the SEASHORE HOUSE.\n"
 	.string "But you can call me MR. SEA!\p"
 	.string "What I love above all is to see hot\n"
@@ -7,12 +7,12 @@ Route109_SeashoreHouse_Text_SeashoreHouseIntro:: @ 819B4D9
 	.string "If you can defeat all the TRAINERS\n"
 	.string "here, I'll reward your efforts.$"
 
-Route109_SeashoreHouse_Text_ShowMeSomeHotMatches:: @ 819B5B9
+Route109_SeashoreHouse_Text_ShowMeSomeHotMatches:
 	.string "Show me some hot matches!\p"
 	.string "I run this SEASHORE HOUSE just for\n"
 	.string "that reason alone!$"
 
-Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles:: @ 819B609
+Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles:
 	.string "You're scorching hot!\n"
 	.string "Those battles blazed!\l"
 	.string "I'm more than just satisfied!\p"
@@ -20,73 +20,74 @@ Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles:: @ 819B609
 	.string "streak, I want you to take these.\p"
 	.string "It's half a dozen bottles of SODA POP!$"
 
-Route109_SeashoreHouse_Text_BagFull:: @ 819B6BE
+Route109_SeashoreHouse_Text_BagFull:
 	.string "Oh, but hey, your BAG's jammed full.\n"
 	.string "I'll hang on to these for you.$"
 
-Route109_SeashoreHouse_Text_WantToBuySodaPop:: @ 819B702
+Route109_SeashoreHouse_Text_WantToBuySodaPop:
 	.string "Want to buy some SODA POP?\n"
 	.string "POKéMON love it!\p"
 	.string "Just ¥300 a bottle!\n"
 	.string "Buy some!$"
 
-Route109_SeashoreHouse_Text_HereYouGo:: @ 819B74C
+Route109_SeashoreHouse_Text_HereYouGo:
 	.string "Here you go!$"
 
-Route109_SeashoreHouse_Text_NotEnoughMoney:: @ 819B759
+Route109_SeashoreHouse_Text_NotEnoughMoney:
 	.string "You don't have the money.$"
 
-Route109_SeashoreHouse_Text_ThatsTooBad:: @ 819B773
+Route109_SeashoreHouse_Text_ThatsTooBad:
 	.string "No?\n"
 	.string "That's too bad.$"
 
-Route109_SeashoreHouse_Text_WantToBuySodaPop2: @ 819B787
+Route109_SeashoreHouse_Text_WantToBuySodaPop2:
 	.string "SODA POP! The POKéMON favorite!\n"
 	.string "Just ¥300 a bottle! Want one?$"
 
-Route109_SeashoreHouse_Text_HereYouGo2: @ 819B7C5
+Route109_SeashoreHouse_Text_HereYouGo2:
 	.string "Here you go!$"
 
-Route109_SeashoreHouse_Text_NotEnoughMoney2: @ 819B7D2
+Route109_SeashoreHouse_Text_NotEnoughMoney2:
 	.string "Oh, dear!\n"
 	.string "You don't have enough money.$"
 
-Route109_SeashoreHouse_Text_ThatsTooBad2: @ 819B7F9
+Route109_SeashoreHouse_Text_ThatsTooBad2:
 	.string "That's too bad.$"
 
-Route109_SeashoreHouse_Text_DwayneIntro:: @ 819B809
+Route109_SeashoreHouse_Text_DwayneIntro:
 	.string "If you're looking for a battle on the\n"
 	.string "high seas, you'll find no hotter \l"
 	.string "TRAINER than me, matey!$"
 
-Route109_SeashoreHouse_Text_DwayneDefeated:: @ 819B869
+Route109_SeashoreHouse_Text_DwayneDefeated:
 	.string "That was a hot battle!\n"
 	.string "I can accept that loss, matey!$"
 
-Route109_SeashoreHouse_Text_DwaynePostBattle:: @ 819B89F
+Route109_SeashoreHouse_Text_DwaynePostBattle:
 	.string "Whenever I'm in SLATEPORT, I enjoy\n"
 	.string "hot battles and ice-cold SODA POP!$"
 
-Route109_SeashoreHouse_Text_JohannaIntro:: @ 819B8E5
+Route109_SeashoreHouse_Text_JohannaIntro:
 	.string "Boring battles aren't worth the effort.\p"
 	.string "Fiery hot battles are what toughen up\n"
 	.string "TRAINERS and POKéMON!$"
 
-Route109_SeashoreHouse_Text_JohannaDefeated:: @ 819B949
+Route109_SeashoreHouse_Text_JohannaDefeated:
 	.string "That's hot!$"
 
-Route109_SeashoreHouse_Text_JohannaPostBattle:: @ 819B955
+Route109_SeashoreHouse_Text_JohannaPostBattle:
 	.string "Whew, I'm all thirsty.\n"
 	.string "Maybe I'll have a SODA POP.$"
 
-Route109_SeashoreHouse_Text_SimonIntro:: @ 819B988
+Route109_SeashoreHouse_Text_SimonIntro:
 	.string "I'm going to show you how great my\n"
 	.string "POKéMON are, but don't cry!$"
 
-Route109_SeashoreHouse_Text_SimonDefeated:: @ 819B9C7
+Route109_SeashoreHouse_Text_SimonDefeated:
 	.string "...I lost, but I won't cry...$"
 
-Route109_SeashoreHouse_Text_SimonPostBattle:: @ 819B9E5
+Route109_SeashoreHouse_Text_SimonPostBattle:
 	.string "If one of my POKéMON knew the move\n"
 	.string "for carrying me across water on its\l"
 	.string "back, I could get rid of this inner tube.$"
+

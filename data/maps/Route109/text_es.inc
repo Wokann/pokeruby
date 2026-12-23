@@ -5,17 +5,17 @@ DewfordTown_Text_BrineyLandedInSlateportDeliverGoods::
 	.string "BABOR y entregar las PIEZAS DEVON,\l"
 	.string "¿no es así?$"
 
-Route109_Text_BrineySailToDewfordQuestion::
+Route109_Text_BrineySailToDewfordQuestion:
 	.string "SR. ARENQUE: ¿No vas a entregar\n"
 	.string "las PIEZAS DEVON?\p"
 	.string "¿Quieres volver a AZULIZA?$"
 
-Route109_Text_BrineyDewfordItIs::
+Route109_Text_BrineyDewfordItIs:
 	.string "SR. ARENQUE: ¡Pues rumbo a AZULIZA!\p"
 	.string "¡Levad anclas!\n"
 	.string "¡PEEKO, bonito, nos vamos!$"
 
-Route109_Text_BrineyDeliverDevonGoods::
+Route109_Text_BrineyDeliverDevonGoods:
 	.string "SR. ARENQUE: Pues ve a entregar las\n"
 	.string "PIEZAS DEVON. Yo te espero.$"
 
@@ -25,22 +25,22 @@ DewfordTown_Text_BrineyLandedInSlateport::
 	.string "Cuando quieras volver a hacerte\n"
 	.string "a la mar, llámame.$"
 
-Route109_Text_BrineyWhereAreWeBound::
+Route109_Text_BrineyWhereAreWeBound:
 	.string "SR. ARENQUE: ¡Ah, del barco!\n"
 	.string "¡Yo levo anclas cuando quieras!\p"
 	.string "Venga, ¿adónde vamos?$"
 
-Route109_Text_BrineyTellMeWhenYouNeedToSail::
+Route109_Text_BrineyTellMeWhenYouNeedToSail:
 	.string "SR. ARENQUE: Cuando quieras volver\n"
 	.string "a hacerte a la mar, llámame.$"
 
-Route109_Text_ChillAtMyPapasSpot::
+Route109_Text_ChillAtMyPapasSpot:
 	.string "¡ENTRENADORES, oíd!\n"
 	.string "Ya seáis grandes o pequeños,\l"
 	.string "fuertes o debiluchos...,\l"
 	.string "¡mi padre os da mil vueltas a todos!$"
 
-Route109_Text_LittleKidsDartAround::
+Route109_Text_LittleKidsDartAround:
 	.string "Los niños pueden perderse de vista\n"
 	.string "en un segundo...\p"
 	.string "Tienes que estar siempre pendiente\n"
@@ -48,21 +48,21 @@ Route109_Text_LittleKidsDartAround::
 	.string "El mío está con mi POKéMON, así\n"
 	.string "que debe de estar bien...$"
 
-Route109_Text_SandCastleTakingLongTime::
+Route109_Text_SandCastleTakingLongTime:
 	.string "Estamos tardando un montón en\n"
 	.string "terminar nuestro castillo de arena.$"
 
-Route109_Text_YouCanHaveThis::
+Route109_Text_YouCanHaveThis:
 	.string "¡Toma esto para ti!$"
 
-Route109_Text_WereGoingToMakeBigCastle::
+Route109_Text_WereGoingToMakeBigCastle:
 	.string "¡Vamos a coger toda la arena de la\n"
 	.string "playa y hacer un castillo tremendo!\p"
 	.string "Y nosotros seremos el rey y la\n"
 	.string "reina.\p"
 	.string "Te dejaremos ser sirviente...$"
 
-Route109_Text_ZigzagoonPicksUpLitter::
+Route109_Text_ZigzagoonPicksUpLitter:
 	.string "El agua de esta zona está limpia.\p"
 	.string "Pero, a veces, mi ZIGZAGOON recoge\n"
 	.string "basura en la orilla...\p"
@@ -72,15 +72,15 @@ Route109_Text_ZigzagoonPicksUpLitter::
 	.string "Si contaminamos el mar, acabamos\n"
 	.string "pagando el pato nosotros.$"
 
-Route109_Text_ZigzagoonCry::
+Route109_Text_ZigzagoonCry:
 	.string "ZIGZAGOON: ¿Zigzaaa?$"
 
-Route109_Text_SeashoreHouseSign::
+Route109_Text_SeashoreHouseSign:
 	.string "CASA de la PLAYA\p"
 	.string "“¡Combates al rojo vivo!\n"
 	.string "¡Sólo para ENTRENADORES apasionados!”.$"
 
-Route109_Text_TrainerTipsSign::
+Route109_Text_TrainerTipsSign:
 	.string "PISTAS para ENTRENADORES\p"
 	.string "POKéMON que tienen el mismo nivel\n"
 	.string "pueden tener distintas habilidades.\p"
