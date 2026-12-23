@@ -3048,13 +3048,9 @@ bool8 moveAlongLinearPath(struct Sprite *sprite)
     s32 yOffset;
 
     if (xEndPos == 0)
-    {
         xEndPos = -32;
-    }
     else if (xEndPos == 255)
-    {
         xEndPos = DISPLAY_WIDTH + 32;
-    }
 
     yDelta = yEndPos - yStartPos;
     xDelta = xEndPos - xStartPos;

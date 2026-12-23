@@ -3081,9 +3081,7 @@ void AnimTask_LoadMusicNotesPals(u8 taskId)
 
     paletteNums[0] = IndexOfSpritePaletteTag(ANIM_TAG_MUSIC_NOTES_2);
     for (i = 1; i < NUM_MUSIC_NOTE_PAL_TAGS; i++)
-    {
         paletteNums[i] = AllocSpritePalette(ANIM_SPRITES_START - i);
-    }
 
     compressedPaletteData = &gBattleAnimSpritePal_MusicNotes2;
     decompressedPaletteData = (IsContest()) ? gSharedMem + 0x18000 - 0x3800 : gSharedMem + 0x18000;
@@ -3776,9 +3774,7 @@ static void AnimJaggedMusicNote(struct Sprite *sprite)
     u8 battler = gBattleAnimArgs[0] == 0 ? gBattleAnimAttacker : gBattleAnimTarget;
 
     if (GetBattlerSide(battler) == B_SIDE_OPPONENT)
-    {
         gBattleAnimArgs[1] *= -1;
-    }
 
     sprite->x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2)  + gBattleAnimArgs[1];
     sprite->y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];

@@ -3370,9 +3370,13 @@ void ItemUseCB_Medicine(u8 taskId, u16 itemId, TaskFunc task)
 
         gPartyMenuActionResult = PARTY_MENU_RESULT_SUCCESS;
         if (!IsBlueYellowRedFlute(itemId))
+        {
             PlaySE(SE_USE_ITEM);
+        }
         else
+        {
             PlaySE(SE_GLASS_FLUTE);
+        }
         statusAndPkrs = GetMonAilment(gPartyMenu.pokemon);
         if (statusAndPkrs == AILMENT_PKRS || statusAndPkrs == AILMENT_NONE)
             PartyMenuUpdateLevelOrStatus(gPartyMenu.pokemon, gPartyMenu.primarySelectedMonIndex);

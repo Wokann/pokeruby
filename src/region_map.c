@@ -878,14 +878,18 @@ static void InitMapBasedOnPlayerLocation(void)
         dimensionScale = 1;
     x /= dimensionScale;
     if (x >= gRegionMapEntries[sRegionMap->mapSecId].width)
+    {
         x = gRegionMapEntries[sRegionMap->mapSecId].width - 1;
+    }
 
     dimensionScale = mapHeight / gRegionMapEntries[sRegionMap->mapSecId].height;
     if (dimensionScale == 0)
         dimensionScale = 1;
     y /= dimensionScale;
     if (y >= gRegionMapEntries[sRegionMap->mapSecId].height)
+    {
         y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
+    }
 
     switch (sRegionMap->mapSecId)
     {

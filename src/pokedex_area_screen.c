@@ -369,7 +369,9 @@ static void FindMapsWithMon(u16 species)
             sPokedexAreaScreen->numOverworldAreas = 1;
         }
         else
+        {
             sPokedexAreaScreen->numOverworldAreas = 0;
+        }
     }
 }
 

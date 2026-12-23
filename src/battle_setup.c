@@ -422,9 +422,13 @@ static void CB2_EndScriptedWildBattle(void)
     ResetOamRange(0, ARRAY_COUNT(gMain.oamBuffer));
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
+    {
         SetMainCallback2(CB2_WhiteOut);
+    }
     else
+    {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
 }
 
 u8 BattleSetup_GetEnvironmentId(void)

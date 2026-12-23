@@ -610,9 +610,7 @@ static bool8 LoadPokeblockFeedScene(void)
         break;
     case 7:
         if (LoadMonAndSceneGfx(&gPlayerParty[gPokeblockMonId]))
-        {
             gMain.state++;
-        }
         break;
     case 8:
         ePokeblockFeedCaseSpriteId = CreatePokeblockCaseSpriteForFeeding();

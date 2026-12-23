@@ -631,9 +631,7 @@ static void CloseUsePokeblockMenu(void)
         break;
     case 1:
         if (!gPaletteFade.active)
-        {
             sInfo->mainState = 2;
-        }
         break;
     case 2:
         StopConditionGraphScanlineEffect();

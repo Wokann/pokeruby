@@ -633,13 +633,9 @@ static void HandleDecorationCategoriesMenuInput(u8 taskId)
 static void ExitDecorationCategoriesMenu(u8 taskId)
 {
     if (gTasks[taskId].tDecorationMenuCommand != DECOR_MENU_TRADE)
-    {
         ReturnToActionsMenuFromCategories(taskId);
-    }
     else
-    {
         ExitTraderMenu(taskId);
-    }
 }
 
 static void ReturnToActionsMenuFromCategories(u8 taskId)
@@ -1647,9 +1643,7 @@ static void c1_overworld_prev_quest(u8 taskId)
 void Task_InitDecorationItemsWindow(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
-    {
         gTasks[taskId].func = HandleDecorationItemsMenuInput;
-    }
 }
 
 static void FieldCB_InitDecorationItemsWindow(void)
@@ -1748,9 +1742,7 @@ static void Task_SelectLocation(u8 taskId)
         }
 
         if (!IsHoldingDirection() || !ApplyCursorMovement_IsInvalid(taskId))
-        {
             ResetCursorMovement();
-        }
     }
 
     if (sDecorationLastDirectionMoved)
@@ -2429,9 +2421,7 @@ static void Task_StopPuttingAwayDecorations(u8 taskId)
 void Task_ReinitializeDecorationMenuHandler(u8 taskId)
 {
     if (IsWeatherNotFadingIn() == TRUE)
-    {
         gTasks[taskId].func = HandleDecorationActionsMenuInput;
-    }
 }
 
 static void FieldCB_StopPuttingAwayDecorations(void)
@@ -2446,13 +2436,9 @@ static void InitializeCameraSprite1(struct Sprite *sprite)
 {
     sprite->data[0] = (sprite->data[0] + 1) & 0x1f;
     if (sprite->data[0] >= 16)
-    {
         sprite->invisible = TRUE;
-    }
     else
-    {
         sprite->invisible = FALSE;
-    }
 }
 
 static void LoadPlayerSpritePalette(void)

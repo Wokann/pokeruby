@@ -1084,13 +1084,9 @@ static void Cmd_jumpifmoveturn(void)
     sBattleAnimScriptPtr++;
 
     if (toCheck == gAnimMoveTurn)
-    {
         sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
-    }
     else
-    {
         sBattleAnimScriptPtr += 4;
-    }
 }
 
 // Jump to another animation.
@@ -1846,9 +1842,7 @@ static void Cmd_teamattack_movefwd(void)
         }
 
         if (spriteId != SPRITE_NONE && priorityRank == 2)
-        {
             gSprites[spriteId].oam.priority = 2;
-        }
     }
 }
 

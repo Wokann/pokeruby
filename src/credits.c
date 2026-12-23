@@ -656,9 +656,7 @@ static void Task_CreditsTheEnd6(u8 taskId)
         }
 
         if (gTasks[taskId].tDelay == 7144)
-        {
             FadeOutBGM(8);
-        }
 
         if (gTasks[taskId].tDelay == 6840)
             m4aSongNumStart(MUS_END);

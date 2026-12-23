@@ -2103,7 +2103,9 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 {}
             }
             else
+            {
                 gActiveBattler = gBattlersCount;
+            }
 
             if (gBattleMons[gEffectBattler].status1)
                 break;
@@ -2236,7 +2238,9 @@ void SetMoveEffect(bool8 primary, u8 certain)
                     return;
                 }
                 else
+                {
                     break;
+                }
             }
             if (gBattleMons[gEffectBattler].status1)
                 break;
@@ -3210,7 +3214,9 @@ static void Cmd_getexp(void)
                         }
                     }
                     else
+                    {
                         gBattleStruct->expGetterBattlerId = 0;
+                    }
 
                     PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, gBattleStruct->expGetterBattlerId, gBattleStruct->expGetterMonId)
 
@@ -3575,9 +3581,7 @@ static void Cmd_jumpifarraynotequal(void)
     for (i = 0; i < size; i++)
     {
         if (*mem1 == *mem2)
-        {
             equalBytes++;
-        }
         mem1++, mem2++;
     }
 
@@ -3616,9 +3620,7 @@ static void Cmd_copyarray(void)
 
     s32 i;
     for (i = 0; i < size; i++)
-    {
         dest[i] = src[i];
-    }
 
     gBattlescriptCurrInstr += 10;
 }
@@ -3632,9 +3634,7 @@ static void Cmd_copyarraywithindex(void)
 
     s32 i;
     for (i = 0; i < size; i++)
-    {
         dest[i] = src[i + *index];
-    }
 
     gBattlescriptCurrInstr += 14;
 }
@@ -4295,9 +4295,13 @@ static void Cmd_typecalc2(void)
                         break;
                     }
                     if (TYPE_EFFECT_MULTIPLIER(i) == TYPE_MUL_NOT_EFFECTIVE)
+                    {
                         flags |= MOVE_RESULT_NOT_VERY_EFFECTIVE;
+                    }
                     if (TYPE_EFFECT_MULTIPLIER(i) == TYPE_MUL_SUPER_EFFECTIVE)
+                    {
                         flags |= MOVE_RESULT_SUPER_EFFECTIVE;
+                    }
                 }
                 //check type2
                 if (TYPE_EFFECT_DEF_TYPE(i) == gBattleMons[gBattlerTarget].types[1])
@@ -4377,9 +4381,7 @@ static void Cmd_switchindataupdate(void)
     monData = (u8 *)(&gBattleMons[gActiveBattler]);
 
     for (i = 0; i < sizeof(struct BattlePokemon); i++)
-    {
         monData[i] = gBattleBufferB[gActiveBattler][4 + i];
-    }
 
     gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[0];
     gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[1];
@@ -4831,7 +4833,9 @@ static void Cmd_switchhandleorder(void)
             gSharedMem[BSTRUCT_OFF(battlerPartyOrders) + 3 * (gActiveBattler ^ BIT_FLANK) + 2] = gBattleBufferB[gActiveBattler][3];
         }
         else
+        {
             SwitchPartyOrder(gActiveBattler);
+        }
 
         PREPARE_SPECIES_BUFFER(gBattleTextBuff1, gBattleMons[gBattlerAttacker].species);
 
@@ -5170,7 +5174,9 @@ static void Cmd_hitanimation(void)
 {
     gActiveBattler = GetBattlerForBattleScript(T2_READ_8(gBattlescriptCurrInstr + 1));
     if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+    {
         gBattlescriptCurrInstr += 2;
+    }
     else if (!(gHitMarker & HITMARKER_IGNORE_SUBSTITUTE) || !(gBattleMons[gActiveBattler].status2 & STATUS2_SUBSTITUTE) || gDisableStructs[gActiveBattler].substituteHP == 0)
     {
         BtlController_EmitHitAnimation(B_COMM_TO_CONTROLLER);
@@ -5178,7 +5184,9 @@ static void Cmd_hitanimation(void)
         gBattlescriptCurrInstr += 2;
     }
     else
+    {
         gBattlescriptCurrInstr += 2;
+    }
 }
 
 static void Cmd_getmoneyreward(void)
@@ -6653,7 +6661,9 @@ static void Cmd_givepaydaymoney(void)
         gBattlescriptCurrInstr = BattleScript_PrintPayDayMoneyString;
     }
     else
+    {
         gBattlescriptCurrInstr++;
+    }
 }
 
 static void Cmd_setlightscreen(void)
@@ -7055,7 +7065,9 @@ static void Cmd_mimicattackcopy(void)
             gBattlescriptCurrInstr += 5;
         }
         else
+        {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+        }
     }
 }
 
@@ -7258,7 +7270,9 @@ static void Cmd_painsplitdmgcalc(void)
         gBattlescriptCurrInstr += 5;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_settypetorandomresistance(void)
@@ -7754,11 +7768,17 @@ static void Cmd_presentdamagecalculation(void)
     s32 rand = Random() & 0xFF;
 
     if (rand < 102)
+    {
         gDynamicBasePower = 40;
+    }
     else if (rand < 178)
+    {
         gDynamicBasePower = 80;
+    }
     else if (rand < 204)
+    {
         gDynamicBasePower = 120;
+    }
     else
     {
         gBattleMoveDamage = gBattleMons[gBattlerTarget].maxHP / 4;
@@ -7768,9 +7788,13 @@ static void Cmd_presentdamagecalculation(void)
     }
 
     if (rand < 204)
+    {
         gBattlescriptCurrInstr = BattleScript_HitFromCritCalc;
+    }
     else if (gBattleMons[gBattlerTarget].maxHP == gBattleMons[gBattlerTarget].hp)
+    {
         gBattlescriptCurrInstr = BattleScript_AlreadyAtFullHp;
+    }
     else
     {
         //gMoveResultFlags &= ~(MOVE_RESULT_DOESNT_AFFECT_FOE); only in Emerald
@@ -7882,7 +7906,9 @@ static void Cmd_jumpifnopursuitswitchdmg(void)
         gHitMarker &= ~(HITMARKER_ATTACKSTRING_PRINTED);
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_setsunny(void)
@@ -7969,7 +7995,9 @@ static void Cmd_rapidspinfree(void) //rapid spin
         gBattlescriptCurrInstr = BattleScript_SpikesFree;
     }
     else
+    {
         gBattlescriptCurrInstr++;
+    }
 }
 
 static void Cmd_setdefensecurlbit(void)
@@ -8110,9 +8138,13 @@ static void Cmd_trydobeatup(void)
             ++gBattleCommunication[MULTIUSE_STATE];
         }
         else if (beforeLoop != 0)
+        {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+        }
         else
+        {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 5);
+        }
     }
 }
 
@@ -8236,7 +8268,9 @@ static void Cmd_cureifburnedparalyzedorpoisoned(void) //refresh
         MarkBattlerForControllerExec(gActiveBattler);
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_settorment(void)
@@ -8284,7 +8318,9 @@ static void Cmd_trysethelpinghand(void)
         gBattlescriptCurrInstr += 5;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_tryswapitems(void)
@@ -8396,7 +8432,9 @@ static void Cmd_trywish(void)
             gBattlescriptCurrInstr += 6;
         }
         else
+        {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 2);
+        }
         break;
     case 1: //heal effect
         PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, gBattlerTarget, gWishFutureKnock.wishMonId[gBattlerTarget]);
@@ -8834,7 +8872,9 @@ static void Cmd_tryrecycleitem(void)
         gBattlescriptCurrInstr += 5;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_settypetoenvironment(void)
@@ -8865,7 +8905,9 @@ static void Cmd_pursuitdoubles(void)
         gBattlerAttacker = gActiveBattler;
     }
     else
+    {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+    }
 }
 
 static void Cmd_snatchsetbattlers(void)
@@ -8976,7 +9018,9 @@ static void Cmd_handleballthrow(void)
             }
         }
         else
+        {
             ballMultiplier = sBallCatchBonuses[gLastUsedItem - ITEM_ULTRA_BALL];
+        }
 
         odds = (catchRate * ballMultiplier / 10) * (gBattleMons[gBattlerTarget].maxHP * 3 - gBattleMons[gBattlerTarget].hp * 2) / (3 * gBattleMons[gBattlerTarget].maxHP);
         if (gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
@@ -9184,7 +9228,9 @@ static void Cmd_trygivecaughtmonnick(void)
                 BeginFastPaletteFade(FAST_FADE_OUT_TO_BLACK);
             }
             else
+            {
                 gBattleCommunication[MULTIUSE_STATE] = 4;
+            }
         }
         else if (JOY_NEW(B_BUTTON))
         {

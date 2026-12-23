@@ -708,7 +708,9 @@ static void Task_Hof_DoConfetti(u8 taskId)
 static void Task_Hof_WaitToDisplayPlayer(u8 taskId)
 {
     if (gTasks[taskId].tFrameCount >= 16)
+    {
         gTasks[taskId].func = Task_Hof_DisplayPlayer;
+    }
     else
     {
         gTasks[taskId].tFrameCount++;
@@ -919,7 +921,9 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
             gTasks[taskId].tMonSpriteId(i) = spriteId;
         }
         else
+        {
             gTasks[taskId].tMonSpriteId(i) = SPRITE_NONE;
+        }
     }
 
     BlendPalettes(PALETTES_OBJECTS, 12, RGB(31, 26, 28));

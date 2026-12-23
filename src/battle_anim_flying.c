@@ -655,13 +655,9 @@ static void AnimFallingFeather(struct Sprite *sprite)
     if (data->angle >= 64 && data->angle < 192)
     {
         if (gMain.inBattle)
-        {
             sprite->oam.priority = GetBattlerSpriteBGPriority(battler) + 1;
-        }
         else
-        {
             sprite->oam.priority = GetBattlerSpriteBGPriority(battler);
-        }
 
         data->inFront = 0;
 

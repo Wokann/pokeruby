@@ -1168,9 +1168,8 @@ static void TradeMenuMoveCursor(u8 *cursorPosition, u8 direction)
     }
 
     if (*cursorPosition != newPosition)
-    {
         PlaySE(SE_SELECT);
-    }
+
     *cursorPosition = newPosition;
 }
 
@@ -1585,9 +1584,7 @@ static void DrawSelectedMonScreen(u8 whichParty)
         Text_FillWindowRectDefPalette(&gTradeMenu->window, 0, sTradePartyWindowColumnBounds[selectedMonParty][0], 0, sTradePartyWindowColumnBounds[selectedMonParty][1], 19);
         CopyTradeTilemapToBufferAndRequestUpload(&gTradeMenu->tilemapState, 15 * whichParty, 0, sTradePartyBoxTilemap, 15, 17, 0);
         if (selectedMonParty == TRADE_PLAYER)
-        {
             PrintTradePartnerPartyNicknames();
-        }
         break;
     case 2:
         if (gSprites[gTradeMenu->partySpriteIds[selectedMonParty][partyIdx]].callback == SpriteCB_MonIcon)
@@ -1661,9 +1658,8 @@ static void UNUSED BufferMovesString(u8 *str, u8 whichParty, u8 partyIdx)
         for (i = 0; i < MAX_MON_MOVES; i ++)
         {
             if (moves[i] != MOVE_NONE)
-            {
                 StringAppend(str, gMoveNames[moves[i]]);
-            }
+
             StringAppend(str, sText_NewLine);
         }
     }
@@ -3223,9 +3219,8 @@ static void HandleLinkDataReceive(void)
     if (recvStatus & 0x01)
     {
         if (gBlockRecvBuffer[0][0] == LINKCMD_CONFIRM_FINISH_TRADE)
-        {
             SetMainCallback2(CB2_TryLinkTradeEvolution);
-        }
+
         if (gBlockRecvBuffer[0][0] == LINKCMD_READY_FINISH_TRADE)
         {
             gTradeAnim->playerFinishStatus = STATUS_READY;
@@ -3387,9 +3382,7 @@ static void GetInGameTradeMail(struct Mail *mail, const struct InGameTrade *trad
     s32 i;
 
     for (i = 0; i < MAIL_WORDS_COUNT; i++)
-    {
         mail->words[i] = sIngameTradeMail[trade->mailNum][i];
-    }
 
     StringCopy(mail->playerName, trade->otName);
 

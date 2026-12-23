@@ -1984,7 +1984,10 @@ static void Task_ClearBoard(u8 taskId)
     SetBallCounterNumLeft(BALLS_PER_ROUND);
 
     for (i = 0; i < NUM_ROULETTE_SLOTS; i++)
+    {
         gSprites[sRoulette->spriteIds[i + SPR_WHEEL_ICONS]].invisible = FALSE;
+    }
+
     if (gTasks[taskId].tCoins == MAX_COINS)
     {
         Menu_DrawStdWindowFrame(0, 14, 29, 19);

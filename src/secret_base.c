@@ -1536,7 +1536,9 @@ static void DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords(struct Secr
         }
 
         if (sbFlags == (DELETED_BASE_A | DELETED_BASE_B | DELETED_BASE_C))
+        {
             break;
+        }
     }
 }
 

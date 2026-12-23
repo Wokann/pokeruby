@@ -664,7 +664,9 @@ static bool8 HandleKeyboardEvent(void)
     u8 keyRole = GetKeyRoleAtCursorPos();
 
     if (input == INPUT_SELECT)
+    {
         return SwapKeyboardPage();
+    }
     else if (input == INPUT_B_BUTTON)
     {
         DeleteTextCharacter();

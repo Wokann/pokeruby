@@ -1922,9 +1922,14 @@ static void HandlePlayerInput(void)
     if (gBerryBlender->gameEndState == 0)
     {
         if (gSaveBlock2.optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A && JOY_NEW(A_BUTTON))
+        {
             pressedA = ((gMain.heldKeysRaw & (A_BUTTON | L_BUTTON)) != (A_BUTTON | L_BUTTON));
+        }
         else if (JOY_NEW(A_BUTTON))
+        {
             pressedA = TRUE;
+        }
+
         if (pressedA)
         {
             u8 proximity;
@@ -2153,9 +2158,7 @@ static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *p
     }
 
     for (i = 0; i < FLAVOR_COUNT; i++)
-    {
         sDebug_PokeblockFactorFlavors[i] = sPokeblockFlavors[i];
-    }
 
     multiuseVar = maxRPM / 333 + 100;
     sDebug_PokeblockFactorRPM = multiuseVar;
@@ -2172,9 +2175,8 @@ static void CalculatePokeblock(struct BlenderBerry *berries, struct Pokeblock *p
     }
 
     for (i = 0; i < FLAVOR_COUNT; i++)
-    {
         sDebug_PokeblockFactorFlavorsAfterRPM[i] = sPokeblockFlavors[i];
-    }
+
     pokeblock->color = CalculatePokeblockColor(berries, &sPokeblockFlavors[FLAVOR_SPICY], numPlayers, numNegatives);
     sPokeblockFlavors[FLAVOR_COUNT] = (sPokeblockFlavors[FLAVOR_COUNT] / numPlayers) - numPlayers;
 

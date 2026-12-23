@@ -2925,9 +2925,7 @@ static void DrawExperienceProgressBar(struct Pokemon *mon, u8 left, u8 top)
 
         numExpProgressBarTicks -= 8;
         if (numExpProgressBarTicks < 0)
-        {
             numExpProgressBarTicks = 0;
-        }
     }
 }
 

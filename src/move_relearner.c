@@ -550,7 +550,9 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_WAIT_FOR_FADE:
         if (!gPaletteFade.active)
+        {
             sMoveRelearnerStruct->state = MENU_STATE_IDLE_BATTLE_MODE;
+        }
         break;
     case MENU_STATE_UNREACHABLE:
         sMoveRelearnerStruct->state++;
@@ -789,7 +791,9 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_WAIT_FOR_FANFARE:
         if (IsFanfareTaskInactive())
+        {
             sMoveRelearnerStruct->state = MENU_STATE_WAIT_FOR_A_BUTTON;
+        }
         break;
     case MENU_STATE_WAIT_FOR_A_BUTTON:
         if (JOY_NEW(A_BUTTON))

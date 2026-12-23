@@ -1397,9 +1397,7 @@ static bool8 Ripple_Init(struct Task *task)
     ScanlineEffect_Clear();
 
     for (i = 0; i < DISPLAY_HEIGHT; i++)
-    {
         gScanlineEffectRegBuffers[1][i] = sTransitionData->cameraY;
-    }
 
     SetVBlankCallback(VBlankCB_Ripple);
     SetHBlankCallback(HBlankCB_Ripple);

@@ -850,9 +850,7 @@ static void Debug_DrawNumber(s16 number, u16 *dest, bool8 isRightNumber)
     u8 buff[4];
 
     for (i = 0; i < 4; i++)
-    {
         buff[i] = 0;
-    }
 
     for (i = 3; ; i--)
     {
@@ -864,9 +862,8 @@ static void Debug_DrawNumber(s16 number, u16 *dest, bool8 isRightNumber)
         else
         {
             for (; i > -1; i--)
-            {
                 buff[i] = 0xFF;
-            }
+
             if (buff[3] == 0xFF)
                 buff[3] = 0;
             break;

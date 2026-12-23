@@ -395,17 +395,29 @@ static void TestBlockTransfer(u32 nothing, u32 is, u32 used)
 static void LinkTestProcessKeyInput(void)
 {
     if (JOY_NEW(A_BUTTON))
+    {
         gShouldAdvanceLinkState = 1;
+    }
     if (JOY_HELD(B_BUTTON))
+    {
         InitBlockSend(gSharedMem + 0x4000, 0x2004);
+    }
     if (JOY_NEW(L_BUTTON))
+    {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB(2, 0, 0));
+    }
     if (JOY_NEW(START_BUTTON))
+    {
         SetSuppressLinkErrorMessage(TRUE);
+    }
     if (JOY_NEW(R_BUTTON))
+    {
         TrySavingData(SAVE_LINK);
+    }
     if (JOY_NEW(SELECT_BUTTON))
+    {
         SetCloseLinkCallback();
+    }
     if (sLinkTestDebugValuesEnabled)
     {
         u32 vblankCounter1 = gMain.vblankCounter1;
@@ -1458,8 +1470,9 @@ u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 recvCmds[CMD_LENGTH]
     retVal = gLink.localId;
     retVal |= (gLink.playerCount << LINK_STAT_PLAYER_COUNT_SHIFT);
     if (gLink.isMaster == LINK_MASTER)
+    {
         retVal |= LINK_STAT_MASTER;
-
+    }
     {
         u32 receivedNothing = gLink.receivedNothing << LINK_STAT_RECEIVED_NOTHING_SHIFT;
         u32 handshakeCode = gLink.handshakeCode << LINK_STAT_HANDSHAKE_CODE_SHIFT;
@@ -1543,8 +1556,9 @@ static void EnqueueSendCmd(u16 *sendCmd)
         u8 offset = gLink.sendQueue.pos + gLink.sendQueue.count;
 
         if (offset >= QUEUE_CAPACITY)
+        {
             offset -= QUEUE_CAPACITY;
-
+        }
         for (i = 0; i < CMD_LENGTH; i++)
         {
             sSendNonzeroCheck |= *sendCmd;
@@ -1590,8 +1604,9 @@ void DequeueRecvCmds(u16 recvCmds[CMD_LENGTH][MAX_LINK_PLAYERS])
         gLink.recvQueue.count--;
         gLink.recvQueue.pos++;
         if (gLink.recvQueue.pos >= QUEUE_CAPACITY)
+        {
             gLink.recvQueue.pos = 0;
-
+        }
         gLink.receivedNothing = FALSE;
     }
     REG_IME = gLinkSavedIme;
@@ -1629,8 +1644,9 @@ void LinkVSync(void)
         if (sNumVBlanksWithoutSerialIntr > 10)
         {
             if (gLink.state == LINK_STATE_CONN_ESTABLISHED)
+            {
                 gLink.lag = LAG_SLAVE;
-
+            }
             if (gLink.state == LINK_STATE_HANDSHAKE)
             {
                 gLink.playerCount = 0;
@@ -1691,10 +1707,13 @@ static bool8 DoHandshake(void)
     u16 minRecv = 0xFFFF;
 
     if (gLink.handshakeAsMaster == TRUE)
+    {
         REG_SIOMLT_SEND = MASTER_HANDSHAKE;
+    }
     else
+    {
         REG_SIOMLT_SEND = SLAVE_HANDSHAKE;
-
+    }
     *(u64 *)&gLink.handshakeBuffer[0] = REG_SIOMLT_RECV;
     REG_SIOMLT_RECV = 0;
     gLink.handshakeAsMaster = FALSE;

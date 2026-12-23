@@ -539,13 +539,9 @@ static void Task_ShowPreliminaryResults(u8 taskId)
         {
             UpdateContestResultBars(FALSE, gTasks[taskId].tCounter++);
             if (eContestResults.numBarsUpdating == 0)
-            {
                 gTasks[taskId].tState = 2;
-            }
             else
-            {
                 gTasks[taskId].tState++;
-            }
         }
         break;
     case 1:
@@ -589,13 +585,9 @@ static void Task_ShowRound2Results(u8 taskId)
         {
             UpdateContestResultBars(TRUE, gTasks[taskId].tCounter++);
             if (eContestResults.numBarsUpdating == 0)
-            {
                 gTasks[taskId].tState = 2;
-            }
             else
-            {
                 gTasks[taskId].tState++;
-            }
         }
         break;
     case 1:
@@ -756,9 +748,7 @@ static void Task_ShowWinnerMonBanner(u8 taskId)
                 top = DISPLAY_HEIGHT / 2;
             gBattle_WIN0V = WIN_RANGE(top, DISPLAY_HEIGHT - top);
             if (top == DISPLAY_HEIGHT / 2)
-            {
                 gTasks[taskId].tState++;
-            }
         }
         break;
     case 5:

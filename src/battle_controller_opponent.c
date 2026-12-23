@@ -1142,13 +1142,21 @@ static void OpponentHandleDrawTrainerPic(void)
 #endif
     {
         if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
+        {
             trainerPicId = GetSecretBaseTrainerPicIndex();
+        }
         else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
+        {
             trainerPicId = GetBattleTowerTrainerFrontSpriteId();
+        }
         else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
+        {
             trainerPicId = GetEreaderTrainerFrontSpriteId();
+        }
         else
+        {
             trainerPicId = gTrainers[gTrainerBattleOpponent_A].trainerPic;
+        }
     }
 
     DecompressTrainerFrontPic(trainerPicId, gActiveBattler);
@@ -1173,13 +1181,21 @@ static void OpponentHandleTrainerSlide(void)
     u32 trainerPicId;
 
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
+    {
         trainerPicId = GetSecretBaseTrainerPicIndex();
+    }
     else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
+    {
         trainerPicId = GetBattleTowerTrainerFrontSpriteId();
+    }
     else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
+    {
         trainerPicId = GetEreaderTrainerFrontSpriteId();
+    }
     else
+    {
         trainerPicId = gTrainers[gTrainerBattleOpponent_A].trainerPic;
+    }
 
     DecompressTrainerFrontPic(trainerPicId, gActiveBattler);
     SetMultiuseSpriteTemplateToTrainerBack(trainerPicId, GetBattlerPosition(gActiveBattler));

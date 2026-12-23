@@ -791,7 +791,9 @@ static void Task_TitleScreenPhase2(u8 taskId)
     }
 
     if (gTasks[taskId].tCounter != 0)
+    {
         gTasks[taskId].tCounter--;
+    }
     else
     {
         gTasks[taskId].tSkipToNext = TRUE;

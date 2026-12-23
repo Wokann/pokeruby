@@ -2119,7 +2119,9 @@ void ReleaseMon(void)
 {
     DestroyReleaseMonIcon();
     if (sIsMonBeingMoved)
+    {
         sIsMonBeingMoved = FALSE;
+    }
     else
     {
         u8 boxId;
@@ -2322,7 +2324,9 @@ s16 CompactPartySlots(void)
             last++;
         }
         else if (retVal == -1)
+        {
             retVal = i;
+        }
     }
     for (; last < PARTY_SIZE; last++)
         ZeroMonData(&gPlayerParty[last]);
@@ -2961,9 +2965,7 @@ u8 HandleInput_OnButtons(void)
     } while (0);
 
     if (retVal != INPUT_NONE)
-    {
         SetCursorPosition(cursorArea, cursorPosition);
-    }
 
     return retVal;
 }
