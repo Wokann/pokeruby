@@ -1,4 +1,4 @@
-SootopolisCity_BarboachAndShroomishHouse_Text_PleaseShowMeBigShroomish::
+SootopolisCity_BarboachAndShroomishHouse_Text_PleaseShowMeBigShroomish:
 	.string "Conosci il POKéMON SHROOMISH?\n"
 	.string "Qui a CENERIDE non si vede quasi mai.\p"
 	.string "Adoro gli SHROOMISH grandi.\n"
@@ -10,7 +10,7 @@ SootopolisCity_BarboachAndShroomishHouse_Text_PleaseShowMeBigShroomish::
 	.string "Uh? Hai uno SHROOMISH con te?\n"
 	.string "Dai, dai, fammelo vedereee!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_GoshMightBeBiggerThanBarboach::
+SootopolisCity_BarboachAndShroomishHouse_Text_GoshMightBeBiggerThanBarboach:
 	.string "{STR_VAR_2} cm!\n"
 	.string "Caspita, è bello grande!\p"
 	.string "Potrebbe persino battere il grande\n"
@@ -18,35 +18,36 @@ SootopolisCity_BarboachAndShroomishHouse_Text_GoshMightBeBiggerThanBarboach::
 	.string "Grazie per avermelo mostrato.\n"
 	.string "Prendi questo in cambio!$"
 
+@ Unused
 SootopolisCity_BarboachAndShroomishHouse_Text_ReceivedPotion:
 	.string "{PLAYER} riceve una POZIONE.$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_BagCrammedFull1::
+SootopolisCity_BarboachAndShroomishHouse_Text_BagCrammedFull1:
 	.string "Uhm...\n"
 	.string "Il tuo ZAINO è pieno zeppo.$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_SeenBiggerShroomish::
+SootopolisCity_BarboachAndShroomishHouse_Text_SeenBiggerShroomish:
 	.string "{STR_VAR_2} cm...\p"
 	.string "Uhm... ho visto SHROOMISH più grandi\n"
 	.string "di questo.$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_ThatsNotShroomish::
+SootopolisCity_BarboachAndShroomishHouse_Text_ThatsNotShroomish:
 	.string "Oh, anche questo non è affatto male...\n"
 	.string "Ma non è uno SHROOMISH!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_DontHaveBigShroomish::
+SootopolisCity_BarboachAndShroomishHouse_Text_DontHaveBigShroomish:
 	.string "Non hai uno SHROOMISH grande?\n"
 	.string "Peccato...\p"
 	.string "Se trovi uno SHROOMISH grande, vieni\n"
 	.string "a mostrarmelo.$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_BiggestShroomishInHistory::
+SootopolisCity_BarboachAndShroomishHouse_Text_BiggestShroomishInHistory:
 	.string "Il più grande SHROOMISH nella storia!\n"
 	.string "{STR_VAR_2} ha un gigante di {STR_VAR_3} cm!\p"
 	.string "SHROOMISH è più grande di BARBOACH!\n"
 	.string "Mi sembra di sognare!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_PleaseShowMeBigBarboach::
+SootopolisCity_BarboachAndShroomishHouse_Text_PleaseShowMeBigBarboach:
 	.string "Conosci il POKéMON BARBOACH?\n"
 	.string "È raro vederlo a CENERIDE.\p"
 	.string "I BARBOACH grandi mi piacciono\n"
@@ -58,7 +59,7 @@ SootopolisCity_BarboachAndShroomishHouse_Text_PleaseShowMeBigBarboach::
 	.string "Uh? Hai un BARBOACH con te?\n"
 	.string "Dai, dai, fammelo vedereee!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_WowMightBeBiggerThanShroomish::
+SootopolisCity_BarboachAndShroomishHouse_Text_WowMightBeBiggerThanShroomish:
 	.string "{STR_VAR_2} cm!\n"
 	.string "Wow, è proprio grande!\p"
 	.string "Sembra persino più grande dell'enorme\n"
@@ -66,25 +67,25 @@ SootopolisCity_BarboachAndShroomishHouse_Text_WowMightBeBiggerThanShroomish::
 	.string "Grazie per avermelo mostrato!\n"
 	.string "Prendi questo in cambio!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_BagIsFull::
+SootopolisCity_BarboachAndShroomishHouse_Text_BagIsFull:
 	.string "Oops, il tuo ZAINO è colmo.$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_SeenBiggerBarboach::
+SootopolisCity_BarboachAndShroomishHouse_Text_SeenBiggerBarboach:
 	.string "{STR_VAR_2} cm...\p"
 	.string "Uhm... Ho visto BARBOACH\n"
 	.string "più grandi di questo.$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_ThatsNotBarboach::
+SootopolisCity_BarboachAndShroomishHouse_Text_ThatsNotBarboach:
 	.string "Beh, anche questo non è niente male!\n"
 	.string "Ma non è un BARBOACH!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_DontHaveBigBarboach::
+SootopolisCity_BarboachAndShroomishHouse_Text_DontHaveBigBarboach:
 	.string "Non hai un BARBOACH grande?\n"
 	.string "Che delusione...\p"
 	.string "Se trovi un BARBOACH grande, vieni\n"
 	.string "a trovarmi!$"
 
-SootopolisCity_BarboachAndShroomishHouse_Text_BiggestBarboachInHistory::
+SootopolisCity_BarboachAndShroomishHouse_Text_BiggestBarboachInHistory:
 	.string "Il più grande BARBOACH nella storia!\n"
 	.string "{STR_VAR_2} ha un colosso di {STR_VAR_3} cm!\p"
 	.string "BARBOACH è più grande di SHROOMISH!\n"

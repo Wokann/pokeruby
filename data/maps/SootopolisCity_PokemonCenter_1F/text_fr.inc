@@ -1,4 +1,4 @@
-SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn::
+SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
 	.string "MARC, le CHAMPION D'ARENE de cette\n"
 	.string "ville, est un puissant DRESSEUR.\p"
 	.string "On dit que c'est le meilleur de toute\n"
@@ -7,13 +7,13 @@ SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn::
 	.string "Ils prétendent être encore plus forts\n"
 	.string "que MARC. Jusqu'à quel point?$"
 
-SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge::
+SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge:
 	.string "Tout le monde en ville s'est réfugié\n"
 	.string "chez soi et personne ne veut sortir.\p"
 	.string "Ce temps...\n"
 	.string "Serait-ce un mauvais présage?$"
 
-SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon::
+SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon:
 	.string "Peu importe ce qui se passera, où\n"
 	.string "et quand ça se passera, je resterai\l"
 	.string "toujours amie avec les POKéMON.\p"

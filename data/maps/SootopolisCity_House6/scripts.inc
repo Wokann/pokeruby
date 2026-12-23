@@ -1,7 +1,7 @@
-SootopolisCity_House6_MapScripts:: @ 815B385
+SootopolisCity_House6_MapScripts::
 	.byte 0
 
-SootopolisCity_House6_EventScript_Woman:: @ 815B386
+SootopolisCity_House6_EventScript_Woman::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_WAILMER_DOLL, SootopolisCity_House6_EventScript_ReceivedWailmerDoll
@@ -14,17 +14,17 @@ SootopolisCity_House6_EventScript_Woman:: @ 815B386
 	release
 	end
 
-SootopolisCity_House6_EventScript_DeclineWailmerDoll:: @ 815B3C3
+SootopolisCity_House6_EventScript_DeclineWailmerDoll::
 	msgbox SootopolisCity_House6_Text_DontWantThisDoll, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_House6_EventScript_ReceivedWailmerDoll:: @ 815B3CD
+SootopolisCity_House6_EventScript_ReceivedWailmerDoll::
 	msgbox SootopolisCity_House6_Text_LovePlushDolls, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_House6_EventScript_NoRoomForWailmerDoll:: @ 815B3D7
+SootopolisCity_House6_EventScript_NoRoomForWailmerDoll::
 	bufferdecorationname STR_VAR_2, DECOR_WAILMER_DOLL
 	msgbox gText_NoRoomLeftForAnother, MSGBOX_DEFAULT
 	msgbox SootopolisCity_House6_Text_IllHoldItForYou, MSGBOX_DEFAULT

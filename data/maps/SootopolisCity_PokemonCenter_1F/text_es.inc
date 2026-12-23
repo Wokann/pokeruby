@@ -1,4 +1,4 @@
-SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn::
+SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
 	.string "PLUBIO, el LÍDER del GIMNASIO de\n"
 	.string "este pueblo, es muy fuerte.\p"
 	.string "Dicen que es el mejor de toda la\n"
@@ -7,13 +7,13 @@ SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn::
 	.string "son aún más fuertes que PLUBIO.\n"
 	.string "No me lo puedo ni imaginar...$"
 
-SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge::
+SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge:
 	.string "Todo el mundo se ha escondido en\n"
 	.string "su casa y no quiere salir.\p"
 	.string "Vaya tiempecito...\n"
 	.string "¿Será el preludio de algo...?$"
 
-SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon::
+SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon:
 	.string "Pase lo que pase, yo siempre seré\n"
 	.string "amiga de los POKéMON.\p"
 	.string "¡Es que me divierto tanto con ellos!$"

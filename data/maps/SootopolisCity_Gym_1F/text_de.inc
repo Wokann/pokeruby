@@ -1,4 +1,4 @@
-SootopolisCity_Gym_1F_Text_GymGuideAdvice:: @ 818E8A5
+SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Na, wie sieht es aus, auf dem Weg zum\n"
 	.string "CHAMP, {PLAYER}?\p"
 	.string "ARENALEITER WASSILI in XENEROVILLE\n"
@@ -10,7 +10,7 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice:: @ 818E8A5
 	.string "Den Rest des Weges musst du alleine\n"
 	.string "meistern.$"
 
-SootopolisCity_Gym_1F_Text_GymGuidePostVictory:: @ 818E9C9
+SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "Hui! Du hast WASSILI besiegt, von dem\n"
 	.string "man sagt, er sei der beste TRAINER in\l"
 	.string "der HOENN-Region.\p"
@@ -22,7 +22,7 @@ SootopolisCity_Gym_1F_Text_GymGuidePostVictory:: @ 818E9C9
 
 	.include "data/maps/SootopolisCity_Gym_B1F/text_de.inc"
 
-SootopolisCity_Gym_1F_Text_WallaceIntro:: @ 818F0CA
+SootopolisCity_Gym_1F_Text_WallaceIntro::
 	.string "Erlaube mir, mich kurz vorzustellen.\p"
 	.string "Ich bin WASSILI.\n"
 	.string "Der ARENALEITER von XENEROVILLE.\p"
@@ -38,7 +38,7 @@ SootopolisCity_Gym_1F_Text_WallaceIntro:: @ 818F0CA
 	.string "Illusion im Wasser. Dargeboten von mir\l"
 	.string "und meinen POKéMON.$"
 
-SootopolisCity_Gym_1F_Text_WallaceDefeat:: @ 818F282
+SootopolisCity_Gym_1F_Text_WallaceDefeat::
 	.string "Bravo.\p"
 	.string "Jetzt erkenne ich, welch ein groß-\n"
 	.string "artiger POKéMON-TRAINER vor mir steht.\p"
@@ -47,11 +47,11 @@ SootopolisCity_Gym_1F_Text_WallaceDefeat:: @ 818F282
 	.string "Du verdienst zu Recht den\n"
 	.string "SCHAUERORDEN. Bitte nimm ihn an.$"
 
-SootopolisCity_Gym_1F_Text_ReceivedRainBadge:: @ 818F342
+SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
 	.string "{PLAYER} erhält den SCHAUERORDEN\n"
 	.string "von WASSILI.$"
 
-SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:: @ 818F36B
+SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "Dieser ORDEN sorgt dafür, dass dir alle\n"
 	.string "deine POKéMON gehorchen.\p"
 	.string "Der ORDEN befähigt dich außerdem dazu,\n"
@@ -60,12 +60,12 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:: @ 818F36B
 	.string "Und damit du unseren Kampf stets in\n"
 	.string "Erinnerung behältst, gebe ich dir dies...$"
 
-SootopolisCity_Gym_1F_Text_ExplainWaterPulse:: @ 818F466
+SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "Diese TM enthält AQUAWELLE.\p"
 	.string "Damit kann das gegnerische POKéMON\n"
 	.string "mit Ultraschallwellen verwirrt werden.$"
 
-SootopolisCity_Gym_1F_Text_WallacePostBattle:: @ 818F4D7
+SootopolisCity_Gym_1F_Text_WallacePostBattle::
 	.string "TRAINER, die alle ORDEN der ARENEN in\n"
 	.string "HOENN erhalten haben, sollten sich...\p"
 	.string "Auf den Weg zur ultimativen Heraus-\n"
@@ -74,17 +74,17 @@ SootopolisCity_Gym_1F_Text_WallacePostBattle:: @ 818F4D7
 	.string "HOENN, zur Insel PRACHTPOLIS CITY. Dort\l"
 	.string "findest du die POKéMON LIGA.$"
 
-SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:: @ 818F5B4
+SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "In HOENN gibt es nur noch einen ORDEN\n"
 	.string "zu verdienen.\p"
 	.string "Wenn du die POKéMON LIGA herausfordern\n"
 	.string "willst, musst du zuerst den ORDEN der\l"
 	.string "ARENA in BAUMHAUSEN CITY bekommen.$"
 
-SootopolisCity_Gym_1F_Text_GymStatue:: @ 818F649
+SootopolisCity_Gym_1F_Text_GymStatue:
 	.string "POKéMON ARENA von XENEROVILLE$"
 
-SootopolisCity_Gym_1F_Text_GymStatueCertified:: @ 818F665
+SootopolisCity_Gym_1F_Text_GymStatueCertified:
 	.string "POKéMON ARENA von XENEROVILLE\p"
 	.string "WASSILIS ANERKANNTE TRAINER:\n"
 	.string "{PLAYER}$"

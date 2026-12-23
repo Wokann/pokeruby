@@ -1,7 +1,7 @@
-SootopolisCity_House1_MapScripts:: @ 815B29A
+SootopolisCity_House1_MapScripts::
 	.byte 0
 
-SootopolisCity_House1_EventScript_BrickBreakBlackBelt:: @ 815B29B
+SootopolisCity_House1_EventScript_BrickBreakBlackBelt::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_TM_BRICK_BREAK, SootopolisCity_House1_EventScript_ReceivedBrickBreak
@@ -12,12 +12,12 @@ SootopolisCity_House1_EventScript_BrickBreakBlackBelt:: @ 815B29B
 	release
 	end
 
-SootopolisCity_House1_EventScript_ReceivedBrickBreak:: @ 815B2C7
+SootopolisCity_House1_EventScript_ReceivedBrickBreak::
 	msgbox SootopolisCity_House1_Text_ExplainBrickBreak, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_House1_EventScript_Kecleon:: @ 815B2D1
+SootopolisCity_House1_EventScript_Kecleon::
 	lock
 	faceplayer
 	waitse

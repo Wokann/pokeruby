@@ -1,7 +1,7 @@
-SootopolisCity_House3_MapScripts:: @ 815B319
+SootopolisCity_House3_MapScripts::
 	.byte 0
 
-SootopolisCity_House3_EventScript_Woman:: @ 815B31A
+SootopolisCity_House3_EventScript_Woman::
 	lock
 	faceplayer
 	msgbox SootopolisCity_House3_Text_WallaceHasManyFansDoYou, MSGBOX_YESNO
@@ -10,11 +10,11 @@ SootopolisCity_House3_EventScript_Woman:: @ 815B31A
 	release
 	end
 
-SootopolisCity_House3_EventScript_HaveFans:: @ 815B339
+SootopolisCity_House3_EventScript_HaveFans::
 	msgbox SootopolisCity_House3_Text_YouMustBePrettyStrong, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_House3_EventScript_Girl:: @ 815B343
+SootopolisCity_House3_EventScript_Girl::
 	msgbox SootopolisCity_House3_Text_TrainerFanClubWasWild, MSGBOX_NPC
 	end

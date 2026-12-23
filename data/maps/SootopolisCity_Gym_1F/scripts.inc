@@ -1,49 +1,49 @@
-SootopolisCity_Gym_1F_MapScripts:: @ 815AF07
+SootopolisCity_Gym_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SootopolisCity_Gym_1F_OnFrame
 	map_script MAP_SCRIPT_ON_RESUME, SootopolisCity_Gym_1F_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, SootopolisCity_Gym_1F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, SootopolisCity_Gym_1F_OnTransition
 	.byte 0
 
-SootopolisCity_Gym_1F_OnTransition:: @ 815AF1C
+SootopolisCity_Gym_1F_OnTransition:
 	setvar VAR_ICE_STEP_COUNT, 1
 	end
 
-SootopolisCity_Gym_1F_OnResume:: @ 815AF22
+SootopolisCity_Gym_1F_OnResume:
 	setstepcallback STEP_CB_SOOTOPOLIS_ICE
 	end
 
-SootopolisCity_Gym_1F_OnLoad:: @ 815AF25
+SootopolisCity_Gym_1F_OnLoad:
 	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
 	special SetSootopolisGymCrackedIceMetatiles
 	end
 
-SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles:: @ 815AF2E
-	goto_if_lt VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_StopCheckingStairs
+SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles::
+	goto_if_lt VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_StopCheckingStairs  @ All stairs ice
 	goto_if_lt VAR_ICE_STEP_COUNT, 28, SootopolisCity_Gym_1F_EventScript_OpenFirstStairs
 	goto_if_lt VAR_ICE_STEP_COUNT, 69, SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs
 	setmetatile 8, 4, METATILE_SootopolisGym_Stairs, FALSE
 	setmetatile 8, 5, METATILE_SootopolisGym_Stairs, FALSE
 
-SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs:: @ 815AF61
+SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs::
 	setmetatile 8, 10, METATILE_SootopolisGym_Stairs, FALSE
 	setmetatile 8, 11, METATILE_SootopolisGym_Stairs, FALSE
 
-SootopolisCity_Gym_1F_EventScript_OpenFirstStairs:: @ 815AF73
+SootopolisCity_Gym_1F_EventScript_OpenFirstStairs::
 	setmetatile 8, 15, METATILE_SootopolisGym_Stairs, FALSE
 	setmetatile 8, 16, METATILE_SootopolisGym_Stairs, FALSE
 
-SootopolisCity_Gym_1F_EventScript_StopCheckingStairs:: @ 815AF85
+SootopolisCity_Gym_1F_EventScript_StopCheckingStairs::
 	return
 
-SootopolisCity_Gym_1F_OnFrame:: @ 815AF86
+SootopolisCity_Gym_1F_OnFrame:
 	map_script_2 VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs
 	map_script_2 VAR_ICE_STEP_COUNT, 28, SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs
 	map_script_2 VAR_ICE_STEP_COUNT, 69, SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs
 	map_script_2 VAR_ICE_STEP_COUNT, 0, SootopolisCity_Gym_1F_EventScript_FallThroughIce
 	.2byte 0
 
-SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs:: @ 815AFA8
+SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs::
 	addvar VAR_ICE_STEP_COUNT, 1
 	delay 40
 	playse SE_ICE_STAIRS
@@ -51,7 +51,7 @@ SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs:: @ 815AFA8
 	special DrawWholeMapView
 	end
 
-SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs:: @ 815AFBC
+SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs::
 	addvar VAR_ICE_STEP_COUNT, 1
 	delay 40
 	playse SE_ICE_STAIRS
@@ -59,7 +59,7 @@ SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs:: @ 815AFBC
 	special DrawWholeMapView
 	end
 
-SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs:: @ 815AFD0
+SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs::
 	addvar VAR_ICE_STEP_COUNT, 1
 	delay 40
 	playse SE_ICE_STAIRS
@@ -67,7 +67,7 @@ SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs:: @ 815AFD0
 	special DrawWholeMapView
 	end
 
-SootopolisCity_Gym_1F_EventScript_FallThroughIce:: @ 815AFE4
+SootopolisCity_Gym_1F_EventScript_FallThroughIce::
 	lockall
 	delay 20
 	applywaitmovement LOCALID_PLAYER, SootopolisCity_Gym_1F_Movement_FallThroughIce
@@ -77,11 +77,11 @@ SootopolisCity_Gym_1F_EventScript_FallThroughIce:: @ 815AFE4
 	waitstate
 	end
 
-SootopolisCity_Gym_1F_Movement_FallThroughIce:: @ 815AFFD
+SootopolisCity_Gym_1F_Movement_FallThroughIce:
 	set_invisible
 	step_end
 
-SootopolisCity_Gym_1F_EventScript_Wallace:: @ 815AFFF
+SootopolisCity_Gym_1F_EventScript_Wallace::
 	trainerbattle_single TRAINER_WALLACE, SootopolisCity_Gym_1F_Text_WallaceIntro, SootopolisCity_Gym_1F_Text_WallaceDefeat, SootopolisCity_Gym_1F_EventScript_WallaceDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
 	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
@@ -89,7 +89,7 @@ SootopolisCity_Gym_1F_EventScript_Wallace:: @ 815AFFF
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_WallaceDefeated:: @ 815B02D
+SootopolisCity_Gym_1F_EventScript_WallaceDefeated::
 	message SootopolisCity_Gym_1F_Text_ReceivedRainBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -101,7 +101,7 @@ SootopolisCity_Gym_1F_EventScript_WallaceDefeated:: @ 815B02D
 	goto SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
 	end
 
-SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2:: @ 815B056
+SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
 	giveitem ITEM_TM_WATER_PULSE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
@@ -109,12 +109,12 @@ SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2:: @ 815B056
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge:: @ 815B07A
+SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge::
 	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_GymGuide:: @ 815B084
+SootopolisCity_Gym_1F_EventScript_GymGuide::
 	lock
 	faceplayer
 	goto_if_set FLAG_DEFEATED_SOOTOPOLIS_GYM, SootopolisCity_Gym_1F_EventScript_GymGuidePostVictory
@@ -122,29 +122,29 @@ SootopolisCity_Gym_1F_EventScript_GymGuide:: @ 815B084
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_GymGuidePostVictory:: @ 815B099
+SootopolisCity_Gym_1F_EventScript_GymGuidePostVictory::
 	msgbox SootopolisCity_Gym_1F_Text_GymGuidePostVictory, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_LeftGymStatue:: @ 815B0A3
+SootopolisCity_Gym_1F_EventScript_LeftGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE08_GET, SootopolisCity_Gym_1F_EventScript_GymStatueCertified
 	goto SootopolisCity_Gym_1F_EventScript_GymStatue
 	end
 
-SootopolisCity_Gym_1F_EventScript_RightGymStatue:: @ 815B0B3
+SootopolisCity_Gym_1F_EventScript_RightGymStatue::
 	lockall
 	goto_if_set FLAG_BADGE08_GET, SootopolisCity_Gym_1F_EventScript_GymStatueCertified
 	goto SootopolisCity_Gym_1F_EventScript_GymStatue
 	end
 
-SootopolisCity_Gym_1F_EventScript_GymStatueCertified:: @ 815B0C3
+SootopolisCity_Gym_1F_EventScript_GymStatueCertified::
 	msgbox SootopolisCity_Gym_1F_Text_GymStatueCertified, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SootopolisCity_Gym_1F_EventScript_GymStatue:: @ 815B0CD
+SootopolisCity_Gym_1F_EventScript_GymStatue::
 	msgbox SootopolisCity_Gym_1F_Text_GymStatue, MSGBOX_DEFAULT
 	releaseall
 	end

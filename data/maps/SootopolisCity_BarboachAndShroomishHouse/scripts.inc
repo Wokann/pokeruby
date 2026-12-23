@@ -1,7 +1,7 @@
-SootopolisCity_BarboachAndShroomishHouse_MapScripts:: @ 815B400
+SootopolisCity_BarboachAndShroomishHouse_MapScripts::
 	.byte 0
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_ShroomishBrother:: @ 815B401
+SootopolisCity_BarboachAndShroomishHouse_EventScript_ShroomishBrother::
 	special GetShroomishSizeRecordInfo
 	lock
 	faceplayer
@@ -16,22 +16,22 @@ SootopolisCity_BarboachAndShroomishHouse_EventScript_ShroomishBrother:: @ 815B40
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_CancelShowShroomish:: @ 815B448
+SootopolisCity_BarboachAndShroomishHouse_EventScript_CancelShowShroomish::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_DontHaveBigShroomish, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_NotShroomish:: @ 815B452
+SootopolisCity_BarboachAndShroomishHouse_EventScript_NotShroomish::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_ThatsNotShroomish, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_SmallShroomish:: @ 815B45C
+SootopolisCity_BarboachAndShroomishHouse_EventScript_SmallShroomish::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_SeenBiggerShroomish, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_BigShroomish:: @ 815B466
+SootopolisCity_BarboachAndShroomishHouse_EventScript_BigShroomish::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_GoshMightBeBiggerThanBarboach, MSGBOX_DEFAULT
 	giveitem ITEM_ELIXIR
 	goto_if_eq VAR_RESULT, FALSE, SootopolisCity_BarboachAndShroomishHouse_EventScript_NoRoomForElixir1
@@ -39,12 +39,12 @@ SootopolisCity_BarboachAndShroomishHouse_EventScript_BigShroomish:: @ 815B466
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_NoRoomForElixir1:: @ 815B488
+SootopolisCity_BarboachAndShroomishHouse_EventScript_NoRoomForElixir1::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_BagCrammedFull1, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_BarboachBrother:: @ 815B492
+SootopolisCity_BarboachAndShroomishHouse_EventScript_BarboachBrother::
 	special GetBarboachSizeRecordInfo
 	lock
 	faceplayer
@@ -59,22 +59,22 @@ SootopolisCity_BarboachAndShroomishHouse_EventScript_BarboachBrother:: @ 815B492
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_CancelShowBarboach:: @ 815B4D9
+SootopolisCity_BarboachAndShroomishHouse_EventScript_CancelShowBarboach::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_DontHaveBigBarboach, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_NotBarboach:: @ 815B4E3
+SootopolisCity_BarboachAndShroomishHouse_EventScript_NotBarboach::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_ThatsNotBarboach, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_SmallBarboach:: @ 815B4ED
+SootopolisCity_BarboachAndShroomishHouse_EventScript_SmallBarboach::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_SeenBiggerBarboach, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_BigBarboach:: @ 815B4F7
+SootopolisCity_BarboachAndShroomishHouse_EventScript_BigBarboach::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_WowMightBeBiggerThanShroomish, MSGBOX_DEFAULT
 	giveitem ITEM_ELIXIR
 	goto_if_eq VAR_RESULT, FALSE, SootopolisCity_BarboachAndShroomishHouse_EventScript_NoRoomForElixir2
@@ -82,19 +82,19 @@ SootopolisCity_BarboachAndShroomishHouse_EventScript_BigBarboach:: @ 815B4F7
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_NoRoomForElixir2:: @ 815B519
+SootopolisCity_BarboachAndShroomishHouse_EventScript_NoRoomForElixir2::
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_BagIsFull, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_ShroomishSizeRecord:: @ 815B523
+SootopolisCity_BarboachAndShroomishHouse_EventScript_ShroomishSizeRecord::
 	special GetShroomishSizeRecordInfo
 	lockall
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_BiggestShroomishInHistory, MSGBOX_DEFAULT
 	releaseall
 	end
 
-SootopolisCity_BarboachAndShroomishHouse_EventScript_BarboachSizeRecord:: @ 815B531
+SootopolisCity_BarboachAndShroomishHouse_EventScript_BarboachSizeRecord::
 	special GetBarboachSizeRecordInfo
 	lockall
 	msgbox SootopolisCity_BarboachAndShroomishHouse_Text_BiggestBarboachInHistory, MSGBOX_DEFAULT

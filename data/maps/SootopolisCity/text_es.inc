@@ -1,7 +1,7 @@
 SootopolisCity_Text_DoorIsClosed:
 	.string "La puerta está cerrada.$"
 
-SootopolisCity_Text_CaveOfOriginPleaseLeave::
+SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "¿Tú quién eres?\p"
 	.string "Ésta es la CUEVA ANCESTRAL.\p"
 	.string "Se dice que aquí reviven los espíritus\n"
@@ -9,25 +9,25 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave::
 	.string "en el MONTE PÍRICO.\p"
 	.string "Te ruego que te vayas.$"
 
-SootopolisCity_Text_PhysicallyFitLivingHere::
+SootopolisCity_Text_PhysicallyFitLivingHere:
 	.string "Bucear en el mar. Subir y bajar\n"
 	.string "escaleras continuamente...\p"
 	.string "¡Si vives en este pueblo, acabas\n"
 	.string "por ponerte en forma!$"
 
-SootopolisCity_Text_WonderWhatWorldIsLike::
+SootopolisCity_Text_WonderWhatWorldIsLike:
 	.string "Nunca he salido de la ciudad.\p"
 	.string "Me pregunto cómo será el mundo\n"
 	.string "lejos de aquí...$"
 
-SootopolisCity_Text_NoOrdinaryTourist::
+SootopolisCity_Text_NoOrdinaryTourist:
 	.string "¡Eh! ¿Has venido expresamente\n"
 	.string "desde tan lejos a ARRECÍPOLIS?\l"
 	.string "Tú no eres un turista ordinario.\p"
 	.string "Pero supongo que tampoco\n"
 	.string "eres uno extraordinario...$"
 
-SootopolisCity_Text_SootopolisSkyBeautiful::
+SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "ARRECÍPOLIS es una ciudad que nació\n"
 	.string "en el cráter de un volcán.\p"
 	.string "Si miras hacia arriba, aún se puede ver\n"
@@ -198,7 +198,7 @@ SootopolisCity_Text_NoOrdinaryTourist2::
 	.string "Pero supongo que tampoco\n"
 	.string "eres uno extraordinario...$"
 
-SootopolisCity_Text_NightSkyFavoriteScenery::
+SootopolisCity_Text_NightSkyFavoriteScenery:
 	.string "Un círculo de cielo nocturno, enmarcado\n"
 	.string "por el cráter del volcán...\p"
 	.string "Y, en él, titilan las estrellas como si\n"
@@ -208,12 +208,12 @@ SootopolisCity_Text_NightSkyFavoriteScenery::
 SootopolisCity_Text_WhereIsMyHouse::
 	.string "¿Eh? ¿Dónde está mi casa?$"
 
-SootopolisCity_Text_GymSign::
+SootopolisCity_Text_GymSign:
 	.string "GIMNASIO POKéMON de ARRECÍPOLIS\n"
 	.string "LÍDER: PLUBIO\p"
 	.string "“Artista y amante del AGUA”.$"
 
-SootopolisCity_Text_CitySign::
+SootopolisCity_Text_CitySign:
 	.string "ARRECÍPOLIS\p"
 	.string "“Una ciudad mística que duerme\n"
 	.string "en los brazos de la historia”.$"

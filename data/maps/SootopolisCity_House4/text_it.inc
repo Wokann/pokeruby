@@ -1,4 +1,4 @@
-SootopolisCity_House4_Text_AncientTreasuresWaitingInSea::
+SootopolisCity_House4_Text_AncientTreasuresWaitingInSea:
 	.string "Stammi a sentire, ho qualcosa di\n"
 	.string "importante da dirti.\p"
 	.string "Corre voce che nei dintorni ci sia\n"
@@ -6,12 +6,12 @@ SootopolisCity_House4_Text_AncientTreasuresWaitingInSea::
 	.string "Laggiù ci potrebbero essere tesori\n"
 	.string "ancora da scoprire.$"
 
-SootopolisCity_House4_Text_StrollUnderwaterWithPokemon::
+SootopolisCity_House4_Text_StrollUnderwaterWithPokemon:
 	.string "Tesori antichi...\p"
 	.string "Sarebbe fantastico se esistessero,\n"
 	.string "ma anche se così non fosse, sai che\l"
 	.string "bello farsi una passeggiata sott'acqua\l"
 	.string "con il mio POKéMON.$"
 
-SootopolisCity_House4_Text_Azumarill::
+SootopolisCity_House4_Text_Azumarill:
 	.string "AZUMARILL: Azumari.$"

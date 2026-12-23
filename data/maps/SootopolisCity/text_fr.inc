@@ -1,32 +1,32 @@
 SootopolisCity_Text_DoorIsClosed:
 	.string "La porte est fermée.$"
 
-SootopolisCity_Text_CaveOfOriginPleaseLeave::
+SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Qui peux-tu bien être?\p"
 	.string "C'est la GROTTE ORIGINE.\p"
 	.string "Les esprits de POKéMON, qui reposent\n"
 	.string "au MONT MEMORIA, reprendraient vie ici.\p"
 	.string "Il faudrait que tu partes.$"
 
-SootopolisCity_Text_PhysicallyFitLivingHere::
+SootopolisCity_Text_PhysicallyFitLivingHere:
 	.string "Plonger dans la mer. Toujours monter et\n"
 	.string "descendre les escaliers...\p"
 	.string "Quand tu habites dans cette ville,\n"
 	.string "tu finis par être musclé.$"
 
-SootopolisCity_Text_WonderWhatWorldIsLike::
+SootopolisCity_Text_WonderWhatWorldIsLike:
 	.string "Je... Je ne suis jamais sorti de la ville.\p"
 	.string "Je me demande à quoi ressemble le monde\n"
 	.string "de l'autre côté de ce ciel rond.$"
 
-SootopolisCity_Text_NoOrdinaryTourist::
+SootopolisCity_Text_NoOrdinaryTourist:
 	.string "Hum! Tu as fait tout le trajet jusqu'à\n"
 	.string "ATALANOPOLIS?\p"
 	.string "Tu n'es pas comme les autres touristes.\p"
 	.string "Mais je suppose que ça ne fait pas de\n"
 	.string "toi un touriste d'exception non plus.$"
 
-SootopolisCity_Text_SootopolisSkyBeautiful::
+SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "ATALANOPOLIS s'élève telle une ville\n"
 	.string "dans le cratère d'un volcan.\p"
 	.string "Quand tu lèves les yeux au ciel, tu\n"
@@ -198,7 +198,7 @@ SootopolisCity_Text_NoOrdinaryTourist2::
 	.string "Mais je suppose que ça ne fait pas de\n"
 	.string "toi un touriste d'exception non plus.$"
 
-SootopolisCity_Text_NightSkyFavoriteScenery::
+SootopolisCity_Text_NightSkyFavoriteScenery:
 	.string "Un cercle de ciel, la nuit, entre les\n"
 	.string "bords du cratère d'un volcan...\p"
 	.string "Dans ce cercle les étoiles scintillent et\n"
@@ -208,12 +208,12 @@ SootopolisCity_Text_NightSkyFavoriteScenery::
 SootopolisCity_Text_WhereIsMyHouse::
 	.string "Hum? Où est ma maison?$"
 
-SootopolisCity_Text_GymSign::
+SootopolisCity_Text_GymSign:
 	.string "ARENE POKéMON d'ATALANOPOLIS\n"
 	.string "CHAMPION: MARC\p"
 	.string "“Artiste et passionné d'EAU.”$"
 
-SootopolisCity_Text_CitySign::
+SootopolisCity_Text_CitySign:
 	.string "ATALANOPOLIS\p"
 	.string "“La ville mystique où sommeille\n"
 	.string "l'histoire.”$"

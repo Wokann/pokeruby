@@ -1,4 +1,4 @@
-SootopolisCity_Gym_1F_Text_GymGuideAdvice:: @ 818E8A5
+SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Yo! How's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
 	.string "SOOTOPOLIS's GYM LEADER WALLACE is\n"
@@ -10,7 +10,7 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice:: @ 818E8A5
 	.string "The rest of the way, you have to\n"
 	.string "go for it yourself!$"
 
-SootopolisCity_Gym_1F_Text_GymGuidePostVictory:: @ 818E9C9
+SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "Yow! You've beaten even WALLACE, who\n"
 	.string "was supposedly the best in all HOENN!\p"
 	.string "Okay! Check out your TRAINER's CARD.\p"
@@ -19,7 +19,7 @@ SootopolisCity_Gym_1F_Text_GymGuidePostVictory:: @ 818E9C9
 
 	.include "data/maps/SootopolisCity_Gym_B1F/text.inc"
 
-SootopolisCity_Gym_1F_Text_WallaceIntro:: @ 818F0CA
+SootopolisCity_Gym_1F_Text_WallaceIntro::
 	.string "Allow me to formally introduce\n"
 	.string "myself.\p"
 	.string "I am WALLACE.\n"
@@ -36,7 +36,7 @@ SootopolisCity_Gym_1F_Text_WallaceIntro:: @ 818F0CA
 	.string "a performance of illusions in water\l"
 	.string "by me and my POKéMON!$"
 
-SootopolisCity_Gym_1F_Text_WallaceDefeat:: @ 818F282
+SootopolisCity_Gym_1F_Text_WallaceDefeat::
 	.string "Bravo.\p"
 	.string "I realize now your authenticity and\n"
 	.string "magnificence as a POKéMON TRAINER.\p"
@@ -45,11 +45,11 @@ SootopolisCity_Gym_1F_Text_WallaceDefeat:: @ 818F282
 	.string "You have proven yourself worthy of\n"
 	.string "the RAIN BADGE. Accept it.$"
 
-SootopolisCity_Gym_1F_Text_ReceivedRainBadge:: @ 818F342
+SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
 	.string "{PLAYER} received the RAIN BADGE\n"
 	.string "from WALLACE.$"
 
-SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:: @ 818F36B
+SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "Having that BADGE assures you the\n"
 	.string "full obedience of all your POKéMON to\l"
 	.string "every command you make.\p"
@@ -59,13 +59,13 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:: @ 818F36B
 	.string "And, so that you never forget the\n"
 	.string "battle we shared, take this...$"
 
-SootopolisCity_Gym_1F_Text_ExplainWaterPulse:: @ 818F466
+SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "The TM I handed you contains\n"
 	.string "WATER PULSE.\p"
 	.string "In use, it will occasionally confuse\n"
 	.string "the target with ultrasonic waves.$"
 
-SootopolisCity_Gym_1F_Text_WallacePostBattle:: @ 818F4D7
+SootopolisCity_Gym_1F_Text_WallacePostBattle::
 	.string "TRAINERS who have gathered all the\n"
 	.string "GYM BADGES of HOENN should make way\l"
 	.string "for the ultimate destination.\p"
@@ -74,17 +74,17 @@ SootopolisCity_Gym_1F_Text_WallacePostBattle:: @ 818F4D7
 	.string "of HOENN, to the island EVER GRANDE.\l"
 	.string "The POKéMON LEAGUE is there.$"
 
-SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:: @ 818F5B4
+SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "There remains but one BADGE to\n"
 	.string "obtain in HOENN.\p"
 	.string "If you wish to challenge the POKéMON\n"
 	.string "LEAGUE, you must obtain the last\l"
 	.string "BADGE from the GYM in FORTREE.$"
 
-SootopolisCity_Gym_1F_Text_GymStatue:: @ 818F649
+SootopolisCity_Gym_1F_Text_GymStatue:
 	.string "SOOTOPOLIS CITY POKéMON GYM$"
 
-SootopolisCity_Gym_1F_Text_GymStatueCertified:: @ 818F665
+SootopolisCity_Gym_1F_Text_GymStatueCertified:
 	.string "SOOTOPOLIS CITY POKéMON GYM\p"
 	.string "WALLACE'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"

@@ -1,4 +1,4 @@
-SootopolisCity_Gym_1F_Text_GymGuideAdvice::
+SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Ehi, come va giovane promessa,\n"
 	.string "{PLAYER}?\p"
 	.string "Il CAPOPALESTRA di CENERIDE,\n"
@@ -11,7 +11,7 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice::
 	.string "Il resto del cammino lo dovrai\n"
 	.string "affrontare con le tue forze!$"
 
-SootopolisCity_Gym_1F_Text_GymGuidePostVictory::
+SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "Wow! Hai battuto persino ADRIANO!\n"
 	.string "È il migliore di tutta HOENN!\p"
 	.string "Controlla la tua SCHEDA ALLENATORE!\p"
@@ -46,11 +46,11 @@ SootopolisCity_Gym_1F_Text_WallaceDefeat::
 	.string "Ti meriti questa MEDAGLIA PIOGGIA.\n"
 	.string "Ti prego di accettarla.$"
 
-SootopolisCity_Gym_1F_Text_ReceivedRainBadge::
+SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
 	.string "{PLAYER} riceve la MEDAGLIA PIOGGIA\n"
 	.string "da ADRIANO.$"
 
-SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis::
+SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "Con questa MEDAGLIA tutti i tuoi\n"
 	.string "POKéMON obbediranno a ogni\l"
 	.string "tuo comando.\p"
@@ -60,7 +60,7 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis::
 	.string "Accetta questo in ricordo\n"
 	.string "della nostra sfida...$"
 
-SootopolisCity_Gym_1F_Text_ExplainWaterPulse::
+SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "La MT che ti porgo contiene IDROPULSAR.\p"
 	.string "Nelle sfide, può confondere l'avversario\n"
 	.string "con onde ad ultrasuoni.$"
@@ -74,17 +74,17 @@ SootopolisCity_Gym_1F_Text_WallacePostBattle::
 	.string "di HOENN. La LEGA POKéMON si trova\l"
 	.string "nell'isola di IRIDOPOLI.$"
 
-SootopolisCity_Gym_1F_Text_GoGetFortreeBadge::
+SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "Ti è rimasta ancora una MEDAGLIA da\n"
 	.string "ottenere nella regione di HOENN.\p"
 	.string "Se vuoi sfidare la LEGA POKéMON,\n"
 	.string "devi ottenere l'ultima MEDAGLIA\l"
 	.string "nella PALESTRA di FORESTOPOLI.$"
 
-SootopolisCity_Gym_1F_Text_GymStatue::
+SootopolisCity_Gym_1F_Text_GymStatue:
 	.string "PALESTRA POKéMON di CENERIDE$"
 
-SootopolisCity_Gym_1F_Text_GymStatueCertified::
+SootopolisCity_Gym_1F_Text_GymStatueCertified:
 	.string "PALESTRA POKéMON di CENERIDE\p"
 	.string "ALLENATORE CERTIFICATO da ADRIANO:\n"
 	.string "{PLAYER}$"

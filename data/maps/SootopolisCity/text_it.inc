@@ -1,7 +1,7 @@
 SootopolisCity_Text_DoorIsClosed:
 	.string "La porta è chiusa.$"
 
-SootopolisCity_Text_CaveOfOriginPleaseLeave::
+SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Chi sei mai?\p"
 	.string "Questa è la GROTTA dei TEMPI.\p"
 	.string "Si dice che gli spiriti dei POKéMON,\n"
@@ -9,25 +9,25 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave::
 	.string "ritornino in vita qui.\p"
 	.string "Vattene per favore.$"
 
-SootopolisCity_Text_PhysicallyFitLivingHere::
+SootopolisCity_Text_PhysicallyFitLivingHere:
 	.string "Tuffi nel mare. Su e giù per i gradini\n"
 	.string "di continuo...\p"
 	.string "Vivendo in questa città, si finisce\n"
 	.string "con l'essere in ottima forma fisica.$"
 
-SootopolisCity_Text_WonderWhatWorldIsLike::
+SootopolisCity_Text_WonderWhatWorldIsLike:
 	.string "Non sono mai uscito da questa città...\p"
 	.string "Come sarà il mondo al di là di questo\n"
 	.string "cielo rotondo?$"
 
-SootopolisCity_Text_NoOrdinaryTourist::
+SootopolisCity_Text_NoOrdinaryTourist:
 	.string "Wow!\n"
 	.string "Ne hai fatta di strada per arrivare fino\l"
 	.string "a CENERIDE! Non è da tutti.\p"
 	.string "Va be', non è poi un'impresa così\n"
 	.string "eccezionale.$"
 
-SootopolisCity_Text_SootopolisSkyBeautiful::
+SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "CENERIDE è sorta nel cratere\n"
 	.string "di un vulcano.\p"
 	.string "Guardando verso il cielo, si vede\n"
@@ -196,7 +196,7 @@ SootopolisCity_Text_NoOrdinaryTourist2::
 	.string "Va be', non è poi un'impresa così\n"
 	.string "eccezionale.$"
 
-SootopolisCity_Text_NightSkyFavoriteScenery::
+SootopolisCity_Text_NightSkyFavoriteScenery:
 	.string "Un cielo notturno circolare racchiuso\n"
 	.string "dal cratere di un vulcano...\p"
 	.string "E in quell'anello, le stelle si accendono\n"
@@ -206,12 +206,12 @@ SootopolisCity_Text_NightSkyFavoriteScenery::
 SootopolisCity_Text_WhereIsMyHouse::
 	.string "Eh? Dov'è la mia casa?$"
 
-SootopolisCity_Text_GymSign::
+SootopolisCity_Text_GymSign:
 	.string "PALESTRA POKéMON di CENERIDE\n"
 	.string "CAPOPALESTRA: ADRIANO\p"
 	.string "“Artista amante dell'ACQUA”.$"
 
-SootopolisCity_Text_CitySign::
+SootopolisCity_Text_CitySign:
 	.string "CENERIDE\p"
 	.string "“Città misteriosa dove la storia\n"
 	.string "sonnecchia”.$"

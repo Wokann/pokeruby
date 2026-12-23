@@ -1,15 +1,15 @@
-SootopolisCity_House4_MapScripts:: @ 815B34C
+SootopolisCity_House4_MapScripts::
 	.byte 0
 
-SootopolisCity_House4_EventScript_Man:: @ 815B34D
+SootopolisCity_House4_EventScript_Man::
 	msgbox SootopolisCity_House4_Text_AncientTreasuresWaitingInSea, MSGBOX_NPC
 	end
 
-SootopolisCity_House4_EventScript_Woman:: @ 815B356
+SootopolisCity_House4_EventScript_Woman::
 	msgbox SootopolisCity_House4_Text_StrollUnderwaterWithPokemon, MSGBOX_NPC
 	end
 
-SootopolisCity_House4_EventScript_Azumarill:: @ 815B35F
+SootopolisCity_House4_EventScript_Azumarill::
 	lock
 	faceplayer
 	waitse

@@ -1,4 +1,4 @@
-SootopolisCity_Gym_1F_Text_GymGuideAdvice::
+SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Yo, ça baigne pour toi, futur\n"
 	.string "MAITRE {PLAYER}?\p"
 	.string "MARC, le CHAMPION d'ATALANOPOLIS est\n"
@@ -10,7 +10,7 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice::
 	.string "Pour le reste, il va falloir que tu\n"
 	.string "te débrouilles!$"
 
-SootopolisCity_Gym_1F_Text_GymGuidePostVictory::
+SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "Waouh! Tu as même battu MARC, censé\n"
 	.string "être le meilleur de tout HOENN!\p"
 	.string "OK! Regarde ta CARTE DRESSEUR.\p"
@@ -45,11 +45,11 @@ SootopolisCity_Gym_1F_Text_WallaceDefeat::
 	.string "Tu as prouvé que tu es digne du BADGE\n"
 	.string "PLUIE. Prends-le.$"
 
-SootopolisCity_Gym_1F_Text_ReceivedRainBadge::
+SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
 	.string "{PLAYER} reçoit le BADGE PLUIE\n"
 	.string "de la part de MARC.$"
 
-SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis::
+SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "Avec ce BADGE, tous tes POKéMON\n"
 	.string "t'obéiront et feront tout ce que tu leur\l"
 	.string "demanderas.\p"
@@ -59,7 +59,7 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis::
 	.string "Et pour que tu n'oublies jamais notre\n"
 	.string "combat, prends ceci...$"
 
-SootopolisCity_Gym_1F_Text_ExplainWaterPulse::
+SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "La CT que je t'ai donnée contient\n"
 	.string "VIBRAQUA.\p"
 	.string "Avec ses vagues d'ultrasons,\n"
@@ -75,17 +75,17 @@ SootopolisCity_Gym_1F_Text_WallacePostBattle::
 	.string "HOENN, jusqu'à l'île d'ETERNARA.\p"
 	.string "La LIGUE POKéMON se trouve là-bas.$"
 
-SootopolisCity_Gym_1F_Text_GoGetFortreeBadge::
+SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "Mais il te reste encore un BADGE à\n"
 	.string "obtenir à HOENN.\p"
 	.string "Si tu veux affronter la LIGUE POKéMON,\n"
 	.string "il te faut obtenir ce dernier BADGE du\l"
 	.string "CHAMPION D'ARENE de CIMETRONELLE.$"
 
-SootopolisCity_Gym_1F_Text_GymStatue::
+SootopolisCity_Gym_1F_Text_GymStatue:
 	.string "ARENE POKéMON d'ATALANOPOLIS$"
 
-SootopolisCity_Gym_1F_Text_GymStatueCertified::
+SootopolisCity_Gym_1F_Text_GymStatueCertified:
 	.string "ARENE POKéMON d'ATALANOPOLIS\p"
 	.string "NOUVEAU DRESSEUR RECONNU PAR MARC:\n"
 	.string "{PLAYER}$"

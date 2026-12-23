@@ -1,7 +1,7 @@
-SootopolisCity_House2_MapScripts:: @ 815B2E4
+SootopolisCity_House2_MapScripts::
 	.byte 0
 
-SootopolisCity_House2_EventScript_ExpertF:: @ 815B2E5
+SootopolisCity_House2_EventScript_ExpertF::
 	lock
 	faceplayer
 	msgbox SootopolisCity_House2_Text_DidYouKnowAboutMtPyreOrbs, MSGBOX_YESNO
@@ -10,10 +10,10 @@ SootopolisCity_House2_EventScript_ExpertF:: @ 815B2E5
 	release
 	end
 
-SootopolisCity_House2_EventScript_KnowAboutOrbs:: @ 815B307
+SootopolisCity_House2_EventScript_KnowAboutOrbs::
 	msgbox SootopolisCity_House2_Text_YesTwoOrbsSideBySide, MSGBOX_DEFAULT
 	return
 
-SootopolisCity_House2_EventScript_DontKnowAboutOrbs:: @ 815B310
+SootopolisCity_House2_EventScript_DontKnowAboutOrbs::
 	msgbox SootopolisCity_House2_Text_OughtToVisitAndSee, MSGBOX_DEFAULT
 	return

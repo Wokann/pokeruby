@@ -1,4 +1,4 @@
-SootopolisCity_Gym_1F_Text_GymGuideAdvice::
+SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "Eh, ¿cómo lo llevas, {PLAYER}?\n"
 	.string "¿Camino del CAMPEONATO?\p"
 	.string "PLUBIO, el LÍDER del GIMNASIO de\n"
@@ -9,7 +9,7 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice::
 	.string "Lo siento, pero no puedo decirte más.\p"
 	.string "¡El resto tendrás que descubrirlo tú!$"
 
-SootopolisCity_Gym_1F_Text_GymGuidePostVictory::
+SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
 	.string "¡Guau! ¡Has vencido incluso a PLUBIO,\n"
 	.string "que según dicen es el mejor de HOENN!\p"
 	.string "Muy bien, comprueba tu FICHA de\n"
@@ -43,11 +43,11 @@ SootopolisCity_Gym_1F_Text_WallaceDefeat::
 	.string "Has demostrado merecer la MEDALLA\n"
 	.string "LLUVIA. Te ruego que la aceptes.$"
 
-SootopolisCity_Gym_1F_Text_ReceivedRainBadge::
+SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
 	.string "{PLAYER} recibió la MEDALLA LLUVIA\n"
 	.string "de PLUBIO.$"
 
-SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis::
+SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "Esta MEDALLA te concede la completa\n"
 	.string "obediencia de todos tus POKéMON\l"
 	.string "a cada una de tus órdenes.\p"
@@ -57,7 +57,7 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis::
 	.string "Y, además, para que nunca olvides\n"
 	.string "nuestro combate, toma esto...$"
 
-SootopolisCity_Gym_1F_Text_ExplainWaterPulse::
+SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "La MT que te he dado contiene\n"
 	.string "HIDROPULSO.\p"
 	.string "Lanza ondas ultrasónicas que pueden\n"
@@ -72,17 +72,17 @@ SootopolisCity_Gym_1F_Text_WallacePostBattle::
 	.string "a la isla de COLOSALIA.\l"
 	.string "La LIGA POKéMON está allí.$"
 
-SootopolisCity_Gym_1F_Text_GoGetFortreeBadge::
+SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
 	.string "Sólo te queda una MEDALLA por\n"
 	.string "obtener en HOENN.\p"
 	.string "Si quieres llegar hasta la LIGA\n"
 	.string "POKéMON, debes conseguirla en\l"
 	.string "el GIMNASIO de ARBORADA.$"
 
-SootopolisCity_Gym_1F_Text_GymStatue::
+SootopolisCity_Gym_1F_Text_GymStatue:
 	.string "GIMNASIO POKéMON de ARRECÍPOLIS$"
 
-SootopolisCity_Gym_1F_Text_GymStatueCertified::
+SootopolisCity_Gym_1F_Text_GymStatueCertified:
 	.string "GIMNASIO POKéMON de ARRECÍPOLIS\p"
 	.string "NUEVOS ENTRENADORES CERTIFICADOS:\n"
 	.string "{PLAYER}$"
