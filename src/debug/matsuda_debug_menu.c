@@ -94,7 +94,7 @@ static bool8 MatsudaDebugMenu_ProcessInput(void)
 
 bool8 MatsudaDebugMenu_ContestResults(void)
 {
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB(0, 0, 0));
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     CreateTask(Task_StartShowContestResults, 0xFF);
     return TRUE;
 }
@@ -891,7 +891,7 @@ static void StartMatsudaDebugContest(struct Sprite *sprite, s8 delta)
     {
         gSharedMem[0] = sprite->sMatsudaContestCursorCategory;
         SetMainCallback2(CB2_StartMatsudaDebugContest);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     }
 }
 

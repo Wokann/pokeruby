@@ -2532,7 +2532,7 @@ void Task_WatanabeDebugHandlePokemonGraphicsInput(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(CB2_WatanabeDebugWaitForFade);
         gTasks[taskId].func = Task_WatanabeDebugExitToField;
     }
@@ -2842,7 +2842,7 @@ void Task_WatanabeDebugHandleTrainerGraphicsInput(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB(0, 0, 0));
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(CB2_WatanabeDebugWaitForFade);
         gTasks[taskId].func = Task_WatanabeDebugExitToField;
     }
