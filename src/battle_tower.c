@@ -1456,7 +1456,7 @@ void AwardBattleTowerRibbons(void)
 }
 
 // Populate the E-Reader trainer from the player's data with a fixed win streak and farewell phrases.
-void FillEReaderTrainerWithPlayerData(void)
+static void UNUSED FillEReaderTrainerWithPlayerData(void)
 {
     struct BattleTowerEReaderTrainer *ereaderTrainer = &gSaveBlock2.battleTower.ereaderTrainer;
     s32 i, j;

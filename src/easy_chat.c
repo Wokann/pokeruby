@@ -153,8 +153,8 @@ static const u8 sEasyChatPromptPairsByType[][2] =
     [EASY_CHAT_TYPE_GOOD_SAYING]             = {15, 13},
 };
 
-void InitEasyChatScreen(void);
-void InitEasyChatScreenStruct(void);
+static void InitEasyChatScreen(void);
+static void InitEasyChatScreenStruct(void);
 static void SetUnlockedEasyChatGroups(void);
 void InitAlphabetKeyboardGroupIds(void);
 void InitEasyChatPromptText(void);
@@ -164,38 +164,38 @@ static void VBlankCB_EasyChatScreen(void);
 static void CB2_EasyChatScreen(void);
 void WaitForEasyChatFadeIn(void);
 void RestoreEasyChatPhraseInput(void);
-void HandleEasyChatInput_Phrase(void);
-void DoDeleteAllButton(void);
-void StartConfirmExitPrompt(void);
-void TryConfirmWords(void);
-void OpenKeyboard(void);
-void HandleEasyChatInput_Keyboard(void);
-void CloseKeyboard(void);
-void SwitchKeyboardMode(void);
-void OpenWordSelect(void);
-void HandleEasyChatInput_WordSelect(void);
-void CloseWordSelect(void);
-void ReturnToKeyboard(void);
+static void HandleEasyChatInput_Phrase(void);
+static void DoDeleteAllButton(void);
+static void StartConfirmExitPrompt(void);
+static void TryConfirmWords(void);
+static void OpenKeyboard(void);
+static void HandleEasyChatInput_Keyboard(void);
+static void CloseKeyboard(void);
+static void SwitchKeyboardMode(void);
+static void OpenWordSelect(void);
+static void HandleEasyChatInput_WordSelect(void);
+static void CloseWordSelect(void);
+static void ReturnToKeyboard(void);
 void ScrollEasyChatList(void);
 static void ExitEasyChatScreen(void);
 void ResetLongWordRestriction(void);
 bool8 MoveMainCursor(void);
-bool8 MoveKeyboardCursor(void);
+static bool8 MoveKeyboardCursor(void);
 static void ReduceToValidKeyboardColumn(void);
-void SelectKeyboardGroup(void);
-bool8 MoveWordSelectCursor(void);
+static void SelectKeyboardGroup(void);
+static bool8 MoveWordSelectCursor(void);
 static void ReduceToValidWordSelectColumn(void);
 static void ResetCurrentPhrase(void);
 static void SaveCurrentPhrase(void);
-bool8 SelectNewWord(void);
+static bool8 SelectNewWord(void);
 static void ResetCurrentPhraseToSaved(void);
 void SetCurrentPhraseWord(u16, u16);
-u8 DidPhraseChange(void);
+static u8 DidPhraseChange(void);
 static bool8 IsCurrentPhraseEmpty(void);
 bool8 DidPlayerInputMysteryEventPhrase(void);
-u8 DidPlayerInputABerryMasterWifePhrase(void);
+static u8 DidPlayerInputABerryMasterWifePhrase(void);
 static void BufferCurrentPhraseToStringVar2(void);
-void ClosePrompt(void);
+static void ClosePrompt(void);
 void LoadEasyChatGfx(void);
 
 void SetMainCursorState(u8);
@@ -325,7 +325,7 @@ void DoEasyChatScreen(u8 type, u16 *words, MainCallback exitCallback, u8 display
     SetMainCallback2(InitEasyChatScreen);
 }
 
-void InitEasyChatScreen(void)
+static void InitEasyChatScreen(void)
 {
     switch (gMain.state)
     {
@@ -377,7 +377,7 @@ void InitEasyChatScreen(void)
     gMain.state++;
 }
 
-void InitEasyChatScreenStruct(void)
+static void InitEasyChatScreenStruct(void)
 {
     gEasyChatScreen->frameId = sEasyChatFrameIdsByType[gEasyChatScreen->type];
     switch (gEasyChatScreen->frameId)
@@ -756,7 +756,7 @@ void RestoreEasyChatPhraseInput(void)
     StartEasyChatFunction(HandleEasyChatInput_Phrase);
 }
 
-void HandleEasyChatInput_Phrase(void)
+static void HandleEasyChatInput_Phrase(void)
 {
     gEasyChatScreen->mainCursorMoved = MoveMainCursor();
     if (gEasyChatScreen->mainCursorMoved)
@@ -793,7 +793,7 @@ void HandleEasyChatInput_Phrase(void)
     }
 }
 
-void DoDeleteAllButton(void)
+static void DoDeleteAllButton(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -838,7 +838,7 @@ void DoDeleteAllButton(void)
     }
 }
 
-void StartConfirmExitPrompt(void)
+static void StartConfirmExitPrompt(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -896,7 +896,7 @@ void StartConfirmExitPrompt(void)
     }
 }
 
-void TryConfirmWords(void)
+static void TryConfirmWords(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -994,7 +994,7 @@ void TryConfirmWords(void)
     }
 }
 
-void OpenKeyboard(void)
+static void OpenKeyboard(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1018,7 +1018,7 @@ void OpenKeyboard(void)
     }
 }
 
-void HandleEasyChatInput_Keyboard(void)
+static void HandleEasyChatInput_Keyboard(void)
 {
     gEasyChatScreen->keyboardCursorMoved = MoveKeyboardCursor();
     if (gEasyChatScreen->scrollChange != 0)
@@ -1076,7 +1076,7 @@ void HandleEasyChatInput_Keyboard(void)
     }
 }
 
-void CloseKeyboard(void)
+static void CloseKeyboard(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1101,7 +1101,7 @@ void CloseKeyboard(void)
     }
 }
 
-void SwitchKeyboardMode(void)
+static void SwitchKeyboardMode(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1136,7 +1136,7 @@ void SwitchKeyboardMode(void)
     }
 }
 
-void OpenWordSelect(void)
+static void OpenWordSelect(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1169,7 +1169,7 @@ void OpenWordSelect(void)
     }
 }
 
-void HandleEasyChatInput_WordSelect(void)
+static void HandleEasyChatInput_WordSelect(void)
 {
     gEasyChatScreen->wordSelectCursorMoved = MoveWordSelectCursor();
     if (gEasyChatScreen->scrollChange != 0)
@@ -1194,7 +1194,7 @@ void HandleEasyChatInput_WordSelect(void)
     }
 }
 
-void CloseWordSelect(void)
+static void CloseWordSelect(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1230,7 +1230,7 @@ void CloseWordSelect(void)
     }
 }
 
-void ReturnToKeyboard(void)
+static void ReturnToKeyboard(void)
 {
     switch (gEasyChatScreen->funcState)
     {
@@ -1418,7 +1418,7 @@ bool8 MoveMainCursor(void)
     return FALSE;
 }
 
-bool8 MoveKeyboardCursor(void)
+static bool8 MoveKeyboardCursor(void)
 {
     bool8 pressedLeftRight = FALSE;
     bool8 pressedUpDown;
@@ -1553,7 +1553,7 @@ static void ReduceToValidKeyboardColumn(void)
         gEasyChatScreen->keyboardColumn = gEasyChatScreen->keyboardRowLengths[gEasyChatScreen->keyboardRow] - 1;
 }
 
-void SelectKeyboardGroup(void)
+static void SelectKeyboardGroup(void)
 {
     if (gEasyChatScreen->inAlphabetMode == 0)
         gEasyChatScreen->selectedGroupId = gEasyChatScreen->unlockedGroupIds[gEasyChatScreen->keyboardRow][gEasyChatScreen->keyboardColumn];
@@ -1561,7 +1561,7 @@ void SelectKeyboardGroup(void)
         gEasyChatScreen->selectedGroupId = gEasyChatScreen->alphabetGroupIds[gEasyChatScreen->keyboardRow][gEasyChatScreen->keyboardColumn];
 }
 
-bool8 MoveWordSelectCursor(void)
+static bool8 MoveWordSelectCursor(void)
 {
     bool8 pressedUpDown = FALSE;
 
@@ -1659,7 +1659,7 @@ static void SaveCurrentPhrase(void)
         gEasyChatScreen->savedPhrase[i] = gEasyChatScreen->currentPhrase[i];
 }
 
-bool8 SelectNewWord(void)
+static bool8 SelectNewWord(void)
 {
     u16 easyChatWord = gEasyChatScreen->selectedGroupWords[gEasyChatScreen->wordSelectRow][gEasyChatScreen->wordSelectColumn];
 
@@ -1713,7 +1713,7 @@ void SetCurrentPhraseWord(u16 index, u16 easyChatWord)
     gEasyChatScreen->currentPhrase[index] = easyChatWord;
 }
 
-u8 DidPhraseChange(void)
+static u8 DidPhraseChange(void)
 {
     u16 changedWordCount = 0;
     u16 i;
@@ -1774,7 +1774,7 @@ bool8 DidPlayerInputMysteryEventPhrase(void)
     return TRUE;
 }
 
-u8 DidPlayerInputABerryMasterWifePhrase(void)
+static u8 DidPlayerInputABerryMasterWifePhrase(void)
 {
     u16 i;
 
@@ -1814,7 +1814,7 @@ static void BufferCurrentPhraseToStringVar2(void)
     CopyEasyChatWordPadded(str, gEasyChatScreen->temporaryPhrase[1], 0);
 }
 
-void ClosePrompt(void)
+static void ClosePrompt(void)
 {
     PlaySE(SE_SELECT);
     PrintCurrentPhrase();

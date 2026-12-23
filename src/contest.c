@@ -121,7 +121,7 @@ void SpriteCB_FinishUnusedContestantRankingSpriteAnim(struct Sprite *);
 static void CreateJudgeAttentionEyeTask(void);
 static void CreateUnusedBlendTask(void);
 void Unused_EndBlinkingState(u8 a, int unused);
-void ContestDebugTogglePointTotal(void);
+static void UNUSED ContestDebugTogglePointTotal(void);
 static void ContestDebugDoPrint(void);
 static void DrawContestantWindows(void);
 static void ApplyNextTurnOrder(void);
@@ -4876,7 +4876,7 @@ void Unused_EndBlinkingState(u8 contestant, int unused)
     eContestGfxState[contestant].boxBlinking = FALSE;
 }
 
-void ContestDebugTogglePointTotal(void)
+static void UNUSED ContestDebugTogglePointTotal(void)
 {
     eContestDebugMode ^= CONTEST_DEBUG_MODE_PRINT_POINT_TOTAL;
     if (eContestDebugMode == CONTEST_DEBUG_MODE_OFF)

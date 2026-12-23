@@ -1914,7 +1914,7 @@ static void AIStackPushVar(const u8 *var)
 }
 
 // unused
-void AIStackPushVar_cursor(void)
+static void UNUSED AIStackPushVar_cursor(void)
 {
     AI_STACK->ptr[AI_STACK->size++] = gAIScriptPtr;
 }

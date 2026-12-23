@@ -473,7 +473,7 @@ void DrawBattlerOnBg(u8 left, u8 top, u8 battlerPosition, u8 paletteId, u16 vram
     }
 }
 
-void DrawBattlerOnBgDMA(u8 left, u8 top, u8 battlerPosition, u8 form, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock)
+static void UNUSED DrawBattlerOnBgDMA(u8 left, u8 top, u8 battlerPosition, u8 form, u8 paletteId, u16 vramOffset, u8 screenBaseBlock, u8 charBaseBlock)
 {
     u32 tileNum;
     s32 x;
