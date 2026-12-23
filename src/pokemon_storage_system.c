@@ -907,6 +907,11 @@ static const struct SpritePalette sWaveformSpritePalette =
     sWaveform_Pal, PALTAG_MISC_2
 };
 
+static const struct SpriteSheet sSpriteSheet_Waveform =
+{
+    sWaveform_Gfx, sizeof(sWaveform_Gfx), GFXTAG_WAVEFORM
+};
+
 // .text
 
 static void EnterPokeStorage(u8 boxOption)
@@ -2239,7 +2244,7 @@ static const struct SpriteTemplate sSpriteTemplate_Waveform;
 static void CreateWaveformSprites(void)
 {
     u16 i;
-    struct SpriteSheet sheet = {sWaveform_Gfx, sizeof(sWaveform_Gfx), GFXTAG_WAVEFORM};
+    struct SpriteSheet sheet = sSpriteSheet_Waveform;
 
     LoadSpriteSheet(&sheet);
     for (i = 0; i < (int)ARRAY_COUNT(gPokemonStorageSystemPtr->waveformSprites); i++)
@@ -2282,7 +2287,7 @@ static void SpriteCB_DisplayMonMosaic(struct Sprite *sprite)
     }
 }
 
-static const struct OamData sOamData_DisplayMon;
+static const struct SpriteTemplate sSpriteTemplate_DisplayMon;
 
 static void CreateDisplayMonSprite(void)
 {
@@ -2300,15 +2305,7 @@ static void CreateDisplayMonSprite(void)
         .data = gPokemonStorageSystemPtr->displayMonPalBuffer,
         .tag = PALTAG_DISPLAY_MON
     };
-    struct SpriteTemplate template = {
-        .tileTag = GFXTAG_DISPLAY_MON,
-        .paletteTag = PALTAG_DISPLAY_MON,
-        .oam = &sOamData_DisplayMon,
-        .anims = gDummySpriteAnimTable,
-        .images = NULL,
-        .affineAnims = gDummySpriteAffineAnimTable,
-        .callback = SpriteCallbackDummy
-    };
+    struct SpriteTemplate template = sSpriteTemplate_DisplayMon;
 
     for (i = 0; i < MON_PIC_SIZE; i++)
     {
@@ -2564,6 +2561,18 @@ static bool8 DoShowPartyMenu(void)
     }
     return TRUE;
 }
+
+static const struct OamData sOamData_DisplayMon;
+static const struct SpriteTemplate sSpriteTemplate_DisplayMon =
+{
+    .tileTag = GFXTAG_DISPLAY_MON,
+    .paletteTag = PALTAG_DISPLAY_MON,
+    .oam = &sOamData_DisplayMon,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
 
 static const struct StorageMessage sMessages[] =
 {
