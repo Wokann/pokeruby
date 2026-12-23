@@ -1,6 +1,8 @@
 #include "constants/global.h"
 #include "constants/battle.h"
+#include "constants/battle_setup.h"
 #include "constants/battle_tower.h"
+#include "constants/berry.h"
 #include "constants/cable_club.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
@@ -8,50 +10,46 @@
 #include "constants/daycare.h"
 #include "constants/decorations.h"
 #include "constants/easy_chat.h"
+#include "constants/event_objects.h"
+#include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/field_poison.h"
 #include "constants/field_specials.h"
 #include "constants/field_tasks.h"
+#include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"
-#include "constants/event_objects.h"
-#include "constants/event_object_movement.h"
-#include "constants/maps.h"
-#include "constants/moves.h"
-#include "constants/trainers.h"
-#include "constants/songs.h"
-#include "constants/sound.h"
-#include "constants/species.h"
-#include "constants/weather.h"
 #include "constants/heal_locations.h"
 #include "constants/layouts.h"
-#include "constants/vars.h"
-#include "constants/metatile_labels.h"
-#include "constants/battle_setup.h"
 #include "constants/map_scripts.h"
+#include "constants/maps.h"
+#include "constants/metatile_labels.h"
+#include "constants/moves.h"
 #include "constants/party_menu.h"
 #include "constants/pokemon.h"
 #include "constants/pokemon_size_record.h"
-#include "constants/berry.h"
 #include "constants/roulette.h"
 #include "constants/script_menu.h"
 #include "constants/secret_bases.h"
-#include "constants/field_weather.h"
+#include "constants/songs.h"
+#include "constants/sound.h"
+#include "constants/species.h"
 #include "constants/trade.h"
+#include "constants/trainers.h"
 #include "constants/tv.h"
+#include "constants/vars.h"
+#include "constants/weather.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
 
 	.section script_data, "aw", %progbits
 
-@ 814AE30
 	.set ALLOCATE_SCRIPT_CMD_TABLE, 1
 	.include "data/script_cmd_table.inc"
 
-	.align 2
 gSpecialVars::
 	.4byte gSpecialVar_0x8000
 	.4byte gSpecialVar_0x8001
@@ -76,7 +74,6 @@ gSpecialVars::
 	.set ALLOCATE_SPECIAL_TABLE, 1
 	.include "data/specials.inc"
 
-	.align 2
 gStdScripts::
 	.4byte Std_ObtainItem              @ STD_OBTAIN_ITEM
 	.4byte Std_FindItem                @ STD_FIND_ITEM
