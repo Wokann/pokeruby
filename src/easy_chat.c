@@ -239,7 +239,6 @@ void SetUnlockedWordsByAlphabet(void);
 void LoadEasyChatStrings(void);
 void SetSelectedWordGroup(void);
 u8 *CopyEasyChatWordPadded(u8 *, u16, u16);
-bool8 CanPhraseFitInXRowsYCols(u16 *, u16, u16, u16);
 
 void ShowEasyChatScreen(void)
 {

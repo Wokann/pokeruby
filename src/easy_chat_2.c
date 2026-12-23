@@ -2592,7 +2592,7 @@ u16 UnusedGetEasyChatWordStringLength(u16 easyChatWord)
 }
 
 // The battle start phrase always uses the fallback layout (3 columns, 2 rows).
-bool8 CanPhraseFitInXRowsYCols(u16 *easyChatWords, u16 numRows, u16 numColumns, u16 maxLength)
+static bool8 CanPhraseFitInXRowsYCols(u16 *easyChatWords, u16 numRows, u16 numColumns, u16 maxLength)
 {
     return FALSE;
 }
