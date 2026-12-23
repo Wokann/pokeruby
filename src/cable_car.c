@@ -318,7 +318,6 @@ void Debug_StartCableCarDown(void)
 static void CB2_LoadCableCar(void)
 {
     u8 i = 0;
-    u16 imebak;
 
     switch (gMain.state)
     {
@@ -407,10 +406,7 @@ static void CB2_LoadCableCar(void)
         gMain.state++;
         break;
     case 8:
-        imebak = REG_IME;
-        REG_IME = 0;
-        REG_IE |= INTR_FLAG_VBLANK;
-        REG_IME = imebak;
+        IntrEnable(INTR_FLAG_VBLANK);
         SetVBlankCallback(VBlankCB_CableCar);
         SetMainCallback2(CB2_CableCar);
         CreateTask(Task_CableCar, 0);
