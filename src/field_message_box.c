@@ -28,28 +28,28 @@ static void Task_DrawFieldMessage(u8 taskId)
 
     switch (task->tState)
     {
-    case 0:
-        TextWindow_LoadDialogueFrameTiles(&sFieldMessageBoxWindow);
-        task->tState++;
-        break;
-    case 1:
-        TextWindow_DrawDialogueFrame(&sFieldMessageBoxWindow);
-        task->tState++;
-        break;
-    case 2:
-        switch (sFieldMessageBoxMode)
-        {
-        case FIELD_MESSAGE_BOX_NORMAL:
-            if (!Text_UpdateWindow(&sFieldMessageBoxWindow))
-                return;
+        case 0:
+            TextWindow_LoadDialogueFrameTiles(&sFieldMessageBoxWindow);
+            task->tState++;
             break;
-        case FIELD_MESSAGE_BOX_AUTO_SCROLL:
-            if (!Text_UpdateWindowAutoscroll(&sFieldMessageBoxWindow))
-                return;
+        case 1:
+            TextWindow_DrawDialogueFrame(&sFieldMessageBoxWindow);
+            task->tState++;
             break;
-        }
-        sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
-        DestroyTask(taskId);
+        case 2:
+            switch (sFieldMessageBoxMode)
+            {
+                case FIELD_MESSAGE_BOX_NORMAL:
+                    if (!Text_UpdateWindow(&sFieldMessageBoxWindow))
+                        return;
+                    break;
+                case FIELD_MESSAGE_BOX_AUTO_SCROLL:
+                    if (!Text_UpdateWindowAutoscroll(&sFieldMessageBoxWindow))
+                        return;
+                    break;
+            }
+            sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
+            DestroyTask(taskId);
     }
 }
 
