@@ -1,17 +1,17 @@
-SafariZone_EventScript_OutOfBallsMidBattle:: @ 81C340A
+SafariZone_EventScript_OutOfBallsMidBattle::
 	setvar VAR_SAFARI_ZONE_STATE, 1
 	special ExitSafariMode
 	setwarp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, WARP_ID_NONE, 2, 5
 	end
 
-SafariZone_EventScript_Exit:: @ 81C341B
+SafariZone_EventScript_Exit::
 	setvar VAR_SAFARI_ZONE_STATE, 1
 	special ExitSafariMode
 	warp MAP_ROUTE121_SAFARI_ZONE_ENTRANCE, WARP_ID_NONE, 2, 5
 	waitstate
 	end
 
-SafariZone_EventScript_RetirePrompt:: @ 81C342D
+SafariZone_EventScript_RetirePrompt::
 	lockall
 	msgbox SafariZone_Text_WouldYouLikeToExit, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, SafariZone_EventScript_Retire
@@ -21,7 +21,7 @@ SafariZone_EventScript_RetirePrompt:: @ 81C342D
 SafariZone_EventScript_Retire::
 	goto SafariZone_EventScript_Exit
 
-SafariZone_EventScript_TimesUp:: @ 81C3448
+SafariZone_EventScript_TimesUp::
 	lockall
 	playse SE_DING_DONG
 	message SafariZone_Text_TimesUp
@@ -30,7 +30,7 @@ SafariZone_EventScript_TimesUp:: @ 81C3448
 	releaseall
 	goto SafariZone_EventScript_Exit
 
-SafariZone_EventScript_OutOfBalls:: @ 81C3459
+SafariZone_EventScript_OutOfBalls::
 	lockall
 	playse SE_DING_DONG
 	message SafariZone_Text_OutOfBalls
@@ -39,7 +39,7 @@ SafariZone_EventScript_OutOfBalls:: @ 81C3459
 	releaseall
 	goto SafariZone_EventScript_Exit
 
-EventScript_PokeBlockFeeder:: @ 81C346A
+EventScript_PokeBlockFeeder::
 	lockall
 	special GetPokeblockFeederInFront
 	goto_if_ne VAR_RESULT, 0xFFFF, SafariZone_EventScript_PokeblockPresent

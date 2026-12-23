@@ -1,2 +1,2 @@
-Text_RepelWoreOff: @ 81C33EF
+Text_RepelWoreOff:
 	.string "REPEL's effect wore off...$"

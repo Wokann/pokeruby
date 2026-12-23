@@ -1,41 +1,42 @@
-Roulette_Text_PlayMinimumWagerIsX:: @ 81C40DF
+Roulette_Text_PlayMinimumWagerIsX::
 	.string "Der Einsatz an diesem Tisch ist\n"
 	.string "{STR_VAR_1}. Möchtest du spielen?$"
 
-Roulette_Text_NotEnoughCoins:: @ 81C411C
+Roulette_Text_NotEnoughCoins::
 	.string "Du hast nicht genug MÜNZEN.$"
 
-Roulette_Text_SpecialRateTable:: @ 81C4139
+Roulette_Text_SpecialRateTable::
 	.string "Und nun eine Bonusrunde!$"
 
-Roulette_Text_ControlsInstruction:: @ 81C4157
+Roulette_Text_ControlsInstruction::
 	.string "Mache deinen Einsatz mit dem + Steuer-\n"
 	.string "kreuz und drücke dann den A-Knopf.$"
 
-Roulette_Text_ItsAHit:: @ 81C4199
+Roulette_Text_ItsAHit::
 	.string "Ein Treffer!$"
 
-Roulette_Text_Jackpot:: @ 81C41A5
+Roulette_Text_Jackpot::
 	.string "Jackpot!$"
 
-Roulette_Text_NothingDoing:: @ 81C41AE
+Roulette_Text_NothingDoing::
 	.string "Das war nichts!$"
 
-Roulette_Text_YouveWonXCoins:: @ 81C41BD
+Roulette_Text_YouveWonXCoins::
 	.string "Du hast {STR_VAR_1} MÜNZEN gewonnen!$"
 
-Roulette_Text_NoCoinsLeft:: @ 81C41D2
+Roulette_Text_NoCoinsLeft::
 	.string "Nicht mehr genug MÜNZEN übrig...$"
 
-Roulette_Text_KeepPlaying:: @ 81C41E3
+Roulette_Text_KeepPlaying::
 	.string "Weiterspielen?$"
 
-Roulette_Text_BoardWillBeCleared:: @ 81C41F1
+Roulette_Text_BoardWillBeCleared::
 	.string "Der ROULETTE-Tisch wird abgeräumt.$"
 
-Roulette_Text_YouDontHaveACoinCase:: @ 81C4215
+@ Unused
+Roulette_Text_YouDontHaveACoinCase::
 	.string "Du hast keinen MÜNZKORB.$"
 
-Roulette_Text_CoinCaseIsFull:: @ 81C4231
+Roulette_Text_CoinCaseIsFull::
 	.string "Dein MÜNZKORB ist voll! Münzen können\n"
 	.string "gegen Preise eingetauscht werden.$"

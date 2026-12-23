@@ -1,4 +1,4 @@
-Roulette_EventScript_Table1:: @ 81C407E
+Roulette_EventScript_Table1::
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 0
@@ -8,7 +8,7 @@ Roulette_EventScript_Table1:: @ 81C407E
 	goto Roulette_EventScript_Play
 	end
 
-Roulette_EventScript_Table2:: @ 81C40AC
+Roulette_EventScript_Table2::
 	checkitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
 	setvar VAR_0x8004, 1
@@ -18,6 +18,6 @@ Roulette_EventScript_Table2:: @ 81C40AC
 	goto Roulette_EventScript_Play
 	end
 
-Roulette_EventScript_Play:: @ 81C40DA
+Roulette_EventScript_Play::
 	special PlayRoulette
 	end

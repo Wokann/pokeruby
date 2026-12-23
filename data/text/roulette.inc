@@ -1,41 +1,42 @@
-Roulette_Text_PlayMinimumWagerIsX:: @ 81C40DF
+Roulette_Text_PlayMinimumWagerIsX::
 	.string "The minimum wager at this table is {STR_VAR_1}. \n"
 	.string "Do you want to play?$"
 
-Roulette_Text_NotEnoughCoins:: @ 81C411C
+Roulette_Text_NotEnoughCoins::
 	.string "You don't have enough COINS.$"
 
-Roulette_Text_SpecialRateTable:: @ 81C4139
+Roulette_Text_SpecialRateTable::
 	.string "Special rate table right now!$"
 
-Roulette_Text_ControlsInstruction:: @ 81C4157
+Roulette_Text_ControlsInstruction::
 	.string "Place your wager with the + Control Pad,\n"
 	.string "then press the A Button.$"
 
-Roulette_Text_ItsAHit:: @ 81C4199
+Roulette_Text_ItsAHit::
 	.string "It's a hit!$"
 
-Roulette_Text_Jackpot:: @ 81C41A5
+Roulette_Text_Jackpot::
 	.string "Jackpot!$"
 
-Roulette_Text_NothingDoing:: @ 81C41AE
+Roulette_Text_NothingDoing::
 	.string "Nothing doing!$"
 
-Roulette_Text_YouveWonXCoins:: @ 81C41BD
+Roulette_Text_YouveWonXCoins::
 	.string "You've won {STR_VAR_1} COINS!$"
 
-Roulette_Text_NoCoinsLeft:: @ 81C41D2
+Roulette_Text_NoCoinsLeft::
 	.string "No COINS left...$"
 
-Roulette_Text_KeepPlaying:: @ 81C41E3
+Roulette_Text_KeepPlaying::
 	.string "Keep playing?$"
 
-Roulette_Text_BoardWillBeCleared:: @ 81C41F1
+Roulette_Text_BoardWillBeCleared::
 	.string "The ROULETTE board will be cleared.$"
 
-Roulette_Text_YouDontHaveACoinCase:: @ 81C4215
+@ Unused
+Roulette_Text_YouDontHaveACoinCase::
 	.string "You don't have a COIN CASE.$"
 
-Roulette_Text_CoinCaseIsFull:: @ 81C4231
+Roulette_Text_CoinCaseIsFull::
 	.string "Your COIN CASE is full!\n"
 	.string "Coins can be exchanged for prizes.$"

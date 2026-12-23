@@ -33,6 +33,7 @@ Roulette_Text_KeepPlaying::
 Roulette_Text_BoardWillBeCleared::
 	.string "La ROULETTE va être relancée.$"
 
+@ Unused
 Roulette_Text_YouDontHaveACoinCase::
 	.string "Vous n'avez pas de BOITE JETONS.$"
 

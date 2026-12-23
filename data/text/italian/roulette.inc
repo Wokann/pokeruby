@@ -34,6 +34,7 @@ Roulette_Text_KeepPlaying::
 Roulette_Text_BoardWillBeCleared::
 	.string "La ROULETTE sarà liberata.$"
 
+@ Unused
 Roulette_Text_YouDontHaveACoinCase::
 	.string "Non hai il SALVADANAIO.$"
 

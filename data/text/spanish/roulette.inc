@@ -33,6 +33,7 @@ Roulette_Text_KeepPlaying::
 Roulette_Text_BoardWillBeCleared::
 	.string "Se va a limpiar la mesa de la RULETA.$"
 
+@ Unused
 Roulette_Text_YouDontHaveACoinCase::
 	.string "No tienes MONEDERO.$"
 
