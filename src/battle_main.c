@@ -5488,11 +5488,11 @@ void HandleAction_UseItem(void)
     }
     else if (gLastUsedItem == ITEM_POKE_DOLL || gLastUsedItem == ITEM_FLUFFY_TAIL)
     {
-        gBattlescriptCurrInstr = gBattlescriptsForRunningByItem[0];
+        gBattlescriptCurrInstr = gBattlescriptsForRunningByItem[0]; // BattleScript_RunByUsingItem
     }
     else if (GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
     {
-        gBattlescriptCurrInstr = gBattlescriptsForUsingItem[0];
+        gBattlescriptCurrInstr = gBattlescriptsForUsingItem[0]; // BattleScript_PlayerUsesItem
     }
     else
     {
@@ -5540,6 +5540,9 @@ void HandleAction_UseItem(void)
             }
             break;
         case AI_ITEM_GUARD_SPEC:
+            // BUG: In a double battle, index 2 is past the end of gMistUsedStringIds
+            // and reads STRINGID_PKMNGETTINGPUMPED from gFocusEnergyUsedStringIds.
+            // Parker carries Guard Spec, but is fought in a single battle.
             if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
                 gBattleCommunication[MULTISTRING_CHOOSER] = 2;
             else
