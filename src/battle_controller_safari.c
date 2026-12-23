@@ -1,27 +1,28 @@
 #include "global.h"
-#include "constants/rgb.h"
-#include "item_menu.h"
+#include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
-#include "battle_interface.h"
-#include "battle_message.h"
-#include "battle.h"
-#include "battle_main.h"
 #include "battle_gfx_sfx_util.h"
+#include "battle_interface.h"
+#include "battle_main.h"
+#include "battle_message.h"
 #include "data.h"
 #include "ewram.h"
+#include "item_menu.h"
 #include "link.h"
 #include "main.h"
 #include "menu_cursor.h"
 #include "palette.h"
 #include "pokeball.h"
 #include "pokeblock.h"
+#include "pokemon.h"
 #include "sound.h"
 #include "text.h"
 #include "util.h"
+#include "constants/battle_anim.h"
 #include "constants/songs.h"
+#include "constants/rgb.h"
 
-// this file's functions
 static void SafariHandleGetMonData(void);
 static void SafariHandleGetRawMonData(void);
 static void SafariHandleSetMonData(void);
@@ -80,9 +81,11 @@ static void SafariHandleResetActionMoveSelection(void);
 static void SafariHandleEndLinkBattle(void);
 static void SafariCmdEnd(void);
 
-// const data
-typedef void (*BattleBufferCmd) (void);
-static const BattleBufferCmd sSafariBufferCommands[CONTROLLER_CMDS_COUNT] =
+static void SafariBufferRunCommand(void);
+static void SafariBufferExecCompleted(void);
+static void CompleteWhenChosePokeblock(void);
+
+static void (*const sSafariBufferCommands[CONTROLLER_CMDS_COUNT])(void) =
 {
     [CONTROLLER_GETMONDATA]               = SafariHandleGetMonData,
     [CONTROLLER_GETRAWMONDATA]            = SafariHandleGetRawMonData,
@@ -140,15 +143,8 @@ static const BattleBufferCmd sSafariBufferCommands[CONTROLLER_CMDS_COUNT] =
     [CONTROLLER_LINKSTANDBYMSG]           = SafariHandleLinkStandbyMsg,
     [CONTROLLER_RESETACTIONMOVESELECTION] = SafariHandleResetActionMoveSelection,
     [CONTROLLER_ENDLINKBATTLE]            = SafariHandleEndLinkBattle,
-    [CONTROLLER_TERMINATOR_NOP]           = SafariCmdEnd,
+    [CONTROLLER_TERMINATOR_NOP]           = SafariCmdEnd
 };
-// code
-
-static void SafariBufferExecCompleted(void);
-static void CompleteOnSpecialAnimDone(void);
-static void CompleteOnBattlerSpriteCallbackDummy(void);
-static void SafariBufferRunCommand(void);
-static void CompleteWhenChosePokeblock(void);
 
 static void UNUSED SpriteCB_Null4(void)
 {
@@ -177,7 +173,7 @@ static void HandleInputChooseAction(void)
         PlaySE(SE_SELECT);
         DestroyMenuCursor();
 
-        // Useless switch statement.
+        // Map cursor positions 0-3 to Safari actions 5-8.
         switch (gActionSelectionCursor[gActiveBattler])
         {
         case 0:
@@ -482,7 +478,7 @@ static void SafariHandleChooseMove(void)
 
 static void SafariHandleChooseItem(void)
 {
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
     gBattlerControllerFuncs[gActiveBattler] = SafariOpenPokeblockCase;
     gBattlerInMenuId = gActiveBattler;
 }
@@ -601,6 +597,7 @@ static void SafariHandlePlaySE(void)
         pan = SOUND_PAN_ATTACKER;
     else
         pan = SOUND_PAN_TARGET;
+
     PlaySE12WithPanning(gBattleBufferA[gActiveBattler][1] | (gBattleBufferA[gActiveBattler][2] << 8), pan);
     SafariBufferExecCompleted();
 }
