@@ -99,7 +99,7 @@ static void BufferBattlePartyOrder(u8 partyBattleOrder[PARTY_SIZE / 2], u8 flank
     {
         // Party ids are packed in 4 bits at a time
         // Even slots use the high nibble, so 0x30, 0x45, 0x12 give 3, 0, 4, 5, 1, 2.
-        if (flankId != 0)
+        if (flankId != B_FLANK_LEFT)
         {
             partyBattleOrder[0] = 0 | (3 << 4);
             partyBattleOrder[1] = 5 | (4 << 4);
@@ -164,7 +164,7 @@ static void BufferBattlePartyOrderBySide(u8 partyBattleOrder[PARTY_SIZE / 2], u8
 
     if (IsLinkDoubleBattle() == TRUE)
     {
-        if (flankId != 0)
+        if (flankId != B_FLANK_LEFT)
         {
             partyBattleOrder[0] = 0 | (3 << 4);
             partyBattleOrder[1] = 5 | (4 << 4);

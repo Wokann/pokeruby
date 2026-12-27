@@ -2703,16 +2703,16 @@ void EvolutionRenameMon(struct Pokemon *mon, u16 oldSpecies, u16 newSpecies)
 
 u8 GetPlayerFlankId(void)
 {
-    u8 flankId = 0;
+    u8 flankId = B_FLANK_LEFT;
     switch (gLinkPlayers[GetMultiplayerId()].id)
     {
     case 0:
     case 3:
-        flankId = 0;
+        flankId = B_FLANK_LEFT;
         break;
     case 1:
     case 2:
-        flankId = 1;
+        flankId = B_FLANK_RIGHT;
         break;
     }
     return flankId;
@@ -2720,16 +2720,16 @@ u8 GetPlayerFlankId(void)
 
 u16 GetLinkTrainerFlankId(u8 linkPlayerId)
 {
-    u16 flankId = 0;
+    u16 flankId = B_FLANK_LEFT;
     switch (gLinkPlayers[linkPlayerId].id)
     {
     case 0:
     case 3:
-        flankId = 0;
+        flankId = B_FLANK_LEFT;
         break;
     case 1:
     case 2:
-        flankId = 1;
+        flankId = B_FLANK_RIGHT;
         break;
     }
     return flankId;

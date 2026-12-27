@@ -226,11 +226,11 @@ static void InitLinkBtlControllers(void)
         {
         case 0:
         case 3:
-            BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, 0);
+            BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, B_FLANK_LEFT);
             break;
         case 1:
         case 2:
-            BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, 1);
+            BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, B_FLANK_RIGHT);
             break;
         }
 

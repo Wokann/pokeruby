@@ -4462,7 +4462,7 @@ static void Cmd_jumpifcantswitch(void)
             party = gPlayerParty;
 
         lastMonId = 0;
-        if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gActiveBattler)) == 1)
+        if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gActiveBattler)) == B_FLANK_RIGHT)
             lastMonId = MULTI_PARTY_SIZE;
 
         for (i = lastMonId; i < lastMonId + MULTI_PARTY_SIZE; i++)
@@ -6543,7 +6543,7 @@ static void Cmd_forcerandomswitch(void)
         {
             validMons = 0;
             halfPartySlot = 0;
-            if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
+            if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == B_FLANK_RIGHT)
                 halfPartySlot = MULTI_PARTY_SIZE;
             for (i = halfPartySlot; i < halfPartySlot + MULTI_PARTY_SIZE; i++)
             {
@@ -6578,7 +6578,7 @@ static void Cmd_forcerandomswitch(void)
                 do
                 {
                     halfPartySlot = Random() % MULTI_PARTY_SIZE;
-                    if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
+                    if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == B_FLANK_RIGHT)
                         i = halfPartySlot + MULTI_PARTY_SIZE;
                     else
                         i = halfPartySlot;
