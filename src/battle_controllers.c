@@ -426,6 +426,7 @@ void PrepareBufferDataTransferLink(u8 bufferId, u16 size, u8 *data)
     s32 alignedSize;
     s32 i;
 
+    // The link payload always includes 1 to 4 bytes of padding, even for aligned sizes.
     alignedSize = size - size % 4 + 4;
     if (gTasks[sLinkSendTaskId].tCurrentBlock_End + alignedSize + LINK_BUFF_DATA + 1 > BATTLE_BUFFER_LINK_SIZE)
     {
@@ -810,6 +811,7 @@ void BtlController_EmitPrintSelectionString(u8 bufferId, u16 stringId)
     s32 i;
     struct BattleMsgData *stringInfo;
 
+    // Unlike BtlController_EmitPrintString, this leaves hpScale, itemEffectBattler and moveType unchanged.
     gBattleBuffersTransferData[0] = CONTROLLER_PRINTSTRINGPLAYERONLY;
     gBattleBuffersTransferData[1] = CONTROLLER_PRINTSTRINGPLAYERONLY;
     gBattleBuffersTransferData[2] = stringId;

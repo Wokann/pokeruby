@@ -776,6 +776,7 @@ static u8 *const sOpponentSingleHealthboxMaxHpTextVram[2] =
     OBJ_VRAM0 + TILE_SIZE_4BPP * 50,
 };
 
+// The HP and Safari nature displays both copy the first 20 bytes.
 static const u8 sDarkGrayText_RedHighlight[] = _("{COLOR DARK_GRAY}{HIGHLIGHT RED}              /");
 
 static u8 *const sHealthboxCurrentHpTextVram[6] =
@@ -2305,6 +2306,7 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
             exp = GetMonData(mon, MON_DATA_EXP);
             currLevelExp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
             currExpBarValue = exp - currLevelExp;
+            // BUG: At MAX_LEVEL, this reads past the growth rate row before the bar is cleared.
             maxExpBarValue = gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - currLevelExp;
             SetBattleBarStruct(battler, healthboxSpriteId, maxExpBarValue, currExpBarValue, 0);
             MoveBattleBar(battler, healthboxSpriteId, EXP_BAR, 0);

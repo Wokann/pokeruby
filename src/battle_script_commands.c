@@ -3100,6 +3100,7 @@ static void Cmd_getexp(void)
             u16 calculatedExp;
             s32 viaSentIn;
 
+            // Max-level Pokémon count toward the split but are skipped when awarding Exp.
             for (viaSentIn = 0, i = 0; i < PARTY_SIZE; i++)
             {
                 if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(&gPlayerParty[i], MON_DATA_HP) == 0)
@@ -3120,6 +3121,7 @@ static void Cmd_getexp(void)
 
             calculatedExp = gSpeciesInfo[gBattleMons[gBattlerFainted].species].expYield * gBattleMons[gBattlerFainted].level / 7;
 
+            // BUG: Both paths divide by viaSentIn without checking for surviving participants.
             if (viaExpShare) // at least one mon is getting exp via exp share
             {
                 *exp = calculatedExp / 2 / viaSentIn;
@@ -6679,6 +6681,7 @@ static void Cmd_givepaydaymoney(void)
 {
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && gPaydayMoney)
     {
+        // BUG: The payout includes the Amulet Coin multiplier, but the message does not.
         AddMoney(&gSaveBlock1.money, gPaydayMoney * gBattleStruct->moneyMultiplier);
         PREPARE_HWORD_NUMBER_BUFFER(gBattleTextBuff1, 5, gPaydayMoney);
         BattleScriptPush(gBattlescriptCurrInstr + 1);
