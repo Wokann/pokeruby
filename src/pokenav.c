@@ -393,7 +393,7 @@ bool8 UpdatePokenavPaletteTransition(void)
     {
         gPokenavState->paletteGradientIndex = gPokenavState->paletteGradientDelta + gPokenavState->paletteGradientIndex;
 
-        palettes = gPokenavState->palettesCE52;
+        palettes = gPokenavState->menuPaletteGradient1;
         LoadPalette(&palettes[gPokenavState->paletteGradientIndex], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
         return TRUE;
     }
@@ -406,7 +406,7 @@ void SetPokenavMenuPalette(u8 menuType)
         menuType = POKENAV_MENU_TYPE_CONDITION;
 
     gPokenavState->paletteGradientIndex = menuType * 30;
-    LoadPalette(&gPokenavState->palettesCE52[gPokenavState->paletteGradientIndex], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
+    LoadPalette(&gPokenavState->menuPaletteGradient1[gPokenavState->paletteGradientIndex], BG_PLTT_ID(3) + 1, PLTT_SIZEOF(2));
 }
 
 void InitPokenavPaletteGradient(u8 stage)
@@ -419,15 +419,15 @@ void InitPokenavPaletteGradient(u8 stage)
     {
     case 0:
         for (i = 0; i < 62; i++)
-            gPokenavState->palettesCE52[i] = 0;
+            gPokenavState->menuPaletteGradient1[i] = 0;
         break;
     case 1:
-        gradient = gPokenavState->palettesCE52;
+        gradient = gPokenavState->menuPaletteGradient1;
         colors = gPokenavBgDotsPal;
         BuildPokenavPaletteGradient(&colors[1], &colors[3], 16, 2, gradient);
         break;
     case 2:
-        gradient = gPokenavState->palettesCE8E;
+        gradient = gPokenavState->menuPaletteGradient2;
         colors = gPokenavBgDotsPal;
         BuildPokenavPaletteGradient(&colors[3], &colors[7], 16, 2, gradient);
         break;
@@ -2774,7 +2774,7 @@ void SpriteCB_UpdateTrainerEyesPortraitPosition(struct Sprite *sprite)
 #define sArrowId          data[3]
 #define sUpdateVisibility data[4]
 
-void CreateListArrowSprites(u8 paletteType)
+void CreateListArrowSprites(u8 listMode)
 {
     u16 i;
     u8 spriteId;
@@ -2783,10 +2783,10 @@ void CreateListArrowSprites(u8 paletteType)
 
     memcpy(spriteSheets, gListArrowSpriteSheets, sizeof(gListArrowSpriteSheets));
     spritePalette = gListArrowSpritePalette;
-    switch (paletteType)
+    switch (listMode)
     {
-    case 1:
-    case 2:
+    case POKENAV_LIST_RIBBONS:
+    case POKENAV_LIST_TRAINER_EYES:
         spritePalette.data = gPokenavListArrowsAlt_Pal;
         break;
     }

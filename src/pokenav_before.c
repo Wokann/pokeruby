@@ -2146,7 +2146,7 @@ void OpenConditionSearchResults(void)
 			gPokenavState->callbackStep++;
         break;
     case 11:
-        CreateListArrowSprites(0);
+        CreateListArrowSprites(POKENAV_LIST_CONDITION_SEARCH);
         gPokenavState->callbackStep++;
         break;
     case 12:
@@ -2277,7 +2277,7 @@ void OpenConditionSearchListFromGraph(void)
 			gPokenavState->callbackStep++;
         break;
     case 6:
-        CreateListArrowSprites(0);
+        CreateListArrowSprites(POKENAV_LIST_CONDITION_SEARCH);
         BeginNormalPaletteFade(gPokenavState->palettes, -1, 16, 0, RGB_BLACK);
         SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavState->callbackStep++;
@@ -2661,7 +2661,7 @@ void OpenRibbonsMonList(void)
 			gPokenavState->callbackStep++;
         break;
     case 13:
-        CreateListArrowSprites(0x1);
+        CreateListArrowSprites(POKENAV_LIST_RIBBONS);
         gPokenavState->callbackStep++;
         break;
     case 14:
@@ -2941,7 +2941,7 @@ void OpenRibbonsMonListFromRibbonsSummary(void)
         break;
     case 4:
         PrintHelpBarText(HELPBAR_RIBBONS_MON_LIST);
-        CreateListArrowSprites(0x1);
+        CreateListArrowSprites(POKENAV_LIST_RIBBONS);
         SetVBlankCallback(&VBlankCB_Pokenav);
         gPokenavState->callbackStep++;
         break;
@@ -3020,7 +3020,7 @@ void OpenTrainerEyesList(void)
 			gPokenavState->callbackStep++;
         break;
     case 9:
-        CreateListArrowSprites(0x2);
+        CreateListArrowSprites(POKENAV_LIST_TRAINER_EYES);
         gPokenavState->callbackStep++;
         break;
     case 10:
@@ -3217,6 +3217,7 @@ void TrainerEyes_ReturnToMainMenu(void)
         if (!gPaletteFade.active)
         {
 			DestroyListArrows();
+			// The original code passes 2 here. Any main header ID frees the same sprites.
 			DestroyPokenavLeftHeaderSprites(0x2);
 			StopTrainerEyesRematchIconFlash();
 			gPokenavState->callbackStep++;
