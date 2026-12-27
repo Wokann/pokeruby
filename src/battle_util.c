@@ -37,6 +37,7 @@
 extern const u8 *const gBattlescriptsForBallThrow[];
 extern const u8 *const gBattlescriptsForSafariActions[];
 
+// The throw counter is incremented before lookup and capped at 3, so only rows 1-3 are used.
 static const u8 sPkblToEscapeFactor[][3] = {
     {
         [B_MSG_MON_CURIOUS]    = 0,

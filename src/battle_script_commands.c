@@ -9084,6 +9084,7 @@ static void Cmd_handleballthrow(void)
                     ballMultiplier = 10;
                 break;
             case ITEM_TIMER_BALL:
+                // BUG: At turn counts 246-255, the u8 multiplier wraps to 0-9 before the cap.
                 ballMultiplier = gBattleResults.battleTurnCounter + 10;
                 if (ballMultiplier > 40)
                     ballMultiplier = 40;
@@ -9096,6 +9097,7 @@ static void Cmd_handleballthrow(void)
         }
         else
         {
+            // BUG: The Master Ball indexes this table at -1 before its guaranteed catch is applied.
             ballMultiplier = sBallCatchBonuses[gLastUsedItem - ITEM_ULTRA_BALL];
         }
 
@@ -9105,6 +9107,7 @@ static void Cmd_handleballthrow(void)
 
         if (gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
             odds *= 2;
+        // BUG: Bad poison does not receive the catch bonus for regular poison.
         if (gBattleMons[gBattlerTarget].status1 & (STATUS1_POISON | STATUS1_BURN | STATUS1_PARALYSIS /*| STATUS1_TOXIC_POISON */)) //nice one gf
             odds = (odds * 15) / 10;
 

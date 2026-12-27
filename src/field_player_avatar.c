@@ -1725,6 +1725,7 @@ static bool8 Fishing_WaitForA(struct Task *task)
 // Determine if we're going to play the dot game again
 static bool8 Fishing_CheckMoreDots(struct Task *task)
 {
+    // Fishing_ShowDots increments tRoundsPlayed first, so only column 1 is read.
     const s16 moreDotsChance[][2] =
     {
         [OLD_ROD]   = {0, 0},
