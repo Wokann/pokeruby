@@ -1183,6 +1183,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
     case MON_DATA_NICKNAME:
     {
         s32 i;
+        // BUG: This copies 10 bytes even past EOS. sJapaneseEggNickname is only 4 bytes.
         for (i = 0; i < POKEMON_NAME_LENGTH; i++)
             boxMon->nickname[i] = data[i];
         break;
@@ -2803,6 +2804,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
         if (friendship > 199)
             friendshipLevel++;
 
+        // BUG: In Secret Base battles the league check indexes gTrainers with TRAINER_SECRET_BASE (1024).
         if ((event != FRIENDSHIP_EVENT_WALKING || !(Random() & 1))
          && (event != FRIENDSHIP_EVENT_LEAGUE_BATTLE
           || ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
@@ -2947,6 +2949,8 @@ void RandomlyGivePartyPokerus(struct Pokemon *party)
             }
             while (rnd2 == 0);
 
+            // BUG: A nonzero high nibble with the low three bits clear yields 0x01.
+            // When the day counter expires, CheckPartyHasHadPokerus returns false for this mon.
             if (rnd2 & 0xF0)
                 rnd2 &= 0x7;
 
@@ -3070,6 +3074,8 @@ bool8 TryIncrementMonLevel(struct Pokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
     u8 nextLevel = GetMonData(mon, MON_DATA_LEVEL, 0) + 1;
+    // BUG: At exactly the next level threshold, the Day Care skips move learning
+    // for that level. Excess Exp. can also take nextLevel past MAX_LEVEL.
     if (GetMonData(mon, MON_DATA_EXP, 0) > gExperienceTables[gSpeciesInfo[species].growthRate][nextLevel])
     {
         SetMonData(mon, MON_DATA_LEVEL, &nextLevel);
@@ -3236,6 +3242,7 @@ u16 GetBattleBGM(void)
         return MUS_VS_TRAINER;
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
+        // BUG: TRAINER_SECRET_BASE (1024) indexes past gTrainers.
         switch (gTrainers[gTrainerBattleOpponent_A].trainerClass)
         {
         case TRAINER_CLASS_AQUA_LEADER:

@@ -390,7 +390,7 @@ SECTIONS {
         src/battle_ai_switch_items.o(.rodata);
         src/battle_controller_link_opponent.o(.rodata);
         src/pokemon.o(.rodata);
-        src/pokemon.o(.data); /* gEvolutionTable needs to be non-const to match */
+        src/pokemon.o(.data); /* Declaring gEvolutionTable const changes the code generated for CreateShedinja. */
         src/pokemon_2.o(.rodata);
         . = ALIGN(4);
         src/trig.o(.rodata);
