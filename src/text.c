@@ -134,8 +134,6 @@ static void PrintGlyph_TextMode2(struct Window *, u32);
 static void WriteGlyphTilemap_Font0_Font3(struct Window *, u32);
 static void WriteGlyphTilemap_Font1_Font4(struct Window *, u32);
 static void WriteGlyphTilemap_Font2_Font5(struct Window *, u32);
-static void WriteGlyphTilemap_Font1_Font4(struct Window *, u32);
-static void WriteGlyphTilemap_Font2_Font5(struct Window *, u32);
 static void WriteGlyphTilemap_Font6(struct Window *, u32);
 
 static u8 ExtCtrlCode_Nop(struct Window *);

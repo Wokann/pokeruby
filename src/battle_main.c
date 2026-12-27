@@ -2233,8 +2233,6 @@ void DrawAllDebugBattlePartyFields(void)
         DrawDebugBattlePartyField(i);
 }
 
-extern u8 gDebugBattlePartyEditorMoveSlot;
-
 void DrawAllDebugBattleMoves(void)
 {
     u8 savedMoveSlot = gDebugBattlePartyEditorMoveSlot;
