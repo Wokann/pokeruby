@@ -81,10 +81,10 @@ static void DeactivateShowsWithUnseenSpecies(void);
 static void DeactivateGameCompleteShowsIfNotUnlocked(void);
 static s8 FindInactiveShowInArray(TVShow tvShows[]);
 static bool8 TryMixTVShow(TVShow *dest[TV_SHOWS_COUNT], TVShow *src[TV_SHOWS_COUNT], u8 idx);
-static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx);
+static bool8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx);
 static void SmartShopper_BufferPurchaseTotal(u8 varIdx, struct TVShowSmartShopper *show);
-static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx);
-static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx);
+static bool8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx);
+static bool8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx);
 static void DeactivateShow(u8 showIdx);
 static void DeactivateShowIfNotSeenSpecies(u16 species, u8 showIdx);
 static void SetMixedPokeNews(PokeNews player1[POKE_NEWS_COUNT], PokeNews player2[POKE_NEWS_COUNT], PokeNews player3[POKE_NEWS_COUNT], PokeNews player4[POKE_NEWS_COUNT]);
@@ -1384,16 +1384,19 @@ static void UpdatePokeNewsCountdown(u16 days)
 
     for (i = 0; i < POKE_NEWS_COUNT; i++)
     {
-        if (gSaveBlock1.pokeNews[i].kind)
+        if (gSaveBlock1.pokeNews[i].kind != POKENEWS_NONE)
         {
             if (gSaveBlock1.pokeNews[i].dayCountdown < days)
             {
+                // News event has elapsed, clear it from list
                 ClearPokeNewsBySlot(i);
             }
             else
             {
-                if (!gSaveBlock1.pokeNews[i].state && FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
+                // Progress countdown to news event
+                if (gSaveBlock1.pokeNews[i].state == POKENEWS_STATE_INACTIVE && FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
                     gSaveBlock1.pokeNews[i].state = POKENEWS_STATE_UPCOMING;
+
                 gSaveBlock1.pokeNews[i].dayCountdown -= days;
             }
         }
@@ -2158,7 +2161,7 @@ static void SetMixedTVShows(TVShow player1[TV_SHOWS_COUNT], TVShow player2[TV_SH
 
 static bool8 TryMixTVShow(TVShow *dest[TV_SHOWS_COUNT], TVShow *src[TV_SHOWS_COUNT], u8 idx)
 {
-    u8 success;
+    bool8 success;
     u8 type;
     TVShow *tv1;
     TVShow *tv2;
@@ -2190,7 +2193,7 @@ static bool8 TryMixTVShow(TVShow *dest[TV_SHOWS_COUNT], TVShow *src[TV_SHOWS_COU
     }
 }
 
-static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx)
+static bool8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx)
 {
     u32 linkTrainerId = GetLinkPlayerTrainerId(idx);
 
@@ -2207,7 +2210,7 @@ static u8 TryMixNormalTVShow(TVShow *dest, TVShow *src, u8 idx)
     return TRUE;
 }
 
-static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx)
+static bool8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx)
 {
     u32 linkTrainerId = GetLinkPlayerTrainerId(idx);
 
@@ -2228,7 +2231,7 @@ static u8 TryMixRecordMixTVShow(TVShow *dest, TVShow *src, u8 idx)
     return TRUE;
 }
 
-static u8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx)
+static bool8 TryMixOutbreakTVShow(TVShow *dest, TVShow *src, u8 idx)
 {
     u32 linkTrainerId = GetLinkPlayerTrainerId(idx);
 
@@ -2467,6 +2470,7 @@ static bool8 TryMixPokeNewsShow(PokeNews *dest, PokeNews *src, s8 slot)
     return TRUE;
 }
 
+// Record mixing checks whether the slot is occupied, regardless of the news state.
 static s8 GetPokeNewsSlotIfActive(PokeNews *pokeNews, u8 idx)
 {
     if (pokeNews[idx].kind == POKENEWS_NONE)
