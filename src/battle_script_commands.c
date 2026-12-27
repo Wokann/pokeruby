@@ -1002,9 +1002,9 @@ static void Cmd_accuracycheck(void)
         if (gBattleMons[gBattlerAttacker].ability == ABILITY_COMPOUND_EYES)
             calc = (calc * 130) / 100; // 1.3 compound eyes boost
         if (WEATHER_HAS_EFFECT && gBattleMons[gBattlerTarget].ability == ABILITY_SAND_VEIL && gBattleWeather & B_WEATHER_SANDSTORM)
-            calc = (calc * 80) / 100; // 1.2 sand veil loss;
+            calc = (calc * 80) / 100; // Sand Veil reduces accuracy by 20%.
         if (gBattleMons[gBattlerAttacker].ability == ABILITY_HUSTLE && IS_TYPE_PHYSICAL(type))
-            calc = (calc * 80) / 100; // 1.2 hustle loss;
+            calc = (calc * 80) / 100; // Hustle reduces accuracy by 20%.
 
         if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
         {
@@ -4049,7 +4049,7 @@ static void Cmd_moveend(void)
                 effect = TRUE;
             gBattleStruct->moveendState++;
             break;
-        case MOVEEND_ON_DAMAGE_ABILITIES: // Such as abilities activating on contact(Poison Spore, Rough Skin, etc.).
+        case MOVEEND_ON_DAMAGE_ABILITIES: // Such as abilities activating on contact (Effect Spore, Rough Skin, etc.).
             if (AbilityBattleEffects(ABILITYEFFECT_ON_DAMAGE, gBattlerTarget, 0, 0, 0))
                 effect = TRUE;
             gBattleStruct->moveendState++;
@@ -5860,6 +5860,8 @@ static void Cmd_setprotectlike(void)
     if (gCurrentTurnActionNumber == (gBattlersCount - 1))
         notLastTurn = FALSE;
 
+    // BUG: Even the first attempt fails on a roll of 0xFFFF. After four consecutive
+    // successes, the next attempt indexes past the four-entry table.
     if (sProtectSuccessRates[gDisableStructs[gBattlerAttacker].protectUses] > Random() && notLastTurn)
     {
         if (gBattleMoves[gCurrentMove].effect == EFFECT_PROTECT)
@@ -7330,6 +7332,7 @@ static void Cmd_settypetorandomresistance(void)
         // Try up to 1000 times
         for (rands = 0; rands < 1000; rands++)
         {
+            // BUG: The comparison allows index 112, one past the end of the table.
             while (((i = (Random() & 0x7F)) > sizeof(gTypeEffectiveness) / 3));
 
             i *= 3;
@@ -7356,6 +7359,7 @@ static void Cmd_settypetorandomresistance(void)
             case TYPE_FORESIGHT:
                 break;
             default:
+                // BUG: The type check below still uses the last random index i instead of j.
                 if (TYPE_EFFECT_ATK_TYPE(j) == gLastHitByType[gBattlerAttacker]
                     && TYPE_EFFECT_MULTIPLIER(j) <= TYPE_MUL_NOT_EFFECTIVE
                     && !IS_BATTLER_OF_TYPE(gBattlerAttacker, TYPE_EFFECT_DEF_TYPE(i)))

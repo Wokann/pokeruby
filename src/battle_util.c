@@ -2793,8 +2793,8 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
     int i = 0;
     u8 effect = ITEM_NO_EFFECT;
     u8 changedPP = 0;
-    u8 battlerHoldEffect, atkHoldEffect, defHoldEffect;
-    u8 battlerHoldEffectParam, atkHoldEffectParam, defHoldEffectParam;
+    u8 battlerHoldEffect, atkHoldEffect, UNUSED defHoldEffect;
+    u8 battlerHoldEffectParam, atkHoldEffectParam, UNUSED defHoldEffectParam;
     u16 atkItem, defItem;
 
     gLastUsedItem = gBattleMons[battler].item;
@@ -2840,6 +2840,7 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
         switch (battlerHoldEffect)
         {
         case HOLD_EFFECT_DOUBLE_PRIZE:
+            // The Amulet Coin applies regardless of which side holds it.
             gBattleStruct->moneyMultiplier = 2;
             break;
         case HOLD_EFFECT_RESTORE_STATS:
@@ -3308,6 +3309,7 @@ u8 ItemBattleEffects(u8 caseID, u8 battler, bool8 moveTurn)
         {
             switch (atkHoldEffect)
             {
+            // BUG: The King's Rock chance uses battler 0's item parameter, not necessarily the attacker's.
             case HOLD_EFFECT_FLINCH:
                 if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
                     && TARGET_TURN_DAMAGED
