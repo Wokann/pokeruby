@@ -189,7 +189,7 @@ static EWRAM_DATA u8 sBlenderDebugRngBit = 0;
 // iwram common
 COMMON_DATA u16 gBlenderDebugRngFirstSample = 0;
 COMMON_DATA u8 gInGameOpponentsNo = 0;
-COMMON_DATA u16 gUnknown_03004840[10] = {0};
+COMMON_DATA u16 gBlenderDebugRngClearBuffer[10] = {0};
 COMMON_DATA struct BerryBlender *gBerryBlender = NULL;
 
 // iwram bss
@@ -3518,7 +3518,7 @@ static void UpdateBerryBlenderDebugRngTest(void)
     {
         u16 j;
         for (j = 0; j < 10; j++)
-            gUnknown_03004840[j] = 0;
+            gBlenderDebugRngClearBuffer[j] = 0;
         gBlenderDebugRngFirstSample = Random();
         sBlenderDebugRngRunLength = 0;
         sBlenderDebugRngTestState = 2;

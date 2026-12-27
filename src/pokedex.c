@@ -300,7 +300,7 @@ static void EraseAndPrintSearchTextBox(const u8 *str);
 // const rom data
 const u16 gPokedexSearchResults_Pal[] = INCGFX_U16("graphics/pokedex/search_results_bg.pal", ".gbapal");
 const u16 gPokedexBgNational_Pal[] = INCGFX_U16("graphics/pokedex/bg_national.pal", ".gbapal");
-const u8 gEmptySpacce_839F7FC[0xA4] = {0};
+const u8 gPokedexMenuZeroBytes[0xA4] = {0};
 const u8 gPokedexCryScreen_Tilemap[] = INCGFX_U8("graphics/pokedex/cry_screen.bin", ".lz");
 const u8 gPokedexSizeScreen_Tilemap[] = INCGFX_U8("graphics/pokedex/size_screen.bin", ".lz");
 #if ENGLISH
@@ -675,7 +675,7 @@ static const struct SpritePalette sInterfaceSpritePalette[] =
 // By scroll speed. Last element of each unused
 static const u8 sScrollMonIncrements[] = {2, 4, 8, 16, 32};
 static const u8 sScrollTimers[] = {16, 8, 4, 2, 1};
-const u8 gEmptySpacce_83A05F6[] = {0, 0};  // Padding, maybe?
+const u8 gPokedexTextZeroBytes[] = {0, 0};  // Padding, maybe?
 
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 

@@ -700,7 +700,7 @@ static const struct SpriteTemplate sSpriteTemplate_JudgeSpeechBubble =
 #include "data/contest_text_tables.h"
 
 UNUSED
-const u8 ALIGNED(2) _unk_83CC3BE[] = __("ピラ");
+const u8 ALIGNED(2) gText_ContestPira[] = __("ピラ");
 const u8 gText_ContestComboMoveColor[] = _("{COLOR GREEN}{SHADOW RED}");
 const u8 gText_ContestRepeatedMoveColor[] = _("{COLOR LIGHT_GRAY}");
 
@@ -4764,7 +4764,7 @@ void Task_UnusedBrokenBlend(u8 taskId)
     }
 }
 
-void unref_sub_80B0994(u8 a)
+void SetUnusedContestFlag(u8 a)
 {
     if (a != 0)
         eContest.unused3 = TRUE;
