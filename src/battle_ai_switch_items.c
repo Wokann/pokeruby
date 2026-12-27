@@ -188,6 +188,7 @@ static bool8 ShouldSwitchIfNaturalCure(void)
         BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
         return TRUE;
     }
+    // BUG: A failed random check can let MOVE_UNAVAILABLE index gBattleMoves.
     else if (gBattleMoves[gLastLandedMoves[gActiveBattler]].power == 0
           && Random() & 1)
     {
@@ -538,7 +539,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
         else
             battlerIn2 = GetBattlerAtPosition(BATTLE_PARTNER(GetBattlerPosition(gActiveBattler)));
 
-        // UB: It considers the opponent only player's side even though it can battle alongside player;
+        // Pick a battler on the player's side.
         opposingBattler = Random() & BIT_FLANK;
         if (gAbsentBattlerFlags & gBitTable[opposingBattler])
             opposingBattler ^= BIT_FLANK;
@@ -556,7 +557,8 @@ u8 GetMostSuitableMonToSwitchInto(void)
     {
         bestDmg = TYPE_MUL_NO_EFFECT;
         bestMonId = PARTY_SIZE;
-        // find the mon which type is the most suitable offensively
+        // Rank candidates by the highest incoming type multiplier, applying both
+        // opposing types even when they are the same.
         for (i = 0; i < PARTY_SIZE; i++)
         {
             u16 species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES);
@@ -585,7 +587,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
             }
         }
 
-        // ok, we know the mon has the right typing but does it have at least one super effective move?
+        // Check whether this candidate has a super effective move.
         if (bestMonId != PARTY_SIZE)
         {
             for (i = 0; i < MAX_MON_MOVES; i++)
@@ -596,7 +598,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
             }
 
             if (i != MAX_MON_MOVES)
-                return bestMonId; // has both the typing and at least one super effective move
+                return bestMonId;
 
             invalidMons |= gBitTable[bestMonId]; // sorry buddy, we want something better
         }
@@ -614,7 +616,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
     bestDmg = 0;
     bestMonId = PARTY_SIZE;
 
-    // if we couldn't find the best mon in terms of typing, find the one that deals most damage
+    // Fall back to comparing damage.
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if ((u16)(GetMonData(&gEnemyParty[i], MON_DATA_SPECIES)) == SPECIES_NONE)
@@ -636,6 +638,8 @@ u8 GetMostSuitableMonToSwitchInto(void)
             gBattleMoveDamage = 0;
             if (move != MOVE_NONE && gBattleMoves[move].power != 1)
             {
+                // BUG: Base damage uses the active battler and gCurrentMove.
+                // Only TypeCalc receives the candidate's move.
                 AI_CalcDmg(gActiveBattler, opposingBattler);
                 TypeCalc(move, gActiveBattler, opposingBattler);
             }

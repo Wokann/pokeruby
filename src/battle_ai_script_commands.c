@@ -347,6 +347,7 @@ void BattleAI_SetupAIData(void)
         AI_THINKING_STRUCT->aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_TRY_TO_FAINT;
 #endif
     else // otherwise, just set aiFlags to whatever flags the trainer has set in their data.
+       // BUG: In English retail builds, TRAINER_SECRET_BASE (1024) indexes past gTrainers.
        AI_THINKING_STRUCT->aiFlags = gTrainers[gTrainerBattleOpponent_A].aiFlags;
 #if DEBUG
     if (gDebugBattleFlags & BATTLE_DEBUG_OVERRIDE_AI_FLAGS)
@@ -472,6 +473,8 @@ void ClearBattlerMoveHistory(u8 battler)
         BATTLE_HISTORY->usedMoves[battler / 2][i] = MOVE_NONE;
 }
 
+// Unlike move history, ability and item effect history use the side as the index,
+// so both player battlers share a single entry for each in double battles.
 void RecordAbilityBattle(u8 battler, u8 abilityId)
 {
     if (GetBattlerSide(battler) == B_SIDE_PLAYER)
