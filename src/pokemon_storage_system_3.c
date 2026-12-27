@@ -94,8 +94,8 @@ static s16 GetBoxTitleBaseX(u8 width);
 
 // Wallpaper
 static void LoadWallpaperGfx(u8 boxId, s8 direction);
-static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, u8 offset);
-static void ClearLowestWallpaperTiles(u16 *buffer);
+static void DrawWallpaper(u16 *buffer, const u16 *tilemap, s8 direction, u8 offset);
+static void TrimOldWallpaper(u16 *buffer);
 
 // General box
 static s8 DetermineBoxScrollDirection(u8 boxId);
@@ -1072,12 +1072,12 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
     if (direction)
     {
         gPokemonStorageSystemPtr->wallpaperOffset = (gPokemonStorageSystemPtr->wallpaperOffset == 0);
-        ClearLowestWallpaperTiles(BG_SCREEN_ADDR(26));
+        TrimOldWallpaper(BG_SCREEN_ADDR(26));
     }
     wallpaper = sWallpapers +gPokemonStorage.boxWallpapers[boxId];
     LoadPalette(wallpaper->palettes, gPokemonStorageSystemPtr->wallpaperOffset * BG_PLTT_ID(3) + BG_PLTT_ID(4), 3 * PLTT_SIZE_4BPP);
     LZ77UnCompWram(wallpaper->tilemap, gPokemonStorageSystemPtr->wallpaperTilemap);
-    CopyWallpaperTilemap(BG_SCREEN_ADDR(26), gPokemonStorageSystemPtr->wallpaperTilemap, direction, gPokemonStorageSystemPtr->wallpaperOffset);
+    DrawWallpaper(BG_SCREEN_ADDR(26), gPokemonStorageSystemPtr->wallpaperTilemap, direction, gPokemonStorageSystemPtr->wallpaperOffset);
     LZ77UnCompVram(wallpaper->tiles, BG_CHAR_ADDR(2) + (gPokemonStorageSystemPtr->wallpaperOffset << 13));
 }
 
@@ -1092,7 +1092,7 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
 
     Also depends on stored BG2 X variable in PSS.
 */
-static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, u8 offset)
+static void DrawWallpaper(u16 *buffer, const u16 *tilemap, s8 direction, u8 offset)
 {
     u16 *dest; // For either all of the wallpaper tilemap, or the first half of it.
     u16 *dest2; // The second half of wallpaper tilemap; used in case of two halves.
@@ -1196,7 +1196,7 @@ static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, 
             }
             // Needs to be one statement, or else it won't match.
             // fillX = ++fillX & 0x3F; matches, but to have consistency
-            // with ClearLowestWallpaperTiles, which requires var + 1
+            // with TrimOldWallpaper, which requires var + 1
             // instead for a similar operation, we'll use that.
             fillX = (fillX + 1) & 0x3F;
 
@@ -1214,7 +1214,7 @@ static void CopyWallpaperTilemap(u16 *buffer, const u16 *tilemap, s8 direction, 
 
     - buffer : Wallpaper buffer.
 */
-static void ClearLowestWallpaperTiles(u16 *buffer)
+static void TrimOldWallpaper(u16 *buffer)
 {
     u16 x;
     s16 rectX = ((gPokemonStorageSystemPtr->bg2_X / TILE_WIDTH) + 30) & 0x3F;

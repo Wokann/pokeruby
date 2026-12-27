@@ -641,7 +641,7 @@ static void CB2_HandleStartBattle(void)
     }
 }
 
-void PrepareOwnMultiPartnerBuffer(void)
+void SetMultiPartnerMenuParty(void)
 {
     s32 i;
 
@@ -700,7 +700,7 @@ static void CB2_PreInitMultiBattle(void)
 #endif
             if (IsLinkTaskFinished())
             {
-                PrepareOwnMultiPartnerBuffer();
+                SetMultiPartnerMenuParty();
                 SendBlock(BitmaskAllOtherLinkPlayers(), eMultiTxBuffer.multiBattleMons, MULTI_PARTY_SIZE * sizeof(struct MultiPartnerMenuPokemon));
                 gBattleCommunication[MULTIUSE_STATE]++;
             }

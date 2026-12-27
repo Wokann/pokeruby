@@ -11,7 +11,7 @@ static EWRAM_DATA struct Window sFieldMessageBoxWindow = {0};
 static u8 sFieldMessageBoxMode;
 
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str);
-static void PrintFieldMessageFromStringVar4(void);
+static void StartDrawFieldMessage(void);
 
 void InitFieldMessageBox(void)
 {
@@ -99,7 +99,7 @@ bool8 ShowFieldMessageFromBuffer(void)
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
-    PrintFieldMessageFromStringVar4();
+    StartDrawFieldMessage();
     return TRUE;
 }
 
@@ -110,7 +110,7 @@ static void ExpandStringAndStartDrawFieldMessage(const u8 *str)
     CreateTask_DrawFieldMessage();
 }
 
-static void PrintFieldMessageFromStringVar4(void)
+static void StartDrawFieldMessage(void)
 {
     Text_StartPrinter(&sFieldMessageBoxWindow, gStringVar4, gMenuTextTileOffset, 2, 15);
     CreateTask_DrawFieldMessage();

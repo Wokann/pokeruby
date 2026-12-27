@@ -251,7 +251,7 @@ static u8 GetNumLevelsGainedFromSteps(struct DayCare *daycare, u8 slot)
     return levelAfter - levelBefore;
 }
 
-static u8 GetNumLevelsGainedForDaycareSlot(struct DayCare *daycare, u8 slot)
+static u8 GetNumLevelsGainedForDaycareMon(struct DayCare *daycare, u8 slot)
 {
     u8 numLevelsGained = GetNumLevelsGainedFromSteps(daycare, slot);
     GetBoxMonNickname(&daycare->mons[slot], gStringVar1);
@@ -284,7 +284,7 @@ void Debug_AddDaycareSteps(u16 numSteps)
 u8 GetNumLevelsGainedFromDaycare(void)
 {
     if (GetBoxMonData(&gSaveBlock1.daycare.mons[gSpecialVar_0x8004], MON_DATA_SPECIES) != SPECIES_NONE)
-        return GetNumLevelsGainedForDaycareSlot(&gSaveBlock1.daycare, gSpecialVar_0x8004);
+        return GetNumLevelsGainedForDaycareMon(&gSaveBlock1.daycare, gSpecialVar_0x8004);
 
     return 0;
 }

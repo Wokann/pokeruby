@@ -100,7 +100,7 @@ static void NewGameBirchSpeech_ShowGenderMenu(u8 left, u8 top);
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
 static void CreateNameMenu(u8 left, u8 top);
 static s8 NameMenuProcessInput(void);
-static void SetPresetPlayerName(u8 nameId);
+static void NewGameBirchSpeech_SetDefaultPlayerName(u8 nameId);
 
 // .rodata
 
@@ -1087,7 +1087,7 @@ static void Task_NewGameBirchSpeech_ProcessNameMenu(u8 taskId)
             Menu_DestroyCursor();
             PlaySE(SE_SELECT);
             Menu_EraseWindowRect(2, 1, 22, 12);
-            SetPresetPlayerName(selection);
+            NewGameBirchSpeech_SetDefaultPlayerName(selection);
             gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
             break;
         case 0:     //NEW NAME
@@ -1109,7 +1109,7 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        SetPresetPlayerName(1);
+        NewGameBirchSpeech_SetDefaultPlayerName(1);
         DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2.playerName, gSaveBlock2.playerGender, 0, 0, CB2_NewGameBirchSpeech_ReturnFromNamingScreen);
     }
 }
@@ -1675,7 +1675,7 @@ static s8 NameMenuProcessInput(void)
     return Menu_ProcessInput();
 }
 
-static void SetPresetPlayerName(u8 nameId)
+static void NewGameBirchSpeech_SetDefaultPlayerName(u8 nameId)
 {
     u8 i;
     const u8 *name;
