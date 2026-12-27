@@ -152,6 +152,10 @@ enum {
 #define GFXTAG_UI       5525
 #define PALTAG_UI       5526
 
+#define MAX_RELEARNER_MOVES max(MAX_LEVEL_UP_MOVES, 25)
+#define MOVE_TUTOR_MOVE_NAME_SIZE 25
+#define MOVE_TUTOR_LIST_ROWS 3
+
 struct MoveTutorMenu
 {
     u8 state;
@@ -166,10 +170,8 @@ struct MoveTutorMenu
     u8 previousCursorPos;
     bool8 redrawCursor;
     bool8 redrawMoveSelectionWindow;
-    u16 movesToLearn[MAX_LEVEL_UP_MOVES];
-    u8 filler48[10];
-    u8 moveNames[6][25];
-    u8 fillerE8[475];
+    u16 movesToLearn[MAX_RELEARNER_MOVES];
+    u8 moveNames[MAX_RELEARNER_MOVES][MOVE_TUTOR_MOVE_NAME_SIZE];
     bool8 redrawMoveInfoWindow;
     bool8 showContestInfo;
     u8 partyMonIndex;
@@ -1033,11 +1035,11 @@ static void HandleMoveTutorMenuInput(void)
             PlaySE(SE_SELECT);
             sMoveRelearnerStruct->menuSelection++;
             sMoveRelearnerStruct->redrawMoveInfoWindow = TRUE;
-            if (sMoveRelearnerStruct->cursorPos != 2)
+            if (sMoveRelearnerStruct->cursorPos != MOVE_TUTOR_LIST_ROWS - 1)
             {
                 MoveCursorPos(1);
             }
-            else if (sMoveRelearnerStruct->curMenuChoice != sMoveRelearnerStruct->numMenuChoices - 3)
+            else if (sMoveRelearnerStruct->curMenuChoice != sMoveRelearnerStruct->numMenuChoices - MOVE_TUTOR_LIST_ROWS)
             {
                 sMoveRelearnerStruct->curMenuChoice++;
                 sMoveRelearnerStruct->redrawMoveSelectionWindow++;
@@ -1068,13 +1070,13 @@ static void HandleMoveTutorMenuInput(void)
         StringExpandPlaceholders(gStringVar4, gText_MoveRelearnerGiveUp);
         MenuPrintMessage(gStringVar4, 3, 15);
     }
-    if (sMoveRelearnerStruct->numMenuChoices > 3)
+    if (sMoveRelearnerStruct->numMenuChoices > MOVE_TUTOR_LIST_ROWS)
     {
         gSprites[2].invisible = FALSE;
         gSprites[3].invisible = FALSE;
         if (sMoveRelearnerStruct->curMenuChoice == 0)
             gSprites[2].invisible = TRUE;
-        else if (sMoveRelearnerStruct->curMenuChoice == sMoveRelearnerStruct->numMenuChoices - 3)
+        else if (sMoveRelearnerStruct->curMenuChoice == sMoveRelearnerStruct->numMenuChoices - MOVE_TUTOR_LIST_ROWS)
             gSprites[3].invisible = TRUE;
     }
 }
@@ -1085,7 +1087,7 @@ static void DrawMoveSelectionWindow(void)
     u8 *str = gTileBuffer;
     s32 i;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < MOVE_TUTOR_LIST_ROWS; i++)
     {
         if (menuChoice >= sMoveRelearnerStruct->numMenuChoices)
         {
