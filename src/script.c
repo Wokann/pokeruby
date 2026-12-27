@@ -39,7 +39,7 @@ bool8 ArePlayerFieldControlsLocked(void)
 // The ScriptContext_* functions work with the primary script context,
 // which yields control back to native code should the script make a wait call.
 
-// Re-initializes the global script context to zero.
+// Re-initializes the global script context without resetting comparisonResult.
 void ScriptContext_Init(void)
 {
     InitScriptContext(&sGlobalScriptContext, gScriptCmdTable, gScriptCmdTableEnd);
