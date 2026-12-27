@@ -1667,7 +1667,8 @@ static void Task_HandleOpponent1(u8 taskId)
                         gRecvCmds[BLENDER_COMM_SCORE][1] = LINKCMD_BLENDER_SCORE_BEST;
                     else
                         gRecvCmds[BLENDER_COMM_SCORE][1] = LINKCMD_BLENDER_SCORE_GOOD;
-                    gRecvCmds[BLENDER_COMM_SCORE][1] = LINKCMD_BLENDER_SCORE_GOOD; // ???
+                    // BUG: This overwrites BEST with GOOD for opponent 1 at low speed.
+                    gRecvCmds[BLENDER_COMM_SCORE][1] = LINKCMD_BLENDER_SCORE_GOOD;
                 }
                 else if (gBerryBlender->speed < 1500)
                 {
@@ -1890,7 +1891,7 @@ static void UpdateOpponentScores(void)
             {
                 CreateScoreSymbolSprite(LINKCMD_BLENDER_SCORE_MISS, arrowId);
                 UpdateSpeedFromHit(LINKCMD_BLENDER_SCORE_MISS);
-                // looks like a bug
+                // BUG: This checks an 8-bit window field, which can never exceed MAX_PROGRESS_BAR (1000).
                 if (gBerryBlender->menuWindow.clipLeftAtLineStart > MAX_PROGRESS_BAR)
                     gBerryBlender->progressBarValue = MAX_PROGRESS_BAR;
                 if (gBerryBlender->scores[i][SCORE_MISS] < 999)
@@ -2284,10 +2285,9 @@ static void ShowBlenderContinueMenu(void)
 static void CB2_EndBlenderGame(void)
 {
     u8 i;
-    u8 multiplayerID; // unused
 
     UpdateBlenderCenter();
-    multiplayerID = GetMultiplayerId();
+    GetMultiplayerId(); // unused return value
     switch (gBerryBlender->gameEndState)
     {
     case 1:
@@ -2314,7 +2314,7 @@ static void CB2_EndBlenderGame(void)
         UpdateHitPitch();
         break;
     case 3:
-        if (/*multiplayerID != 0*/ GetMultiplayerId() != 0)
+        if (GetMultiplayerId() != 0)
             gBerryBlender->gameEndState++;
         else if (IsLinkTaskFinished())
         {
@@ -2873,6 +2873,7 @@ void Task_WaitForBlenderLinkPlayers(u8 taskID)
             }
             if (JOY_NEW(A_BUTTON))
             {
+                // In slot 0, this command starts sending key input instead of reporting a full Pokéblock Case.
                 SendBerryBlenderNoSpaceForPokeblocks();
                 DestroyTask(taskID);
             }
@@ -3115,7 +3116,7 @@ static bool8 PrintBlendingResults(void)
     struct Pokeblock pokeblock;
     u8 flavors[FLAVOR_COUNT + 1];
     u8 text[2][10];
-    u16 berryIds[BLENDER_MAX_PLAYERS]; // unused
+    u16 UNUSED berryIds[BLENDER_MAX_PLAYERS];
 
     switch (gBerryBlender->mainState)
     {
