@@ -733,6 +733,8 @@ static void SetBattlersXOffsetForShake(struct Task *task)
 void AnimTask_IsPowerOver99(u8 taskId)
 {
     // BUG: Magnitude writes and tests index 15, outside the 8 animation arguments.
+    // This aliases gAnimSpriteIndexArray[7], so Cmd_end tries to free the tiles
+    // and palette for ANIM_TAG_BONE or ANIM_TAG_SPARK.
     gBattleAnimArgs[15] = gAnimMovePower > 99;
     DestroyAnimVisualTask(taskId);
 }
