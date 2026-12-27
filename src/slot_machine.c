@@ -183,6 +183,9 @@ enum {
     SLOTTASK_WAIT_MSG_NO_MORE_COINS,
     SLOTTASK_END,
     SLOTTASK_FREE,
+#if DEBUG
+    SLOTTASK_WAIT_DEBUG_MENU,
+#endif
 };
 enum
 {
@@ -692,7 +695,7 @@ static bool8 (*const sSlotTasks[])(struct Task *task) =
     [SLOTTASK_END]                    = SlotTask_EndGame,
     [SLOTTASK_FREE]                   = SlotTask_ReturnToPreviousCallback,
 #if DEBUG
-    SlotTask_WaitDebugMenu,
+    [SLOTTASK_WAIT_DEBUG_MENU]        = SlotTask_WaitDebugMenu,
 #endif
 };
 
@@ -1169,7 +1172,7 @@ static bool8 SlotTask_HandleBetInput(struct Task *task)
     if (sDebugSlotEnabled != 0 && JOY_NEW(START_BUTTON))
     {
         DebugSlot_OpenMenu();
-        sSlotMachine->state = 29;
+        sSlotMachine->state = SLOTTASK_WAIT_DEBUG_MENU;
         return 0;
     }
 #endif
