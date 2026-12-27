@@ -1664,6 +1664,7 @@ static void DeterminePokemonToShow(void)
     else
     {
         // Check to see if our starter has already appeared in this list, break if it has
+        // BUG: If the starter was not selected, monToShow[NUM_MON_SLIDES] is read before the bounds check.
         for (dexNum = 0; creditsData->monToShow[dexNum] != starter && dexNum < NUM_MON_SLIDES; dexNum++);
 
         // If it has, swap it with the last Pokémon, to ensure our starter is the last image
