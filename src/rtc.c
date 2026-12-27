@@ -121,6 +121,7 @@ void RtcInit(void)
         return;
     }
 
+    // RtcCheckInfo overwrites this warning below.
     if (sProbeResult & 0xF0)
         sErrorStatus = RTC_INIT_WARNING;
     else
@@ -191,6 +192,7 @@ u16 RtcCheckInfo(struct SiiRtcInfo *rtc)
     if (value == 0xFF)
         errorFlags |= RTC_ERR_INVALID_DAY;
 
+    // BUG: An invalid month still indexes sNumDaysInMonths, and day 0 is accepted.
     if (month == MONTH_FEB)
     {
         if (value > IsLeapYear(year) + sNumDaysInMonths[month - 1])
@@ -202,6 +204,7 @@ u16 RtcCheckInfo(struct SiiRtcInfo *rtc)
             errorFlags |= RTC_ERR_INVALID_DAY;
     }
 
+    // BUG: The strict comparisons below allow hour 24, minute 60 and second 60.
     value = ConvertBcdToBinary(rtc->hour);
 
     if (value > HOURS_PER_DAY)
