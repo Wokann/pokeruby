@@ -878,9 +878,9 @@ static void InterviewAfter_BravoTrainerBattleTowerProfile(void)
     bravoTrainerTower->kind = TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE;
     bravoTrainerTower->active = TRUE;
     StringCopy(bravoTrainerTower->playerName, gSaveBlock2.playerName);
-    StringCopy(bravoTrainerTower->opponentName, gSaveBlock2.battleTower.defeatedByTrainerName);
-    bravoTrainerTower->species = gSaveBlock2.battleTower.firstMonSpecies;
-    bravoTrainerTower->defeatedSpecies = gSaveBlock2.battleTower.defeatedBySpecies;
+    StringCopy(bravoTrainerTower->opponentName, gSaveBlock2.battleTower.opponentName);
+    bravoTrainerTower->species = gSaveBlock2.battleTower.playerSpecies;
+    bravoTrainerTower->defeatedSpecies = gSaveBlock2.battleTower.opponentSpecies;
     bravoTrainerTower->numFights = GetCurrentBattleTowerWinStreak(gSaveBlock2.battleTower.lastStreakLevelType);
     bravoTrainerTower->wonTheChallenge = gSaveBlock2.battleTower.battleOutcome;
     if (gSaveBlock2.battleTower.lastStreakLevelType == BATTLE_TOWER_LVL_50)

@@ -295,10 +295,11 @@ struct BattleTowerData
 {
     /*0x0000, 0x00A8*/ struct RSBattleTowerRecord playerRecord;
     /*0x00A4, 0x014C*/ struct RSBattleTowerRecord records[BATTLE_TOWER_RECORD_COUNT]; // from record mixing
-    /*0x03D8, 0x0480*/ u16 firstMonSpecies; // species of the first pokemon in the player's battle tower party
-    /*0x03DA, 0x0482*/ u16 defeatedBySpecies; // species of the pokemon that defated the player
-    /*0x03DC, 0x0484*/ u8 defeatedByTrainerName[PLAYER_NAME_LENGTH + 1];
-    /*0x03E4, 0x048C*/ u8 firstMonNickname[POKEMON_NAME_LENGTH]; // nickname of the first pokemon in the player's battle tower party
+    // Interview data from the active battlers when progress is saved.
+    /*0x03D8, 0x0480*/ u16 playerSpecies;
+    /*0x03DA, 0x0482*/ u16 opponentSpecies;
+    /*0x03DC, 0x0484*/ u8 opponentName[PLAYER_NAME_LENGTH + 1];
+    /*0x03E4, 0x048C*/ u8 playerMonNickname[POKEMON_NAME_LENGTH];
     /*0x03F0, 0x0498*/ struct BattleTowerEReaderTrainer ereaderTrainer;
     /*0x04AC, 0x0554*/ u8 battleTowerLevelType:1; // 0 = level 50; 1 = level 100
     /*0x04AC, 0x0554*/ u8 skipProgressSave:1;
@@ -307,8 +308,8 @@ struct BattleTowerData
     /*0x04B0, 0x0558*/ u16 curChallengeBattleNum[BATTLE_TOWER_LVL_MODE_COUNT]; // 1-based index of battle in the current challenge. (challenges consist of 7 battles)
     /*0x04B4, 0x055C*/ u16 curStreakChallengesNum[BATTLE_TOWER_LVL_MODE_COUNT]; // 1-based index of the current challenge in the current streak.
     /*0x04B8, 0x0560*/ u16 recordWinStreaks[BATTLE_TOWER_LVL_MODE_COUNT];
-    /*0x04BC, 0x0564*/ u8 battleTowerTrainerId; // index for gBattleTowerTrainers table
-    /*0x04BD, 0x0565*/ u8 selectedPartyMons[BATTLE_TOWER_PARTY_SIZE]; // indices of the 3 selected player party mons.
+    /*0x04BC, 0x0564*/ u8 battleTowerTrainerId; // Regular trainer, record-mixing partner, or e-Reader trainer ID.
+    /*0x04BD, 0x0565*/ u8 selectedPartyMons[BATTLE_TOWER_PARTY_SIZE]; // One-based party positions.
     /*0x04C0, 0x0568*/ u16 prizeItem;
     /*0x04C2, 0x056A*/ u8 battledTrainerIds[BATTLE_TOWER_STAGES_PER_CHALLENGE - 1];
     /*0x04C8, 0x0570*/ u16 totalBattleTowerWins;

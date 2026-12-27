@@ -1138,7 +1138,7 @@ void SetBattleTowerProperty(void)
     case BATTLE_TOWER_FUNC_RECORD_WIN:
         if (gSaveBlock2.battleTower.battleTowerTrainerId == TRAINER_EREADER)
             ClearEReaderTrainer(&gSaveBlock2.battleTower.ereaderTrainer);
-        if (gSaveBlock2.battleTower.totalBattleTowerWins < 9999)
+        if (gSaveBlock2.battleTower.totalBattleTowerWins < MAX_STREAK)
             gSaveBlock2.battleTower.totalBattleTowerWins++;
         gSaveBlock2.battleTower.curChallengeBattleNum[battleTowerLevelType]++;
         SaveCurrentWinStreak();
@@ -1376,12 +1376,12 @@ static void SetTowerInterviewData(void)
 {
     s32 i;
 
-    GetBattleTowerTrainerName(gSaveBlock2.battleTower.defeatedByTrainerName);
-    gSaveBlock2.battleTower.defeatedBySpecies = gBattleMons[1].species;
-    gSaveBlock2.battleTower.firstMonSpecies = gBattleMons[0].species;
+    GetBattleTowerTrainerName(gSaveBlock2.battleTower.opponentName);
+    gSaveBlock2.battleTower.opponentSpecies = gBattleMons[1].species;
+    gSaveBlock2.battleTower.playerSpecies = gBattleMons[0].species;
 
     for (i = 0; i < POKEMON_NAME_LENGTH; i++)
-        gSaveBlock2.battleTower.firstMonNickname[i] = gBattleMons[0].nickname[i];
+        gSaveBlock2.battleTower.playerMonNickname[i] = gBattleMons[0].nickname[i];
 }
 
 u16 GetCurrentBattleTowerWinStreak(u8 lvlMode)

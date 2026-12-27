@@ -31,7 +31,7 @@ struct FacilityMon
     /*0x03*/ u8 teamFlags;
     /*0x04*/ u16 moves[MAX_MON_MOVES];
     /*0x0C*/ u8 evSpread;
-    /*0x0D*/ u8 nature;
+    /*0x0D*/ u8 nature; // Not used by FillBattleTowerTrainerParty.
 };
 
 extern const u16 gBattleTowerBannedSpecies[];

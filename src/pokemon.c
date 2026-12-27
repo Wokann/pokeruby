@@ -1585,6 +1585,7 @@ void CreateMonWithEVSpread(struct Pokemon *mon, u16 species, u8 level, u8 fixedI
         evsBits >>= 1;
     }
 
+    // BUG: The level 50 Battle Tower sets for Swellow and Cacturne with no EVs leave statCount at zero.
     evAmount = MAX_TOTAL_EVS / statCount;
 
     evsBits = 1;
@@ -1611,6 +1612,7 @@ void CreateBattleTowerMon(struct Pokemon *mon, struct BattleTowerPokemon *src)
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(mon, src->moves[i], i);
 
+    // BUG: Current PP stays at base PP even when the saved moves have PP bonuses.
     SetMonData(mon, MON_DATA_PP_BONUSES, &src->ppBonuses);
     SetMonData(mon, MON_DATA_HELD_ITEM, &src->heldItem);
 
