@@ -483,6 +483,7 @@ static u8 CopySaveSlotData(u16 sectorId, const struct SaveSectorLocation *locati
         if (id == SECTOR_ID_SAVEBLOCK2)
             gLastWrittenSector = i;
 
+        // BUG: An erased sector has ID 0xFFFF, but the ID is used before the signature is checked.
         checksum = CalculateChecksum(gReadWriteSector->data, locations[id].size);
 
         // Only copy data for sectors whose signature and checksum fields are correct
@@ -714,6 +715,7 @@ u8 HandleSavingData(u8 saveType)
             EraseFlashSector(i);
         // fallthrough
     case SAVE_HALL_OF_FAME:
+        // BUG: Each retry can increment the Hall of Fame count again for the same team.
         if (GetGameStat(GAME_STAT_ENTERED_HOF) < 999)
             IncrementGameStat(GAME_STAT_ENTERED_HOF);
 

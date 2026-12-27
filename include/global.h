@@ -319,7 +319,7 @@ struct BattleTowerData
     /*0x04D1, 0x0579*/ u8 filler_4D1[0x317];
 };
 
-struct SaveBlock2 /* 0x02024EA4 */
+struct SaveBlock2 /* 0x02024EA4 (retail), 0x02025148 (debug) */
 {
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
     /*0x08*/ u8 playerGender; // MALE, FEMALE
@@ -631,7 +631,7 @@ struct ExternalEventFlags
 
 } __attribute__((packed));/*size = 0x15*/
 
-struct SaveBlock1 /* 0x02025734 */
+struct SaveBlock1 /* 0x02025734 (retail), 0x020259D8 (debug) */
 {
     /*0x00*/ struct Coords16 pos;
     /*0x04*/ struct WarpData location;

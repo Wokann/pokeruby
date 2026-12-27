@@ -186,6 +186,7 @@ static void CB2_WipeSave(void)
         wipeTries++;
     }
 
+    // BUG: This reports damage even if the third retry succeeded.
     if (wipeTries == 3)
     {
         Menu_DrawStdWindowFrame(1, MSG_WIN_TOP, 28, 19);

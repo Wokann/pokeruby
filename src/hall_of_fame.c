@@ -534,6 +534,7 @@ static void Task_Hof_InitTeamSaveData(u8 taskId)
             gSharedMem[DECOMPRESSION_BUFFER_OFFSET + i] = 0;
     }
     else
+        // BUG: A failed read leaves all or part of the old buffer in use. Emerald clears it on failure.
         LoadGameSave(SAVE_HALL_OF_FAME);
 
     for (i = 0; i < HALL_OF_FAME_MAX_TEAMS; i++, lastSavedTeam++)
